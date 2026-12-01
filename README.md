@@ -1,5 +1,10 @@
 # Bon3D/R
 
+Local navigation candidate: [orientation checkpoint](docs/ORIENTATION_CHECKPOINT.md) and
+[separate standalone](build/Bon3D-R-orientation.html). In that entry, pause and choose
+**Field guide (optional)** to start recording visited landmarks. The regular entry and save remain separate.
+This candidate has not been browser-observed or accepted by Pat; it is for the separate integration owner.
+
 The third game in a beloved series nobody has played. A late-1990s-style 3D platform adventure about a
 dismembered skeleton rolling around as a ribcage, getting his bones (and his friends) back, with a sword
 stuck hilt-first in his pelvis.

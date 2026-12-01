@@ -1,0 +1,13 @@
+{
+  "artifact": "build/Bon3D-R-orientation.html",
+  "bytes": 1166704,
+  "sha256": "6f89e9752a47ee8bef0ba5f85c4723fbbb102a237b5c9c41365bd34e2be4f4c3",
+  "title": "Bon3D/R | Orientation candidate",
+  "moduleScripts": 1,
+  "styles": 2,
+  "externalAssetReferences": false,
+  "candidateNamespace": true,
+  "fieldGuide": true,
+  "defaultArtifactSha256": "d0af404459bcdf81c8a7530d02c4fb4ea34a25b6bfc76c611e348337f2e33ff8",
+  "defaultArtifactByteIdentical": true
+}

@@ -8,6 +8,9 @@ import { GfxInfo } from '../render/renderer';
 import { drawPortrait } from './portraits';
 
 export interface App {
+  /** Optional candidate pages. Absent in the regular entry. */
+  pausePages?: { label: string; open: (g: Game) => void }[];
+  buildLabel?: string;
   settings: Settings;
   gfx: GfxInfo;
   hasSave(): boolean;
@@ -18,13 +21,13 @@ export interface App {
   canFullscreen(): boolean; isFullscreen(): boolean; toggleFullscreen(): void;
 }
 
-interface Item {
+export interface Item {
   kind: 'btn' | 'slider' | 'toggle' | 'text' | 'key';
   label: string; html?: string; disabled?: boolean;
   act?: () => void; get?: () => number | boolean | string; set?: (v: any) => void;
   min?: number; max?: number; step?: number; fmt?: (v: number) => string; action?: Action;
 }
-interface Menu { title: string; items: Item[]; back?: () => void; cls?: string; wide?: boolean; focus: number; foot?: string; head?: string; top?: boolean /* a long page: open at its start */ }
+interface Menu { title: string; items: Item[]; back?: () => void; cls?: string; wide?: boolean; focus: number; foot?: string | (() => string); head?: string; top?: boolean /* a long page: open at its start */ }
 
 const RIB = '<svg viewBox="0 0 46 30"><path d="M3 21 C3 3, 43 1, 43 15 C43 23, 34 25, 32 19 C32 13, 16 12, 14 23 C13 29, 3 28, 3 21 Z"/></svg>';
 const BONE = (c: string) => `<svg viewBox="0 0 32 32"><g fill="${c}" stroke="#17121c" stroke-width="2"><rect x="6" y="13" width="20" height="6" rx="2" transform="rotate(-45 16 16)"/><circle cx="7" cy="22" r="4"/><circle cx="10" cy="25" r="4"/><circle cx="22" cy="7" r="4"/><circle cx="25" cy="10" r="4"/></g></svg>`;
@@ -77,6 +80,8 @@ export class UI {
   }
 
   get menuOpen(): boolean { return this.stack.length > 0; }
+  /** Reuse menu focus, scrolling, sound and back handling for opt-in pages. */
+  showPage(menu: Menu) { this.push(menu); }
 
   // ───────────────────────── HUD ─────────────────────────
   setHudVisible(v: boolean) { this.hud.classList.toggle('hide', !v); }
@@ -256,7 +261,7 @@ export class UI {
       el.addEventListener('click', e => { e.preventDefault(); if (it.disabled) return; m.focus = i; this.activate(m, it, 1); });
       panel.appendChild(el);
     });
-    if (m.foot) { const f = document.createElement('div'); f.className = 'foot'; f.innerHTML = m.foot; panel.appendChild(f); }
+    if (m.foot) { const f = document.createElement('div'); f.className = 'foot'; f.innerHTML = typeof m.foot === 'function' ? m.foot() : m.foot; panel.appendChild(f); }
     this.menuEl.appendChild(panel);
     if (keep !== null) panel.scrollTop = keep;
     if (this.wantScroll) (panel.querySelector('.focus') as HTMLElement | null)?.scrollIntoView({ block: 'nearest' });
@@ -308,7 +313,7 @@ export class UI {
     this.push({
       title: '', items, cls: 'title', focus: 0,
       head: `<div class="logo"><div class="big title-font">Bon<em>3</em>D<i>/</i>R</div><div class="sub">The third one. You remember the first two. (Nobody does.)</div></div>`,
-      foot: `${note ? esc(note) + '<br>' : ''}Opening-act slice v0.1 &middot; ${esc(a.gfx.backend)}`,
+      foot: `${note ? esc(note) + '<br>' : ''}${esc(a.buildLabel ?? 'Opening-act slice v0.1')} &middot; ${esc(a.gfx.backend)}`,
     });
   }
 
@@ -322,6 +327,7 @@ export class UI {
       { kind: 'text', label: '', html: `<small style="opacity:.75;letter-spacing:.1em">WHAT NOW</small><br>${esc(g.objective())}` },
       { kind: 'btn', label: 'Resume', act: () => a.resume() },
       { kind: 'btn', label: 'Bones & Memories', act: () => this.showLog(g) },
+      ...(a.pausePages ?? []).map(page => ({ kind: 'btn' as const, label: page.label, act: () => page.open(g) })),
       { kind: 'btn', label: 'Controls', act: () => this.showControls() },
       { kind: 'btn', label: 'Options', act: () => this.showOptions() },
       { kind: 'btn', label: 'Restart from checkpoint', act: () => this.confirm('Back to the checkpoint?', 'You keep every bone, memory and collectible. You only lose your position.', 'Restart from checkpoint', () => a.restartCheckpoint()) },

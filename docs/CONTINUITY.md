@@ -34,3 +34,9 @@ Working aliases for the earlier games are *Boned* and *Boned II*. Only "BONED II
 - The hero's name. He has none and cannot speak without his skull (P19).
 - Where the arms are.
 - What lies past World's Edge, beyond a silhouette of towers with lit windows.
+
+## Orientation candidate continuity note, 2026-12-01
+
+The optional guide uses the existing place names and visible structures: crater, Finale Spire,
+town shop fronts, stations, workshop landings, terraces and hollow entrances. It adds no character
+speech, prior-adventure history, quest promises or world-gate lore. Existing continuity is unchanged.

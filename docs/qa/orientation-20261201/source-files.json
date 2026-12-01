@@ -1,0 +1,153 @@
+{
+  "branch": "codex/bon3d-orientation-20261201",
+  "base": "28221a29f24beb0fadc31a29c8286bee94a17c3d",
+  "capturedAt": "2026-12-01T21:44:55.322Z",
+  "kind": "uncommitted candidate snapshot",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 113,
+      "sha256": "5a2d78faa886edd686443958a16a586b738105d95aee21a11ed07be9ef963dff"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 19922,
+      "sha256": "1bc5643426ff6378417b18d71f7995ad2f0b841595c2571682edb56cbdbdf4e3"
+    },
+    {
+      "path": "DESIGN_BASELINE.md",
+      "bytes": 7624,
+      "sha256": "b0635b444e8c74939bcb45743ddac4ec81ee2da8fc79b13437a84710449add61"
+    },
+    {
+      "path": "QA_REPORT.md",
+      "bytes": 24137,
+      "sha256": "14dfbac54921a0c27a197613d0d308ce4bd4792585aff50938ea38dfd20a05e2"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6922,
+      "sha256": "5f93f48789f29129eae6f9023db933fdaebf7c0447d6fbebf1654c05d44ec6f4"
+    },
+    {
+      "path": "Scrap/orientation-20261201/README.md",
+      "bytes": 429,
+      "sha256": "bef334e07c945f01ed53ceab62192bff436c2277bd40d6084c94a4bec09cf835"
+    },
+    {
+      "path": "Scrap/orientation-20261201/orientation-cdp.mjs",
+      "bytes": 3898,
+      "sha256": "7cf1b0819f99146e3a6e90689364c2564f776f6bde703ab0bcdad3f15055944b"
+    },
+    {
+      "path": "build/Bon3D-R-orientation.html",
+      "bytes": 1166704,
+      "sha256": "6f89e9752a47ee8bef0ba5f85c4723fbbb102a237b5c9c41365bd34e2be4f4c3"
+    },
+    {
+      "path": "docs/CONTINUITY.md",
+      "bytes": 3792,
+      "sha256": "9e5763f0bf413eb03288b1d20c3e6a7f69ca52b076094ffd4a0ff1f0d51227d0"
+    },
+    {
+      "path": "docs/HANDOFF.md",
+      "bytes": 12091,
+      "sha256": "8c317a967fc5b3f8d4c2f04c676a58dd42c8b8de68336cc776db9fe0d7210d23"
+    },
+    {
+      "path": "docs/ORIENTATION_CHECKPOINT.md",
+      "bytes": 2259,
+      "sha256": "22c7bc04bc628fc62e283cedfdab4baf6863674b3ef07b99fe841f4a17dff5c9"
+    },
+    {
+      "path": "docs/qa/orientation-20261201/CONTINUATION.md",
+      "bytes": 4517,
+      "sha256": "cee588e20fa4b5565fa575681f4bc1b1f46974ae851e5a07469c5a958821e772"
+    },
+    {
+      "path": "docs/qa/orientation-20261201/README.md",
+      "bytes": 5268,
+      "sha256": "d8fb82550989687433421a4ae0097bd2be6368e077e916b392c93698996296c0"
+    },
+    {
+      "path": "docs/qa/orientation-20261201/artifact.json",
+      "bytes": 457,
+      "sha256": "ee5bc9888df0765c7b5af800750c9ebec9d0e80e61f7f0543fd5de94a6543ce5"
+    },
+    {
+      "path": "docs/qa/orientation-20261201/single-output.txt",
+      "bytes": 683,
+      "sha256": "56c885ce08db1a57785324f0b638cdbfde7da835e5a08e8a27c14ff74a8e622d"
+    },
+    {
+      "path": "docs/qa/orientation-20261201/test-output.txt",
+      "bytes": 352,
+      "sha256": "7736642e7d7745743bca6132dde6283f65bf8b70e755d8a84893c4f79635565c"
+    },
+    {
+      "path": "docs/qa/orientation-20261201/typecheck-output.txt",
+      "bytes": 47,
+      "sha256": "fc50ad50c1bd14c679c19b7c66a9035485f94bb12ddd7a7f6ea5fc0357160ca9"
+    },
+    {
+      "path": "orientation.html",
+      "bytes": 1268,
+      "sha256": "c6f2d6b16990888831ed69e1e9a042b7dff7627faa6260801e2315aa96a0c27d"
+    },
+    {
+      "path": "scripts/single-file.mjs",
+      "bytes": 1459,
+      "sha256": "d5a132125b84ccf3d56090efe992132504169ebfb7ec1a0b052c4d37614d2907"
+    },
+    {
+      "path": "src/orientation/guide.ts",
+      "bytes": 2858,
+      "sha256": "ef33cdfafa901b33060975bfcbca1a9e2cc69c06c4e278f35371c46a1f54f078"
+    },
+    {
+      "path": "src/orientation/landmarks.ts",
+      "bytes": 2746,
+      "sha256": "7f282e37bdecb670f96bc60d66c5c8a8d87d55f593e13eaecaacf4a3ee6ca213"
+    },
+    {
+      "path": "src/orientation/main.ts",
+      "bytes": 16818,
+      "sha256": "40db413a1e128c029692b5742cdfea9aba704cb7fdb9487d5c08f331657c3181"
+    },
+    {
+      "path": "src/orientation/storage.ts",
+      "bytes": 456,
+      "sha256": "f7908d720f15aea1e2714b6ca2f4639827c162f3ad8c1072c15141609594a0ab"
+    },
+    {
+      "path": "src/orientation/style.css",
+      "bytes": 1069,
+      "sha256": "eefc41ee4f4af04790645d866d3789a085463cecff3a526d5de24ba1e286f48e"
+    },
+    {
+      "path": "src/orientation/view.ts",
+      "bytes": 4900,
+      "sha256": "2763c25d2c49a0e1a28611f01d607bbb786a5b6101fa95dec357f25795ec414b"
+    },
+    {
+      "path": "src/ui/ui.ts",
+      "bytes": 32793,
+      "sha256": "b12455992b154068477eb6a7d5f78bedb6d1647492782d1ed0c8192b9ae5d14a"
+    },
+    {
+      "path": "tests/orientation-input.test.ts",
+      "bytes": 8282,
+      "sha256": "c005f972370124f3ffc98113741a62091c945028ab988c6f4103800de787603b"
+    },
+    {
+      "path": "tests/orientation.test.ts",
+      "bytes": 5507,
+      "sha256": "a2ce045c4509c4c5700b1d5bbfe1888c836d37ec08dec5086bc7aca6847075c4"
+    },
+    {
+      "path": "vite.config.ts",
+      "bytes": 613,
+      "sha256": "71eb0607c3021d706d1d389aeb83e33b9c0308303389d1543e68c3c7f2f2dd18"
+    }
+  ]
+}

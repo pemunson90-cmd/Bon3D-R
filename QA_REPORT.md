@@ -1,5 +1,13 @@
 # Bon3D/R: QA report
 
+## Isolated orientation candidate, 2026-12-01
+
+Candidate evidence is separate: [orientation QA](docs/qa/orientation-20261201/README.md).
+Typecheck and the candidate single-file build pass. Twelve focused synthetic checks pass,
+including real Input/UI class flows with DOM and gamepad stubs. No rendered browser observation,
+physical controller, Fold7 touch, audio/feel acceptance or deployment is claimed.
+The regular standalone is byte-identical to HEAD. The historical report below is not new candidate evidence.
+
 Date: 1 December 2026. This report replaces the one for build `f9178a8` (still in git history at
 commit `9367b39`; its screenshots are kept in [`docs/qa/screens/build-f9178a8/`](docs/qa/screens/build-f9178a8/)).
 

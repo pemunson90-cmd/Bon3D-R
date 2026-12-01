@@ -1,0 +1,14 @@
+.field-guide { color: #efe6c9; line-height: 1.45; }
+.field-guide .guide-kicker { color: #e2aa3f; font: 700 .75em sans-serif; letter-spacing: .12em; }
+.guide-sketch { display: block; width: 100%; max-height: 280px; margin: .5em auto; }
+.guide-sketch .guide-paper { fill: #e6d8b7; stroke: #8b795b; stroke-width: 2; }
+.guide-sketch circle { fill: #342a3b; stroke: #342a3b; stroke-width: 2; }
+.guide-sketch text { fill: #fff5df; font: 700 12px sans-serif; text-anchor: middle; }
+.guide-sketch .guide-compass { fill: #564637; font: 700 11px sans-serif; letter-spacing: .06em; }
+.guide-sketch .guide-you { fill: none; stroke: #15505d; stroke-width: 3; }
+.guide-sketch .guide-you-label { fill: #15505d; font-weight: 900; }
+.guide-sketch .guide-scale { stroke: #564637; stroke-width: 3; }
+.guide-sketch .guide-selected circle { fill: #9b4422; stroke-width: 4; }
+#menu.field-guide-menu .item.btn { min-height: 44px; white-space: normal; text-align: center; }
+#menu.field-guide-menu .foot { line-height: 1.4; }
+@media (max-height: 480px) { .guide-sketch { max-height: 175px; } }

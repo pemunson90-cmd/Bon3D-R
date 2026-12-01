@@ -3,3 +3,7 @@ dist/
 *.log
 .vite/
 tapes/
+dist-orientation/
+.orientation-browser/
+.orientation-evidence/
+delivery/

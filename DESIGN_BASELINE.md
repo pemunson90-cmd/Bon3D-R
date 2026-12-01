@@ -1,5 +1,20 @@
 # Bon3D/R: design baseline of the built slice
 
+## Isolated orientation candidate, 2026-12-01
+
+`orientation.html` and `build/Bon3D-R-orientation.html` add an optional pause-menu field guide.
+Recording starts off on every new run. Reached landmarks gain notes and a north-up sketch;
+the player can inspect relative bearing, distance and height, or turn recording off while keeping notes.
+There are no undiscovered-place placeholders, future totals, objective markers, route lines or reward hints.
+The guide does not establish that the space between markers is traversable.
+
+This uses the actual baseline level anchors. Expanded sibling geometry is not integrated here;
+additional landmarks can be supplied to the guide registry by the integration owner.
+Movement, camera, combat, geometry, default inputs and the regular entry's menu are unchanged.
+Storage, settings and all backup slots have a candidate prefix. See
+[checkpoint](docs/ORIENTATION_CHECKPOINT.md) and [bounded evidence](docs/qa/orientation-20261201/README.md).
+The baseline below continues to describe the regular game.
+
 Condensed from [`docs/Bon3D-R_PDD_v0.3.md`](docs/Bon3D-R_PDD_v0.3.md). This describes what the slice
 actually contains. Labels follow the PDD: **P** = Pat's binding decisions, **D** = defaults taken
 during the build (all logged in [`DECISIONS.md`](DECISIONS.md) and reversible).

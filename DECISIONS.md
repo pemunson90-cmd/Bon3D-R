@@ -81,3 +81,16 @@ creative delegation in P29. Nothing below is canon just because it shipped; say 
 7. Swearing level (X21): about right?
 8. Difficulty and length: the test bot beats each boss in under 30 seconds of game time and the critical path in about 3 minutes without reading anything. Human numbers need a human.
 9. Cornered camera: settled by the industry standard (X50, level camera, hero hidden up close). The overhead style (X37) is a switch in Options if you want to compare. Still open: should the hero fade out gradually instead of disappearing at once?
+
+## Orientation candidate decisions, 2026-12-01
+
+These are reversible candidate defaults under Pat's navigation-lane request, PDD v0.4 section 15,
+the starter-location experiential contract and acceptance A21. They are not changes to main or a deployment.
+
+| ID | Candidate decision | Reason |
+|---|---|---|
+| NAV01 | A separate entry adds Field guide after Bones & Memories in pause. Recording is off until chosen, and new runs start off. | Keep the lead's default UI and input bindings intact; reuse the existing menu stack and input paths. |
+| NAV02 | Record only nearby grounded observations at the right height, with a short unobstructed sight segment to an authored arrival spot. Do not record during combat, dialogue, rail travel or death. | Avoid discovering places through walls, other floors or flyovers. Landmarks reference the actual level, not an inferred expansion. |
+| NAV03 | Show only recorded landmarks, a north-up sketch, the player's position and facing, and descriptive relative distance/height. Each note has a closer sketch. | Help recover orientation without revealing hidden places, objectives, rewards, safe routes or total undiscovered content. No quest arrows or pathfinding. |
+| NAV04 | Persist `orientation:recording` and `orientation:seen:*` in existing per-run save flags, inside a fully prefixed candidate KV store. Stopping recording retains readable notes. | Existing serialization, backup, respawn and New Game behavior apply without a schema change or access to the regular save. |
+| NAV05 | Copy the bootstrap into an isolated candidate shell and add only optional page/build-label hooks to the shared UI. | Avoid taking ownership of the lead's main loop. Integration must wire the small guide hooks into the owner's current loop rather than replace it with this snapshot. |

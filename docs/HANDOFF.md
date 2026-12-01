@@ -1,3 +1,7 @@
+# Orientation lane active checkpoint
+
+Pat's isolated navigation candidate is tracked in [ORIENTATION_CHECKPOINT.md](ORIENTATION_CHECKPOINT.md). The historical cross-lane handoff below remains preserved.
+
 # Astra / local Codex — Bon3D/R continuation handoff
 2026-12-01 | Owner Pat | Marlow | Start from design/expanded-world-20261201
 ## Mission
