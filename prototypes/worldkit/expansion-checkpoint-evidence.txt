@@ -1,0 +1,5 @@
+PASS milestone-3: ZIP CRC, 22 exact relative paths, byte lengths and SHA256 manifest match.
+PASS milestone-4: ZIP CRC, 25 exact relative paths, byte lengths and SHA256 manifest match.
+PASS milestone-5: ZIP CRC, 28 exact relative paths, byte lengths and SHA256 manifest match.
+PASS Milestone 3 preserves the exact pre-expansion working 0.1.0 HTML.
+PASS Final checkpoint matches every archived current source/output file. No extraction or external writes.

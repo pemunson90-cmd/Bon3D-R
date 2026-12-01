@@ -1,17 +1,19 @@
-Worldkit exact local staging paths
+Worldkit 0.2.0 exact local staging paths
 
 Expected branch: codex/bon3d-worldkit-20261201
-Expected base HEAD: 07f9a863bb56c8155aa5f7c257e669888c6e9634
+Expected base HEAD: ea49be3446bfddb4f4d32bb6621283ccca6d7951
 
-Staging was denied while creating shared worktree metadata index.lock. Nothing is staged or committed.
+Expansion staging was retried and denied while creating shared worktree index.lock. No expansion files are staged or committed.
 Dot: inspect branch, HEAD, working tree and staged diff before acting. Stage only the named files below.
-Keep all existing unrelated work intact. Do not stage prototypes as a directory or use git add -A.
+Existing milestone-1 and milestone-2 ZIP archives were already untracked at this turn start; they are preserved prior Worldkit recovery.
+Keep unrelated work intact. Do not stage prototypes as a directory or use git add -A.
 After staging, inspect git diff --cached --name-only and git diff --cached --stat.
-A local commit on this lane can preserve the reviewed prototype. No push, main merge or deployment is authorized here.
-Suggested local commit subject: Add offline Worldkit candidate editor and validation
+A local commit on this lane can preserve the reviewed expansion. No push, main merge or deployment is authorized here.
+Suggested local commit subject: Expand Worldkit prefabs history comparison and survey sample
 
 Named paths:
 prototypes/worldkit/app.js
+prototypes/worldkit/authoring.js
 prototypes/worldkit/build.mjs
 prototypes/worldkit/checkpoint-evidence.txt
 prototypes/worldkit/checkpoint.mjs
@@ -20,9 +22,19 @@ prototypes/worldkit/checkpoints/milestone-1-recovery-source.zip
 prototypes/worldkit/checkpoints/milestone-1-sha256.json
 prototypes/worldkit/checkpoints/milestone-2-sha256.json
 prototypes/worldkit/checkpoints/milestone-2-source.zip
+prototypes/worldkit/checkpoints/milestone-3-sha256.json
+prototypes/worldkit/checkpoints/milestone-3-source.zip
+prototypes/worldkit/checkpoints/milestone-4-sha256.json
+prototypes/worldkit/checkpoints/milestone-4-source.zip
+prototypes/worldkit/checkpoints/milestone-5-sha256.json
+prototypes/worldkit/checkpoints/milestone-5-source.zip
 prototypes/worldkit/core.js
 prototypes/worldkit/DECISIONS.md
 prototypes/worldkit/DOT_STAGING.txt
+prototypes/worldkit/expansion-authoring-evidence.txt
+prototypes/worldkit/expansion-checkpoint-evidence.txt
+prototypes/worldkit/expansion-model-evidence.txt
+prototypes/worldkit/expansion-ui-evidence.txt
 prototypes/worldkit/HANDOFF.md
 prototypes/worldkit/index.html
 prototypes/worldkit/README.md
@@ -31,10 +43,12 @@ prototypes/worldkit/samples/broken-gates.json
 prototypes/worldkit/samples/interior-loops.json
 prototypes/worldkit/samples/one-way-trap.json
 prototypes/worldkit/samples/opening-act.json
+prototypes/worldkit/samples/survey-yard.json
 prototypes/worldkit/style.css
 prototypes/worldkit/ui-evidence.txt
 prototypes/worldkit/validation-evidence.txt
 prototypes/worldkit/VALIDATION.md
+prototypes/worldkit/verify-authoring.mjs
 prototypes/worldkit/verify-ui.mjs
 prototypes/worldkit/verify.mjs
 prototypes/worldkit/Worldkit.html

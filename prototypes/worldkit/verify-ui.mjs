@@ -6,7 +6,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-const [html, core, app] = await Promise.all(['index.html', 'core.js', 'app.js'].map(name => readFile(path.join(root, name), 'utf8')));
+const [html, core, authoring, app] = await Promise.all(['index.html', 'core.js', 'authoring.js', 'app.js'].map(name => readFile(path.join(root, name), 'utf8')));
 const samples = [];
 for (const file of (await readdir(path.join(root, 'samples'))).filter(f => f.endsWith('.json')).sort()) {
   samples.push({ file, layout: JSON.parse(await readFile(path.join(root, 'samples', file), 'utf8')) });
@@ -24,7 +24,7 @@ class Element {
     this.tagName = tag.toUpperCase(); this.id = attrs.id || ''; this.value = attrs.value || ''; this.checked = Object.hasOwn(attrs, 'checked');
     this.disabled = false; this.style = {}; this.dataset = {}; this.textContent = ''; this.className = attrs.class || '';
     this.attrs = attrs; this.listeners = new Map(); this.children = []; this.files = []; this.open = false; this.capture = new Set();
-    for (const [key, value] of Object.entries(attrs)) if (key.startsWith('data-')) this.dataset[key.slice(5)] = value;
+    for (const [key, value] of Object.entries(attrs)) if (key.startsWith('data-')) this.dataset[key.slice(5).replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = value;
   }
   set innerHTML(value) {
     this._html = String(value);
@@ -51,7 +51,8 @@ class Element {
   focus() { document.activeElement = this; }
   closest(selector) {
     const attr = selector.match(/^\[data-([\w-]+)\]$/)?.[1];
-    return attr && Object.hasOwn(this.dataset, attr) ? this : null;
+    const key = attr?.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+    return key && Object.hasOwn(this.dataset, key) ? this : null;
   }
   getBoundingClientRect() { return { width: 900, height: 560, left: 0, top: 0 }; }
   setPointerCapture(id) { this.capture.add(id); }
@@ -94,6 +95,7 @@ const context = vm.createContext({
   ResizeObserver: class { observe() {} }
 });
 vm.runInContext(core, context, { filename: 'core.js' });
+vm.runInContext(authoring, context, { filename: 'authoring.js' });
 vm.runInContext(app, context, { filename: 'app.js' });
 
 const $ = id => { const e = elements.get(id); assert.ok(e, `Expected rendered element ${id}`); return e; };
@@ -216,6 +218,139 @@ await test('validation report includes the exact exported candidate', async () =
 await test('replacement cancellation preserves unsaved edits', async () => {
   await change('layout-name', 'Unsaved smoke draft'); const before = await exported(); allowConfirm = false;
   await click('new-layout'); assert.equal(await exported(), before); allowConfirm = true;
+});
+
+await test('template insertion is anchored, gated and one undoable edit', async () => {
+  await click('new-layout');
+  const before = await exported();
+  await change('prefab-select', 'reward-detour');
+  set('prefab-prefix', 'smoke'); set('prefab-x', 100); set('prefab-y', 10); set('prefab-z', -30);
+  set('prefab-rotation', 90); set('prefab-anchor', 'start'); await click('insert-prefab');
+  const after = await exported(), model = JSON.parse(after);
+  assert.ok(model.nodes.length > 3);
+  assert.ok(model.nodes.some(n => n.id.startsWith('smoke_') && n.x === 100 && n.y === 10 && n.z === -30));
+  assert.ok(model.routes.some(r => r.id === 'smoke_anchor' && r.from === 'start'));
+  assert.ok(model.routes.some(r => r.requires.length > 0));
+  assert.equal(context.WorldkitCore.validate(model).valid, true);
+  await click('undo'); assert.equal(await exported(), before);
+  await click('redo'); assert.equal(await exported(), after);
+});
+await test('template collision rejection preserves the complete document', async () => {
+  const before = await exported(); set('prefab-prefix', 'smoke'); await click('insert-prefab');
+  assert.match($('status').textContent, /exist|collision|used|duplicate/i);
+  assert.equal(await exported(), before);
+});
+await test('capture and reuse a route retains gates and ordered bend geometry', async () => {
+  const source = JSON.parse(context.WorldkitCore.canonical(context.WorldkitCore.newLayout()));
+  source.capabilities = [{ id: 'key', label: 'Local key' }];
+  Object.assign(source.nodes[0], { x: 10, y: 2, z: 20, grants: ['key'] });
+  source.nodes.push({ id: 'arrival', label: 'Arrival', x: 26, y: 8, z: 32, kind: 'checkpoint', grants: [] });
+  source.routes.push({ id: 'capturable', from: 'start', to: 'arrival', bidirectional: true, kind: 'glide', requires: ['key'], via: [{ x: 14, y: 6, z: 27 }, { x: 20, y: 7, z: 28 }] });
+  await openText(JSON.stringify(source)); choose('route', 0);
+  set('capture-id', 'captured_smoke'); set('capture-name', 'Captured route smoke'); await click('capture-route');
+  await change('prefab-select', 'captured_smoke'); await click('export-prefab');
+  const prefabText = await downloads.at(-1).blob.text();
+  const prefab = context.WorldkitAuthoring.parsePrefab(prefabText);
+  assert.equal(prefab.id, 'captured_smoke'); assert.equal(prefab.routes[0].kind, 'glide');
+  assert.equal(prefab.routes[0].via.length, 2); assert.equal(prefab.routes[0].requires.length, 1);
+  await click('export-prefab'); assert.equal(await downloads.at(-1).blob.text(), prefabText);
+  await click('save-prefabs'); assert.ok([...storage.values()].some(value => value.includes('captured_smoke')));
+  await click('new-layout'); await change('prefab-select', 'captured_smoke');
+  set('prefab-prefix', 'reuse'); set('prefab-x', 0); set('prefab-y', 0); set('prefab-z', 0);
+  set('prefab-rotation', 180); set('prefab-anchor', 'start'); await click('insert-prefab');
+  const model = await candidate();
+  const reused = model.routes.find(r => r.kind === 'glide');
+  assert.ok(reused); assert.equal(reused.via.length, 2); assert.equal(reused.requires.length, 1);
+  assert.ok(reused.requires.every(id => model.capabilities.some(c => c.id === id)));
+  assert.equal(context.WorldkitCore.validate(model).valid, true);
+  await click('restore-prefabs'); await change('prefab-select', 'captured_smoke'); await click('export-prefab');
+  assert.equal(await downloads.at(-1).blob.text(), prefabText);
+});
+await test('local prefab import roundtrips and malformed import preserves library and candidate', async () => {
+  await change('prefab-select', 'captured_smoke'); await click('export-prefab');
+  const imported = JSON.parse(await downloads.at(-1).blob.text()); imported.id = 'imported_smoke';
+  const text = context.WorldkitAuthoring.canonicalPrefab(imported), before = await exported();
+  $('prefab-file-input').files = [{ name: 'smoke.prefab.json', size: Buffer.byteLength(text), text: async () => text }];
+  await $('prefab-file-input').onchange();
+  assert.equal($('prefab-select').value, 'imported_smoke'); await click('export-prefab');
+  assert.equal(await downloads.at(-1).blob.text(), text);
+  const count = $('prefab-select').options.length;
+  $('prefab-file-input').files = [{ name: 'invalid.prefab.json', size: 7, text: async () => '{broken' }];
+  await $('prefab-file-input').onchange(); assert.match($('status').textContent, /Prefab import failed/);
+  assert.equal($('prefab-select').options.length, count); assert.equal($('prefab-select').value, 'imported_smoke');
+  assert.equal(await exported(), before, 'Prefab library operations do not alter candidate data');
+});
+await test('large-sample finding filters retain stable IDs and spatial coordinates', async () => {
+  await sample('survey-yard.json'); const before = await exported();
+  const report = context.WorldkitCore.validate(JSON.parse(before));
+  assert.match($('validation-summary').textContent, /75 \/ 80 nodes reached/);
+  assert.match($('issues').innerHTML, /X .*Y .*Z /);
+  const listedIndexes = () => [...$('issues').innerHTML.matchAll(/data-issue="(\d+)"/g)].map(m => Number(m[1]));
+  const pinnedIndexes = () => [...$('map').innerHTML.matchAll(/data-issue-pin="(\d+)"/g)].map(m => Number(m[1]));
+  await change('issue-filter', 'checkpoints');
+  const checkpointIndexes = Array.from(report.issues, (item, index) => item.code === 'UNREACHABLE_CHECKPOINT' ? index : -1).filter(index => index >= 0);
+  assert.deepEqual(listedIndexes(), checkpointIndexes);
+  assert.deepEqual(pinnedIndexes(), checkpointIndexes);
+  await change('issue-filter', 'errors');
+  const errorIndexes = Array.from(report.issues, (item, index) => item.severity === 'error' ? index : -1).filter(index => index >= 0);
+  assert.deepEqual(listedIndexes(), errorIndexes);
+  await change('issue-filter', 'all');
+  assert.equal(listedIndexes().length, 10);
+  assert.equal(await exported(), before, 'Filtering findings does not alter candidate data');
+});
+await test('list and map issue locations focus valid entities even for a missing endpoint', async () => {
+  const before = await exported(), report = context.WorldkitCore.validate(JSON.parse(before));
+  const routeIssue = report.issues.findIndex(item => item.entityId === 'A_missing_exit');
+  assert.ok(routeIssue >= 0);
+  $('issues').onclick({ target: target({ issue: String(routeIssue) }) });
+  assert.equal($('edit-id').value, 'A_missing_exit');
+  assert.match($('status').textContent, /X .*Y .*Z /);
+  const nodeIssue = report.issues.findIndex(item => item.entityId === 'D_island');
+  $('map').listeners.get('pointerdown')({ button: 0, pointerId: 10, clientX: 40, clientY: 40, target: target({ issuePin: String(nodeIssue) }), preventDefault() {} });
+  assert.equal($('edit-id').value, 'D_island');
+  assert.match($('status').textContent, /X .*Y .*Z /);
+  assert.equal(await exported(), before);
+});
+await test('map label density and issue-pin visibility change the view only', async () => {
+  const before = await exported();
+  await change('labels', 'all'); const all = [...$('map').innerHTML.matchAll(/class="map-label"/g)].length;
+  await change('labels', 'issues'); const reduced = [...$('map').innerHTML.matchAll(/class="map-label"/g)].length;
+  assert.equal(all, 80); assert.ok(reduced < all);
+  $('show-pins').checked = false; await $('show-pins').onchange();
+  assert.doesNotMatch($('map').innerHTML, /data-issue-pin=/);
+  $('show-pins').checked = true; await $('show-pins').onchange();
+  assert.match($('map').innerHTML, /data-issue-pin=/);
+  assert.equal(await exported(), before);
+});
+await test('named history comparison exports exact baseline, current data and changed fields', async () => {
+  await click('new-layout'); const before = await candidate();
+  await click('history-button'); set('history-name', 'Smoke baseline'); await click('pin-history'); await click('close-history');
+  await change('layout-name', 'History branch'); choose('node', 0); set('edit-x', 7); await click('apply-object');
+  const after = await candidate();
+  await click('history-button'); await change('history-source', 'pinned'); await click('export-comparison');
+  const text = await downloads.at(-1).blob.text(), result = JSON.parse(text);
+  assert.equal(result.format, 'bon3d-worldkit-comparison'); assert.equal(result.baselineLabel, 'Smoke baseline');
+  assert.deepEqual(result.before, before); assert.deepEqual(result.after, after);
+  assert.equal(result.comparison.summary.changed, 2);
+  const position = result.comparison.changes.find(item => item.entityType === 'node' && item.entityId === 'start');
+  assert.deepEqual(position.fields.find(item => item.field === 'x'), { field: 'x', before: 0, after: 7 });
+  assert.equal(result.validation.before.valid, true); assert.equal(result.validation.after.valid, true);
+  const retained = $('history-source').options.length;
+  await click('export-comparison'); assert.equal(await downloads.at(-1).blob.text(), text);
+  assert.equal($('history-source').options.length, retained, 'Exporting does not create a revision');
+  $('history-changes').onclick({ target: target({ historyType: 'node', historyId: 'start' }) });
+  assert.equal($('history-dialog').open, false); assert.equal($('edit-id').value, 'start');
+});
+await test('pinned comparison survives undo/redo and a new edit clears redo', async () => {
+  await click('undo'); await click('history-button'); await change('history-source', 'pinned'); await click('export-comparison');
+  let result = JSON.parse(await downloads.at(-1).blob.text());
+  assert.equal(result.baselineLabel, 'Smoke baseline'); assert.equal(result.before.nodes[0].x, 0); assert.equal(result.after.nodes[0].x, 0);
+  assert.equal(result.comparison.summary.changed, 1); await click('close-history');
+  await click('redo'); await click('history-button'); await click('export-comparison');
+  result = JSON.parse(await downloads.at(-1).blob.text());
+  assert.equal(result.before.nodes[0].x, 0); assert.equal(result.after.nodes[0].x, 7); assert.equal(result.comparison.summary.changed, 2);
+  await click('close-history'); await click('undo'); choose('node', 0); set('edit-z', 3); await click('apply-object');
+  assert.equal($('redo').disabled, true);
 });
 
 console.log(`\n${checks.length}/${checks.length} Node DOM-stub action checks passed.`);

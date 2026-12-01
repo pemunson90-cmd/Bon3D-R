@@ -1,5 +1,46 @@
 # Worldkit active checkpoint
 
+Milestone 5 completed expansion, 2026-12-01. Actual branch `codex/bon3d-worldkit-20261201`, HEAD
+`ea49be3446bfddb4f4d32bb6621283ccca6d7951` (the earlier prototype was preserved by a local commit
+between turns). Before any product edit, source and working 0.1.0 build were preserved in the new
+non-overwriting `checkpoints/milestone-3-source.zip` and SHA256 manifest, 22 files. Older archives
+remain. Assigned expansion: reusable route prefabs, editing-history comparison and a substantially
+larger candidate sample with legible issue locations. Browser permission denial remains binding.
+Integrated local 0.2.0 output: three reusable templates, transformed instance insertion, route
+capture/prefab import-export/library, pinned and undo-history comparisons, five embedded samples,
+numbered issue pins, filtered findings and frame-to-location. The new Survey Yard has 80 nodes and
+125 routes; five localized defects are documented. Working `Worldkit.html` is 118,853 bytes,
+SHA256 `e50b97e64705395077a8ae6b2381ef4f3a56749c4a9e621b8497111b580cf2bb`.
+Focused final evidence: graph/sample/package checks **18/18**, prefab/history model **10/10**,
+actual editor handlers in a Node DOM stub **25/25**. App syntax and five-sample standalone build
+passed. Exact commands, sample results and limits are in `VALIDATION.md`; console records are
+`expansion-model-evidence.txt`, `expansion-authoring-evidence.txt`, `expansion-ui-evidence.txt`.
+The five documented Survey Yard repairs produce 80/80 reachable nodes, 126 routes and no graph
+findings. Original candidate schema 1 and deterministic export remain; prefab/comparison files
+are separate formats. No tests need repeating without source changes or a new unresolved issue.
+
+Recovery milestones: 3 preserved the working 0.1.0 source/build before expansion; 4 preserved
+integrated source/build and continuation; **5** preserves final source/build/docs/evidence in
+`checkpoints/milestone-5-source.zip` with its SHA256 manifest. Independent archive integrity,
+exact-path and byte verification is in `expansion-checkpoint-evidence.txt`. No earlier checkpoint
+was overwritten. All writes remain inside `prototypes/worldkit/`; no atlas, loader, game/campaign,
+root docs, sibling checkout or main change. No cloud, Claude, public deployment or paid service.
+
+Git staging was retried with two exact owned paths and again denied while creating the shared
+worktree `index.lock`. Nothing is staged and no new commit/push is claimed. `DOT_STAGING.txt`
+records exact final paths and the current base commit for local recovery after permissions are
+resolved externally; do not change permissions or infer remote push authorization.
+
+Remaining acceptance: actual browser rendering, visual legibility, native file downloads, real
+pointer/touch behavior and owner acceptance are unobserved. Prior browser denial was respected.
+Created and integrated refers only to this offline instrument, not game integration or playable
+physics. Next executable action when browser use is permitted: open `Worldkit.html`, pin Survey
+Yard in Compare history, execute its five documented repairs, compare findings and coordinates,
+insert/capture a route segment, and export/reopen candidate, prefab and comparison files. Source
+model/action evidence is already complete. No asynchronous work continues after this turn.
+
+## Previous completed checkpoint (preserved)
+
 Milestone 2, 2026-12-01. Branch `codex/bon3d-worldkit-20261201`; HEAD remains
 `07f9a863bb56c8155aa5f7c257e669888c6e9634`. Source and output are uncommitted. All new work is
 confined to `prototypes/worldkit/`. No other checkout, game loader, atlas source, preview, campaign,

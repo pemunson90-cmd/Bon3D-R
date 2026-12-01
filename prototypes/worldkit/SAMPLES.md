@@ -55,3 +55,28 @@ Validation explores directed walks from `start`. Each state has a current node a
 Unreachable checkpoints are errors. Other unreachable nodes and blocked gates are warnings, with errors for undeclared requirements, missing providers and unreachable prerequisite rewards. `CAPABILITY_LOCK` deliberately reports a possible self-lock, circular dependency or disconnected provider together; it does not claim a geometric cause. A valid graph means no graph errors under this abstraction. It does not mean physical reachability, safe respawns, camera clearance, timed task success or playable acceptance.
 
 Canonical export uses a fixed field order, sorts nodes/routes/capabilities by ID with ordinal comparisons, sorts and deduplicates capability lists, preserves route control-point order, uses two-space JSON and one trailing newline. It has no timestamps, random values or machine paths. Reopening and exporting an unedited candidate produces identical bytes. Candidate export does not write game source or activate a layout.
+
+## Larger authoring exercise: Survey Yard
+
+`samples/survey-yard.json` is a synthetic **80-node, 125-route** candidate, over five times the node count of the original opening-act sample. It exercises authoring at a useful larger scale without proposing game geography, new lore or a world atlas change. The four district prefixes are location guides in object IDs and labels, not canon region names:
+
+| District | Ground-plane location | Purpose |
+| --- | --- | --- |
+| A Plaza | Northwest, negative X and Z | Start checkpoint, permit detour, rolling alley loop, high return roof |
+| B Workshops | Northeast, positive X and negative Z | Workshop reward, rail access, two-door interior stock-count loop |
+| C Heights | Southwest, negative X and positive Z | Stepped elevation routes, glide reward, one-way balcony return, stranded-key branch |
+| D Service Yard | Southeast, positive X and Z | Rail lattice, lift-power detour, roof revisit, isolated repair targets |
+
+Each district contains a 4-by-4 route lattice and two bent diagonal alternatives. District crossings require the workshop pass, rail pass and lift power in sequence. Later glide access opens rooftop revisits. The interior stock count and capability rewards are authored graph abstractions; visits stand in for activities. Physical traversal, timer success, geometry and checkpoint safety are not asserted.
+
+The sample intentionally opens with **75 of 80 nodes reachable**, **8 errors and 2 warnings**, completing its directed-capability search in **447 admitted states** with the current validator. Five localized faults cause those findings. Each affected checkpoint label includes its fault number, and route IDs identify the corresponding location. The intact district loops remain usable while repairs are made.
+
+| Fault | Location and coordinates (X, Y, Z) | Exact repair |
+| --- | --- | --- |
+| 1: missing cistern endpoint | `A_cistern` at `(-210, 0, -60)`; `A_missing_exit` starts at `A_41`, `(-165, 0, -75)` | Select `A_missing_exit` and change `to` from `A_cistern_typo` to `A_cistern`. |
+| 2: misspelled garage requirement | `B_garage` at `(210, 0, -60)`; `B_garage_gate` starts at `B_44`, `(135, 0, -75)` | Change `B_garage_gate.requires` from `["rail_pas"]` to `["rail_pass"]`. |
+| 3: stranded key on a one-way branch | `C_key` at `(-210, 18, 105)`; locked `C_sealed` at `(-210, 20, 150)` | Make `C_key_drop` bidirectional. The key can then return from the drop to `C_31` and reach `C_sky_gate`. |
+| 4: disconnected service island | `D_island` at `(205, 12, 150)`; nearby `D_44` at `(135, 0, 135)` | Add route `D_island_bridge`, from `D_44` to `D_island`, bidirectional, kind `walk`, no requirements and no bends. Its physical climb remains a separate design question. |
+| 5: pump key behind its own lock | `D_pump` at `(210, 0, 30)`; `D_pump_lock` starts at `D_14`, `(135, 0, 45)` | Clear `D_pump_lock.requires` to `[]`. The pump node grants `pump_key` after arrival. |
+
+After those five edits, the expected repaired candidate has **80 reachable nodes, 126 routes and no graph findings**. Export the repaired candidate under a new filename; keep the supplied fault exercise unchanged. The repair sequence is suitable for comparing an editing-history baseline with the corrected document and inspecting how individual route edits alter reachability. A clean graph remains candidate evidence, not playable acceptance.

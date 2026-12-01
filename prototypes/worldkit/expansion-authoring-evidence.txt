@@ -1,0 +1,11 @@
+PASS Each built-in inserts a reachable standalone segment with a real anchor route
+PASS Repeated segments have independent IDs, grants and gate requirements
+PASS Rotation and translation transform nodes and ordered bends around the entry
+PASS Failed collisions, invalid placement and size limits leave the source unchanged
+PASS Captured route survives deterministic prefab export, import and re-instantiation
+PASS Capture preserves external gate needs without inventing a reward provider
+PASS Prefab import rejects malformed fields and broken internal references
+PASS History comparison reports additions, removals and meaningful before/after fields
+PASS History ignores set/entity reordering but detects ordered bend changes
+PASS Ambiguous duplicate IDs fail comparison/capture without mutating repair candidates
+10/10 authoring model checks passed. Node only; no browser or game tests.

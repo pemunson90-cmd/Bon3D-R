@@ -1,0 +1,145 @@
+{
+  "milestone": "milestone-5",
+  "files": [
+    {
+      "path": "prototypes/worldkit/DECISIONS.md",
+      "bytes": 3877,
+      "sha256": "698446710f95631a202e92c9f171bdba9a59c762d6e4248bf0a62eb43634ccdf"
+    },
+    {
+      "path": "prototypes/worldkit/DOT_STAGING.txt",
+      "bytes": 2704,
+      "sha256": "cffc4c3764746cc6c0a7f80428dc95b80940cf63d65d9ce98bf085ef750cddf1"
+    },
+    {
+      "path": "prototypes/worldkit/HANDOFF.md",
+      "bytes": 7311,
+      "sha256": "bc91a054670ceeea94934f55a81017a3bfc3fb90f61f844a7332339da2e63139"
+    },
+    {
+      "path": "prototypes/worldkit/README.md",
+      "bytes": 9602,
+      "sha256": "7ed05034739b0c3ef166b1a4ecd5aeb12d270bd5d48f73666faf4f23b6bf9910"
+    },
+    {
+      "path": "prototypes/worldkit/SAMPLES.md",
+      "bytes": 9636,
+      "sha256": "db301a877358f05e02318221a115fdeb47a59cdef5ea45a3e046af5933a636ae"
+    },
+    {
+      "path": "prototypes/worldkit/VALIDATION.md",
+      "bytes": 8841,
+      "sha256": "7c94633561c0802dff87895a90c1ea3085eb39219c8a39fa3356dcee9361f068"
+    },
+    {
+      "path": "prototypes/worldkit/Worldkit.html",
+      "bytes": 118853,
+      "sha256": "e50b97e64705395077a8ae6b2381ef4f3a56749c4a9e621b8497111b580cf2bb"
+    },
+    {
+      "path": "prototypes/worldkit/app.js",
+      "bytes": 41380,
+      "sha256": "03f9c9b859706c61176e0f3cd9eab5915ecad6a71f7536fed2475c8462ac82df"
+    },
+    {
+      "path": "prototypes/worldkit/authoring.js",
+      "bytes": 13044,
+      "sha256": "0dca03725c61b2b58bf8620efeedd58bbae32139ca7615e19dc2a1ca9f3e6395"
+    },
+    {
+      "path": "prototypes/worldkit/build.mjs",
+      "bytes": 1503,
+      "sha256": "db7e55826df6fc437d9c67ebbeabefe76132a99f8dc86ac1a6fdc743d9ea676e"
+    },
+    {
+      "path": "prototypes/worldkit/checkpoint-evidence.txt",
+      "bytes": 303,
+      "sha256": "802574d81631bcad4a81c9a5732e2782a790248cba59f4b90f5b30e04e8f4f72"
+    },
+    {
+      "path": "prototypes/worldkit/checkpoint.mjs",
+      "bytes": 2875,
+      "sha256": "a8e096b60ab33957a42995091c01d9df92b4792cb1ab00ea62183603f514274f"
+    },
+    {
+      "path": "prototypes/worldkit/core.js",
+      "bytes": 12545,
+      "sha256": "9d15f570a7edd42b9a6c6cb114f4b4b6fa6a1fa227c92df0ec685e6f2e1ff9ba"
+    },
+    {
+      "path": "prototypes/worldkit/expansion-authoring-evidence.txt",
+      "bytes": 899,
+      "sha256": "d79c0bbcf18bdc21b99d93df68270002e59faf625777b36460a585f0fe372c49"
+    },
+    {
+      "path": "prototypes/worldkit/expansion-model-evidence.txt",
+      "bytes": 1721,
+      "sha256": "92c43729393adaa8bdedcbe3ae5d1e4024bab563acf376a18b42f220eb0f5636"
+    },
+    {
+      "path": "prototypes/worldkit/expansion-ui-evidence.txt",
+      "bytes": 1869,
+      "sha256": "830417501cb614146ccd5ec9be9469164b7988c74d164361edd55ec45df6f3eb"
+    },
+    {
+      "path": "prototypes/worldkit/index.html",
+      "bytes": 9674,
+      "sha256": "252be4f5661787d13655a19d8276cbfd2221868c7ac65bd5ad41d61823f9a61e"
+    },
+    {
+      "path": "prototypes/worldkit/samples/broken-gates.json",
+      "bytes": 3454,
+      "sha256": "ee5107c8c1ddb2cf2b385c633a6b76a9209538942bfcd38a8e8919f01ff12c70"
+    },
+    {
+      "path": "prototypes/worldkit/samples/interior-loops.json",
+      "bytes": 4249,
+      "sha256": "57aa1781a8c3b09803626810b38a73f30701d2aa715dfbee49d1dade36a8e21c"
+    },
+    {
+      "path": "prototypes/worldkit/samples/one-way-trap.json",
+      "bytes": 1825,
+      "sha256": "4c3897bb426222c94dc5c83a744600df46881c36cfee5cdfd97f9e81483650f3"
+    },
+    {
+      "path": "prototypes/worldkit/samples/opening-act.json",
+      "bytes": 6828,
+      "sha256": "e3b3f8773df804dc9eb2c92fec4d4c2249fe13797f2de545a5a3421b1f4db6ac"
+    },
+    {
+      "path": "prototypes/worldkit/samples/survey-yard.json",
+      "bytes": 37784,
+      "sha256": "494a427b28a75a6a44ca5b2f687536e4f94215e2919af1c620fed409995c96c2"
+    },
+    {
+      "path": "prototypes/worldkit/style.css",
+      "bytes": 9269,
+      "sha256": "5a5d6aab173bf0786c494b0a6f37f10f9f52fe9ab86ea29be1d2acbab326e630"
+    },
+    {
+      "path": "prototypes/worldkit/ui-evidence.txt",
+      "bytes": 1186,
+      "sha256": "4769d3896d8ab3cd968c260d16650a4c54edd2730d4a43f7880e1eab99c64a2d"
+    },
+    {
+      "path": "prototypes/worldkit/validation-evidence.txt",
+      "bytes": 1573,
+      "sha256": "2caa29ecec72afbc17399be1a861eb8ae21ea6c7b34c8e6d24bef87537b7496b"
+    },
+    {
+      "path": "prototypes/worldkit/verify-authoring.mjs",
+      "bytes": 8518,
+      "sha256": "7333a9c299dbb38c41eccacbf0018b62c708a5e54a28065be544170b7fff8a34"
+    },
+    {
+      "path": "prototypes/worldkit/verify-ui.mjs",
+      "bytes": 24002,
+      "sha256": "4f2e0dd963a4d6951ef6deb50be233daae721c30b00dd50522a741f115f0c334"
+    },
+    {
+      "path": "prototypes/worldkit/verify.mjs",
+      "bytes": 12593,
+      "sha256": "257cd9144da622053f648dce0ca35f665c9d54a0779c866f4e9c42047a61f0d3"
+    }
+  ]
+}

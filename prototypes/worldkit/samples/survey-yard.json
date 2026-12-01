@@ -1,0 +1,2068 @@
+{
+  "format": "bon3d-worldkit-candidate",
+  "version": 1,
+  "id": "survey_yard",
+  "name": "Survey Yard: 80-node repair exercise",
+  "notes": "Synthetic authoring candidate, not game geography or canon. Four districts: A Plaza northwest, B Workshops northeast, C Heights southwest, D Service Yard southeast. Five intentional local faults: A_missing_exit endpoint, B_garage_gate capability typo, C_key_drop one-way trap, D_island disconnected, D_pump_lock self-lock. See SAMPLES.md for precise repair recipes. Most nodes and loops are deliberately usable before repair. Coordinates describe route intent only.",
+  "start": "A_11",
+  "initialCapabilities": [
+    "roll"
+  ],
+  "capabilities": [
+    {
+      "id": "glide",
+      "label": "Glide traversal"
+    },
+    {
+      "id": "lift_power",
+      "label": "Height district lift power"
+    },
+    {
+      "id": "pump_key",
+      "label": "Service pump key"
+    },
+    {
+      "id": "rail_pass",
+      "label": "Yard rail access"
+    },
+    {
+      "id": "roll",
+      "label": "Torso roll"
+    },
+    {
+      "id": "sky_key",
+      "label": "Height district cabinet key"
+    },
+    {
+      "id": "stand",
+      "label": "Standing traversal"
+    },
+    {
+      "id": "stock_done",
+      "label": "Workshop stock counted"
+    },
+    {
+      "id": "workshop_pass",
+      "label": "Workshop access pass"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "A_11",
+      "label": "A Plaza 1.1",
+      "x": -165,
+      "y": 0,
+      "z": -165,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "A_12",
+      "label": "A Plaza 1.2",
+      "x": -135,
+      "y": 0,
+      "z": -165,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "A_13",
+      "label": "A Plaza 1.3",
+      "x": -105,
+      "y": 0,
+      "z": -165,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "A_14",
+      "label": "A Plaza 1.4",
+      "x": -75,
+      "y": 0,
+      "z": -165,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "A_21",
+      "label": "A Plaza 2.1",
+      "x": -165,
+      "y": 0,
+      "z": -135,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "A_22",
+      "label": "A Plaza 2.2",
+      "x": -135,
+      "y": 0,
+      "z": -135,
+      "kind": "landmark",
+      "grants": []
+    },
+    {
+      "id": "A_23",
+      "label": "A Plaza 2.3",
+      "x": -105,
+      "y": 0,
+      "z": -135,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "A_24",
+      "label": "A Plaza 2.4",
+      "x": -75,
+      "y": 0,
+      "z": -135,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "A_31",
+      "label": "A Plaza 3.1",
+      "x": -165,
+      "y": 0,
+      "z": -105,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "A_32",
+      "label": "A Plaza 3.2",
+      "x": -135,
+      "y": 0,
+      "z": -105,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "A_33",
+      "label": "A Plaza 3.3",
+      "x": -105,
+      "y": 0,
+      "z": -105,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "A_34",
+      "label": "A Plaza 3.4",
+      "x": -75,
+      "y": 0,
+      "z": -105,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "A_41",
+      "label": "A Plaza 4.1",
+      "x": -165,
+      "y": 0,
+      "z": -75,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "A_42",
+      "label": "A Plaza 4.2",
+      "x": -135,
+      "y": 0,
+      "z": -75,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "A_43",
+      "label": "A Plaza 4.3",
+      "x": -105,
+      "y": 0,
+      "z": -75,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "A_44",
+      "label": "A Plaza 4.4",
+      "x": -75,
+      "y": 0,
+      "z": -75,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "A_alley",
+      "label": "A Back-alley loop",
+      "x": -100,
+      "y": 0,
+      "z": -200,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "A_cistern",
+      "label": "A Fault 1: cistern checkpoint",
+      "x": -210,
+      "y": 0,
+      "z": -60,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "A_permit",
+      "label": "A Permit kiosk",
+      "x": -220,
+      "y": 0,
+      "z": -130,
+      "kind": "landmark",
+      "grants": [
+        "workshop_pass"
+      ]
+    },
+    {
+      "id": "A_roof",
+      "label": "A Skyline return checkpoint",
+      "x": -210,
+      "y": 18,
+      "z": -180,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "B_11",
+      "label": "B Workshops 1.1",
+      "x": 45,
+      "y": 0,
+      "z": -165,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "B_12",
+      "label": "B Workshops 1.2",
+      "x": 75,
+      "y": 0,
+      "z": -165,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "B_13",
+      "label": "B Workshops 1.3",
+      "x": 105,
+      "y": 0,
+      "z": -165,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "B_14",
+      "label": "B Workshops 1.4",
+      "x": 135,
+      "y": 0,
+      "z": -165,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "B_21",
+      "label": "B Workshops 2.1",
+      "x": 45,
+      "y": 0,
+      "z": -135,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "B_22",
+      "label": "B Workshops 2.2",
+      "x": 75,
+      "y": 0,
+      "z": -135,
+      "kind": "landmark",
+      "grants": []
+    },
+    {
+      "id": "B_23",
+      "label": "B Workshops 2.3",
+      "x": 105,
+      "y": 0,
+      "z": -135,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "B_24",
+      "label": "B Workshops 2.4",
+      "x": 135,
+      "y": 0,
+      "z": -135,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "B_31",
+      "label": "B Workshops 3.1",
+      "x": 45,
+      "y": 0,
+      "z": -105,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "B_32",
+      "label": "B Workshops 3.2",
+      "x": 75,
+      "y": 0,
+      "z": -105,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "B_33",
+      "label": "B Workshops 3.3",
+      "x": 105,
+      "y": 0,
+      "z": -105,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "B_34",
+      "label": "B Workshops 3.4",
+      "x": 135,
+      "y": 0,
+      "z": -105,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "B_41",
+      "label": "B Workshops 4.1",
+      "x": 45,
+      "y": 0,
+      "z": -75,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "B_42",
+      "label": "B Workshops 4.2",
+      "x": 75,
+      "y": 0,
+      "z": -75,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "B_43",
+      "label": "B Workshops 4.3",
+      "x": 105,
+      "y": 0,
+      "z": -75,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "B_44",
+      "label": "B Workshops 4.4",
+      "x": 135,
+      "y": 0,
+      "z": -75,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "B_crew",
+      "label": "B Crew workshop reward",
+      "x": 170,
+      "y": 0,
+      "z": -180,
+      "kind": "landmark",
+      "grants": [
+        "rail_pass",
+        "stand"
+      ]
+    },
+    {
+      "id": "B_garage",
+      "label": "B Fault 2: garage checkpoint",
+      "x": 210,
+      "y": 0,
+      "z": -60,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "B_pub_in",
+      "label": "B Interior return checkpoint",
+      "x": 190,
+      "y": 0,
+      "z": -130,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "B_stock",
+      "label": "B Stock-count shelf",
+      "x": 215,
+      "y": 4,
+      "z": -150,
+      "kind": "landmark",
+      "grants": [
+        "stock_done"
+      ]
+    },
+    {
+      "id": "C_11",
+      "label": "C Heights 1.1",
+      "x": -165,
+      "y": 0,
+      "z": 45,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "C_12",
+      "label": "C Heights 1.2",
+      "x": -135,
+      "y": 0,
+      "z": 45,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "C_13",
+      "label": "C Heights 1.3",
+      "x": -105,
+      "y": 0,
+      "z": 45,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "C_14",
+      "label": "C Heights 1.4",
+      "x": -75,
+      "y": 0,
+      "z": 45,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "C_21",
+      "label": "C Heights 2.1",
+      "x": -165,
+      "y": 4,
+      "z": 75,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "C_22",
+      "label": "C Heights 2.2",
+      "x": -135,
+      "y": 4,
+      "z": 75,
+      "kind": "landmark",
+      "grants": []
+    },
+    {
+      "id": "C_23",
+      "label": "C Heights 2.3",
+      "x": -105,
+      "y": 4,
+      "z": 75,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "C_24",
+      "label": "C Heights 2.4",
+      "x": -75,
+      "y": 4,
+      "z": 75,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "C_31",
+      "label": "C Heights 3.1",
+      "x": -165,
+      "y": 8,
+      "z": 105,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "C_32",
+      "label": "C Heights 3.2",
+      "x": -135,
+      "y": 8,
+      "z": 105,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "C_33",
+      "label": "C Heights 3.3",
+      "x": -105,
+      "y": 8,
+      "z": 105,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "C_34",
+      "label": "C Heights 3.4",
+      "x": -75,
+      "y": 8,
+      "z": 105,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "C_41",
+      "label": "C Heights 4.1",
+      "x": -165,
+      "y": 12,
+      "z": 135,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "C_42",
+      "label": "C Heights 4.2",
+      "x": -135,
+      "y": 12,
+      "z": 135,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "C_43",
+      "label": "C Heights 4.3",
+      "x": -105,
+      "y": 12,
+      "z": 135,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "C_44",
+      "label": "C Heights 4.4",
+      "x": -75,
+      "y": 12,
+      "z": 135,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "C_key",
+      "label": "C Fault 3: stranded sky key",
+      "x": -210,
+      "y": 18,
+      "z": 105,
+      "kind": "landmark",
+      "grants": [
+        "sky_key"
+      ]
+    },
+    {
+      "id": "C_return",
+      "label": "C Exterior return balcony",
+      "x": -220,
+      "y": 18,
+      "z": 30,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "C_sealed",
+      "label": "C Fault 3: sealed cabinet post",
+      "x": -210,
+      "y": 20,
+      "z": 150,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "C_wing",
+      "label": "C Glide lesson reward",
+      "x": -100,
+      "y": 24,
+      "z": 180,
+      "kind": "landmark",
+      "grants": [
+        "glide"
+      ]
+    },
+    {
+      "id": "D_11",
+      "label": "D Service 1.1",
+      "x": 45,
+      "y": 0,
+      "z": 45,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "D_12",
+      "label": "D Service 1.2",
+      "x": 75,
+      "y": 0,
+      "z": 45,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "D_13",
+      "label": "D Service 1.3",
+      "x": 105,
+      "y": 0,
+      "z": 45,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "D_14",
+      "label": "D Service 1.4",
+      "x": 135,
+      "y": 0,
+      "z": 45,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "D_21",
+      "label": "D Service 2.1",
+      "x": 45,
+      "y": 0,
+      "z": 75,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "D_22",
+      "label": "D Service 2.2",
+      "x": 75,
+      "y": 0,
+      "z": 75,
+      "kind": "landmark",
+      "grants": []
+    },
+    {
+      "id": "D_23",
+      "label": "D Service 2.3",
+      "x": 105,
+      "y": 0,
+      "z": 75,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "D_24",
+      "label": "D Service 2.4",
+      "x": 135,
+      "y": 0,
+      "z": 75,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "D_31",
+      "label": "D Service 3.1",
+      "x": 45,
+      "y": 0,
+      "z": 105,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "D_32",
+      "label": "D Service 3.2",
+      "x": 75,
+      "y": 0,
+      "z": 105,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "D_33",
+      "label": "D Service 3.3",
+      "x": 105,
+      "y": 0,
+      "z": 105,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "D_34",
+      "label": "D Service 3.4",
+      "x": 135,
+      "y": 0,
+      "z": 105,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "D_41",
+      "label": "D Service 4.1",
+      "x": 45,
+      "y": 0,
+      "z": 135,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "D_42",
+      "label": "D Service 4.2",
+      "x": 75,
+      "y": 0,
+      "z": 135,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "D_43",
+      "label": "D Service 4.3",
+      "x": 105,
+      "y": 0,
+      "z": 135,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "D_44",
+      "label": "D Service 4.4",
+      "x": 135,
+      "y": 0,
+      "z": 135,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "D_island",
+      "label": "D Fault 4: disconnected island",
+      "x": 205,
+      "y": 12,
+      "z": 150,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "D_pump",
+      "label": "D Fault 5: self-locked pump",
+      "x": 210,
+      "y": 0,
+      "z": 30,
+      "kind": "checkpoint",
+      "grants": [
+        "pump_key"
+      ]
+    },
+    {
+      "id": "D_roof",
+      "label": "D Roof revisit checkpoint",
+      "x": 175,
+      "y": 18,
+      "z": 80,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "D_token",
+      "label": "D Lift power reward",
+      "x": 45,
+      "y": 0,
+      "z": 20,
+      "kind": "landmark",
+      "grants": [
+        "lift_power"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "A_alley_enter",
+      "from": "A_13",
+      "to": "A_alley",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_alley_return",
+      "from": "A_alley",
+      "to": "A_14",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_cross_high",
+      "from": "A_33",
+      "to": "A_44",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": [
+        {
+          "x": -85,
+          "y": 0,
+          "z": -95
+        }
+      ]
+    },
+    {
+      "id": "A_cross_low",
+      "from": "A_11",
+      "to": "A_22",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": [
+        {
+          "x": -145,
+          "y": 0,
+          "z": -155
+        }
+      ]
+    },
+    {
+      "id": "A_east_11",
+      "from": "A_11",
+      "to": "A_12",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_east_12",
+      "from": "A_12",
+      "to": "A_13",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_east_13",
+      "from": "A_13",
+      "to": "A_14",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_east_21",
+      "from": "A_21",
+      "to": "A_22",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_east_22",
+      "from": "A_22",
+      "to": "A_23",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_east_23",
+      "from": "A_23",
+      "to": "A_24",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_east_31",
+      "from": "A_31",
+      "to": "A_32",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_east_32",
+      "from": "A_32",
+      "to": "A_33",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_east_33",
+      "from": "A_33",
+      "to": "A_34",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_east_41",
+      "from": "A_41",
+      "to": "A_42",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_east_42",
+      "from": "A_42",
+      "to": "A_43",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_east_43",
+      "from": "A_43",
+      "to": "A_44",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_missing_exit",
+      "from": "A_41",
+      "to": "A_cistern_typo",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_permit_detour",
+      "from": "A_21",
+      "to": "A_permit",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_roof_gate",
+      "from": "A_11",
+      "to": "A_roof",
+      "bidirectional": true,
+      "kind": "glide",
+      "requires": [
+        "glide"
+      ],
+      "via": []
+    },
+    {
+      "id": "A_south_11",
+      "from": "A_11",
+      "to": "A_21",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_south_12",
+      "from": "A_12",
+      "to": "A_22",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_south_13",
+      "from": "A_13",
+      "to": "A_23",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_south_14",
+      "from": "A_14",
+      "to": "A_24",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_south_21",
+      "from": "A_21",
+      "to": "A_31",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_south_22",
+      "from": "A_22",
+      "to": "A_32",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_south_23",
+      "from": "A_23",
+      "to": "A_33",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_south_24",
+      "from": "A_24",
+      "to": "A_34",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_south_31",
+      "from": "A_31",
+      "to": "A_41",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_south_32",
+      "from": "A_32",
+      "to": "A_42",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_south_33",
+      "from": "A_33",
+      "to": "A_43",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_south_34",
+      "from": "A_34",
+      "to": "A_44",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "A_to_B_pass",
+      "from": "A_14",
+      "to": "B_11",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [
+        "workshop_pass"
+      ],
+      "via": [
+        {
+          "x": -15,
+          "y": 0,
+          "z": -175
+        }
+      ]
+    },
+    {
+      "id": "B_crew_visit",
+      "from": "B_14",
+      "to": "B_crew",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_cross_high",
+      "from": "B_33",
+      "to": "B_44",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": [
+        {
+          "x": 125,
+          "y": 0,
+          "z": -95
+        }
+      ]
+    },
+    {
+      "id": "B_cross_low",
+      "from": "B_11",
+      "to": "B_22",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": [
+        {
+          "x": 65,
+          "y": 0,
+          "z": -155
+        }
+      ]
+    },
+    {
+      "id": "B_east_11",
+      "from": "B_11",
+      "to": "B_12",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_east_12",
+      "from": "B_12",
+      "to": "B_13",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_east_13",
+      "from": "B_13",
+      "to": "B_14",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_east_21",
+      "from": "B_21",
+      "to": "B_22",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_east_22",
+      "from": "B_22",
+      "to": "B_23",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_east_23",
+      "from": "B_23",
+      "to": "B_24",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_east_31",
+      "from": "B_31",
+      "to": "B_32",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_east_32",
+      "from": "B_32",
+      "to": "B_33",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_east_33",
+      "from": "B_33",
+      "to": "B_34",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_east_41",
+      "from": "B_41",
+      "to": "B_42",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_east_42",
+      "from": "B_42",
+      "to": "B_43",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_east_43",
+      "from": "B_43",
+      "to": "B_44",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_garage_gate",
+      "from": "B_44",
+      "to": "B_garage",
+      "bidirectional": true,
+      "kind": "rail",
+      "requires": [
+        "rail_pas"
+      ],
+      "via": []
+    },
+    {
+      "id": "B_pub_enter",
+      "from": "B_24",
+      "to": "B_pub_in",
+      "bidirectional": true,
+      "kind": "door",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_south_11",
+      "from": "B_11",
+      "to": "B_21",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_south_12",
+      "from": "B_12",
+      "to": "B_22",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_south_13",
+      "from": "B_13",
+      "to": "B_23",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_south_14",
+      "from": "B_14",
+      "to": "B_24",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_south_21",
+      "from": "B_21",
+      "to": "B_31",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_south_22",
+      "from": "B_22",
+      "to": "B_32",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_south_23",
+      "from": "B_23",
+      "to": "B_33",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_south_24",
+      "from": "B_24",
+      "to": "B_34",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_south_31",
+      "from": "B_31",
+      "to": "B_41",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_south_32",
+      "from": "B_32",
+      "to": "B_42",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_south_33",
+      "from": "B_33",
+      "to": "B_43",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_south_34",
+      "from": "B_34",
+      "to": "B_44",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "B_stock_return",
+      "from": "B_stock",
+      "to": "B_34",
+      "bidirectional": true,
+      "kind": "door",
+      "requires": [
+        "stock_done"
+      ],
+      "via": []
+    },
+    {
+      "id": "B_stock_task",
+      "from": "B_pub_in",
+      "to": "B_stock",
+      "bidirectional": true,
+      "kind": "jump",
+      "requires": [
+        "stand"
+      ],
+      "via": []
+    },
+    {
+      "id": "B_to_D_rail",
+      "from": "B_41",
+      "to": "D_11",
+      "bidirectional": true,
+      "kind": "rail",
+      "requires": [
+        "rail_pass"
+      ],
+      "via": [
+        {
+          "x": 30,
+          "y": 0,
+          "z": -15
+        }
+      ]
+    },
+    {
+      "id": "C_cross_high",
+      "from": "C_33",
+      "to": "C_44",
+      "bidirectional": true,
+      "kind": "jump",
+      "requires": [
+        "stand"
+      ],
+      "via": [
+        {
+          "x": -85,
+          "y": 10,
+          "z": 115
+        }
+      ]
+    },
+    {
+      "id": "C_cross_low",
+      "from": "C_11",
+      "to": "C_22",
+      "bidirectional": true,
+      "kind": "jump",
+      "requires": [
+        "stand"
+      ],
+      "via": [
+        {
+          "x": -145,
+          "y": 2,
+          "z": 55
+        }
+      ]
+    },
+    {
+      "id": "C_east_11",
+      "from": "C_11",
+      "to": "C_12",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "C_east_12",
+      "from": "C_12",
+      "to": "C_13",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "C_east_13",
+      "from": "C_13",
+      "to": "C_14",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "C_east_21",
+      "from": "C_21",
+      "to": "C_22",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "C_east_22",
+      "from": "C_22",
+      "to": "C_23",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "C_east_23",
+      "from": "C_23",
+      "to": "C_24",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "C_east_31",
+      "from": "C_31",
+      "to": "C_32",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "C_east_32",
+      "from": "C_32",
+      "to": "C_33",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "C_east_33",
+      "from": "C_33",
+      "to": "C_34",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "C_east_41",
+      "from": "C_41",
+      "to": "C_42",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "C_east_42",
+      "from": "C_42",
+      "to": "C_43",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "C_east_43",
+      "from": "C_43",
+      "to": "C_44",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "C_key_drop",
+      "from": "C_31",
+      "to": "C_key",
+      "bidirectional": false,
+      "kind": "jump",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "C_return_glide",
+      "from": "C_wing",
+      "to": "C_return",
+      "bidirectional": false,
+      "kind": "glide",
+      "requires": [
+        "glide"
+      ],
+      "via": [
+        {
+          "x": -185,
+          "y": 26,
+          "z": 155
+        },
+        {
+          "x": -230,
+          "y": 21,
+          "z": 85
+        }
+      ]
+    },
+    {
+      "id": "C_roof_return",
+      "from": "C_return",
+      "to": "A_roof",
+      "bidirectional": false,
+      "kind": "glide",
+      "requires": [
+        "glide"
+      ],
+      "via": [
+        {
+          "x": -240,
+          "y": 20,
+          "z": -70
+        }
+      ]
+    },
+    {
+      "id": "C_sky_gate",
+      "from": "C_41",
+      "to": "C_sealed",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [
+        "sky_key"
+      ],
+      "via": []
+    },
+    {
+      "id": "C_south_11",
+      "from": "C_11",
+      "to": "C_21",
+      "bidirectional": true,
+      "kind": "jump",
+      "requires": [
+        "stand"
+      ],
+      "via": []
+    },
+    {
+      "id": "C_south_12",
+      "from": "C_12",
+      "to": "C_22",
+      "bidirectional": true,
+      "kind": "jump",
+      "requires": [
+        "stand"
+      ],
+      "via": []
+    },
+    {
+      "id": "C_south_13",
+      "from": "C_13",
+      "to": "C_23",
+      "bidirectional": true,
+      "kind": "jump",
+      "requires": [
+        "stand"
+      ],
+      "via": []
+    },
+    {
+      "id": "C_south_14",
+      "from": "C_14",
+      "to": "C_24",
+      "bidirectional": true,
+      "kind": "jump",
+      "requires": [
+        "stand"
+      ],
+      "via": []
+    },
+    {
+      "id": "C_south_21",
+      "from": "C_21",
+      "to": "C_31",
+      "bidirectional": true,
+      "kind": "jump",
+      "requires": [
+        "stand"
+      ],
+      "via": []
+    },
+    {
+      "id": "C_south_22",
+      "from": "C_22",
+      "to": "C_32",
+      "bidirectional": true,
+      "kind": "jump",
+      "requires": [
+        "stand"
+      ],
+      "via": []
+    },
+    {
+      "id": "C_south_23",
+      "from": "C_23",
+      "to": "C_33",
+      "bidirectional": true,
+      "kind": "jump",
+      "requires": [
+        "stand"
+      ],
+      "via": []
+    },
+    {
+      "id": "C_south_24",
+      "from": "C_24",
+      "to": "C_34",
+      "bidirectional": true,
+      "kind": "jump",
+      "requires": [
+        "stand"
+      ],
+      "via": []
+    },
+    {
+      "id": "C_south_31",
+      "from": "C_31",
+      "to": "C_41",
+      "bidirectional": true,
+      "kind": "jump",
+      "requires": [
+        "stand"
+      ],
+      "via": []
+    },
+    {
+      "id": "C_south_32",
+      "from": "C_32",
+      "to": "C_42",
+      "bidirectional": true,
+      "kind": "jump",
+      "requires": [
+        "stand"
+      ],
+      "via": []
+    },
+    {
+      "id": "C_south_33",
+      "from": "C_33",
+      "to": "C_43",
+      "bidirectional": true,
+      "kind": "jump",
+      "requires": [
+        "stand"
+      ],
+      "via": []
+    },
+    {
+      "id": "C_south_34",
+      "from": "C_34",
+      "to": "C_44",
+      "bidirectional": true,
+      "kind": "jump",
+      "requires": [
+        "stand"
+      ],
+      "via": []
+    },
+    {
+      "id": "C_wing_lesson",
+      "from": "C_43",
+      "to": "C_wing",
+      "bidirectional": true,
+      "kind": "jump",
+      "requires": [
+        "stand"
+      ],
+      "via": []
+    },
+    {
+      "id": "D_cross_high",
+      "from": "D_33",
+      "to": "D_44",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": [
+        {
+          "x": 125,
+          "y": 0,
+          "z": 115
+        }
+      ]
+    },
+    {
+      "id": "D_cross_low",
+      "from": "D_11",
+      "to": "D_22",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [],
+      "via": [
+        {
+          "x": 65,
+          "y": 0,
+          "z": 55
+        }
+      ]
+    },
+    {
+      "id": "D_east_11",
+      "from": "D_11",
+      "to": "D_12",
+      "bidirectional": true,
+      "kind": "rail",
+      "requires": [
+        "rail_pass"
+      ],
+      "via": []
+    },
+    {
+      "id": "D_east_12",
+      "from": "D_12",
+      "to": "D_13",
+      "bidirectional": true,
+      "kind": "rail",
+      "requires": [
+        "rail_pass"
+      ],
+      "via": []
+    },
+    {
+      "id": "D_east_13",
+      "from": "D_13",
+      "to": "D_14",
+      "bidirectional": true,
+      "kind": "rail",
+      "requires": [
+        "rail_pass"
+      ],
+      "via": []
+    },
+    {
+      "id": "D_east_21",
+      "from": "D_21",
+      "to": "D_22",
+      "bidirectional": true,
+      "kind": "rail",
+      "requires": [
+        "rail_pass"
+      ],
+      "via": []
+    },
+    {
+      "id": "D_east_22",
+      "from": "D_22",
+      "to": "D_23",
+      "bidirectional": true,
+      "kind": "rail",
+      "requires": [
+        "rail_pass"
+      ],
+      "via": []
+    },
+    {
+      "id": "D_east_23",
+      "from": "D_23",
+      "to": "D_24",
+      "bidirectional": true,
+      "kind": "rail",
+      "requires": [
+        "rail_pass"
+      ],
+      "via": []
+    },
+    {
+      "id": "D_east_31",
+      "from": "D_31",
+      "to": "D_32",
+      "bidirectional": true,
+      "kind": "rail",
+      "requires": [
+        "rail_pass"
+      ],
+      "via": []
+    },
+    {
+      "id": "D_east_32",
+      "from": "D_32",
+      "to": "D_33",
+      "bidirectional": true,
+      "kind": "rail",
+      "requires": [
+        "rail_pass"
+      ],
+      "via": []
+    },
+    {
+      "id": "D_east_33",
+      "from": "D_33",
+      "to": "D_34",
+      "bidirectional": true,
+      "kind": "rail",
+      "requires": [
+        "rail_pass"
+      ],
+      "via": []
+    },
+    {
+      "id": "D_east_41",
+      "from": "D_41",
+      "to": "D_42",
+      "bidirectional": true,
+      "kind": "rail",
+      "requires": [
+        "rail_pass"
+      ],
+      "via": []
+    },
+    {
+      "id": "D_east_42",
+      "from": "D_42",
+      "to": "D_43",
+      "bidirectional": true,
+      "kind": "rail",
+      "requires": [
+        "rail_pass"
+      ],
+      "via": []
+    },
+    {
+      "id": "D_east_43",
+      "from": "D_43",
+      "to": "D_44",
+      "bidirectional": true,
+      "kind": "rail",
+      "requires": [
+        "rail_pass"
+      ],
+      "via": []
+    },
+    {
+      "id": "D_power_detour",
+      "from": "D_11",
+      "to": "D_token",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "D_pump_lock",
+      "from": "D_14",
+      "to": "D_pump",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [
+        "pump_key"
+      ],
+      "via": []
+    },
+    {
+      "id": "D_roof_glide",
+      "from": "D_24",
+      "to": "D_roof",
+      "bidirectional": true,
+      "kind": "glide",
+      "requires": [
+        "glide"
+      ],
+      "via": []
+    },
+    {
+      "id": "D_south_11",
+      "from": "D_11",
+      "to": "D_21",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "D_south_12",
+      "from": "D_12",
+      "to": "D_22",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "D_south_13",
+      "from": "D_13",
+      "to": "D_23",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "D_south_14",
+      "from": "D_14",
+      "to": "D_24",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "D_south_21",
+      "from": "D_21",
+      "to": "D_31",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "D_south_22",
+      "from": "D_22",
+      "to": "D_32",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "D_south_23",
+      "from": "D_23",
+      "to": "D_33",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "D_south_24",
+      "from": "D_24",
+      "to": "D_34",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "D_south_31",
+      "from": "D_31",
+      "to": "D_41",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "D_south_32",
+      "from": "D_32",
+      "to": "D_42",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "D_south_33",
+      "from": "D_33",
+      "to": "D_43",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "D_south_34",
+      "from": "D_34",
+      "to": "D_44",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "D_to_C_lift",
+      "from": "D_41",
+      "to": "C_44",
+      "bidirectional": true,
+      "kind": "door",
+      "requires": [
+        "lift_power"
+      ],
+      "via": []
+    }
+  ]
+}

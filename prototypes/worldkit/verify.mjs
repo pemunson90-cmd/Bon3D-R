@@ -171,6 +171,30 @@ for (const filename of sampleFiles) {
       assert.ok(reached(fixed, 'cp_locked'));
       assert.deepEqual(Array.from(fixed.paths.cp_locked), ['key_drop', 'key_drop', 'right_path', 'key_gate']);
     }
+    if (filename === 'survey-yard.json') {
+      assert.equal(input.nodes.length, 80, 'Expanded survey yard has 80 nodes');
+      assert.equal(input.routes.length, 125, 'Expanded survey yard has 125 authored routes');
+      assert.equal(report.reachable.length, 75);
+      assert.equal(report.issues.filter(item => item.severity === 'error').length, 8);
+      assert.equal(report.issues.filter(item => item.severity === 'warning').length, 2);
+      const unreachable = input.nodes.filter(item => !reached(report, item.id)).map(item => item.id).sort();
+      assert.deepEqual(Array.from(unreachable), ['A_cistern', 'B_garage', 'C_sealed', 'D_island', 'D_pump']);
+      for (const [code, id] of [['UNKNOWN_ENDPOINT', 'A_missing_exit'], ['UNKNOWN_CAPABILITY', 'B_garage_gate'], ['BLOCKED_GATE', 'C_sky_gate'], ['CAPABILITY_LOCK', 'D_pump_lock']]) {
+        assert.ok(report.issues.some(item => item.code === code && item.entityId === id), `${code} must locate ${id}`);
+      }
+      const repaired = copy(input);
+      repaired.routes.find(item => item.id === 'A_missing_exit').to = 'A_cistern';
+      repaired.routes.find(item => item.id === 'B_garage_gate').requires = ['rail_pass'];
+      repaired.routes.find(item => item.id === 'C_key_drop').bidirectional = true;
+      repaired.routes.push(route('D_island_bridge', 'D_44', 'D_island', { bidirectional: true }));
+      repaired.routes.find(item => item.id === 'D_pump_lock').requires = [];
+      const fixed = core.validate(repaired);
+      assert.equal(fixed.complete, true);
+      assert.equal(fixed.valid, true);
+      assert.equal(fixed.reachable.length, 80);
+      assert.equal(fixed.issues.length, 0, 'All five documented repairs restore full graph access');
+      assert.equal(core.canonical(core.parse(core.canonical(repaired))), core.canonical(repaired));
+    }
     const output = core.canonical(input);
     assert.equal(core.canonical(core.parse(output)), output);
     console.log(`  ${filename}: ${report.reachable.length}/${input.nodes.length} nodes reachable; ${report.issues.filter(item => item.severity === 'error').length} errors; ${report.issues.filter(item => item.severity === 'warning').length} warnings`);
@@ -186,10 +210,12 @@ if (process.argv.includes('--artifact')) {
     assert.equal(/@import\b|url\(\s*['"]?https?:/i.test(html), false, 'No remote CSS dependencies');
     assert.match(html, /connect-src 'none'/);
     const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)].map(match => match[1]);
-    assert.equal(scripts.length, 3, 'Core, embedded samples and app must be present');
+    assert.equal(scripts.length, 4, 'Core, authoring, embedded samples and app must be present');
     for (const [index, script] of scripts.entries()) new vm.Script(script, { filename: `Worldkit.html:inline-${index + 1}` });
     const embeddedContext = vm.createContext({});
-    new vm.Script(scripts[1]).runInContext(embeddedContext);
+    for (const script of scripts.slice(0, 3)) new vm.Script(script).runInContext(embeddedContext);
+    assert.ok(embeddedContext.WorldkitCore, 'Packed model API is available');
+    assert.ok(embeddedContext.WorldkitAuthoring, 'Packed template and comparison API is available');
     assert.deepEqual(Array.from(embeddedContext.WorldkitSamples, item => item.file), sampleFiles);
     for (const sample of embeddedContext.WorldkitSamples) {
       assert.equal(core.canonical(sample.layout), core.canonical(JSON.parse(await readFile(path.join(root, 'samples', sample.file), 'utf8'))));

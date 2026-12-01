@@ -1,5 +1,56 @@
 # Worldkit focused validation
 
+## Expansion 0.2.0, 2026-12-01
+
+Final offline artifact: `Worldkit.html`, **118,853 bytes**, SHA256
+`e50b97e64705395077a8ae6b2381ef4f3a56749c4a9e621b8497111b580cf2bb`.
+It contains five samples and four inline scripts. Source baseline for this expansion is local
+commit `ea49be3446bfddb4f4d32bb6621283ccca6d7951` on `codex/bon3d-worldkit-20261201`.
+
+| Actual command | Result | Console record |
+| --- | --- | --- |
+| `node --check prototypes/worldkit/app.js` | Passed, exit 0 | No diagnostic output |
+| `node prototypes/worldkit/build.mjs` | Passed, five embedded samples | Artifact size/hash above |
+| `node prototypes/worldkit/verify.mjs --artifact` | 18/18 passed | `expansion-model-evidence.txt` |
+| `node prototypes/worldkit/verify-authoring.mjs` | 10/10 passed | `expansion-authoring-evidence.txt` |
+| `node prototypes/worldkit/verify-ui.mjs` | 25/25 passed | `expansion-ui-evidence.txt` |
+
+The model checks preserve all original coverage and validate Survey Yard's intended defects, then
+apply its five documented repairs in memory. The original sample remains 80 nodes/125 routes,
+75 reachable, 8 errors and 2 warnings, with 447 admitted search states. The repaired candidate is
+80 nodes/126 routes, 80 reachable and zero graph findings. Canonical roundtrip remains byte-stable.
+
+Authoring checks cover all three built-ins, anchor connection, instance ID/capability isolation,
+rotation/translation of nodes and ordered bends, failed insertion atomicity, capture/import/export,
+external prerequisite preservation, malformed prefab rejection, before/after entity fields,
+order-insensitive comparison and duplicate-ID ambiguity rejection.
+
+Action checks execute actual handlers in the Node DOM stub. In addition to the 16 original paths,
+they cover prefab insertion/undo/redo, collisions, captured gated route reuse, local prefab file
+imports and malformed imports, library persistence, numbered issue filters, missing-endpoint
+location focus, label/pin view-only changes, named pinned comparison, exact exported candidates,
+Locate and redo invalidation after a new edit. These are **not** rendered browser observations.
+
+The evidence worker initially encountered a VM cross-realm array assertion mismatch while adding
+the larger-sample check; the test comparison was corrected to compare host arrays. It then passed.
+No production model fix was attributed to that test-only mismatch. No application test suite,
+game build, browser engine, cloud access or paid service was used.
+
+Scoped coherence: prefab operations update candidate nodes/routes/grants and rendered selection as
+one undoable edit; exported candidates remain schema 1 with no prefab/history metadata. History
+records applied document edits and compares semantic fields; camera/selection/export operations do
+not alter it. Issue list numbers match map pins and filters, missing endpoints use known geometry,
+and selected issues frame coordinates. Synthetic sample districts and faults add no game lore.
+Physical path acceptance, visual legibility, real pointer/touch behavior and native download
+delivery remain unobserved under the prior browser denial.
+
+The pre-expansion source/build was preserved first as milestone 3, the integrated expansion as
+milestone 4, and final source/docs/evidence as milestone 5. Independent ZIP CRC, path and SHA256
+verification is recorded in `expansion-checkpoint-evidence.txt`. Historical evidence below applies
+only to version 0.1.0.
+
+## Preserved 0.1.0 evidence
+
 This instrument authors candidate route graphs. It does not load into the game or establish that
 terrain, jumps, checkpoint landings, collision, camera clearance or encounters are playable.
 
