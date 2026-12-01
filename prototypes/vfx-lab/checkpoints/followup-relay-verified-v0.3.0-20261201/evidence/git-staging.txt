@@ -1,0 +1,6 @@
+Branch: codex/bon3d-vfx-lab-20261201
+Base HEAD: f3363cf62a7ff0a664c85c548f4fd48ac723d7b9
+Command: git add --pathspec-from-file=prototypes/vfx-lab/staging-paths.txt
+Exit: 1
+Result: fatal: Unable to create 'C:/Users/Archi/Documents/Codex Homebase C/Bon3D-R-astra-world-20261201/.git/worktrees/Bon3D-R-astra-vfx-lab-20261201/index.lock': Permission denied
+No permission change, retry, commit or push. Exact staging paths remain in prototypes/vfx-lab/staging-paths.txt.

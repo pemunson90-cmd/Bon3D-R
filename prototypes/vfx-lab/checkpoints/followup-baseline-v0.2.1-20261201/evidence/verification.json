@@ -1,0 +1,119 @@
+{
+  "artifact": "Bon3D-VFX-Lab.html",
+  "bytes": 50158,
+  "sha256": "c33c60d3a97de5e66e22ac2541ede77ebfd0ac9771bb3e477f6e9d96cebd3bb5",
+  "method": "Node VM with synthetic events and recorded Canvas 2D commands",
+  "limitations": "No browser layout, real input hardware, pixels, audio, or play feel observed.",
+  "passed": 5,
+  "total": 5,
+  "results": [
+    {
+      "name": "Packed artifact is self-contained",
+      "pass": true,
+      "details": {
+        "bytes": 50158,
+        "inlineScripts": 3
+      }
+    },
+    {
+      "name": "Poke window, recovery, guard, and eligibility drive distinct outcomes",
+      "pass": true,
+      "details": {
+        "activeSeconds": 0.28,
+        "cooldownSeconds": 0.5,
+        "outcomes": [
+          "miss",
+          "blocked",
+          "poke"
+        ],
+        "ineligibleInteractions": [
+          "lever",
+          "reward"
+        ]
+      }
+    },
+    {
+      "name": "The five-station walking route gives the same outcome in all presentations",
+      "pass": true,
+      "details": {
+        "elapsed": 10.441612787166427,
+        "outcomes": [
+          "bonk",
+          "poke",
+          "ready",
+          "interact",
+          "danger",
+          "hurt",
+          "safe",
+          "reward"
+        ],
+        "variants": [
+          {
+            "style": "marrow",
+            "reduced": false,
+            "drawCalls": 496988
+          },
+          {
+            "style": "marrow",
+            "reduced": true,
+            "drawCalls": 459085
+          },
+          {
+            "style": "spectral",
+            "reduced": false,
+            "drawCalls": 472108
+          },
+          {
+            "style": "spectral",
+            "reduced": true,
+            "drawCalls": 448453
+          },
+          {
+            "style": "woodcut",
+            "reduced": false,
+            "drawCalls": 795388
+          },
+          {
+            "style": "woodcut",
+            "reduced": true,
+            "drawCalls": 466549
+          }
+        ]
+      }
+    },
+    {
+      "name": "Canvas effects stay distinct, keep finite geometry, and keep reduced-motion labels",
+      "pass": true,
+      "details": {
+        "kinds": [
+          "bonk",
+          "thrust",
+          "poke",
+          "miss",
+          "blocked",
+          "ready",
+          "interact",
+          "danger",
+          "dangerActive",
+          "hurt",
+          "safe",
+          "reward"
+        ],
+        "styleCount": 3,
+        "reducedLabelProbeSeconds": 1.39
+      }
+    },
+    {
+      "name": "Packed UI connects keyboard, touch pointers, pause, and cue controls",
+      "pass": true,
+      "details": {
+        "canvasCount": 4,
+        "pointerEndings": [
+          "pointerup",
+          "pointercancel",
+          "lostpointercapture"
+        ]
+      }
+    }
+  ]
+}

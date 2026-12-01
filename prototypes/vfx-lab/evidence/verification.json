@@ -1,0 +1,223 @@
+{
+  "artifact": "Bon3D-VFX-Lab.html",
+  "bytes": 77588,
+  "sha256": "87929dac80516b86db047f2d8e8e78dbf632b6496d8f00b45c35f5f64daee8ef",
+  "method": "Node VM with synthetic events and recorded Canvas 2D commands",
+  "limitations": "No browser layout, real input hardware, pixels, audio, or play feel observed.",
+  "passed": 9,
+  "total": 9,
+  "results": [
+    {
+      "name": "Packed artifact is self-contained",
+      "pass": true,
+      "details": {
+        "bytes": 77588,
+        "inlineScripts": 3
+      }
+    },
+    {
+      "name": "Poke window, recovery, guard, and eligibility drive distinct outcomes",
+      "pass": true,
+      "details": {
+        "activeSeconds": 0.28,
+        "cooldownSeconds": 0.5,
+        "outcomes": [
+          "miss",
+          "blocked",
+          "poke"
+        ],
+        "ineligibleInteractions": [
+          "lever",
+          "reward"
+        ]
+      }
+    },
+    {
+      "name": "The five-station walking route gives the same outcome in all presentations",
+      "pass": true,
+      "details": {
+        "elapsed": 10.441612787166427,
+        "outcomes": [
+          "bonk",
+          "poke",
+          "ready",
+          "interact",
+          "danger",
+          "hurt",
+          "safe",
+          "reward"
+        ],
+        "variants": [
+          {
+            "style": "marrow",
+            "reduced": false,
+            "drawCalls": 496988
+          },
+          {
+            "style": "marrow",
+            "reduced": true,
+            "drawCalls": 459085
+          },
+          {
+            "style": "spectral",
+            "reduced": false,
+            "drawCalls": 472108
+          },
+          {
+            "style": "spectral",
+            "reduced": true,
+            "drawCalls": 448453
+          },
+          {
+            "style": "woodcut",
+            "reduced": false,
+            "drawCalls": 795388
+          },
+          {
+            "style": "woodcut",
+            "reduced": true,
+            "drawCalls": 466549
+          }
+        ]
+      }
+    },
+    {
+      "name": "The ten-station relay walks from Foundry to annex and completes in every presentation",
+      "pass": true,
+      "details": {
+        "elapsed": 21.23919756387322,
+        "outcomes": [
+          "bonk",
+          "poke",
+          "ready",
+          "interact",
+          "danger",
+          "hurt",
+          "safe",
+          "reward",
+          "lateDodge",
+          "nearMiss",
+          "safe",
+          "poke",
+          "reward",
+          "reward"
+        ],
+        "mistakes": 1,
+        "stations": 10,
+        "variants": [
+          {
+            "style": "marrow",
+            "reduced": false,
+            "drawCalls": 833614
+          },
+          {
+            "style": "marrow",
+            "reduced": true,
+            "drawCalls": 797518
+          },
+          {
+            "style": "spectral",
+            "reduced": false,
+            "drawCalls": 808687
+          },
+          {
+            "style": "spectral",
+            "reduced": true,
+            "drawCalls": 788410
+          },
+          {
+            "style": "woodcut",
+            "reduced": false,
+            "drawCalls": 1167574
+          },
+          {
+            "style": "woodcut",
+            "reduced": true,
+            "drawCalls": 866753
+          }
+        ]
+      }
+    },
+    {
+      "name": "Annex trials distinguish early, late, near, too far, and caught outcomes",
+      "pass": true,
+      "details": {
+        "lateExitLeadSeconds": [
+          0.35,
+          0.25
+        ],
+        "nearDistances": [
+          93,
+          67,
+          73
+        ],
+        "sweptCatch": true,
+        "mixerLateAttemptSecondsLeft": 0.275,
+        "mixerRetry": true
+      }
+    },
+    {
+      "name": "Canvas effects stay distinct, keep finite geometry, and keep reduced-motion labels",
+      "pass": true,
+      "details": {
+        "kinds": [
+          "bonk",
+          "thrust",
+          "poke",
+          "miss",
+          "blocked",
+          "ready",
+          "interact",
+          "danger",
+          "dangerActive",
+          "hurt",
+          "safe",
+          "reward"
+        ],
+        "styleCount": 3,
+        "reducedLabelProbeSeconds": 1.39
+      }
+    },
+    {
+      "name": "Simultaneous cues share a replay while reduced-motion labels hold in separate lanes",
+      "pass": true,
+      "details": {
+        "labels": [
+          "DANGER CLEAR",
+          "POKE HIT",
+          "+1 SYNC SEAL"
+        ],
+        "reducedProbeSeconds": 3.19,
+        "distinctStyles": 3
+      }
+    },
+    {
+      "name": "Packed UI connects keyboard, touch pointers, pause, and cue controls",
+      "pass": true,
+      "details": {
+        "canvasCount": 4,
+        "pointerEndings": [
+          "pointerup",
+          "pointercancel",
+          "lostpointercapture"
+        ]
+      }
+    },
+    {
+      "name": "Packed annex controls arm from touch, clear canceled movement, and replay the live mixer group",
+      "pass": true,
+      "details": {
+        "replayLabels": [
+          "DANGER CLEAR",
+          "POKE HIT",
+          "+1 SYNC SEAL"
+        ],
+        "scrubSeconds": 3.19,
+        "canceledPointerEndings": [
+          "pointercancel",
+          "lostpointercapture"
+        ]
+      }
+    }
+  ]
+}

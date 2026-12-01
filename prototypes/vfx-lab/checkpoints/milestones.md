@@ -1,0 +1,12 @@
+# Incremental source and continuation trail
+
+1. M1: first working offline artifact built early, before detailed effect rendering. `Bon3D-VFX-Lab-m1.html` contains the first core, renderer, app and CSS inlined. Build 25,072 bytes, SHA256 `ae3e24b1b030a729a12f525058743d06f41a7142167d402a669a9c3c251d7ea1`. Continue with distinct style grammars and outcome refinement.
+2. M2: refined Poke and interaction source saved as `core-m2.js`; renderer source and its own notes saved as `renderer-m2.js` and `renderer-m2.md`; app saved as `app-m2.js`; full integrated artifact saved as `Bon3D-VFX-Lab-m2.html`. The renderer snapshot predates the final STEP OUT TO RESET label fix. Continue with bounded synthetic verification and handoff.
+3. M3: full integrated candidate passed the five authorized check groups on its first execution. That source boundary is preserved in `source-m3.zip`. Continue with handoff and final wording inspection.
+4. M4: unavailable interaction text corrected to "not ready" so nearby used objects are not described as out of reach. Built `vfx-lab.0.2.1`; the same bounded groups passed with the added used-lever assertion. Final source is preserved in `source-m4-final.zip`; final artifact identity and evidence are recorded in ../CHECKPOINT.md and ../QA.md. Git staging denied at index.lock; exact paths retained. Continue with actual owner observation only when browser access is available. No background work is running.
+
+All snapshots remain under this lab. No history was removed or overwritten with another milestone. No new lore, deployment or production files were created.
+
+5. Follow-up baseline: preserved v0.2.1 source, docs, evidence and the exact working HTML in `followup-baseline-v0.2.1-20261201` before editing. Existing hash confirmed. Continue by expanding feedback scope only.
+6. Follow-up relay M1: built v0.3.0 with the preserved classic modes plus a two-bay ten-step route and direct annex practice. Distinct late/near art, exact timing/clearance outcomes, grouped simultaneous replay and extended static holds integrated. Source/build preserved in `followup-relay-m1-20261201`. Next action at that boundary: run the expanded bounded verifier.
+7. Verified relay: the first expanded execution passed 9/9 groups against the 77,588-byte packed artifact, SHA256 `87929dac80516b86db047f2d8e8e78dbf632b6496d8f00b45c35f5f64daee8ef`. Full source/docs/artifact/evidence snapshot in `followup-relay-verified-v0.3.0-20261201`. Continue with owner observation when browser access is available. No background work remains.

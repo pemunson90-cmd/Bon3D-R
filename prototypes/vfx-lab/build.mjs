@@ -1,0 +1,14 @@
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { join, dirname } from 'node:path';
+import { createHash } from 'node:crypto';
+const dir=dirname(fileURLToPath(import.meta.url));
+let html=readFileSync(join(dir,'index.template.html'),'utf8');
+for(const [marker,file] of [['STYLES','style.css'],['CORE','core.js'],['RENDERER','renderer.js'],['APP','app.js']])html=html.replace(`/* ${marker} */`,()=>readFileSync(join(dir,file),'utf8'));
+if(/(?:https?:\/\/|<script[^>]+src=|<link[^>]+href=|@import|\bfetch\s*\()/.test(html))throw new Error('Offline artifact contains an external reference');
+if(/\/\* (?:STYLES|CORE|RENDERER|APP) \*\//.test(html))throw new Error('Unfilled build placeholder');
+const dest=join(dir,'Bon3D-VFX-Lab.html');writeFileSync(dest,html);
+const hash=createHash('sha256').update(html).digest('hex');
+mkdirSync(join(dir,'evidence'),{recursive:true});
+writeFileSync(join(dir,'evidence','build.json'),JSON.stringify({artifact:'Bon3D-VFX-Lab.html',bytes:Buffer.byteLength(html),sha256:hash,builtAt:new Date().toISOString(),offline:true},null,2)+'\n');
+console.log(`Built Bon3D-VFX-Lab.html: ${Buffer.byteLength(html)} bytes, SHA256 ${hash}`);
