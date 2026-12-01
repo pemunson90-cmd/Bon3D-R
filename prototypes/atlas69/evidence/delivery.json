@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-01T22:05:29.6314900Z",
+  "branch": "codex/bon3d-atlas69-20261201",
+  "head": "07f9a863bb56c8155aa5f7c257e669888c6e9634",
+  "git": "staging denied: index.lock Permission denied",
+  "committed": false,
+  "pushed": false,
+  "deployed": false,
+  "trackedBaselineUnchanged": true,
+  "stagingPaths": [
+    "prototypes/atlas69/",
+    "docs/HANDOFF_ATLAS69.md"
+  ],
+  "archiveEntriesVerified": 33,
+  "artifacts": [
+    {
+      "path": "prototypes/atlas69/Atlas69.html",
+      "bytes": 908789,
+      "sha256": "cc730e2e29ab4d0332fef51f2de268ecb63410798c214a2168b2abceb0c80799"
+    },
+    {
+      "path": "prototypes/atlas69/checkpoints/Atlas69-milestone1.html",
+      "bytes": 905744,
+      "sha256": "ddca61dbb1f6abd4d96f73d95a71540b4824a832d585269e8853a074888ffd3a"
+    },
+    {
+      "path": "prototypes/atlas69/checkpoints/atlas69-source-candidate1-20261201.zip",
+      "bytes": 842080,
+      "sha256": "8e451e57660ccb64c73636dc55adb30e7ef2c2c9e0a09c5c382efb58d83183b6"
+    }
+  ],
+  "browserObserved": false
+}

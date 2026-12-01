@@ -1,0 +1,153 @@
+{
+  "generatedAt": "2026-12-01T22:02:26.636Z",
+  "method": "Fixed-step simulation through ordinary movement, jump, form, ability, interact and recovery inputs. No teleport, flags or pickup injection.",
+  "caveats": [
+    "No browser rendering, real-time human input, audio, device or subjective-feel evidence.",
+    "Optional pepper and comet routes are not part of this bounded completion check."
+  ],
+  "routes": [
+    {
+      "id": "appetit",
+      "pass": true,
+      "seconds": 24.57,
+      "steps": 1474,
+      "complete": true,
+      "physicalReturn": true,
+      "requiredPickups": [
+        "butter",
+        "crumb",
+        "stock"
+      ],
+      "mechanicUses": 4,
+      "recoveryRetainedItems": true,
+      "resetWasFresh": true,
+      "hashes": {
+        "../src/sim.js": "18b8630fd664e96fa58e34baa0f97b2c42982bcdf47d9d728bb14e37e10dfed4",
+        "../src/worlds/appetit.js": "16cdf52a37545b6a3f664cfa837908cf08bb03d4a3bed2f62b23d8e1f14ee21f"
+      },
+      "notes": [
+        {
+          "label": "Butter collected",
+          "seconds": 2.28,
+          "x": 0,
+          "y": 0.12,
+          "z": 2.08,
+          "ground": "butter-lane",
+          "deaths": 0
+        },
+        {
+          "label": "Torso dough bounce reached toast",
+          "seconds": 8.17,
+          "x": -9,
+          "y": 2.6,
+          "z": -3.24,
+          "ground": "toast-shelf",
+          "deaths": 0
+        },
+        {
+          "label": "Active steam reached stock pan",
+          "seconds": 16.83,
+          "x": 9,
+          "y": 4,
+          "z": -5.44,
+          "ground": "stock-pan",
+          "deaths": 0
+        },
+        {
+          "label": "Ingredients plated",
+          "seconds": 23.13,
+          "x": 0.11,
+          "y": 0.04,
+          "z": 15.09,
+          "ground": "mise-en-place",
+          "deaths": 0
+        },
+        {
+          "label": "Physical kitchen return",
+          "seconds": 24.5,
+          "x": -3.35,
+          "y": 0.04,
+          "z": 14.04,
+          "ground": "mise-en-place",
+          "deaths": 0
+        }
+      ]
+    },
+    {
+      "id": "beyond",
+      "pass": true,
+      "seconds": 39.48,
+      "steps": 2369,
+      "complete": true,
+      "physicalReturn": true,
+      "requiredPickups": [
+        "chart-rise",
+        "chart-drift",
+        "chart-return"
+      ],
+      "mechanicUses": 6,
+      "recoveryRetainedItems": true,
+      "resetWasFresh": true,
+      "hashes": {
+        "../src/sim.js": "18b8630fd664e96fa58e34baa0f97b2c42982bcdf47d9d728bb14e37e10dfed4",
+        "../src/worlds/beyond.js": "b824a6c6baf7a2e6741abb22329bc02fc89bdb61d6b351a32906df4ba79c0319"
+      },
+      "notes": [
+        {
+          "label": "First gravity crossing and refill",
+          "seconds": 6.93,
+          "x": 0,
+          "y": 2,
+          "z": 0.15,
+          "ground": "first-observation",
+          "deaths": 0
+        },
+        {
+          "label": "Second gravity crossing and refill",
+          "seconds": 14,
+          "x": 11.89,
+          "y": 4,
+          "z": -8.89,
+          "ground": "second-observation",
+          "deaths": 0
+        },
+        {
+          "label": "Third gravity crossing and refill",
+          "seconds": 21.12,
+          "x": -0.85,
+          "y": 6,
+          "z": -16.4,
+          "ground": "final-observatory",
+          "deaths": 0
+        },
+        {
+          "label": "Return gallery materialized",
+          "seconds": 22.53,
+          "x": -3.4,
+          "y": 6,
+          "z": -19.28,
+          "ground": "final-observatory",
+          "deaths": 0
+        },
+        {
+          "label": "Boundary desk cleared",
+          "seconds": 24.18,
+          "x": 1.65,
+          "y": 6,
+          "z": -19.4,
+          "ground": "final-observatory",
+          "deaths": 0
+        },
+        {
+          "label": "Unpowered physical return gallery",
+          "seconds": 39.42,
+          "x": -3.74,
+          "y": 1,
+          "z": 15.15,
+          "ground": "home-gallery-d",
+          "deaths": 0
+        }
+      ]
+    }
+  ]
+}

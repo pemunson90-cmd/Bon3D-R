@@ -1,0 +1,19 @@
+{
+  "generatedAt": "2026-12-01T22:02:26.639Z",
+  "passed": true,
+  "checks": [
+    "Keyboard movement, edge-triggered jump, and native button Space activation",
+    "Independent touch move/jump pointers, cancellation, held brake, blur release",
+    "Controller stick dead zone, button edges, D-pad, X recovery, disconnect release",
+    "Camera drag deltas consumed once",
+    "Denied gamepad API leaves keyboard input usable"
+  ],
+  "method": "Node synthetic input events against production prototype adapter",
+  "notObserved": [
+    "DOM layout",
+    "GPU rendering",
+    "physical controller",
+    "real touch screen",
+    "audio"
+  ]
+}

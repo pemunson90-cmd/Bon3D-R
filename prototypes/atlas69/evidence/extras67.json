@@ -1,0 +1,63 @@
+{
+  "recordedAt": "2026-12-01T22:00:41.680Z",
+  "evidenceKind": "Ordinary input simulation only; no browser, render or device observation",
+  "results": [
+    {
+      "question": "optional authenticity stamp",
+      "passed": true,
+      "pickup": "counterfeit-stamp",
+      "simSeconds": 6.92,
+      "landing": {
+        "x": -8.069,
+        "y": 1.5,
+        "z": -4,
+        "ground": "counterfeit-pedestal"
+      },
+      "deaths": 0
+    },
+    {
+      "question": "optional union card",
+      "passed": true,
+      "pickup": "union-card",
+      "simSeconds": 1.4,
+      "landing": {
+        "x": 4.522,
+        "y": 1.1,
+        "z": 14.001,
+        "ground": "union-plinth"
+      },
+      "deaths": 0
+    },
+    {
+      "question": "idle sand recovery",
+      "passed": true,
+      "idleSecondsUntilRecovery": 2.62,
+      "recoveredAt": {
+        "x": 0,
+        "y": 0.03,
+        "z": 14,
+        "ground": ""
+      },
+      "pickupRetained": true,
+      "recoveryReason": "The burial queue swallowed your ankles."
+    },
+    {
+      "question": "clamp resists conveyor",
+      "passed": true,
+      "identicalNorthInputSeconds": 0.75,
+      "unclamped": {
+        "x": 1.6,
+        "y": 0,
+        "z": 6.963,
+        "ground": "crossfeed-belt"
+      },
+      "clamped": {
+        "x": 0,
+        "y": 0,
+        "z": 8.337,
+        "ground": "crossfeed-belt"
+      },
+      "lateralDriftPrevented": 1.6
+    }
+  ]
+}

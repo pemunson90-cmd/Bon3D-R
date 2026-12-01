@@ -1,0 +1,83 @@
+// A reversible atlas #9 vignette. It establishes no afterlife cosmology.
+// Normal jump height is about 1.68m. Each required island rises 2m, making
+// low gravity useful independently of horizontal range. Each rest island is
+// at least 9m wide and a checkpoint, with a clear normal-gravity refill cue.
+export default {
+  id: 'beyond', number: 9, title: 'The Great Beyond',
+  subtitle: 'Department of Upward Mobility',
+  description: 'An observatory at the border of life and death. Gravity is a temporary permit; the queue is eternal.',
+  rule: 'Toggle low gravity for long, high jumps. Land, restore normal gravity, and recharge before the next crossing.',
+  goal: 'Collect three star charts, file them at the observatory, and open a solid route home.',
+  abilityName: 'Gravity permit',
+  abilityHint: 'Q toggles low gravity. Six seconds of airborne charge; turn it off on a safe island to refill.',
+  mechanic: 'gravity',
+  palette: { sky: '#111b38', fog: '#33436e', ground: '#93a7c9', accent: '#ffe69a', secondary: '#a3f3ef', danger: '#dc8cba' },
+  spawn: { x: 0, y: 0, z: 14 },
+  bounds: { minX: -21, maxX: 27, minZ: -28, maxZ: 23 }, voidY: -15,
+  surfaces: [
+    { id: 'arrival-dais', x: 0, y: 0, z: 14, w: 12, d: 9, h: 2, kind: 'stone', checkpoint: true, color: '#8b9dbd' },
+    { id: 'first-observation', x: 0, y: 2, z: 0, w: 10, d: 9, h: 1.4, kind: 'stone', checkpoint: true, color: '#b1c3d8' },
+    { id: 'second-observation', x: 12, y: 4, z: -9, w: 9, d: 9, h: 1.6, kind: 'stone', checkpoint: true, color: '#819fba' },
+    { id: 'final-observatory', x: -1, y: 6, z: -18, w: 10, d: 8, h: 1.7, kind: 'stone', checkpoint: true, color: '#c0bfd6' },
+    { id: 'comet-perch', x: 22, y: 5.5, z: 2, w: 5, d: 5, h: 1.2, kind: 'cloud', color: '#abcbd6' },
+    // Filing the charts materializes a visible descending return gallery.
+    // Broad, shallow drops require no charge and cannot strand a spent permit.
+    { id: 'home-gallery-a', x: -10, y: 6, z: -18, w: 9, d: 6, h: 0.55, kind: 'cloud', color: '#e8d9a9', requires: 'home-gallery' },
+    { id: 'home-gallery-b', x: -13, y: 4.5, z: -8, w: 6, d: 15, h: 0.55, kind: 'cloud', color: '#e8d9a9', requires: 'home-gallery' },
+    { id: 'home-gallery-c', x: -13, y: 2.5, z: 5, w: 6, d: 11, h: 0.55, kind: 'cloud', color: '#e8d9a9', requires: 'home-gallery' },
+    { id: 'home-gallery-d', x: -8.5, y: 1, z: 13, w: 10, d: 6, h: 0.55, kind: 'cloud', color: '#e8d9a9', requires: 'home-gallery' },
+  ],
+  pickups: [
+    { id: 'chart-rise', x: 0, y: 2.9, z: 0, label: 'Chart I: permission to rise' },
+    { id: 'chart-drift', x: 12, y: 4.9, z: -9, label: 'Chart II: permission to drift' },
+    { id: 'chart-return', x: -1, y: 6.9, z: -16.4, label: 'Chart III: permission to return' },
+    { id: 'comet-stamp', x: 22, y: 6.4, z: 2, label: 'Optional: comet postage', optional: true },
+  ],
+  interactables: [
+    { id: 'beyond-return', x: -3.7, y: 0, z: 15.3, kind: 'return', label: 'Return to atlas', hint: 'No death certificate required.', lines: ['The boundary clerk files your visit as a clerical error.'] },
+    { id: 'clerk-aster', x: 3.6, y: 0, z: 15.2, kind: 'npc', label: 'Clerk Aster', hint: 'Ask how gravity permits work.',
+      lines: ['Clerk Aster: Three star charts, three observation islands. Your permit lightens gravity for six seconds in the air.', 'Clerk Aster: Q on, jump, steer. On each landing, Q off and let the meter refill. Paperwork is heaviest when rushed.', 'Clerk Aster: You are not dead enough for permanent residence. Try again after your appeal.'],
+      doneLines: ['Clerk Aster: A return journey approved in the same lifetime. We shall have to investigate.'] },
+    { id: 'file-charts', x: -3.5, y: 6, z: -19.4, kind: 'switch', flag: 'home-gallery', requires: ['chart-rise', 'chart-drift', 'chart-return'], label: 'File the star charts', hint: 'Three charts authorize the golden return gallery.',
+      lines: ['The observatory stamps the charts. A golden gallery unfolds down the west side: a solid route back to arrivals.'] },
+    { id: 'observatory-goal', x: 1.8, y: 6, z: -19.4, kind: 'goal', requires: ['home-gallery'], label: 'Clear the boundary desk', hint: 'File the three charts at the neighboring desk first.',
+      lines: ['Clerk Aster: Your transit has been approved. Please do not make a habit of being between worlds.'],
+      doneLines: ['Transit complete. Follow the golden gallery down to the arrival portal, or keep exploring.'] },
+  ],
+  props: [
+    // All scenery remains beyond standing paths. No ceiling hides an ascent.
+    { type: 'cone', x: 0, y: -2.4, z: 14, r: 4.4, h: 4.8, color: '#475875' },
+    { type: 'cone', x: 0, y: -0.4, z: 0, r: 3.7, h: 4, color: '#61728f' },
+    { type: 'cone', x: 12, y: 1.7, z: -9, r: 3.5, h: 4.2, color: '#4c617e' },
+    { type: 'cone', x: -1, y: 3.2, z: -18, r: 4.3, h: 4.8, color: '#726c92' },
+    { type: 'cylinder', x: -1, y: 8.5, z: -24.4, r: 2.4, h: 6.5, color: '#485e81' },
+    { type: 'sphere', x: -1, y: 12.2, z: -24.4, r: 2.7, color: '#91b3c9' },
+    { type: 'torus', x: -1, y: 12.2, z: -24.4, r: 3.9, w: 0.18, color: '#e4cc8e' },
+    { type: 'torus', x: -1, y: 12.2, z: -24.4, r: 4.7, w: 0.12, color: '#9ee2df', ry: 0.8 },
+    { type: 'cylinder', x: 16.7, y: 6, z: -12.5, r: 0.4, h: 5, color: '#dfc79c' },
+    { type: 'sphere', x: 16.7, y: 8.7, z: -12.5, r: 1.0, color: '#e7ddad' },
+    { type: 'box', x: -4.8, y: 3.6, z: -3, w: 0.4, h: 3.2, d: 0.4, color: '#a3f3ef' },
+    { type: 'sphere', x: -4.8, y: 5.4, z: -3, r: 0.55, color: '#ffe69a' },
+    { type: 'sphere', x: 23, y: 11.5, z: -19, r: 2.2, color: '#cb9cbc' },
+    { type: 'torus', x: 23, y: 11.5, z: -19, r: 3.5, w: 0.15, color: '#c8d4e1', ry: 0.6 },
+    { type: 'cylinder', x: 4.5, y: 1.1, z: 18.2, r: 0.55, h: 2.2, color: '#b3a6c8' },
+    { type: 'sphere', x: 4.5, y: 2.4, z: 18.2, r: 0.7, color: '#a3f3ef' },
+  ],
+  labels: [
+    { x: 0, y: 3.8, z: 17.8, text: 'DEPARTMENT OF UPWARD MOBILITY' },
+    { x: 0, y: 1.8, z: 9.6, text: 'Q: LOW GRAVITY. THEN JUMP.' },
+    { x: 0, y: 4.3, z: 2.8, text: 'LAND. Q OFF. REFILL.' },
+    { x: 12, y: 6.3, z: -6.1, text: 'NEXT: NORTHWEST OBSERVATORY' },
+    { x: -1, y: 9.1, z: -21.4, text: 'FILE CHARTS, OPEN RETURN GALLERY' },
+    { x: 22, y: 7.9, z: 2, text: 'OPTIONAL COMET POSTAGE' },
+  ],
+  route: [
+    'At arrivals, use standing form. Approach the north edge, toggle Q for low gravity, and jump north to the first island 2m above you. Collect Chart I.',
+    'Switch Q off while grounded and refill the six-second meter. The first observation island is a checkpoint.',
+    'Approach its northeast corner. Toggle low gravity and jump diagonally northeast to the second island at (12, -9), another 2m higher. Collect Chart II, then turn gravity normal and refill.',
+    'Optional: from the second island, make a low-gravity jump southeast to the comet perch. Return to the second island before the main crossing.',
+    'From the second island northwest corner, use low gravity to reach the final observatory at (-1, -18). Collect Chart III. Land and restore normal gravity.',
+    'Interact with the west filing desk, which requires all three charts. The golden return gallery appears. Interact with the adjacent boundary desk to complete the vignette.',
+    'Walk west onto the golden gallery, descend south along its wide ledges, and return east to arrivals. Its descending steps need no low-gravity charge. The arrival portal returns to the comparison picker.',
+  ],
+};

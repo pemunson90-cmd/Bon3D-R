@@ -1,0 +1,51 @@
+{
+  "recordedAt": "2026-12-01T22:02:26.707Z",
+  "results": [
+    {
+      "world": "denile",
+      "passed": true,
+      "simSeconds": 15.83,
+      "collected": [
+        "archive-stamp",
+        "burial-stamp",
+        "silt-stamp"
+      ],
+      "flags": [
+        "tomb-aligned"
+      ],
+      "mechanicUses": 1,
+      "recoveryCount": 1,
+      "completionAndRecoveryAndResetAndReturn": true,
+      "firstAndRepeatGoalDialogue": true,
+      "sourceHashes": {
+        "../src/sim.js": "18b8630fd664e96fa58e34baa0f97b2c42982bcdf47d9d728bb14e37e10dfed4",
+        "../src/worlds/denile.js": "4b0c49f0a6d09f23487c24bfc1bca7673dc5bdb653a000a219c927a595636095"
+      },
+      "evidenceKind": "Node simulation with ordinary input, no browser or rendered observation"
+    },
+    {
+      "world": "industrial",
+      "passed": true,
+      "simSeconds": 18.98,
+      "collected": [
+        "east-relay",
+        "factory-spine",
+        "west-relay"
+      ],
+      "flags": [
+        "assembly-raised",
+        "coil-east",
+        "coil-west"
+      ],
+      "mechanicUses": 2,
+      "recoveryCount": 1,
+      "completionAndRecoveryAndResetAndReturn": true,
+      "firstAndRepeatGoalDialogue": true,
+      "sourceHashes": {
+        "../src/sim.js": "18b8630fd664e96fa58e34baa0f97b2c42982bcdf47d9d728bb14e37e10dfed4",
+        "../src/worlds/industrial.js": "44fa4f97ec295af7fbbd4ebcec318c100c3aa17d1d60b1e6e38bc69a2184b995"
+      },
+      "evidenceKind": "Node simulation with ordinary input, no browser or rendered observation"
+    }
+  ]
+}

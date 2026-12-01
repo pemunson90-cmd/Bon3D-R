@@ -1,0 +1,25 @@
+# Atlas 6 to 9 prototype module contract
+
+Local independent candidate. No canon decisions. Only this subtree and unique docs/HANDOFF_ATLAS69.md may change. Do not edit existing runtime, preview, package, or global docs. No em dashes in authored files. No browser access; the gate is denied. Root owns integration, simulation, UI, packaging and evidence.
+
+## World module
+
+Export a plain object as default from src/worlds/<id>.js. No imports or DOM. Keys:
+
+- id, number (6 to 9), title, subtitle, description, rule, goal, abilityName, abilityHint, mechanic ('sand', 'magnet', 'heat', 'gravity').
+- palette: { sky, fog, ground, accent, secondary, danger }, CSS hex strings.
+- spawn: {x,y,z}; y is feet. bounds: {minX,maxX,minZ,maxZ}; voidY (usually -12).
+- surfaces: [{id,x,y,z,w,d,h,kind,color?,vx?,vz?,bounce?,requires?}]. x,z center, y TOP. h defaults 1. All are solid axis-aligned boxes, w,d full extents. kind: stone, sand, belt, metal, butter, dough, steam, cloud. requires is one flag string; hidden until flag set. Sand is solid but sink risk. Belt has surface velocity vx/vz. Metal supports magnetic anchoring. Butter has poor friction. Dough bounces only torso with bounce or default 11. Steam launches when heat ability on. Cloud is normal solid. Use at least 3D height changes. Standing jump speed 8.8, gravity 23, move speed 5.5, torso 7.2. Low gravity 7.5 with air speed 7.2, 6s charge. Heat steam bounce 16, torso dough bounce 12.
+- pickups: [{id,x,y,z,label,optional?,requires?}]. y is CENTER, normally platform top + 0.9. Any nonoptional pickup is required. Collect radius 1.05 with vertical overlap, requires flag string if present.
+- interactables: [{id,x,y,z,label,hint,kind,flag?,requires?,lines,doneLines?}]. kind npc, switch, goal, return. y floor. range 2.2m and vertical 2m. Switch sets flag permanently for this run. requires is array of flags or pickup IDs. Goal automatically requires all nonoptional pickups plus optional requires flags. Return always available. lines are authored NPC/sign messages, doneLines alternate after goal. Any switch changes actual surface geometry or is requirement for goal. No unused switches. End goal does not immediately eject: clear state, return button and physical return available.
+- props: [{type,x,y,z,w,h,d,r,color,ry?}]. Visual only, no collision; use surfaces for anything walkable/solid. Types box, cylinder, cone, sphere, torus. y center. Keep dressing outside walk path; overhead never blocks camera. Built from original primitive geometry.
+- labels: [{x,y,z,text}]. World-space billboard signs, modest count, <=36 characters each.
+- route: array of authored walkthrough strings for documentation, no teleport solution.
+
+Mandatory playable progression of 2 to 4 required pickups plus goal, actual use of distinctive rule, short readable approach, spatial return portal at start, reset always available. Lay out a compact legible course (roughly 45m by 35m). Provide safe recovery ground/checkpoints via surfaces with checkpoint:true if needed; engine saves grounded safe stone/metal checkpoint center, never hazardous kind. A central safe staging space is preferred. Optional collectible can offer harder traversal. No other worlds. Actor is a headless ribcage, pelvis and legs, with collapse to torso, never a speaking skull.
+
+Mechanics: sand ability toggles light rolling stance? Engine sand rule uses form torso and horizontal speed > 2.2 to avoid sinking; Q kicks sand and briefly boosts torso (cooldown). Magnet Q toggles clamp, grounded metal/belt cancels carry; anchor 1s on metal sets flag with surface id (for pickup requires). Heat Q toggles burner; steam surfaces launch when on, dough torso bounce always. Gravity Q toggles low gravity, charge drains airborne and refills grounded in normal gravity. Gate switches via E.
+
+## View contract
+
+src/view.js exports async createView(canvas): Promise<View>. Imports THREE from ../vendor/three.webgpu.js. View has backend string, load(world), update(state,dt,cameraInput), resize(), dispose(). State: world, time, player {x,y,z,vx,vy,vz,yaw,grounded,form:'standing'|'torso'}, collected:Set, flags:Set, ability:boolean, sink:number (0..1), complete:boolean, events array, checkpoint, charge (0..6), deaths. cameraInput: {yaw:number,pitch:number,zoom:number,recenter:boolean,overview:boolean}, yaw/pitch are deltas per frame. View consumes nothing, mutates no simulation. Surface visibility follows requires flag. Pickup visibility follows collected; spin/bob allowed but collision fixed. Dynamic steam/dough/glow effects should read ability/time. Goal ring becomes accent on complete. Renderer actual WebGPU backend or WebGL2 fallback reported, optional ?gl=1. Fixed world-aligned movement: W/up is -z, D/right +x, camera orbit independent with default south-facing elevated camera, optional map overview. Label HUD says compass. Ensure geometry and collision share surfaces, open camera composition with no solid roof. Build original headless bone actor, distinct motif props and sky. No tests or browser calls; report source inspection only. Root performs bounded verification.

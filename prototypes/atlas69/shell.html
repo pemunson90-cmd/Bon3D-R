@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10191d"><title>Bon3D/R | Atlas 06-09</title><style>/* INLINE_STYLE */</style></head>
+<body>
+<main id="picker">
+  <header class="masthead"><span class="wordmark">BON3D<span>/R</span></span><span class="edition">FIELD STUDIES / 06 - 09<br>LOCAL CANDIDATE 01</span></header>
+  <section class="intro"><div><p class="eyebrow">FOUR PLACES. FOUR WAYS THROUGH.</p><h1>A body of<br><em>possibilities.</em></h1></div><div class="intro-copy"><p>One headless traveller. Four unfinished corners of the afterlife. Take a short field trip, learn the local rules, and bring back a verdict.</p><p class="fine">Independent grayboxes. All names, layouts, powers and stories remain provisional. Campaign progress is separate.</p></div></section>
+  <section id="cards" aria-label="Choose a destination"></section>
+  <section class="compare"><div class="section-label"><h2>Compare the journeys</h2><span id="record-status">Local trip records</span></div><div class="table-wrap"><table><thead><tr><th>Destination</th><th>Traversal experiment</th><th>What you bring back</th><th>Your record</th></tr></thead><tbody id="comparison"></tbody></table></div></section>
+  <footer><span>Original procedural geometry + synthesized sound. Works offline.</span><span>WASD / arrows + mouse · touch · Xbox-style pad</span><span>atlas69-candidate.1 / 2026-12-01</span></footer>
+</main>
+<section id="play" hidden aria-label="Playable destination">
+  <canvas id="scene" tabindex="0" aria-label="3D platforming view"></canvas>
+  <div class="topbar"><button id="back" title="Keep this run and return to comparison">← Atlas</button><div class="place"><span id="place-number"></span><h2 id="place-title"></h2></div><div class="top-actions"><button id="sound" aria-pressed="false">Sound off</button><button id="pause">Pause</button></div></div>
+  <div class="objective-stack"><div class="mission"><span class="eyebrow" id="mission-label">FIELD OBJECTIVE</span><p id="goal"></p><div id="checklist"></div></div>
+  <div class="rule"><strong id="rule-name"></strong><span id="rule-status"></span><progress id="rule-meter" max="1" value="0" aria-label="Traversal resource"></progress></div></div>
+  <div class="trip-status"><span id="form-state"></span><span id="timer"></span><span id="backend">Graphics starting</span></div>
+  <div id="interaction" hidden></div>
+  <div id="message" role="status" aria-live="polite"></div>
+  <div class="lower-toolbar"><button id="map">Map / M</button><button id="guide-toggle">Route notes</button><button id="recovery">Recover / R</button></div>
+  <div id="guide" hidden><h3>Field notes</h3><ol id="route"></ol><p>Movement stays world-aligned: north is W / up. Drag the view to orbit; V / R3 recentres.</p></div>
+  <div class="keyboard-help">WASD move · Space jump · C form · Q local rule · E interact · Shift brake · Drag look · V camera</div>
+  <div id="touch"><div class="joystick" role="application" aria-label="Movement joystick"><span></span><b>N</b></div><div class="touch-actions"><button data-action="form">FORM</button><button data-action="ability" id="touch-ability">RULE</button><button data-action="brake">BRAKE</button><button data-action="interact">USE</button><button class="jump" data-action="jump">JUMP</button></div></div>
+  <div id="pause-panel" class="veil" hidden><div class="dialog"><p class="eyebrow">TAKE YOUR TIME</p><h2>Trip paused.</h2><p>Resume where you left off, start this destination again, or compare your journeys.</p><button id="resume">Resume trip</button><button id="restart">Reset this vignette</button><button id="exit-pause">Return to atlas</button><p class="fine">Keyboard: WASD / arrows, Space jump, C form, Q local rule, E use, Shift brake, R recover, M map, V camera. Mouse drag orbits.<br>Controller: left stick / D-pad move, A jump, LB form, Y local rule, B use, RT brake, X recover, right stick look, View map, R3 camera, Menu pause. In menus, move focus and press A.<br>Touch: joystick + labeled buttons; drag the view to orbit.</p><p class="fine">Reset clears this run's items and switches. Completed trip records are kept. Runs stay in memory while this page is open.</p></div></div>
+  <div id="loading" class="veil" hidden><div class="dialog"><h2 id="loading-title">Opening the atlas...</h2><p id="loading-text">Building original procedural scenery.</p><button id="loading-back" hidden>Return to atlas</button></div></div>
+</section>
+<script>/* INLINE_SCRIPT */</script></body></html>
