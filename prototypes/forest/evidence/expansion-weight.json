@@ -1,0 +1,18 @@
+{
+  "bridgeRetraction": "Unsupported seedstone returns safely to the nursery when memorial replaces bridge.",
+  "evidence": "Focused state fixtures for stone placement and persistence, separate from ordinary-input completion evidence.",
+  "passed": [
+    "Canopy placement",
+    "Growing-path slope placement",
+    "Elevated save restore",
+    "Edge fallback at player feet",
+    "Airborne placement prompt",
+    "Wrong-height plate rejection",
+    "Invalid saved height repaired to real support"
+  ],
+  "notVerified": [
+    "Rendering",
+    "Live controls",
+    "Device performance"
+  ]
+}

@@ -1,6 +1,8 @@
-# Mourning Wood: forest study 01
+# Mourning Wood: forest study 02
 
 Atlas #1 only. A self-contained, offline 3D browser prototype for Bon3D/R, built on the isolated candidate `codex/bon3d-forest-20261201`. Characters, world details, starting abilities and interaction rules are provisional. It does not integrate into the campaign or replace the existing preview.
+
+Study 02 adds **Bellweather Grove**, a visible lore encounter with Widow Wicker, a springcap/glide challenge and two reversible rewards. The traversable terrain envelope expands from 76 by 76 m to 108 by 108 m, with a newly sculpted northeastern hollow, pink/chalk vegetation, survey markings and a split bell-tree landmark. The original root/canopy loop remains intact.
 
 ## Play
 
@@ -27,6 +29,21 @@ The browser approval denials reported in other lanes were respected. This sessio
 After the loop, six optional wandering spores encourage both levels and the stream bank. Turn the vane back toward the stream, jump upright and hold jump to use its updraft. The draft is a separate glide experiment; it does not replace the growth puzzle.
 
 The root passage is a useful low route with an overland alternative. Growth stays once awakened. No combat, lives, campaign currency, new core-bone acquisition or companion behavior is claimed.
+
+## Bellweather Grove
+
+Follow the rose/chalk trail beyond the eastern ridge to Widow Wicker. You can visit before or after the original loop. Use E, B or USE near her, then choose a silent gesture with the pointer, keyboard or gamepad.
+
+Wicker remembers Rowan, a neighbour renamed Timber Seventeen by the logging survey. Accept her request or leave without accepting. To recover his echo:
+
+1. Stand upright on the rose springcap and press Jump.
+2. Hold Jump to glide and steer through the three airborne rings in order.
+3. Land on the high listening nest. Passing rings without landing there does not finish the request.
+4. Return to Wicker. Choose a walking bough to the central canopy, or a memorial bloom whose tall updraft permits a flight back to the canopy.
+
+Missing the flight loses no discoveries. Return to Wicker for the retry option or jump from the pad again. The next ring is highlighted, the HUD counts caught echoes and the final nest changes its cue when ready. Both reward choices persist and can be changed later. Merely reconsidering or canceling preserves the current reward.
+
+If you reach the crown via the grove first, your original growth puzzle stays unsolved across reloads. The new bridge also supports carried stones; withdrawing it safely returns an unsupported stone to the nursery. Existing saves load with the grove request undiscovered.
 
 ## Controls
 
@@ -58,12 +75,15 @@ The isolated bundler uses existing local Vite and Three packages. It does not ru
 |---|---|
 | `layout.mjs` | Terrain, path topology, object positions and shared surfaces |
 | `sim.mjs` | Fixed-step movement, collision, interaction, progression and saves |
-| `world.mjs`, `world-helpers.mjs` | Original procedural scene, geometry and animation |
+| `world.mjs`, `world-helpers.mjs`, `grove-view.mjs` | Original procedural scene, geometry and animation |
 | `main.mjs`, `input.mjs` | Renderer, camera, HUD, menus and device action mapping |
-| `audio.mjs`, `content.mjs` | Original synthesized sound and provisional writing |
+| `audio.mjs`, `content.mjs`, `grove-content.mjs` | Original sound, provisional writing and state-dependent dialogue |
+| `version.mjs` | Shared runtime/build identity |
 | `verify-*.mjs` | Bounded evidence scripts, no hooks or automatic suite |
 
 Current state, source identity, Git recovery and next actions are in the unique [forest handoff](HANDOFF-forest-20261201.md). Milestone artifacts are retained under `checkpoints/`.
+
+The pre-expansion source and HTML are preserved under `checkpoints/milestone-04-before-expansion/`. New named builds refuse to overwrite an existing checkpoint. No automatic test or server starts when opening a source file or committing.
 
 ## Provenance
 

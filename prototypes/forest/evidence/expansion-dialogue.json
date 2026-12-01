@@ -1,0 +1,91 @@
+{
+  "result": "PASS",
+  "scope": "Grove dialogue selector and real simulation choice lifecycle",
+  "fixtureDisclosure": "Near-NPC placement, failed-attempt state and recovered-echo state are fixtures. This is not traversal or browser evidence.",
+  "transitions": [
+    {
+      "page": "grove-intro",
+      "action": "leave",
+      "reward": "none",
+      "reconsidering": false
+    },
+    {
+      "page": "grove-intro",
+      "action": "accept",
+      "reward": "none",
+      "reconsidering": false
+    },
+    {
+      "page": "grove-accepted",
+      "action": "leave",
+      "reward": "none",
+      "reconsidering": false
+    },
+    {
+      "page": "grove-retry",
+      "action": "retry",
+      "reward": "none",
+      "reconsidering": false
+    },
+    {
+      "page": "grove-echo",
+      "action": "leave",
+      "reward": "none",
+      "reconsidering": false
+    },
+    {
+      "page": "grove-echo",
+      "action": "bridge",
+      "reward": "bridge",
+      "reconsidering": false
+    },
+    {
+      "page": "grove-bridge",
+      "action": "rechoose",
+      "reward": "bridge",
+      "reconsidering": true
+    },
+    {
+      "page": "grove-echo",
+      "action": "leave",
+      "reward": "bridge",
+      "reconsidering": false
+    },
+    {
+      "page": "grove-bridge",
+      "action": "rechoose",
+      "reward": "bridge",
+      "reconsidering": true
+    },
+    {
+      "page": "grove-echo",
+      "action": "memorial",
+      "reward": "memorial",
+      "reconsidering": false
+    },
+    {
+      "page": "grove-memorial",
+      "action": "rechoose",
+      "reward": "memorial",
+      "reconsidering": true
+    },
+    {
+      "page": "grove-echo",
+      "action": "leave",
+      "reward": "memorial",
+      "reconsidering": false
+    },
+    {
+      "page": "grove-memorial",
+      "action": "rechoose",
+      "reward": "memorial",
+      "reconsidering": true
+    },
+    {
+      "page": "grove-echo",
+      "action": "bridge",
+      "reward": "bridge",
+      "reconsidering": false
+    }
+  ]
+}

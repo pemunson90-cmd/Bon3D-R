@@ -1,0 +1,1579 @@
+{
+  "kind": "CPU Three.js scene and downward raycast evidence",
+  "scope": "original loop and grove expansion",
+  "observedGPU": false,
+  "meshes": 143,
+  "vertices": 210422,
+  "nonfiniteVertices": 0,
+  "terrainTriangles": 23328,
+  "walkSurfaceProbes": 174,
+  "maximumSurfaceError": 0.0560342859794325,
+  "results": [
+    {
+      "label": "growth 0.35 node 0",
+      "x": -15,
+      "z": -6,
+      "expectedY": -1.3714612250719367,
+      "renderedY": -1.371461272239685,
+      "error": 4.716774837376647e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.35 node 1",
+      "x": -13,
+      "z": -1,
+      "expectedY": 0.9622556074391648,
+      "renderedY": 0.962255597114563,
+      "error": 1.032460184013928e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.35 node 2",
+      "x": -11,
+      "z": 5,
+      "expectedY": 2.4631984192610665,
+      "renderedY": 2.46319842338562,
+      "error": 4.124553587558921e-9,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.35 node 3",
+      "x": -6,
+      "z": 7,
+      "expectedY": 4.368102775743682,
+      "renderedY": 4.368102550506592,
+      "error": 2.252370903121914e-7,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.35 segment 0 t0.25 offset0",
+      "x": -14.5,
+      "z": -4.75,
+      "expectedY": -0.800354620330775,
+      "renderedY": -0.8003545999526978,
+      "error": 2.0378077225657876e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.35 segment 0 t0.25 offset1.105",
+      "x": -15.525966743428212,
+      "z": -4.339613302628716,
+      "expectedY": -1.1007524967654163,
+      "renderedY": -1.1007650431474758,
+      "error": 0.000012546382059497319,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.35 segment 0 t0.5 offset0",
+      "x": -14,
+      "z": -3.5,
+      "expectedY": -0.21786834288646362,
+      "renderedY": -0.21786832809448242,
+      "error": 1.4791981195472204e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.35 segment 0 t0.5 offset1.105",
+      "x": -15.025966743428212,
+      "z": -3.0896133026287154,
+      "expectedY": -0.5131746854660992,
+      "renderedY": -0.5133895387702907,
+      "error": 0.00021485330419146464,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.35 segment 0 t0.75 offset0",
+      "x": -13.5,
+      "z": -2.25,
+      "expectedY": 0.8389254319112233,
+      "renderedY": 0.8387684747152377,
+      "error": 0.00015695719598551872,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.35 segment 0 t0.75 offset1.105",
+      "x": -14.525966743428212,
+      "z": -1.8396133026287154,
+      "expectedY": 0.08742422285685358,
+      "renderedY": 0.0870461853110811,
+      "error": 0.0003780375457724805,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.35 segment 1 t0.25 offset0",
+      "x": -12.5,
+      "z": 0.5,
+      "expectedY": 1.347377222978405,
+      "renderedY": 1.3473504961313196,
+      "error": 0.000026726847085267735,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.35 segment 1 t0.25 offset1.105",
+      "x": -13.548295044345817,
+      "z": 0.8494316814486059,
+      "expectedY": 1.095718432889278,
+      "renderedY": 1.0948923652525977,
+      "error": 0.00082606763668025,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.35 segment 1 t0.5 offset0",
+      "x": -12,
+      "z": 2,
+      "expectedY": 1.7283697627451708,
+      "renderedY": 1.7282971739768982,
+      "error": 0.00007258876827265226,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.35 segment 1 t0.5 offset1.105",
+      "x": -13.048295044345817,
+      "z": 2.349431681448606,
+      "expectedY": 1.502083227353129,
+      "renderedY": 1.5008588387146844,
+      "error": 0.0012243886384446512,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.35 segment 1 t0.75 offset0",
+      "x": -11.5,
+      "z": 3.5,
+      "expectedY": 2.363782613334796,
+      "renderedY": 2.363357340119549,
+      "error": 0.00042527321524676864,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.35 segment 1 t0.75 offset1.105",
+      "x": -12.548295044345817,
+      "z": 3.849431681448606,
+      "expectedY": 1.9026060484406546,
+      "renderedY": 1.901491418080532,
+      "error": 0.0011146303601226037,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.35 segment 2 t0.25 offset0",
+      "x": -9.75,
+      "z": 5.5,
+      "expectedY": 2.986248023031842,
+      "renderedY": 2.986248016357422,
+      "error": 6.674420127694702e-9,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.35 segment 2 t0.25 offset1.105",
+      "x": -10.160386697371285,
+      "z": 6.525966743428212,
+      "expectedY": 2.942257919625555,
+      "renderedY": 2.9423467225569766,
+      "error": 0.00008880293142166096,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.35 segment 2 t0.5 offset0",
+      "x": -8.5,
+      "z": 6,
+      "expectedY": 3.470919786006435,
+      "renderedY": 3.4709198474884033,
+      "error": 6.148196840527476e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.35 segment 2 t0.5 offset1.105",
+      "x": -8.910386697371285,
+      "z": 7.025966743428212,
+      "expectedY": 3.427738865735764,
+      "renderedY": 3.4278314621629633,
+      "error": 0.00009259642719916528,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.35 segment 2 t0.75 offset0",
+      "x": -7.25,
+      "z": 6.5,
+      "expectedY": 3.9290790205109527,
+      "renderedY": 3.929079055786133,
+      "error": 3.527518011026132e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.35 segment 2 t0.75 offset1.105",
+      "x": -7.660386697371284,
+      "z": 7.525966743428212,
+      "expectedY": 3.8831507238245813,
+      "renderedY": 3.8832459325025823,
+      "error": 0.00009520867800105748,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.35 round cap 0",
+      "x": -15.505091319841581,
+      "z": -7.262728299603952,
+      "expectedY": -1.459561575293378,
+      "renderedY": -1.4595616096424635,
+      "error": 3.43490855758688e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.35 round cap 3",
+      "x": -4.737271700396048,
+      "z": 7.505091319841581,
+      "expectedY": 4.441726171966433,
+      "renderedY": 4.4417262090548135,
+      "error": 3.708838036686757e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.7 node 0",
+      "x": -15,
+      "z": -6,
+      "expectedY": -1.3574612250719367,
+      "renderedY": -1.3574612140655518,
+      "error": 1.100638491458028e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.7 node 1",
+      "x": -13,
+      "z": -1,
+      "expectedY": 2.5979641265103837,
+      "renderedY": 2.59796404838562,
+      "error": 7.81247635472937e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.7 node 2",
+      "x": -11,
+      "z": 5,
+      "expectedY": 4.906091578120492,
+      "renderedY": 4.906091690063477,
+      "error": 1.1194298465966313e-7,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.7 node 3",
+      "x": -6,
+      "z": 7,
+      "expectedY": 7.939124358035546,
+      "renderedY": 7.939124584197998,
+      "error": 2.2616245232143228e-7,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.7 segment 0 t0.25 offset0",
+      "x": -14.5,
+      "z": -4.75,
+      "expectedY": -0.37429224258556293,
+      "renderedY": -0.374292254447937,
+      "error": 1.1862374083015936e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.7 segment 0 t0.25 offset1.105",
+      "x": -15.525966743428212,
+      "z": -4.339613302628716,
+      "expectedY": -0.5129374163246285,
+      "renderedY": -0.5129431860484388,
+      "error": 0.000005769723810278293,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.7 segment 0 t0.5 offset0",
+      "x": -14,
+      "z": -3.5,
+      "expectedY": 0.6141288965330336,
+      "renderedY": 0.6141289472579956,
+      "error": 5.072496200853038e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.7 segment 0 t0.5 offset1.105",
+      "x": -15.025966743428212,
+      "z": -3.0896133026287154,
+      "expectedY": 0.4778336614962788,
+      "renderedY": 0.47773448537492413,
+      "error": 0.00009917612135468268,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.7 segment 0 t0.75 offset0",
+      "x": -13.5,
+      "z": -2.25,
+      "expectedY": 2.5410425070359492,
+      "renderedY": 2.540970013635217,
+      "error": 0.00007249340073212096,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.7 segment 0 t0.75 offset1.105",
+      "x": -14.525966743428212,
+      "z": -1.8396133026287154,
+      "expectedY": 1.4746144764050184,
+      "renderedY": 1.4744400062537935,
+      "error": 0.00017447015122495912,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.7 segment 1 t0.25 offset0",
+      "x": -12.5,
+      "z": 0.5,
+      "expectedY": 3.179558718297725,
+      "renderedY": 3.179546478268847,
+      "error": 0.000012240028878007791,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.7 segment 1 t0.25 offset1.105",
+      "x": -13.548295044345817,
+      "z": 0.8494316814486059,
+      "expectedY": 3.0634085074873587,
+      "renderedY": 3.063027264964404,
+      "error": 0.0003812425229545724,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.7 segment 1 t0.5 offset0",
+      "x": -12,
+      "z": 2,
+      "expectedY": 3.7592475828054632,
+      "renderedY": 3.759214162826538,
+      "error": 0.000033419978925142146,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.7 segment 1 t0.5 offset1.105",
+      "x": -13.048295044345817,
+      "z": 2.349431681448606,
+      "expectedY": 3.654807643393751,
+      "renderedY": 3.6542425323257177,
+      "error": 0.0005651110680333638,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.7 segment 1 t0.75 offset0",
+      "x": -11.5,
+      "z": 3.5,
+      "expectedY": 4.8602073600006745,
+      "renderedY": 4.8600111862820015,
+      "error": 0.0001961737186730872,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.7 segment 1 t0.75 offset1.105",
+      "x": -12.548295044345817,
+      "z": 3.849431681448606,
+      "expectedY": 4.243510483895687,
+      "renderedY": 4.2429958658937466,
+      "error": 0.0005146180019401925,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.7 segment 2 t0.25 offset0",
+      "x": -9.75,
+      "z": 5.5,
+      "expectedY": 5.685960626014696,
+      "renderedY": 5.68596076965332,
+      "error": 1.4363862455013532e-7,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.7 segment 2 t0.25 offset1.105",
+      "x": -10.160386697371285,
+      "z": 6.525966743428212,
+      "expectedY": 5.66565750136564,
+      "renderedY": 5.665698514654032,
+      "error": 0.00004101328839212215,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.7 segment 2 t0.5 offset0",
+      "x": -8.5,
+      "z": 6,
+      "expectedY": 6.448116824310662,
+      "renderedY": 6.448116779327393,
+      "error": 4.4983269553711125e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.7 segment 2 t0.5 offset1.105",
+      "x": -8.910386697371285,
+      "z": 7.025966743428212,
+      "expectedY": 6.428187168801121,
+      "renderedY": 6.428229793550585,
+      "error": 0.00004262474946425954,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.7 segment 2 t0.75 offset0",
+      "x": -7.25,
+      "z": 6.5,
+      "expectedY": 7.1980364710050555,
+      "renderedY": 7.1980366706848145,
+      "error": 1.9967975894985557e-7,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.7 segment 2 t0.75 offset1.105",
+      "x": -7.660386697371284,
+      "z": 7.525966743428212,
+      "expectedY": 7.176838795611345,
+      "renderedY": 7.176882819279577,
+      "error": 0.000044023668231751856,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.7 round cap 0",
+      "x": -15.505091319841581,
+      "z": -7.262728299603952,
+      "expectedY": -1.3981229251741403,
+      "renderedY": -1.3981229816109675,
+      "error": 5.643682721157006e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 0.7 round cap 3",
+      "x": -4.737271700396048,
+      "z": 7.505091319841581,
+      "expectedY": 7.97310438706143,
+      "renderedY": 7.973104477538513,
+      "error": 9.04770827148127e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 1 node 0",
+      "x": -15,
+      "z": -6,
+      "expectedY": -1.3454612250719367,
+      "renderedY": -1.3454612493515015,
+      "error": 2.427956480310911e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 1 node 1",
+      "x": -13,
+      "z": -1,
+      "expectedY": 4,
+      "renderedY": 4,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 1 node 2",
+      "x": -11,
+      "z": 5,
+      "expectedY": 7,
+      "renderedY": 7,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 1 node 3",
+      "x": -6,
+      "z": 7,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 1 segment 0 t0.25 offset0",
+      "x": -14.5,
+      "z": -4.75,
+      "expectedY": -0.009095918803952552,
+      "renderedY": -0.009095918387174606,
+      "error": 4.167779454888887e-10,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 1 segment 0 t0.25 offset1.105",
+      "x": -15.525966743428212,
+      "z": -4.339613302628716,
+      "expectedY": -0.009095918803953218,
+      "renderedY": -0.009095918387281188,
+      "error": 4.1667203021233945e-10,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 1 segment 0 t0.5 offset0",
+      "x": -14,
+      "z": -3.5,
+      "expectedY": 1.3272693874640313,
+      "renderedY": 1.327269434928894,
+      "error": 4.746486270690298e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 1 segment 0 t0.5 offset1.105",
+      "x": -15.025966743428212,
+      "z": -3.0896133026287154,
+      "expectedY": 1.3272693874640316,
+      "renderedY": 1.3272693470352834,
+      "error": 4.042874812704156e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 1 segment 0 t0.75 offset0",
+      "x": -13.5,
+      "z": -2.25,
+      "expectedY": 4,
+      "renderedY": 4,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 1 segment 0 t0.75 offset1.105",
+      "x": -14.525966743428212,
+      "z": -1.8396133026287154,
+      "expectedY": 2.663634693732017,
+      "renderedY": 2.663634733122244,
+      "error": 3.939022708010498e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 1 segment 1 t0.25 offset0",
+      "x": -12.5,
+      "z": 0.5,
+      "expectedY": 4.75,
+      "renderedY": 4.750000075064513,
+      "error": 7.50645128277938e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 1 segment 1 t0.25 offset1.105",
+      "x": -13.548295044345817,
+      "z": 0.8494316814486059,
+      "expectedY": 4.75,
+      "renderedY": 4.750000127255923,
+      "error": 1.2725592313245215e-7,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 1 segment 1 t0.5 offset0",
+      "x": -12,
+      "z": 2,
+      "expectedY": 5.5,
+      "renderedY": 5.5,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 1 segment 1 t0.5 offset1.105",
+      "x": -13.048295044345817,
+      "z": 2.349431681448606,
+      "expectedY": 5.5,
+      "renderedY": 5.499999949932182,
+      "error": 5.0067818335719494e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 1 segment 1 t0.75 offset0",
+      "x": -11.5,
+      "z": 3.5,
+      "expectedY": 7,
+      "renderedY": 7,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 1 segment 1 t0.75 offset1.105",
+      "x": -12.548295044345817,
+      "z": 3.849431681448606,
+      "expectedY": 6.25,
+      "renderedY": 6.249999848604155,
+      "error": 1.5139584519374694e-7,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 1 segment 2 t0.25 offset0",
+      "x": -9.75,
+      "z": 5.5,
+      "expectedY": 8,
+      "renderedY": 8,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 1 segment 2 t0.25 offset1.105",
+      "x": -10.160386697371285,
+      "z": 6.525966743428212,
+      "expectedY": 8,
+      "renderedY": 8.000000105232864,
+      "error": 1.0523286420038858e-7,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 1 segment 2 t0.5 offset0",
+      "x": -8.5,
+      "z": 6,
+      "expectedY": 9,
+      "renderedY": 9,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 1 segment 2 t0.5 offset1.105",
+      "x": -8.910386697371285,
+      "z": 7.025966743428212,
+      "expectedY": 9,
+      "renderedY": 9.000000105232864,
+      "error": 1.0523286420038858e-7,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 1 segment 2 t0.75 offset0",
+      "x": -7.25,
+      "z": 6.5,
+      "expectedY": 10,
+      "renderedY": 10,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 1 segment 2 t0.75 offset1.105",
+      "x": -7.660386697371284,
+      "z": 7.525966743428212,
+      "expectedY": 10,
+      "renderedY": 9.99999997369179,
+      "error": 2.6308210721026626e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 1 round cap 0",
+      "x": -15.505091319841581,
+      "z": -7.262728299603952,
+      "expectedY": -1.3454612250719367,
+      "renderedY": -1.3454612493515086,
+      "error": 2.4279571908536468e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "growth 1 round cap 3",
+      "x": -4.737271700396048,
+      "z": 7.505091319841581,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "canopy 0 r9",
+      "x": 9,
+      "z": 0,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "canopy 0 r10.08",
+      "x": 10.08,
+      "z": 0,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "canopy 1 r9",
+      "x": 7.794228634059948,
+      "z": 4.499999999999999,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "canopy 1 r10.08",
+      "x": 8.729536070147143,
+      "z": 5.039999999999999,
+      "expectedY": 11,
+      "renderedY": 11.000000000000004,
+      "error": 3.552713678800501e-15,
+      "tolerance": 0.11
+    },
+    {
+      "label": "canopy 2 r9",
+      "x": 4.500000000000001,
+      "z": 7.794228634059947,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "canopy 2 r10.08",
+      "x": 5.040000000000001,
+      "z": 8.729536070147141,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "canopy 3 r9",
+      "x": 5.51091059616309e-16,
+      "z": 9,
+      "expectedY": 11,
+      "renderedY": 10.999999999999996,
+      "error": 3.552713678800501e-15,
+      "tolerance": 0.11
+    },
+    {
+      "label": "canopy 3 r10.08",
+      "x": 6.17221986770266e-16,
+      "z": 10.08,
+      "expectedY": 11,
+      "renderedY": 11.000000000000004,
+      "error": 3.552713678800501e-15,
+      "tolerance": 0.11
+    },
+    {
+      "label": "canopy 4 r9",
+      "x": -4.499999999999998,
+      "z": 7.794228634059948,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "canopy 4 r10.08",
+      "x": -5.039999999999997,
+      "z": 8.729536070147143,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "canopy 5 r9",
+      "x": -7.794228634059948,
+      "z": 4.499999999999999,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "canopy 5 r10.08",
+      "x": -8.729536070147143,
+      "z": 5.039999999999999,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "canopy 6 r9",
+      "x": -9,
+      "z": 1.102182119232618e-15,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "canopy 6 r10.08",
+      "x": -10.08,
+      "z": 1.234443973540532e-15,
+      "expectedY": 11,
+      "renderedY": 10.999999999999996,
+      "error": 3.552713678800501e-15,
+      "tolerance": 0.11
+    },
+    {
+      "label": "canopy 7 r9",
+      "x": -7.794228634059947,
+      "z": -4.500000000000001,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "canopy 7 r10.08",
+      "x": -8.729536070147141,
+      "z": -5.040000000000001,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "canopy 8 r9",
+      "x": -4.5000000000000036,
+      "z": -7.794228634059946,
+      "expectedY": 11,
+      "renderedY": 11.000000000000007,
+      "error": 7.105427357601002e-15,
+      "tolerance": 0.11
+    },
+    {
+      "label": "canopy 8 r10.08",
+      "x": -5.0400000000000045,
+      "z": -8.72953607014714,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "canopy 9 r9",
+      "x": -1.6532731788489267e-15,
+      "z": -9,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "canopy 9 r10.08",
+      "x": -1.851665960310798e-15,
+      "z": -10.08,
+      "expectedY": 11,
+      "renderedY": 11.000000000000004,
+      "error": 3.552713678800501e-15,
+      "tolerance": 0.11
+    },
+    {
+      "label": "canopy 10 r9",
+      "x": 4.500000000000001,
+      "z": -7.794228634059947,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "canopy 10 r10.08",
+      "x": 5.040000000000001,
+      "z": -8.729536070147141,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "canopy 11 r9",
+      "x": 7.794228634059945,
+      "z": -4.5000000000000036,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "canopy 11 r10.08",
+      "x": 8.72953607014714,
+      "z": -5.0400000000000045,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "return node 0",
+      "x": 9,
+      "z": 0,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "return node 1",
+      "x": 16,
+      "z": 8,
+      "expectedY": 7,
+      "renderedY": 7,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "return node 2",
+      "x": 16,
+      "z": 18,
+      "expectedY": 3,
+      "renderedY": 3,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "return node 3",
+      "x": 6,
+      "z": 28,
+      "expectedY": 0.683076902457886,
+      "renderedY": 0.6830769181251526,
+      "error": 1.5667266595187357e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "return segment 0 t0.25 offset0",
+      "x": 10.75,
+      "z": 2,
+      "expectedY": 10,
+      "renderedY": 10,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "return segment 0 t0.25 offset1.105",
+      "x": 9.9184027523489,
+      "z": 2.7276475916947125,
+      "expectedY": 10,
+      "renderedY": 9.999999932483153,
+      "error": 6.75168472241694e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "return segment 0 t0.5 offset0",
+      "x": 12.5,
+      "z": 4,
+      "expectedY": 9,
+      "renderedY": 9,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "return segment 0 t0.5 offset1.105",
+      "x": 11.6684027523489,
+      "z": 4.727647591694712,
+      "expectedY": 9,
+      "renderedY": 8.999999959489902,
+      "error": 4.051009838690334e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "return segment 0 t0.75 offset0",
+      "x": 14.25,
+      "z": 6,
+      "expectedY": 8,
+      "renderedY": 8,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "return segment 0 t0.75 offset1.105",
+      "x": 13.4184027523489,
+      "z": 6.727647591694712,
+      "expectedY": 8,
+      "renderedY": 7.999999959490019,
+      "error": 4.0509981147351937e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "return segment 1 t0.25 offset0",
+      "x": 16,
+      "z": 10.5,
+      "expectedY": 6,
+      "renderedY": 5.9999999761583,
+      "error": 2.384170016966891e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "return segment 1 t0.25 offset1.105",
+      "x": 14.895,
+      "z": 10.5,
+      "expectedY": 6,
+      "renderedY": 5.999999976158293,
+      "error": 2.384170727509627e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "return segment 1 t0.5 offset0",
+      "x": 16,
+      "z": 13,
+      "expectedY": 5,
+      "renderedY": 5,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "return segment 1 t0.5 offset1.105",
+      "x": 14.895,
+      "z": 13,
+      "expectedY": 5,
+      "renderedY": 5,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "return segment 1 t0.75 offset0",
+      "x": 16,
+      "z": 15.5,
+      "expectedY": 4,
+      "renderedY": 4.00000008344648,
+      "error": 8.344647994817933e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "return segment 1 t0.75 offset1.105",
+      "x": 14.895,
+      "z": 15.5,
+      "expectedY": 4,
+      "renderedY": 4.000000083446473,
+      "error": 8.344647284275197e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "return segment 2 t0.25 offset0",
+      "x": 13.5,
+      "z": 20.5,
+      "expectedY": 2.4207692256144715,
+      "renderedY": 2.420769214630127,
+      "error": 1.0984344545050817e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "return segment 2 t0.25 offset1.105",
+      "x": 12.718647006788865,
+      "z": 19.718647006788864,
+      "expectedY": 2.420769225614472,
+      "renderedY": 2.420769192534145,
+      "error": 3.308032692217466e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "return segment 2 t0.5 offset0",
+      "x": 11,
+      "z": 23,
+      "expectedY": 1.841538451228943,
+      "renderedY": 1.841538429260254,
+      "error": 2.1968689090101634e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "return segment 2 t0.5 offset1.105",
+      "x": 10.218647006788865,
+      "z": 22.218647006788864,
+      "expectedY": 1.8415384512289432,
+      "renderedY": 1.8415384071643004,
+      "error": 4.4064642823471445e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "return segment 2 t0.75 offset0",
+      "x": 8.5,
+      "z": 25.5,
+      "expectedY": 1.2623076768434145,
+      "renderedY": 1.2623076438903809,
+      "error": 3.295303363515245e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "return segment 2 t0.75 offset1.105",
+      "x": 7.718647006788865,
+      "z": 24.718647006788864,
+      "expectedY": 1.2623076768434145,
+      "renderedY": 1.2623076549383683,
+      "error": 2.1905046221348812e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "return round cap 0",
+      "x": 8.104433733298816,
+      "z": -1.023504304801354,
+      "expectedY": 11,
+      "renderedY": 11.000000000000004,
+      "error": 3.552713678800501e-15,
+      "tolerance": 0.11
+    },
+    {
+      "label": "return round cap 3",
+      "x": 5.038334777586296,
+      "z": 28.961665222413703,
+      "expectedY": 0.683076902457886,
+      "renderedY": 0.6830769181251526,
+      "error": 1.5667266595187357e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "root roof -1.2/-5.5",
+      "x": -21.2,
+      "z": -2.5,
+      "expectedY": -1.2728002380878738,
+      "renderedY": -1.2707965247939939,
+      "error": 0.0020037132938799385,
+      "tolerance": 0.11
+    },
+    {
+      "label": "root roof -1.2/0",
+      "x": -21.2,
+      "z": 3,
+      "expectedY": -1.08894995834336,
+      "renderedY": -1.0869698924911404,
+      "error": 0.001980065852219548,
+      "tolerance": 0.11
+    },
+    {
+      "label": "root roof -1.2/5.5",
+      "x": -21.2,
+      "z": 8.5,
+      "expectedY": -0.2722001285580193,
+      "renderedY": -0.27053084735967303,
+      "error": 0.0016692811983462508,
+      "tolerance": 0.11
+    },
+    {
+      "label": "root roof 0/-5.5",
+      "x": -20,
+      "z": -2.5,
+      "expectedY": -1.4148568600449332,
+      "renderedY": -1.4148569107055664,
+      "error": 5.066063324399295e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "root roof 0/0",
+      "x": -20,
+      "z": 3,
+      "expectedY": -1.2487062619845208,
+      "renderedY": -1.2487062215805054,
+      "error": 4.040401546667738e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "root roof 0/5.5",
+      "x": -20,
+      "z": 8.5,
+      "expectedY": -0.44704368511421516,
+      "renderedY": -0.44704368710517883,
+      "error": 1.9909636717052592e-9,
+      "tolerance": 0.11
+    },
+    {
+      "label": "root roof 1.2/-5.5",
+      "x": -18.8,
+      "z": -2.5,
+      "expectedY": -1.3160970405665162,
+      "renderedY": -1.3140478445206227,
+      "error": 0.0020491960458934866,
+      "tolerance": 0.11
+    },
+    {
+      "label": "root roof 1.2/0",
+      "x": -18.8,
+      "z": 3,
+      "expectedY": -1.1696316608301773,
+      "renderedY": -1.1675934092450078,
+      "error": 0.0020382515851695704,
+      "tolerance": 0.11
+    },
+    {
+      "label": "root roof 1.2/5.5",
+      "x": -18.8,
+      "z": 8.5,
+      "expectedY": -0.41853786537397325,
+      "renderedY": -0.4167919029043148,
+      "error": 0.0017459624696584686,
+      "tolerance": 0.11
+    },
+    {
+      "label": "springcap ground 0/0",
+      "x": 36,
+      "z": -27,
+      "expectedY": 1.5798689936254415,
+      "renderedY": 1.6148689985275269,
+      "error": 0.035000004902085324,
+      "tolerance": 0.11
+    },
+    {
+      "label": "springcap ground 1/0",
+      "x": 37,
+      "z": -27,
+      "expectedY": 1.6109743511463215,
+      "renderedY": 1.667008637125754,
+      "error": 0.0560342859794325,
+      "tolerance": 0.11
+    },
+    {
+      "label": "springcap ground -1/0",
+      "x": 35,
+      "z": -27,
+      "expectedY": 1.615405538641293,
+      "renderedY": 1.6693402964250552,
+      "error": 0.05393475778376211,
+      "tolerance": 0.11
+    },
+    {
+      "label": "springcap ground 0/1",
+      "x": 36,
+      "z": -26,
+      "expectedY": 1.5973827455705187,
+      "renderedY": 1.636901409012161,
+      "error": 0.03951866344164223,
+      "tolerance": 0.11
+    },
+    {
+      "label": "springcap ground 0/-1",
+      "x": 36,
+      "z": -28,
+      "expectedY": 1.5819556619953252,
+      "renderedY": 1.6239140235253586,
+      "error": 0.041958361530033406,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove landing center",
+      "x": 48,
+      "z": -26,
+      "expectedY": 4.279868993625442,
+      "renderedY": 4.279868987664978,
+      "error": 5.960464122267695e-9,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove landing 0",
+      "x": 50.08,
+      "z": -26,
+      "expectedY": 4.279868993625442,
+      "renderedY": 4.279868987664978,
+      "error": 5.960464122267695e-9,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove landing 1",
+      "x": 49.47078210486802,
+      "z": -24.529217895131982,
+      "expectedY": 4.279868993625442,
+      "renderedY": 4.279868987664978,
+      "error": 5.960464122267695e-9,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove landing 2",
+      "x": 48,
+      "z": -23.92,
+      "expectedY": 4.279868993625442,
+      "renderedY": 4.279868987664978,
+      "error": 5.960464122267695e-9,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove landing 3",
+      "x": 46.52921789513198,
+      "z": -24.529217895131982,
+      "expectedY": 4.279868993625442,
+      "renderedY": 4.279868987664978,
+      "error": 5.960464122267695e-9,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove landing 4",
+      "x": 45.92,
+      "z": -26,
+      "expectedY": 4.279868993625442,
+      "renderedY": 4.279868987664978,
+      "error": 5.960464122267695e-9,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove landing 5",
+      "x": 46.52921789513198,
+      "z": -27.470782104868018,
+      "expectedY": 4.279868993625442,
+      "renderedY": 4.279868987664978,
+      "error": 5.960464122267695e-9,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove landing 6",
+      "x": 48,
+      "z": -28.08,
+      "expectedY": 4.279868993625442,
+      "renderedY": 4.279868987664978,
+      "error": 5.960464122267695e-9,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove landing 7",
+      "x": 49.47078210486802,
+      "z": -27.470782104868018,
+      "expectedY": 4.279868993625442,
+      "renderedY": 4.279868987664978,
+      "error": 5.960464122267695e-9,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge node 0",
+      "x": 33,
+      "z": -28,
+      "expectedY": 1.794381649397986,
+      "renderedY": 1.7943816184997559,
+      "error": 3.089823019664095e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge node 1",
+      "x": 29,
+      "z": -22,
+      "expectedY": 6,
+      "renderedY": 6,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge node 2",
+      "x": 21,
+      "z": -16,
+      "expectedY": 9,
+      "renderedY": 9,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge node 3",
+      "x": 12,
+      "z": -9,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge node 4",
+      "x": 6.4,
+      "z": -6.4,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge segment 0 t0.25 offset0",
+      "x": 32,
+      "z": -26.5,
+      "expectedY": 2.8457862370484897,
+      "renderedY": 2.8457862910045577,
+      "error": 5.395606805791431e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge segment 0 t0.25 offset1.105",
+      "x": 31.080584424756683,
+      "z": -27.112943716828877,
+      "expectedY": 2.84578623704849,
+      "renderedY": 2.8457864452663415,
+      "error": 2.082178514051236e-7,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge segment 0 t0.5 offset0",
+      "x": 31,
+      "z": -25,
+      "expectedY": 3.8971908246989933,
+      "renderedY": 3.897190809249878,
+      "error": 1.544911532036508e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge segment 0 t0.5 offset1.105",
+      "x": 30.080584424756683,
+      "z": -25.612943716828877,
+      "expectedY": 3.8971908246989937,
+      "renderedY": 3.8971907783973876,
+      "error": 4.6301606104748316e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge segment 0 t0.75 offset0",
+      "x": 30,
+      "z": -23.5,
+      "expectedY": 4.948595412349497,
+      "renderedY": 4.948595327495205,
+      "error": 8.485429159321711e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge segment 0 t0.75 offset1.105",
+      "x": 29.080584424756683,
+      "z": -24.112943716828877,
+      "expectedY": 4.948595412349498,
+      "renderedY": 4.9485955434599305,
+      "error": 1.311104327328394e-7,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge segment 1 t0.25 offset0",
+      "x": 27,
+      "z": -20.5,
+      "expectedY": 6.75,
+      "renderedY": 6.749999909400508,
+      "error": 9.059949235279419e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge segment 1 t0.25 offset1.105",
+      "x": 26.337,
+      "z": -21.384,
+      "expectedY": 6.75,
+      "renderedY": 6.749999772072201,
+      "error": 2.2792779930114193e-7,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge segment 1 t0.5 offset0",
+      "x": 25,
+      "z": -19,
+      "expectedY": 7.5,
+      "renderedY": 7.5,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge segment 1 t0.5 offset1.105",
+      "x": 24.337,
+      "z": -19.884,
+      "expectedY": 7.5,
+      "renderedY": 7.499999919890996,
+      "error": 8.010900387489528e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge segment 1 t0.75 offset0",
+      "x": 23,
+      "z": -17.5,
+      "expectedY": 8.25,
+      "renderedY": 8.249999732971514,
+      "error": 2.670284864336736e-7,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge segment 1 t0.75 offset1.105",
+      "x": 22.337,
+      "z": -18.384,
+      "expectedY": 8.25,
+      "renderedY": 8.2499996643065,
+      "error": 3.3569349966455775e-7,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge segment 2 t0.25 offset0",
+      "x": 18.75,
+      "z": -14.25,
+      "expectedY": 9.5,
+      "renderedY": 9.5,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge segment 2 t0.25 offset1.105",
+      "x": 18.071595622066013,
+      "z": -15.12223420020084,
+      "expectedY": 9.5,
+      "renderedY": 9.499999992663827,
+      "error": 7.336172558325416e-9,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge segment 2 t0.5 offset0",
+      "x": 16.5,
+      "z": -12.5,
+      "expectedY": 10,
+      "renderedY": 10,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge segment 2 t0.5 offset1.105",
+      "x": 15.821595622066013,
+      "z": -13.37223420020084,
+      "expectedY": 10,
+      "renderedY": 9.999999994131262,
+      "error": 5.868738384151584e-9,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge segment 2 t0.75 offset0",
+      "x": 14.25,
+      "z": -10.75,
+      "expectedY": 10.5,
+      "renderedY": 10.5,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge segment 2 t0.75 offset1.105",
+      "x": 13.571595622066013,
+      "z": -11.62223420020084,
+      "expectedY": 10.5,
+      "renderedY": 10.500000032278322,
+      "error": 3.22783222372891e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge segment 3 t0.25 offset0",
+      "x": 10.6,
+      "z": -8.35,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge segment 3 t0.25 offset1.105",
+      "x": 10.134672006367635,
+      "z": -9.352244909362017,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge segment 3 t0.5 offset0",
+      "x": 9.2,
+      "z": -7.7,
+      "expectedY": 11,
+      "renderedY": 11.000000000000004,
+      "error": 3.552713678800501e-15,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge segment 3 t0.5 offset1.105",
+      "x": 8.734672006367635,
+      "z": -8.702244909362017,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge segment 3 t0.75 offset0",
+      "x": 7.800000000000001,
+      "z": -7.050000000000001,
+      "expectedY": 11,
+      "renderedY": 10.999999999999996,
+      "error": 3.552713678800501e-15,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge segment 3 t0.75 offset1.105",
+      "x": 7.334672006367636,
+      "z": -8.052244909362017,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge round cap 0",
+      "x": 33.75439226686631,
+      "z": -29.131588400299467,
+      "expectedY": 1.794381649397986,
+      "renderedY": 1.7943816184997559,
+      "error": 3.089823019664095e-8,
+      "tolerance": 0.11
+    },
+    {
+      "label": "grove bridge round cap 4",
+      "x": 5.166467803862133,
+      "z": -5.827288623221705,
+      "expectedY": 11,
+      "renderedY": 11,
+      "error": 0,
+      "tolerance": 0.11
+    }
+  ]
+}

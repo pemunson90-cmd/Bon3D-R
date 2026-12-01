@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import * as THREE from 'three/webgpu';
 import { createWorld } from './world.mjs';
 import { createState } from './sim.mjs';
-import { terrainHeight, surfacesAt, GROWTH_PATH, RETURN_PATH, CANOPY, ROOT_TUNNEL, PATH_WIDTH } from './layout.mjs';
+import { terrainHeight, surfacesAt, GROWTH_PATH, RETURN_PATH, CANOPY, ROOT_TUNNEL, PATH_WIDTH, GROVE, GROVE_RETURN_PATH } from './layout.mjs';
 
 const world = createWorld(), state = createState();
+const groveOnly = process.argv.includes('--grove-only');
 const results = [], ray = new THREE.Raycaster();
 const down = new THREE.Vector3(0, -1, 0);
 const get = name => {
@@ -43,6 +44,7 @@ function probePath(path, name, surface, phase) {
   }
 }
 
+if (!groveOnly) {
 for (const growth of [.35, .7, 1]) {
   state.growth = growth; state.flags.grown = growth === 1; refresh();
   probePath(GROWTH_PATH, 'grown-walk-path', 'growth', `growth ${growth}`);
@@ -59,6 +61,31 @@ probePath(RETURN_PATH, 'return-walk-path', 'return', 'return');
 for (const xoff of [-1.2, 0, 1.2]) for (const zoff of [-5.5, 0, 5.5]) {
   probe('root-tunnel', 'root-roof', ROOT_TUNNEL.x + xoff, ROOT_TUNNEL.z + zoff, `root roof ${xoff}/${zoff}`);
 }
+}
+
+assert.equal(get('grove-return-spur').visible, false, 'Grove bridge is absent before the choice');
+for (let i = 0; i < GROVE.rings.length; i++) {
+  const object = get(`grove-flight-ring-${i + 1}`), position = object.getWorldPosition(new THREE.Vector3()), def = GROVE.rings[i];
+  assert.ok(position.distanceTo(new THREE.Vector3(def.x, def.y, def.z)) < .000001, `Flight ring ${i + 1} center matches simulation`);
+  assert.equal(object.children[0].geometry.parameters.radius, def.radius, `Flight ring ${i + 1} aperture matches capture radius`);
+}
+for (const [dx, dz] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) {
+  probe('grove-bounce-pad', 'ground', GROVE.pad.x + dx, GROVE.pad.z + dz, `springcap ground ${dx}/${dz}`);
+}
+probe('grove-landing-shelf', 'grove-landing', GROVE.landing.x, GROVE.landing.z, 'grove landing center');
+for (let i = 0; i < 8; i++) {
+  const angle = i / 8 * Math.PI * 2, radius = GROVE.landing.radius * .8;
+  probe('grove-landing-shelf', 'grove-landing', GROVE.landing.x + Math.cos(angle) * radius, GROVE.landing.z + Math.sin(angle) * radius, `grove landing ${i}`);
+}
+state.flags.groveComplete = true; state.grove.choice = 'bridge'; refresh();
+assert.equal(get('grove-return-spur').visible, true, 'Shared bough choice opens visible bridge');
+assert.equal(get('grove-memorial-draft').visible, false, 'Bridge choice does not imply a memorial draft');
+probePath(GROVE_RETURN_PATH, 'grove-return-spur', 'grove-bridge', 'grove bridge');
+state.grove.choice = 'memorial'; refresh();
+assert.equal(get('grove-return-spur').visible, false, 'Memorial choice removes bridge support and geometry together');
+assert.equal(get('grove-memorial-draft').visible, true, 'Memorial choice shows the active draft');
+const npcPosition = get('widow-wicker').getWorldPosition(new THREE.Vector3());
+assert.ok(npcPosition.distanceTo(new THREE.Vector3(GROVE.npc.x, terrainHeight(GROVE.npc.x, GROVE.npc.z), GROVE.npc.z)) < .000001, 'Visible bellkeeper shares dialogue location');
 
 let meshes = 0, vertices = 0, nonfiniteVertices = 0;
 world.scene.traverse(object => {
@@ -76,6 +103,7 @@ assert.equal(ray.intersectObject(get('root-tunnel'), false).length, 0, 'Faded tu
 
 console.log(JSON.stringify({
   kind: 'CPU Three.js scene and downward raycast evidence',
+  scope: groveOnly ? 'grove expansion only; original 129 surface probes reused from prior evidence' : 'original loop and grove expansion',
   observedGPU: false,
   meshes, vertices, nonfiniteVertices,
   terrainTriangles: world.stats.terrainTriangles,

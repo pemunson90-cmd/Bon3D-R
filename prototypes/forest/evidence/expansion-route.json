@@ -1,0 +1,107 @@
+{
+  "evidence": "Fresh ordinary-control ground approach, missed launch and in-game retry, airborne ordered echoes, high landing, two reversible rewards and return traversal. No injected player teleport or progression flags in the playable run.",
+  "failedFlightRecovery": "Missed launch safely reset and the real dialogue retry preserved the accepted request.",
+  "simulatedSeconds": 84,
+  "frames": 5040,
+  "attempts": 2,
+  "milestones": [
+    {
+      "label": "grove reached by ground approach",
+      "seconds": 14.2,
+      "x": 32.99,
+      "y": 1.76,
+      "z": -27.95,
+      "surface": "ground"
+    },
+    {
+      "label": "missed flight landed safely without losing the accepted request",
+      "seconds": 17.73,
+      "x": 35.95,
+      "y": 1.58,
+      "z": -27.01,
+      "surface": "ground"
+    },
+    {
+      "label": "airborne echo 1",
+      "seconds": 20.22,
+      "x": 37.21,
+      "y": 8.14,
+      "z": -28.7,
+      "surface": "air"
+    },
+    {
+      "label": "airborne echo 2",
+      "seconds": 21.08,
+      "x": 40.96,
+      "y": 7.83,
+      "z": -31.31,
+      "surface": "air"
+    },
+    {
+      "label": "airborne echo 3",
+      "seconds": 22,
+      "x": 44.95,
+      "y": 5.9,
+      "z": -29.78,
+      "surface": "air"
+    },
+    {
+      "label": "ordered echo flight landed on high listening nest",
+      "seconds": 22.77,
+      "x": 47.5,
+      "y": 4.28,
+      "z": -26.63,
+      "surface": "grove-landing"
+    },
+    {
+      "label": "chosen bridge walked back to central canopy",
+      "seconds": 34.37,
+      "x": 6.45,
+      "y": 11,
+      "z": -6.42,
+      "surface": "canopy"
+    },
+    {
+      "label": "grove-first crown and original return preserve unsolved growth on reload",
+      "seconds": 53.75,
+      "x": 0.05,
+      "y": 1.13,
+      "z": 28,
+      "surface": "ground"
+    },
+    {
+      "label": "memorial alternative lifted held glide above grove",
+      "seconds": 75.47,
+      "x": 35.95,
+      "y": 27,
+      "z": -27.01,
+      "surface": "air"
+    },
+    {
+      "label": "memorial flight returned to central canopy",
+      "seconds": 84,
+      "x": 6.4,
+      "y": 11,
+      "z": -6.4,
+      "surface": "canopy"
+    }
+  ],
+  "passed": [
+    "Optional decline and explicit acceptance",
+    "Three ordered airborne echo rings",
+    "High landing completion",
+    "Bridge return to central canopy",
+    "Grove-first crown and original return preserve unsolved growth across reload",
+    "Reconsider keeps previous reward until replacement",
+    "Memorial draft physically lifts player and returns to central canopy",
+    "Completed quest stays complete while using reward",
+    "Reward save/restore and legacy save defaults"
+  ],
+  "unverified": [
+    "Rendered scene",
+    "Touchscreen",
+    "Physical controller",
+    "Audio feel",
+    "Owner acceptance"
+  ]
+}

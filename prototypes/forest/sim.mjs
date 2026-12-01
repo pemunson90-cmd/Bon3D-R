@@ -1,4 +1,4 @@
-import { SPAWN, TREE, ROOT_TUNNEL, CANOPY, OBJECTS, SPORES, STREAM_DRAFT, EXTENT, terrainHeight, surfacesAt, inRootTunnel } from './layout.mjs';
+import { SPAWN, TREE, ROOT_TUNNEL, CANOPY, OBJECTS, SPORES, STREAM_DRAFT, GROVE, EXTENT, terrainHeight, surfacesAt, inRootTunnel } from './layout.mjs';
 
 export const SAVE_VERSION = 1;
 export const FIXED_STEP = 1 / 60;
@@ -12,7 +12,8 @@ export function createState() {
     player: { ...SPAWN, y: terrainHeight(SPAWN.x, SPAWN.z), vx: 0, vy: 0, vz: 0, yaw: Math.PI, grounded: true, form: 'upright', gliding: false, surface: 'ground' },
     weight: { ...groundObject(OBJECTS.weight), carried: false, surface: 'ground' },
     vane: 0, plateActive: false, growth: 0, growing: false,
-    flags: { grown: false, canopyReward: false, returned: false, rootVisited: false, canopyVisited: false },
+    flags: { grown: false, canopyReward: false, returned: false, rootVisited: false, canopyVisited: false, groveAccepted: false, groveComplete: false },
+    grove: { choice: 'none', ring: 0, active: false, attempts: 0, runTime: 0, dialogue: false, reconsidering: false },
     spores: [], events: [], message: 'The roots remember the way. Follow the amber trail down to the hollow log.', messageTime: 7,
     checkpoint: 'home', steps: 0, jumpBuffer: 0, coyote: 0.1, fallPeak: 0,
   };
@@ -47,6 +48,9 @@ export function getPrompt(s) {
     if (near(s, OBJECTS.plate, 2.5)) return { id: 'place', text: 'Set seedstone on the root scale' };
     return { id: 'drop', text: 'Set down seedstone' };
   }
+  if (near(s, GROVE.npc, 3) && s.player.grounded) return { id: 'grove-talk', text: s.flags.groveComplete ? 'Return the echo to Widow Wicker' : 'Listen to Widow Wicker' };
+  if (near(s, GROVE.pad, GROVE.pad.radius) && s.flags.groveAccepted && !s.flags.groveComplete && !s.grove.active) return { id: 'springcap', text: 'Jump on the springcap, hold glide, pass three echoes, then land on the high shelf' };
+  if (near(s, GROVE.pad, GROVE.pad.radius) && s.grove.choice === 'memorial') return { id: 'grove-draft', text: 'Jump and hold glide to ride the memorial wind' };
   if (near(s, OBJECTS.seed, 2.7) && !s.flags.grown) {
     if (s.growing) return { id: 'growing', text: 'The vine stair is growing' };
     if (!s.plateActive) return { id: 'seed-blocked', text: 'Nursery needs weight on the root scale' };
@@ -60,6 +64,15 @@ export function getPrompt(s) {
   return null;
 }
 export function getObjective(s) {
+  const inGrove = dist(s.player, GROVE.npc) < 21;
+  if (s.grove.active) return `Catch echo ${Math.min(3, s.grove.ring + 1)} / 3 in the air${s.grove.ring >= 3 ? ', then land on the high shelf' : '. Hold jump to glide.'}`;
+  if (inGrove && s.flags.groveComplete && s.grove.choice === 'none') return 'Bring the recovered echo back to the bellkeeper. Choose what the grove grows next.';
+  if (inGrove && s.flags.groveAccepted && !s.flags.groveComplete) return 'Jump on the springcap, catch three echoes in order, then land on the high shelf.';
+  if (inGrove && s.grove.choice === 'bridge') return 'The shared bough now returns to the central canopy. The bellkeeper can change your choice.';
+  if (inGrove && s.grove.choice === 'memorial') return 'The memorial draft lifts a held glide high above the grove. Return by wing or ground.';
+  if (inGrove && !s.flags.groveAccepted) return 'A split bell tree stands beyond the eastern ridge. Meet its bellkeeper.';
+  if (s.flags.returned && s.flags.groveAccepted && !s.flags.groveComplete) return 'Return to Bellweather Grove. Widow Wicker is waiting for the airborne echo.';
+  if (s.flags.returned && s.flags.groveComplete && s.grove.choice === 'none') return 'Bring the recovered echo to Widow Wicker in Bellweather Grove and choose its future.';
   if (s.flags.returned) return 'Loop complete. Explore both routes and gather the six wandering spores.';
   if (s.flags.canopyReward) return 'Follow the new east bough down. Plant the crown seed at the trailhead.';
   if (s.flags.grown) return 'Climb the vine stair. Circle the canopy to the crown seed on the north bough.';
@@ -67,6 +80,40 @@ export function getObjective(s) {
   if (!s.plateActive) return 'Carry the fallen seedstone onto the root scale in the northwest nursery.';
   if (!s.vane) return 'Turn the wind vane toward the nursery.';
   return 'Wake the nursery seed. Weight and wind can grow a new route.';
+}
+export function getGroveTarget(s) {
+  if (s.grove.active) return s.grove.ring < 3
+    ? { point: GROVE.rings[s.grove.ring], label: `Echo ${s.grove.ring + 1} / 3` }
+    : { point: GROVE.landing, label: 'Land on the high shelf' };
+  if (dist(s.player, GROVE.npc) >= 21) return s.flags.returned && s.flags.groveAccepted && (!s.flags.groveComplete || s.grove.choice === 'none')
+    ? { point: GROVE.npc, label: 'Return to Widow Wicker' } : null;
+  if (!s.flags.groveAccepted || s.flags.groveComplete && s.grove.choice === 'none') return { point: GROVE.npc, label: 'Widow Wicker, the bellkeeper' };
+  if (!s.flags.groveComplete) return { point: GROVE.pad, label: 'Springcap launch' };
+  if (s.grove.choice === 'memorial') return { point: GROVE.pad, label: 'Memorial updraft' };
+  return null;
+}
+export function chooseLore(s, choice) {
+  if (!s.grove.dialogue || !near(s, GROVE.npc, 3.4) || !s.player.grounded) return false;
+  if (choice === 'leave') { s.grove.dialogue = false; s.grove.reconsidering = false; return true; }
+  if (choice === 'accept') {
+    s.flags.groveAccepted = true; s.checkpoint = 'grove'; s.grove.dialogue = false;
+    emit(s, 'grove-accept', 'The bellkeeper waits. Jump on the springcap and gather three airborne echoes.'); return true;
+  }
+  if (choice === 'retry' && s.flags.groveAccepted) {
+    s.grove.dialogue = false; s.checkpoint = 'grove'; recover(s, 'Back at the grove approach. The springcap is ready for another attempt.'); return true;
+  }
+  if ((choice === 'bridge' || choice === 'memorial') && s.flags.groveComplete) {
+    s.grove.choice = choice; s.grove.dialogue = false; s.grove.reconsidering = false;
+    let stoneNote = '';
+    if (choice !== 'bridge' && !s.weight.carried && s.weight.surface === 'grove-bridge') {
+      const support = reachableWeightSurface(s, s.weight.x, s.weight.z, s.weight.y, 0.12);
+      if (support) putWeight(s, s.weight, support);
+      else { putWeight(s, OBJECTS.weight); stoneNote = ' The withdrawn bough returns the seedstone safely to the nursery.'; }
+    }
+    emit(s, 'grove-choice', (choice === 'bridge' ? 'A shared bough grows toward the central canopy.' : 'The memorial rings. A high updraft rises above the springcap.') + stoneNote); return true;
+  }
+  if (choice === 'rechoose' && s.flags.groveComplete) { s.grove.reconsidering = true; return true; }
+  return false;
 }
 function interact(s) {
   const prompt = getPrompt(s);
@@ -89,6 +136,8 @@ function interact(s) {
       break;
     }
     case 'vane': s.vane = 1 - s.vane; emit(s, 'vane', s.vane ? 'Wind now feeds the nursery. The stream draft rests.' : 'Wind now rises beside the stream.'); break;
+    case 'grove-talk': s.grove.dialogue = true; emit(s, 'grove-talk'); break;
+    case 'springcap': case 'grove-draft': emit(s, 'hint', prompt.text); break;
     case 'grow': s.growing = true; emit(s, 'growth', 'Weight holds the shutter. Wind wakes the seed. A path takes root.'); break;
     case 'reward': s.flags.canopyReward = true; s.checkpoint = 'canopy'; emit(s, 'reward', 'Crown seed gathered. The east bough unfurls a route home.'); break;
     case 'return': s.flags.returned = true; s.checkpoint = 'home'; emit(s, 'return', 'A fallen thing becomes a beginning. The forest loop is complete.'); break;
@@ -96,11 +145,13 @@ function interact(s) {
   }
 }
 function recover(s, why = 'Returned to safe roots. Your discoveries remain.') {
-  const target = s.checkpoint === 'canopy' && s.flags.canopyReward ? OBJECTS.reward : s.checkpoint === 'nursery' ? { x: -13, z: -17 } : SPAWN;
+  const target = s.checkpoint === 'grove' && s.flags.groveAccepted ? { x: 34, z: -25 }
+    : s.checkpoint === 'canopy' && s.flags.canopyReward ? OBJECTS.reward : s.checkpoint === 'nursery' ? { x: -13, z: -17 } : SPAWN;
   Object.assign(s.player, groundObject(target), { vx: 0, vy: 0, vz: 0, grounded: true, gliding: false, surface: target.y ? 'canopy' : 'ground' });
   if (s.weight.carried) putWeight(s, OBJECTS.weight);
   s.plateActive = scalePressed(s);
   s.jumpBuffer = 0; s.coyote = 0.1; s.fallPeak = s.player.y;
+  s.grove.active = false; s.grove.ring = 0; s.grove.runTime = 0; s.grove.dialogue = false; s.grove.reconsidering = false;
   emit(s, 'recover', why);
 }
 function horizontalCollision(s, oldX, oldZ) {
@@ -108,6 +159,12 @@ function horizontalCollision(s, oldX, oldZ) {
   if (d < TREE.radius + r) {
     const angle = Math.atan2(p.x || oldX || 1, p.z || oldZ);
     p.x = Math.sin(angle) * (TREE.radius + r); p.z = Math.cos(angle) * (TREE.radius + r);
+  }
+  const groveD = dist(p, GROVE.tree);
+  if (groveD < GROVE.tree.radius + r && p.y < terrainHeight(GROVE.tree.x, GROVE.tree.z) + GROVE.tree.height) {
+    const angle = Math.atan2(p.x - GROVE.tree.x || 1, p.z - GROVE.tree.z);
+    p.x = GROVE.tree.x + Math.sin(angle) * (GROVE.tree.radius + r);
+    p.z = GROVE.tree.z + Math.cos(angle) * (GROVE.tree.radius + r);
   }
   if (p.form === 'upright' && inRootTunnel(p.x, p.z, r)) {
     const base = terrainHeight(p.x, p.z);
@@ -152,11 +209,21 @@ export function step(s, input = {}, dt = FIXED_STEP) {
   s.coyote = p.grounded ? 0.11 : Math.max(0, s.coyote - dt);
   if (s.jumpBuffer > 0 && s.coyote > 0) {
     p.vy = p.form === 'torso' ? 6.4 : 8.6; p.grounded = false; s.coyote = 0; s.jumpBuffer = 0; emit(s, 'jump');
+    if (p.form === 'upright' && !s.weight.carried && s.flags.groveAccepted && dist(p, GROVE.pad) < GROVE.pad.radius
+      && Math.abs(p.y - terrainHeight(GROVE.pad.x, GROVE.pad.z)) < 0.55) {
+      p.vy = GROVE.pad.launch;
+      emit(s, 'grove-bounce');
+      if (!s.flags.groveComplete) {
+        s.grove.active = true; s.grove.ring = 0; s.grove.runTime = 0; s.grove.attempts++;
+        emit(s, 'grove-start', 'Three echoes, one flight. Hold jump to glide; land on the high shelf.');
+      }
+    }
   }
   const oldX = p.x, oldZ = p.z, oldY = p.y, wasGrounded = p.grounded;
   p.x += p.vx * dt; p.z += p.vz * dt;
   horizontalCollision(s, oldX, oldZ);
-  const streamDraft = s.vane === 0 && dist(p, STREAM_DRAFT) < STREAM_DRAFT.radius && p.y < STREAM_DRAFT.ceiling;
+  const streamDraft = s.vane === 0 && dist(p, STREAM_DRAFT) < STREAM_DRAFT.radius && p.y < STREAM_DRAFT.ceiling
+    || s.grove.choice === 'memorial' && dist(p, GROVE.draft) < GROVE.draft.radius && p.y < GROVE.draft.ceiling;
   p.gliding = p.form === 'upright' && !p.grounded && (p.vy < 0 || streamDraft) && !!input.jumpHeld && !s.weight.carried;
   p.inUpdraft = streamDraft && p.gliding;
   if (streamDraft && p.gliding) p.vy = Math.min(4.8, p.vy + dt * 28);
@@ -181,6 +248,22 @@ export function step(s, input = {}, dt = FIXED_STEP) {
     if (!wasGrounded) emit(s, 'land');
     s.fallPeak = p.y;
   } else { p.surface = 'air'; s.fallPeak = Math.max(s.fallPeak, p.y); }
+  if (s.grove.active) {
+    s.grove.runTime += dt;
+    const ring = GROVE.rings[s.grove.ring];
+    if (ring && !p.grounded && p.form === 'upright' && Math.hypot(p.x - ring.x, p.z - ring.z, p.y + 0.65 - ring.y) < ring.radius) {
+      s.grove.ring++; emit(s, 'grove-ring', s.grove.ring === 3 ? 'All three echoes gathered. Land on the high shelf.' : `Echo ${s.grove.ring} / 3 gathered.`);
+    }
+    if (p.grounded && s.grove.runTime > 0.15) {
+      s.grove.active = false;
+      if (s.grove.ring === 3 && p.surface === 'grove-landing') {
+        s.flags.groveComplete = true; s.checkpoint = 'grove';
+        emit(s, 'grove-complete', 'The echo rests with you. Bring it back to the bellkeeper.');
+      } else { s.grove.ring = 0; emit(s, 'grove-fail', 'The echo scattered safely. Return to the springcap and try another flight.'); }
+    } else if (s.grove.runTime > 18) {
+      s.grove.active = false; s.grove.ring = 0; emit(s, 'grove-fail', 'The echo faded. The springcap can start another flight.');
+    }
+  }
   if (inRootTunnel(p.x, p.z) && p.form === 'torso' && p.y < terrainHeight(p.x, p.z) + 1.3) s.flags.rootVisited = true;
   if (p.y > 9.5 && Math.abs(Math.hypot(p.x, p.z) - CANOPY.radius) < 3 && p.grounded) s.flags.canopyVisited = true;
   if (p.grounded && p.y < 3 && dist(p, { x: -13, z: -17 }) < 7 && s.checkpoint === 'home') s.checkpoint = 'nursery';
@@ -196,7 +279,7 @@ export function step(s, input = {}, dt = FIXED_STEP) {
   return s;
 }
 export function serialize(s) {
-  return { version: SAVE_VERSION, flags: { ...s.flags }, spores: [...s.spores], vane: s.vane, growth: s.growth, weight: { ...s.weight }, checkpoint: s.checkpoint, time: s.time };
+  return { version: SAVE_VERSION, flags: { ...s.flags }, grove: { choice: s.grove.choice, attempts: s.grove.attempts }, spores: [...s.spores], vane: s.vane, growth: s.growth, weight: { ...s.weight }, checkpoint: s.checkpoint, time: s.time };
 }
 export function restore(data) {
   const s = createState();
@@ -204,13 +287,17 @@ export function restore(data) {
   for (const key of Object.keys(s.flags)) s.flags[key] = data.flags?.[key] === true;
   // Completion implies the route prerequisite. Saves never strand a player on missing branches.
   if (s.flags.returned) s.flags.canopyReward = true;
-  if (s.flags.canopyReward) s.flags.grown = true;
+  const alternateCanopySave = data.flags?.grown === false && s.flags.groveComplete && !!data.grove;
+  if (s.flags.canopyReward && !alternateCanopySave) s.flags.grown = true;
+  if (s.flags.groveComplete) s.flags.groveAccepted = true;
+  s.grove.choice = s.flags.groveComplete && ['bridge', 'memorial'].includes(data.grove?.choice) ? data.grove.choice : 'none';
+  s.grove.attempts = Number.isFinite(data.grove?.attempts) ? Math.max(0, Math.floor(data.grove.attempts)) : 0;
   s.growth = s.flags.grown ? 1 : clamp(Number(data.growth) || 0, 0, 1);
   s.growing = s.growth > 0 && s.growth < 1;
   s.vane = data.vane === 1 ? 1 : 0;
   s.spores = SPORES.filter(p => Array.isArray(data.spores) && data.spores.includes(p.id)).map(p => p.id);
   s.time = Number.isFinite(data.time) ? Math.max(0, data.time) : 0;
-  s.checkpoint = ['nursery', 'canopy'].includes(data.checkpoint) ? data.checkpoint : 'home';
+  s.checkpoint = ['nursery', 'canopy', 'grove'].includes(data.checkpoint) ? data.checkpoint : 'home';
   if (data.weight && !data.weight.carried && Number.isFinite(data.weight.x + data.weight.z)
     && Math.abs(data.weight.x) < EXTENT && Math.abs(data.weight.z) < EXTENT
     && Math.hypot(data.weight.x, data.weight.z) > TREE.radius + 0.5) {

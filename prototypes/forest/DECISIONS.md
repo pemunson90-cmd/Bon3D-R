@@ -18,3 +18,18 @@ All entries are reversible implementation choices under Pat's explicit independe
 | F12 | Decorative mushroom homes and logging stumps supply place context. They are scenery, not enterable interiors. Authored character lines are field-note candidates, not a complete NPC/dialogue system. |
 
 The first artifact and source snapshot were checkpointed before refinement. Git staging was attempted normally and denied at `.git/index.lock`; no alternate index, Git-directory copy, remote API workaround or permission bypass was used.
+
+## Study 02 expansion
+
+Pat directly authorized another grove/canopy branch, distinct traversal challenge and lore encounter. The unchanged study 01 source and artifact were checkpointed before editing. The new scene remains provisional and isolated.
+
+| ID | Decision and reason |
+|---|---|
+| F13 | Expand the terrain envelope to 108 m square and add Bellweather Grove beyond the old northeast boundary. Localized terrain changes preserve the old root, stream, growth and return routes. Move former horizon trees outside the enlarged traversable area. |
+| F14 | Make the springcap a deliberate upright Jump, followed by three ordered airborne echoes and a required landing on the listening nest. A failed flight clears only the attempt. Retry is available in conversation and through another ordinary launch. |
+| F15 | Put Widow Wicker physically in the scene, with a brief optional request and silent protagonist gesture choices. Rowan and the logging-survey history are authored only for this prototype. |
+| F16 | Return the echo for either a walkable bough to the central canopy or a memorial bloom with a 27 m ceiling updraft. Both choices are mechanically useful and reversible. Reconsidering is transient and does not retract the current reward until a replacement is selected. |
+| F17 | Allow the grove first as a legitimate alternate path. New saves distinguish alternate canopy access from completing the original growth puzzle. Legacy saves retain their existing safe prerequisite repair. |
+| F18 | Keep bridge support, visible geometry, carried-stone placement and reward replacement coherent. If the removed bridge held a stone without another support, return it safely to the nursery with explicit feedback. |
+| F19 | Cache static terrain-map painting, reuse camera/marker vectors and the ray-hit array, and update textual HUD at 10 Hz while movement/camera remain real time. Rate-limit failed storage retries too. These reduce repeated CPU/DOM work; no device latency or FPS improvement is claimed without measurement. |
+| F20 | Separate grove rendering and dialogue into their own modules, centralize build identity and refuse duplicate checkpoint names. Preserve every milestone and record scoped route, dialogue, geometry and persistence evidence. |

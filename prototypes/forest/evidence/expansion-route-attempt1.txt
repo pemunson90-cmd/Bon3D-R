@@ -1,0 +1,7 @@
+Final integration route attempt 1 failed in the new deliberately missed-flight segment.
+Command: node prototypes/forest/verify-expansion.mjs
+Observed assertion at talk(), line 27, called from line 54:
+  actual: 'springcap'
+  expected: 'grove-talk'
+
+The driver remained on the launch mushroom after landing. Its contextual prompt correctly described the springcap. The driver now walks to Widow Wicker before using the retry conversation. No gameplay source was changed for this correction. The subsequent run is captured separately in expansion-route.json.

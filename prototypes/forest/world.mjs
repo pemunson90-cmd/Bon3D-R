@@ -2,6 +2,7 @@
 import * as THREE from 'three/webgpu';
 import { terrainHeight, EXTENT, TREE, SPAWN, OBJECTS, ROOT_TUNNEL, CANOPY, GROWTH_PATH, RETURN_PATH, PATH_WIDTH, SPORES, STREAM_DRAFT } from './layout.mjs';
 import { C, seeded, colorGeometry, transform, mergeGeometry, box, cylinder, ball, ring, branch, leafGeometry, mesh, ribbon } from './world-helpers.mjs';
+import { createGroveView } from './grove-view.mjs';
 
 const TAU = Math.PI * 2;
 const noRaycast = () => {};
@@ -9,13 +10,15 @@ const noRaycast = () => {};
 function makeTerrain() {
   const verts = [], colors = [];
   const step = 1, lo = -EXTENT, hi = EXTENT;
-  const soil = new THREE.Color(0x555d43), moss = new THREE.Color(0x75805a), root = new THREE.Color(0x3c4d46), ridge = new THREE.Color(0x68746a);
+  const soil = new THREE.Color(0x555d43), moss = new THREE.Color(0x75805a), root = new THREE.Color(0x3c4d46), ridge = new THREE.Color(0x68746a), groveSoil = new THREE.Color(0x8c8176);
   const add = (x, z) => {
     const y = terrainHeight(x, z);
     verts.push(x, y, z);
     const steep = Math.min(1, Math.hypot(terrainHeight(x + .35, z) - terrainHeight(x - .35, z), terrainHeight(x, z + .35) - terrainHeight(x, z - .35)) * 1.2);
     const c = soil.clone().lerp(moss, .5 + .3 * Math.sin(x * .31 + z * .16)).lerp(ridge, steep * .45);
     if (x < -13 && x > -25) c.lerp(root, .48);
+    const groveTint = Math.max(0, Math.min(1, (x - 27) / 12)) * Math.max(0, Math.min(1, (-z - 12) / 13));
+    c.lerp(groveSoil, groveTint * .8);
     const shade = .95 + .045 * Math.sin(x * 1.1 + z * .8);
     c.multiplyScalar(shade);
     colors.push(c.r, c.g, c.b);
@@ -298,7 +301,7 @@ export function createWorld() {
 
   // Peripheral trunks frame the basin beyond the playable boundary.
   for (let i = 0; i < 33; i++) {
-    const a = i / 33 * TAU, radius = 43 + rng() * 10, x = Math.cos(a) * radius, z = Math.sin(a) * radius;
+    const a = i / 33 * TAU, radius = EXTENT + 5 + rng() * 10, x = Math.cos(a) * radius, z = Math.sin(a) * radius;
     const y = terrainHeight(Math.max(-EXTENT, Math.min(EXTENT, x)), Math.max(-EXTENT, Math.min(EXTENT, z))), h = 15 + rng() * 16;
     staticParts.push(branch([x, y - 2, z], [x + (rng() - .5) * 3, y + h, z], 1 + rng(), .22, 0x3f514b, 0x253f3b));
     foliageParts.push(transform(ball(1, 0x385448, 0x263f3b, 1), x, y + h, z, 0, 0, 0, 5, 3.5, 5));
@@ -374,6 +377,7 @@ export function createWorld() {
   const staticMesh = mesh(mergeGeometry(staticParts), lit, scene); staticMesh.name = 'batched-original-scenery';
   const foliageMesh = mesh(mergeGeometry(foliageParts), lit, scene); foliageMesh.name = 'batched-original-foliage';
   mesh(mergeGeometry(glowParts), glow, scene).name = 'batched-guidance-lights';
+  const groveView = createGroveView({ scene, lit, glow, routeGeometry, cameraObstacles });
   const motes = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.035), new THREE.MeshBasicMaterial({ color: 0xc3e4b4 }), 70);
   scene.add(motes);
   const moteSeeds = Array.from({ length: 70 }, () => ({ x: (rng() - .5) * 64, z: (rng() - .5) * 64, y: 1 + rng() * 10, phase: rng() * TAU }));
@@ -467,6 +471,7 @@ export function createWorld() {
       dummy.scale.setScalar(.65 + Math.sin(time * 1.6 + m.phase) * .3); dummy.updateMatrix(); motes.setMatrixAt(i, dummy.matrix);
     }
     motes.instanceMatrix.needsUpdate = true;
+    groveView.update(state, dt, { gentle });
   }
 
   return { scene, player, update, cameraObstacles, terrain, stats: { terrainTriangles: terrain.geometry.getAttribute('position').count / 3, proceduralOnly: true } };

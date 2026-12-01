@@ -13,6 +13,7 @@ export const CONTENT = Object.freeze({
     canopy: { title: 'Above the roots', text: 'Climb the living route around the central tree. The crown holds a seed worth bringing home.' },
     return: { title: 'The long way home, shortened', text: 'Follow the opened return route back to the clearing. The forest keeps the path you grew.' },
     complete: { title: 'A complete little circle', text: 'Seed returned. Explore the root trail and canopy again, or start a fresh walk.' },
+    grove: { title: 'A name in the rings', text: 'Follow the northeast trail to Bellweather Grove. Widow Wicker has an echo to recover and a place to remember.' },
   },
   journal: [
     { id: 'roots', title: 'The low road', text: 'Under the roots, a smaller shape fits where an upright body cannot. The descent is a route, not a loading screen.' },
@@ -21,6 +22,7 @@ export const CONTENT = Object.freeze({
     { id: 'growth', title: 'Death makes room', text: 'The seed-stone and wind wake new growth. Once grown, the route stays: this small forest asks for an experiment, not repeated chores.' },
     { id: 'canopy', title: 'A second forest overhead', text: 'The same central tree anchors two journeys. Below are roots and earth; above are exposed branches and a view back to the start.' },
     { id: 'return', title: 'Leave a way back', text: 'The crown reward opens a return route. A finished climb should change the walk home.' },
+    { id: 'grove', title: 'A name in the rings', text: 'An upright jump on the springcap launches a glide through three ordered bell-rings. Land on the high listening nest and bring its echo to Widow Wicker. Your choice grows a shared bridge or a memorial updraft; revisit her to change it.' },
   ],
   npcs: {
     rootKeeper: {
@@ -46,6 +48,6 @@ export const CONTENT = Object.freeze({
       },
     },
   },
-  routeLabels: { roots: 'Root trail', canopy: 'Canopy walk', clearing: 'Return clearing', windworks: 'Abandoned windworks', tree: 'The old tree' },
+  routeLabels: { roots: 'Root trail', canopy: 'Canopy walk', clearing: 'Return clearing', windworks: 'Abandoned windworks', tree: 'The old tree', grove: 'Bellweather Grove' },
   credits: 'Original procedural geometry, writing and sound. Built locally for Bon3D/R. No imported art, recordings or fonts.',
 });

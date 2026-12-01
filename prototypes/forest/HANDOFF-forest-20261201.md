@@ -1,5 +1,27 @@
 # Mourning Wood prototype checkpoint
 
+## Active expansion checkpoint: completed locally
+
+Pat authorized a larger forest on this follow-up: another grove/canopy branch, distinct traversal challenge and a lore encounter, with preserved opening/return routes. Current branch remains `codex/bon3d-forest-20261201`, HEAD `23e578702f2654ef61f21f87e17d8e0985ece4d3` (`Preserve Bon3D forest offline prototype and evidence`), observed already present at resumption. This turn has not committed or pushed.
+
+Before edits, the working HTML and source/evidence were preserved without overwrite at `checkpoints/milestone-04-before-expansion/`. HTML SHA256 remains `b66b1323be98b981feb3189d229e9ecdc34e7e83495d634676d8f38dad79c6eb`; source/evidence ZIP SHA256 is `cde4978ead06872ffdf6097e77af2de35f025359f3a8dac7b7bb99d89b28f579`.
+
+Expansion source is integrated: a 108 m square terrain envelope, newly sculpted Bellweather Grove, ordered bounce/glide echoes, visible Widow Wicker and Rowan's survey-marked stump, reversible walking-bridge/memorial-draft rewards, silent-gesture dialogue, map and save migration. Existing opening and six spores remain. The grove can be played first without falsely completing the original growth puzzle. Reconsider/cancel preserves the current reward; bridge withdrawal recovers a stranded stone safely. Map painting is cached and camera scratch objects reused, without claiming measured device performance.
+
+Working artifact: `Mourning-Wood.html`, **913,099 bytes**, SHA256 `4ac045adc99e54b2a8e279cdcd57c684318df917a6805318daaf554b99134c5c`. Identity `FOREST STUDY 02 / BELLWEATHER GROVE / 2026.12.01`; precise source hashes in `evidence/build.json`. Milestone 05 preserves the UI/simulation build before new scenery was connected; milestone 06 preserves integrated scenery and a source ZIP; milestone 07 preserves final artifact and source/evidence. Earlier checkpoints remain untouched.
+
+Final evidence: original loop passed at 65.82 simulated seconds and all six spores by 99 seconds; new ordinary-control route passed in 84 simulated seconds, including a missed flight and actual retry, bridge return, grove-first original return, reversible choice, and memorial flight back to the canopy. Dialogue lifecycle and stone persistence fixtures passed. All 174 old/new CPU geometry probes passed, maximum sampled difference 0.0561 m. Offline build passed. See [QA.md](QA.md) for exact commands, one corrected driver assertion, fixtures versus ordinary input, and evidence links. Do not rerun these without source changes or new findings.
+
+Browser, GPU presentation, sound listening, Fold7, physical controller, frame rate and owner acceptance remain unobserved. No browser access was attempted. Nothing was deployed and the campaign/runtime remains untouched. Current source changes and new files are all inside this subtree.
+
+Next executable action: permitted human play of both loops and both grove reward routes, following README/QA; record backend, camera, control, audio and device observations. If Git writes remain unavailable, Dot can stage only `STAGING-PATHS.txt` on this candidate, using the guarded instructions preserved below. No work continues asynchronously.
+
+Final preservation: `checkpoints/milestone-07-source-and-evidence.zip`, SHA256 `fa5147dffe84b35a4f62595d489b199917c775e595c94afac88b9ec4bc790812`. Package integrity confirms current source hashes, embedded dependencies/license, all referenced UI IDs, and unchanged baseline HTML/source archives. See `evidence/expansion-package-integrity.json`.
+
+Current Git attempt: `git add --pathspec-from-file=prototypes/forest/STAGING-PATHS.txt` failed with `.git/index.lock: Permission denied` on this follow-up too. No files staged, no new commit or push. `evidence/expansion-git-staging.txt` records the result. Dot should use the refreshed allowlist and the same named branch only. This is an ordinary filesystem permission failure; no bypass or permission change was attempted.
+
+## Previous delivery record
+
 ## Final state
 
 - Candidate: `codex/bon3d-forest-20261201`; HEAD remains `07f9a863bb56c8155aa5f7c257e669888c6e9634`. No new commit or push.

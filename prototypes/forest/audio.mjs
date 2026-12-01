@@ -1,6 +1,7 @@
 // Original oscillator/noise score for this local prototype. No recordings or network assets.
 const ROOT_NOTES = [50, null, 57, 60, 62, null, 57, null, 53, null, 60, 65, 62, null, 60, null];
 const CROWN_NOTES = [62, 69, null, 72, 74, 69, null, 65, 67, null, 72, 77, 74, 72, 69, null];
+const GROVE_NOTES = [62, null, 65, 69, null, 74, 72, null, 60, null, 65, 67, null, 69, 62, null];
 const hz = midi => 440 * 2 ** ((midi - 69) / 12);
 
 export class ForestAudio {
@@ -15,6 +16,7 @@ export class ForestAudio {
     this.nextBeat = 0;
     this.beat = 0;
     this.crown = false;
+    this.grove = false;
     this.lastEvent = new Map();
   }
 
@@ -107,13 +109,14 @@ export class ForestAudio {
     const c = this.context;
     const time = c.currentTime;
     this.crown = Number(state?.player?.y ?? 0) > 8;
+    this.grove = !!(state?.grove?.dialogue || state?.grove?.active);
     const gust = 0.5 + Math.sin((state?.time ?? time) * 0.37) * 0.5;
     this.windGain.gain.setTargetAtTime((this.crown ? 0.032 : 0.014) + gust * 0.012, time, 0.4);
     this.windFilter.frequency.setTargetAtTime(this.crown ? 780 : 330, time, 0.7);
     // Do not replay a backlog after a suspended tab or device interruption.
     if (this.nextBeat < time - 0.5) this.nextBeat = time + 0.05;
     while (this.nextBeat < time + 0.12) {
-      const notes = this.crown ? CROWN_NOTES : ROOT_NOTES;
+      const notes = this.grove ? GROVE_NOTES : this.crown ? CROWN_NOTES : ROOT_NOTES;
       const note = notes[this.beat % notes.length];
       if (note !== null) {
         this.tone(note, this.nextBeat, 1.1, this.crown ? 0.09 : 0.08, 'sine');
@@ -121,7 +124,7 @@ export class ForestAudio {
       }
       if (this.beat % 8 === 0) this.tone(this.beat % 16 === 0 ? 38 : 41, this.nextBeat, 2.9, 0.07, 'sine');
       this.beat++;
-      this.nextBeat += this.crown ? 0.48 : 0.56;
+      this.nextBeat += this.grove ? 0.52 : this.crown ? 0.48 : 0.56;
     }
   }
 
@@ -131,7 +134,21 @@ export class ForestAudio {
     const time = this.context.currentTime;
     if (time - (this.lastEvent.get(name) ?? -100) < 0.16) return;
     this.lastEvent.set(name, time);
-    if (/complete|return|home|reward|collect|seed/.test(name)) {
+    if (/grove-bounce|^bounce$/.test(name)) {
+      this.tone(45, time, 0.23, 0.13, 'triangle', 19);
+      this.tone(69, time + 0.035, 0.38, 0.09, 'sine', 12);
+    } else if (/grove-ring|^ring$/.test(name)) {
+      this.tone(81, time, 0.6, 0.12);
+      this.tone(93, time + 0.02, 0.34, 0.025);
+    } else if (/grove-fail|challenge-fail/.test(name)) {
+      [69, 65, 62].forEach((n, i) => this.tone(n, time + i * 0.09, 0.4, 0.075));
+    } else if (/grove-accept|grove-start|challenge-start/.test(name)) {
+      [62, 69, 74].forEach((n, i) => this.tone(n, time + i * 0.08, 0.5, 0.08, 'triangle'));
+    } else if (/grove-complete|echo|reunion/.test(name)) {
+      [50, 62, 65, 69, 74].forEach((n, i) => this.tone(n, time + i * 0.14, 1.5, 0.1));
+    } else if (/grove-choice|choice-bridge|choice-memorial/.test(name)) {
+      [50, 57, 62, 69].forEach((n, i) => this.tone(n, time + i * 0.12, 1.6, 0.09));
+    } else if (/complete|return|home|reward|collect|seed/.test(name)) {
       [62, 65, 69, 74, 77].forEach((n, i) => this.tone(n, time + i * 0.11, 1.1, 0.14));
     } else if (/grow|growth|bloom/.test(name)) {
       [50, 57, 62, 65, 69, 74].forEach((n, i) => this.tone(n, time + i * 0.14, 1.2, 0.1, 'triangle'));
