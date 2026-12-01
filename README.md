@@ -29,8 +29,8 @@ effects, UI art and text. There are no imported models, images, fonts or audio f
   opening it straight from disk (`file://`) has **not** been tested, and browsers may restrict WebGPU
   or storage there.
 
-Requirements for development: Node 20+ (built with Node 24.14.1, npm 11.11.0). Playing needs only a
-browser. The renderer prefers **WebGPU** and falls back to WebGL2; the pause menu's Options screen
+Development was done with Node 24.14.1 and npm 11.11.0; other Node versions are untested. Playing
+needs only a browser. The renderer prefers **WebGPU** and falls back to WebGL2; the pause menu's Options screen
 shows which one is actually in use. `?gl=1` in the address forces the WebGL2 fallback for testing.
 
 ## Controls
