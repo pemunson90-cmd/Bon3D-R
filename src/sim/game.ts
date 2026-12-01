@@ -1,0 +1,1031 @@
+// Game simulation: progression, interactables, encounters, rail, dialogue and saving.
+// No rendering or browser APIs in here, so the whole thing can be stepped headless in tests.
+import { Collider, Contact, sphereVs } from './colliders';
+import { V3, v3, hyp, dist3, clamp, approach, rng, yawOf, angleApproach } from './math';
+import { Player, SimInput, emptyInput, Form } from './player';
+import {
+  Level, buildLevel, KILL_Y, zoneAt, CollectibleDef, GateDef, BlockDef, EnemyDef, OVERLOOK, YARD, BELFRY, HOLLOW, ZONE_NAMES,
+} from './level';
+import { Boss, BossHost, Francis, Bat, Lilith } from './bosses';
+import { RailSeg, railPos, STATIONS } from './rail';
+import { KV, MemoryKV, SaveData, SCHEMA, loadSave, writeSave, clearSave, LoadStatus } from './save';
+import { BONES, SKILLS, DIALOGUE, LORE, TUTORIALS, Line, SkillDef } from '../data/defs';
+
+export type Mode = 'play' | 'dialogue' | 'card' | 'cutscene' | 'rail' | 'choice' | 'complete';
+export interface SimEvent { t: string; id?: string; x?: number; y?: number; z?: number; a?: number; text?: string; who?: string }
+export interface DialogueState { lines: Line[]; i: number; shown: number; onDone?: () => void }
+export interface CardState { title: string; boneName: string; skills: SkillDef[]; t: number; onDone?: () => void }
+export interface ChoiceState { title: string; options: string[]; i: number; onPick: (i: number) => void; cool: number }
+export interface Pickup { def: CollectibleDef; pos: V3; visible: boolean; pull: boolean; bob: number }
+export interface Drop { pos: V3; life: number; pull: boolean }
+export interface EnemyState { def: EnemyDef; pos: V3; yaw: number; state: string; t: number; alive: boolean; vx: number; vz: number; hop: number }
+export interface BlockState { def: BlockDef; col: Collider; pullT: number }
+export interface Fork { left: string; right: string; leftLabel: string; rightLabel: string; choice: 'left' | 'right' | null; dist: number }
+export interface Cart {
+  riding: boolean; at: string; seg: string; dir: number; s: number; speed: number;
+  hopY: number; hopV: number; pos: V3; tan: V3; yaw: number; fork: Fork | null; from: string; hopHit: Set<string>;
+}
+
+const _c: Contact = { nx: 0, ny: 0, nz: 0, depth: 0 };
+const FRAG_TOTAL_NOTE = 'fragments';
+
+export class Game implements BossHost {
+  level: Level;
+  cols: Collider[];
+  player = new Player();
+  mode: Mode = 'play';
+  time = 0; playTime = 0;
+  events: SimEvent[] = [];
+  rand = rng(20261130);
+  kv: KV;
+
+  // durable progression
+  bones = new Set<string>(); skills = new Set<string>(); defeated = new Set<string>(); stations = new Set<string>();
+  collected = new Set<string>(); lore = new Set<string>(); tutorials = new Set<string>(); flags = new Set<string>();
+  checkpointId = 'cp_spawn'; sliceComplete = false;
+  loadStatus: LoadStatus = 'none';
+  saveFailed = false;
+
+  // runtime
+  dialogue: DialogueState | null = null;
+  card: CardState | null = null;
+  choice: ChoiceState | null = null;
+  cutscene: { id: string; t: number; dur: number } | null = null;
+  pickups: Pickup[] = [];
+  drops: Drop[] = [];
+  enemies: EnemyState[] = [];
+  blocks: BlockState[] = [];
+  broken = new Set<string>();
+  plateDown: Record<string, boolean> = {};
+  gateAmt: Record<string, number> = {};
+  bosses: { francis: Francis; bat: Bat; lilith: Lilith };
+  bossList: Boss[];
+  cart: Cart;
+  zone = 'arena';
+  prompt: { label: string; kind: string } | null = null;
+  deadT = 0;
+  textSpeed = 48;
+  hintCool = 0;
+  hazardHot: Record<string, boolean> = {};
+  crusherOff: Record<string, number> = {};
+  bannerZone = '';
+
+  constructor(kv?: KV) {
+    this.kv = kv ?? new MemoryKV();
+    this.level = buildLevel();
+    this.cols = this.level.colliders;
+    this.bosses = { francis: new Francis(), bat: new Bat(), lilith: new Lilith() };
+    this.bossList = [this.bosses.francis, this.bosses.bat, this.bosses.lilith];
+    this.cart = {
+      riding: false, at: 'stationA', seg: 'seg_a', dir: 1, s: 0, speed: 0, hopY: 0, hopV: 0,
+      pos: v3(), tan: v3(0, 0, 1), yaw: 0, fork: null, from: 'stationA', hopHit: new Set(),
+    };
+    this.resetRuntime();
+  }
+
+  // ───────────────────────── setup / persistence ─────────────────────────
+  private resetRuntime() {
+    const L = this.level;
+    this.pickups = L.collectibles.map(def => ({ def, pos: { ...def.pos }, visible: false, pull: false, bob: this.rand() * 6 }));
+    this.enemies = L.enemies.map(def => ({ def, pos: { ...def.home }, yaw: 0, state: 'idle', t: 1 + this.rand(), alive: true, vx: 0, vz: 0, hop: 0 }));
+    this.blocks = L.blocks.map(def => { def.col.c.x = def.home.x; def.col.c.y = def.home.y; def.col.c.z = def.home.z; return { def, col: def.col, pullT: 0 }; });
+    this.broken.clear();
+    for (const c of L.crates) c.col.on = true;
+    for (const g of L.gates) { this.gateAmt[g.id] = 0; for (const c of g.cols) c.on = true; }
+    for (const p of L.plates) this.plateDown[p.id] = false;
+    for (const b of this.bossList) b.reset();
+    this.drops.length = 0;
+    this.dialogue = null; this.card = null; this.choice = null; this.cutscene = null;
+    this.deadT = 0; this.cart.riding = false; this.cart.at = 'stationA'; this.parkCart();
+    this.events.length = 0;
+  }
+
+  hasSave(): boolean { const r = loadSave(this.kv); this.loadStatus = r.status; return !!r.data; }
+
+  newGame() {
+    this.bones = new Set(['ribcage', 'pelvis']); this.skills.clear(); this.defeated.clear(); this.stations.clear();
+    this.collected.clear(); this.lore.clear(); this.tutorials.clear(); this.flags.clear();
+    this.checkpointId = 'cp_spawn'; this.sliceComplete = false; this.playTime = 0;
+    this.resetRuntime();
+    const p = this.player;
+    p.form = 'torso'; p.r = 0.5; p.maxHealth = 4; p.health = 4; p.invuln = 0;
+    p.teleport(this.level.spawn.x, this.level.spawn.y, this.level.spawn.z, this.level.spawnYaw);
+    this.recomputeCaps();
+    this.refreshWorld(true);
+    this.zone = 'arena'; this.bannerZone = '';
+    this.save();
+    this.mode = 'cutscene'; this.cutscene = { id: 'opening', t: 0, dur: 11 };
+    this.emit({ t: 'cutscene', id: 'opening' });
+  }
+
+  /** Loads the stored save. Returns false if there is none (or it is unusable). */
+  continueGame(): boolean {
+    const r = loadSave(this.kv);
+    this.loadStatus = r.status;
+    if (!r.data) return false;
+    const d = r.data;
+    this.bones = new Set(d.boneIds); this.skills = new Set(d.skillIds); this.defeated = new Set(d.defeatedBossIds);
+    this.stations = new Set(d.unlockedStationIds); this.collected = new Set(d.collectedIds); this.lore = new Set(d.loreIds);
+    this.tutorials = new Set(d.tutorialIds); this.flags = new Set(d.flags);
+    this.checkpointId = this.level.checkpoints.some(c => c.id === d.checkpointId) ? d.checkpointId : 'cp_spawn';
+    this.sliceComplete = d.sliceComplete; this.playTime = d.playTime || 0;
+    this.bones.add('ribcage'); this.bones.add('pelvis');
+    this.resetRuntime();
+    const p = this.player;
+    p.maxHealth = d.maxHealth; p.health = p.maxHealth;
+    this.repairDerived();
+    this.recomputeCaps();
+    this.refreshWorld(true);
+    p.form = 'torso'; p.r = 0.5;
+    this.placeAtCheckpoint();
+    if (d.form === 'upright' && this.bones.has('legs')) p.setForm('upright', this.cols);
+    this.mode = 'play';
+    this.zone = zoneAt(p.pos, 'arena'); this.bannerZone = '';
+    return true;
+  }
+
+  /** Re-derives rewards from boss defeats so an interrupted victory can never strand the player (PDD §8.4). */
+  repairDerived() {
+    if (this.defeated.has('francis')) { this.grantQuiet('legs'); this.flags.add('rail_unlocked'); this.stations.add('stationA'); }
+    if (this.defeated.has('bat')) this.grantQuiet('wing');
+    if (this.defeated.has('lilith')) this.grantQuiet('kissmark');
+    for (const b of this.bossList) if (this.defeated.has(b.id)) b.makeFriend();
+    for (const id of this.bones) { const def = BONES[id]; if (def) for (const s of def.restoresSkillIds) this.skills.add(s); }
+    // skills never exist without their bone
+    for (const s of [...this.skills]) {
+      const owner = Object.values(BONES).find(b => b.restoresSkillIds.includes(s));
+      if (!owner || !this.bones.has(owner.id)) this.skills.delete(s);
+    }
+    if (this.collected.has('upgrade_rib')) this.player.maxHealth = Math.max(this.player.maxHealth, 5);
+    if (this.collected.has('bone_lumbar')) this.grantQuiet('lumbar');
+    if (this.collected.has('bone_sword')) this.grantQuiet('sword');
+  }
+  private grantQuiet(id: string) {
+    if (!BONES[id]) return;
+    this.bones.add(id);
+    for (const s of BONES[id].restoresSkillIds) this.skills.add(s);
+  }
+
+  recomputeCaps() {
+    const caps = new Set<string>();
+    for (const id of this.bones) { const d = BONES[id]; if (d) for (const c of d.grantsCapabilityIds) caps.add(c); }
+    this.player.caps = caps;
+  }
+  /** Capabilities actually usable in the current body configuration (ownership persists regardless). */
+  effectiveCaps(): Set<string> {
+    const out = new Set<string>();
+    const form = this.player.form;
+    for (const sid of this.skills) { const s = SKILLS[sid]; if (s && s.forms.includes(form) && s.requiredCapabilityIds.every(c => this.player.caps.has(c))) out.add(sid); }
+    return out;
+  }
+
+  private refreshWorld(snap: boolean) {
+    for (const c of this.level.crates) {
+      if (this.flags.has('broken:' + c.id)) { this.broken.add(c.id); c.col.on = false; }
+    }
+    for (const p of this.pickups) p.visible = !this.collected.has(p.def.id) && (!p.def.inCrate || this.broken.has(p.def.inCrate));
+    this.updateGates(snap ? 99 : 0);
+  }
+
+  serialize(): SaveData {
+    return {
+      schemaVersion: SCHEMA, checkpointId: this.checkpointId,
+      boneIds: [...this.bones], skillIds: [...this.skills], defeatedBossIds: [...this.defeated],
+      unlockedStationIds: [...this.stations], collectedIds: [...this.collected], loreIds: [...this.lore],
+      tutorialIds: [...this.tutorials], flags: [...this.flags], sliceComplete: this.sliceComplete,
+      form: this.player.form, maxHealth: this.player.maxHealth, playTime: Math.round(this.playTime),
+    };
+  }
+  save(): boolean {
+    const ok = writeSave(this.kv, this.serialize());
+    this.saveFailed = !ok;
+    if (!ok) this.emit({ t: 'toast', text: 'Could not save (storage unavailable). Progress lasts until you close the game.' });
+    return ok;
+  }
+  wipeSave() { clearSave(this.kv); }
+
+  // ───────────────────────── small helpers (BossHost) ─────────────────────────
+  emit(e: SimEvent) { this.events.push(e); }
+  sfx(id: string, x?: number, y?: number, z?: number) { this.events.push({ t: 'sfx', id, x, y, z }); }
+  fx(id: string, x: number, y: number, z: number, a?: number) { this.events.push({ t: 'fx', id, x, y, z, a }); }
+  bark(who: string, text: string) { this.events.push({ t: 'bark', who, text }); }
+  shake(amt: number) { this.events.push({ t: 'shake', a: amt }); }
+  toast(text: string) { this.events.push({ t: 'toast', text }); }
+  tut(id: string): boolean {
+    if (this.tutorials.has(id) || !TUTORIALS[id]) return false;
+    this.tutorials.add(id);
+    this.events.push({ t: 'hint', id, text: TUTORIALS[id] });
+    return true;
+  }
+  count(type: string): number { let n = 0; for (const p of this.pickups) if (p.def.type === type && this.collected.has(p.def.id)) n++; return n; }
+  total(type: string): number { let n = 0; for (const p of this.pickups) if (p.def.type === type) n++; return n; }
+  activeBoss(): Boss | null { for (const b of this.bossList) if (b.active) return b; return null; }
+  stats() {
+    return {
+      bosses: this.defeated.size, fragments: this.count('fragment'), fragmentsTotal: this.total('fragment'),
+      funny: this.count('funny'), funnyTotal: this.total('funny'), memos: this.lore.size, memosTotal: Object.keys(LORE).length,
+      skills: this.skills.size, time: this.playTime, note: FRAG_TOTAL_NOTE,
+    };
+  }
+
+  say(idOrLines: string | Line[], onDone?: () => void) {
+    const lines = typeof idOrLines === 'string' ? DIALOGUE[idOrLines] : idOrLines;
+    if (!lines || !lines.length) { onDone?.(); return; }
+    this.dialogue = { lines, i: 0, shown: 0, onDone };
+    this.mode = 'dialogue';
+    this.emit({ t: 'dialogue' });
+  }
+
+  acquireBone(id: string, onDone?: () => void): boolean {
+    const def = BONES[id];
+    if (!def || this.bones.has(id)) { onDone?.(); return false; }
+    this.bones.add(id);
+    for (const s of def.restoresSkillIds) this.skills.add(s);
+    this.recomputeCaps();
+    if (id === 'legs') this.player.setForm('upright', this.cols);
+    this.save();
+    this.sfx('acquire');
+    this.emit({ t: 'acquire', id });
+    this.card = { title: 'Muscle Memory restored', boneName: def.displayName, skills: def.restoresSkillIds.map(s => SKILLS[s]), t: 0, onDone };
+    this.mode = 'card';
+    return true;
+  }
+
+  hurtPlayer(fromX: number, fromZ: number, power = 6): boolean {
+    const p = this.player;
+    if (p.invuln > 0 || this.mode !== 'play' || this.deadT > 0) return false;
+    p.health--; p.invuln = 1.0; p.hurtFlash = 1;
+    p.knock(fromX, fromZ, power);
+    this.sfx('hurt'); this.shake(0.6); this.emit({ t: 'rumble', a: 0.6 });
+    this.fx('bonehit', p.pos.x, p.pos.y + 0.3, p.pos.z);
+    if (p.health <= 0) this.die();
+    return true;
+  }
+  private die() {
+    this.deadT = 1.3; this.player.frozen = true;
+    this.sfx('death'); this.fx('scatter', this.player.pos.x, this.player.pos.y, this.player.pos.z);
+  }
+  private placeAtCheckpoint() {
+    const cp = this.level.checkpoints.find(c => c.id === this.checkpointId) ?? this.level.checkpoints.find(c => c.id === 'cp_spawn')!;
+    const p = this.player;
+    p.teleport(cp.pos.x, cp.pos.y + p.r + 0.08, cp.pos.z, cp.yaw);
+  }
+  respawn() {
+    const p = this.player;
+    this.deadT = 0; p.frozen = false;
+    p.health = p.maxHealth; p.invuln = 1.5;
+    const wantUpright = p.form === 'upright';
+    p.form = 'torso'; p.r = 0.5;
+    this.placeAtCheckpoint();
+    if (wantUpright) p.setForm('upright', this.cols);
+    for (const b of this.bossList) if (b.active) b.reset();
+    for (const e of this.enemies) { e.alive = true; e.pos = { ...e.def.home }; e.state = 'idle'; e.t = 1; }
+    this.drops.length = 0;
+    this.cart.riding = false;
+    this.mode = 'play';
+    this.emit({ t: 'respawn' });
+  }
+
+  bossDefeated(id: string) {
+    this.defeated.add(id);
+    if (id === 'francis') { this.flags.add('rail_unlocked'); this.stations.add('stationA'); }
+    this.save();
+    this.sfx('boss_down'); this.emit({ t: 'bossdown', id });
+    this.player.health = this.player.maxHealth;
+    const b = this.bossList.find(x => x.id === id)!;
+    if (id === 'francis') {
+      this.say('francis_win', () => this.acquireBone('legs', () => this.say('francis_win2', () => {
+        b.makeFriend(); this.save(); this.toast('The Franken Line is open. Station: east side of Dead End.'); this.tut('tut_form');
+      })));
+    } else if (id === 'bat') {
+      this.say('bat_win', () => this.acquireBone('wing', () => this.say('bat_win2', () => { b.makeFriend(); this.save(); this.tut('tut_wing'); })));
+    } else {
+      this.say('lilith_win', () => this.acquireBone('kissmark', () => this.say('lilith_win2', () => { b.makeFriend(); this.save(); this.tut('tut_heart'); })));
+    }
+  }
+
+  // ───────────────────────── main step ─────────────────────────
+  step(dt: number, inp: SimInput) {
+    this.time += dt;
+    if (this.hintCool > 0) this.hintCool -= dt;
+    this.updateGates(dt);
+    this.updateHazardPhases();
+    switch (this.mode) {
+      case 'cutscene': {
+        const c = this.cutscene!;
+        c.t += dt;
+        this.settle(dt);
+        if (c.t >= c.dur || (c.t > 0.6 && (inp.jump || inp.skip || inp.interact))) this.endCutscene();
+        break;
+      }
+      case 'dialogue': this.stepDialogue(dt, inp); this.settle(dt); break;
+      case 'card': {
+        const c = this.card!;
+        c.t += dt; this.settle(dt);
+        if (c.t > 0.7 && (inp.jump || inp.interact || inp.skip || inp.attack)) { this.card = null; this.mode = 'play'; this.sfx('ui_ok'); c.onDone?.(); }
+        break;
+      }
+      case 'choice': this.stepChoice(dt, inp); this.settle(dt); break;
+      case 'rail': this.playTime += dt; this.stepRail(dt, inp); break;
+      case 'complete': this.settle(dt); break;
+      case 'play': this.playTime += dt; this.stepPlay(dt, inp); break;
+    }
+  }
+
+  private idleInput = emptyInput();
+  private settle(dt: number) {
+    if (this.cart.riding) return;
+    const p = this.player;
+    const f = p.frozen; p.frozen = true;
+    p.step(dt, this.idleInput, this.cols, () => { });
+    p.frozen = f;
+    p.vel.x *= 0.8; p.vel.z *= 0.8;
+  }
+
+  private endCutscene() {
+    const id = this.cutscene?.id;
+    this.cutscene = null; this.mode = 'play';
+    this.emit({ t: 'cutscene_end', id });
+    if (id === 'opening') this.tut('tut_roll');
+  }
+
+  private stepDialogue(dt: number, inp: SimInput) {
+    const d = this.dialogue!;
+    const line = d.lines[d.i];
+    d.shown = Math.min(line.text.length, d.shown + this.textSpeed * dt);
+    const close = () => { this.dialogue = null; this.mode = 'play'; d.onDone?.(); };
+    if (inp.skip) { this.sfx('ui_back'); close(); return; }
+    if (inp.jump || inp.interact || inp.attack) {
+      if (d.shown < line.text.length) d.shown = line.text.length;
+      else { d.i++; d.shown = 0; this.sfx('ui_tick'); if (d.i >= d.lines.length) close(); else this.emit({ t: 'dialogue' }); }
+    }
+  }
+
+  private stepChoice(dt: number, inp: SimInput) {
+    const c = this.choice!;
+    c.cool -= dt;
+    const dir = inp.menuY > 0.5 ? -1 : inp.menuY < -0.5 ? 1 : 0;
+    if (dir && c.cool <= 0) { c.i = (c.i + dir + c.options.length) % c.options.length; c.cool = 0.22; this.sfx('ui_tick'); }
+    if (!dir) c.cool = 0;
+    if (inp.jump || inp.interact) this.pickChoice(c.i);
+    else if (inp.skip) this.pickChoice(c.options.length - 1);
+  }
+  pickChoice(i: number) {
+    const c = this.choice; if (!c) return;
+    this.choice = null; this.mode = 'play'; this.sfx('ui_ok');
+    c.onPick(i);
+  }
+
+  showComplete() { this.mode = 'complete'; this.emit({ t: 'complete' }); }
+  continueExploring() { if (this.mode === 'complete') this.mode = 'play'; }
+
+  // ───────────────────────── play ─────────────────────────
+  private stepPlay(dt: number, inp: SimInput) {
+    const p = this.player;
+    if (this.deadT > 0) {
+      this.deadT -= dt; this.settle(dt);
+      if (this.deadT <= 0) this.respawn();
+      return;
+    }
+    // updrafts
+    p.inUpdraft = false;
+    for (const u of this.level.updrafts) {
+      if (hyp(p.pos.x - u.pos.x, p.pos.z - u.pos.z) < u.r && p.pos.y > u.pos.y - 0.2 && p.pos.y < u.pos.y + u.height) {
+        p.inUpdraft = true;
+        if (p.caps.has('glide')) this.tut('tut_updraft');
+      }
+    }
+    // body configuration
+    if (inp.form && this.bones.has('legs') && p.knockT <= 0) {
+      const next: Form = p.form === 'torso' ? 'upright' : 'torso';
+      if (p.setForm(next, this.cols)) { this.sfx(next === 'upright' ? 'assemble' : 'collapse'); this.fx('bonehit', p.pos.x, p.pos.y, p.pos.z); }
+      else { this.sfx('deny'); this.hint('No room to stand up here.'); }
+    }
+    const before = p.health;
+    p.step(dt, inp, this.cols, id => this.onPlayerSfx(id));
+    void before;
+
+    if (inp.ability && p.caps.has('heart') && p.heartCd <= 0) this.doHeart();
+    this.updateBlocks(dt, inp);
+    this.updatePlates();
+    this.hitChecks();
+    this.updatePads();
+    this.updateHazards();
+    this.updateEnemies(dt);
+    for (const b of this.bossList) { b.update(dt, this); this.bossBody(b); }
+    this.updatePickups(dt);
+    this.updateCheckpoints();
+    this.updateTriggers();
+    this.updateInteract(inp);
+
+    if (p.pos.y < KILL_Y) { this.sfx('fall'); this.respawn(); this.toast('Mind the gap.'); }
+    const z = zoneAt(p.pos, this.zone);
+    if (z !== this.zone) { this.zone = z; }
+    if (this.zone !== this.bannerZone) { this.bannerZone = this.zone; this.emit({ t: 'zone', id: this.zone, text: ZONE_NAMES[this.zone] }); }
+  }
+
+  private onPlayerSfx(id: string) {
+    const p = this.player;
+    this.sfx(id, p.pos.x, p.pos.y, p.pos.z);
+    if (id === 'land') this.fx('dust', p.pos.x, p.pos.y - p.r + 0.1, p.pos.z);
+    if (id === 'rev_go') { this.fx('dust', p.pos.x, p.pos.y - p.r + 0.1, p.pos.z); this.emit({ t: 'rumble', a: 0.3 }); }
+    if (id === 'flap') this.fx('feather', p.pos.x, p.pos.y + 0.6, p.pos.z);
+  }
+  private hint(text: string) { if (this.hintCool <= 0) { this.toast(text); this.hintCool = 2.5; } }
+
+  // ───────────────────────── gates / plates / blocks ─────────────────────────
+  gateWantsOpen(g: GateDef): boolean {
+    const r = g.rule;
+    if (r.flag) return this.flags.has(r.flag);
+    if (r.plate) return !!this.plateDown[r.plate];
+    if (r.fight) return !(this.bosses as any)[r.fight].active;
+    if (r.needBoss) return this.defeated.has(r.needBoss) && !(this.bosses as any)[r.needBoss].active;
+    return false;
+  }
+  private updateGates(dt: number) {
+    for (const g of this.level.gates) {
+      const want = this.gateWantsOpen(g) ? 1 : 0;
+      const prev = this.gateAmt[g.id];
+      const amt = approach(prev, want, dt * 2.5);
+      if (amt !== prev) {
+        if ((prev === 0 || prev === 1) && dt < 50) this.sfx(want ? 'gate_open' : 'gate_close', g.pos.x, g.pos.y, g.pos.z);
+        this.gateAmt[g.id] = amt;
+      }
+      const on = amt < 0.6;
+      for (const c of g.cols) c.on = on;
+    }
+  }
+
+  private updatePlates() {
+    const p = this.player;
+    for (const pl of this.level.plates) {
+      let down = false;
+      if (p.grounded && hyp(p.pos.x - pl.pos.x, p.pos.z - pl.pos.z) < pl.r && Math.abs(p.pos.y - p.r - pl.pos.y) < 0.5) down = true;
+      for (const b of this.blocks) {
+        if (hyp(b.col.c.x - pl.pos.x, b.col.c.z - pl.pos.z) < pl.r * 0.95 && Math.abs(b.col.c.y - 0.6 - pl.pos.y) < 0.4) down = true;
+      }
+      if (down !== this.plateDown[pl.id]) {
+        this.plateDown[pl.id] = down;
+        this.sfx(down ? 'plate_down' : 'plate_up', pl.pos.x, pl.pos.y, pl.pos.z);
+      }
+    }
+  }
+
+  private updateBlocks(dt: number, inp: SimInput) {
+    const p = this.player;
+    for (const b of this.blocks) {
+      const c = b.col.c, d = b.def;
+      if (b.pullT > 0) {
+        b.pullT -= dt;
+        const tx = clamp(p.pos.x, d.min.x, d.max.x), tz = clamp(p.pos.z, d.min.z, d.max.z);
+        const dx = tx - c.x, dz = tz - c.z; const dl = hyp(dx, dz);
+        const gap = hyp(p.pos.x - c.x, p.pos.z - c.z);
+        if (dl > 0.02 && (d.caged || gap > 1.5)) {
+          const st = Math.min(dl, 5 * dt);
+          c.x += dx / dl * st; c.z += dz / dl * st;
+        }
+        continue;
+      }
+      if (d.caged) continue;
+      const dx = c.x - p.pos.x, dz = c.z - p.pos.z, dy = p.pos.y - c.y;
+      if (Math.abs(dy) > 1.0 || !p.grounded) continue;
+      const reach = 0.6 + p.r + 0.16;
+      let mx = 0, mz = 0;
+      if (Math.abs(dx) < reach && Math.abs(dz) < 0.62 && Math.abs(dx) > Math.abs(dz)) { if (inp.mx * Math.sign(dx) > 0.4) mx = Math.sign(dx); }
+      else if (Math.abs(dz) < reach && Math.abs(dx) < 0.62) { if (inp.mz * Math.sign(dz) > 0.4) mz = Math.sign(dz); }
+      if (mx || mz) {
+        const nx = clamp(c.x + mx * 2.4 * dt, d.min.x, d.max.x), nz = clamp(c.z + mz * 2.4 * dt, d.min.z, d.max.z);
+        if (nx !== c.x || nz !== c.z) { c.x = nx; c.z = nz; if (Math.floor(this.time * 6) !== Math.floor((this.time - dt) * 6)) this.sfx('scrape', c.x, c.y, c.z); }
+        this.tutorials.add('tut_block');
+      }
+    }
+  }
+
+  // ───────────────────────── attacks landing on things ─────────────────────────
+  private hitChecks() {
+    const p = this.player;
+    const fx = Math.sin(p.yaw), fz = Math.cos(p.yaw);
+    const thrust = p.thrustT > 0;
+    const ram = p.isRamming();
+    if (!thrust && !ram) {
+      // a plain roll still rings a gong if you hit it with some speed
+      if (p.speedH() > 3.5) for (const g of this.level.gongs) if (!this.flags.has(g.flag) && dist3(p.pos, g.pos) < p.r + 0.8) this.ringGong(g.id);
+      return;
+    }
+    const tx = p.pos.x + fx * 1.15, ty = p.pos.y + (p.form === 'upright' ? 0.5 : 0.1), tz = p.pos.z + fz * 1.15;
+    const tR = 1.0;
+    const sp = p.speedH() || 1;
+    const vx = p.vel.x / sp, vz = p.vel.z / sp;
+
+    for (const cr of this.level.crates) {
+      if (this.broken.has(cr.id)) continue;
+      const allowThrust = thrust;
+      const allowRam = ram && cr.kind !== 'bramble';
+      let hit = false;
+      if (allowThrust && sphereVs(cr.col, tx, ty, tz, tR, _c)) hit = true;
+      if (!hit && allowRam && sphereVs(cr.col, p.pos.x + vx * 0.3, p.pos.y, p.pos.z + vz * 0.3, p.r + 0.3, _c)) hit = true;
+      if (hit) this.breakCrate(cr.id);
+      else if (ram && cr.kind === 'bramble' && sphereVs(cr.col, p.pos.x + vx * 0.3, p.pos.y, p.pos.z + vz * 0.3, p.r + 0.2, _c)) this.hint('Brambles shrug off rolling. Something pointy, perhaps.');
+    }
+    for (const g of this.level.gongs) {
+      if (this.flags.has(g.flag)) continue;
+      if ((thrust && Math.hypot(tx - g.pos.x, ty - g.pos.y, tz - g.pos.z) < tR + 0.7) || dist3(p.pos, g.pos) < p.r + 0.9) this.ringGong(g.id);
+    }
+    for (const e of this.enemies) {
+      if (!e.alive || !this.enemyActive(e)) continue;
+      const ey = e.pos.y + 0.4;
+      const hit = (thrust && Math.hypot(tx - e.pos.x, ty - ey, tz - e.pos.z) < tR + 0.6)
+        || (ram && Math.hypot(p.pos.x - e.pos.x, p.pos.y - ey, p.pos.z - e.pos.z) < p.r + 0.75);
+      if (hit) this.killEnemy(e);
+    }
+    const lil = this.bosses.lilith;
+    if (thrust && lil.kisses.length) lil.popKisses(tx, ty, tz, tR, this);
+    for (const b of this.bossList) {
+      if (!b.active || b.state === 'hurt') continue;
+      if ((b as any).hidden) continue;
+      const by = b.pos.y + (b.id === 'bat' ? 0 : 1.1);
+      const key = b.id;
+      let hit = false;
+      if (thrust && !p.thrustHit.has(key) && Math.hypot(tx - b.pos.x, (ty - by) * 0.6, tz - b.pos.z) < tR + b.hitR) hit = true;
+      if (!hit && ram && Math.hypot(p.pos.x - b.pos.x, (p.pos.y - by) * 0.6, p.pos.z - b.pos.z) < p.r + b.hitR + 0.15) hit = true;
+      if (hit) {
+        p.thrustHit.add(key);
+        const res = b.takeHit(this);
+        // bounce off either way; a clean hit also grants a moment of safety
+        p.knock(b.pos.x, b.pos.z, 5.5); p.vel.y = 4.5; p.knockT = 0.18; p.boostT = 0;
+        if (res === 'hit') { p.invuln = Math.max(p.invuln, 0.8); this.emit({ t: 'rumble', a: 0.5 }); }
+      }
+    }
+  }
+
+  private ringGong(id: string) {
+    const g = this.level.gongs.find(x => x.id === id)!;
+    if (this.flags.has(g.flag)) return;
+    this.flags.add(g.flag);
+    this.sfx('gong', g.pos.x, g.pos.y, g.pos.z); this.fx('ring', g.pos.x, g.pos.y, g.pos.z); this.shake(0.4);
+    this.toast('The gate rumbles open.');
+    this.save();
+  }
+
+  breakCrate(id: string) {
+    const cr = this.level.crates.find(c => c.id === id)!;
+    if (this.broken.has(id)) return;
+    this.broken.add(id); cr.col.on = false;
+    if (cr.kind !== 'crate') this.flags.add('broken:' + id);
+    this.sfx(cr.kind === 'bramble' ? 'slash' : 'smash', cr.home.x, cr.home.y, cr.home.z);
+    this.fx(cr.kind === 'bramble' ? 'leaves' : 'debris', cr.home.x, cr.home.y, cr.home.z);
+    for (const p of this.pickups) if (p.def.inCrate === id && !this.collected.has(p.def.id)) p.visible = true;
+    if (this.player.isRamming()) { this.player.vel.x *= 0.82; this.player.vel.z *= 0.82; }
+  }
+
+  private killEnemy(e: EnemyState) {
+    e.alive = false;
+    this.sfx('enemy_die', e.pos.x, e.pos.y, e.pos.z); this.fx('debris', e.pos.x, e.pos.y + 0.4, e.pos.z);
+    if (this.player.health < this.player.maxHealth) this.drops.push({ pos: v3(e.pos.x, e.pos.y + 0.7, e.pos.z), life: 12, pull: false });
+  }
+
+  private bossBody(b: Boss) {
+    if (b.state === 'dormant' && b.id !== 'bat') { /* dormant bosses still stand there */ }
+    if ((b as any).hidden) return;
+    const p = this.player;
+    const dy = p.pos.y - b.pos.y;
+    if (dy < -1.2 || dy > 2.6) return;
+    const dx = p.pos.x - b.pos.x, dz = p.pos.z - b.pos.z;
+    const d = hyp(dx, dz), min = b.bodyR + p.r;
+    if (d < min && d > 1e-4) { p.pos.x += dx / d * (min - d); p.pos.z += dz / d * (min - d); }
+  }
+
+  private updatePads() {
+    const p = this.player;
+    for (const pad of this.level.pads) {
+      if (hyp(p.pos.x - pad.pos.x, p.pos.z - pad.pos.z) < pad.r && Math.abs(p.pos.y - p.r - pad.pos.y) < 0.35 && p.vel.y <= 0.1) {
+        p.vel.y = pad.power; p.grounded = false; p.airJumps = 0;
+        this.sfx('boing', pad.pos.x, pad.pos.y, pad.pos.z);
+      }
+    }
+  }
+
+  // ───────────────────────── hazards ─────────────────────────
+  private updateHazardPhases() {
+    for (const h of this.level.hazards) {
+      if (h.kind === 'steam') {
+        const ph = (this.time + h.phase) % h.period;
+        const hot = ph < h.on;
+        if (hot && !this.hazardHot[h.id]) this.sfx('steam', h.pos.x, h.pos.y, h.pos.z);
+        this.hazardHot[h.id] = hot;
+      } else {
+        this.crusherOff[h.id] = Math.sin((this.time + h.phase) * Math.PI * 2 / h.period) * (h.amp ?? 1);
+      }
+    }
+  }
+  /** Seconds until a steam jet fires (0 while firing). Used for the telegraph hiss/visual. */
+  steamWarn(id: string): number {
+    const h = this.level.hazards.find(x => x.id === id)!;
+    const ph = (this.time + h.phase) % h.period;
+    return ph < h.on ? 0 : h.period - ph;
+  }
+  private updateHazards() {
+    const p = this.player;
+    for (const h of this.level.hazards) {
+      let cx = h.pos.x, cz = h.pos.z;
+      if (h.kind === 'steam') { if (!this.hazardHot[h.id]) continue; }
+      else if (h.axis === 'x') cx += this.crusherOff[h.id]; else cz += this.crusherOff[h.id];
+      const qx = clamp(p.pos.x, cx - h.half.x, cx + h.half.x), qy = clamp(p.pos.y, h.pos.y - h.half.y, h.pos.y + h.half.y), qz = clamp(p.pos.z, cz - h.half.z, cz + h.half.z);
+      if (Math.hypot(p.pos.x - qx, p.pos.y - qy, p.pos.z - qz) < p.r) {
+        if (h.kind === 'steam') this.hurtPlayer(cx + (p.pos.x > cx ? -1 : 1) * 0.01, p.pos.z + (p.pos.x > cx ? 0 : 0), 5);
+        else this.hurtPlayer(cx, cz, 6);
+      }
+    }
+  }
+
+  // ───────────────────────── enemies ─────────────────────────
+  enemyActive(e: EnemyState): boolean { return !e.def.needFlag || this.flags.has(e.def.needFlag); }
+  private updateEnemies(dt: number) {
+    const p = this.player;
+    for (const e of this.enemies) {
+      if (!e.alive || !this.enemyActive(e)) continue;
+      const dx = p.pos.x - e.pos.x, dz = p.pos.z - e.pos.z, d = hyp(dx, dz);
+      const near = d < 5.5 && Math.abs(p.pos.y - e.pos.y) < 2.2;
+      e.hop += dt * (e.state === 'idle' ? 6 : 12);
+      switch (e.state) {
+        case 'idle': {
+          e.t -= dt;
+          if (near) { e.state = 'tele'; e.t = 0.65; this.sfx('enemy_tele', e.pos.x, e.pos.y, e.pos.z); break; }
+          if (e.t <= 0) {
+            const a = this.rand() * Math.PI * 2;
+            e.vx = Math.sin(a) * 1.2; e.vz = Math.cos(a) * 1.2; e.t = 1 + this.rand() * 1.5;
+          }
+          e.pos.x += e.vx * dt; e.pos.z += e.vz * dt;
+          if (hyp(e.vx, e.vz) > 0.1) e.yaw = angleApproach(e.yaw, yawOf(e.vx, e.vz), 5 * dt);
+          break;
+        }
+        case 'tele': {
+          e.t -= dt; e.yaw = angleApproach(e.yaw, yawOf(dx, dz), 9 * dt);
+          if (e.t <= 0) { e.state = 'lunge'; e.t = 0.45; e.vx = Math.sin(e.yaw) * 7; e.vz = Math.cos(e.yaw) * 7; this.sfx('enemy_lunge', e.pos.x, e.pos.y, e.pos.z); }
+          break;
+        }
+        case 'lunge': {
+          e.t -= dt; e.pos.x += e.vx * dt; e.pos.z += e.vz * dt;
+          if (d < 0.95 && Math.abs(p.pos.y - e.pos.y - 0.4) < 1.2) this.hurtPlayer(e.pos.x, e.pos.z, 5);
+          if (e.t <= 0) { e.state = 'recover'; e.t = 1.1; e.vx = e.vz = 0; }
+          break;
+        }
+        case 'recover': e.t -= dt; if (e.t <= 0) { e.state = 'idle'; e.t = 0.6; } break;
+        case 'stun': e.t -= dt; if (e.t <= 0) { e.state = 'idle'; e.t = 0.5; } break;
+      }
+      // leash
+      const hx = e.pos.x - e.def.home.x, hz = e.pos.z - e.def.home.z, hd = hyp(hx, hz);
+      const leash = e.def.roam + (e.state === 'idle' ? 0 : 2.5);
+      if (hd > leash) { e.pos.x = e.def.home.x + hx / hd * leash; e.pos.z = e.def.home.z + hz / hd * leash; e.vx = -e.vx; e.vz = -e.vz; }
+    }
+    for (let i = this.drops.length - 1; i >= 0; i--) {
+      const dr = this.drops[i];
+      dr.life -= dt;
+      if (dr.pull) this.magnet(dr.pos, dt);
+      if (dist3(dr.pos, p.pos) < 1.1 + p.r) {
+        if (p.health < p.maxHealth) { p.health++; this.sfx('rib'); this.fx('sparkle', dr.pos.x, dr.pos.y, dr.pos.z); this.drops.splice(i, 1); continue; }
+      }
+      if (dr.life <= 0) this.drops.splice(i, 1);
+    }
+  }
+  private magnet(pos: V3, dt: number) {
+    const p = this.player.pos;
+    const dx = p.x - pos.x, dy = p.y - pos.y, dz = p.z - pos.z, d = Math.hypot(dx, dy, dz) || 1;
+    const st = Math.min(d, 13 * dt);
+    pos.x += dx / d * st; pos.y += dy / d * st; pos.z += dz / d * st;
+  }
+
+  // ───────────────────────── pickups / checkpoints ─────────────────────────
+  private updatePickups(dt: number) {
+    const p = this.player;
+    for (const pk of this.pickups) {
+      if (!pk.visible || pk.def.rail) continue;
+      if (pk.pull) this.magnet(pk.pos, dt);
+      const reach = (pk.def.type === 'fragment' ? 0.75 : 0.9) + p.r;
+      const dy = pk.pos.y - p.pos.y;
+      const top = p.form === 'upright' ? 1.6 : 0;
+      const dyy = dy > top ? dy - top : dy < 0 ? dy : 0;
+      if (Math.hypot(pk.pos.x - p.pos.x, dyy, pk.pos.z - p.pos.z) < reach) this.collect(pk);
+    }
+  }
+
+  collect(pk: Pickup) {
+    const def = pk.def;
+    if (this.collected.has(def.id)) return;
+    this.collected.add(def.id); pk.visible = false;
+    this.fx('sparkle', pk.pos.x, pk.pos.y, pk.pos.z);
+    switch (def.type) {
+      case 'fragment': this.sfx('frag'); break;
+      case 'funny': {
+        this.sfx('funny'); this.emit({ t: 'rumble', a: 0.4 });
+        const n = this.count('funny');
+        this.toast(`Funny Bone! (${n}/${this.total('funny')})` + (n === 2 && !this.flags.has('cellar_open') ? ' The Stiff Upper Lip cellar wants exactly that many.' : ''));
+        break;
+      }
+      case 'memo': {
+        const l = LORE[def.ref!]; this.lore.add(l.id); this.sfx('memo');
+        this.save();
+        this.say([{ who: 'Memorabilia', text: l.title }, { who: '', text: l.text }]);
+        return;
+      }
+      case 'upgrade': {
+        this.player.maxHealth = 5; this.player.health = 5; this.sfx('acquire');
+        this.toast('The Spare Spare Rib! Maximum health is now five ribs.');
+        break;
+      }
+      case 'bone': this.acquireBone(def.ref!, () => this.afterBone(def.ref!)); return;
+    }
+    this.save();
+  }
+  private afterBone(id: string) {
+    if (id === 'lumbar') this.tut('tut_rev');
+    if (id === 'sword') this.tut('tut_thrust');
+  }
+
+  private updateCheckpoints() {
+    if (this.activeBoss()) return;
+    const p = this.player;
+    for (const cp of this.level.checkpoints) {
+      if (cp.id === this.checkpointId) continue;
+      if (hyp(p.pos.x - cp.pos.x, p.pos.z - cp.pos.z) < 1.9 && Math.abs(p.pos.y - cp.pos.y) < 2.2) this.activateCheckpoint(cp.id, true);
+    }
+  }
+  activateCheckpoint(id: string, announce: boolean) {
+    const cp = this.level.checkpoints.find(c => c.id === id);
+    if (!cp) return;
+    this.checkpointId = id;
+    this.player.health = this.player.maxHealth;
+    const ok = this.save();
+    if (announce) {
+      this.sfx('checkpoint', cp.pos.x, cp.pos.y, cp.pos.z); this.fx('ring', cp.pos.x, cp.pos.y + 1, cp.pos.z);
+      if (ok) this.toast(`Checkpoint: ${cp.name}. Saved.`);
+    }
+  }
+
+  // ───────────────────────── triggers ─────────────────────────
+  private bossTrigger(b: Boss, radius: number) {
+    const p = this.player;
+    if (this.defeated.has(b.id) || b.state !== 'dormant') return;
+    if (hyp(p.pos.x - b.center.x, p.pos.z - b.center.z) > radius || Math.abs(p.pos.y - b.floorY) > 3) return;
+    this.sfx('boss_start');
+    if (!this.tutorials.has('intro_' + b.id)) {
+      this.tutorials.add('intro_' + b.id);
+      this.say(b.id + '_intro', () => { b.start(); this.emit({ t: 'bossstart', id: b.id }); this.tut('tut_lock'); });
+    } else { b.start(); this.emit({ t: 'bossstart', id: b.id }); }
+  }
+
+  private updateTriggers() {
+    const p = this.player;
+    this.bossTrigger(this.bosses.francis, 8.0);
+    this.bossTrigger(this.bosses.bat, 8.2);
+    this.bossTrigger(this.bosses.lilith, 8.0);
+
+    if (!this.tutorials.has('tut_bounce') && hyp(p.pos.x + 2, p.pos.z - 8) < 4) this.tut('tut_bounce');
+    if (!this.tutorials.has('tut_block') && hyp(p.pos.x + 12, p.pos.z - 2.5) < 3) this.tut('tut_block');
+    if (this.bones.has('legs')) {
+      if (p.form === 'upright' && p.pos.x > 5.6 && p.pos.x < 9 && Math.abs(p.pos.z + 50) < 2.4 && p.pos.y > 13) this.tut('tut_lowpipe');
+      if (p.form === 'torso' && p.pos.x > -5 && p.pos.x < -2.6 && p.pos.z < -39 && p.pos.y > 13 && p.pos.y < 15) this.tut('tut_step');
+    }
+    // Funny Bone turnstile
+    if (!this.flags.has('cellar_open') && this.count('funny') >= 2 && hyp(p.pos.x - 32.1, p.pos.z + 9.2) < 4.5) {
+      this.flags.add('cellar_open'); this.sfx('unlock', 32.1, 1, -9.2); this.save();
+      this.say('barb_open');
+    }
+    // slice completion: stand at the world marker beyond the gate
+    if (!this.sliceComplete && this.defeated.has('lilith') && !this.activeBoss()
+      && hyp(p.pos.x - (OVERLOOK.x - 1), p.pos.z - OVERLOOK.z) < 3.4 && Math.abs(p.pos.y - 8.5) < 2 && p.grounded) {
+      this.sliceComplete = true; this.save();
+      this.say('ending', () => { this.sfx('complete'); this.showComplete(); });
+    }
+    void YARD; void BELFRY; void HOLLOW;
+  }
+
+  // ───────────────────────── interact ─────────────────────────
+  private npcLines(id: string): string {
+    switch (id) {
+      case 'custodian':
+        if (!this.tutorials.has('met_custodian')) { this.tutorials.add('met_custodian'); return 'custodian_first'; }
+        if (this.defeated.has('lilith')) return 'custodian_done';
+        if (this.bones.has('lumbar') && !this.flags.has('gong_arena')) return 'custodian_bone';
+        return 'custodian_later';
+      case 'mortimer': return this.flags.has('rail_unlocked') ? 'mortimer_rail' : 'mortimer';
+      case 'barb': return this.flags.has('cellar_open') ? 'barb_open' : 'barb';
+      case 'gourdon': return this.flags.has('rail_unlocked') ? 'gourdon_open' : 'gourdon_closed';
+      case 'overdraft': return 'overdraft';
+    }
+    return 'custodian_later';
+  }
+
+  private talkFlip = 0;
+  private updateInteract(inp: SimInput) {
+    const p = this.player;
+    this.prompt = null;
+    if (this.activeBoss()) return;
+    let best = 1e9, act: (() => void) | null = null, label = '', kind = '';
+    const consider = (pos: V3, range: number, l: string, k: string, fn: () => void) => {
+      const d = Math.hypot(p.pos.x - pos.x, (p.pos.y - pos.y - 0.5) * 0.5, p.pos.z - pos.z);
+      if (d < range && d < best) { best = d; act = fn; label = l; kind = k; }
+    };
+    for (const n of this.level.npcs) consider(n.pos, 2.6, `Talk to ${n.name}`, 'talk', () => this.say(this.npcLines(n.id)));
+    for (const s of this.level.signs) consider(s.pos, 2.1, 'Read', 'read', () => this.say(s.text.map(t => ({ who: s.title, text: t }))));
+    for (const l of this.level.levers) {
+      if (this.flags.has(l.flag)) continue;
+      consider(l.pos, 2.2, 'Pull lever', 'lever', () => {
+        if (p.form !== 'upright') { this.sfx('deny'); if (!this.tut('tut_lever')) this.hint('Levers need someone tall. Stand up first.'); return; }
+        this.flags.add(l.flag); this.sfx('lever', l.pos.x, l.pos.y, l.pos.z); this.save();
+        this.toast(l.id === 'lever_tower' ? 'The tower gate grinds open.' : 'The rear gate of The Big Finish creaks open.');
+      });
+    }
+    for (const b of this.bossList) {
+      if (b.state !== 'friend') continue;
+      consider(b.pos, 3.2, `Talk to ${b.name}`, 'talk', () => { this.talkFlip++; this.say(b.id + (this.talkFlip % 2 && DIALOGUE[b.id + '_friend2'] ? '_friend2' : '_friend')); });
+    }
+    if (this.flags.has('rail_unlocked')) {
+      for (const st of Object.values(STATIONS)) {
+        consider(st.platform, 3.0, `Board the Franken Line`, 'board', () => this.stationMenu(st.id));
+      }
+    }
+    if (act) {
+      this.prompt = { label, kind };
+      if (inp.interact) (act as () => void)();
+    }
+  }
+
+  private stationMenu(id: string) {
+    const other = id === 'stationA' ? 'stationB' : 'stationA';
+    if (this.stations.has(other) && this.stations.has(id)) {
+      this.choice = {
+        title: `${STATIONS[id].name} Station`, i: 0, cool: 0.3,
+        options: ['Ride the line', `Quick travel to ${STATIONS[other].name}`, 'Never mind'],
+        onPick: i => { if (i === 0) this.board(id); else if (i === 1) this.quickTravel(other); },
+      };
+      this.mode = 'choice';
+    } else this.board(id);
+  }
+
+  quickTravel(to: string) {
+    const st = STATIONS[to];
+    this.cart.at = to; this.parkCart();
+    this.player.teleport(st.platform.x, st.platform.y + 0.2, st.platform.z);
+    this.activateCheckpoint(st.checkpoint, false);
+    this.sfx('whistle'); this.toast(`Quick travel: ${st.name}.`);
+    this.emit({ t: 'respawn' });
+  }
+
+  // ───────────────────────── Heart On ─────────────────────────
+  private doHeart() {
+    const p = this.player;
+    p.heartCd = 1.2;
+    this.sfx('heart', p.pos.x, p.pos.y, p.pos.z); this.fx('heartpulse', p.pos.x, p.pos.y + 0.3, p.pos.z);
+    this.emit({ t: 'rumble', a: 0.35 });
+    let newly = false;
+    for (const l of this.level.latches) {
+      if (this.flags.has(l.flag)) continue;
+      if (dist3(l.pos, p.pos) < 8.5) { this.flags.add(l.flag); this.fx('heartpop', l.pos.x, l.pos.y, l.pos.z); this.sfx('latch', l.pos.x, l.pos.y, l.pos.z); newly = true; }
+    }
+    if (newly) {
+      const groups = new Set(this.level.latches.map(l => l.group));
+      for (const g of groups) {
+        if (this.flags.has(g) && this.level.latches.filter(l => l.group === g).length > 1) continue;
+        if (this.level.latches.filter(l => l.group === g).every(l => this.flags.has(l.flag))) {
+          const fresh = !this.flags.has('done:' + g);
+          this.flags.add(g); this.flags.add('done:' + g);
+          if (fresh) { this.sfx('unlock'); this.toast(g === 'latch_gate' ? 'The heart lock lets go. The way to World\'s Edge is open.' : 'The cage swings open.'); }
+        }
+      }
+      this.save();
+    }
+    for (const b of this.blocks) {
+      if (hyp(b.col.c.x - p.pos.x, b.col.c.z - p.pos.z) < 10 && Math.abs(b.col.c.y - p.pos.y) < 3) b.pullT = 1.7;
+    }
+    for (const pk of this.pickups) if (pk.visible && !pk.def.rail && dist3(pk.pos, p.pos) < 8.5) pk.pull = true;
+    for (const d of this.drops) if (dist3(d.pos, p.pos) < 8.5) d.pull = true;
+    for (const e of this.enemies) {
+      if (!e.alive || !this.enemyActive(e)) continue;
+      const dx = p.pos.x - e.pos.x, dz = p.pos.z - e.pos.z, d = hyp(dx, dz);
+      if (d < 7.5 && d > 0.1) {
+        const pull = Math.min(2.6, Math.max(0, d - 1.6));
+        e.pos.x += dx / d * pull; e.pos.z += dz / d * pull;
+        e.state = 'stun'; e.t = 2.4; e.vx = e.vz = 0;
+        this.fx('heartpop', e.pos.x, e.pos.y + 0.8, e.pos.z);
+      }
+    }
+  }
+
+  // ───────────────────────── Franken Line ─────────────────────────
+  private parkCart() {
+    const st = STATIONS[this.cart.at];
+    const node = this.level.rail.nodes[st.node];
+    const seg = this.level.rail.segs[node.segs[0]];
+    const dir = seg.from === node.id ? 1 : -1;
+    railPos(seg, dir > 0 ? 0 : seg.length, this.cart.pos, this.cart.tan);
+    this.cart.yaw = Math.atan2(this.cart.tan.x * dir, this.cart.tan.z * dir);
+    this.cart.seg = seg.id; this.cart.dir = dir; this.cart.s = dir > 0 ? 0 : seg.length;
+    this.cart.speed = 0; this.cart.hopY = 0; this.cart.hopV = 0; this.cart.fork = null;
+  }
+
+  board(stationId: string) {
+    if (!this.flags.has('rail_unlocked')) return;
+    const c = this.cart;
+    c.at = stationId; c.from = stationId; this.parkCart();
+    c.riding = true; c.hopHit.clear();
+    this.mode = 'rail';
+    this.stations.add(stationId);
+    this.sfx('whistle'); this.emit({ t: 'board' });
+    this.tut('tut_rail');
+    this.player.vel.x = this.player.vel.y = this.player.vel.z = 0;
+    this.player.gliding = false; this.player.charging = false;
+  }
+
+  private forkFor(seg: RailSeg, dir: number): Fork | null {
+    const g = this.level.rail;
+    const node = g.nodes[dir > 0 ? seg.to : seg.from];
+    if (node.station) return null;
+    const opts = node.segs.filter(s => s !== seg.id);
+    if (opts.length !== 2) return null;
+    const tan = v3(), p = v3();
+    railPos(seg, dir > 0 ? seg.length : 0, p, tan);
+    const hx = tan.x * dir, hz = tan.z * dir;
+    const cross = (sid: string) => {
+      const o = g.segs[sid]; const od = o.from === node.id ? 1 : -1;
+      const q = v3(); railPos(o, od > 0 ? Math.min(4, o.length) : Math.max(0, o.length - 4), q);
+      return hx * (q.z - node.pos.z) - hz * (q.x - node.pos.x);
+    };
+    const [a, b] = opts;
+    const left = cross(a) < cross(b) ? a : b, right = left === a ? b : a;
+    return { left, right, leftLabel: g.segs[left].label, rightLabel: g.segs[right].label, choice: null, dist: 0 };
+  }
+
+  private stepRail(dt: number, inp: SimInput) {
+    const c = this.cart, g = this.level.rail, p = this.player;
+    let seg = g.segs[c.seg];
+    c.speed = approach(c.speed, seg.speed, 4 * dt);
+    c.s += c.dir * c.speed * dt;
+    // hop
+    if (inp.jump && c.hopY <= 0.001) { c.hopV = 7; this.sfx('jump'); }
+    if (c.hopV !== 0 || c.hopY > 0) { c.hopY += c.hopV * dt; c.hopV -= 22 * dt; if (c.hopY <= 0) { c.hopY = 0; c.hopV = 0; this.sfx('clack'); } }
+    // fork
+    const remaining = c.dir > 0 ? seg.length - c.s : c.s;
+    if (!c.fork || (c.fork.left !== c.fork.left)) c.fork = c.fork ?? this.forkFor(seg, c.dir);
+    if (c.fork) {
+      c.fork.dist = remaining;
+      const prev = c.fork.choice;
+      if (inp.railX < -0.5) c.fork.choice = 'left'; else if (inp.railX > 0.5) c.fork.choice = 'right';
+      if (c.fork.choice !== prev) this.sfx('switch');
+    }
+    if (remaining <= 0) {
+      const node = g.nodes[c.dir > 0 ? seg.to : seg.from];
+      if (node.station) { this.arrive(node.station); return; }
+      const opts = node.segs.filter(s => s !== seg.id);
+      let next = opts[0];
+      if (c.fork) next = c.fork.choice === 'left' ? c.fork.left : c.fork.choice === 'right' ? c.fork.right : (opts.includes('seg_direct') ? 'seg_direct' : opts[0]);
+      if (c.fork) this.flags.add('rode:' + next);
+      seg = g.segs[next];
+      c.seg = next; c.dir = seg.from === node.id ? 1 : -1; c.s = c.dir > 0 ? 0 : seg.length;
+      c.fork = this.forkFor(seg, c.dir);
+      this.sfx('clack');
+    }
+    railPos(seg, c.s, c.pos, c.tan);
+    c.yaw = angleApproach(c.yaw, Math.atan2(c.tan.x * c.dir, c.tan.z * c.dir), 6 * dt);
+    p.pos.x = c.pos.x; p.pos.y = c.pos.y + 1.0 + c.hopY; p.pos.z = c.pos.z; p.yaw = c.yaw;
+    p.prev.x = p.pos.x; p.prev.y = p.pos.y; p.prev.z = p.pos.z;
+    if (p.invuln > 0) p.invuln -= dt;
+    if (p.hurtFlash > 0) p.hurtFlash -= dt;
+    // pickups on the line
+    for (const pk of this.pickups) {
+      if (!pk.visible || !pk.def.rail) continue;
+      if (Math.hypot(pk.pos.x - p.pos.x, (pk.pos.y - p.pos.y) * 0.9, pk.pos.z - p.pos.z) < 1.5) this.collect(pk);
+    }
+    // hop barriers on the scenic loop
+    for (const h of this.level.railHops) {
+      if (h.seg !== c.seg || c.hopHit.has(h.id)) continue;
+      if (Math.abs(c.s - h.s) < 0.7) {
+        c.hopHit.add(h.id);
+        if (c.hopY < 0.75) {
+          p.health--; p.invuln = 1; p.hurtFlash = 1; this.sfx('hurt'); this.shake(0.6); this.fx('debris', h.pos.x, h.pos.y + 0.8, h.pos.z);
+          if (p.health <= 0) {
+            // cart failure: back to the departure station, no harm done
+            const from = c.from; c.riding = false; c.at = from; this.parkCart();
+            p.health = p.maxHealth; const st = STATIONS[from];
+            p.teleport(st.platform.x, st.platform.y + 0.2, st.platform.z);
+            this.mode = 'play'; this.toast('Derailed. The cart rolls you back to the station.'); this.emit({ t: 'respawn' });
+            return;
+          }
+        } else this.sfx('whoosh');
+      }
+    }
+    this.zone = 'rail';
+    if (this.bannerZone !== 'rail') { this.bannerZone = 'rail'; this.emit({ t: 'zone', id: 'rail', text: ZONE_NAMES.rail }); }
+  }
+
+  private arrive(stationId: string) {
+    const c = this.cart, st = STATIONS[stationId];
+    c.riding = false; c.at = stationId; this.parkCart();
+    this.stations.add(stationId);
+    this.player.teleport(st.platform.x, st.platform.y + 0.2, st.platform.z);
+    this.mode = 'play';
+    this.activateCheckpoint(st.checkpoint, false);
+    this.sfx('arrive'); this.toast(`${st.name}. Mind the gap. Saved.`);
+    this.emit({ t: 'arrive', id: stationId });
+  }
+}
