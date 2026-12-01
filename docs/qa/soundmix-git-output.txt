@@ -1,0 +1,1 @@
+fatal: Unable to create 'C:/Users/Archi/Documents/Codex Homebase C/Bon3D-R-astra-soundmix-20261201/.git/index.lock': Permission denied

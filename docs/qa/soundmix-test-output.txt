@@ -1,0 +1,56 @@
+
+> bon3d-r@0.2.0-preview.1 test
+> vitest run tests/audio-mix.test.ts
+
+
+ RUN  v5.1.2 C:/Users/Archi/Documents/Codex Homebase C/Bon3D-R-astra-soundmix-20261201
+
+ ❯ tests/audio-mix.test.ts (10 tests | 1 failed) 83ms
+   × skips missed subdivisions after a scheduling stall instead of bunching old notes 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/audio-mix.test.ts > skips missed subdivisions after a scheduling stall instead of bunching old notes
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/audio-mix.test.ts:194:26
+    192|   const count = sources().length; tick(12);
+    193|   const resumed = sources().slice(count);
+    194|   expect(resumed.length).toBeGreaterThan(0); expect(resumed.length).to…
+       |                          ^
+    195|   for (const node of resumed) expect(node.started).toBeGreaterThanOrEq…
+    196| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  16:52:11
+   Duration  722ms (transform 55%, tests 25%, import 17%, worker 3%)
+
+
+> bon3d-r@0.2.0-preview.1 test
+> vitest run tests/audio-mix.test.ts
+
+
+ RUN  v5.1.2 C:/Users/Archi/Documents/Codex Homebase C/Bon3D-R-astra-soundmix-20261201
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  16:52:50
+   Duration  655ms (transform 41%, tests 39%, import 17%, worker 4%)
+
+
+> bon3d-r@0.2.0-preview.1 test
+> vitest run tests/audio-mix.test.ts
+
+
+ RUN  v5.1.2 C:/Users/Archi/Documents/Codex Homebase C/Bon3D-R-astra-soundmix-20261201
+
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  16:54:34
+   Duration  512ms (transform 48%, tests 34%, import 15%, worker 3%)
+

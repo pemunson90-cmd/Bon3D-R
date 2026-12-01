@@ -1,0 +1,5 @@
+Base: 07f9a863bb56c8155aa5f7c257e669888c6e9634
+PASS: note parser, motifs, all track data and voice definitions match the exact preview.
+PASS: instrument/drum recipes, SFX switch recipes and speech recipes match the exact preview.
+PASS: renderer, simulation, input, UI, world data, package locks and build configuration unchanged.
+PASS: exact authorized branch and base. No browser or listening check performed.

@@ -1,5 +1,7 @@
 // All sound is synthesised at runtime with Web Audio: original note sequences, envelopes, noise and
 // filters. No samples, no downloads (PDD §7.4, P13).
+import { GainFade } from './mix';
+
 const NOTE: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 function midi(tok: string): number {
   const m = /^([A-G])([#b]?)(-?\d)$/.exec(tok);
@@ -111,25 +113,36 @@ const VOICES: Record<string, { type: OscillatorType; f: number; spread: number; 
   'Count Overdraft': { type: 'square', f: 200, spread: 50, glide: -40, dur: 0.08 },
 };
 
+interface MusicDeck { id: string; fade: GainFade; step: number; next: number }
+
 export class AudioSys {
   ctx: AudioContext | null = null;
   private master!: GainNode; private musicBus!: GainNode; private sfxBus!: GainNode; private voiceBus!: GainNode;
   private noise!: AudioBuffer;
   private vol = { music: 0.7, sfx: 0.8, voice: 0.8 };
-  private cur: { id: string; gain: GainNode; step: number; next: number } | null = null;
+  private musicVolume!: GainFade; private effectsVolume!: GainFade; private speechVolume!: GainFade;
+  private musicDuck!: GainFade; private musicScene!: GainFade; private output!: GainFade;
+  private sceneLevel = 1; private duckUntil = 0;
+  private cur: MusicDeck | null = null;
+  private decks: MusicDeck[] = [];
   private timer: number | null = null;
   private wantTrack = '';
-  private glideGain: GainNode | null = null; private railGain: GainNode | null = null;
+  private glideGain: GainFade | null = null; private railGain: GainFade | null = null;
+  private railBus!: GainFade;
+  private railActive = false; private nextClack: number | null = null;
+  private suspended = false; private stopped = false; private suspending = false;
+  private effects = new Map<AudioScheduledSourceNode, number>(); private speech = new Map<AudioScheduledSourceNode, number>();
   private revPhase = 0; private clackPhase = 0;
   private lastSfx: Record<string, number> = {};
   private r = 1;
 
-  get running(): boolean { return !!this.ctx && this.ctx.state === 'running'; }
+  get running(): boolean { return !this.suspended && !!this.ctx && this.ctx.state === 'running'; }
   /** Sound exists on this browser but has not started (no gesture yet, or the browser is holding it back). */
-  get waiting(): boolean { return !this.running && typeof window !== 'undefined' && !!((window as any).AudioContext || (window as any).webkitAudioContext); }
+  get waiting(): boolean { return !this.suspended && !this.running && typeof window !== 'undefined' && !!((window as any).AudioContext || (window as any).webkitAudioContext); }
 
   /** Call from a user gesture. Safe to call repeatedly. Returns whether audio is actually running. */
   async unlock(): Promise<boolean> {
+    if (this.suspended) return false;
     try {
       if (!this.ctx) {
         const AC = (window as any).AudioContext || (window as any).webkitAudioContext;
@@ -138,35 +151,91 @@ export class AudioSys {
         this.ctx = ctx;
         this.master = ctx.createGain(); this.master.gain.value = 0.9;
         const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 5; comp.attack.value = 0.004; comp.release.value = 0.2;
-        this.master.connect(comp); comp.connect(ctx.destination);
+        this.output = new GainFade(ctx.createGain(), 0);
+        this.master.connect(comp); comp.connect(this.output.node); this.output.node.connect(ctx.destination);
         this.musicBus = ctx.createGain(); this.sfxBus = ctx.createGain(); this.voiceBus = ctx.createGain();
+        this.musicVolume = new GainFade(ctx.createGain(), this.vol.music * 0.72);
+        this.effectsVolume = new GainFade(this.sfxBus, this.vol.sfx * 0.9);
+        this.speechVolume = new GainFade(this.voiceBus, this.vol.voice * 0.7);
+        this.musicDuck = new GainFade(ctx.createGain(), 1);
+        this.musicScene = new GainFade(ctx.createGain(), this.sceneLevel);
+        this.railBus = new GainFade(ctx.createGain(), 0); this.railBus.node.connect(this.sfxBus);
         // a touch of slap-back so it doesn't sound like a bare oscillator
         const delay = ctx.createDelay(0.5); delay.delayTime.value = 0.21; const fb = ctx.createGain(); fb.gain.value = 0.22; const wet = ctx.createGain(); wet.gain.value = 0.18;
-        this.musicBus.connect(this.master); this.musicBus.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(this.master);
+        // Dry and wet both pass through state, duck and user volume, so zero really mutes music.
+        this.musicBus.connect(this.musicScene.node); this.musicBus.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(this.musicScene.node);
+        this.musicScene.node.connect(this.musicDuck.node); this.musicDuck.node.connect(this.musicVolume.node); this.musicVolume.node.connect(this.master);
         this.sfxBus.connect(this.master); this.voiceBus.connect(this.master);
         const len = ctx.sampleRate * 1.5; this.noise = ctx.createBuffer(1, len, ctx.sampleRate);
         const d = this.noise.getChannelData(0); let s = 12345;
         for (let i = 0; i < len; i++) { s = (s * 1664525 + 1013904223) >>> 0; d[i] = s / 2147483648 - 1; }
-        this.applyVol();
+        ctx.onstatechange = () => {
+          if (ctx.state !== 'running') {
+            this.resetMotion(); this.stopTransients(this.effects); this.stopTransients(this.speech);
+            this.output.to(0, ctx.currentTime, 0);
+          }
+          else if (!this.suspended) this.output.to(1, ctx.currentTime, 0.04);
+        };
         this.timer = window.setInterval(() => this.schedule(), 25);
       }
       if (this.ctx.state !== 'running') await this.ctx.resume();
     } catch { return false; }
-    if (this.running && this.wantTrack && (!this.cur || this.cur.id !== this.wantTrack)) this.music(this.wantTrack);
+    if (this.running) { this.output.to(1, this.ctx!.currentTime, 0.04); this.music(this.wantTrack); }
     return this.running;
   }
-  suspend() { if (this.ctx && this.ctx.state === 'running') void this.ctx.suspend(); }
+  suspend(permanent = false) {
+    this.suspended = true; this.stopped ||= permanent;
+    if (!this.ctx) return;
+    const fade = this.ctx.state === 'running' ? 0.025 : 0;
+    this.resetMotion(fade); this.stopTransients(this.effects, fade); this.stopTransients(this.speech, fade);
+    this.lastSfx = {};
+    this.output.to(0, this.ctx.currentTime, fade);
+  }
   // (asked for whatever the current state: a quick hide-and-show used to arrive while the suspend was still
   //  settling, find the state still 'running', do nothing, and leave the game silent)
-  resume() { if (this.ctx && this.ctx.state !== 'closed') void this.ctx.resume().catch(() => { /* needs a gesture */ }); }
+  resume() {
+    if (this.stopped) return;
+    this.suspended = false;
+    const ctx = this.ctx;
+    if (ctx && ctx.state !== 'closed') void ctx.resume().then(() => {
+      if (this.running) { this.output.to(1, ctx.currentTime, 0.04); this.music(this.wantTrack); }
+    }).catch(() => { /* needs a gesture */ });
+  }
 
-  setVolumes(music: number, sfx: number, voice: number) { this.vol = { music, sfx, voice }; this.applyVol(); }
+  setVolumes(music: number, sfx: number, voice: number) {
+    const safe = (v: number) => Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 0;
+    this.vol = { music: safe(music), sfx: safe(sfx), voice: safe(voice) }; this.applyVol();
+    if (this.vol.sfx === 0) { this.resetMotion(0.05); this.stopTransients(this.effects, 0.05); }
+    if (this.vol.voice === 0) this.stopTransients(this.speech, 0.05);
+  }
   private applyVol() {
     if (!this.ctx) return;
     const t = this.ctx.currentTime;
-    this.musicBus.gain.setTargetAtTime(this.vol.music * 0.72, t, 0.05);
-    this.sfxBus.gain.setTargetAtTime(this.vol.sfx * 0.9, t, 0.05);
-    this.voiceBus.gain.setTargetAtTime(this.vol.voice * 0.7, t, 0.05);
+    this.musicVolume.to(this.vol.music * 0.72, t, 0.05);
+    this.effectsVolume.to(this.vol.sfx * 0.9, t, 0.05);
+    this.speechVolume.to(this.vol.voice * 0.7, t, 0.05);
+  }
+  setScene(level: number) {
+    if (!Number.isFinite(level)) return;
+    this.sceneLevel = Math.max(0, Math.min(1, level));
+    if (this.ctx) this.musicScene.to(this.sceneLevel, this.ctx.currentTime, 0.25);
+  }
+  private resetMotion(seconds = 0) {
+    this.railActive = false; this.nextClack = null; this.clackPhase = this.revPhase = 0;
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    this.glideGain?.to(0, t, seconds); this.railGain?.to(0, t, seconds); this.railBus.to(0, t, seconds);
+  }
+  private watchTransient(source: AudioScheduledSourceNode, bus: AudioNode, end: number) {
+    const voices = bus === this.voiceBus ? this.speech : bus === this.sfxBus || bus === this.railBus.node ? this.effects : null;
+    if (!voices) return;
+    voices.set(source, end); source.onended = () => { voices.delete(source); };
+  }
+  private stopTransients(voices: Map<AudioScheduledSourceNode, number>, fade = 0) {
+    if (!this.ctx) return;
+    const stop = this.ctx.currentTime + fade;
+    for (const [source, end] of voices) if (end > stop) { source.stop(stop); voices.set(source, stop); }
+    if (voices === this.effects) { this.duckUntil = 0; this.musicDuck.to(1, this.ctx.currentTime, 0.25); }
   }
   private rnd() { this.r = (this.r * 1103515245 + 12345) >>> 0; return (this.r >>> 8) / 16777216; }
 
@@ -185,9 +254,10 @@ export class AudioSys {
     g.gain.linearRampToValueAtTime(0.0001, Math.max(t0 + a + d, t0 + dur) + r);
     let node: AudioNode = osc;
     if (o.lp) { const fl = ctx.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = o.lp; fl.Q.value = o.q ?? 0.7; node.connect(fl); node = fl; }
-    if (o.vib) { const l = ctx.createOscillator(); l.frequency.value = 5.2; const lg = ctx.createGain(); lg.gain.value = o.vib; l.connect(lg); lg.connect(osc.detune); l.start(t0 + 0.08); l.stop(t0 + dur + r + 0.05); }
+    if (o.vib) { const l = ctx.createOscillator(); l.frequency.value = 5.2; const lg = ctx.createGain(); lg.gain.value = o.vib; l.connect(lg); lg.connect(osc.detune); l.start(t0 + 0.08); const end = t0 + dur + r + 0.05; l.stop(end); this.watchTransient(l, bus, end); }
     node.connect(g); g.connect(bus);
-    osc.start(t0); osc.stop(Math.max(t0 + a + d, t0 + dur) + r + 0.03);
+    const end = Math.max(t0 + a + d, t0 + dur) + r + 0.03;
+    osc.start(t0); osc.stop(end); this.watchTransient(osc, bus, end);
   }
   private nz(bus: AudioNode, t0: number, dur: number, vol: number, kind: BiquadFilterType, freq: number, q = 1, f2?: number, a = 0.002) {
     const ctx = this.ctx!; if (vol <= 0) return;
@@ -197,6 +267,7 @@ export class AudioSys {
     const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + a); g.gain.exponentialRampToValueAtTime(0.0008, t0 + dur);
     src.connect(fl); fl.connect(g); g.connect(bus);
     src.start(t0, this.rnd() * 1.2); src.stop(t0 + dur + 0.03);
+    this.watchTransient(src, bus, t0 + dur + 0.03);
   }
   private rattle(bus: AudioNode, t0: number, n: number, vol: number, f = 2400, gap = 0.035) {
     for (let i = 0; i < n; i++) this.nz(bus, t0 + i * gap * (0.8 + this.rnd() * 0.4), 0.03, vol * (0.7 + this.rnd() * 0.3), 'bandpass', f * (0.8 + this.rnd() * 0.5), 6);
@@ -225,34 +296,66 @@ export class AudioSys {
     }
   }
   private schedule() {
-    const ctx = this.ctx, cur = this.cur;
-    if (!ctx || !cur || ctx.state !== 'running') return;
-    const tr = TRACKS[cur.id]; const stepDur = 60 / tr.bpm / 4;
-    if (cur.next < ctx.currentTime - 0.3) cur.next = ctx.currentTime + 0.05; // recover after a suspend
-    while (cur.next < ctx.currentTime + 0.14) {
-      for (const p of tr.parts) {
-        const s = cur.step % p.len;
-        for (const e of p.evs) {
-          if (e.step !== s) continue;
-          if (e.drum) this.playDrum(cur.gain, e.drum, cur.next, p.vol); else this.playNote(cur.gain, p.inst, e.midi, cur.next, e.len * stepDur, p.vol);
-        }
+    const ctx = this.ctx;
+    if (!ctx || ctx.state !== 'running') return;
+    const t = ctx.currentTime;
+    if (this.suspended) {
+      if (t >= this.output.end && !this.suspending) {
+        this.suspending = true;
+        void ctx.suspend().catch(() => { /* output remains silent if suspension is refused */ })
+          .finally(() => { this.suspending = false; });
       }
-      cur.step++; cur.next += stepDur;
+      return;
+    }
+    this.music(this.wantTrack);
+    if (this.duckUntil && t >= this.duckUntil) { this.duckUntil = 0; this.musicDuck.to(1, t, 0.25); }
+    if (this.nextClack !== null && t >= this.nextClack) {
+      if (this.railActive && this.vol.sfx > 0) this.railClack(t, 0.5);
+      this.nextClack = null;
+    }
+    // Retire on the audio clock: hiding a tab must not disconnect a frozen fade early.
+    this.decks = this.decks.filter(deck => {
+      if (deck !== this.cur && t >= deck.fade.end) { deck.fade.node.disconnect(); return false; }
+      return true;
+    });
+    for (const deck of this.decks) {
+      const tr = TRACKS[deck.id], stepDur = 60 / tr.bpm / 4;
+      // Skip missed subdivisions after a stalled frame instead of bunching notes in the past.
+      if (deck.next < t) { const missed = Math.ceil((t - deck.next) / stepDur); deck.step += missed; deck.next += missed * stepDur; }
+      const horizon = deck === this.cur ? t + 0.14 : Math.min(t + 0.14, deck.fade.end);
+      while (deck.next < horizon) {
+        for (const p of tr.parts) {
+          const s = deck.step % p.len;
+          for (const e of p.evs) {
+            if (e.step !== s) continue;
+            if (e.drum) this.playDrum(deck.fade.node, e.drum, deck.next, p.vol);
+            else this.playNote(deck.fade.node, p.inst, e.midi, deck.next, e.len * stepDur, p.vol);
+          }
+        }
+        deck.step++; deck.next += stepDur;
+      }
     }
   }
   /** Crossfades to a looping track. Remembered if audio is still locked. */
   music(id: string) {
+    if (!Object.hasOwn(TRACKS, id)) return;
     this.wantTrack = id;
     const ctx = this.ctx;
-    if (!ctx || !TRACKS[id] || (this.cur && this.cur.id === id)) return;
+    if (!this.running || !ctx || this.cur?.id === id) return;
     const t = ctx.currentTime;
-    if (this.cur) { const old = this.cur.gain; old.gain.cancelScheduledValues(t); old.gain.setValueAtTime(old.gain.value, t); old.gain.linearRampToValueAtTime(0.0001, t + 0.7); setTimeout(() => { try { old.disconnect(); } catch { /* gone */ } }, 1500); }
-    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(1, t + 0.5); g.connect(this.musicBus);
-    this.cur = { id, gain: g, step: 0, next: t + 0.12 };
+    let next = this.decks.find(deck => deck.id === id);
+    if (!next) {
+      const fade = new GainFade(ctx.createGain(), 0); fade.node.connect(this.musicBus);
+      next = { id, fade, step: 0, next: t + 0.03 }; this.decks.push(next);
+    }
+    // All envelopes share a duration, including interrupted ones. Their total gain stays <= 1.
+    for (const deck of this.decks) deck.fade.to(deck === next ? 1 : 0, t, 0.7);
+    this.cur = next;
   }
   private duck(sec: number) {
-    if (!this.ctx) return; const t = this.ctx.currentTime, v = this.vol.music * 0.72;
-    this.musicBus.gain.cancelScheduledValues(t); this.musicBus.gain.setTargetAtTime(v * 0.3, t, 0.04); this.musicBus.gain.setTargetAtTime(v, t + sec, 0.25);
+    if (!this.ctx) return; const t = this.ctx.currentTime;
+    this.duckUntil = Math.max(this.duckUntil, t + sec);
+    this.musicDuck.to(0.3, t, 0.04);
   }
   private seq(bus: AudioNode, inst: string, notes: string, stepDur: number, vol: number, t0: number) {
     const p = part(inst, vol, notes);
@@ -263,11 +366,11 @@ export class AudioSys {
   /** `gain` lets callers attenuate by distance. Rapid repeats of the same id are dropped. */
   sfx(id: string, gain = 1) {
     const ctx = this.ctx;
-    if (!ctx || ctx.state !== 'running' || gain <= 0.02) return;
+    if (!ctx || !this.running || this.vol.sfx === 0 || !Number.isFinite(gain) || gain <= 0.02) return;
     const t = ctx.currentTime + 0.005, b = this.sfxBus;
     if (this.lastSfx[id] && t - this.lastSfx[id] < 0.04) return;
     this.lastSfx[id] = t;
-    const v = gain;
+    const v = Math.min(1, gain);
     switch (id) {
       case 'jump': this.tone(b, 'triangle', 300, t, 0.09, 0.3 * v, { f2: 620, a: 0.004, s: 0.5 }); this.rattle(b, t, 2, 0.14 * v); break;
       case 'flap': this.nz(b, t, 0.2, 0.4 * v, 'bandpass', 700, 0.8, 1800); this.tone(b, 'triangle', 420, t, 0.1, 0.22 * v, { f2: 760 }); break;
@@ -341,7 +444,7 @@ export class AudioSys {
 
   /** Per-character speech blips (Rare-style gibberish, synthesised). */
   chirp(who: string) {
-    const ctx = this.ctx; if (!ctx || ctx.state !== 'running') return;
+    const ctx = this.ctx; if (!ctx || !this.running || this.vol.voice === 0) return;
     const t = ctx.currentTime + 0.003;
     if (who === 'You') { this.rattle(this.voiceBus, t, 2, 0.3, 2400 + this.rnd() * 1200, 0.025); return; }
     const vdef = VOICES[who];
@@ -352,19 +455,30 @@ export class AudioSys {
 
   /** Continuous sounds driven by state each frame. */
   loops(dt: number, s: { charging: boolean; charge: number; gliding: boolean; rail: boolean; railSpeed: number }) {
-    const ctx = this.ctx; if (!ctx || ctx.state !== 'running') return;
+    const ctx = this.ctx; if (!ctx || !this.running) return;
     const t = ctx.currentTime;
-    if (s.charging) { this.revPhase += dt * (9 + 30 * s.charge); if (this.revPhase > 1) { this.revPhase = 0; this.nz(this.sfxBus, t, 0.03, 0.22, 'bandpass', 1500 + 1500 * s.charge, 5); } }
-    const mkLoop = (kind: BiquadFilterType, f: number): GainNode => {
+    const effectsOn = this.vol.sfx > 0;
+    if (s.charging && effectsOn) { this.revPhase += dt * (9 + 30 * s.charge); if (this.revPhase > 1) { this.revPhase = 0; this.nz(this.sfxBus, t, 0.03, 0.22, 'bandpass', 1500 + 1500 * s.charge, 5); } }
+    else this.revPhase = 0;
+    const mkLoop = (kind: BiquadFilterType, f: number, bus: AudioNode): GainFade => {
       const src = ctx.createBufferSource(); src.buffer = this.noise; src.loop = true;
       const fl = ctx.createBiquadFilter(); fl.type = kind; fl.frequency.value = f; fl.Q.value = 0.6;
-      const g = ctx.createGain(); g.gain.value = 0; src.connect(fl); fl.connect(g); g.connect(this.sfxBus); src.start();
-      return g;
+      const fade = new GainFade(ctx.createGain(), 0); src.connect(fl); fl.connect(fade.node); fade.node.connect(bus); src.start();
+      return fade;
     };
-    if (!this.glideGain) this.glideGain = mkLoop('bandpass', 900);
-    if (!this.railGain) this.railGain = mkLoop('lowpass', 260);
-    this.glideGain.gain.setTargetAtTime(s.gliding ? 0.14 : 0, t, 0.08);
-    this.railGain.gain.setTargetAtTime(s.rail ? 0.22 * Math.min(1, s.railSpeed / 8) : 0, t, 0.1);
-    if (s.rail && s.railSpeed > 0.5) { this.clackPhase += dt * s.railSpeed / 2.2; if (this.clackPhase > 1) { this.clackPhase = 0; this.sfx('clack', 0.7); setTimeout(() => this.sfx('clack', 0.5), 90); } }
+    if (!this.glideGain) this.glideGain = mkLoop('bandpass', 900, this.sfxBus);
+    if (!this.railGain) this.railGain = mkLoop('lowpass', 260, this.railBus.node);
+    this.glideGain.to(s.gliding && effectsOn ? 0.14 : 0, t, 0.08);
+    this.railActive = s.rail && effectsOn;
+    this.railBus.to(this.railActive ? 1 : 0, t, 0.08);
+    this.railGain.to(this.railActive ? 0.22 * Math.max(0, Math.min(1, s.railSpeed / 8)) : 0, t, 0.1);
+    if (this.railActive && s.railSpeed > 0.5) {
+      this.clackPhase += dt * s.railSpeed / 2.2;
+      if (this.clackPhase > 1) { this.clackPhase = 0; this.railClack(t, 0.7); this.nextClack = t + 0.09; }
+    } else { this.clackPhase = 0; this.nextClack = null; }
+  }
+  private railClack(t: number, v: number) {
+    this.tone(this.railBus.node, 'square', 180, t, 0.015, 0.2 * v, { lp: 1200, s: 0.2, d: 0.03 });
+    this.nz(this.railBus.node, t, 0.04, 0.2 * v, 'bandpass', 1400, 2);
   }
 }

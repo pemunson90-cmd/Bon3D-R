@@ -1,3 +1,16 @@
+# Active sound-mix checkpoint | 2026-12-01
+
+- Branch: `codex/bon3d-soundmix-20261201`; exact base and current HEAD `07f9a863bb56c8155aa5f7c257e669888c6e9634`. Checkout started clean. Candidate changes are uncommitted in this checkout; nothing is staged or pushed.
+- Assigned scope implemented and packaged: existing synthesized music uses separate user, state and fanfare gains; dry and echo paths share mute; interrupted track fades stay within unity and retire on the audio clock. Rail pairs cancel on exit, stop, menu or mute; suspension fades output and cancels transient effects/speech, with gesture and hide/show race handling.
+- Preserved: original cue priority, motifs, instruments, effect and speech recipes, compressor, echo settings and saved volume defaults. Source comparison confirms simulation, world geometry, renderer, input, UI, settings and dependency versions unchanged. No atmosphere candidate or lore was added. The only displayed change is the candidate build identity.
+- Identity: `v0.2B preview 1 + sound mix candidate | 2026-12-01`; package remains `0.2.0-preview.1`. Standalone `build/Bon3D-R.html`, 1,196,653 bytes, SHA256 `65B0CF78D63A8B0CE9093E90CEDBE8D5B9398A88AA244452C336B8AF1BF3585C`. Source recovery is `build/checkpoints/soundmix-source-20261201.zip`; hashes are in `build/checkpoints/soundmix-SHA256SUMS.txt`.
+- Evidence: 11 focused recorded-graph checks passed; typecheck, production build, single-file packing and packed-module syntax checks passed. Exact-base source preservation checks passed. See the current section of `QA_REPORT.md` and `docs/qa/soundmix-*.txt`. No full game suite or replay was rerun for this audio-only change.
+- Git blocker: guarded staging failed to create `.git/index.lock` with Permission denied. No permission change, metadata relocation, cloud write or alternate Git route was attempted. Exact staging paths and guarded branch-only commit/push commands are in `docs/DOT_SOUNDMIX_HANDOFF.md`.
+- Verification limits: recorded graph and source evidence only. No browser access or listening was attempted; actual output peaks, loudness, transitions, device suspension, Fold7 and controller behavior remain unverified. Owner acceptance and deployment are not claimed.
+- Next executable action: Dot reviews the named scope, commits and pushes only this candidate branch, then verifies the remote SHA. Browser/listening acceptance waits for owner-enabled access; do not bypass the prior denial. The configured local `turn-ended` notifier was found; notification delivery is unverified. No work continues asynchronously after this turn.
+
+Historical preview checkpoint follows unchanged. Its branch and Git instructions do not apply to this audio candidate.
+
 # Active Codex checkpoint | 2026-12-01
 
 - Branch: `codex/bon3d-expanded-world-20261201`. HEAD remains `28221a29f24beb0fadc31a29c8286bee94a17c3d`; implementation is uncommitted in this isolated checkout. No new commit or push is claimed.

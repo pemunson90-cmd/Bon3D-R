@@ -122,6 +122,14 @@ drawn as Nosferatu: bald dome, tall ears, two front fangs, high collar, and visi
 
 Music and effects are synthesised in the browser; each speaker has their own dialogue blip.
 
+The sound-mix candidate over preview 1 preserves those compositions, instrument recipes and saved
+volume defaults. Music crossfades use the audio clock with a total track gain no greater than one.
+Separate state, fanfare and user-volume gains include the echo return in mute. Interiors, combat,
+transit and menus receive small music trims; effects and dialogue retain their existing bus levels.
+Suspension fades output, cancels transient cues and resets movement loops. These are candidate mix
+defaults, verified by a recorded graph, with listening acceptance still pending. See SM01-SM03 in
+`DECISIONS.md` and the current sound-mix evidence in `QA_REPORT.md`.
+
 The level-angle camera uses swept near-plane clearance against both collision and opaque decorative
 architecture, tests dialogue views of both participants and fades the close hero gradually. The
 overhead option remains. The cart's wheel gauge, rider pose and rail joints were aligned. Interiors

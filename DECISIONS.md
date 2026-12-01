@@ -103,3 +103,18 @@ no-badge default without changing its collectible economy.
 
 No Necropolis, Mourning Wood, companion, new Heart On quest or public release is included in this
 preview. Those remain future work subject to the existing product scope and owner priorities.
+
+## Sound-mix candidate, 2026-12-01
+
+Pat authorized this independent audio lane on exact preview commit
+`07f9a863bb56c8155aa5f7c257e669888c6e9634`. The SM IDs keep this candidate distinct from concurrent
+lanes. These are implemented candidate defaults, not listening approval or a deployment decision.
+
+| ID | Implemented default | Reason and scope | Source |
+|---|---|---|---|
+| SM01 | Preserve all existing cues, motifs, synth recipes, compressor, echo and saved 0.7/0.8/0.8 volume defaults. Add separate music state gains: title/outdoors 1, pub/attic 0.9, boss 0.9, active rail 0.92, in-game menu 0.65; fade state over 0.25 s. | Give transient feedback space without changing instrument fidelity, soundtrack, controls or world content. Menu gain overrides the activity trim and keeps its current cue. These modest trims still need listening acceptance. | `src/audio/mix.ts`, `src/main.ts` |
+| SM02 | Use 0.7 s linear track crossfades from each current gain, keep outgoing phrases scheduled during their fade, reuse an overlapping deck on rapid returns, and retire on audio time. Apply scene, fanfare and user gains after both dry and echo returns. | Bound the sum of track gains at one across rapid changes. Prevent a queued fanfare recovery or wet return from bypassing a later mute. User bus scales and echo settings remain unchanged; this is not a measured peak or loudness guarantee. | `src/audio/audio.ts`, `src/audio/mix.ts` |
+| SM03 | Duck music to 0.3 for audible fanfares, extend overlapping holds, and release independently of the volume slider. Cancel pending rail pairs when motion ends and cancel transient sources on their own mute or suspension. Fade output for 25 ms before requested context suspension, restore over 40 ms, and keep fatal suspension latched. | Avoid stale clacks, speech and fanfare bursts on return. Preserve gesture unlock and rapid hide/show recovery. Hidden-tab timer throttling may delay actual context suspension, but the output fade is scheduled on the audio clock. | `src/audio/audio.ts`, `src/main.ts`; `tests/audio-mix.test.ts` |
+
+No new narrative facts, saves, replay events, atmosphere layers or dependencies were introduced;
+`docs/CONTINUITY.md` needs no new lore entry for this lane.

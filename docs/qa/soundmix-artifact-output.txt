@@ -1,0 +1,5 @@
+PASS: candidate identity embedded; one inline module parses; no external script/style references.
+Artifact: build/Bon3D-R.html
+Bytes: 1196653
+SHA256: 65B0CF78D63A8B0CE9093E90CEDBE8D5B9398A88AA244452C336B8AF1BF3585C
+Static packaging check only. Browser execution and listening remain unverified.

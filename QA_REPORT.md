@@ -1,5 +1,66 @@
 # Bon3D/R: QA report
 
+## Current sound-mix candidate, 2026-12-01
+
+This section describes the audio candidate over exact preview commit
+`07f9a863bb56c8155aa5f7c257e669888c6e9634`. The earlier preview evidence below is retained as history;
+its other branch and Git instructions do not describe this checkout.
+
+| Item | Current evidence |
+|---|---|
+| Identity | `v0.2B preview 1 + sound mix candidate`, dated 2026-12-01; unchanged package `0.2.0-preview.1` |
+| Source | Uncommitted candidate on `codex/bon3d-soundmix-20261201`, exact base above; nothing staged or pushed |
+| Standalone | `build/Bon3D-R.html`, 1,196,653 bytes; SHA256 `65B0CF78D63A8B0CE9093E90CEDBE8D5B9398A88AA244452C336B8AF1BF3585C` |
+| Graph checks | **11 passed** in `tests/audio-mix.test.ts`; [output](docs/qa/soundmix-test-output.txt) |
+| Typecheck | Passed; [output](docs/qa/soundmix-typecheck-output.txt) |
+| Build and packing | Passed, 47 modules, two assets inlined; [output](docs/qa/soundmix-build-output.txt) |
+| Artifact inspection | Embedded candidate identity, one parsable inline module, no external script/style references; [output](docs/qa/soundmix-artifact-output.txt) |
+| Preserved source | Motifs, track/voice definitions, instrument/drum/SFX/speech recipes match the exact base. Renderer, simulation, input, UI, data, package locks and build configuration unchanged; [output](docs/qa/soundmix-source-output.txt) |
+| Git | Staging denied at `.git/index.lock`; [output](docs/qa/soundmix-git-output.txt). Named recovery scope: [Dot handoff](docs/DOT_SOUNDMIX_HANDOFF.md) |
+
+Created and integrated: the music selector now supplies the existing cue plus an activity gain;
+the synthesizer separates user volume, state gain and fanfare ducking, with mute after the echo.
+Track overlap uses a shared 0.7 s fade budget and audio-clock cleanup. Rail pairs and continuous
+motion stop on menu/exit/mute; transient effects and speech are cancelled at suspension/mute.
+Packaged: the standalone artifact and a source checkpoint. Actual browser playability, listening,
+owner acceptance and deployment are not established by this session.
+
+### Audio Coherence Pass
+
+- State to cue: original title, cutscene, boss, rail, completion and zone priority is preserved.
+  Pub/town share a phrase without restarting; attic uses hollow; boss and rail transitions keep
+  their original motifs. Menus lower the current cue without changing simulation or controls.
+- Gain graph: tests record Web Audio node connections and evaluate gain automation. They check
+  dry/wet mute, independent volume/state/duck ramps, overlapping duck holds, rapid crossfades
+  whose total gain stays within unity, continuing outgoing phrases and stalled-clock recovery.
+- Motion and lifetime: tests check both rail clacks during travel, cancellation on exit/stop/mute,
+  reuse of two continuous sources, cancellation of queued fanfare/speech notes, fade before
+  suspension, frozen fade retention, latest-cue resume, external interruption, rejected resume,
+  hide/show races and fatal-suspension silence.
+- Inputs, HUD, camera, geometry, animation, saves and replay: no changes to those implementations.
+  The existing volume sliders feed the refined graph and the existing sound-waiting notice is
+  retained. `src/main.ts` changes only audio selection and fatal audio suspension; `src/build.ts`
+  labels the candidate. No new lore was authored.
+
+The graph is a local recording fake, not an audio renderer. It verifies scheduling and routing;
+it does not measure signal peaks, clipping, perceived loudness, browser audio behavior or quality.
+The initial 10-check run had one test-fixture failure because the stalled scheduler landed on a
+musical rest. The fixture now samples several subdivisions; a separate queued-transient check
+was added after source review. The retained log includes the initial failure and final 11 passes.
+No unrelated application suites or browser replays were run.
+
+Toolchain: local Node 24.14.1 and npm 11.11.0. Offline install could not find the cached
+`why-is-node-running` tarball. Existing dependencies from the baseline handoff's local dependency
+directory were copied into this checkout only after comparing every non-root lockfile entry;
+all matched. That directory was read only. No downloads, services, hooks or cloud tools were used.
+The build used `--emptyOutDir=false` to preserve generated files.
+
+Still unverified: real output levels and listening across doors, boss starts/ends, transit,
+pause/options, slider mute during fanfares, and hide/show or device interruption. Fold7 and
+controller acceptance also remain pending. Browser access was previously denied and was not
+retried through any alternate route. Source/artifact preservation is complete; Dot can carry out
+the already authorized branch-only Git operations without changing the public game.
+
 ## Current local preview, 2026-12-01
 
 | Item | Current evidence |
