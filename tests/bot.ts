@@ -156,7 +156,10 @@ export class Bot {
     if (d < reach && this.p.thrustCd <= 0) inp.attack = true;
   }
 
-  fightFrancis(maxSec = 240) {
+  /** Fight until the winning blow lands, leaving the victory dialogue open. */
+  fightFrancisNoSettle() { this.fightFrancis(240, false); }
+
+  fightFrancis(maxSec = 240, settle = true) {
     const f = this.g.bosses.francis as Francis, start = this.t;
     while (!this.g.defeated.has('francis')) {
       if (this.t - start > maxSec) throw new Error('Francis fight timed out; ' + this.where() + ` boss=${f.state} hits=${f.hits}`);
@@ -170,7 +173,7 @@ export class Bot {
       if (!this.p.grounded) inp.jumpHeld = true;
       this.step(inp);
     }
-    this.settle();
+    if (settle) this.settle();
   }
 
   fightBat(maxSec = 300) {

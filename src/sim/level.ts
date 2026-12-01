@@ -440,6 +440,7 @@ export function buildLevel(): Level {
   frag(22.2, 14.7, -40.5); frag(26, 14.7, -37.8);
   // signal box steps (wing alternative)
   B.box(17.2, 14.55, -43.6, 0.9, 0.55, 0.9, 'crate'); B.box(18.4, 15.1, -44.8, 0.9, 1.1, 0.9, 'crate');
+  B.box(20.7, 16.125, -43.4, 0.8, 2.125, 0.8, 'crate');   // tall crate: only the extra jump reaches it, and from it the wall top
   sign('sign_pen', 17.4, 14, -37.4, 0, 'Lost property',
     ['"LOST PROPERTY PEN. Gate opens while the floor button is held. Block provided. You\'re welcome."',
       'Scrawled below: "or just fly over it, show-off."']);
@@ -534,6 +535,9 @@ export function buildLevel(): Level {
   checkpoint('cp_lilith', -54, 8, -11.2, 2.7, 'The Old Flame');
   // east ramp down to the arena's west gate, with a lever on the low connector
   B.ramp(-50.4, 8, 0, -24, 0, 0, 5, 'hollow', 0.8);
+  // low kerbs so a rolling torso does not drift off the long ramp
+  B.ramp(-50.4, 8.45, -2.65, -24, 0.45, -2.65, 0.3, 'gothic', 0.5).noCam = true;
+  B.ramp(-50.4, 8.45, 2.65, -24, 0.45, 2.65, 0.3, 'gothic', 0.5).noCam = true;
   B.floor(-24, -2.7, -18.2, 2.7, 0, 5, 'stone');
   levers.push({ id: 'lever_west', pos: v3(-21, 0, 1.9), flag: 'lever_west', yaw: Math.PI });
   sign('sign_west', -22.4, 0, -1.9, 0, 'Shortcut',

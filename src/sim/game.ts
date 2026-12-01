@@ -937,22 +937,33 @@ export class Game implements BossHost {
     this.player.gliding = false; this.player.charging = false;
   }
 
+  /** Segments the cart can continue onto from the end of `seg` without doubling back on itself. */
+  private onward(seg: RailSeg, dir: number): { id: string; cross: number }[] {
+    const g = this.level.rail;
+    const node = g.nodes[dir > 0 ? seg.to : seg.from];
+    const tan = v3(), p = v3();
+    railPos(seg, dir > 0 ? seg.length : 0, p, tan);
+    const hx = tan.x * dir, hz = tan.z * dir;
+    const out: { id: string; cross: number }[] = [];
+    for (const sid of node.segs) {
+      if (sid === seg.id) continue;
+      const o = g.segs[sid]; const od = o.from === node.id ? 1 : -1;
+      const q = v3(); railPos(o, od > 0 ? Math.min(4, o.length) : Math.max(0, o.length - 4), q);
+      const ox = q.x - node.pos.x, oz = q.z - node.pos.z, ol = Math.hypot(ox, oz) || 1;
+      if ((hx * ox + hz * oz) / ol < 0.15) continue;       // a reversal, not a route
+      out.push({ id: sid, cross: hx * oz - hz * ox });
+    }
+    return out;
+  }
+
   private forkFor(seg: RailSeg, dir: number): Fork | null {
     const g = this.level.rail;
     const node = g.nodes[dir > 0 ? seg.to : seg.from];
     if (node.station) return null;
-    const opts = node.segs.filter(s => s !== seg.id);
+    const opts = this.onward(seg, dir);
     if (opts.length !== 2) return null;
-    const tan = v3(), p = v3();
-    railPos(seg, dir > 0 ? seg.length : 0, p, tan);
-    const hx = tan.x * dir, hz = tan.z * dir;
-    const cross = (sid: string) => {
-      const o = g.segs[sid]; const od = o.from === node.id ? 1 : -1;
-      const q = v3(); railPos(o, od > 0 ? Math.min(4, o.length) : Math.max(0, o.length - 4), q);
-      return hx * (q.z - node.pos.z) - hz * (q.x - node.pos.x);
-    };
     const [a, b] = opts;
-    const left = cross(a) < cross(b) ? a : b, right = left === a ? b : a;
+    const left = a.cross < b.cross ? a.id : b.id, right = left === a.id ? b.id : a.id;
     return { left, right, leftLabel: g.segs[left].label, rightLabel: g.segs[right].label, choice: null, dist: 0 };
   }
 
@@ -976,7 +987,8 @@ export class Game implements BossHost {
     if (remaining <= 0) {
       const node = g.nodes[c.dir > 0 ? seg.to : seg.from];
       if (node.station) { this.arrive(node.station); return; }
-      const opts = node.segs.filter(s => s !== seg.id);
+      const opts = this.onward(seg, c.dir).map(o => o.id);
+      if (!opts.length) { this.arrive(c.from); return; }       // cannot happen on the authored graph; fail safe
       let next = opts[0];
       if (c.fork) next = c.fork.choice === 'left' ? c.fork.left : c.fork.choice === 'right' ? c.fork.right : (opts.includes('seg_direct') ? 'seg_direct' : opts[0]);
       if (c.fork) this.flags.add('rode:' + next);
