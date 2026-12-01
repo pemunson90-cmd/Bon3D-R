@@ -1,0 +1,16 @@
+{
+  "identity": "v0.2B preview 3 | 2026-12-01",
+  "base": "f3363cf62a7ff0a664c85c548f4fd48ac723d7b9",
+  "path": "build/Bon3D-R.html",
+  "bytes": 1213076,
+  "sha256": "4BD2432EF74D5B4438DAAFDE3133379B4A9BAC3DC6F13435B11F38E6F2EDBB11",
+  "sourcePort": "railpolish, access, soundmix; candidate identities excluded",
+  "browserVerified": false,
+  "checks": "typecheck; 52-module single build; 45 affected checks; 8 completionist campaign checks passed",
+  "tape": {
+    "path": "tapes/hundred.json",
+    "bytes": 934790,
+    "sha256": "264E11B359EEE8CF549275499A0E35E7FACB40BBC6CFCADC9B60072A934EE734",
+    "browserReplay": false
+  }
+}

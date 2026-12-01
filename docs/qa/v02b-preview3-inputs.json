@@ -1,0 +1,23 @@
+[
+  {
+    "path": "build/checkpoints/preview3-input-railpolish.patch",
+    "candidateCommit": "c411f8aef2212f4cb75d44ccf6043e8f7f6c72f3",
+    "sha256": "53EB21CA606B4E1B87BD0815D3AA1D350AA723915E9208DDAEA0C0EF5F783D2A",
+    "bytes": 28753,
+    "stageInput": false
+  },
+  {
+    "path": "build/checkpoints/preview3-input-access.patch",
+    "candidateCommit": "b8ddac249dce1642c0daa0f5f8744b67757b5f43",
+    "sha256": "D463D42DB9AA25FDBE2E5D4F83142146F19CB5F8FAD3BD77B4492AD2EB8B8000",
+    "bytes": 33973,
+    "stageInput": false
+  },
+  {
+    "path": "build/checkpoints/preview3-input-soundmix.patch",
+    "candidateCommit": "450c803ee76c9a6ca3fde95b9030398fdcaf3ad3",
+    "sha256": "80CDEC4E6FE77502A7E226F1DF42A4387356C291C0CF4727B2FA38064DEED99B",
+    "bytes": 42261,
+    "stageInput": false
+  }
+]

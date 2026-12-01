@@ -9,6 +9,7 @@ import { CameraRig } from './render/camera';
 import { Input } from './input/input';
 import { touchButtons } from './input/touch-layout';
 import { AudioSys } from './audio/audio';
+import { audioCue } from './audio/mix';
 import { UI, App } from './ui/ui';
 import { loadSettings, saveSettings } from './ui/settings';
 
@@ -116,7 +117,7 @@ async function boot() {
   input.onPad = (on, id) => ui.toast(on ? `Controller connected: ${id.split('(')[0].trim()}` : 'Controller disconnected.', 'sys');
   gfx.onLost = msg => {
     // stop everything under the message: the frame loop, the simulation and the sound
-    gfx.renderer.setAnimationLoop(null); audio.suspend(); input.releaseAll();
+    gfx.renderer.setAnimationLoop(null); audio.suspend(true); input.releaseAll();
     ui.fatal(msg + ' The game needs a reload to get its graphics device back.');
   };
 
@@ -184,24 +185,6 @@ async function boot() {
     ui.setCaption(cap);
   }
 
-  function musicFor(): string {
-    if (state === 'title') return 'title';
-    if (game.mode === 'cutscene') return 'hollow';
-    const b = game.activeBoss();
-    if (b) return 'boss_' + b.id;
-    if (game.mode === 'rail') return 'rail';
-    if (game.mode === 'complete') return 'reunion';
-    switch (game.zone) {
-      case 'town': case 'yard': case 'pub': return 'town';
-      case 'commons': return 'arena';
-      case 'attic': return 'hollow';
-      case 'works': case 'belfry': case 'terraces': return 'works';
-      case 'hollow': case 'threshold': return game.defeated.has('lilith') ? 'reunion' : 'hollow';
-      case 'rail': return 'rail';
-      default: return 'arena';
-    }
-  }
-
   function frame(forceDt?: number) {
     const now = performance.now();
     let dt = (now - last) / 1000; last = now;
@@ -265,7 +248,9 @@ async function boot() {
     input.wantPointerLock = inGame && !ui.menuOpen && game.mode !== 'choice' && game.mode !== 'complete';
     if (!input.wantPointerLock && document.pointerLockElement === canvas) document.exitPointerLock();
 
-    audio.music(musicFor());
+    const cue = audioCue({ title: state === 'title', menu: ui.menuOpen, mode: game.mode,
+      zone: game.zone, boss: game.activeBoss()?.id ?? null, reunited: game.defeated.has('lilith') });
+    audio.music(cue.track); audio.setScene(cue.level);
     const p = game.player;
     audio.loops(dt, { charging: inGame && !ui.menuOpen && p.charging, charge: p.charge, gliding: inGame && !ui.menuOpen && p.gliding, rail: inGame && !ui.menuOpen && game.mode === 'rail', railSpeed: game.cart.speed });
     ui.setNotice(audio.waiting && !document.hidden ? 'Sound is waiting for one tap, click or key press.' : '', unlock, inGame);

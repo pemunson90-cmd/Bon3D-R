@@ -1,4 +1,23 @@
-# Independent native-session candidates
+# Independent native-session record
+
+## Preview 3 integration status
+
+The owner subsequently supplied three completed candidates and authorized their integration into
+Preview 2 `f3363cf`: rail `c411f8a`, controls accessibility `b8ddac2`, audio `450c803`. These candidates
+live in independent Git repositories. The lead read only the exact exported rail-polish, access and
+sound-mix patches, then ported source/test hunks into this checkout. Input identities and SHA256
+values are in `docs/qa/v02b-preview3-inputs.json`; the input patches are never staged or repackaged.
+Candidate build labels were omitted in favor of one Preview 3 identity. No new native session was
+launched and no sibling checkout was changed.
+
+All three compatible areas are integrated. Controls-menu changes are covered by the newer explicit
+assignment; the historical boundaries below describe the earlier proposed lanes. Activity logic,
+travel choices, save schemas and IDs remain unchanged. The separate atmosphere candidate remains
+deferred. Remaining independent acceptance is rendered cart/camera and turnout inspection, actual
+Fold7/Xbox and assistive-technology use, and audio listening when access permits. Do not repeat the
+completed source ports or the recorded checks.
+
+## Historical lane proposal
 
 Owner request via Dot, 2026-12-01. These are concrete candidates, not evidence that new sessions
 were launched. Integration owner stays on `codex/bon3d-expanded-world-20261201`; Dot publishes

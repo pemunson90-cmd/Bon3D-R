@@ -58,3 +58,9 @@ remains unobserved. No additional predecessor history is asserted.
 | C20 | Tapster keeps Barb's stock list, directs temporary staff through the hatch, and acknowledges a completed count. | Stiff Upper Lip guide |
 | C21 | The Lodger says the landlord measured the residence from outside, explains the shelf route, and notes that the parcel chute provides a second exit for the same rent. | Attic guide |
 | C22 | Last Bell Common is an optional wander with a copper bell, low rolling bowl, ridge loop and free quiet bench behind the hill. Its signs point back to Dead End and the Finale Spire. | Southeast terrain and signs |
+
+## Preview 3 continuity check
+
+Rail placement, controls accessibility and audio mixing introduce no new lore. C1-C22, resident
+dialogue, collectible totals and saved favor identities are preserved. No predecessor history is
+inferred from these technical improvements.

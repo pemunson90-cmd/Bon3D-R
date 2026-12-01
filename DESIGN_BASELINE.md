@@ -1,6 +1,6 @@
 # Bon3D/R: design baseline of the built slice
 
-Current implementation: **v0.2B preview 2**, 2026-12-01, governed by the amendment in
+Current implementation: **v0.2B preview 3**, 2026-12-01, governed by the amendment in
 [`docs/Bon3D-R_PDD_v0.4.md`](docs/Bon3D-R_PDD_v0.4.md) and its preserved v0.3 baseline. This describes what the slice
 actually contains. Labels follow the PDD: **P** = Pat's binding decisions, **D** = defaults taken
 during the build (all logged in [`DECISIONS.md`](DECISIONS.md) and reversible).
@@ -14,9 +14,18 @@ free exploration. Platform: HTML + three.js 0.187.0 with a WebGPU backend, WebGL
 All content generated in code (P13).
 
 The preview integrates v0.2A refinements and a bounded v0.2B expansion. Preview 1 was committed by
-Dot at `07f9a86`; preview 2 adds selected sibling candidates. This pass has 34 passing affected and
-campaign checks, reusing the prior 139-test evidence elsewhere, with no browser or owner acceptance. The public deployment
-was not changed. Evidence and remaining acceptance are in `QA_REPORT.md`.
+Dot at `07f9a86` and preview 2 at `f3363cf`. Preview 3 narrowly ports the completed rail, controls
+accessibility and audio candidates onto that baseline. It has 45 passing affected checks and one
+eight-step completionist campaign path; prior evidence is reused for unchanged areas. Browser and
+owner acceptance remain pending. The public deployment was not changed. Evidence is in `QA_REPORT.md`.
+
+Preview 3 keeps the existing cart model and travel rules, sharing one transform for simulation and
+rendering, adding parked tub/wheel collision, and grounding arrivals at both stations. Controls help
+can show all supported devices; keyboard menus expose focus and values, and rebinding reports swaps
+or cancellation. Existing actions, settings defaults, save schema and identities remain unchanged.
+Music keeps its existing compositions and cue priority, with separate scene, duck and user gains,
+echo through the music mute, continuous crossfades and audio-clock handling of rail clacks/suspension.
+These are functional integration results, not a claim of observed rendering or listening quality.
 
 ## Dead End expansion
 

@@ -4,12 +4,14 @@ The third game in a beloved series nobody has played. A late-1990s-style 3D plat
 dismembered skeleton rolling around as a ribcage, getting his bones (and his friends) back, with a sword
 stuck hilt-first in his pelvis.
 
-This repository contains the **v0.2B preview 2** implementation under the amendment in
+This repository contains the **v0.2B preview 3** implementation under the amendment in
 [`docs/Bon3D-R_PDD_v0.4.md`](docs/Bon3D-R_PDD_v0.4.md): the ruined final-boss arena, three reunion
 bosses (Francis, Nose Fur Alpha 2, Lilith), the Franken Line minecart with a real fork, the Bone Wing,
 body reconfiguration, and a first look over the edge of the wider world. The preview adds camera,
 checkpoint and control refinements, two playable interiors, Last Orders Green and the sculpted
-Last Bell Common outside Dead End. Preview 2 also reduces static geometry storage and particle churn.
+Last Bell Common outside Dead End. Preview 2 reduces static geometry storage and particle churn.
+Preview 3 adds solid parked carts, aligned boarding and riding poses, help for every input device,
+clearer key rebinding, and audio fades with reliable mute and interruption handling.
 It is integrated and packaged locally; browser and owner acceptance are pending. See
 [`QA_REPORT.md`](QA_REPORT.md) for evidence and [`docs/HANDOFF.md`](docs/HANDOFF.md) for Git status.
 
@@ -39,7 +41,7 @@ The development session uses `npm run dev -- --port 5178 --strictPort` at
 `http://127.0.0.1:5178/`. This address reaches this PC only. To try the packed file through the same
 server, open `http://127.0.0.1:5178/build/Bon3D-R.html`. The browser origin approval gate blocked
 agent testing here. No phone-accessible preview was published. Options shows the build identity
-`v0.2B preview 2 | 2026-12-01` and actual renderer.
+`v0.2B preview 3 | 2026-12-01` and actual renderer.
 
 ## What to try in the preview
 
@@ -83,7 +85,9 @@ shows which one is actually in use. `?gl=1` in the address forces the WebGL2 fal
 | Re-centre camera | V or middle mouse | R3 | CAM |
 | Pause / skip dialogue or cutscene | Esc or P | Menu | II |
 
-Keyboard keys can be rebound in Controls. Prompts on screen follow whichever device you touched last.
+Controls lets you choose keyboard, Xbox or touch help without connecting that device. Keyboard keys
+can be rebound there, with explicit swap feedback and cancellation. Tab / Shift+Tab navigates menu
+rows; gameplay bindings stay unchanged. Prompts on screen follow whichever device you touched last.
 After acquiring legs, jump while moving, press FORM in the air and land to carry motion into a roll.
 Poke aim help makes only a small correction when a thrust starts; the existing lock button still
 controls boss camera framing. The ready cue and touch ring show the half-second POKE cooldown.

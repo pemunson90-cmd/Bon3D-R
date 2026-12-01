@@ -1,6 +1,56 @@
 # Bon3D/R: QA report
 
-## Current local preview 2, 2026-12-01
+## Current local preview 3, 2026-12-01
+
+| Item | Evidence |
+|---|---|
+| Source | Working changes over verified Preview 2 `f3363cf62a7ff0a664c85c548f4fd48ac723d7b9` on `codex/bon3d-expanded-world-20261201` |
+| Candidate provenance | Rail `c411f8a`, controls `b8ddac2`, audio `450c803`; exact read-only exported patch hashes in [input record](docs/qa/v02b-preview3-inputs.json). No cross-repository Git operation. |
+| Identity | `v0.2B preview 3`, package `0.2.0-preview.3` |
+| Standalone | `build/Bon3D-R.html`, 1,213,076 bytes; SHA256 `4BD2432EF74D5B4438DAAFDE3133379B4A9BAC3DC6F13435B11F38E6F2EDBB11` |
+| Early build | Passed, 52 modules and two inlined assets; [production/single build](docs/qa/v02b-preview3-build-early-output.txt). Runtime source remained unchanged after this build. |
+| Typecheck | Passed; [output](docs/qa/v02b-preview3-typecheck-output.txt) |
+| Affected checks | 45 passed across rail placement, input, controls UI and audio mix; [output](docs/qa/v02b-preview3-affected-output.txt) |
+| One existing full path | All 8 completionist campaign checks passed; [output](docs/qa/v02b-preview3-campaign-output.txt). Fresh `tapes/hundred.json` recorded and included in recovery. No additional critical-path rerun. |
+| Entry point | Vite started with `npm run dev -- --port 5178 --strictPort`; `http://127.0.0.1:5178/` or `/build/Bon3D-R.html`. Startup is observed; no browser or HTTP probe was used. |
+| Recovery | Exact Preview 2 HTML retained as `build/Bon3D-R-v0.2B-preview2.html`; Preview 3 source, docs, build and fresh tape in `build/checkpoints/v0.2B-preview3-recovery-20261201.zip`. Verify `SHA256SUMS-preview3.txt` beside it. |
+| Publication | Dot owns candidate-only Git operations. This session did not commit, push, merge or deploy. |
+
+### Scoped Coherence Pass
+
+- Rail: the current game, both body forms and actual procedural rider meshes are exercised without
+  a renderer. Tests cover boarding state, parked tub/wheel collision at both stations, supported
+  arrivals and quick travel, interpolated transforms on both branches in both directions, mid-ride
+  checkpoint recovery and new-game reset. Simulation and drawing share cart dimensions and pose.
+  Existing board prompts, controls, authored pickup envelope and rail progression remain. Branch
+  turnout mesh seams and actual camera/rendered appearance are not established by these checks.
+- Controls: synthetic DOM/input checks cover any-device help, keyboard/controller focus, slider and
+  switch semantics, held-key capture, cancellation, conflicting swaps and settings persistence.
+  All existing default actions remain, including gameplay Tab lock. Opening/closing a menu clears
+  presses. Controls changes use the existing menu stack; no travel/activity choices were replaced.
+  The exported patch omitted styles for its live announcement; the integration adds visually hidden
+  presentation, help/status text and table headings. Screen-reader, browser layout and physical
+  device behavior still require real acceptance.
+- Audio: mocked Web Audio clocks/nodes establish interrupted gain ramps, bounded rapid crossfades,
+  scheduling-stall behavior, echo-through-mute routing, independent music/effects/speech controls,
+  rail-clack cancellation, hidden/resumed races and permanent device-loss suspension. Existing
+  compositions and cue priorities remain, including both interiors. Scene and fanfare trims are
+  independent of the saved user volume. This does not establish audible quality or device latency.
+- Campaign and state: one existing completionist path reaches the opened world gate with every
+  pickup, all three friends, 40 fragments, 3 Funny Bones, 2 memorabilia and the cellar upgrade.
+  Save/settings serializers, checkpoint IDs, favor flags, terrain/interior definitions and activity
+  logic were not changed. Preview 2 terrain, furnishing and performance evidence is reused below;
+  unchanged suites were not repeated. The fresh simulation tape was not replayed in-app.
+
+Created and integrated: all three selected source areas. Built and available: the private standalone
+and local server. Observed: source/mesh/DOM/audio-clock checks and simulation campaign. Not observed:
+current WebGPU/WebGL2 rendering, Pat's browser entry, in-app replay, Fold7/Xbox, assistive technology,
+listening, live performance or feel. Owner acceptance remains pending; public game unchanged.
+
+Browser origin approval remains denied from predecessors. No browser retry, alternate browser,
+CDP, native surface or local-origin probe was used to bypass it. Exact publication paths and next
+executable actions are in [the active checkpoint](docs/HANDOFF.md) and [Dot guide](docs/DOT_GIT_HANDOFF.md).
+## Historical preview 2 evidence, 2026-12-01
 
 | Item | Evidence |
 |---|---|

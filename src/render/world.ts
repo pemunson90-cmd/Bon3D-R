@@ -11,7 +11,8 @@ import { buildProp, textBoard, PropCtx, Glow, Spinner, Emitter, C } from './prop
 import { buildSkirts, dressWorld, scatterFoliage, hangVines, moodLights } from './scenery';
 import { Effects, Glows, Shadows } from './effects';
 import { ActivityView } from './activities';
-import { PlayerView, FrancisView, BatView, LilithView, EnemyView, Mats, Speech, npcModel, cartModel, villainModel, vulnerableStars, bossTop, RAIL_HALF_GAUGE, RAIL_HEIGHT, CART_RIDER_HEIGHT } from './characters';
+import { PlayerView, FrancisView, BatView, LilithView, EnemyView, Mats, Speech, npcModel, cartModel, villainModel, vulnerableStars, bossTop } from './characters';
+import { RAIL_HALF_GAUGE, RAIL_HEIGHT, cartRiderLocal, cartPoint, cartPose } from '../sim/cart';
 import { Game, SimEvent } from '../sim/game';
 import { legacyJankEnabled } from '../data/legacy-jank';
 import { surfaceBelow } from '../sim/colliders';
@@ -567,9 +568,9 @@ export class WorldView {
 
     // characters
     const c = game.cart;
-    const ca = Math.hypot(c.pos.x - c.prev.x, c.pos.z - c.prev.z) > 2.5 ? 1 : alpha;
-    this.cart.position.set(lerp(c.prev.x, c.pos.x, ca), lerp(c.prev.y, c.pos.y, ca) + RAIL_HEIGHT / 2 + lerp(c.prevHop, c.hopY, ca), lerp(c.prev.z, c.pos.z, ca));
-    this.cart.rotation.set(-Math.asin(Math.max(-1, Math.min(1, c.tan.y * c.dir))), c.yaw, 0, 'YXZ');
+    const pose = cartPose(c, alpha);
+    this.cart.position.set(pose.x, pose.y, pose.z);
+    this.cart.rotation.set(pose.pitch, pose.yaw, 0, 'YXZ');
     this.cart.visible = game.flags.has('rail_unlocked') || c.riding;
     const looseWheels = c.riding && c.hopY <= 0 && legacyJankEnabled(game.legacyJank, 'looseCartWheels');
     const wobble = looseWheels ? Math.sin(game.time * 7) : 0;
@@ -579,7 +580,7 @@ export class WorldView {
     this.player.update(game, dt, alpha, time, speech);
     const r = this.player.root.position, upright = p.form === 'upright';
     if (c.riding) {
-      r.copy(this.cart.position).add(this._p.set(0, CART_RIDER_HEIGHT, 0).applyEuler(this.cart.rotation));
+      cartPoint(pose, cartRiderLocal(upright), r);
       this.player.root.rotation.copy(this.cart.rotation);
     }
     const cameraDistance = Math.hypot(cam.position.x - r.x, cam.position.y - r.y - (upright ? 1 : 0.3), cam.position.z - r.z);
