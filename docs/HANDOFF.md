@@ -1,5 +1,8 @@
 # Astra / local Codex — Bon3D/R continuation handoff
 2026-12-01 | Owner Pat | Marlow | Start from design/expanded-world-20261201
+## Separate B2 candidate session
+The native local interiors session is isolated on `codex/bon3d-interiors-20261201`, based exactly on `28221a29f24beb0fadc31a29c8286bee94a17c3d`. Its executable checkpoint and integration seams are in [B2_INTERIORS_CANDIDATE.md](B2_INTERIORS_CANDIDATE.md). This candidate does not authorize integration, release, deployment or other v0.2B work on Astra's integration branch.
+
 ## Mission
 Execute the next playable iteration, not just a plan. The Fable one-shot is successful as a vertical slice but not a finished starter region. Preserve the working baseline. First deliver v0.2A fixes and game-feel improvements, then v0.2B expanded Dead End as budget permits. Plan v0.3 Necropolis and v0.4 Mourning Wood; do not rush them into the current build just to exhaust scope. Pat has ~1.5 hours before a banked usage reset expires at handoff; use local Codex efficiently; no assumptions about remaining quota or clock after handoff. Parallelize independent source review and design where local tooling permits, integrate deliberately. Do not launch Claude sessions.
 ## Start here

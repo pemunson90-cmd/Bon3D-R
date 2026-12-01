@@ -2,7 +2,7 @@
 // shown, and their labels say what they will do. Pure function of game state so it can be tested.
 import { Game } from '../sim/game';
 
-const PROMPT: Record<string, string> = { talk: 'TALK', read: 'READ', lever: 'PULL', board: 'RIDE' };
+const PROMPT: Record<string, string> = { talk: 'TALK', read: 'READ', lever: 'PULL', board: 'RIDE', door: 'DOOR', reward: 'CLAIM', use: 'USE' };
 
 export function touchButtons(g: Game): { show: Record<string, boolean>; labels: Record<string, string> } {
   const p = g.player;

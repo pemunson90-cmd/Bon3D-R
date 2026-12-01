@@ -11,6 +11,10 @@ import { touchButtons } from './input/touch-layout';
 import { AudioSys } from './audio/audio';
 import { UI, App } from './ui/ui';
 import { loadSettings, saveSettings } from './ui/settings';
+import { InteriorGame } from './sim/interior-game';
+import { interiorStorage } from './sim/interior-save';
+import { InteriorView } from './render/interiors';
+import { INTERIORS_BUILD } from './data/interiors';
 
 const STEP = 1 / 60;
 
@@ -42,8 +46,11 @@ async function boot() {
   }
   console.info(`[Bon3D/R] renderer backend: ${gfx.info.backend} | adapter: ${gfx.info.adapter} | three r${gfx.info.three}${gfx.info.note ? ' | ' + gfx.info.note : ''}`);
 
-  const game = new Game(kv);
+  const interiorsEnabled = params.get('interiors') === '1';
+  const game = interiorsEnabled ? new InteriorGame(interiorStorage(kv)) : new Game(kv);
+  const interiorGame = game instanceof InteriorGame ? game : null;
   const world = new WorldView(game);
+  const interiors = interiorGame ? new InteriorView(interiorGame, world.mats, world.scene, uiRoot) : null;
   const cam = new CameraRig();
   const input = new Input(canvas, touchRoot);
   const audio = new AudioSys();
@@ -55,6 +62,7 @@ async function boot() {
 
   const app: App = {
     settings, gfx: gfx.info,
+    buildLabel: interiorsEnabled ? INTERIORS_BUILD : undefined,
     hasSave: () => game.hasSave(),
     saveNote: () => (game.loadStatus === 'corrupt' ? 'A damaged save was found and set aside. Starting a new game is safe.' : game.loadStatus === 'recovered' ? 'The main save was damaged, so the backup copy will be used.' : kv instanceof MemoryKV ? 'Browser storage is blocked: progress will not survive closing this tab.' : ''),
     newGame() {
@@ -119,7 +127,7 @@ async function boot() {
   window.addEventListener('keydown', unlock, { capture: true });
   window.addEventListener('touchend', unlock, { capture: true });
 
-  const pauseNow = () => { if (state === 'play' && !ui.menuOpen && (game.mode === 'play' || game.mode === 'rail')) { input.releaseAll(); ui.showPause(game); } };
+  const pauseNow = () => { if (state === 'play' && !ui.menuOpen && !interiorGame?.transition && (game.mode === 'play' || game.mode === 'rail')) { input.releaseAll(); ui.showPause(game); } };
   document.addEventListener('visibilitychange', () => { if (document.hidden) { pauseNow(); audio.suspend(); } else audio.resume(); });
   window.addEventListener('blur', pauseNow);
   document.addEventListener('pointerlockchange', () => { if (document.pointerLockElement !== canvas && input.device === 'kbm') pauseNow(); });
@@ -133,9 +141,9 @@ async function boot() {
       case 'sfx': {
         let gain = 1;
         if (e.x !== undefined) { const p = game.player.pos; const d = Math.hypot(e.x - p.x, (e.y ?? p.y) - p.y, (e.z ?? p.z) - p.z); gain = Math.max(0, 1 - d / 60) ** 1.4; }
-        audio.sfx(e.id!, gain); world.handleEvent(e); break;
+        audio.sfx(e.id!, gain); if (!interiorGame?.room) world.handleEvent(e); break;
       }
-      case 'fx': world.handleEvent(e); break;
+      case 'fx': if (!interiorGame?.room) world.handleEvent(e); break;
       case 'toast': ui.toast(e.text!); break;
       case 'hint': ui.toast(e.text!, 'hint', 9); break;
       case 'bark': ui.bark(e.who!, e.text!); break;
@@ -145,6 +153,13 @@ async function boot() {
       case 'acquire': ui.flash(); break;
       case 'complete': ui.showComplete(game); break;
       case 'respawn': cam.snapBehind(game.player.yaw); break;
+      case 'interior_fade': ui.setFade(e.a === 1); input.clearPresses(); break;
+      case 'interior_arrive': {
+        const p = game.player;
+        cam.snapBehind(p.yaw);
+        cam.target.set(p.pos.x, p.pos.y + (p.form === 'upright' ? 1.15 : 0.55), p.pos.z);
+        input.releaseAll(); break;
+      }
       case 'cutscene_end': ui.setCaption(''); ui.setHudVisible(true); world.villain.visible = false; cam.snapBehind(game.player.yaw); break;
       case 'bossstart': ui.toast(`${game.activeBoss()?.name ?? 'Boss'} wants a word.`, 'bark', 2.4); break;
     }
@@ -181,6 +196,7 @@ async function boot() {
     if (b) return 'boss_' + b.id;
     if (game.mode === 'rail') return 'rail';
     if (game.mode === 'complete') return 'reunion';
+    if (interiorGame?.room) return interiorGame.room.id === 'stiff-upper-lip' ? 'town' : 'hollow';
     switch (game.zone) {
       case 'town': case 'yard': return 'town';
       case 'works': case 'belfry': case 'terraces': return 'works';
@@ -212,7 +228,7 @@ async function boot() {
       // take the press first: left in the queue it fired again a frame later, so skipping a dialogue with the
       // pause control then popped the pause menu open (or skipped the next dialogue as well)
       const pausePressed = input.take('pause');
-      if (u.pause || pausePressed) {
+      if ((u.pause || pausePressed) && !interiorGame?.transition) {
         if (game.mode === 'play' || game.mode === 'rail') { input.releaseAll(); ui.showPause(game); }
         else skipNext = true;
       }
@@ -238,7 +254,8 @@ async function boot() {
     drain();
     if (freeCam) { cam.cam.position.set(freeCam[0], freeCam[1], freeCam[2]); cam.cam.lookAt(freeCam[3], freeCam[4], freeCam[5]); }
     const alpha = inGame && !ui.menuOpen && !external ? Math.min(1, acc / STEP) : 1;
-    world.update(game, ui.menuOpen && inGame ? 0 : dt, alpha, time, cam.cam, !inGame);
+    if (!inGame || !interiorGame?.room) world.update(game, ui.menuOpen && inGame ? 0 : dt, alpha, time, cam.cam, !inGame);
+    if (interiorGame) interiors!.update(interiorGame, ui.menuOpen ? 0 : dt, alpha, time, inGame, ui.menuOpen, cam.cam);
     if (!inGame) { world.player.root.visible = false; world.cart.visible = false; world.villain.visible = false; }
     ui.update(game, dt, inGame);
 
@@ -253,7 +270,7 @@ async function boot() {
     audio.loops(dt, { charging: inGame && !ui.menuOpen && p.charging, charge: p.charge, gliding: inGame && !ui.menuOpen && p.gliding, rail: inGame && !ui.menuOpen && game.mode === 'rail', railSpeed: game.cart.speed });
     ui.setNotice(audio.waiting && !document.hidden ? 'Sound is waiting for one tap, click or key press.' : '', unlock, inGame);
 
-    gfx.renderer.render(world.scene, cam.cam);
+    gfx.renderer.render(inGame && interiorGame?.room ? interiors!.scene(interiorGame.room.id) : world.scene, cam.cam);
   }
   resize();
   gfx.renderer.setAnimationLoop(() => frame());

@@ -70,6 +70,19 @@ creative delegation in P29. Nothing below is canon just because it shipped; say 
 | §8.5: `dist/` as the playable output | `dist/` is built on demand and published to `gh-pages`; the committed artifact is `build/Bon3D-R.html` | — |
 | §6.2: subtitles setting | Not a setting; all speech is text | X23 |
 
+## B2 candidate defaults, 2026-12-01
+
+These are reversible prototype choices on `codex/bon3d-interiors-20261201`, not changes to accepted v0.2A or authorization to integrate/deploy.
+
+| ID | Candidate behavior | Reason and seam |
+|---|---|---|
+| B2-C01 | Opt in with `?interiors=1`; use `InteriorGame` only in that mode. | Keep the original Game path and outdoor source intact. Integration owner adapts the narrow boot/event/frame seams in main.ts. |
+| B2-C02 | Separate browser namespace `bon3dr.b2-interiors.`; import a valid v1 save once through a read-only adapter. | Never overwrite or quarantine original saves. Keep schema 1 with optional `{ b2Interior: { version: 1, roomId } }`; unknown room metadata falls back to the outdoor checkpoint. |
+| B2-C03 | Authored room-local spawn, exterior front return and reward-gated alternate exit per room. Fade before swapping colliders/scenes; consume input through the transition. | Classic doors per P34. Save/load restarts at the room's safe entry; death/Restart Checkpoint clears room location and delegates to the existing outdoor respawn. No new checkpoint IDs. |
+| B2-C04 | Pub: Rev Roll through three ordered bells, then claim House Tab. Tab refills existing ribs at the counter and opens Yard Road delivery exit. | Early torso practice with a usable service and return loop. Preserve Funny Bone cellar rules, health maximum and all existing collectible totals. |
+| B2-C05 | Residence: ramp to landing, running standing jump, narrow bridge to Latchkey. Key opens linen chute to Pub Lane. | Optional legs revisit with a safe floor on failure. Front return always works. No mandatory grind or boss bypass. |
+| B2-C06 | Two scenes constructed once; geometry comes from room colliders, characters/textures/audio reuse existing dependencies. | No outdoor terrain or camera tuning changes. Renderer cleanup disposes only owned materials/textures and unique scene geometry, retaining shared character assets. Visual and device acceptance are pending. |
+
 ## Open questions for Pat
 
 1. Names in X19: keep, change, or leave as placeholders?

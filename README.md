@@ -1,5 +1,7 @@
 # Bon3D/R
 
+**Local B2 candidate, not a release:** this branch starts exactly at `28221a29f24beb0fadc31a29c8286bee94a17c3d` and adds two opt-in interiors. Run `npm run dev -- --port 5183 --strictPort`, then open `http://127.0.0.1:5183/?interiors=1`. Without the flag the existing opening act is unchanged. Candidate saves use their own namespace and can import a valid old save once. See [the B2 continuation record](docs/B2_INTERIORS_CANDIDATE.md) for play directions, verification limits, backup paths and exact integration seams. Astra owns v0.2A and final integration; this branch does not change the public game.
+
 The third game in a beloved series nobody has played. A late-1990s-style 3D platform adventure about a
 dismembered skeleton rolling around as a ribcage, getting his bones (and his friends) back, with a sword
 stuck hilt-first in his pelvis.

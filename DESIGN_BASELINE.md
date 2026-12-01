@@ -1,5 +1,11 @@
 # Bon3D/R: design baseline of the built slice
 
+## Separate B2 candidate, 2026-12-01
+
+The accepted slice description below is preserved. The unintegrated `codex/bon3d-interiors-20261201` candidate adds `?interiors=1`: Stiff Upper Lip's three-bell torso lane and House Tab (rib refills plus Yard Road exit), and The Borrowed Room's ramp, standing jump and attic Latchkey (Pub Lane exit). Both have an unconditional front return door. Rooms are separate cached scenes with local coordinates and larger footprints than their existing exterior buildings. Ordinary inputs drive them. The old outdoor cellar and its fifth rib stay intact; 40 fragments, 3 Funny Bones and 2 mementos stay intact.
+
+Room location is an optional v1 save extension; durable rewards are namespaced flags. An isolated candidate save slot imports an existing valid save once. Returning through a door uses its authored destination, while death or Restart Checkpoint uses the unchanged outdoor checkpoint. See [B2_INTERIORS_CANDIDATE.md](docs/B2_INTERIORS_CANDIDATE.md) for actual evidence and limitations. No owner acceptance, integration or deployment is claimed.
+
 Condensed from [`docs/Bon3D-R_PDD_v0.3.md`](docs/Bon3D-R_PDD_v0.3.md). This describes what the slice
 actually contains. Labels follow the PDD: **P** = Pat's binding decisions, **D** = defaults taken
 during the build (all logged in [`DECISIONS.md`](DECISIONS.md) and reversible).

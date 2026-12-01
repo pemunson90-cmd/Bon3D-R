@@ -8,6 +8,7 @@ import { GfxInfo } from '../render/renderer';
 import { drawPortrait } from './portraits';
 
 export interface App {
+  buildLabel?: string;
   settings: Settings;
   gfx: GfxInfo;
   hasSave(): boolean;
@@ -161,7 +162,7 @@ export class UI {
     if (pk !== this.promptKey) {
       this.promptKey = pk; this.prompt.classList.toggle('hide', !pr); this.prompt.classList.toggle('touch', this.input.device === 'touch');
       if (pr) {
-        const tl = ({ talk: 'TALK', read: 'READ', lever: 'PULL', board: 'RIDE' } as Record<string, string>)[g.prompt!.kind] ?? 'ACT';
+        const tl = ({ talk: 'TALK', read: 'READ', lever: 'PULL', board: 'RIDE', door: 'DOOR', reward: 'CLAIM', use: 'USE' } as Record<string, string>)[g.prompt!.kind] ?? 'ACT';
         this.prompt.innerHTML = `<b>${esc(this.input.device === 'touch' ? tl : this.input.label('interact'))}</b> ${esc(pr)}`;
       }
     }
@@ -308,7 +309,7 @@ export class UI {
     this.push({
       title: '', items, cls: 'title', focus: 0,
       head: `<div class="logo"><div class="big title-font">Bon<em>3</em>D<i>/</i>R</div><div class="sub">The third one. You remember the first two. (Nobody does.)</div></div>`,
-      foot: `${note ? esc(note) + '<br>' : ''}Opening-act slice v0.1 &middot; ${esc(a.gfx.backend)}`,
+      foot: `${note ? esc(note) + '<br>' : ''}${esc(a.buildLabel ?? 'Opening-act slice v0.1')} &middot; ${esc(a.gfx.backend)}`,
     });
   }
 

@@ -26,6 +26,17 @@ Working aliases for the earlier games are *Boned* and *Boned II*. Only "BONED II
 | C13 | Count Overdraft lost Castle Overdraft paying for one ray-traced puddle. | Count Overdraft; sign | PDD §2.4 |
 | C14 | Mortimer's wife "is a bat now" and lives in the Belfry. | Mortimer | — |
 
+## Candidate B2 scenes, not integrated or owner accepted
+
+The following text is authored in the opt-in local candidate, separate from the shipped continuity above. It adds no predecessor history.
+
+| ID | What the candidate puts on screen | Where |
+|---|---|---|
+| B2-L01 | Tapster runs a three-bell barrel sport inside Stiff Upper Lip, refuses "standing orders", and offers a House Tab with rib refills and a delivery exit to Yard Road. The existing Funny Bone cellar next door has separate rules. | Pub guide, signs and reward feedback |
+| B2-L02 | A ghost called The Lodger occupies The Borrowed Room. The landlord measures from outside; the attic is considerably larger. A lost latchkey opens a linen chute to Pub Lane, and the player may keep it. | Residence guide, attic reward and exit |
+
+Names and incidental social details remain candidate defaults. The headless protagonist has no spoken lines.
+
 ## Deliberately not established
 
 - The villain's name, face, motive and relationship to anyone.

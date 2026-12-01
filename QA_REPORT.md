@@ -1,5 +1,17 @@
 # Bon3D/R: QA report
 
+## Local B2 candidate evidence, 2026-12-01
+
+Separate native candidate branch `codex/bon3d-interiors-20261201`, exact base `28221a29f24beb0fadc31a29c8286bee94a17c3d`, uncommitted due to `.git/index.lock` permission denial. Build label `v0.2B B2 candidate 1`. Nothing merged, pushed or deployed. Historical release evidence below is unchanged and does not validate these interiors.
+
+`npm run typecheck`, `npm test -- --run tests/interiors.test.ts` (8/8, final run at 16:32:34 America/New_York) and `npm run build` passed. The bounded tests input-step both room activities and exits after explicit outdoor fixture setup; cover reward persistence/re-entry, room Continue, death/restart, return clearance in both forms, old/corrupt save isolation and invalid room metadata fallback. No full suite or full outdoor route replay was run. Outdoor terrain, motor, camera, combat/checkpoint source, save schema and original standalone were compared with the baseline and remain unchanged.
+
+New standalone `build/Bon3D-R-B2-candidate.html`: 1,174,454 bytes, SHA256 `D2586FF5144135794C8BED134443A8DFC60AA19F1FAB0E1B661C8DD8CB56A049`. New JS `dist/assets/index-DxTcn31r.js`: SHA256 `F14116F0C61F5EB88189D3AF8B060DE705FDBC68022368C2F82E875C9A0DCFC8`. Uses existing pinned dependencies, Node 24.14.1 and npm 11.11.0. No asset imports or new packages.
+
+**Not observed:** rendered rooms, real browser inputs/reload, WebGPU/WebGL2 behavior, audio, Fold7, controller, performance, GPU cleanup and human feel. The supported browser tool rejected the local preview URL because origin approval was declined. No browser workaround, screenshots or owner acceptance are claimed. Created and locally wired does not mean integrated into Astra's branch or accepted for release. [The candidate checkpoint](docs/B2_INTERIORS_CANDIDATE.md) contains exact affected files, seams, play directions, blocked operations and next action.
+
+## Historical slice report
+
 Date: 1 December 2026. This report replaces the one for build `f9178a8` (still in git history at
 commit `9367b39`; its screenshots are kept in [`docs/qa/screens/build-f9178a8/`](docs/qa/screens/build-f9178a8/)).
 
