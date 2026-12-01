@@ -70,6 +70,17 @@ creative delegation in P29. Nothing below is canon just because it shipped; say 
 | §8.5: `dist/` as the playable output | `dist/` is built on demand and published to `gh-pages`; the committed artifact is `build/Bon3D-R.html` | — |
 | §6.2: subtitles setting | Not a setting; all speech is text | X23 |
 
+## Separate B1 candidate defaults, 2026-12-01
+
+These defaults apply only to `codex/bon3d-terrain-20261201` from `28221a29f24beb0fadc31a29c8286bee94a17c3d`, under Pat's separate outdoor prototype assignment. They do not authorize a release or overwrite the v0.2A integration session. [Current state and evidence](docs/B1_CANDIDATE.md).
+
+| ID | Candidate decision | Reason and reversal seam |
+|---|---|---|
+| B1-D01 | Explicit `world=b1` opt-in or named standalone attribute, with separate storage prefix. | Preserve ordinary layout, saves and settings while reviewing B1. Boot seam in `main.ts`. |
+| B1-D02 | Southeast block with two ordinary town-wall apertures, low bowl loop, high ridge loop and tucked southern return. Bell frame is the new landmark. | Outdoor traversal without touching boss order, checkpoints, interiors or the Big Finish gates. Candidate layout isolated in `dead-end-b1.ts`. No new progression rewards. |
+| B1-D03 | Shared closed terrain triangles for draw, sphere contacts and ground probes; existing motor unchanged. | Ground must agree with collision. `terrain.ts`, collider dispatch and batcher are the dependency seam. Single-valued top only; no caves. |
+| B1-D04 | Preserve old far rock in the default world; relocate it outward in B1 and guard the new north bank beside the station. | Avoid decorative rock clipping through new ground and a direct new rail approach. Candidate-only geometry, no station or combat rule changes. |
+
 ## Open questions for Pat
 
 1. Names in X19: keep, change, or leave as placeholders?

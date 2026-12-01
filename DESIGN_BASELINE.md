@@ -6,6 +6,8 @@ during the build (all logged in [`DECISIONS.md`](DECISIONS.md) and reversible).
 
 ## Scope
 
+Separate candidate note, 2026-12-01: B1 adds an explicitly selected southeast Dead End outdoor block, with shared terrain triangles, a shallow bowl, ridge loop, bell landmark and two town connections. This does not change the default built-slice contract below. Checkpoints, progression, inputs and collectible totals are preserved. See [B1_CANDIDATE.md](docs/B1_CANDIDATE.md) for exact candidate state and evidence; it is not owner accepted or part of the release.
+
 The full three-boss opening act (PDD §1.3, §9.3 "Must"): title, opening defeat, torso tutorial,
 Francis, the Franken Line with a fork, Belfry Works, Nose Fur Alpha 2, the Bone Wing, wing routes and a
 return shortcut, Lilith, her reward, a physically opened world gate and a slice-complete state, then

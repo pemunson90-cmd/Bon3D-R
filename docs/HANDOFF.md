@@ -1,5 +1,8 @@
 # Astra / local Codex — Bon3D/R continuation handoff
 2026-12-01 | Owner Pat | Marlow | Start from design/expanded-world-20261201
+## Separate B1 candidate session
+The local `codex/bon3d-terrain-20261201` session starts at exact baseline `28221a29f24beb0fadc31a29c8286bee94a17c3d` under Pat's separate authorization. Its live checkpoint and dependency seams are in [B1_CANDIDATE.md](B1_CANDIDATE.md). The Astra integration session still owns v0.2A and final integration. The historical assignment below is preserved.
+
 ## Mission
 Execute the next playable iteration, not just a plan. The Fable one-shot is successful as a vertical slice but not a finished starter region. Preserve the working baseline. First deliver v0.2A fixes and game-feel improvements, then v0.2B expanded Dead End as budget permits. Plan v0.3 Necropolis and v0.4 Mourning Wood; do not rush them into the current build just to exhaust scope. Pat has ~1.5 hours before a banked usage reset expires at handoff; use local Codex efficiently; no assumptions about remaining quota or clock after handoff. Parallelize independent source review and design where local tooling permits, integrate deliberately. Do not launch Claude sessions.
 ## Start here

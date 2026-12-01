@@ -71,9 +71,9 @@ export class Game implements BossHost {
   crusherOff: Record<string, number> = {};
   bannerZone = '';
 
-  constructor(kv?: KV) {
+  constructor(kv?: KV, level: Level = buildLevel()) {
     this.kv = kv ?? new MemoryKV();
-    this.level = buildLevel();
+    this.level = level;
     this.cols = this.level.colliders;
     this.bosses = { francis: new Francis(), bat: new Bat(), lilith: new Lilith() };
     this.bossList = [this.bosses.francis, this.bosses.bat, this.bosses.lilith];

@@ -1,10 +1,12 @@
 // Static/dynamic collision primitives: oriented boxes (yaw + pitch, so ramps are just pitched boxes)
 // and vertical cylinders. The player is one or two spheres tested against these.
 import { V3, clamp } from './math';
+import { Terrain, sphereVsTerrain, terrainHeight } from './terrain';
 
 export interface Collider {
   id: string;
-  kind: 'box' | 'cyl';
+  kind: 'box' | 'cyl' | 'terrain';
+  terrain?: Terrain;
   c: V3;          // centre
   h: V3;          // box: half extents. cyl: h.x = radius, h.y = half height
   yaw: number;
@@ -22,6 +24,14 @@ export interface Collider {
 }
 
 export interface Contact { nx: number; ny: number; nz: number; depth: number }
+
+export function makeTerrain(id: string, terrain: Terrain): Collider {
+  const { min, max } = terrain;
+  const c = makeBox(id, (min.x + max.x) / 2, (min.y + max.y) / 2, (min.z + max.z) / 2,
+    (max.x - min.x) / 2, (max.y - min.y) / 2, (max.z - min.z) / 2, 'b1_terrain');
+  c.kind = 'terrain'; c.terrain = terrain;
+  return c;
+}
 
 export function makeBox(id: string, cx: number, cy: number, cz: number, hx: number, hy: number, hz: number,
   mat: string, yaw = 0, pitch = 0): Collider {
@@ -45,6 +55,7 @@ export function makeCyl(id: string, cx: number, cy: number, cz: number, r: numbe
  * penetration depth > 0) when they overlap.
  */
 export function sphereVs(col: Collider, px: number, py: number, pz: number, r: number, out: Contact): boolean {
+  if (col.kind === 'terrain') return sphereVsTerrain(col.terrain!, px, py, pz, r, out);
   const dx = px - col.c.x, dy = py - col.c.y, dz = pz - col.c.z;
   const reach = col.br + r;
   if (dx * dx + dy * dy + dz * dz > reach * reach) return false;
@@ -130,7 +141,12 @@ export function surfaceBelow(cols: Collider[], x: number, y: number, z: number, 
     const dx = x - c.c.x, dz = z - c.c.z;
     if (dx * dx + dz * dz > c.br * c.br) continue;
     let top: number, nx = 0, ny = 1, nz = 0;
-    if (c.kind === 'cyl') {
+    if (c.kind === 'terrain') {
+      const normal = { x: 0, y: 1, z: 0 };
+      const height = terrainHeight(c.terrain!, x, z, normal);
+      if (height === null) continue;
+      top = height; nx = normal.x; ny = normal.y; nz = normal.z;
+    } else if (c.kind === 'cyl') {
       if (dx * dx + dz * dz > c.h.x * c.h.x) continue;
       top = c.c.y + c.h.y;
     } else if (c.sp === 0) {

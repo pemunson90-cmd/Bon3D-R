@@ -67,6 +67,18 @@ export class Batcher {
 
   addCollider(c: Collider) {
     if (c.hidden) return;
+    if (c.kind === 'terrain') {
+      for (const f of c.terrain!.faces) {
+        const ch = this.chunk(f.mat, (f.a.x + f.b.x + f.c.x) / 3, (f.a.z + f.b.z + f.c.z) / 3);
+        for (const p of [f.a, f.b, f.c]) {
+          ch.pos.push(p.x, p.y, p.z); ch.nor.push(f.n.x, f.n.y, f.n.z);
+          ch.uv.push((f.n.y > 0.2 ? p.x : p.x + p.z) * 0.28, (f.n.y > 0.2 ? p.z : p.y) * 0.28);
+          ch.col.push(1, 1, 1); ch.q.push(1);
+        }
+        this.verts += 3;
+      }
+      return;
+    }
     const top = c.c.y + c.h.y;
     // islands show only a lip of their sides (a rock underside is added elsewhere); slabs are thin
     const yLo = c.skirt > 0 ? top - 1.3 : c.slab > 0 ? top - c.slab : c.c.y - c.h.y;

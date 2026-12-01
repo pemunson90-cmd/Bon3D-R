@@ -11,6 +11,7 @@ import { touchButtons } from './input/touch-layout';
 import { AudioSys } from './audio/audio';
 import { UI, App } from './ui/ui';
 import { loadSettings, saveSettings } from './ui/settings';
+import { B1_ID, B1_SAVE_PREFIX, buildB1Level } from './sim/dead-end-b1';
 
 const STEP = 1 / 60;
 
@@ -29,9 +30,15 @@ const CAPTIONS: [number, number, string][] = [
 async function boot() {
   const canvas = document.getElementById('game') as HTMLCanvasElement;
   const touchRoot = document.getElementById('touch')!, uiRoot = document.getElementById('ui')!, bootEl = document.getElementById('boot')!;
-  const kv = storage();
-  const settings = loadSettings(kv);
   const params = new URLSearchParams(location.search);
+  const b1 = params.get('world') === 'b1' || document.documentElement.dataset.b1 === 'true';
+  const baseStorage = storage();
+  const kv: KV = b1 ? {
+    getItem: k => baseStorage.getItem(B1_SAVE_PREFIX + k),
+    setItem: (k, v) => baseStorage.setItem(B1_SAVE_PREFIX + k, v),
+    removeItem: k => baseStorage.removeItem(B1_SAVE_PREFIX + k),
+  } : baseStorage;
+  const settings = loadSettings(kv);
   const forceGL = params.get('gl') === '1';
 
   let gfx: Gfx;
@@ -42,7 +49,14 @@ async function boot() {
   }
   console.info(`[Bon3D/R] renderer backend: ${gfx.info.backend} | adapter: ${gfx.info.adapter} | three r${gfx.info.three}${gfx.info.note ? ' | ' + gfx.info.note : ''}`);
 
-  const game = new Game(kv);
+  const game = new Game(kv, b1 ? buildB1Level() : undefined);
+  if (b1) {
+    document.title = `Bon3D/R | ${B1_ID}`;
+    const badge = document.createElement('div');
+    badge.textContent = `${B1_ID} | Last Bell Common: southeast Dead End`;
+    badge.style.cssText = 'position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:40;color:#ffe1a0;background:#231b27dd;padding:4px 10px;border-radius:5px;font:12px sans-serif;pointer-events:none;max-width:90vw;text-align:center';
+    document.body.append(badge);
+  }
   const world = new WorldView(game);
   const cam = new CameraRig();
   const input = new Input(canvas, touchRoot);
@@ -56,7 +70,7 @@ async function boot() {
   const app: App = {
     settings, gfx: gfx.info,
     hasSave: () => game.hasSave(),
-    saveNote: () => (game.loadStatus === 'corrupt' ? 'A damaged save was found and set aside. Starting a new game is safe.' : game.loadStatus === 'recovered' ? 'The main save was damaged, so the backup copy will be used.' : kv instanceof MemoryKV ? 'Browser storage is blocked: progress will not survive closing this tab.' : ''),
+    saveNote: () => (game.loadStatus === 'corrupt' ? 'A damaged save was found and set aside. Starting a new game is safe.' : game.loadStatus === 'recovered' ? 'The main save was damaged, so the backup copy will be used.' : baseStorage instanceof MemoryKV ? 'Browser storage is blocked: progress will not survive closing this tab.' : ''),
     newGame() {
       ui.closeAll(); state = 'play';
       game.newGame();

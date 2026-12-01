@@ -28,6 +28,8 @@ Working aliases for the earlier games are *Boned* and *Boned II*. Only "BONED II
 
 ## Deliberately not established
 
+Candidate-only authored text, 2026-12-01: the opt-in B1 layout calls the outdoor ground southeast of Dead End "Last Bell Common", with signs for "Rolling Room", "The High Road" and "Quiet Corner". These are provisional place labels in candidate source, not accepted release lore. They introduce no predecessor event or new character history. See [B1_CANDIDATE.md](B1_CANDIDATE.md) for actual delivery and observation status.
+
 - The villain's name, face, motive and relationship to anyone.
 - The titles, plots, release years or platforms of the first two games.
 - Any intimate specifics of the hero's history with Lilith (PDD H04 asks for this restraint).

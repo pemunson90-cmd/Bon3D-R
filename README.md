@@ -14,6 +14,8 @@ effects, UI art and text. There are no imported models, images, fonts or audio f
 
 ## Play it
 
+**Separate B1 candidate:** [build/Bon3D-R-B1.html](build/Bon3D-R-B1.html) opts into Last Bell Common, an expanded outdoor Dead End block with separate local saves. Local source also accepts `?world=b1`. This candidate is not deployed or integrated into v0.2A. See [the active candidate handoff](docs/B1_CANDIDATE.md) for route instructions, affected files, evidence and remaining browser validation. The ordinary game and original standalone below remain the baseline.
+
 - **In a browser (also the phone path):** https://pemunson90-cmd.github.io/Bon3D-R/
   HTTPS, so WebGPU is available where the browser supports it.
 - **From this repo:**

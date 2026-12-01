@@ -1,5 +1,7 @@
 # Bon3D/R: QA report
 
+Candidate addendum, 2026-12-01: the separate B1 outdoor candidate has a passing typecheck, six bounded terrain/traversal checks, the existing 15-check route result, and a built standalone. Rendered play was blocked by the browser permission gate and remains unverified. This does not supersede historical release evidence below. See [B1_CANDIDATE.md](docs/B1_CANDIDATE.md) for identity, raw outputs, fixture distinctions and exact next action.
+
 Date: 1 December 2026. This report replaces the one for build `f9178a8` (still in git history at
 commit `9367b39`; its screenshots are kept in [`docs/qa/screens/build-f9178a8/`](docs/qa/screens/build-f9178a8/)).
 

@@ -56,6 +56,13 @@ export function buildProp(ctx: PropCtx, p: PropDef) {
   const add = (parts: THREE.BufferGeometry[], mat = 'vc') => b.add(mat, merge(parts), p.x, p.y, p.z, p.yaw, p.s);
   const fwd = (d: number, side = 0) => [p.x + Math.sin(p.yaw) * d + Math.cos(p.yaw) * side, p.z + Math.cos(p.yaw) * d - Math.sin(p.yaw) * side];
   switch (p.type) {
+    case 'b1_bell': {
+      // Copper bell silhouette; the candidate level supplies its solid envelope and open frame.
+      add([at(cyl(0.65, 1.2, 2.1, 12, 0xb67c42), 0, 0, 0),
+        at(torus(1.17, 0.12, 0xe4b25f, Math.PI * 2, 5, 16), 0, -1.03, 0, Math.PI / 2),
+        at(sph(0.23, 0x46352a), 0, -1.28, 0)]);
+      break;
+    }
     case 'sign': {
       add([at(cyl(0.07, 0.09, 1.5, 6, C.dwood), 0, 0.75, 0), at(box(1.6, 0.62, 0.08, C.wood), 0, 1.3, 0)]);
       textBoard(ctx, p.text ?? '', p.x, p.y + 1.3, p.z, p.yaw, 1.5, 0.52, { tw: 256, th: 88 });

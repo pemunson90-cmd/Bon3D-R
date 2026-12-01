@@ -1,0 +1,222 @@
+{
+  "candidate": "v0.2B B1 candidate 1",
+  "baseline": "28221a29f24beb0fadc31a29c8286bee94a17c3d",
+  "bounds": {
+    "min": {
+      "x": 55,
+      "y": -9,
+      "z": 5
+    },
+    "max": {
+      "x": 103,
+      "y": 6.243653897100009,
+      "z": 47
+    }
+  },
+  "topTriangles": 2871,
+  "totalTriangles": 3132,
+  "addedGroundVertices": 9396,
+  "maxSlopeDegrees": 34.49340386978554,
+  "lowestGround": -1.050434518585936,
+  "highestGround": 6.243653897100009,
+  "routes": {
+    "bowl": {
+      "points": [
+        [
+          58,
+          0,
+          9
+        ],
+        [
+          64,
+          0.06939445013929024,
+          10
+        ],
+        [
+          69,
+          0.18088255251422083,
+          15
+        ],
+        [
+          72,
+          -0.9280022614137392,
+          22
+        ],
+        [
+          77,
+          0.26181269428252074,
+          29
+        ],
+        [
+          73,
+          1.0726865282328009,
+          34
+        ],
+        [
+          65,
+          0.06628859805514492,
+          29
+        ],
+        [
+          60,
+          0,
+          21
+        ],
+        [
+          57,
+          0,
+          16
+        ],
+        [
+          57,
+          0,
+          9
+        ],
+        [
+          58,
+          0,
+          9
+        ]
+      ],
+      "horizontalLength": 68.47396711146158
+    },
+    "ridge": {
+      "points": [
+        [
+          69,
+          0.18088255251422083,
+          15
+        ],
+        [
+          76,
+          0.5154904369704322,
+          12
+        ],
+        [
+          83,
+          2.081198131266137,
+          14
+        ],
+        [
+          90,
+          5.133270590810989,
+          17
+        ],
+        [
+          94,
+          4.924043330929462,
+          23
+        ],
+        [
+          94,
+          3.6031995941624753,
+          31
+        ],
+        [
+          88,
+          3.477510946994191,
+          36
+        ],
+        [
+          81,
+          3.1696937815354405,
+          36
+        ],
+        [
+          77,
+          0.26181269428252074,
+          29
+        ],
+        [
+          72,
+          -0.9280022614137392,
+          22
+        ],
+        [
+          69,
+          0.18088255251422083,
+          15
+        ]
+      ],
+      "horizontalLength": 76.81336444904805
+    },
+    "tucked": {
+      "points": [
+        [
+          88,
+          3.477510946994191,
+          36
+        ],
+        [
+          84,
+          2.5393457718918047,
+          41
+        ],
+        [
+          76,
+          2.320889200753933,
+          40
+        ],
+        [
+          69,
+          0.795081761148814,
+          36
+        ],
+        [
+          65,
+          0.06628859805514492,
+          29
+        ]
+      ],
+      "horizontalLength": 30.589897482328496
+    }
+  },
+  "sightlines": [
+    {
+      "name": "entry to bell",
+      "a": [
+        63,
+        1.2236829045104285,
+        10
+      ],
+      "b": [
+        89,
+        13.904067304292548,
+        23
+      ],
+      "blockers": [],
+      "evidence": "sampled solid geometry only; foliage, fog and actual camera not observed"
+    },
+    {
+      "name": "bowl to bell",
+      "a": [
+        73,
+        0.1746541086080693,
+        24
+      ],
+      "b": [
+        89,
+        13.904067304292548,
+        23
+      ],
+      "blockers": [],
+      "evidence": "sampled solid geometry only; foliage, fog and actual camera not observed"
+    },
+    {
+      "name": "ridge to Finale Spire crown",
+      "a": [
+        94,
+        6.324043330929461,
+        23
+      ],
+      "b": [
+        -7,
+        27,
+        -7
+      ],
+      "blockers": [],
+      "evidence": "sampled solid geometry only; foliage, fog and actual camera not observed"
+    }
+  ],
+  "observations": "No rendered browser observation. Layout and sightline calculations only."
+}
