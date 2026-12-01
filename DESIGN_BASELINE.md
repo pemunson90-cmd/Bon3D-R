@@ -73,10 +73,20 @@ collectible.
 
 ## Presentation
 
-Chunky low-poly geometry, 64-pixel hand-painted-style textures generated on canvases, vertex-colour
-shading, fog, blob shadows, billboard particles and glows. Four palettes: moss and stone (arena),
-warm lamplight (town), steel violet (works), wine and amber (The Old Flame). Music and effects are
-synthesised in the browser; each speaker has their own dialogue blip.
+The target is a late-1990s console platformer (PDD §7.1; Pat's bar: Banjo-Tooie, Ocarina of Time).
+The world is chunky geometry with 128-pixel painted textures and **lighting baked into vertex colours
+at load**: moonlight with shadows, a coloured pool round every lamp and lit window, darker corners.
+Floating islands with rock undersides, timber houses, arches, foliage billboards, fog, a painted sky
+over a sea of mist. Four palettes: moss and stone (arena), warm lamplight (town), steel violet
+(works), wine and amber (The Old Flame).
+
+Characters are built from lathed and swept shapes with a painted texture sheet each. Francis,
+Nose Fur Alpha 2, Lilith and the townsfolk have faces that change expression and mouths that move
+while their text types out; the dialogue box shows a matching painted portrait, and the camera turns
+to the speaker. The hero has no head, so he talks by rattling. Nose Fur Alpha 2 is a mechanical bat
+drawn as Nosferatu: bald dome, tall ears, two front fangs, high collar, and visible nose fur.
+
+Music and effects are synthesised in the browser; each speaker has their own dialogue blip.
 
 ## Continuity
 

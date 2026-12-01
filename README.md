@@ -64,6 +64,7 @@ Only buttons that currently do something are shown on touch.
 | `npm run typecheck` | TypeScript check |
 | `npm run check` | Type check + tests |
 | `npm run deploy` | Build and publish `dist/` to the `gh-pages` branch (ordinary commit and push, no force) |
+| `npm run tape` | Record the two scripted playthroughs to `tapes/` for replaying inside the real app (see below) |
 
 ## How it is put together
 
@@ -71,12 +72,15 @@ Only buttons that currently do something are shown on touch.
 src/sim/      Game simulation with no rendering or browser code: motor, level layout, bosses,
               rail, progression, saving. Runs headless, fixed 60 Hz step.
 src/data/     Bones, Muscle Memory skills, lore, dialogue, tutorial text.
-src/render/   three.js WebGPURenderer setup, procedural textures and models, effects, camera.
+src/render/   three.js WebGPURenderer setup; lighting baked into vertex colours at load (bake, batch);
+              painted textures (paint); scenery and props; characters with swappable faces
+              (characters, model); effects; camera.
 src/input/    Keyboard/mouse, gamepad and multi-touch behind one action layer.
 src/audio/    Web Audio synthesiser, sequenced music, sound effects, dialogue blips.
-src/ui/       DOM HUD, dialogue, menus, options, log, completion screen.
-tests/        Unit tests plus two scripted full playthroughs (see QA_REPORT.md).
-scripts/      Single-file packer and the GitHub Pages publisher.
+src/ui/       DOM HUD, dialogue with talking portraits, menus, options, log, completion screen.
+tests/        Unit tests plus two scripted full playthroughs, and a tool that replays them inside
+              the real app (see QA_REPORT.md).
+scripts/      Single-file packer, the GitHub Pages publisher, the tape recorder.
 docs/         The PDD, the continuity ledger, QA evidence.
 ```
 
@@ -86,6 +90,28 @@ anywhere.
 
 `window.__bon3dr` in the browser console exposes the running game for debugging and for the checks
 described in the QA report. The game itself does not use it.
+
+### Replaying a whole playthrough inside the app
+
+The headless tests prove the game can be finished; they cannot see the HUD, menus, sound or
+rendering. To run the same playthroughs through the real app:
+
+```
+npm run tape       # writes tapes/route.json and tapes/hundred.json (not committed)
+npm run dev
+```
+
+then, in the browser console on the dev server:
+
+```js
+const R = await import('/tests/replay-browser.ts');
+await R.load('hundred', true);   // or 'route'
+R.go(20000);                     // repeat until it says done; reload the page when it says needReload,
+                                 // then load('route'), R.fresh(), R.go() again
+```
+
+It reports any error thrown along the way and stops if the app's state ever differs from the
+headless run.
 
 ## Other documents
 

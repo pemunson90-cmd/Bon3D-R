@@ -12,7 +12,7 @@ html = html.replace(/<link rel="stylesheet"[^>]*href="\.\/([^"]+)"[^>]*>/g, (_m,
 });
 html = html.replace(/<script type="module"[^>]*src="\.\/([^"]+)"[^>]*><\/script>/g, (_m, src) => {
   inlined++;
-  const js = readFileSync(join(root, 'dist', src), 'utf8').replace(/<\/script/gi, '<\/script');
+  const js = readFileSync(join(root, 'dist', src), 'utf8').replace(/<\/script/gi, '<\\/script');   // a literal closing tag inside the code would end the inline script early
   return `<script type="module">\n${js}\n</script>`;
 });
 if (inlined < 2 || /(src|href)="\.\/assets\//.test(html)) throw new Error('single-file packing failed: an asset reference was left behind');
