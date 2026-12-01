@@ -1,0 +1,14 @@
+{
+  "artifact": "atlas-tour.wav",
+  "format": "Mono 16-bit PCM WAV",
+  "sampleRate": 22050,
+  "durationSeconds": 129.7154195011338,
+  "scoreBars": 56,
+  "bpm": 104,
+  "events": 1184,
+  "peak": 0.232330322265625,
+  "rms": 0.051928779969360545,
+  "clippedSamples": 0,
+  "sha256": "02e594d0cd38e656aa3a20b71845418b2ace4496aa301bb49bb76ec0633ffb59",
+  "evidence": "Synthetic PCM measurement. No real-time browser playback or listening acceptance claimed."
+}

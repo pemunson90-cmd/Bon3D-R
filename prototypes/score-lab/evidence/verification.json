@@ -1,0 +1,88 @@
+{
+  "scope": "Bounded synthetic score-lab verification only",
+  "browserUsed": false,
+  "listeningObserved": false,
+  "checks": [
+    {
+      "question": "Do the ten atlas regions have distinct reusable motifs and valid arrangements in every selectable state?",
+      "result": "pass"
+    },
+    {
+      "question": "Do state changes change musical writing beyond velocity, while retaining the regional melodic cell?",
+      "result": "pass"
+    },
+    {
+      "question": "Is the entire deterministic tour identical to the live transport transcript and repeatable?",
+      "result": "pass"
+    },
+    {
+      "question": "Are scene and arrangement edits queued atomically, bounded and applied on the next emitted bar?",
+      "result": "pass"
+    },
+    {
+      "question": "Are MIDI files structurally valid with matched note on/off events and selected layers?",
+      "result": "pass"
+    },
+    {
+      "question": "Does the shared renderer produce repeatable non-silent unclipped PCM and honor stem selection?",
+      "result": "pass"
+    },
+    {
+      "question": "Does live synthesis require explicit unlock, handle denied resume, select stems and clean up stopped voices?",
+      "result": "pass"
+    },
+    {
+      "question": "Do packed workstation controls perform start, bar-queued changes, stem isolation, note-pad audition and safe stop?",
+      "result": "pass"
+    },
+    {
+      "question": "Are keyboard shortcuts opt-in, native controls protected, Escape stopping and hidden-tab playback rewound?",
+      "result": "pass"
+    },
+    {
+      "question": "Does the packed cue tour finish without extra bars, support cue jumps and repeat only when selected?",
+      "result": "pass"
+    },
+    {
+      "question": "Can a delayed older Play completion neither revive stopped playback nor silence a newer successful Play?",
+      "result": "pass"
+    },
+    {
+      "question": "Do packed reset and export controls honor settings, selected stems and exclusive WAV rendering?",
+      "result": "pass"
+    }
+  ],
+  "metrics": {
+    "arrangements": {
+      "phrases": 960,
+      "events": 18354,
+      "minimumMidi": 12,
+      "maximumMidi": 101
+    },
+    "tour": {
+      "bars": 56,
+      "cues": 15,
+      "events": 1184,
+      "durationSeconds": 129.23076923076923,
+      "transcriptSha256": "f33b300dd346a36d87f2229513e0efa248bb13f8106c8eaf40fe68186b72c569"
+    },
+    "midi": {
+      "bytes": 10885,
+      "tracks": 7,
+      "noteOns": 1184,
+      "sha256": "af1d333df8df7bc6e1d2a031f7f78a0606681c8f129d0d5c91ee519246bb668d"
+    },
+    "pcmExcerpt": {
+      "bytes": 155492,
+      "peak": 0.181610107421875,
+      "rms": 0.05475579888440631,
+      "clippedSamples": 0,
+      "sha256": "1e0e34e8d42457a3a455003badadb21b1cdb01b498aa49c334064f60711a1d86"
+    },
+    "packedArtifact": {
+      "bytes": 68424,
+      "sha256": "5c3977fc20711a5380caa62027919123783aa5037325aa674256b7ce9b5739b9",
+      "execution": "Actual packed script in Node VM with synthetic DOM, clock and AudioContext. No browser rendering or listening."
+    }
+  }
+}

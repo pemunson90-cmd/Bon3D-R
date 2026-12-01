@@ -1,0 +1,2005 @@
+{
+  "build": "score-lab-0.3.0-20261201",
+  "provenance": "Original score-lab proposals. No new story canon or game integration.",
+  "regions": [
+    {
+      "id": "dead-end",
+      "name": "Dead End",
+      "subtitle": "The doorstep",
+      "color": "#e9b769",
+      "root": 67,
+      "mode": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        9,
+        10
+      ],
+      "motifId": "doorstep",
+      "character": "Crooked reed, warm plucked reply, a little space to stumble.",
+      "progression": [
+        0,
+        3,
+        5,
+        0
+      ],
+      "instruments": {
+        "lead": "reed",
+        "answer": "pluck",
+        "pad": "pad",
+        "bass": "bass"
+      },
+      "rhythm": [
+        0,
+        1.5,
+        2.5,
+        3.5
+      ]
+    },
+    {
+      "id": "necropolis",
+      "name": "Necropolis",
+      "subtitle": "The city that never wakes",
+      "color": "#bca2f2",
+      "root": 62,
+      "mode": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        9,
+        10
+      ],
+      "motifId": "streetlight",
+      "character": "Offbeat reed calls over a walking bass, with a bell afterimage.",
+      "progression": [
+        0,
+        3,
+        1,
+        4
+      ],
+      "instruments": {
+        "lead": "reed",
+        "answer": "bell",
+        "pad": "pad",
+        "bass": "bass"
+      },
+      "rhythm": [
+        0.5,
+        1.5,
+        2.5,
+        3.25
+      ]
+    },
+    {
+      "id": "mourning-wood",
+      "name": "Mourning Wood",
+      "subtitle": "Root and canopy",
+      "color": "#87c6a4",
+      "root": 64,
+      "mode": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        9,
+        10
+      ],
+      "motifId": "rootwork",
+      "character": "Round plucks and a soft reed echo breathe across uneven branches.",
+      "progression": [
+        0,
+        5,
+        3,
+        0
+      ],
+      "instruments": {
+        "lead": "pluck",
+        "answer": "reed",
+        "pad": "pad",
+        "bass": "bass"
+      },
+      "rhythm": [
+        0,
+        1.5,
+        3
+      ]
+    },
+    {
+      "id": "scareground",
+      "name": "Scareground",
+      "subtitle": "One more unsafe turn",
+      "color": "#ed9fae",
+      "root": 60,
+      "mode": [
+        0,
+        2,
+        4,
+        6,
+        7,
+        9,
+        11
+      ],
+      "motifId": "midway",
+      "character": "Bright bells and a tilted reed answer balance over a restless bass.",
+      "progression": [
+        0,
+        1,
+        4,
+        0
+      ],
+      "instruments": {
+        "lead": "bell",
+        "answer": "reed",
+        "pad": "pad",
+        "bass": "bass"
+      },
+      "rhythm": [
+        0,
+        0.75,
+        1.5,
+        2.5,
+        3.5
+      ]
+    },
+    {
+      "id": "dead-sea",
+      "name": "Dead Sea Resort",
+      "subtitle": "Sun on layaway",
+      "color": "#84cdd9",
+      "root": 65,
+      "mode": [
+        0,
+        2,
+        4,
+        5,
+        7,
+        9,
+        10
+      ],
+      "motifId": "undertow",
+      "character": "Warm plucked syncopations and spacious bell replies suggest a slow tide.",
+      "progression": [
+        0,
+        5,
+        3,
+        0
+      ],
+      "instruments": {
+        "lead": "pluck",
+        "answer": "bell",
+        "pad": "pad",
+        "bass": "bass"
+      },
+      "rhythm": [
+        0.5,
+        1.75,
+        2.5,
+        3.5
+      ]
+    },
+    {
+      "id": "heights",
+      "name": "Bone Chilling Heights",
+      "subtitle": "Footprints above the clouds",
+      "color": "#bacff1",
+      "root": 62,
+      "mode": [
+        0,
+        2,
+        4,
+        6,
+        7,
+        9,
+        11
+      ],
+      "motifId": "frostline",
+      "character": "A clear bell opens an octave, with a small plucked trail beneath.",
+      "progression": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "instruments": {
+        "lead": "bell",
+        "answer": "pluck",
+        "pad": "pad",
+        "bass": "bass"
+      },
+      "rhythm": [
+        0,
+        1.5,
+        3.25
+      ]
+    },
+    {
+      "id": "de-nile",
+      "name": "De Nile",
+      "subtitle": "Permit to disturb",
+      "color": "#dfba84",
+      "root": 64,
+      "mode": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        8,
+        11
+      ],
+      "motifId": "sandscript",
+      "character": "A dry pluck turns in close circles, answered by short reed stamps.",
+      "progression": [
+        0,
+        3,
+        4,
+        0
+      ],
+      "instruments": {
+        "lead": "pluck",
+        "answer": "reed",
+        "pad": "pad",
+        "bass": "bass"
+      },
+      "rhythm": [
+        0,
+        0.75,
+        2,
+        2.75
+      ]
+    },
+    {
+      "id": "industrial",
+      "name": "The Industrial Reanimation",
+      "subtitle": "Some assembly remembers",
+      "color": "#c5ca83",
+      "root": 60,
+      "mode": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        8,
+        10
+      ],
+      "motifId": "assembly",
+      "character": "Interlocking reed cells, bell teeth and a firmly repeated bass.",
+      "progression": [
+        0,
+        5,
+        3,
+        4
+      ],
+      "instruments": {
+        "lead": "reed",
+        "answer": "bell",
+        "pad": "pad",
+        "bass": "bass"
+      },
+      "rhythm": [
+        0,
+        0.5,
+        1.25,
+        2,
+        3,
+        3.5
+      ]
+    },
+    {
+      "id": "bone-appetit",
+      "name": "Bone Appetit",
+      "subtitle": "Service with a grimace",
+      "color": "#e9a77e",
+      "root": 65,
+      "mode": [
+        0,
+        2,
+        4,
+        5,
+        7,
+        9,
+        10
+      ],
+      "motifId": "kitchen",
+      "character": "Bouncing reed shapes trade quick answers with a tiny plucked flourish.",
+      "progression": [
+        0,
+        3,
+        1,
+        0
+      ],
+      "instruments": {
+        "lead": "reed",
+        "answer": "pluck",
+        "pad": "pad",
+        "bass": "bass"
+      },
+      "rhythm": [
+        0,
+        0.75,
+        1.5,
+        2.5,
+        3.25
+      ]
+    },
+    {
+      "id": "great-beyond",
+      "name": "The Great Beyond",
+      "subtitle": "Return address: elsewhere",
+      "color": "#a8aef2",
+      "root": 60,
+      "mode": [
+        0,
+        2,
+        4,
+        6,
+        7,
+        9,
+        11
+      ],
+      "motifId": "orbit",
+      "character": "Widely separated bells and open harmony leave room for a long horizon.",
+      "progression": [
+        0,
+        1,
+        5,
+        0
+      ],
+      "instruments": {
+        "lead": "bell",
+        "answer": "pluck",
+        "pad": "pad",
+        "bass": "bass"
+      },
+      "rhythm": [
+        0,
+        2.5
+      ]
+    }
+  ],
+  "motifs": {
+    "doorstep": {
+      "id": "doorstep",
+      "name": "A Loose Joint",
+      "tagline": "A lopsided greeting that always finds home.",
+      "signature": "1 - 4 - 3 - low 7 - 1; short, short, long, hitch",
+      "notes": [
+        {
+          "beat": 0,
+          "duration": 0.5,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 0.75,
+          "duration": 0.5,
+          "degree": 3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 1.5,
+          "duration": 1,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 3,
+          "duration": 0.5,
+          "degree": -1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 4,
+          "duration": 1.5,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 6,
+          "duration": 0.5,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 7,
+          "duration": 0.5,
+          "degree": 3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 8,
+          "duration": 0.5,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 8.75,
+          "duration": 0.5,
+          "degree": 3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 9.5,
+          "duration": 1,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 11,
+          "duration": 0.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 12,
+          "duration": 1,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 13.5,
+          "duration": 0.5,
+          "degree": -1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 14,
+          "duration": 1.5,
+          "degree": 0,
+          "velocity": 0.72
+        }
+      ],
+      "answer": [
+        {
+          "beat": 2.5,
+          "duration": 0.5,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 3.25,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 5.5,
+          "duration": 0.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 6.25,
+          "duration": 1,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 10.5,
+          "duration": 0.5,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 11.25,
+          "duration": 0.5,
+          "degree": 5,
+          "velocity": 0.72
+        },
+        {
+          "beat": 14,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 15,
+          "duration": 0.75,
+          "degree": 0,
+          "velocity": 0.72
+        }
+      ],
+      "story": "An original home motif for Dead End. Its returning low pickup suggests a body finding its balance, without assigning a new story event."
+    },
+    "streetlight": {
+      "id": "streetlight",
+      "name": "Night Bus, No Fare",
+      "tagline": "Offbeat brass shapes above a walking shadow.",
+      "signature": "5 - flat 7 - 6 - 2 - 3; two displaced pairs",
+      "notes": [
+        {
+          "beat": 0.5,
+          "duration": 0.5,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 1.25,
+          "duration": 0.5,
+          "degree": 6,
+          "velocity": 0.72
+        },
+        {
+          "beat": 2,
+          "duration": 0.75,
+          "degree": 5,
+          "velocity": 0.72
+        },
+        {
+          "beat": 3.25,
+          "duration": 0.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 4,
+          "duration": 1,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 5.5,
+          "duration": 0.5,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 6.5,
+          "duration": 1,
+          "degree": 3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 8.5,
+          "duration": 0.5,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 9.25,
+          "duration": 0.5,
+          "degree": 6,
+          "velocity": 0.72
+        },
+        {
+          "beat": 10,
+          "duration": 0.75,
+          "degree": 5,
+          "velocity": 0.72
+        },
+        {
+          "beat": 11.25,
+          "duration": 0.5,
+          "degree": 7,
+          "velocity": 0.72
+        },
+        {
+          "beat": 12,
+          "duration": 1.5,
+          "degree": 6,
+          "velocity": 0.72
+        },
+        {
+          "beat": 14,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 15,
+          "duration": 0.75,
+          "degree": 0,
+          "velocity": 0.72
+        }
+      ],
+      "answer": [
+        {
+          "beat": 0,
+          "duration": 1,
+          "degree": -3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 2.75,
+          "duration": 0.5,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 4.75,
+          "duration": 0.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 7,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 8,
+          "duration": 1,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 10.75,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 12.75,
+          "duration": 0.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 14.75,
+          "duration": 0.75,
+          "degree": 0,
+          "velocity": 0.72
+        }
+      ],
+      "story": "A proposed Necropolis city identity: crooked rhythm, clear return. The tune is not a claim about a particular district or predecessor scene."
+    },
+    "rootwork": {
+      "id": "rootwork",
+      "name": "Roots Remember Rain",
+      "tagline": "An upward question answered below the canopy.",
+      "signature": "1 - 2 - 6 - 5 - 3; climbing stem, falling leaf",
+      "notes": [
+        {
+          "beat": 0,
+          "duration": 0.75,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 1,
+          "duration": 0.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 2,
+          "duration": 1.5,
+          "degree": 5,
+          "velocity": 0.72
+        },
+        {
+          "beat": 4,
+          "duration": 0.75,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 5,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 6,
+          "duration": 1.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 8,
+          "duration": 0.75,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 9,
+          "duration": 0.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 10,
+          "duration": 1.5,
+          "degree": 5,
+          "velocity": 0.72
+        },
+        {
+          "beat": 12,
+          "duration": 1,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 13.5,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 14,
+          "duration": 1.5,
+          "degree": 0,
+          "velocity": 0.72
+        }
+      ],
+      "answer": [
+        {
+          "beat": 1.75,
+          "duration": 0.5,
+          "degree": -3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 3.5,
+          "duration": 0.5,
+          "degree": -1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 5.75,
+          "duration": 0.5,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 7.5,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 9.75,
+          "duration": 0.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 11.5,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 13,
+          "duration": 0.75,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 15,
+          "duration": 0.75,
+          "degree": 0,
+          "velocity": 0.72
+        }
+      ],
+      "story": "Mourning Wood gets a breathing, asymmetrical line. Hollow-log travel and canopy glides change its pacing, not its identity."
+    },
+    "midway": {
+      "id": "midway",
+      "name": "One More Unsafe Turn",
+      "tagline": "A tilted little fanfare with a missing landing.",
+      "signature": "3 - 1 - sharp 4 - 5 - 2; bright leap, wrong-footed reply",
+      "notes": [
+        {
+          "beat": 0,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 0.5,
+          "duration": 0.5,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 1.5,
+          "duration": 0.5,
+          "degree": 3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 2,
+          "duration": 1,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 3.5,
+          "duration": 0.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 4,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 5,
+          "duration": 0.5,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 6,
+          "duration": 1.5,
+          "degree": -1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 8,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 8.5,
+          "duration": 0.5,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 9.5,
+          "duration": 0.5,
+          "degree": 3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 10,
+          "duration": 1,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 11.5,
+          "duration": 0.5,
+          "degree": 6,
+          "velocity": 0.72
+        },
+        {
+          "beat": 12,
+          "duration": 0.5,
+          "degree": 5,
+          "velocity": 0.72
+        },
+        {
+          "beat": 13,
+          "duration": 0.5,
+          "degree": 3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 14,
+          "duration": 1.5,
+          "degree": 2,
+          "velocity": 0.72
+        }
+      ],
+      "answer": [
+        {
+          "beat": 2.75,
+          "duration": 0.5,
+          "degree": 7,
+          "velocity": 0.72
+        },
+        {
+          "beat": 4.75,
+          "duration": 0.5,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 5.5,
+          "duration": 0.5,
+          "degree": 3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 7,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 10.75,
+          "duration": 0.5,
+          "degree": 7,
+          "velocity": 0.72
+        },
+        {
+          "beat": 12.75,
+          "duration": 0.5,
+          "degree": 6,
+          "velocity": 0.72
+        },
+        {
+          "beat": 13.5,
+          "duration": 0.5,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 15,
+          "duration": 0.5,
+          "degree": 0,
+          "velocity": 0.72
+        }
+      ],
+      "story": "A Scareground proposal with a raised fourth and a slipping accent. It suggests precarious fairground machinery without borrowing a circus tune."
+    },
+    "undertow": {
+      "id": "undertow",
+      "name": "Sun on Layaway",
+      "tagline": "A warm syncopated melody under a grey sky.",
+      "signature": "6 - 5 - 2 - 3 - 1; long exhale, late arrival",
+      "notes": [
+        {
+          "beat": 0.5,
+          "duration": 1,
+          "degree": 5,
+          "velocity": 0.72
+        },
+        {
+          "beat": 2,
+          "duration": 0.5,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 3,
+          "duration": 0.75,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 4.5,
+          "duration": 0.75,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 6,
+          "duration": 1.5,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 8.5,
+          "duration": 1,
+          "degree": 5,
+          "velocity": 0.72
+        },
+        {
+          "beat": 10,
+          "duration": 0.5,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 11,
+          "duration": 0.75,
+          "degree": 6,
+          "velocity": 0.72
+        },
+        {
+          "beat": 12.5,
+          "duration": 0.75,
+          "degree": 5,
+          "velocity": 0.72
+        },
+        {
+          "beat": 14,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 15,
+          "duration": 0.75,
+          "degree": 0,
+          "velocity": 0.72
+        }
+      ],
+      "answer": [
+        {
+          "beat": 0,
+          "duration": 0.5,
+          "degree": -3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 1.5,
+          "duration": 0.5,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 3.75,
+          "duration": 0.25,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 5.5,
+          "duration": 0.5,
+          "degree": -1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 7.5,
+          "duration": 0.5,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 8,
+          "duration": 0.5,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 9.5,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 11.75,
+          "duration": 0.25,
+          "degree": 3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 13.5,
+          "duration": 0.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 15,
+          "duration": 0.75,
+          "degree": 0,
+          "velocity": 0.72
+        }
+      ],
+      "story": "Dead Sea Resort receives an original, unhurried offshore tune. Its offbeat replies suggest water and boardwalk movement, not a borrowed regional style."
+    },
+    "frostline": {
+      "id": "frostline",
+      "name": "Footprints Above the Clouds",
+      "tagline": "Two bright points, then a long downward trail.",
+      "signature": "1 - high 1 - 6 - 4 - 2; wide summit, narrow descent",
+      "notes": [
+        {
+          "beat": 0,
+          "duration": 0.75,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 1.5,
+          "duration": 1,
+          "degree": 7,
+          "velocity": 0.72
+        },
+        {
+          "beat": 3,
+          "duration": 0.5,
+          "degree": 5,
+          "velocity": 0.72
+        },
+        {
+          "beat": 4,
+          "duration": 0.75,
+          "degree": 3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 5.5,
+          "duration": 1.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 8,
+          "duration": 0.75,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 9.5,
+          "duration": 1,
+          "degree": 7,
+          "velocity": 0.72
+        },
+        {
+          "beat": 11,
+          "duration": 0.5,
+          "degree": 6,
+          "velocity": 0.72
+        },
+        {
+          "beat": 12,
+          "duration": 0.75,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 13.5,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 14.5,
+          "duration": 1,
+          "degree": 0,
+          "velocity": 0.72
+        }
+      ],
+      "answer": [
+        {
+          "beat": 0.75,
+          "duration": 0.5,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 2.75,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 4.75,
+          "duration": 0.5,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 6.75,
+          "duration": 0.75,
+          "degree": -1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 8.75,
+          "duration": 0.5,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 10.75,
+          "duration": 0.5,
+          "degree": 3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 12.75,
+          "duration": 0.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 15.5,
+          "duration": 0.5,
+          "degree": 0,
+          "velocity": 0.72
+        }
+      ],
+      "story": "Bone Chilling Heights is framed by an octave ascent and a deliberately slow descent. This is a traversal sketch, not an avalanche scene written into canon."
+    },
+    "sandscript": {
+      "id": "sandscript",
+      "name": "Permit to Disturb",
+      "tagline": "A tight turn that keeps asking for one more stamp.",
+      "signature": "2 - 1 - 3 - 2 - raised 7; coil, stop, inspect",
+      "notes": [
+        {
+          "beat": 0,
+          "duration": 0.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 0.75,
+          "duration": 0.5,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 1.5,
+          "duration": 0.75,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 2.75,
+          "duration": 0.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 3.5,
+          "duration": 0.5,
+          "degree": -1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 4,
+          "duration": 1,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 5.5,
+          "duration": 0.5,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 6.5,
+          "duration": 1,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 8,
+          "duration": 0.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 8.75,
+          "duration": 0.5,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 9.5,
+          "duration": 0.75,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 10.75,
+          "duration": 0.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 11.5,
+          "duration": 0.5,
+          "degree": 3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 12,
+          "duration": 1,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 13.5,
+          "duration": 0.5,
+          "degree": -1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 14.5,
+          "duration": 1,
+          "degree": 0,
+          "velocity": 0.72
+        }
+      ],
+      "answer": [
+        {
+          "beat": 1,
+          "duration": 0.5,
+          "degree": -3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 3,
+          "duration": 0.5,
+          "degree": -1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 5,
+          "duration": 0.5,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 7,
+          "duration": 0.5,
+          "degree": -1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 9,
+          "duration": 0.5,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 11,
+          "duration": 0.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 13,
+          "duration": 0.5,
+          "degree": -1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 15,
+          "duration": 0.5,
+          "degree": 0,
+          "velocity": 0.72
+        }
+      ],
+      "story": "A De Nile composition built around close turns and bureaucratic pauses. The harmonic-minor color is a compositional choice, not an assertion about real-world musical traditions."
+    },
+    "assembly": {
+      "id": "assembly",
+      "name": "Some Assembly Remembers",
+      "tagline": "Three linked strikes and one springing release.",
+      "signature": "1 - 1 - 5 - flat 3 - 4; latch, latch, lift",
+      "notes": [
+        {
+          "beat": 0,
+          "duration": 0.25,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 0.5,
+          "duration": 0.25,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 1.25,
+          "duration": 0.5,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 2,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 3,
+          "duration": 0.75,
+          "degree": 3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 4,
+          "duration": 0.25,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 4.5,
+          "duration": 0.25,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 5.25,
+          "duration": 0.5,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 6,
+          "duration": 1.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 8,
+          "duration": 0.25,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 8.5,
+          "duration": 0.25,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 9.25,
+          "duration": 0.5,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 10,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 11,
+          "duration": 0.75,
+          "degree": 5,
+          "velocity": 0.72
+        },
+        {
+          "beat": 12,
+          "duration": 0.5,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 13,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 14,
+          "duration": 1.5,
+          "degree": 0,
+          "velocity": 0.72
+        }
+      ],
+      "answer": [
+        {
+          "beat": 0.75,
+          "duration": 0.25,
+          "degree": -3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 2.75,
+          "duration": 0.25,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 3.75,
+          "duration": 0.25,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 4.75,
+          "duration": 0.25,
+          "degree": -3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 6.75,
+          "duration": 0.5,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 8.75,
+          "duration": 0.25,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 10.75,
+          "duration": 0.25,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 11.75,
+          "duration": 0.25,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 12.75,
+          "duration": 0.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 15,
+          "duration": 0.5,
+          "degree": 0,
+          "velocity": 0.72
+        }
+      ],
+      "story": "Industrial Reanimation gets linked cells and a bass pedal. The repeated opening note remains recognizable when the encounter treatment doubles its urgency."
+    },
+    "kitchen": {
+      "id": "kitchen",
+      "name": "Service with a Grimace",
+      "tagline": "A bouncing call answered by a falling flourish.",
+      "signature": "5 - 3 - 4 - 2 - 6; spoon taps and a raised eyebrow",
+      "notes": [
+        {
+          "beat": 0,
+          "duration": 0.5,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 0.75,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 1.5,
+          "duration": 0.5,
+          "degree": 3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 2.5,
+          "duration": 0.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 3.25,
+          "duration": 0.5,
+          "degree": 5,
+          "velocity": 0.72
+        },
+        {
+          "beat": 4,
+          "duration": 0.75,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 5.25,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 6.5,
+          "duration": 1,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 8,
+          "duration": 0.5,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 8.75,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 9.5,
+          "duration": 0.5,
+          "degree": 3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 10.5,
+          "duration": 0.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 11.25,
+          "duration": 0.5,
+          "degree": 6,
+          "velocity": 0.72
+        },
+        {
+          "beat": 12,
+          "duration": 0.75,
+          "degree": 5,
+          "velocity": 0.72
+        },
+        {
+          "beat": 13.25,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 14.5,
+          "duration": 1,
+          "degree": 0,
+          "velocity": 0.72
+        }
+      ],
+      "answer": [
+        {
+          "beat": 1,
+          "duration": 0.25,
+          "degree": 7,
+          "velocity": 0.72
+        },
+        {
+          "beat": 2,
+          "duration": 0.25,
+          "degree": 5,
+          "velocity": 0.72
+        },
+        {
+          "beat": 3,
+          "duration": 0.25,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 5,
+          "duration": 0.25,
+          "degree": 3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 6,
+          "duration": 0.25,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 7,
+          "duration": 0.75,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 9,
+          "duration": 0.25,
+          "degree": 7,
+          "velocity": 0.72
+        },
+        {
+          "beat": 10,
+          "duration": 0.25,
+          "degree": 6,
+          "velocity": 0.72
+        },
+        {
+          "beat": 11,
+          "duration": 0.25,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 13,
+          "duration": 0.25,
+          "degree": 3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 14,
+          "duration": 0.25,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 15,
+          "duration": 0.75,
+          "degree": 0,
+          "velocity": 0.72
+        }
+      ],
+      "story": "Bone Appetit has a compact service-rush hook with deliberately staggered replies. The playful names are score-lab working titles."
+    },
+    "orbit": {
+      "id": "orbit",
+      "name": "Return Address: Elsewhere",
+      "tagline": "A distant rising fourth leaves room for silence.",
+      "signature": "1 - 4 - 5 - high 2 - high 1; drift, reach, return",
+      "notes": [
+        {
+          "beat": 0,
+          "duration": 1.5,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 2.5,
+          "duration": 1,
+          "degree": 3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 4,
+          "duration": 1.5,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 6,
+          "duration": 1.5,
+          "degree": 8,
+          "velocity": 0.72
+        },
+        {
+          "beat": 8,
+          "duration": 1.5,
+          "degree": 7,
+          "velocity": 0.72
+        },
+        {
+          "beat": 10.5,
+          "duration": 1,
+          "degree": 5,
+          "velocity": 0.72
+        },
+        {
+          "beat": 12,
+          "duration": 1.5,
+          "degree": 3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 14.5,
+          "duration": 1.25,
+          "degree": 0,
+          "velocity": 0.72
+        }
+      ],
+      "answer": [
+        {
+          "beat": 1.75,
+          "duration": 0.75,
+          "degree": -3,
+          "velocity": 0.72
+        },
+        {
+          "beat": 3.75,
+          "duration": 0.75,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 5.75,
+          "duration": 0.75,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 7.75,
+          "duration": 0.75,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 9.75,
+          "duration": 0.75,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 11.75,
+          "duration": 0.75,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 13.75,
+          "duration": 0.75,
+          "degree": -1,
+          "velocity": 0.72
+        }
+      ],
+      "story": "The Great Beyond uses long distances between notes and a bright raised fourth. It proposes celestial space without fixing a destination plot."
+    },
+    "oldFlame": {
+      "id": "oldFlame",
+      "name": "You Still Know the Steps",
+      "tagline": "The same invitation, first impatient and then tender.",
+      "signature": "3 - 5 - 1 - 2 - 3 - 1; reach, turn, recognize",
+      "notes": [
+        {
+          "beat": 0,
+          "duration": 0.75,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 1.25,
+          "duration": 0.5,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 2,
+          "duration": 1,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 3.5,
+          "duration": 0.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 4,
+          "duration": 1.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 6,
+          "duration": 1.5,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 8,
+          "duration": 0.75,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 9.25,
+          "duration": 0.5,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 10,
+          "duration": 1,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 11.5,
+          "duration": 0.5,
+          "degree": 5,
+          "velocity": 0.72
+        },
+        {
+          "beat": 12,
+          "duration": 1.5,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 14,
+          "duration": 0.5,
+          "degree": 4,
+          "velocity": 0.72
+        },
+        {
+          "beat": 15,
+          "duration": 0.75,
+          "degree": 0,
+          "velocity": 0.72
+        }
+      ],
+      "answer": [
+        {
+          "beat": 0.75,
+          "duration": 0.5,
+          "degree": -1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 2.75,
+          "duration": 0.5,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 5,
+          "duration": 0.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 7,
+          "duration": 0.5,
+          "degree": 0,
+          "velocity": 0.72
+        },
+        {
+          "beat": 8.75,
+          "duration": 0.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 10.75,
+          "duration": 0.5,
+          "degree": 2,
+          "velocity": 0.72
+        },
+        {
+          "beat": 13,
+          "duration": 0.5,
+          "degree": 1,
+          "velocity": 0.72
+        },
+        {
+          "beat": 15,
+          "duration": 0.75,
+          "degree": 0,
+          "velocity": 0.72
+        }
+      ],
+      "story": "An original candidate for Lilith and the hero, grounded only in their established relationship. Its clipped encounter answer and lengthened reunion duet suggest recognition without adding intimate backstory."
+    }
+  },
+  "states": [
+    {
+      "id": "rest",
+      "name": "Rest / explore",
+      "description": "A complete melody, roomy replies and two bass steps per bar.",
+      "gesture": "Stop to look around",
+      "strategy": "Call and answer"
+    },
+    {
+      "id": "roll",
+      "name": "Torso roll",
+      "description": "The same hook rides a moving eighth-note bass and clipped replies.",
+      "gesture": "Roll downhill",
+      "strategy": "Propulsive ostinato"
+    },
+    {
+      "id": "glide",
+      "name": "Wing glide",
+      "description": "Double-length melodic phrases float above open fifths; percussion drops away.",
+      "gesture": "Hold a glide",
+      "strategy": "Augmentation and open voicing"
+    },
+    {
+      "id": "rail",
+      "name": "Franken Line",
+      "description": "Alternating rail accents and a cycling arpeggio carry the regional tune.",
+      "gesture": "Ride a route",
+      "strategy": "Motor rhythm"
+    },
+    {
+      "id": "alert",
+      "name": "Something stirs",
+      "description": "The first three notes become a question over a held dominant.",
+      "gesture": "Notice nearby danger",
+      "strategy": "Fragment and suspend"
+    },
+    {
+      "id": "encounter",
+      "name": "Short encounter",
+      "description": "A compressed melodic cell, repeated pedal and answering jabs make a bounded challenge.",
+      "gesture": "Enter a short encounter",
+      "strategy": "Diminution and pedal"
+    },
+    {
+      "id": "recovery",
+      "name": "Catch your breath",
+      "description": "A falling answer and two settling chords release the tension.",
+      "gesture": "Clear the immediate threat",
+      "strategy": "Cadence and subtract"
+    },
+    {
+      "id": "reunion",
+      "name": "Old friend",
+      "description": "The regional hook meets a new Lilith relationship melody in a gentle duet.",
+      "gesture": "Reconnect after sparring",
+      "strategy": "Countermelody and resolve"
+    }
+  ]
+}

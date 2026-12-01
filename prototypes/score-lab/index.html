@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+<title>Bon3D/R | Atlas Score Lab</title><!-- INLINE_STYLE --></head>
+<body>
+<a class="skip" href="#workstation">Skip to score controls</a>
+<header class="masthead"><div><p class="eyebrow">BON3D/R / COMPOSITION STUDIES / 01</p><h1>The atlas, <em>in refrain.</em></h1><p class="intro">A playable notebook of original themes. Move through a world; hear its melody change shape.</p></div><div class="edition"><span class="offline">OFFLINE INSTRUMENT</span><p>Score Lab 0.3<br>01 DEC 2026</p></div></header>
+<main id="workstation">
+<section class="transport panel" aria-labelledby="transport-title"><div><h2 id="transport-title">Take the long way home</h2><p id="tour-length">A deterministic atlas cue tour.</p></div><div class="transport-buttons"><button class="primary" id="play-tour">Play cue tour</button><button id="play-manual">Play selection</button><button id="stop">Stop &amp; rewind</button></div><div class="status-line"><span class="status-dot" aria-hidden="true"></span><p id="status" role="status" aria-live="polite">Ready. Sound starts only when you press Play or a note pad.</p></div><p id="pending" class="pending">Changes to region, movement and arrangement take effect at the next bar.</p></section>
+<div class="desk">
+<aside class="atlas panel" aria-labelledby="atlas-title"><div class="section-title"><h2 id="atlas-title">01 / Destinations</h2><span>10 themes</span></div><div id="regions" class="region-list"></div><p class="aside-note">Musical proposals for the approved atlas. Names and tunes here establish no new story canon.</p></aside>
+<section class="score panel" aria-labelledby="region-title"><div class="score-header"><div><p id="region-subtitle" class="eyebrow"></p><h2 id="region-title"></h2><p id="character"></p></div><div class="counter"><span id="bar-number">01</span><span>BAR / 4 BEATS</span></div></div>
+<div class="beats" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="motif-heading"><h3 id="motif-name"></h3><span id="key-label" class="chip"></span></div><p id="motif-tagline"></p>
+<svg id="piano-roll" viewBox="0 0 800 180" role="img" aria-labelledby="roll-title roll-desc"><title id="roll-title">Four-bar motif notation</title><desc id="roll-desc">The melody's note names are listed below.</desc><g id="roll-grid"></g><g id="roll-notes"></g><line id="playhead" x1="0" x2="0" y1="10" y2="170" stroke="currentColor" stroke-width="2" visibility="hidden"/></svg>
+<p class="hint">Original motif reference. The line shows phrase position; movement can stretch or fragment the notes. Select Rest to hear the full statement.</p><p id="note-transcript" class="note-transcript"></p><p id="signature" class="signature"></p>
+<div class="section-title"><h3>02 / Player state</h3><span>Queued on the bar</span></div><div id="states" class="state-grid"></div>
+<p id="state-description" class="state-description"></p><p id="mapping" class="mapping"></p>
+<details><summary>Read the composition note</summary><p id="story"></p><p>Every arrangement keeps a regional melodic identity. A change can alter note length, bass motion, countermelody, harmony and rhythmic density. Transitions add a short linking figure at the destination downbeat.</p></details>
+</section>
+</div>
+<section class="panel cue-panel" aria-labelledby="cue-title"><div class="section-title"><h2 id="cue-title">03 / The cue book</h2><span id="cue-position">Ready at cue 1</span></div><p>Each tile starts the tour at that cue. The tour ends by itself unless Repeat is selected.</p><div id="cues" class="cues"></div><label class="check"><input id="loop-tour" type="checkbox"> Repeat the cue tour</label><p id="cue-reason" class="mapping">Traversal builds momentum. A brief challenge interrupts; recovery and a reunion give the melody somewhere to land.</p></section>
+<div class="lower-desk">
+<section class="panel" aria-labelledby="arrange-title"><div class="section-title"><h2 id="arrange-title">04 / Arrange &amp; listen</h2><span>Live on next bar</span></div>
+<div class="sliders"><label for="tempo">Tempo <output id="tempo-value" for="tempo">104 BPM</output></label><input id="tempo" type="range" min="60" max="160" step="1" value="104">
+<label for="transpose">Transpose <output id="transpose-value" for="transpose">0 semitones</output></label><input id="transpose" type="range" min="-12" max="12" step="1" value="0">
+<label for="density">Arrangement <output id="density-value" for="density">Full</output></label><input id="density" type="range" min="0" max="100" step="1" value="100">
+<label for="volume">Listening volume <output id="volume-value" for="volume">50%</output></label><input id="volume" type="range" min="0" max="100" step="1" value="50"></div>
+<fieldset><legend>Parts to hear <span>(next bar)</span></legend><div id="layers" class="layer-list"></div></fieldset><div class="button-row"><button id="motif-only">Isolate the melody</button><button id="all-parts">Restore all parts</button><button id="reset">Reset arrangement</button></div>
+<p class="hint">Melody isolation leaves the regional lead. Turn on Answer to hear the reply or the Lilith duet. Listening volume acts immediately.</p></section>
+<section class="panel" aria-labelledby="keys-title"><div class="section-title"><h2 id="keys-title">05 / Play it back</h2><span>Tap or keyboard</span></div><p>Eight scale-note pads follow the selected region and transposition. Each note releases automatically.</p><div id="note-pads" class="note-pads"></div><p id="pad-caption" class="mapping">Pads use the region's lead voice. They can be played with the backing score.</p>
+<label class="check"><input id="shortcuts" type="checkbox"> Enable single-key shortcuts</label><p class="hint">Space: selection / stop. R: tour. 1-8: movement states. A S D F G H J K: note pads. Shortcuts stay off inside controls and text fields. Escape always stops.</p>
+<label class="check"><input id="motion" type="checkbox"> Reduce motion</label><p class="hint">The score can be understood without sound, animation or color. Tab reaches every control; Enter or Space activates buttons. Hidden tabs stop and rewind.</p>
+<details><summary>Take the music with you</summary><p>Exports use the complete deterministic tour and the displayed arrangement settings. Part selections affect WAV and MIDI; JSON includes all parts and reusable definitions. WAV is a mono audition render.</p><div class="button-row"><button id="export-json">Export score JSON</button><button id="export-midi">Export MIDI</button><button id="export-wav">Render tour WAV</button></div></details></section>
+</div>
+<footer><span>ORIGINAL NOTES / PROCEDURAL INSTRUMENTS / NO EXTERNAL ASSETS</span><p id="build-identity"></p><p>Standalone composition prototype. Current game audio is untouched. Synthetic verification does not establish listening quality, screen-reader behavior, touch feel or controller acceptance.</p></footer>
+</main><noscript>This instrument needs JavaScript. The source and synthetic WAV are included in this folder.</noscript><!-- INLINE_SCRIPT -->
+</body></html>

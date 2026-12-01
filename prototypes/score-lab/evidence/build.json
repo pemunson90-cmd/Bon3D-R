@@ -1,0 +1,15 @@
+{
+  "artifact": "score-lab.html",
+  "bytes": 68424,
+  "sha256": "5c3977fc20711a5380caa62027919123783aa5037325aa674256b7ce9b5739b9",
+  "modules": [
+    "motifs.mjs",
+    "arrangement.mjs",
+    "transport.mjs",
+    "synth.mjs",
+    "app.mjs"
+  ],
+  "offline": true,
+  "syntax": "pass",
+  "browserObserved": false
+}

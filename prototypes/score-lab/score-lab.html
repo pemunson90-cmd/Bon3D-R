@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+<title>Bon3D/R | Atlas Score Lab</title><style>
+:root{font-family:Segoe UI,system-ui,sans-serif;color:#eee9e1;background:#101719;font-synthesis:none;--accent:#e9b769;--ink:#eee9e1;--muted:#b5c2c4;--line:#3d4b4d;--card:#192225;--mint:#b9e4bd}*{box-sizing:border-box}body{margin:0;padding:44px max(20px,calc((100vw - 1410px)/2)) 24px}button,input{font:inherit}button{min-height:46px;border:1px solid #596567;border-radius:6px;color:var(--ink);background:#263236;padding:10px 16px;cursor:pointer;line-height:1.35}button:hover{background:#344246}button:disabled{opacity:.55;cursor:wait}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c6efcc;outline-offset:4px}button.primary{background:var(--mint);color:#13251d;border-color:var(--mint);font-weight:700}.skip{position:absolute;top:-90px;color:#102019;background:#d7f2d9;padding:15px;z-index:3}.skip:focus{top:12px}h1,h2,h3,p{margin-top:0}h1{font-family:Georgia,serif;font-size:clamp(36px,4.5vw,64px);line-height:1.07;font-weight:400;letter-spacing:-1.8px;margin:14px 0 16px}h1 em{color:var(--mint);font-weight:400}h2{font-size:18px;font-weight:600}h3{font-size:16px}p{line-height:1.6}small,.hint{color:var(--muted);font-size:13px;line-height:1.65}.masthead{display:flex;justify-content:space-between;gap:25px;margin-bottom:30px}.eyebrow{font-size:11px;letter-spacing:2px;font-weight:700;color:var(--accent);margin-bottom:12px}.intro{color:var(--muted);max-width:650px;font-size:16px;margin:0}.edition{text-align:right;flex-shrink:0;padding-top:12px;font-size:12px;color:var(--muted);letter-spacing:1px}.offline{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:9px;color:var(--mint);margin-bottom:16px;font-size:10px}.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}.transport{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 20px;margin-bottom:22px}.transport h2{margin:0 0 4px}.transport p{margin:0}.transport>div>p{color:var(--muted);font-size:13px}.transport-buttons{display:flex;gap:8px;flex-wrap:wrap}.status-line{display:flex;align-items:center;gap:10px;grid-column:1/-1;border-top:1px solid var(--line);padding-top:17px;margin-top:20px}.status-dot{width:8px;height:8px;border-radius:50%;background:var(--mint);flex-shrink:0}.transport .pending{grid-column:1/-1;font-size:12px;color:#d9c9a6;margin:7px 0 0 18px;min-height:20px}.desk{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px}.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px}.section-title h2,.section-title h3{margin:0}.section-title>span{font-size:11px;color:var(--muted);white-space:nowrap}.region-list{display:grid;gap:6px}.region-list button{text-align:left;border-color:transparent;background:transparent;display:grid;grid-template-columns:25px 1fr;gap:3px 10px;padding:12px 10px}.region-list button:hover{background:#263236}.region-list button[aria-pressed=true]{border-color:var(--accent);background:#2d3533}.region-list b{font-size:11px;font-weight:400;padding-top:3px;color:var(--muted)}.region-list strong{font-weight:600;font-size:14px}.region-list small{grid-column:2;font-size:10px;line-height:1.4;letter-spacing:.3px}.aside-note{color:var(--muted);font-size:12px;margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line)}.score-header{display:flex;justify-content:space-between;gap:12px}.score-header h2{font-family:Georgia,serif;font-weight:400;font-size:40px;letter-spacing:-.8px;margin:0 0 10px}.score-header p:not(.eyebrow){font-size:14px;color:var(--muted);max-width:580px;margin-bottom:14px}.counter{text-align:right;min-width:94px;display:flex;flex-direction:column;gap:5px;font-size:9px;color:var(--muted);letter-spacing:1px}.counter>span:first-child{font-family:Consolas,monospace;color:var(--accent);font-size:39px;line-height:1.2}.beats{display:flex;gap:7px;justify-content:flex-end;margin:5px 0 16px}.beats span{display:block;width:24px;height:4px;background:#465356}.beats span.on{background:var(--mint)}.motif-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:20px}.motif-heading h3{font-family:Georgia,serif;font-size:24px;font-weight:400;margin:0}.chip{color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:5px 8px;font-size:11px;white-space:nowrap}#motif-tagline{color:var(--muted);font-size:13px;margin:8px 0 0}#piano-roll{display:block;width:100%;background:#121c20;border:1px solid var(--line);border-radius:7px;margin:18px 0 10px;color:var(--mint)}.note-transcript{font-family:Consolas,monospace;font-size:12px;color:#c5d5d4;line-height:1.8}.signature{font-size:12px;font-style:italic;color:var(--accent);margin-bottom:25px}.state-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.state-grid button{text-align:left;min-height:60px;font-size:12px;padding:10px}.state-grid small{display:block;font-size:10px;margin-bottom:4px;color:var(--muted)}.state-grid button[aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:#25372f}.state-description{margin:16px 0 4px;font-size:14px}.mapping{font-size:12px;color:#c4d9cc;margin-bottom:12px}.score details{border-top:1px solid var(--line);padding-top:14px;margin-top:18px}details{font-size:13px;color:var(--muted)}summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--ink)}details p{margin:6px 0 15px}.cue-panel{margin-top:22px}.cue-panel>p{font-size:13px;color:var(--muted)}.cues{display:flex;gap:8px;overflow:auto;padding:3px 3px 16px;scrollbar-color:#697a7b #182125}.cues button{text-align:left;flex:0 0 146px;min-height:104px;padding:12px;position:relative}.cues button>span{display:block;color:var(--muted);font-size:10px;margin-bottom:9px}.cues button strong{font-size:12px;font-weight:500;display:block}.cues button small{font-size:10px}.cues button[aria-current=true]{border-color:var(--mint);background:#293d32}.check{display:flex;gap:10px;align-items:center;min-height:44px;line-height:1.4;font-size:13px;cursor:pointer}.check input{width:19px;height:19px;accent-color:var(--mint);flex-shrink:0}.lower-desk{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}.sliders{display:grid;grid-template-columns:1fr 1.3fr;gap:11px 20px;align-items:center}.sliders label{font-size:13px}.sliders output{display:block;color:var(--muted);font-size:11px;margin:4px 0}input[type=range]{width:100%;height:40px;accent-color:var(--mint);cursor:pointer}fieldset{border:0;border-top:1px solid var(--line);padding:15px 0 0;margin:18px 0 12px;min-width:0}legend{font-size:13px;padding-right:12px}legend span{color:var(--muted);font-size:11px}.layer-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}.button-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.button-row button{font-size:12px}.note-pads{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:17px 0}.note-pads button{min-height:72px;color:var(--mint);font-size:20px}.note-pads small{display:block;font-size:11px}.lower-desk>section>p:not(.hint){font-size:13px;color:var(--muted)}footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 15px;border-top:1px solid var(--line);padding:24px 0 0;margin-top:30px;color:var(--muted);font-size:10px}footer>span{letter-spacing:1.2px}footer>p:last-child{flex-basis:100%;max-width:900px;font-size:12px;margin-top:4px}body.reduced #playhead{display:none}@media(prefers-reduced-motion:reduce){#playhead{display:none}}@media(max-width:1020px){.transport{grid-template-columns:1fr}.transport-buttons{margin-top:18px}.desk{grid-template-columns:220px minmax(0,1fr)}.panel{padding:20px}.state-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lower-desk{grid-template-columns:1fr}.layer-list{grid-template-columns:repeat(3,1fr)}}@media(max-width:720px){body{padding:22px 14px}.masthead{display:block;margin-bottom:22px}.edition{display:flex;justify-content:space-between;align-items:center;text-align:left;font-size:10px;padding-top:22px}.edition p,.edition .offline{margin:0}.desk{grid-template-columns:1fr}.region-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.region-list button{padding:10px 7px}.region-list small{display:none}.aside-note{margin-top:12px;padding-top:12px}.panel{padding:18px}.score-header h2{font-size:34px}.transport-buttons button{flex:1;font-size:13px;padding:10px}.transport-buttons button.primary{flex-basis:100%}.counter{min-width:65px}.section-title>span{white-space:normal;text-align:right}.motif-heading{align-items:flex-start}.motif-heading h3{font-size:21px}.chip{font-size:10px}.sliders{grid-template-columns:1fr 1.2fr;gap:8px 12px}.note-transcript{font-size:11px}.note-pads button{min-height:64px}.layer-list{grid-template-columns:repeat(2,1fr)}.cue-panel .section-title{align-items:flex-start}h1{letter-spacing:-1px}}@media(forced-colors:active){button[aria-pressed=true],.cues button[aria-current=true]{border:3px solid Highlight}.beats .on{background:Highlight}}
+
+</style></head>
+<body>
+<a class="skip" href="#workstation">Skip to score controls</a>
+<header class="masthead"><div><p class="eyebrow">BON3D/R / COMPOSITION STUDIES / 01</p><h1>The atlas, <em>in refrain.</em></h1><p class="intro">A playable notebook of original themes. Move through a world; hear its melody change shape.</p></div><div class="edition"><span class="offline">OFFLINE INSTRUMENT</span><p>Score Lab 0.3<br>01 DEC 2026</p></div></header>
+<main id="workstation">
+<section class="transport panel" aria-labelledby="transport-title"><div><h2 id="transport-title">Take the long way home</h2><p id="tour-length">A deterministic atlas cue tour.</p></div><div class="transport-buttons"><button class="primary" id="play-tour">Play cue tour</button><button id="play-manual">Play selection</button><button id="stop">Stop &amp; rewind</button></div><div class="status-line"><span class="status-dot" aria-hidden="true"></span><p id="status" role="status" aria-live="polite">Ready. Sound starts only when you press Play or a note pad.</p></div><p id="pending" class="pending">Changes to region, movement and arrangement take effect at the next bar.</p></section>
+<div class="desk">
+<aside class="atlas panel" aria-labelledby="atlas-title"><div class="section-title"><h2 id="atlas-title">01 / Destinations</h2><span>10 themes</span></div><div id="regions" class="region-list"></div><p class="aside-note">Musical proposals for the approved atlas. Names and tunes here establish no new story canon.</p></aside>
+<section class="score panel" aria-labelledby="region-title"><div class="score-header"><div><p id="region-subtitle" class="eyebrow"></p><h2 id="region-title"></h2><p id="character"></p></div><div class="counter"><span id="bar-number">01</span><span>BAR / 4 BEATS</span></div></div>
+<div class="beats" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="motif-heading"><h3 id="motif-name"></h3><span id="key-label" class="chip"></span></div><p id="motif-tagline"></p>
+<svg id="piano-roll" viewBox="0 0 800 180" role="img" aria-labelledby="roll-title roll-desc"><title id="roll-title">Four-bar motif notation</title><desc id="roll-desc">The melody's note names are listed below.</desc><g id="roll-grid"></g><g id="roll-notes"></g><line id="playhead" x1="0" x2="0" y1="10" y2="170" stroke="currentColor" stroke-width="2" visibility="hidden"/></svg>
+<p class="hint">Original motif reference. The line shows phrase position; movement can stretch or fragment the notes. Select Rest to hear the full statement.</p><p id="note-transcript" class="note-transcript"></p><p id="signature" class="signature"></p>
+<div class="section-title"><h3>02 / Player state</h3><span>Queued on the bar</span></div><div id="states" class="state-grid"></div>
+<p id="state-description" class="state-description"></p><p id="mapping" class="mapping"></p>
+<details><summary>Read the composition note</summary><p id="story"></p><p>Every arrangement keeps a regional melodic identity. A change can alter note length, bass motion, countermelody, harmony and rhythmic density. Transitions add a short linking figure at the destination downbeat.</p></details>
+</section>
+</div>
+<section class="panel cue-panel" aria-labelledby="cue-title"><div class="section-title"><h2 id="cue-title">03 / The cue book</h2><span id="cue-position">Ready at cue 1</span></div><p>Each tile starts the tour at that cue. The tour ends by itself unless Repeat is selected.</p><div id="cues" class="cues"></div><label class="check"><input id="loop-tour" type="checkbox"> Repeat the cue tour</label><p id="cue-reason" class="mapping">Traversal builds momentum. A brief challenge interrupts; recovery and a reunion give the melody somewhere to land.</p></section>
+<div class="lower-desk">
+<section class="panel" aria-labelledby="arrange-title"><div class="section-title"><h2 id="arrange-title">04 / Arrange &amp; listen</h2><span>Live on next bar</span></div>
+<div class="sliders"><label for="tempo">Tempo <output id="tempo-value" for="tempo">104 BPM</output></label><input id="tempo" type="range" min="60" max="160" step="1" value="104">
+<label for="transpose">Transpose <output id="transpose-value" for="transpose">0 semitones</output></label><input id="transpose" type="range" min="-12" max="12" step="1" value="0">
+<label for="density">Arrangement <output id="density-value" for="density">Full</output></label><input id="density" type="range" min="0" max="100" step="1" value="100">
+<label for="volume">Listening volume <output id="volume-value" for="volume">50%</output></label><input id="volume" type="range" min="0" max="100" step="1" value="50"></div>
+<fieldset><legend>Parts to hear <span>(next bar)</span></legend><div id="layers" class="layer-list"></div></fieldset><div class="button-row"><button id="motif-only">Isolate the melody</button><button id="all-parts">Restore all parts</button><button id="reset">Reset arrangement</button></div>
+<p class="hint">Melody isolation leaves the regional lead. Turn on Answer to hear the reply or the Lilith duet. Listening volume acts immediately.</p></section>
+<section class="panel" aria-labelledby="keys-title"><div class="section-title"><h2 id="keys-title">05 / Play it back</h2><span>Tap or keyboard</span></div><p>Eight scale-note pads follow the selected region and transposition. Each note releases automatically.</p><div id="note-pads" class="note-pads"></div><p id="pad-caption" class="mapping">Pads use the region's lead voice. They can be played with the backing score.</p>
+<label class="check"><input id="shortcuts" type="checkbox"> Enable single-key shortcuts</label><p class="hint">Space: selection / stop. R: tour. 1-8: movement states. A S D F G H J K: note pads. Shortcuts stay off inside controls and text fields. Escape always stops.</p>
+<label class="check"><input id="motion" type="checkbox"> Reduce motion</label><p class="hint">The score can be understood without sound, animation or color. Tab reaches every control; Enter or Space activates buttons. Hidden tabs stop and rewind.</p>
+<details><summary>Take the music with you</summary><p>Exports use the complete deterministic tour and the displayed arrangement settings. Part selections affect WAV and MIDI; JSON includes all parts and reusable definitions. WAV is a mono audition render.</p><div class="button-row"><button id="export-json">Export score JSON</button><button id="export-midi">Export MIDI</button><button id="export-wav">Render tour WAV</button></div></details></section>
+</div>
+<footer><span>ORIGINAL NOTES / PROCEDURAL INSTRUMENTS / NO EXTERNAL ASSETS</span><p id="build-identity"></p><p>Standalone composition prototype. Current game audio is untouched. Synthetic verification does not establish listening quality, screen-reader behavior, touch feel or controller acceptance.</p></footer>
+</main><noscript>This instrument needs JavaScript. The source and synthetic WAV are included in this folder.</noscript><script>
+(() => {
+
+// Module: motifs.mjs
+// Original score-lab compositions. Degrees are zero-based and may cross octaves.
+// Four-bar phrases use beats 0 through 16. No runtime score or samples are imported.
+const phrase = (rows) => rows.map(([beat, duration, degree, velocity = 0.72]) => ({ beat, duration, degree, velocity }));
+const motif = (id, name, tagline, signature, notes, answer, story) => ({
+  id, name, tagline, signature, notes: phrase(notes), answer: phrase(answer), story,
+});
+
+const MOTIFS = {
+  doorstep: motif('doorstep', 'A Loose Joint', 'A lopsided greeting that always finds home.', '1 - 4 - 3 - low 7 - 1; short, short, long, hitch',
+    [[0,.5,0],[.75,.5,3],[1.5,1,2],[3,.5,-1],[4,1.5,0],[6,.5,4],[7,.5,3],[8,.5,0],[8.75,.5,3],[9.5,1,2],[11,.5,1],[12,1,0],[13.5,.5,-1],[14,1.5,0]],
+    [[2.5,.5,4],[3.25,.5,2],[5.5,.5,1],[6.25,1,0],[10.5,.5,4],[11.25,.5,5],[14,.5,2],[15, .75,0]],
+    'An original home motif for Dead End. Its returning low pickup suggests a body finding its balance, without assigning a new story event.'),
+  streetlight: motif('streetlight', 'Night Bus, No Fare', 'Offbeat brass shapes above a walking shadow.', '5 - flat 7 - 6 - 2 - 3; two displaced pairs',
+    [[.5,.5,4],[1.25,.5,6],[2,.75,5],[3.25,.5,1],[4,1,2],[5.5,.5,4],[6.5,1,3],[8.5,.5,4],[9.25,.5,6],[10,.75,5],[11.25,.5,7],[12,1.5,6],[14,.5,2],[15,.75,0]],
+    [[0,1,-3],[2.75,.5,0],[4.75,.5,1],[7,.5,2],[8,1,1],[10.75,.5,2],[12.75,.5,1],[14.75,.75,0]],
+    'A proposed Necropolis city identity: crooked rhythm, clear return. The tune is not a claim about a particular district or predecessor scene.'),
+  rootwork: motif('rootwork', 'Roots Remember Rain', 'An upward question answered below the canopy.', '1 - 2 - 6 - 5 - 3; climbing stem, falling leaf',
+    [[0,.75,0],[1,.5,1],[2,1.5,5],[4,.75,4],[5,.5,2],[6,1.5,1],[8,.75,0],[9,.5,1],[10,1.5,5],[12,1,4],[13.5,.5,2],[14,1.5,0]],
+    [[1.75,.5,-3],[3.5,.5,-1],[5.75,.5,0],[7.5,.5,2],[9.75,.5,1],[11.5,.5,2],[13, .75,1],[15,.75,0]],
+    'Mourning Wood gets a breathing, asymmetrical line. Hollow-log travel and canopy glides change its pacing, not its identity.'),
+  midway: motif('midway', 'One More Unsafe Turn', 'A tilted little fanfare with a missing landing.', '3 - 1 - sharp 4 - 5 - 2; bright leap, wrong-footed reply',
+    [[0,.5,2],[.5,.5,0],[1.5,.5,3],[2,1,4],[3.5,.5,1],[4,.5,2],[5,.5,0],[6,1.5,-1],[8,.5,2],[8.5,.5,0],[9.5,.5,3],[10,1,4],[11.5,.5,6],[12,.5,5],[13,.5,3],[14,1.5,2]],
+    [[2.75,.5,7],[4.75,.5,4],[5.5,.5,3],[7,.5,2],[10.75,.5,7],[12.75,.5,6],[13.5,.5,4],[15,.5,0]],
+    'A Scareground proposal with a raised fourth and a slipping accent. It suggests precarious fairground machinery without borrowing a circus tune.'),
+  undertow: motif('undertow', 'Sun on Layaway', 'A warm syncopated melody under a grey sky.', '6 - 5 - 2 - 3 - 1; long exhale, late arrival',
+    [[.5,1,5],[2,.5,4],[3,.75,1],[4.5,.75,2],[6,1.5,0],[8.5,1,5],[10,.5,4],[11,.75,6],[12.5,.75,5],[14,.5,2],[15,.75,0]],
+    [[0,.5,-3],[1.5,.5,0],[3.75,.25,1],[5.5,.5,-1],[7.5,.5,0],[8,.5,0],[9.5,.5,2],[11.75,.25,3],[13.5,.5,1],[15,.75,0]],
+    'Dead Sea Resort receives an original, unhurried offshore tune. Its offbeat replies suggest water and boardwalk movement, not a borrowed regional style.'),
+  frostline: motif('frostline', 'Footprints Above the Clouds', 'Two bright points, then a long downward trail.', '1 - high 1 - 6 - 4 - 2; wide summit, narrow descent',
+    [[0,.75,0],[1.5,1,7],[3,.5,5],[4,.75,3],[5.5,1.5,1],[8,.75,0],[9.5,1,7],[11,.5,6],[12,.75,4],[13.5,.5,2],[14.5,1,0]],
+    [[.75,.5,4],[2.75,.5,2],[4.75,.5,0],[6.75,.75,-1],[8.75,.5,4],[10.75,.5,3],[12.75,.5,1],[15.5,.5,0]],
+    'Bone Chilling Heights is framed by an octave ascent and a deliberately slow descent. This is a traversal sketch, not an avalanche scene written into canon.'),
+  sandscript: motif('sandscript', 'Permit to Disturb', 'A tight turn that keeps asking for one more stamp.', '2 - 1 - 3 - 2 - raised 7; coil, stop, inspect',
+    [[0,.5,1],[.75,.5,0],[1.5,.75,2],[2.75,.5,1],[3.5,.5,-1],[4,1,0],[5.5,.5,4],[6.5,1,2],[8,.5,1],[8.75,.5,0],[9.5,.75,2],[10.75,.5,1],[11.5,.5,3],[12,1,2],[13.5,.5,-1],[14.5,1,0]],
+    [[1,.5,-3],[3,.5,-1],[5,.5,0],[7,.5,-1],[9,.5,0],[11,.5,1],[13,.5,-1],[15,.5,0]],
+    'A De Nile composition built around close turns and bureaucratic pauses. The harmonic-minor color is a compositional choice, not an assertion about real-world musical traditions.'),
+  assembly: motif('assembly', 'Some Assembly Remembers', 'Three linked strikes and one springing release.', '1 - 1 - 5 - flat 3 - 4; latch, latch, lift',
+    [[0,.25,0],[.5,.25,0],[1.25,.5,4],[2,.5,2],[3, .75,3],[4,.25,0],[4.5,.25,0],[5.25,.5,4],[6,1.5,1],[8,.25,0],[8.5,.25,0],[9.25,.5,4],[10,.5,2],[11,.75,5],[12,.5,4],[13,.5,2],[14,1.5,0]],
+    [[.75,.25,-3],[2.75,.25,0],[3.75,.25,1],[4.75,.25,-3],[6.75,.5,0],[8.75,.25,0],[10.75,.25,1],[11.75,.25,2],[12.75,.5,1],[15,.5,0]],
+    'Industrial Reanimation gets linked cells and a bass pedal. The repeated opening note remains recognizable when the encounter treatment doubles its urgency.'),
+  kitchen: motif('kitchen', 'Service with a Grimace', 'A bouncing call answered by a falling flourish.', '5 - 3 - 4 - 2 - 6; spoon taps and a raised eyebrow',
+    [[0,.5,4],[.75,.5,2],[1.5,.5,3],[2.5,.5,1],[3.25,.5,5],[4,.75,4],[5.25,.5,2],[6.5,1,0],[8,.5,4],[8.75,.5,2],[9.5,.5,3],[10.5,.5,1],[11.25,.5,6],[12,.75,5],[13.25,.5,2],[14.5,1,0]],
+    [[1,.25,7],[2,.25,5],[3,.25,4],[5,.25,3],[6,.25,2],[7,.75,1],[9,.25,7],[10,.25,6],[11,.25,4],[13,.25,3],[14,.25,1],[15,.75,0]],
+    'Bone Appetit has a compact service-rush hook with deliberately staggered replies. The playful names are score-lab working titles.'),
+  orbit: motif('orbit', 'Return Address: Elsewhere', 'A distant rising fourth leaves room for silence.', '1 - 4 - 5 - high 2 - high 1; drift, reach, return',
+    [[0,1.5,0],[2.5,1,3],[4,1.5,4],[6,1.5,8],[8,1.5,7],[10.5,1,5],[12,1.5,3],[14.5,1.25,0]],
+    [[1.75,.75,-3],[3.75,.75,0],[5.75,.75,2],[7.75,.75,4],[9.75,.75,2],[11.75,.75,0],[13.75,.75,-1]],
+    'The Great Beyond uses long distances between notes and a bright raised fourth. It proposes celestial space without fixing a destination plot.'),
+  oldFlame: motif('oldFlame', 'You Still Know the Steps', 'The same invitation, first impatient and then tender.', '3 - 5 - 1 - 2 - 3 - 1; reach, turn, recognize',
+    [[0,.75,2],[1.25,.5,4],[2,1,0],[3.5,.5,1],[4,1.5,2],[6,1.5,0],[8,.75,2],[9.25,.5,4],[10,1,0],[11.5,.5,5],[12,1.5,4],[14,.5,4],[15,.75,0]],
+    [[.75,.5,-1],[2.75,.5,0],[5,.5,1],[7,.5,0],[8.75,.5,1],[10.75,.5,2],[13,.5,1],[15,.75,0]],
+    'An original candidate for Lilith and the hero, grounded only in their established relationship. Its clipped encounter answer and lengthened reunion duet suggest recognition without adding intimate backstory.'),
+};
+
+const DORIAN = [0,2,3,5,7,9,10];
+const AEOLIAN = [0,2,3,5,7,8,10];
+const LYDIAN = [0,2,4,6,7,9,11];
+const MIXOLYDIAN = [0,2,4,5,7,9,10];
+const HARMONIC_MINOR = [0,2,3,5,7,8,11];
+const region = (id, name, subtitle, color, root, mode, motifId, character, progression, lead, answer, rhythm) => ({
+  id, name, subtitle, color, root, mode, motifId, character, progression,
+  instruments: { lead, answer, pad: 'pad', bass: 'bass' }, rhythm,
+});
+
+const REGIONS = [
+  region('dead-end', 'Dead End', 'The doorstep', '#e9b769', 67, DORIAN, 'doorstep', 'Crooked reed, warm plucked reply, a little space to stumble.', [0,3,5,0], 'reed','pluck',[0,1.5,2.5,3.5]),
+  region('necropolis', 'Necropolis', 'The city that never wakes', '#bca2f2', 62, DORIAN, 'streetlight', 'Offbeat reed calls over a walking bass, with a bell afterimage.', [0,3,1,4], 'reed','bell',[.5,1.5,2.5,3.25]),
+  region('mourning-wood', 'Mourning Wood', 'Root and canopy', '#87c6a4', 64, DORIAN, 'rootwork', 'Round plucks and a soft reed echo breathe across uneven branches.', [0,5,3,0], 'pluck','reed',[0,1.5,3]),
+  region('scareground', 'Scareground', 'One more unsafe turn', '#ed9fae', 60, LYDIAN, 'midway', 'Bright bells and a tilted reed answer balance over a restless bass.', [0,1,4,0], 'bell','reed',[0,.75,1.5,2.5,3.5]),
+  region('dead-sea', 'Dead Sea Resort', 'Sun on layaway', '#84cdd9', 65, MIXOLYDIAN, 'undertow', 'Warm plucked syncopations and spacious bell replies suggest a slow tide.', [0,5,3,0], 'pluck','bell',[.5,1.75,2.5,3.5]),
+  region('heights', 'Bone Chilling Heights', 'Footprints above the clouds', '#bacff1', 62, LYDIAN, 'frostline', 'A clear bell opens an octave, with a small plucked trail beneath.', [0,2,1,0], 'bell','pluck',[0,1.5,3.25]),
+  region('de-nile', 'De Nile', 'Permit to disturb', '#dfba84', 64, HARMONIC_MINOR, 'sandscript', 'A dry pluck turns in close circles, answered by short reed stamps.', [0,3,4,0], 'pluck','reed',[0,.75,2,2.75]),
+  region('industrial', 'The Industrial Reanimation', 'Some assembly remembers', '#c5ca83', 60, AEOLIAN, 'assembly', 'Interlocking reed cells, bell teeth and a firmly repeated bass.', [0,5,3,4], 'reed','bell',[0,.5,1.25,2,3,3.5]),
+  region('bone-appetit', 'Bone Appetit', 'Service with a grimace', '#e9a77e', 65, MIXOLYDIAN, 'kitchen', 'Bouncing reed shapes trade quick answers with a tiny plucked flourish.', [0,3,1,0], 'reed','pluck',[0,.75,1.5,2.5,3.25]),
+  region('great-beyond', 'The Great Beyond', 'Return address: elsewhere', '#a8aef2', 60, LYDIAN, 'orbit', 'Widely separated bells and open harmony leave room for a long horizon.', [0,1,5,0], 'bell','pluck',[0,2.5]),
+];
+
+const STATES = [
+  {id:'rest',name:'Rest / explore',description:'A complete melody, roomy replies and two bass steps per bar.',gesture:'Stop to look around',strategy:'Call and answer'},
+  {id:'roll',name:'Torso roll',description:'The same hook rides a moving eighth-note bass and clipped replies.',gesture:'Roll downhill',strategy:'Propulsive ostinato'},
+  {id:'glide',name:'Wing glide',description:'Double-length melodic phrases float above open fifths; percussion drops away.',gesture:'Hold a glide',strategy:'Augmentation and open voicing'},
+  {id:'rail',name:'Franken Line',description:'Alternating rail accents and a cycling arpeggio carry the regional tune.',gesture:'Ride a route',strategy:'Motor rhythm'},
+  {id:'alert',name:'Something stirs',description:'The first three notes become a question over a held dominant.',gesture:'Notice nearby danger',strategy:'Fragment and suspend'},
+  {id:'encounter',name:'Short encounter',description:'A compressed melodic cell, repeated pedal and answering jabs make a bounded challenge.',gesture:'Enter a short encounter',strategy:'Diminution and pedal'},
+  {id:'recovery',name:'Catch your breath',description:'A falling answer and two settling chords release the tension.',gesture:'Clear the immediate threat',strategy:'Cadence and subtract'},
+  {id:'reunion',name:'Old friend',description:'The regional hook meets a new Lilith relationship melody in a gentle duet.',gesture:'Reconnect after sparring',strategy:'Countermelody and resolve'},
+];
+
+function degreeToMidi(root, mode, degree, octave = 0) {
+  const cycle = Math.floor(degree / mode.length);
+  const index = ((degree % mode.length) + mode.length) % mode.length;
+  return root + mode[index] + 12 * (cycle + octave);
+}
+
+const getRegion = (id) => REGIONS.find((r) => r.id === id) || REGIONS[0];
+const getState = (id) => STATES.find((s) => s.id === id) || STATES[0];
+
+
+// Module: arrangement.mjs
+
+const positiveMod = (n, d) => ((n % d) + d) % d;
+const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+
+function arrangeBar({ regionId = 'dead-end', stateId = 'rest', bar = 0, transpose = 0, density = 1 } = {}) {
+  const r = getRegion(regionId), state = getState(stateId).id;
+  const motif = MOTIFS[r.motifId];
+  const p = positiveMod(Number.isFinite(bar) ? Math.floor(bar) : 0, 4);
+  const events = [];
+  const safeTranspose = clamp(Number.isFinite(transpose) ? Math.round(transpose) : 0, -12, 12);
+  const fullness = clamp(Number.isFinite(density) ? density : 1, 0, 1);
+  const add = (beat, duration, degree, voice, layer, velocity = .6, octave = 0, motifId = undefined) => {
+    events.push({beat,duration,midi:degreeToMidi(r.root + safeTranspose,r.mode,degree,octave),voice,layer,velocity,motifId});
+  };
+  const phrase = (notes, layer, voice, stretch = 1, velocity = 1, octave = 0, id = motif.id) => {
+    const start = p * 4;
+    for (const n of notes) {
+      const beat = n.beat * stretch;
+      if (beat >= start && beat < start + 4) {
+        const length = n.duration * stretch * (layer === 'answer' && state === 'roll' ? .65 : 1);
+        add(beat - start, Math.min(length, state === 'encounter' ? .42 : 4),n.degree,voice,layer,(n.velocity ?? .72) * velocity,octave + (n.octave ?? 0),id);
+      }
+    }
+  };
+  let chord = r.progression[p];
+  if (state === 'alert' || state === 'encounter') chord = 4;
+  if (state === 'recovery') chord = p % 2 === 0 ? 3 : 0;
+  if (state === 'reunion') chord = [0,3,5,0][p];
+
+  if (state === 'glide') phrase(motif.notes.filter(n => n.beat < 8),'lead',r.instruments.lead,2,.88);
+  else if (state === 'alert') {
+    for (const [i,n] of motif.notes.slice(0,3).entries()) add(.5 + i*.75,.45,n.degree,r.instruments.lead,'lead',.6,0,motif.id);
+  } else if (state === 'encounter') {
+    for (const n of motif.notes.filter(n => n.beat < 8)) add(n.beat*.5,Math.min(.4,n.duration*.5),n.degree,r.instruments.lead,'lead',n.velocity,0,motif.id);
+  } else if (state === 'recovery') {
+    if (p % 2 === 0) for (const [i,n] of motif.notes.slice(0,3).entries()) add(i,.8,n.degree,r.instruments.lead,'lead',.58,0,motif.id);
+    else for (const [i,degree] of [2,1,0].entries()) add(i, i === 2 ? 1.7 : .8,degree,r.instruments.answer,'lead',.58,0,motif.id);
+  } else phrase(motif.notes,'lead',r.instruments.lead);
+
+  const relationship = state === 'reunion' || (r.id === 'necropolis' && state === 'encounter');
+  if (fullness > .25 && !['glide','alert','recovery'].includes(state) && !relationship) phrase(motif.answer,'answer',r.instruments.answer,1,.7,state === 'rail' ? 1 : 0);
+  if (fullness > .25 && relationship) phrase(MOTIFS.oldFlame.notes,'answer',state === 'encounter' ? 'pluck' : 'bell',1,.65,0,'oldFlame');
+
+  const airy = state === 'glide';
+  for (const degree of airy ? [chord,chord+4] : [chord,chord+2,chord+4]) {
+    if (fullness > .12) add(0, state === 'encounter' ? 1.25 : 3.8,degree,'pad','harmony',.30,-1);
+  }
+  const bassSteps = ['roll','rail','encounter'].includes(state) ? [0,.5,1,1.5,2,2.5,3,3.5] : [0,2];
+  for (const [i,beat] of bassSteps.entries()) {
+    const deg = ['alert','encounter'].includes(state) ? chord : chord + [0,4,0,2][i%4];
+    add(beat, bassSteps.length > 2 ? .36 : 1.65, deg,'bass','bass',.7,-2);
+  }
+  if (fullness > .55 && ['roll','rail'].includes(state)) {
+    for (let i=0;i<8;i++) add(i*.5,.22,chord+[0,2,4,2][i%4],'pluck','harmony',.35,-1);
+  }
+  if (fullness > .35 && !['glide','recovery','reunion'].includes(state)) {
+    const beats = state === 'rest' ? [0,2] : state === 'alert' ? [0,3] : [0,1,2,3];
+    for (const beat of beats) add(beat,.12,0,'kick','pulse',state === 'rest' ? .4 : state === 'rail' && beat % 2 === 1 ? .48 : .65,-3);
+    if (fullness > .6) {
+      const ticks = state === 'rail' ? [0,.5,1,1.5,2,2.5,3,3.5] : r.rhythm;
+      for (const [index,beat] of ticks.entries()) add(beat,.06,7,'tick','pulse',state === 'rail' ? index % 2 === 0 ? .52 : .25 : .42);
+    }
+  }
+  return events.sort((a,b) => a.beat-b.beat || a.layer.localeCompare(b.layer) || a.midi-b.midi);
+}
+
+function transitionEvents({ fromRegionId, toRegionId, fromStateId, toStateId, transpose = 0 } = {}) {
+  if (fromRegionId === toRegionId && fromStateId === toStateId) return [];
+  const r = getRegion(toRegionId);
+  const clearing = ['recovery','reunion','rest'].includes(toStateId);
+  const degrees = clearing ? [4,3,1,0] : [0,1,4,6];
+  const shift = clamp(Number.isFinite(transpose) ? Math.round(transpose) : 0,-12,12);
+  const from = getRegion(fromRegionId);
+  return degrees.map((degree,i) => ({beat:i*.75,duration:i===3?.7:.38,
+    midi:i===0 && fromRegionId!==toRegionId ? degreeToMidi(from.root+shift,from.mode,0) : degreeToMidi(r.root+shift,r.mode,degree),
+    velocity:.65,voice:clearing?'bell':'pluck',layer:'transition',motifId:'bridge'}));
+}
+
+const CUE_SEQUENCE = [
+  {bars:4,regionId:'dead-end',stateId:'rest',label:'A place to come back to',reason:'Hear the complete home phrase before its first transformation.'},
+  {bars:4,regionId:'dead-end',stateId:'roll',label:'Down the familiar hill',reason:'The hook stays intact while bass and replies become movement.'},
+  {bars:4,regionId:'necropolis',stateId:'rail',label:'A city through the window',reason:'A destination bridge introduces a new hook on the rail pulse.'},
+  {bars:4,regionId:'mourning-wood',stateId:'glide',label:'Above the roots',reason:'Augmentation makes room for air and long traversal.'},
+  {bars:4,regionId:'scareground',stateId:'roll',label:'Mind the missing landing',reason:'The raised fourth and displaced accents give the ride its own tune.'},
+  {bars:4,regionId:'dead-sea',stateId:'rest',label:'A tide with nowhere urgent to be',reason:'Space and offbeat replies replace the motor rhythm.'},
+  {bars:4,regionId:'heights',stateId:'glide',label:'Across the white gap',reason:'The octave summit stretches into a slower airborne phrase.'},
+  {bars:4,regionId:'de-nile',stateId:'alert',label:'Please remain where you are',reason:'A three-note question and dominant pedal signal a nearby obstacle.'},
+  {bars:4,regionId:'industrial',stateId:'encounter',label:'A brief mechanical disagreement',reason:'A compressed hook and repeated pedal score a short challenge.'},
+  {bars:2,regionId:'industrial',stateId:'recovery',label:'All parts accounted for',reason:'A two-bar descent and cadence mark the threat ending.'},
+  {bars:4,regionId:'bone-appetit',stateId:'roll',label:'Through the service hatch',reason:'The bouncing kitchen hook adds quick replies to movement.'},
+  {bars:4,regionId:'great-beyond',stateId:'glide',label:'A very long way up',reason:'Open fifths and stretched bells clear space around the melody.'},
+  {bars:4,regionId:'necropolis',stateId:'encounter',label:'You still know the steps',reason:'Lilith candidate countertheme enters with short, impatient notes.'},
+  {bars:2,regionId:'necropolis',stateId:'recovery',label:'Let the last answer land',reason:'The pulse withdraws and a falling response closes the encounter.'},
+  {bars:4,regionId:'necropolis',stateId:'reunion',label:'An old friend, a new arrangement',reason:'The same relationship melody returns as a longer bell duet.'},
+];
+
+const CUE_TOTAL_BARS = CUE_SEQUENCE.reduce((sum,cue) => sum + cue.bars,0);
+function cueAtBar(bar, loop = true) {
+  if (!Number.isFinite(bar) || bar < 0) return null;
+  if (!loop && bar >= CUE_TOTAL_BARS) return null;
+  let remaining = loop ? Math.floor(bar) % CUE_TOTAL_BARS : Math.floor(bar);
+  let startBar = 0;
+  for (const [index,cue] of CUE_SEQUENCE.entries()) {
+    if (remaining < cue.bars) return {...cue,index,startBar,localBar:remaining};
+    remaining -= cue.bars;
+    startBar += cue.bars;
+  }
+  return null;
+}
+
+
+// Module: transport.mjs
+
+
+const BUILD_ID = 'score-lab-0.3.0-20261201';
+const LAYERS = ['lead', 'answer', 'harmony', 'bass', 'pulse', 'transition'];
+const DEFAULT_SETTINGS = { bpm: 104, transpose: 0, density: 1 };
+function settingsFor(value = {}) {
+  const finite = (key, low, high) => Math.max(low, Math.min(high, Number.isFinite(Number(value[key])) ? Number(value[key]) : DEFAULT_SETTINGS[key]));
+  return { bpm: finite('bpm', 60, 160), transpose: Math.round(finite('transpose', -12, 12)), density: finite('density', 0, 1) };
+}
+function cueForBar(bar) {
+  let start = 0;
+  for (let index = 0; index < CUE_SEQUENCE.length; index++) {
+    const cue = CUE_SEQUENCE[index];
+    if (bar >= start && bar < start + cue.bars) return { ...cue, index, start, localBar: bar - start };
+    start += cue.bars;
+  }
+  return null;
+}
+const TOUR_BARS = CUE_SEQUENCE.reduce((n, cue) => n + cue.bars, 0);
+const validRegion = id => REGIONS.some(r => r.id === id);
+const validState = id => STATES.some(s => s.id === id);
+const sameScene = (a, b) => a && b && a.regionId === b.regionId && a.stateId === b.stateId;
+function bridge(from, to, settings) {
+  if (!from || sameScene(from, to)) return [];
+  return transitionEvents({ fromRegionId: from.regionId, toRegionId: to.regionId, fromStateId: from.stateId, toStateId: to.stateId })
+    .map(e => ({ ...e, midi: e.midi + settings.transpose }));
+}
+function buildCueScore(options = {}) {
+  const settings = settingsFor(options);
+  const events = [];
+  let previous = null;
+  for (let bar = 0; bar < TOUR_BARS; bar++) {
+    const cue = cueForBar(bar);
+    const notes = arrangeBar({ ...settings, ...cue, bar: cue.localBar });
+    if (cue.localBar === 0) notes.push(...bridge(previous, cue, settings));
+    events.push(...notes.map(e => ({ ...e, beat: e.beat + bar * 4, regionId: cue.regionId, stateId: cue.stateId })));
+    previous = cue;
+  }
+  return { build: BUILD_ID, ...settings, events, bars: TOUR_BARS, cues: CUE_SEQUENCE, totalSeconds: TOUR_BARS * 240 / settings.bpm };
+}
+
+// Pure bar state machine shared by audition, transcript export and synthetic checks.
+// Requests replace the pending scene atomically. There is no unplayed UI-only state.
+class ScoreTransport {
+  constructor() { this.reset(); }
+  reset() {
+    this.mode = 'manual'; this.bar = 0; this.phraseBar = 0;
+    this.scene = { regionId: REGIONS[0].id, stateId: 'rest' };
+    this.pending = null; this.settings = { ...DEFAULT_SETTINGS }; this.pendingSettings = null;
+    this.previous = null; this.running = false; this.loopTour = false; this.ended = false;
+  }
+  requestScene(patch) {
+    const next = { ...(this.pending || this.scene), ...patch };
+    if (!validRegion(next.regionId) || !validState(next.stateId)) throw new Error('Unknown region or movement state.');
+    this.pending = next;
+    return { ...next };
+  }
+  requestSettings(patch) { this.pendingSettings = settingsFor({ ...(this.pendingSettings || this.settings), ...patch }); }
+  start(mode = this.mode, restart = false) {
+    if (!['manual', 'tour'].includes(mode)) throw new Error('Unknown transport mode.');
+    if (restart || this.ended || mode !== this.mode) { this.bar = 0; this.phraseBar = 0; this.previous = null; }
+    this.mode = mode; this.running = true; this.ended = false;
+    if (mode === 'tour') this.pending = null;
+  }
+  pause() { this.running = false; }
+  restart() { this.bar = 0; this.phraseBar = 0; this.previous = null; this.ended = false; }
+  nextBar() {
+    if (!this.running) return null;
+    if (this.mode === 'tour' && this.bar >= TOUR_BARS) {
+      if (this.loopTour) { this.bar = 0; this.previous = null; }
+      else { this.running = false; this.ended = true; return null; }
+    }
+    if (this.pendingSettings) { this.settings = this.pendingSettings; this.pendingSettings = null; }
+    let cue = null;
+    if (this.mode === 'tour') { cue = cueForBar(this.bar); this.scene = { regionId: cue.regionId, stateId: cue.stateId }; this.phraseBar = cue.localBar; }
+    else if (this.pending) {
+      if (!sameScene(this.scene, this.pending)) this.phraseBar = 0;
+      this.scene = this.pending; this.pending = null;
+    }
+    const changed = this.previous && !sameScene(this.previous, this.scene);
+    const events = arrangeBar({ ...this.settings, ...this.scene, bar: this.phraseBar });
+    events.push(...bridge(this.previous, this.scene, this.settings));
+    const result = { ...this.scene, ...this.settings, bar: this.bar, phraseBar: this.phraseBar, events, cue, changed: !!changed };
+    this.previous = { ...this.scene }; this.bar++; this.phraseBar++;
+    return result;
+  }
+}
+
+function midiName(midi) {
+  const names = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+  const rounded = Math.round(midi);
+  return names[((rounded % 12) + 12) % 12] + (Math.floor(rounded / 12) - 1);
+}
+
+// Standard MIDI type 1. Voice identity is an audition suggestion, not a sample asset.
+function encodeMidi(score, layers = LAYERS) {
+  const ppq = 480, bytes = [];
+  const be16 = n => [(n >> 8) & 255, n & 255];
+  const be32 = n => [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255];
+  const ascii = text => [...text].map(c => c.charCodeAt(0));
+  const variable = n => { const out = [n & 127]; while ((n >>>= 7)) out.unshift((n & 127) | 128); return out; };
+  const track = data => [...ascii('MTrk'), ...be32(data.length), ...data];
+  const tempo = Math.round(60000000 / score.bpm);
+  const tracks = [track([0, 255, 81, 3, ...be32(tempo).slice(1), 0, 255, 88, 4, 4, 2, 24, 8, 0, 255, 47, 0])];
+  for (let channel = 0; channel < layers.length; channel++) {
+    const layer = layers[channel], raw = [], label = ascii(layer);
+    for (const event of score.events.filter(e => e.layer === layer)) {
+      const midi = Math.max(0, Math.min(127, Math.round(event.midi)));
+      raw.push({ tick: Math.round(event.beat * ppq), on: true, midi, velocity: Math.max(1, Math.round(event.velocity * 100)) });
+      raw.push({ tick: Math.round((event.beat + event.duration) * ppq), on: false, midi });
+    }
+    raw.sort((a, b) => a.tick - b.tick || Number(a.on) - Number(b.on) || a.midi - b.midi);
+    const data = [0, 255, 3, ...variable(label.length), ...label, 0, 192 + channel, [71, 10, 89, 32, 115, 14][LAYERS.indexOf(layer)] || 0];
+    let last = 0;
+    for (const e of raw) { data.push(...variable(e.tick - last), (e.on ? 144 : 128) + channel, e.midi, e.on ? e.velocity : 0); last = e.tick; }
+    data.push(0, 255, 47, 0); tracks.push(track(data));
+  }
+  bytes.push(...ascii('MThd'), ...be32(6), ...be16(1), ...be16(tracks.length), ...be16(ppq));
+  return new Uint8Array([...bytes, ...tracks.flat()]);
+}
+
+
+// Module: synth.mjs
+// Original score-lab audition voices. No dependency on the game audio runtime.
+const VOICES = Object.freeze(['reed', 'bell', 'pluck', 'pad', 'bass', 'kick', 'tick']);
+const TAU = Math.PI * 2;
+const VOICE_SETTINGS = {
+  reed: { attack: 0.014, release: 0.11, level: 0.15 },
+  bell: { attack: 0.003, release: 0.2, level: 0.17 },
+  pluck: { attack: 0.003, release: 0.13, level: 0.16 },
+  pad: { attack: 0.1, release: 0.28, level: 0.075 },
+  bass: { attack: 0.009, release: 0.1, level: 0.17 },
+  kick: { attack: 0.002, release: 0.08, level: 0.15 },
+  tick: { attack: 0.002, release: 0.035, level: 0.07 },
+};
+const bounded = (n, lo, hi, fallback) => Number.isFinite(Number(n)) ? Math.min(hi, Math.max(lo, Number(n))) : fallback;
+const layerLevel = layer => layer === 'harmony' ? 0.7 : layer === 'answer' ? 0.8 : 1;
+
+function cleanEvent(event) {
+  return {
+    ...event,
+    beat: bounded(event.beat, 0, 100000, 0),
+    duration: bounded(event.duration, 0.025, 32, 0.5),
+    midi: bounded(event.midi, 12, 108, 60),
+    velocity: bounded(event.velocity, 0, 1, 0.7),
+    voice: VOICES.includes(event.voice) ? event.voice : 'bell',
+  };
+}
+
+// The exact generator is shared by live playback and exported PCM.
+function voiceSamples(voice, midi, duration, sampleRate = 22050) {
+  const id = VOICES.includes(voice) ? voice : 'bell';
+  const settings = VOICE_SETTINGS[id];
+  const hold = bounded(duration, 0.01, 20, 0.3);
+  const rate = bounded(sampleRate, 8000, 96000, 22050);
+  const frequency = 440 * 2 ** ((bounded(midi, 12, 108, 60) - 69) / 12);
+  const total = hold + settings.release;
+  const out = new Float32Array(Math.ceil(total * rate));
+  let noise = (Math.round(midi * 4099) ^ 0x51ca37) >>> 0;
+  let lastNoise = 0;
+  const harmonic = (multiple, t, offset = 0) => frequency * multiple < rate * 0.45 ? Math.sin(TAU * frequency * multiple * t + offset) : 0;
+  for (let i = 0; i < out.length; i++) {
+    const t = i / rate;
+    const phase = TAU * frequency * t;
+    const attack = Math.min(1, t / settings.attack);
+    const release = t <= hold ? 1 : Math.max(0, 1 - (t - hold) / settings.release) ** 2;
+    let wave;
+    switch (id) {
+      case 'reed':
+        wave = (Math.sin(phase + 0.012 * Math.sin(TAU * 4.3 * t)) + harmonic(3, t) * 0.22 + harmonic(5, t) * 0.07) / 1.29;
+        break;
+      case 'bell':
+        wave = (harmonic(1, t) + harmonic(2, t) * 0.32 * Math.exp(-6 * t) + harmonic(4, t) * 0.12 * Math.exp(-12 * t)) * Math.exp(-2.5 * t) / 1.44;
+        break;
+      case 'pluck':
+        wave = (harmonic(1, t) + harmonic(2, t) * 0.24 + harmonic(3, t) * 0.12) * Math.exp(-4.8 * t) / 1.36;
+        break;
+      case 'pad':
+        wave = (harmonic(1, t) + harmonic(2, t) * 0.18 + harmonic(3, t) * 0.05) / 1.23;
+        break;
+      case 'bass':
+        wave = (harmonic(1, t) - harmonic(3, t) * 0.11 + harmonic(5, t) * 0.04) / 1.15;
+        break;
+      case 'kick': {
+        const kickPhase = TAU * (42 * t + 98 * (1 - Math.exp(-26 * t)) / 26);
+        wave = Math.sin(kickPhase) * Math.exp(-15 * t);
+        break;
+      }
+      case 'tick': {
+        noise ^= noise << 13; noise ^= noise >>> 17; noise ^= noise << 5;
+        const nextNoise = (noise >>> 0) / 2147483648 - 1;
+        wave = (nextNoise - lastNoise) * 0.35 * Math.exp(-55 * t) + Math.sin(TAU * 1600 * t) * 0.2 * Math.exp(-70 * t);
+        lastNoise = nextNoise;
+        break;
+      }
+    }
+    out[i] = wave * attack * release * settings.level;
+  }
+  return out;
+}
+
+class Synth {
+  constructor({ onStatus = () => {} } = {}) {
+    this.context = null;
+    this.master = null;
+    this.volume = 0.65;
+    this.active = new Set();
+    this.onStatus = onStatus;
+    this.error = '';
+  }
+
+  get state() { return this.context?.state ?? (globalThis.AudioContext || globalThis.webkitAudioContext ? 'locked' : 'unavailable'); }
+  get now() { return this.context?.currentTime ?? 0; }
+
+  async unlock() {
+    try {
+      if (!this.context || this.context.state === 'closed') {
+        const AudioContextType = globalThis.AudioContext || globalThis.webkitAudioContext;
+        if (!AudioContextType) { this.error = 'Web Audio is unavailable in this browser.'; this.onStatus(this.state); return false; }
+        this.context = new AudioContextType({ latencyHint: 'interactive' });
+        this.master = this.context.createGain();
+        this.master.gain.value = this.volume;
+        this.master.connect(this.context.destination);
+        this.context.onstatechange = () => this.onStatus(this.state);
+      }
+      if (this.context.state !== 'running') await this.context.resume();
+      this.error = this.context.state === 'running' ? '' : 'Audio remains suspended. Press Play to try again.';
+      this.onStatus(this.state);
+      return this.context.state === 'running';
+    } catch (error) {
+      this.error = `Audio could not start: ${error.message}`;
+      this.onStatus(this.state);
+      return false;
+    }
+  }
+
+  setVolume(value) {
+    this.volume = bounded(value, 0, 1, 0.65);
+    if (this.master && this.context.state !== 'closed') {
+      const at = this.now;
+      this.master.gain.cancelScheduledValues(at);
+      this.master.gain.setTargetAtTime(this.volume, at, 0.012);
+    }
+  }
+
+  schedule(events, startSeconds, secondsPerBeat, { layers } = {}) {
+    if (this.state !== 'running') return 0;
+    const allowed = layers ? new Set(layers) : null;
+    const spb = bounded(secondsPerBeat, 0.2, 2, 60 / 104);
+    let count = 0;
+    for (const source of events) {
+      if (allowed && !allowed.has(source.layer)) continue;
+      const event = cleanEvent(source);
+      if (!event.velocity || this.active.size >= 256) continue;
+      const at = Math.max(this.now, Number(startSeconds) + event.beat * spb);
+      if (!Number.isFinite(at)) continue;
+      const samples = voiceSamples(event.voice, event.midi, event.duration * spb, this.context.sampleRate);
+      const buffer = this.context.createBuffer(1, samples.length, this.context.sampleRate);
+      buffer.copyToChannel(samples, 0);
+      const player = this.context.createBufferSource();
+      const gain = this.context.createGain();
+      player.buffer = buffer;
+      gain.gain.value = event.velocity * layerLevel(event.layer);
+      player.connect(gain); gain.connect(this.master);
+      const record = { player, gain, stopped: false };
+      this.active.add(record);
+      player.onended = () => { player.disconnect(); gain.disconnect(); this.active.delete(record); };
+      player.start(at);
+      count++;
+    }
+    return count;
+  }
+
+  audition(midi, voice = 'bell', durationSeconds = 0.35) {
+    return this.schedule([{ beat: 0, duration: durationSeconds, midi, voice, velocity: 0.8, layer: 'lead' }], this.now + 0.005, 1);
+  }
+
+  stop() {
+    if (!this.context || this.context.state === 'closed') { this.active.clear(); return; }
+    const at = this.now;
+    for (const record of this.active) {
+      if (record.stopped) continue;
+      record.stopped = true;
+      record.gain.gain.cancelScheduledValues(at);
+      record.gain.gain.setValueAtTime(record.gain.gain.value, at);
+      record.gain.gain.linearRampToValueAtTime(0, at + 0.012);
+      try { record.player.stop(at + 0.015); } catch { /* A naturally ended note has already disconnected. */ }
+    }
+    this.active.clear();
+  }
+
+  async dispose() {
+    this.stop();
+    if (this.context && this.context.state !== 'closed') await this.context.close();
+    this.master?.disconnect();
+    this.onStatus(this.state);
+  }
+}
+
+function renderWav(events, { bpm = 104, sampleRate = 22050, tailSeconds = 0.6, maxSeconds = 180, volume = 0.65, layers } = {}) {
+  if (!Array.isArray(events) || events.length > 100000) throw new Error('Expected a finite score containing at most 100000 events.');
+  const rate = Math.round(bounded(sampleRate, 8000, 48000, 22050));
+  const spb = 60 / bounded(bpm, 40, 240, 104);
+  const tail = bounded(tailSeconds, 0.3, 3, 0.6);
+  const limit = bounded(maxSeconds, 1, 600, 180);
+  const allowed = layers ? new Set(layers) : null;
+  const notes = events.filter(event => !allowed || allowed.has(event.layer)).map(cleanEvent);
+  let duration = tail;
+  for (const event of notes) duration = Math.max(duration, (event.beat + event.duration) * spb + tail);
+  if (duration > limit) throw new Error(`The ${duration.toFixed(1)} second score exceeds the ${limit} second render limit.`);
+  const pcm = new Float32Array(Math.ceil(duration * rate));
+  for (const event of notes) {
+    const samples = voiceSamples(event.voice, event.midi, event.duration * spb, rate);
+    const start = Math.round(event.beat * spb * rate);
+    const amplitude = event.velocity * layerLevel(event.layer) * bounded(volume, 0, 1, 0.65);
+    for (let i = 0; i < samples.length && start + i < pcm.length; i++) pcm[start + i] += samples[i] * amplitude;
+  }
+  const bytes = new Uint8Array(44 + pcm.length * 2);
+  const view = new DataView(bytes.buffer);
+  const tag = (at, value) => { for (let i = 0; i < value.length; i++) bytes[at + i] = value.charCodeAt(i); };
+  tag(0, 'RIFF'); view.setUint32(4, bytes.length - 8, true); tag(8, 'WAVE'); tag(12, 'fmt ');
+  view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+  view.setUint32(24, rate, true); view.setUint32(28, rate * 2, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+  tag(36, 'data'); view.setUint32(40, pcm.length * 2, true);
+  for (let i = 0; i < pcm.length; i++) {
+    const value = Math.max(-1, Math.min(1, pcm[i]));
+    view.setInt16(44 + i * 2, Math.round(value * (value < 0 ? 32768 : 32767)), true);
+  }
+  return bytes;
+}
+
+
+// Module: app.mjs
+
+
+
+
+const byId = id => document.getElementById(id);
+const instrument = new Synth();
+const transport = new ScoreTransport();
+let selectedRegion = REGIONS[0].id, selectedState = 'rest';
+let enabledLayers = new Set(LAYERS);
+let ticker = null, nextTime = 0, audible = null, scheduled = [], unlockToken = 0, renderBusy = false;
+let lastUIBar = -1, lastUIBeat = -1;
+const beatLamps = [...document.querySelectorAll('.beats span')];
+const svgNS = 'http://www.w3.org/2000/svg';
+const writeStatus = message => { byId('status').textContent = message; };
+const settingsNow = () => transport.pendingSettings || transport.settings;
+const regionButtons = new Map(), stateButtons = new Map(), cueButtons = [], padButtons = [];
+
+function makeButton(text, fn) {
+  const button = document.createElement('button');
+  button.type = 'button'; button.textContent = text; button.addEventListener('click', fn); return button;
+}
+function addText(parent, tag, value) { const node = document.createElement(tag); node.textContent = value; parent.append(node); return node; }
+function setPending() {
+  const prefix = transport.running ? 'Next bar' : 'Ready to play';
+  const s = settingsNow();
+  byId('pending').textContent = `${prefix}: ${getRegion(selectedRegion).name} / ${getState(selectedState).name} / ${s.bpm} BPM. ${transport.mode === 'tour' && transport.running ? 'A manual choice leaves the tour at the next bar.' : 'Latest choice replaces any queued change.'}`;
+}
+function selectScene(patch) {
+  if (patch.regionId) selectedRegion = patch.regionId;
+  if (patch.stateId) selectedState = patch.stateId;
+  transport.requestScene({ regionId: selectedRegion, stateId: selectedState });
+  if (transport.running && transport.mode === 'tour') transport.mode = 'manual';
+  renderSelection(); setPending();
+}
+function renderSelection() {
+  const r = getRegion(selectedRegion), state = getState(selectedState), m = MOTIFS[r.motifId], s = settingsNow();
+  document.documentElement.style.setProperty('--accent', r.color);
+  for (const [id, button] of regionButtons) button.setAttribute('aria-pressed', String(id === selectedRegion));
+  for (const [id, button] of stateButtons) button.setAttribute('aria-pressed', String(id === selectedState));
+  byId('region-subtitle').textContent = r.subtitle.toUpperCase();
+  byId('region-title').textContent = r.name;
+  byId('character').textContent = r.character;
+  byId('motif-name').textContent = m.name;
+  byId('motif-tagline').textContent = m.tagline;
+  byId('signature').textContent = m.signature;
+  byId('story').textContent = m.story;
+  byId('key-label').textContent = `${midiName(r.root + s.transpose)} / ${r.instruments.lead}`;
+  byId('state-description').textContent = state.description;
+  byId('mapping').textContent = `${state.gesture} -> ${state.strategy}.`;
+  byId('note-transcript').textContent = m.notes.map(n => `${midiName(degreeToMidi(r.root + s.transpose, r.mode, n.degree, n.octave || 0))} (${n.duration}b)`).join('  ');
+  byId('roll-title').textContent = `${r.name}: ${m.name}, original four-bar motif reference`;
+  byId('roll-desc').textContent = `${m.signature}. ${m.tagline} The line indicates phrase position; current-state transformations are described below. Read the original note transcript immediately below.`;
+  drawMotif(r, m, s);
+  for (let i = 0; i < padButtons.length; i++) {
+    padButtons[i].replaceChildren();
+    addText(padButtons[i], 'span', midiName(degreeToMidi(r.root + s.transpose, r.mode, i)));
+    addText(padButtons[i], 'small', ['A','S','D','F','G','H','J','K'][i]);
+    padButtons[i].setAttribute('aria-label', `Play ${midiName(degreeToMidi(r.root + s.transpose, r.mode, i))}, ${r.instruments.lead}`);
+  }
+}
+function svgElement(name, attrs) { const node = document.createElementNS(svgNS, name); for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value); return node; }
+function drawMotif(r, m, s) {
+  const grid = byId('roll-grid'), notes = byId('roll-notes'); grid.replaceChildren(); notes.replaceChildren();
+  for (let beat = 0; beat <= 16; beat++) grid.append(svgElement('line', { x1: 12 + beat * 48.5, x2: 12 + beat * 48.5, y1: 12, y2: 164, stroke: beat % 4 === 0 ? '#637477' : '#2c3c40', 'stroke-width': 1 }));
+  const pitches = m.notes.map(n => degreeToMidi(r.root + s.transpose, r.mode, n.degree, n.octave || 0));
+  const low = Math.min(...pitches) - 2, high = Math.max(...pitches) + 2;
+  for (const [index, n] of m.notes.entries()) {
+    const rect = svgElement('rect', { x: 12 + n.beat * 48.5, y: 148 - ((pitches[index] - low) / (high - low)) * 124, width: Math.max(5, n.duration * 48.5 - 3), height: 8, rx: 3, fill: r.color });
+    const title = svgElement('title', {}); title.textContent = `${midiName(pitches[index])}, beat ${n.beat + 1}, duration ${n.duration}`; rect.append(title); notes.append(rect);
+  }
+}
+function updateSettings(key, value) {
+  transport.requestSettings({ [key]: value });
+  const settings = settingsNow();
+  byId('tempo-value').textContent = `${settings.bpm} BPM`;
+  byId('transpose-value').textContent = `${settings.transpose > 0 ? '+' : ''}${settings.transpose} semitones`;
+  byId('density-value').textContent = settings.density < .26 ? 'Bare' : settings.density < .56 ? 'Open' : 'Full';
+  byId('tour-length').textContent = `${TOUR_BARS} bars / ${(TOUR_BARS * 240 / settings.bpm).toFixed(0)} seconds at ${settings.bpm} BPM / ${CUE_SEQUENCE.length} cues`;
+  renderSelection(); setPending();
+}
+function updateLayerUI() { for (const layer of LAYERS) byId(`layer-${layer}`).checked = enabledLayers.has(layer); }
+function stopPlayback(message = 'Stopped and rewound. Your selection and arrangement are retained.') {
+  unlockToken++; clearInterval(ticker); ticker = null; transport.pause(); transport.restart(); instrument.stop();
+  audible = null; scheduled = []; lastUIBar = -1; lastUIBeat = -1;
+  byId('bar-number').textContent = '01'; byId('playhead').setAttribute('visibility', 'hidden');
+  beatLamps.forEach(lamp => lamp.classList.remove('on')); cueButtons.forEach(button => button.removeAttribute('aria-current'));
+  byId('cue-position').textContent = 'Ready at cue 1'; writeStatus(message); setPending();
+}
+async function startPlayback(mode, startBar = 0) {
+  if (renderBusy) return;
+  stopPlayback('Starting sound...');
+  const token = unlockToken;
+  if (!await instrument.unlock()) { if (token === unlockToken) writeStatus('Sound could not start. Use a browser with Web Audio, then press Play again. The cue book and exports remain available.'); return; }
+  if (token !== unlockToken) return;
+  if (document.hidden) { instrument.stop(); return; }
+  transport.start(mode, true); transport.bar = startBar;
+  if (mode === 'manual') transport.requestScene({ regionId: selectedRegion, stateId: selectedState });
+  nextTime = instrument.now + .09; ticker = setInterval(pump, 25); pump();
+  writeStatus(mode === 'tour' ? 'Cue tour starting. Each scene change lands on a bar.' : 'Selection starting. Movement changes land on the next bar.');
+}
+function activate(item) {
+  audible = item;
+  const row = item.row;
+  if (!transport.pending) { selectedRegion = row.regionId; selectedState = row.stateId; renderSelection(); }
+  byId('bar-number').textContent = String(row.bar + 1).padStart(2, '0');
+  if (row.cue) {
+    cueButtons.forEach((button, i) => i === row.cue.index ? button.setAttribute('aria-current', 'true') : button.removeAttribute('aria-current'));
+    byId('cue-position').textContent = `Cue ${row.cue.index + 1} / ${CUE_SEQUENCE.length}: ${row.cue.label}`;
+    byId('cue-reason').textContent = row.cue.reason;
+  } else { cueButtons.forEach(button => button.removeAttribute('aria-current')); byId('cue-position').textContent = 'Manual arrangement'; }
+  if (lastUIBar < 0 || row.changed || row.cue?.localBar === 0) writeStatus(`Playing ${getRegion(row.regionId).name} / ${getState(row.stateId).name}. ${row.bpm} BPM.${row.changed ? ' Linking figure on the downbeat.' : ''}`);
+  lastUIBar = row.bar;
+  if (!transport.pending && !transport.pendingSettings) byId('pending').textContent = `Playing bar ${row.bar + 1}. Region, movement, tempo and part changes enter on the next bar.`;
+}
+function pump() {
+  if (!transport.running && scheduled.length === 0 && audible && instrument.now >= audible.end) { stopPlayback('Cue tour finished. Press Play cue tour to repeat the same sequence.'); return; }
+  if (instrument.state !== 'running') { stopPlayback('Audio was suspended. Press Play to restart safely.'); return; }
+  const now = instrument.now;
+  if (transport.running && nextTime < now - .25) { stopPlayback('Playback stopped after a timing interruption. Press Play to restart without skipped cues.'); return; }
+  if (transport.running && nextTime <= now + .10) {
+    const row = transport.nextBar();
+    if (row) {
+      const secondsPerBeat = 60 / row.bpm;
+      const end = nextTime + 4 * secondsPerBeat;
+      instrument.schedule(row.events, nextTime, secondsPerBeat, { layers: [...enabledLayers] });
+      scheduled.push({ row, start: nextTime, end }); nextTime = end;
+    }
+  }
+  while (scheduled.length && scheduled[0].start <= now) activate(scheduled.shift());
+  if (audible) {
+    const beat = Math.max(0, Math.min(3.999, (now - audible.start) * audible.row.bpm / 60));
+    const integer = Math.floor(beat);
+    if (integer !== lastUIBeat) { beatLamps.forEach((lamp, i) => lamp.classList.toggle('on', i === integer)); lastUIBeat = integer; }
+    if (!byId('motion').checked) {
+      const x = 12 + ((audible.row.phraseBar % 4) * 4 + beat) * 48.5;
+      byId('playhead').setAttribute('x1', x); byId('playhead').setAttribute('x2', x); byId('playhead').setAttribute('visibility', 'visible');
+    }
+  }
+}
+async function playPad(degree) {
+  if (renderBusy) return;
+  const token = unlockToken, r = getRegion(selectedRegion), settings = settingsNow();
+  if (!await instrument.unlock()) { writeStatus('Sound is unavailable. Note pads need Web Audio and a direct click or key press.'); return; }
+  if (token !== unlockToken || document.hidden) return;
+  const midi = degreeToMidi(r.root + settings.transpose, r.mode, degree);
+  instrument.audition(midi, r.instruments.lead, .45);
+  byId('pad-caption').textContent = `${midiName(midi)} / ${r.instruments.lead} / scale degree ${degree + 1}.`;
+}
+function download(data, type, filename) {
+  const url = URL.createObjectURL(new Blob([data], { type }));
+  const link = document.createElement('a'); link.href = url; link.download = filename; document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+async function exportScore(format) {
+  if (renderBusy) return;
+  const settings = { ...settingsNow() }, score = buildCueScore(settings), layers = [...enabledLayers];
+  if (format !== 'json' && layers.length === 0) { writeStatus('Select at least one part before exporting audio or MIDI.'); return; }
+  const filename = `bon3dr-atlas-${settings.bpm}bpm`;
+  if (format === 'json') { download(JSON.stringify({ ...score, regions: REGIONS, motifs: MOTIFS, states: STATES, selectedLayers: layers }, null, 2), 'application/json', filename + '.json'); writeStatus('Score JSON exported with reusable motifs, states, cues and note events.'); }
+  if (format === 'midi') { download(encodeMidi(score, layers), 'audio/midi', filename + '.mid'); writeStatus('MIDI exported with separate part tracks. Instrument sounds depend on the receiving player.'); }
+  if (format === 'wav') {
+    stopPlayback('Rendering the cue tour to WAV. Playback is stopped during export.'); renderBusy = true;
+    byId('export-wav').disabled = true; byId('play-tour').disabled = true; byId('play-manual').disabled = true;
+    await new Promise(resolve => setTimeout(resolve, 30));
+    try {
+      const wav = renderWav(score.events.filter(e => layers.includes(e.layer)), { bpm: score.bpm, sampleRate: 22050, maxSeconds: 240 });
+      download(wav, 'audio/wav', filename + '.wav'); writeStatus('WAV exported. This is a synthetic mono audition render of the selected parts.');
+    } catch (error) { writeStatus('WAV export failed: ' + error.message); }
+    finally { renderBusy = false; byId('export-wav').disabled = false; byId('play-tour').disabled = false; byId('play-manual').disabled = false; }
+  }
+}
+
+for (const [index, r] of REGIONS.entries()) {
+  const button = makeButton('', () => selectScene({ regionId: r.id }));
+  addText(button, 'b', String(index + 1).padStart(2, '0')); addText(button, 'strong', r.name); addText(button, 'small', r.subtitle);
+  regionButtons.set(r.id, button); byId('regions').append(button);
+}
+for (const [index, state] of STATES.entries()) {
+  const button = makeButton('', () => selectScene({ stateId: state.id }));
+  addText(button, 'small', `${index + 1} / ${state.strategy}`); addText(button, 'span', state.name);
+  stateButtons.set(state.id, button); byId('states').append(button);
+}
+let cueStart = 0;
+for (const [index, cue] of CUE_SEQUENCE.entries()) {
+  const start = cueStart; cueStart += cue.bars;
+  const button = makeButton('', () => startPlayback('tour', start));
+  addText(button, 'span', `${String(index + 1).padStart(2, '0')} / BARS ${start + 1}-${cueStart}`);
+  addText(button, 'strong', cue.label); addText(button, 'small', getState(cue.stateId).name);
+  button.setAttribute('aria-label', `Start cue ${index + 1}: ${cue.label}, ${cue.bars} bars`);
+  cueButtons.push(button); byId('cues').append(button);
+}
+for (const layer of LAYERS) {
+  const label = document.createElement('label'); label.className = 'check';
+  const input = document.createElement('input'); input.type = 'checkbox'; input.id = `layer-${layer}`; input.checked = true;
+  input.addEventListener('change', () => { input.checked ? enabledLayers.add(layer) : enabledLayers.delete(layer); byId('pending').textContent = enabledLayers.size ? 'Part selection applies to the next bar.' : 'All parts are off. Re-enable a part to hear the score.'; });
+  label.append(input); addText(label, 'span', layer.charAt(0).toUpperCase() + layer.slice(1)); byId('layers').append(label);
+}
+for (let degree = 0; degree < 8; degree++) { const button = makeButton('', () => playPad(degree)); padButtons.push(button); byId('note-pads').append(button); }
+byId('play-tour').addEventListener('click', () => { if (!renderBusy) startPlayback('tour'); });
+byId('play-manual').addEventListener('click', () => { if (!renderBusy) startPlayback('manual'); });
+byId('stop').addEventListener('click', () => stopPlayback());
+byId('tempo').addEventListener('input', e => updateSettings('bpm', Number(e.target.value)));
+byId('transpose').addEventListener('input', e => updateSettings('transpose', Number(e.target.value)));
+byId('density').addEventListener('input', e => updateSettings('density', Number(e.target.value) / 100));
+byId('volume').addEventListener('input', e => { instrument.setVolume(Number(e.target.value) / 100); byId('volume-value').textContent = `${e.target.value}%`; });
+byId('loop-tour').addEventListener('change', e => { transport.loopTour = e.target.checked; });
+byId('motif-only').addEventListener('click', () => { enabledLayers = new Set(['lead']); updateLayerUI(); byId('pending').textContent = 'Next bar: lead melody alone. Turn on Answer to hear the counterline.'; });
+byId('all-parts').addEventListener('click', () => { enabledLayers = new Set(LAYERS); updateLayerUI(); byId('pending').textContent = 'Next bar: all six parts enabled.'; });
+byId('reset').addEventListener('click', () => {
+  transport.requestSettings(DEFAULT_SETTINGS); byId('tempo').value = 104; byId('transpose').value = 0; byId('density').value = 100;
+  enabledLayers = new Set(LAYERS); updateLayerUI(); updateSettings('bpm', 104);
+});
+byId('motion').checked = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+byId('motion').addEventListener('change', e => { document.body.classList.toggle('reduced', e.target.checked); if (e.target.checked) byId('playhead').setAttribute('visibility', 'hidden'); });
+for (const format of ['json', 'midi', 'wav']) byId(`export-${format}`).addEventListener('click', () => exportScore(format));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { stopPlayback(); return; }
+  if (!byId('shortcuts').checked || e.repeat || e.ctrlKey || e.altKey || e.metaKey || renderBusy) return;
+  if (e.target.closest?.('input,select,textarea,button,a,summary,[contenteditable="true"]')) return;
+  if (e.key === ' ') { e.preventDefault(); transport.running || ticker ? stopPlayback() : startPlayback('manual'); }
+  else if (e.key.toLowerCase() === 'r') { e.preventDefault(); startPlayback('tour'); }
+  else if (/^[1-8]$/.test(e.key)) { e.preventDefault(); selectScene({ stateId: STATES[Number(e.key) - 1].id }); }
+  else { const index = ['a','s','d','f','g','h','j','k'].indexOf(e.key.toLowerCase()); if (index >= 0) { e.preventDefault(); playPad(index); } }
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopPlayback('Hidden tab: stopped and rewound. Press Play when you return.'); });
+window.addEventListener('pagehide', () => stopPlayback());
+instrument.setVolume(.5);
+byId('build-identity').textContent = BUILD_ID;
+updateSettings('bpm', DEFAULT_SETTINGS.bpm);
+
+
+})();
+</script>
+</body></html>

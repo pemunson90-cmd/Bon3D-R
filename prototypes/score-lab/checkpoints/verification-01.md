@@ -1,0 +1,12 @@
+# Verification milestone: synthetic interaction boundary
+
+- Scope: prototypes/score-lab only. This worker wrote verify.mjs, evidence/verification.json and this checkpoint. The root integrated all fixes.
+- User authorization: build and key interactions synthetically, local tools only. No browser permission bypass, network access, game test suite, runtime edit or Git metadata write.
+- Current evidence: the final bounded verification script passed all 12 question groups against the 68,424-byte packed score-lab.html, SHA256 5c3977fc20711a5380caa62027919123783aa5037325aa674256b7ce9b5739b9.
+- Data and transport: ten regions, eleven distinct motifs, eight treatments, 960 region/state/transposition phrase samples with finite note events, 56-bar/15-cue live transport transcript exactly equal to offline export. Latest queued state/settings replace earlier choices and apply at the emitted bar boundary; termination, repeat and restart covered.
+- File interchange: standard MIDI chunks decoded with matched note-on/off counts and stem filtering. PCM excerpt repeats exactly, contains signal and has zero clipped samples. Full-tour PCM measurement is root's separate render receipt.
+- Actual packed handlers: executed in a Node VM with synthetic DOM, clock and AudioContext. Covered no implicit audio start, manual start/stop, bar-queued region/state/tempo changes, melody isolation, restore parts, note pads, shortcut opt-in and native-control protection, Escape, hidden-tab rewind, cue jump, finish, repeat, reset, JSON/MIDI/WAV downloads, empty-stem rejection and render exclusivity.
+- Defects found and fixed by root: obsolete delayed Play completion could silence a newer successful Play; cue and pad controls could restart playback during the asynchronous WAV rendering yield. Both fixes are exercised by the final script.
+- Limits: this is synthetic execution of the packed script, not browser rendering or listening. No layout, screen-reader, Fold7, controller, subjective composition, real AudioContext timing or owner acceptance claim.
+- Next action: root completes current-state docs, exact named staging inventory and delivery links. No further verification is needed unless source changes or a new unresolved question arises.
+- Reproduction: run C:/Program Files/nodejs/node.exe prototypes/score-lab/build.mjs, then C:/Program Files/nodejs/node.exe prototypes/score-lab/verify.mjs from this checkout. No packages or network required.

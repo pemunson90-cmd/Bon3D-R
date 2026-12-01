@@ -1,0 +1,22 @@
+[
+  {
+    "file": "atlas-score.json",
+    "bytes": 253921,
+    "sha256": "7814196abbe1caa1b428277fa8d9f7fbc6e55a6287a46a13bf3db802138d94ca"
+  },
+  {
+    "file": "motif-library.json",
+    "bytes": 42903,
+    "sha256": "01987ae4e47972998e0d896f82de13156dbb038f3792f37b675daa4da0c907ba"
+  },
+  {
+    "file": "atlas-tour.mid",
+    "bytes": 10885,
+    "sha256": "af1d333df8df7bc6e1d2a031f7f78a0606681c8f129d0d5c91ee519246bb668d"
+  },
+  {
+    "file": "cue-sheet.csv",
+    "bytes": 2083,
+    "sha256": "d5a059fa7372e0917df653f19a1ee0136130a38f1003e0e4be81ef2376be13a6"
+  }
+]
