@@ -10,7 +10,7 @@ import { moonTexture } from './textures';
 import { buildProp, textBoard, PropCtx, Glow, Spinner, Emitter, C } from './props';
 import { buildSkirts, dressWorld, scatterFoliage, hangVines, moodLights } from './scenery';
 import { Effects, Glows, Shadows } from './effects';
-import { PlayerView, FrancisView, BatView, LilithView, EnemyView, Mats, npcModel, cartModel, villainModel, vulnerableStars, bossTop } from './characters';
+import { PlayerView, FrancisView, BatView, LilithView, EnemyView, Mats, Speech, npcModel, cartModel, villainModel, vulnerableStars, bossTop } from './characters';
 import { Game, SimEvent } from '../sim/game';
 import { surfaceBelow } from '../sim/colliders';
 import { railPos } from '../sim/rail';
@@ -61,7 +61,7 @@ export class WorldView {
   private fragMesh!: THREE.InstancedMesh; private fragIdx: number[] = [];
   private items: { i: number; obj: THREE.Object3D; glow?: { on: number; x: number; y: number; z: number } }[] = [];
   private enemies: EnemyView[] = [];
-  private npcs: { obj: THREE.Group; baseY: number; yaw: number; x: number; z: number; kind: string }[] = [];
+  private npcs: { obj: THREE.Group; baseY: number; yaw: number; x: number; z: number; kind: string; name: string }[] = [];
   private crushers: { id: string; obj: THREE.Object3D; axis: string; x: number; z: number }[] = [];
   private waves: THREE.Group[] = []; private sparkDecals: THREE.Mesh[] = []; private kisses: THREE.Mesh[] = [];
   private target!: THREE.Mesh; private chargeArrow!: THREE.Mesh; private sweepArc!: THREE.Mesh;
@@ -208,7 +208,7 @@ export class WorldView {
       const obj = npcModel(n.kind, this.mats);
       const baseY = n.pos.y + (n.kind === 'vampire' ? 0.12 : 0);
       obj.position.set(n.pos.x, baseY, n.pos.z); obj.rotation.y = n.yaw; S.add(obj);
-      this.npcs.push({ obj, baseY, yaw: n.yaw, x: n.pos.x, z: n.pos.z, kind: n.kind });
+      this.npcs.push({ obj, baseY, yaw: n.yaw, x: n.pos.x, z: n.pos.z, kind: n.kind, name: n.name });
     }
     for (const h of L.hazards) {
       if (h.kind !== 'crusher') continue;
@@ -494,7 +494,12 @@ export class WorldView {
 
     // enemies and townsfolk
     game.enemies.forEach((en, i) => this.enemies[i].update(en, game.enemyActive(en), time));
+    // who is talking, and is their mouth open this instant (PDD §7.3: simple facial movement)
+    const dlg = game.mode === 'dialogue' ? game.dialogue : null;
+    const line = dlg ? dlg.lines[dlg.i] : null;
+    const speech: Speech | null = line ? { who: line.who, open: dlg!.shown < line.text.length && Math.floor(dlg!.shown / 3) % 2 === 0 } : null;
     for (const n of this.npcs) {
+      (n.obj.userData.talk as ((open: boolean) => void) | undefined)?.(!!speech && speech.who === n.name && speech.open);
       const dx = p.pos.x - n.x, dz = p.pos.z - n.z;
       const near = dx * dx + dz * dz < 49;
       const want = near ? Math.atan2(dx, dz) : n.yaw;
@@ -504,9 +509,9 @@ export class WorldView {
     }
 
     // characters
-    this.player.update(game, dt, alpha, time);
+    this.player.update(game, dt, alpha, time, speech);
     const B = game.bosses;
-    this.francis.update(B.francis, dt, time); this.bat.update(B.bat, dt, time); this.lilith.update(B.lilith, dt, time);
+    this.francis.update(B.francis, dt, time, speech); this.bat.update(B.bat, dt, time, speech); this.lilith.update(B.lilith, dt, time, speech);
     const ab = game.activeBoss();
     this.stars.visible = !!ab && ab.vulnerable;
     if (ab && ab.vulnerable) { this.stars.position.set(ab.pos.x, ab.pos.y + bossTop(ab), ab.pos.z); this.stars.rotation.y = time * 5; }
