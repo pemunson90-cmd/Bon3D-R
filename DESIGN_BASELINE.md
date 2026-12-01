@@ -88,6 +88,13 @@ drawn as Nosferatu: bald dome, tall ears, two front fangs, high collar, and visi
 
 Music and effects are synthesised in the browser; each speaker has their own dialogue blip.
 
+## Performance candidate, 2026-12-01
+
+Tessellated surface vertices share storage within each face; particle records are recycled within
+the existing instance capacities. Triangle layout, baked lighting, animation, renderer settings
+and game content are unchanged. Measured evidence and verification limits are in
+[`docs/PERFORMANCE_LANE.md`](docs/PERFORMANCE_LANE.md).
+
 ## Continuity
 
 Predecessor lore is written only as scenes need it and recorded in

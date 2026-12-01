@@ -1,0 +1,19 @@
+{
+  "geometry": {
+    "meshes": 84,
+    "triangleVertices": 142338,
+    "storedVertices": 142338,
+    "bytes": 6262872,
+    "buildMs": 780.016,
+    "bakes": 45394,
+    "expandedAttributeHash": "8f3a002a4a6b6d27f141441d0c97924d3449e4fa76c5b963806fc3c3618c42cc"
+  },
+  "particles": {
+    "frames": 360,
+    "spawned": 2267,
+    "peakActive": 445,
+    "particleObjects": 2267,
+    "cpuMs": 54.92610000000013,
+    "renderedInstanceHash": "0431bf083989c448c3480e44c87525857d1a435c4e59a5e2a5d83f2fe9099b47"
+  }
+}

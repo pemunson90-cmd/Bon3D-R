@@ -1,5 +1,11 @@
 # Bon3D/R
 
+This branch contains an independent v0.2B performance candidate. Its standalone artifact is locally
+built, with geometry storage and particle allocation checks recorded in
+[`docs/PERFORMANCE_LANE.md`](docs/PERFORMANCE_LANE.md). Browser access was denied in this lane;
+the candidate is not integrated, owner accepted or deployed. The public slice described below is
+unchanged by this work.
+
 The third game in a beloved series nobody has played. A late-1990s-style 3D platform adventure about a
 dismembered skeleton rolling around as a ribcage, getting his bones (and his friends) back, with a sword
 stuck hilt-first in his pelvis.

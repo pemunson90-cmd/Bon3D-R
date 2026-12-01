@@ -28,7 +28,7 @@ function cellPlane(i: number): THREE.BufferGeometry {
 }
 
 class Layer {
-  mesh: THREE.InstancedMesh; items: P[] = []; additive: boolean;
+  mesh: THREE.InstancedMesh; items: P[] = []; free: P[] = []; additive: boolean;
   constructor(shape: Shape, max: number, additive: boolean) {
     const mat = new THREE.MeshBasicMaterial({
       map: particleAtlas(), transparent: true, depthWrite: false,
@@ -55,13 +55,14 @@ export class Effects {
 
   spawn(o: Spawn) {
     const l = this.layers[o.shape];
-    if (l.items.length >= l.mesh.instanceMatrix.count) l.items.shift();
+    // Recycle the oldest record at capacity, preserving the existing transparent draw order.
+    const p = (l.items.length >= l.mesh.instanceMatrix.count ? l.items.shift() : l.free.pop()) ?? {} as P;
     _c.setHex(o.color);
-    l.items.push({
-      x: o.x, y: o.y, z: o.z, vx: o.vx ?? 0, vy: o.vy ?? 0, vz: o.vz ?? 0, life: o.life, max: o.life,
-      s0: o.size, s1: o.size2 ?? 0, r: _c.r, g: _c.g, b: _c.b, grav: o.grav ?? 0, drag: o.drag ?? 0,
-      rot: this.r() * 6.28, spin: o.spin ?? 0,
-    });
+    p.x = o.x; p.y = o.y; p.z = o.z;
+    p.vx = o.vx ?? 0; p.vy = o.vy ?? 0; p.vz = o.vz ?? 0; p.life = o.life; p.max = o.life;
+    p.s0 = o.size; p.s1 = o.size2 ?? 0; p.r = _c.r; p.g = _c.g; p.b = _c.b;
+    p.grav = o.grav ?? 0; p.drag = o.drag ?? 0; p.rot = this.r() * 6.28; p.spin = o.spin ?? 0;
+    l.items.push(p);
   }
 
   /** Named bursts triggered by simulation events. */
@@ -94,15 +95,17 @@ export class Effects {
   update(dt: number, cam: THREE.Camera) {
     for (const key in this.layers) {
       const l = this.layers[key];
-      let n = 0;
-      for (let i = l.items.length - 1; i >= 0; i--) {
+      let n = 0, alive = 0;
+      for (let i = 0; i < l.items.length; i++) {
         const p = l.items[i];
         p.life -= dt;
-        if (p.life <= 0) { l.items.splice(i, 1); continue; }
+        if (p.life <= 0) { l.free.push(p); continue; }
         p.vy -= p.grav * dt;
         if (p.drag) { const k = Math.max(0, 1 - p.drag * dt); p.vx *= k; p.vy *= k; p.vz *= k; }
         p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; p.rot += p.spin * dt;
+        l.items[alive++] = p;
       }
+      l.items.length = alive;
       for (const p of l.items) {
         const t = 1 - p.life / p.max;
         const s = p.s0 + (p.s1 - p.s0) * t;

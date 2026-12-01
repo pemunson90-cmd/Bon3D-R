@@ -1,5 +1,33 @@
 # Bon3D/R: QA report
 
+## Independent performance candidate, 2026-12-01
+
+Candidate branch: `codex/bon3d-performance-20261201`, uncommitted changes from `28221a2`.
+This section is the current evidence for this candidate; the historical slice report below is
+preserved and does not establish acceptance of these changes.
+
+- `npm run typecheck`: passed. `npm run single`: passed, with no redundant build command.
+- Two focused CPU comparisons preserve the baseline hashes of every ordered triangle attribute
+  in the measured geometry subset and every rendered particle instance over 360 simulated frames.
+- Authored colliders, skirts and wall dressing: 84 meshes, 47,446 triangles before and after.
+  Stored geometry including indices falls from 6,262,872 to 2,862,680 bytes (54.3%).
+- The same 2,267 particle spawns use 447 records instead of 2,267 (80.3% fewer). Stable transparent
+  draw order, overflow, expiry, motion and fading retain identical instance data.
+- CPU timings were noisy and slower in the captured candidate sample; no loading-time, frame-rate
+  or device-performance improvement is claimed. The measured improvements are storage/allocation.
+- Standalone: `build/Bon3D-R.html`, 1,158,778 bytes, SHA-256
+  `d1d27376cd58e5528d3d0ce0ac975af90139c9303b53fc31b226f7dd3118fed9`.
+- Computer Use denied Google Chrome access. No alternate browser surface, disposable profile,
+  server or save access followed. WebGPU/WebGL2 rendering, settings appearance, live replay and
+  player feel are unverified in this lane. No full simulation suite was needed or run.
+- Git staging was denied writing `.git/index.lock`. Files are preserved for Dot; no commit, push,
+  remote verification, integration, owner acceptance or deployment occurred.
+
+See [`docs/PERFORMANCE_LANE.md`](docs/PERFORMANCE_LANE.md) for raw measurement paths, the scoped
+Coherence Pass, local dependency provenance and exact candidate recovery steps.
+
+## Historical slice evidence
+
 Date: 1 December 2026. This report replaces the one for build `f9178a8` (still in git history at
 commit `9367b39`; its screenshots are kept in [`docs/qa/screens/build-f9178a8/`](docs/qa/screens/build-f9178a8/)).
 

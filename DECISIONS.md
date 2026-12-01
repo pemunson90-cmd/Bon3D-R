@@ -59,6 +59,18 @@ creative delegation in P29. Nothing below is canon just because it shipped; say 
 | X49 | The Franken Line's fork signs hang from a gantry over the track. | The post they were on stood on the rails. | `world.ts`. |
 | X33 | This repository's commits use the account's GitHub no-reply address. | GitHub rejected the first push with "GH007: Your push would publish a private email address". The setting is local to this clone. One unpushed local commit was re-authored; nothing on GitHub was rewritten. | `git config --local user.email`. |
 
+## Independent performance candidate, 2026-12-01
+
+- PERF01: share grid vertices within each generated surface in `src/render/batch.ts`. Preserve
+  first triangle-use order for the baker's quantized cache, plus UV seams, hard normals, materials
+  and chunk boundaries. The current look is required by Pat; this changes storage, not topology.
+  Ordered rendered attribute hashes match the starting source. Evidence: `docs/PERFORMANCE_LANE.md`.
+- PERF02: reuse particle records within each layer's existing capacity and compact expired records
+  without allocating splice-result arrays. Preserve oldest-first eviction and transparent draw
+  order. Instance data matches the baseline over the bounded mixed-burst workload. No renderer,
+  controls, audio or gameplay behavior changes. These decisions remain candidate implementation
+  choices for the separate integration owner; browser verification is unavailable in this lane.
+
 ## Deviations from the PDD, in one place
 
 | PDD says | Built | Decision |
