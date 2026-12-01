@@ -1,136 +1,225 @@
 # Bon3D/R: QA report
 
-Build under test: commit `f9178a8` (source), published as `assets/index-CCMvwgAZ.js` at
-https://pemunson90-cmd.github.io/Bon3D-R/. Date: 1 December 2026.
+Date: 1 December 2026. This report replaces the one for build `f9178a8` (still in git history at
+commit `9367b39`; its screenshots are kept in [`docs/qa/screens/build-f9178a8/`](docs/qa/screens/build-f9178a8/)).
 
-This report separates three kinds of evidence, because they are not worth the same:
+## Build under test
 
-- **Automated**: headless tests that step the real game simulation. Raw output is in
-  [`docs/qa/test-output.txt`](docs/qa/test-output.txt).
-- **Browser check**: something looked at or measured in the real build running in a browser, by
-  screenshot or by reading values from the page. Screenshots are in [`docs/qa/screens/`](docs/qa/screens/).
-- **Not tested**: said plainly.
+| What | Identity |
+|---|---|
+| Source | commit `0ce9da0` on `main` |
+| Single file | `build/Bon3D-R.html`, 1,158,397 bytes, SHA-256 `d7885d34e5af7774d4b3a83d7bbecce31e813aecdb0e48134b583eeb0937782f` |
+| Site bundle | `assets/index-viR3VVYX.js`, 1,143,133 bytes, SHA-256 `131f0eddba0b61bb6d0f8ae4f94d522816eccf4b54610b860a60e9c1ad568c54`; `assets/index-DDjZswqq.css`, SHA-256 `84ba6f6aba8acfd2f8ecefc6f8a5aba7c32880f7da23eedf131812a7bd6cb335` |
+| Live site | https://pemunson90-cmd.github.io/Bon3D-R/ served exactly those two files when checked (hashes computed in the page from the downloaded bytes: "131f0eddba0b61bb6d0f8ae4f94d522816eccf4b54610b860a60e9c1ad568c54 1143133" and "84ba6f6aba8acfd2f8ecefc6f8a5aba7c32880f7da23eedf131812a7bd6cb335 14063") |
+
+Machine: Windows (NT 10.0), Chromium inside the Claude desktop app, WebGPU adapter reported as
+"nvidia turing". One machine only.
+
+## Four kinds of evidence
+
+They are not worth the same, so they are kept apart.
+
+- **Automated**: headless tests that step the real simulation (and, new, the real input layer and the
+  real camera rig). Raw output: [`docs/qa/test-output.txt`](docs/qa/test-output.txt).
+- **In-app replay**: a recorded playthrough fed step for step through the real app in a browser, so the
+  event handlers, HUD, menus, world effects and renderer run for a whole game, with the game state
+  compared against the headless run every 300 steps.
+- **Browser check**: something looked at or measured in the running build. Screenshots are in
+  [`docs/qa/screens/`](docs/qa/screens/).
+- **Not tested**: said plainly, next.
 
 ## What could not be tested, and why it matters
 
-1. **Nobody has played this in real time.** The browser available to the build session ran as a hidden
-   background tab: its frame loop fired only a few times a second and could not be brought to the
-   front. Every gameplay check in the browser was done by stepping the simulation directly or by
-   sending synthetic input events. So **movement feel, camera comfort, difficulty, pacing and frame
-   rate are unverified.** They need Pat's hands.
-2. **Nothing was listened to.** The audio code was run and its output level measured; whether it
-   sounds good, balanced or even pleasant is unverified.
+1. **Nobody has played this in real time.** The browser available to the build session is a hidden
+   background tab whose frame loop fires a few times a second. Everything in the browser was done by
+   stepping the simulation and drawing frames on demand with a simulated clock. So **movement feel,
+   camera comfort, difficulty, pacing and frame rate are unverified.** The new drawing of bosses, pests
+   and the cart between simulation steps has been checked for correctness, not for how smooth it looks.
+2. **Nothing was listened to.** Replays were run with sound deliberately left off (a replay runs many
+   times faster than real time and would play that aloud). The music the game asked for during the
+   replays was recorded as a list of track names; that is not the same as hearing it.
 3. **No Galaxy Z Fold7, no physical touch screen, no physical Xbox controller, no Android browser.**
-   Touch and gamepad handling were exercised with synthetic pointer events and a mocked gamepad
-   object. That proves the code paths, not the hardware.
-4. **Opening the single-file build straight from disk (`file://`) was not tested**; the browser used
-   refuses `file://` addresses. The file was tested served from `http://127.0.0.1`.
-5. Only one machine: Windows (NT 10.0), Chromium 156 inside the Claude desktop app
-   (`Chrome/156.0.8078.100`), WebGPU adapter reported as vendor "nvidia", architecture "turing".
+   Touch was exercised with a synthetic pointer event and emulated screen sizes; the controller with a
+   fake pad object in `tests/input.test.ts`. That proves code paths, not hardware.
+4. **Opening the single-file build straight from disk (`file://`) was not tested.** It was tested served
+   from `http://127.0.0.1:4174`.
+5. **Not exercised on any real device:** fullscreen, orientation lock, mouse capture, and what happens
+   when the graphics device is lost (the handler exists; it was never triggered).
 
 ## Automated tests
 
-`npm test` on commit `f9178a8`: **"Test Files 4 passed (4) / Tests 67 passed (67)"**. Type check:
-"tsc exit code: 0" ([`docs/qa/typecheck-output.txt`](docs/qa/typecheck-output.txt)).
+`npm test` at `0ce9da0`: **"Test Files 7 passed (7) / Tests 103 passed (103)"**. Type check:
+"tsc exit code: 0" ([`docs/qa/typecheck-output.txt`](docs/qa/typecheck-output.txt)). Build:
+"✓ built in 330ms" ([`docs/qa/build-output.txt`](docs/qa/build-output.txt)).
 
 | File | Tests | What it covers |
 |---|---:|---|
-| `tests/route.test.ts` | 15 | **Fresh run + resumed run.** A scripted player finishes the opening act using only ordinary inputs (move, jump, attack, rev, interact, ability, shape). It never sets flags or teleports. Halfway (after the bat) the game is rebuilt from the save and the run continues from the checkpoint. |
-| `tests/hundred.test.ts` | 8 | **Completionist run.** The same kind of scripted player collects every pickup and uses every optional puzzle and revisit. |
-| `tests/systems.test.ts` | 41 | Movement maths, acquisition, prerequisites, saving, encounters, rail, world rules. Tests that set state directly instead of playing to it say so in their names. |
+| `tests/route.test.ts` | 15 | **Fresh run + resumed run.** A scripted player finishes the opening act with ordinary inputs only. It never sets flags or teleports. After Nose Fur Alpha 2 the game is rebuilt from the save and carries on from the checkpoint. |
+| `tests/hundred.test.ts` | 8 | **Completionist run.** Every pickup, optional puzzle and revisit. |
+| `tests/systems.test.ts` | 41 | Movement maths, acquisition, prerequisites, saving, encounters, rail, world rules. |
+| `tests/regress.test.ts` | 24 | One test per game-logic bug from the sweep below. Each failed before its fix. |
+| `tests/input.test.ts` | 9 | The real input layer against a minimal fake page: lost presses, controller unplugging, what the touch layout offers. |
+| `tests/camera.test.ts` | 3 | The real camera rig against the real level: hero pressed against a wall and at the edge of a boss arena. |
 | `tests/smoke.test.ts` | 3 | Boot, basic rolling, content counts. |
 
-Lines printed by the two playthroughs (from `docs/qa/test-output.txt`):
+Tests that set state directly instead of playing to it say so in their names or comments.
 
-- "[route] Francis fight: 15.4s sim time, hits taken 1, deaths 0"
-- "[route] Bat fight: 27.9s sim time, hits taken 1, deaths 0"
-- "[route] Lilith fight: 25.3s sim time, hits taken 2, deaths 0"
-- "[route] complete: sim play time 3.0 min, fragments 13/40, funny 1/3, total hits taken 3, deaths 0 (since reload)"
-- "[100%] fragments 40/40, funny 3/3, mementos 2/2, max health 5, sim time 6.0 min, deaths 0, hits taken 3"
+Lines printed by the two playthroughs (`docs/qa/test-output.txt`):
 
-These times are a script that never reads, explores or hesitates. They say the game is completable;
-they say nothing about how long or how hard it is for a person.
+- "[route] Francis fight: 16.7s sim time, hits taken 0, deaths 0"
+- "[route] Nose Fur Alpha 2 fight: 27.8s sim time, hits taken 1, deaths 0"
+- "[route] Lilith fight: 25.1s sim time, hits taken 2, deaths 0"
+- "[route] complete: sim play time 2.9 min, fragments 11/40, funny 1/3, total hits taken 2, deaths 0 (since reload)"
+- "[100%] fragments 40/40, funny 3/3, mementos 2/2, max health 5, sim time 5.9 min, deaths 0, hits taken 6"
 
-### Bugs the tests found (all fixed)
+These are a script that never reads, explores or hesitates. They say the game can be finished; they
+say nothing about how long or how hard it is for a person.
 
-| Found by | Problem | Fix |
-|---|---|---|
-| `systems` rail test | A rider who made no choice at the fork looped between the junction and the merge forever. | Forks no longer offer options that double back (`onward` in `src/sim/game.ts`). |
-| `hundred` | Updrafts did not lift a glider; it hovered. | Glide may rise while inside an updraft (`src/sim/player.ts`). |
-| `hundred` | A 6 cm seam at the top of Lilith's ramp blocked walking back up. | Small lips are stepped over while walking. |
-| `route` | Braking beside the steam jets and letting go fired a rev launch into them. | Braking comes first; the wind-up only starts once nearly stopped. |
-| `route` | The steam corridor's safe pocket was too tight. | Wall and jets moved to give 1.6 m and 2.5 m pockets. |
-| `systems` | The "wing over the pen wall" alternative was marginal. | A tall crate only the extra jump reaches now leads onto the wall. |
+## In-app replays
+
+`npm run tape` records the two playthroughs above; `tests/replay-browser.ts` replays them inside the
+app. A replay stops and reports if anything throws, if `console.error` is called, or if the app's
+state differs from the headless run at any of the checks. The route tape contains a "close the tab and
+come back" point: the page really is reloaded there and the game continues from its save.
+
+| Build | Renderer | Tape | Result reported by the page |
+|---|---|---|---|
+| Dev server, source as committed in `0ce9da0` | WebGPU | route, with the page reload | "steps":11864,"at":"play/hollow","hit":false,"div":null,"errs":0,"need":false,"done":true and "backend":"WebGPU","of":11864,"errors":[],"complete":true |
+| Dev server, same source | WebGL2 (`?gl=1`) | 100% | "backend":"WebGL2 (fallback)","steps":22344,"of":22344,"done":true,"need":false,"div":null,"errs":[] |
+| **Single file** `d7885d34…` at `http://127.0.0.1:4174` | WebGPU | route, with the page reload | "backend":"WebGPU","steps":11864,"of":11864,"done":true,"div":null,"errs":[],"complete":true |
+| **Single file**, same | WebGL2 (`?gl=1`) | route, with the page reload | "backend":"WebGL2 (fallback)","steps":11864,"of":11864,"done":true,"div":null,"errs":[],"complete":true |
+
+For the single-file runs the page first hashed the file it had been served:
+"served":"d7885d34e5af7774d4b3a83d7bbecce31e813aecdb0e48134b583eeb0937782f","bytes":1158397. The replay
+driver and the tape are not part of the single file, so they were loaded into that page from the dev
+server; the game code that ran was the single file's own.
+
+Earlier in the same session, one commit back (`17767d4`, before the camera fix), the 100% tape also
+ran clean on WebGPU: "backend":"WebGPU","steps":22344,"of":22344,"done":true,"need":false,"div":null,"errs":[].
+
+Music the game asked for across a route replay: "arena","boss_bat","boss_francis","boss_lilith",
+"hollow","rail","reunion","town","works".
+
+What a replay does **not** prove: anything about real time. It runs faster than real time with a
+simulated clock, drives the simulation with recorded inputs rather than keys, and nothing is heard.
 
 ## Browser checks
 
-All on the machine described above. "adv" below means the simulation was stepped from the page's debug
-handle (`window.__bon3dr.adv`), because the frame loop was throttled.
-
 | Check | Result | Evidence |
 |---|---|---|
-| Real WebGPU backend on `http://127.0.0.1:5173` | Console: "[Bon3D/R] renderer backend: WebGPU \| adapter: nvidia turing \| three r187" | `01-title-webgpu.jpg` |
-| Real WebGPU backend on the HTTPS site | Page reported `"backend":"WebGPU"`, `"secureContext":true`, script `index-CCMvwgAZ.js` | `10-live-build-gameplay.jpg` |
-| WebGL2 fallback (`?gl=1`) | Console: "renderer backend: WebGL2 (fallback) … WebGL2 was forced by the ?gl=1 option"; scene renders the same | `03-town-webgl2-fallback.jpg` |
-| No outside requests | Live site: two resources besides the page, both same-origin (`/Bon3D-R/assets/index-CCMvwgAZ.js`, `…/index-Bqwlm0dc.css`), `"offOrigin":0`. Single-file build served locally: `"requests":[]`. | — |
-| No imported asset files | `git ls-files` shows no image, model, audio or font files outside `docs/qa/screens/` (the count printed was "0"). | — |
-| Title, new game, opening, skip | Keyboard: Down/Up moved focus ("New Game" / "Continue"), Enter started; new game gave mode "cutscene", skip gave "play" | `01`, `02-arena-dialogue.jpg` |
-| Each zone renders | Arena, town, yard, station, works, belfry, terraces, The Old Flame, World's Edge looked at by screenshot; no missing geometry or textures seen in those shots | `02` to `08` |
-| Both body shapes, sword hilt-first, wing, kiss mark | Seen on the model: blade points forward out of the pelvis with only the crossguard showing | `06-lilith-sweep.jpg`, `07-worlds-edge-touch-760x850.jpg` |
-| Boss telegraphs | Francis's shockwave band, Lilith's sweep arc, hit pips and names visible | `04-francis-shockwave.jpg`, `06` |
-| Rail fork | Signs name destinations; HUD shows both options, marks the default and "✔ SELECTED" | `05-rail-fork.jpg` |
-| Dialogue, card, pause, options, controls, log, completion | All opened and read correctly | `02`, `08-completion.jpg`, `09-log.jpg` |
-| Pause stops the game | With the pause menu open, simulation time stayed at 2.0999… for 1.5 s (`"pausedTimeFrozen":true`), then advanced after Resume | — |
-| Keyboard input path | Synthetic key events: Space gave a jump edge, W moved the player 2.90 m along the camera's forward, Esc raised pause | — |
-| Touch input path (synthetic) | Three simultaneous pointers: stick drag gave move (0.00, 0.96), right-side drag gave look deltas, JUMP was held and edge-triggered; `pointercancel` and window blur cleared everything | — |
-| Gamepad input path (mocked) | Standard-mapping mock: stick, A (edge, no repeat), RT held, Menu, dead zone, and a "dual-rumble" call | — |
-| Touch layout | 880×780 and 760×850 (near-square, like an unfolded Fold): all buttons on screen, none overlapping the HUD. 812×375: title, dialogue and pause menu looked at; the title logo overlapped the menu, so short screens were given a compact layout, confirmed on the live build's title screen | `07`, `11-title-812x375-before-compact-fix.jpg`, `12-title-812x375-compact-live.jpg` |
-| Audio runs | After one real click: context "running" at 48000 Hz; all 68 effect ids and 10 music tracks executed with no errors (run on the dev build, before the final music-level change). On the live build: master output peak 0.437 at default volumes with the arena track playing (not clipping) | — |
-| Render load | `renderer.info` at six spots: 58 to 226 draw calls, about 16,000 to 39,000 triangles | — |
+| WebGPU really in use | Console: "[Bon3D/R] renderer backend: WebGPU \| adapter: nvidia turing \| three r187" | `01-title-webgpu.jpg` |
+| WebGL2 fallback (`?gl=1`) | Console: "[Bon3D/R] renderer backend: WebGL2 (fallback) \| adapter: unknown \| three r187 \| WebGL2 was forced by the ?gl=1 option." | `28-webgl2-nose-fur-alpha-2-open.jpg`, `32-single-file-webgl2-after-route.jpg` |
+| Live site | HTTPS, "backend":"WebGPU","secureContext":true; bundle hashes as in the table at the top; a new game was started and drawn | `33-live-site-arena.jpg` |
+| No outside requests | Live site: "offOrigin":[] and the only resources were "/Bon3D-R/assets/index-viR3VVYX.js" and "/Bon3D-R/assets/index-DDjZswqq.css". Single file: "offOrigin":[],"sameOrigin":[] | — |
+| No imported asset files | `git ls-files` filtered for image, model, audio and font extensions outside `docs/qa/screens/` printed "0" | — |
+| The game from start to finish | Title, first bone card, Francis, the town, the rail fork, the works, Nose Fur Alpha 2 open to a hit and as a friend, the Bone Wing card, gliding, Lilith's sweep warning, the ending line, both results screens | `01` to `15` |
+| Menus | Pause, Bones & Memories, Options, Controls opened and read correctly | `16` to `19` |
+| Touch layouts (emulated sizes) | 896×414, 414×896 and 728×656: every button on screen, none over the HUD; the rev button reads BRAKE while standing | `20`, `22`, `23` |
+| Touch, upright phone | The talk prompt lay across the TALK button; now above the buttons. Measured after: prompt box top/bottom 570/600 px, TALK button 720/790 px | `21-…-before-fix.jpg`, `22-…-after-fix.jpg` |
+| Camera when cornered | Before: hero hidden, camera 1.63 m away at head height (`29`). After: seen from above with the ground ahead in view (`30`, `31`). Measured in the app in Lilith's arena mid-fight, 8 distances from the centre out to the balustrade × 2 starting pitches: the smallest camera-to-hero distance was "hide=2.55" (the hero is hidden below 1.15); walking out to the edge and back, 222 frames: "framesHidden":0,"maxStepPerFrame":0.1 | `29` to `31`, `tests/camera.test.ts` |
+| Level fixes from the sweep | Tall walls beside the heart gate, Lilith's hair from behind, side walls on the tower ramp, the cellar roof | `24` to `27` |
+| Render load on the live site | One frame from each of seven fixed viewpoints: "arena":"149 draws, 62977 tris","town":"77 draws, 38045 tris","yard":"48 draws, 29005 tris","works":"62 draws, 31057 tris","belfry":"48 draws, 26841 tris","hollow":"78 draws, 26256 tris","overview":"357 draws, 112002 tris" (the last is the whole world from far above, which play never shows) | — |
+| Lighting bake at load | "bakeMs":817 and "bakeMs":1155 on two loads of the live site ("verts":199410,"lights":48) | — |
 
-Not re-checked after the last small changes (compact short-screen menus, fullscreen option): only that
-the title shows the Fullscreen item and the page reports `"canFullscreen":true`. Fullscreen itself and
-the orientation lock were not exercised.
+Draw and triangle counts are not a frame rate. No frame rate was measured.
+
+Which screenshots came from which code: `01`, `14`, `16` to `21` and `23` were taken at `cc5cdf0`
+(nothing they show changed afterwards); `15`, `22`, `24` to `29` at `17767d4`; `02` to `13`, `30` and
+`31` with the source exactly as committed in `0ce9da0`; `32` from the single file; `33` from the live
+site. `08`, `24` to `28` use a fixed camera placed for the shot, not the game's own.
+
+Not measured for this build: sound output level (the old figure was for `f9178a8` and is not carried
+over).
+
+## Bug sweep
+
+Asked for by Pat after the visual overhaul. Findings came from four directions. Every one that was
+acted on was first reproduced by a test or confirmed in the source.
+
+### Found by replaying the game inside the app and looking at it
+
+| Problem | Fix | Proof |
+|---|---|---|
+| With a wall or a shut fight gate right behind the hero, the camera sat inside their ribcage. A first fix (swing up, stay inside the arena ring, hide the hero as a last resort) still left the hero **hidden for as long as they leaned on a wall or the arena edge**. | The boom pivots a little in front of the hero when the room runs out, so it can stand upright; from above it aims ahead of the hero; its length is found smoothly instead of in quarter-metre steps. | `tests/camera.test.ts`: on the old code "expected 1.0145930659779516 to be greater than 1.15" and "expected 0.9478726960891647 to be greater than 1.15"; passes now. Screens `29` to `31`. |
+| A second session on the same page did not play like a first: the random sequence and the hazard clock carried on from the last one. | Every session start resets them with everything else. | `regress`: "a second New Game on the same Game object plays out exactly like the first (pests included)". |
+| The camera did not turn to whoever was speaking. | It does. | `03`, `10`, `13`. |
+| The title screen took its fog and tint from the saved game's zone. | Always the arena's own. | `01`. |
+| Zone titles, toasts, the phone tip and the sound notice sat on top of each other or of menus in several combinations; the log opened scrolled to its end. | Positions and rules sorted out; only system messages show over a menu. | `01`, `03`, `17`, `20`. |
+| Option sliders stored values like 0.7000000000000001. | Rounded. | — |
+| The folded Bone Wing was nearly invisible; the card did not show it. | Redrawn; the card shows it spread. | `09`. |
+| The new tall walls and roofs let the camera sit behind them; the bone-card shot could have the bone's own pedestal in front of the hero. | Solid to the camera; the card shot checks its real line of sight. | `02`, `09`. |
+| The single-file packer's guard against a literal closing script tag replaced it with itself. | Fixed. | Single file replays above. |
+| Upright phone: the talk prompt covered the TALK button. | Moved above the buttons. | `21`, `22`. |
+
+### Found by an outside review (GPT, of commit `64de332`)
+
+| # | Problem | Fix | Proof |
+|---|---|---|---|
+| 1 | Die, quit to the title before respawning, then Continue or New Game: the hero was frozen for good. | Session start clears all mid-play state. | `regress`: "dying, quitting to the title inside the death timer, then Continue: the hero can move", and the same for New Game. |
+| 2 | Re-centre camera was thrown away on any frame that stepped the simulation. | The simulation no longer consumes it. | `input`: "a re-centre press is still there for the camera after the simulation has taken its input". |
+| 3 | Unplugging a controller left its buttons held. | Let go on disconnect and when the pad simply vanishes; keyboard holds survive. | `input`: three "controller" tests. |
+| 4 | Starting with a controller only: no sound and no notice saying why. | The notice shows whenever sound has not started; a controller press tries to start it. | `input`: "a controller button press is offered as a gesture (to start sound) once per press"; notice visible in `01` to `13`. |
+| 5 | No brake on touch while standing. | The button stays, labelled BRAKE. | `input`: "the button brakes from the start, revs once the torso can, and stays as a brake when standing"; `20`. |
+| 6 | The QA report described an older build. | This report. | — |
+| notes | README said "what you see is what you bump into" (scenery has no collision); the frame-rate display used a clamped clock. | README reworded; display uses the real frame time. | — |
+
+### Found by three internal reviews run in parallel (game logic, rendering, menus and input)
+
+| Area | Problems | Proof |
+|---|---|---|
+| Game logic | A boss's body pushed the hero with no collision test (Lilith's dash could carry them through the balustrade). Leaving an arena mid-fight left the fight "on" for good. Three gates could be got round: the heart gate, the tower gate (two ways) and the cellar turnstile (two ways, one of them Heart On pulling the prize through the bars). The act could be ended without opening the gates. A second shockwave from a boss that had been reset. A hit on the frame of the winning blow respawned the hero after the victory scene. The results screen opened during a ride dropped the rider. Pests walked through walls and off edges. A loaded game could start inside a pest's bite. A play time that was not a number passed save validation. | `tests/regress.test.ts`, 24 tests (see `docs/qa/test-output.txt`); screens `24`, `26`, `27`. |
+| Menus and input | Skipping dialogue with the pause control opened the pause menu a frame later. On touch: scrolling Options changed whatever row the finger landed on; a tap on bare canvas flipped the game to keyboard prompts and hid the touch controls; fullscreen was asked for before the touch counted as a gesture. A stick held while a menu opened walked through it. Toasts were invisible on the title screen and behind menus. The log could not be scrolled by keys or pad. The click that captures the mouse also poked. Ctrl was a shape key (Ctrl+W closes the tab). | Confirmed in the source and fixed there; the lost-press and controller cases are in `tests/input.test.ts`. The rest have no automated test. |
+| Rendering | Lilith's sweep warning was drawn behind her. Her back hair vanished from behind. Bosses, pests, the cart and shadows moved at 60 Hz on faster displays while the hero was smooth. Landed, Nose Fur Alpha 2 sank into the deck. The fork signs stood on a post on the track. Steam puffed per frame instead of per second. Blob shadows ignored slopes. Rock skirts cut island corners. | `06`, `08`, `12`, `25`. Smoothness itself is not verified (see the top). |
+
+### Looked at and left alone
+
+- Pushed blocks are not put back when the hero respawns. Deliberate: progress on a puzzle is kept.
+- The mist layer's draw order, and how much memory the lighting bake holds on to after load, were
+  questioned by a reviewer. Neither was measured. No visible fault was found in the screenshots.
 
 ## Acceptance checklist (PDD §9.2)
 
-**Pass (automated)** = proven by a test. **Pass (browser)** = seen in the build. **Partial** = some of
-it is proven, the rest is listed. **Needs Pat** = cannot be judged without playing.
+**Pass (automated)** = proven by a test. **Pass (replay)** = held through the in-app replays.
+**Pass (browser)** = seen in the build. **Partial** = some is proven, the rest is listed.
+**Needs Pat** = cannot be judged without playing.
 
 | ID | Status | Basis |
 |---|---|---|
-| A01 | Pass (browser) | Title menu works by keyboard; new game enters the opening. Mouse/touch clicks on menu items use the same handler. |
-| A02 | Pass (automated + browser) | `route`: form "torso", bones exactly pelvis + ribcage at the start; no skull exists in the bone table. |
-| A03 | **Partial** | Movement, jump, buffer, coyote, brake and fall-recovery tests pass. Camera collision exists. **Responsiveness at target frame rate and camera comfort: needs Pat.** No exhaustive search for out-of-bounds exploits. |
-| A04 | Pass (automated) | First bone restores Rev Roll, which launches above 9 m/s only as a torso, breaks rubble and rings the bell; survives save and reload. |
-| A05 | Pass (automated) | Francis beaten as a bare torso with no legs; losing returns to the checkpoint with the fight reset and no intro replay; victory gives rail access and a friendly Francis you can talk to. |
-| A06 | Pass (automated) | Both branches ridden; scenic is over 20 m longer with barriers and a Funny Bone; both arrive at Belfry Works; return trip, quick travel and cart failure tested. |
-| A07 | Pass (automated) | Bat beaten before the wing exists; wing gives one extra jump and a capped glide; both reset on landing. |
-| A08 | Pass (automated) | Terraces need the extra jump (a single jump fails) and glides; the arena's north ledge and the updraft perch become reachable; a lever opens a way back. |
-| A09 | Pass (automated) for winnable / nobody dies / state persists. **Characterisation: needs Pat.** | Dialogue is in `src/data/defs.ts`. |
-| A10 | Pass (automated) | Reload after Francis, after the bat (run continues) and after completion; no duplicate pickups; gates restored; corrupt and half-written saves handled. |
-| A11 | Pass (automated) | Continue exploring works; all three friends can be talked to; stations work; completion stats match (40/40, 3/3, 2/2 in the completionist run). |
-| A12 | Pass (automated) | Vault and pen puzzles change real state; the pen has two tested solutions (block on button; wing via the tall crate). |
-| A13 | **Partial** | Every zone and character looked at on WebGPU and WebGL2; text readable; audio controls present. **Audio not heard. Cohesion and charm: needs Pat.** |
-| A14 | **Partial** | All three input paths proven with synthetic events in the real build. **No physical touch screen or controller.** |
-| A15 | Pass (automated + browser) | Death, fall and cart failure recover; pause freezes the simulation; skipping the victory dialogue still grants the reward; repeated pulls and collects do nothing extra. |
-| A16 | Pass (automated) | Fresh and resumed runs are the `route` test; limits are in this report. |
+| A01 | Pass (browser) | Title menu and new game; every menu row acts on a click, which is also what a tap produces. |
+| A02 | Pass (automated + replay) | `route`: torso with exactly pelvis and ribcage at the start; no skull in the bone table. |
+| A03 | **Partial** | Movement, jump, buffer, coyote, brake and fall-recovery tests pass; camera collision and the cornered cases are tested. **Responsiveness at the target frame rate and camera comfort: needs Pat.** No exhaustive search for out-of-bounds routes beyond the gates in the sweep. |
+| A04 | Pass (automated) | First bone restores Rev Roll; survives save and reload. |
+| A05 | Pass (automated + replay) | Francis beaten as a bare torso; losing returns to the checkpoint with the fight reset; victory gives the rail and a friendly Francis. |
+| A06 | Pass (automated + replay) | Both branches ridden; the scenic one is longer with barriers and a Funny Bone; return trip, quick travel and cart failure tested. |
+| A07 | Pass (automated + replay) | Nose Fur Alpha 2 beaten before the wing exists; the wing gives one extra jump and a capped glide. |
+| A08 | Pass (automated + replay) | Terraces need the extra jump and glides; earlier places become reachable; a lever opens a way back. |
+| A09 | Pass (automated) for winnable, nobody dies, state persists. **Characterisation: needs Pat.** | Dialogue is in `src/data/defs.ts`. |
+| A10 | Pass (automated + replay) | Reload after Francis, after Nose Fur Alpha 2 (a real page reload in the replay) and after completion; damaged and half-written saves handled; a second session on one page is identical to a first. |
+| A11 | Pass (automated + replay) | Continue exploring works; all three friends can be talked to; results match (40/40, 3/3, 2/2 in `15-completion-100-percent.jpg`). |
+| A12 | Pass (automated) | Vault and pen puzzles change real state; the pen has two tested solutions. |
+| A13 | **Partial** | Every zone and character looked at; text readable; sound controls present. **Sound not heard. Cohesion and charm: needs Pat.** |
+| A14 | **Partial** | Keyboard, touch and controller paths covered by `tests/input.test.ts` and synthetic events in the build. **No physical touch screen or controller.** |
+| A15 | Pass (automated) | Death, fall and cart failure recover; quitting to the title in the middle of dying and coming back works; skipping the victory dialogue still grants the reward. |
+| A16 | Pass (automated + replay) | Fresh and resumed runs; limits are in this report. |
 | A17 | Pass | Source, `build/Bon3D-R.html`, README, DESIGN_BASELINE, DECISIONS, LICENSES, this report. |
-| A18 | Pass (automated + browser) | Shape changes swap real abilities; the pipe needs the torso and the step needs legs; refused where there is no headroom; saved shape and ownership restored. |
-| A19 | **Partial** | Code-only content and zero outside requests confirmed. Audio unlocked from a real click. **Unlock from a real touch or controller press not tested**; some browsers do not count a controller press as a gesture, in which case the game shows "Sound is waiting for one tap, click or key press." |
-| A20 | Pass (automated) | Heart On trips the heart locks and drags the caged block onto the button; the gate opens onto a walkable overlook. |
-| A21 | **Partial, needs Pat** | Landmark spire, townsfolk with jobs, two revisits, zone music and optional finds all exist. Whether the place is memorable is his call. |
-| A22 | Pass on this PC; **Fold7 not tested** | WebGPU backend initialised on localhost and on the HTTPS site and drew gameplay; fallback tested separately. |
-| A23 | Pass (automated + browser) | Spawn is at The Big Finish; crater, chalk outline, scoreboard and throne note are there; nothing requires knowing earlier games. |
-| A24 | Pass (automated) | Two Funny Bones open the cellar for a fifth rib; no Funny Bone sits behind that gate. |
+| A18 | Pass (automated + replay) | Shape changes swap real abilities; the pipe needs the torso and the step needs legs. |
+| A19 | **Partial** | Code-only content and zero outside requests confirmed. A notice shows whenever sound has not started. **Starting sound from a real tap or a real controller press was not tested**; some browsers do not count a controller press, which is what the notice is for. |
+| A20 | Pass (automated + replay) | Heart On trips the heart locks and drags the caged block onto the button; the act ends only at the marker beyond the gate it opens, and only if the gates were really opened. |
+| A21 | **Partial, needs Pat** | Landmark spire, townsfolk with jobs, two revisits, zone music and optional finds exist. Whether the place is memorable is his call. |
+| A22 | Pass on this PC; **Fold7 not tested** | WebGPU on localhost and on the HTTPS site; the fallback replays the whole route. |
+| A23 | Pass (automated + browser) | Spawn is at The Big Finish; nothing requires knowing earlier games. |
+| A24 | Pass (automated) | Two Funny Bones open the cellar for a fifth rib; the two ways round its gate found in the sweep (over the top with the wing, Heart On through the bars) are closed. |
 
 ## Known limitations
 
 - Feel, difficulty, frame rate and sound quality are unverified (see the top of this report).
 - Boss fights are tuned by a script. A person may find them short or easy, or the opposite.
+- Near the edge of a boss arena, with the camera pointing at the middle, the camera looks down from
+  above and the boss can be off the top of the screen until the hero steps in a metre or two. Chosen
+  over the hero vanishing; whether it feels right needs play.
 - Only keyboard keys can be rebound; controller and touch layouts are fixed.
 - A controller alone may not be able to start the sound until one tap, click or key press.
 - No boss rematches, no damage-knocks-pieces-off, no Windows executable (all optional or open in the PDD).
-- Signposts have no collision and can be walked through.
+- Signposts and decorative scenery (foliage, arches, trim) have no collision.
 - Progress is stored per browser and per address: the phone, the PC and `127.0.0.1` each keep their own save.
 - On a very slow device the simulation slows down rather than skipping time (at most five steps per frame).

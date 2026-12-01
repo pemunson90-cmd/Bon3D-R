@@ -25,9 +25,9 @@ effects, UI art and text. There are no imported models, images, fonts or audio f
   network requests at runtime). Serve it with `npm run preview` (http://127.0.0.1:4173) or any static
   host.
 - **Single file:** `npm run single` writes `build/Bon3D-R.html`, a fully self-contained page (about
-  1 MB). A copy is committed in `build/`. It has been checked when served over `http://127.0.0.1`;
-  opening it straight from disk (`file://`) has **not** been tested, and browsers may restrict WebGPU
-  or storage there.
+  1.2 MB). A copy is committed in `build/`. The whole critical route has been replayed through it on
+  both renderers when served over `http://127.0.0.1` (see the QA report); opening it straight from
+  disk (`file://`) has **not** been tested, and browsers may restrict WebGPU or storage there.
 
 Development was done with Node 24.14.1 and npm 11.11.0; other Node versions are untested. Playing
 needs only a browser. The renderer prefers **WebGPU** and falls back to WebGL2; the pause menu's Options screen
@@ -41,16 +41,18 @@ shows which one is actually in use. `?gl=1` in the address forces the WebGL2 fal
 | Camera | Mouse (click the game to capture it) | Right stick | Drag on the right side |
 | Jump / extra jump / glide (hold) | Space | A | JUMP |
 | Pelvic Thrust | F or left click | X | POKE |
-| Rev (hold, release) / brake | Shift | RT | REV |
+| Rev (hold, release) / brake | Shift | RT | REV (reads BRAKE when braking is all it does: before the first bone, and while standing) |
 | Interact / talk / advance text | E | B | Green button, or tap the text box |
 | Heart On | Q | Y | Heart button |
-| Stand up / fall to pieces | C (or Ctrl) | LB | FORM |
+| Stand up / fall to pieces | C | LB | FORM |
 | Boss lock-on | Tab or right mouse (hold) | LT (hold) | LOCK (toggle) |
 | Re-centre camera | V or middle mouse | R3 | CAM |
 | Pause / skip dialogue or cutscene | Esc or P | Menu | II |
 
 Keyboard keys can be rebound in Controls. Prompts on screen follow whichever device you touched last.
-Only buttons that currently do something are shown on touch.
+Only buttons that currently do something are shown on touch. Sound starts on the first tap, click or
+key press; until then a small notice says so (a controller press alone may not count, depending on
+the browser).
 
 ## Commands
 
@@ -78,13 +80,14 @@ src/render/   three.js WebGPURenderer setup; lighting baked into vertex colours 
 src/input/    Keyboard/mouse, gamepad and multi-touch behind one action layer.
 src/audio/    Web Audio synthesiser, sequenced music, sound effects, dialogue blips.
 src/ui/       DOM HUD, dialogue with talking portraits, menus, options, log, completion screen.
-tests/        Unit tests plus two scripted full playthroughs, and a tool that replays them inside
-              the real app (see QA_REPORT.md).
+tests/        Tests of the simulation, the input layer and the camera, two scripted full
+              playthroughs, and a tool that replays them inside the real app (see QA_REPORT.md).
 scripts/      Single-file packer, the GitHub Pages publisher, the tape recorder.
 docs/         The PDD, the continuity ledger, QA evidence.
 ```
 
-The level's collision shapes double as its visible geometry, so what you see is what you bump into.
+The level's collision shapes are also what is drawn as its floors, walls and platforms. Dressing added
+on top of them (foliage, arches, wall trim, signposts) has no collision.
 Saves live in the browser's `localStorage` (`bon3dr.save.v1`, with a backup slot); nothing is sent
 anywhere.
 
