@@ -1,0 +1,28 @@
+{
+  "source": "Scripted ordinary-input route follower, not a human record",
+  "ticks": 1317,
+  "time": "0:21.95",
+  "splits": [
+    99,
+    247,
+    409,
+    569,
+    894,
+    1087,
+    1231,
+    1317
+  ],
+  "ringNames": [
+    "Launch lane",
+    "Left to your own devices",
+    "Rib squeeze",
+    "The long way round",
+    "Dead right",
+    "Hop to it",
+    "Home stretch",
+    "Finish"
+  ],
+  "inputFrames": 1317,
+  "poses": 1318,
+  "finished": true
+}

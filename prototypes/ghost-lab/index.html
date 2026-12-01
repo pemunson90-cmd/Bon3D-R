@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Bon3D/R | Ghost Lab</title>
+  <!-- STYLE -->
+</head>
+<body>
+<header class="mast"><div class="wordmark">Bon3D<span>/R</span> <small>EXPERIMENTS / 01</small></div><div class="edition">GHOST LAB <span id="build">0.2.0</span><b>OFFLINE</b></div></header>
+<main>
+  <aside class="sidebar">
+    <div class="eyebrow">PERSONAL BEST / TIME TRIAL</div><h1>Race your<br><em>former self.</em></h1>
+    <p class="intro" id="intro">Eight rings around Marrow Circuit. Roll, rev, squeeze and hop. Leave a ghost worth chasing.</p>
+    <div class="route-picker"><label for="route">CHOOSE YOUR CIRCUIT</label><select id="route"><option value="marrow-circuit-1">Marrow Circuit</option><option value="long-way-home-2">The Long Way Home</option></select><p id="route-details">8 rings / original route</p></div>
+    <section class="record"><span>SESSION PERSONAL BEST</span><strong id="best">--:--.--</strong><p id="best-note">Finish a lap to set your first ghost.</p></section>
+    <div class="actions"><button id="start" class="primary">Start trial <kbd>Enter</kbd></button><button id="retry" class="retry">Retry with prior ghost <kbd>T / X</kbd></button><button id="pause">Pause <kbd>P</kbd></button><button id="reset">Reset <kbd>R</kbd></button></div>
+    <div class="option"><label for="ghost">Race against</label><select id="ghost"><option value="best">Personal best</option><option value="last">Last attempt</option><option value="off">Ghost off</option></select></div>
+    <div class="option"><label for="camera">Camera</label><select id="camera"><option value="chase">Follow</option><option value="overview">Whole circuit</option></select></div>
+    <div class="option"><label for="sound">Sound cues</label><input id="sound" type="checkbox"></div>
+    <details open><summary>How to move</summary><div class="control-list"><span>Move</span><b>WASD / arrows</b><span>Jump / hold to glide</span><b>Space / A</b><span>Brake, hold + release rev</span><b>Shift / RT</b><span>Torso / legs</span><b>C / LB</b><span>Start selected rival</span><b>Enter / B</b><span>Retry with prior ghost</span><b>T / X</b><span>Pause / reset</span><b>Menu / View</b><span>Camera / ghost</span><b>V / G</b></div><p class="muted">Rev while stopped as a torso. Aim with movement, release to launch. Legs jump higher. Tap jump again in air; hold while falling to glide. Reset returns to ready and selects your prior attempt. Retry immediately restarts against it.</p></details>
+    <p class="session-note">Session only. Export a tape to keep it. No campaign saves are read or written.</p>
+  </aside>
+  <section class="play-column">
+    <div class="course-head"><div><span class="eyebrow" id="course-name">MARROW CIRCUIT</span><h2 id="course-tagline">A little out-of-body competition.</h2></div><span id="backend" class="backend">Starting renderer...</span></div>
+    <div class="viewport" id="viewport">
+      <canvas id="course" aria-label="Three dimensional time trial circuit. Use the listed controls to reach the gold rings in order."></canvas>
+      <div class="race-hud"><div><span>YOUR TIME</span><strong id="timer">0:00.00</strong></div><div class="split"><span id="split-label">SPLIT TO GHOST</span><strong id="delta">--</strong><small id="delta-context">First comparison at ring 1.</small></div><div class="progress"><span>RINGS</span><strong id="progress">0 <small>/ 8</small></strong></div></div>
+      <div class="banner" id="banner"><span id="state">READY WHEN YOU ARE</span><strong id="headline">Your next rival starts here.</strong><p id="message">Start the trial, then pass the gold rings in order.</p></div>
+      <div id="route-hint" class="route-hint">01 / LAUNCH LANE</div>
+      <div class="legend"><i></i> YOU <i class="ghost-dot"></i> GHOST <i class="gate-dot"></i> NEXT RING</div>
+      <div class="load-error" id="error" hidden></div>
+    </div>
+    <div class="instrument-bar"><span id="form">TORSO</span><span><b id="speed">0.0</b> m/s</span><span class="rev-meter">REV <progress id="charge" max="1" value="0"></progress></span><span id="device">Keyboard</span><span class="clock-note">60 Hz active time</span></div>
+    <div id="rival-status" class="rival-status">No rival selected yet. Your first attempt will leave a ghost.</div>
+    <div class="touch-row"><div id="stick" aria-label="Touch movement stick"><span id="knob"></span><small>MOVE</small></div><div class="touch-actions"><button data-hold="form">FORM</button><button data-hold="charge" id="rev-label">REV / BRAKE</button><button data-hold="jump" class="jump">JUMP<br><small>hold to glide</small></button></div></div>
+    <section class="replay-panel" id="replay-panel" hidden><div><strong>Replay desk</strong><span id="replay-time">0:00.00</span><button id="replay-exit">Exit replay</button></div><input id="scrub" type="range" min="0" max="1" value="0" step="1" aria-label="Replay frame"><div class="replay-tools"><button id="step-back" aria-label="Previous frame">-1 frame</button><button id="replay-play">Pause replay</button><button id="step-forward" aria-label="Next frame">+1 frame</button><select id="replay-speed" aria-label="Replay speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option></select></div></section>
+    <section class="attempts"><div class="section-top"><h2>Your recent selves</h2><div><button id="export" disabled>Export tape</button><button id="import">Import tape</button><input id="file" type="file" accept=".json,application/json" hidden></div></div><p class="muted" id="history-empty">Finish a lap, or reset mid-run, to leave a watchable ghost here.</p><div id="history"></div><div class="split-heading"><h2>Gate splits</h2><p>Sector is the time since the previous ring. Lap delta compares the same ring with your race ghost. Minus is ahead; plus is behind.</p></div><div id="splits"></div><p id="notice" role="status" aria-live="polite">Choose a circuit. Your only rival is you.</p></section>
+  </section>
+</main>
+<footer><span>BON3D/R / MOVEMENT STUDIES</span><span>Local prototype. No leaderboard, account or network.</span><span>01 / GHOST LAB</span></footer>
+<!-- SCRIPT -->
+</body>
+</html>

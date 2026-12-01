@@ -1,0 +1,25 @@
+# Ghost lab active checkpoint
+
+## Active expansion milestone 4, complete
+
+- Assignment: longer alternate route, readable cumulative/sector splits and retry carrying the prior ghost. Scope and branch remain unchanged below.
+- Preserved first: checkpoints/pre-alternate-route-0.1.0-20261201.zip, SHA256 3f0fc1f4f4e529b8ccb32d7f8c4a23f6ab4568925c37bbf9f3511a9e2f374864. Includes the working 0.1.0 source/build without overwriting earlier snapshots.
+- Integrated: Ghost Lab 0.2.0, nineteen-ring Long Way Home on a larger island with two tunnels and three hop bars; unchanged original eight-ring circuit; isolated records per course; course-aware import/replay/rendering; Retry T/X and reset-to-prior-ghost flow; live ahead/behind and sector feedback plus per-gate split table. Final alternate compatibility ID: long-way-home-2.
+- Working artifact: build/Ghost-Lab.html, 917057 bytes, SHA256 80cb014fa7db1dffa87f4b2e81b617a8ce24bf499fa717c16510e89c28ae8d4c. Build, strict typecheck, packed integrity and eleven distinct bounded checks passed. Exact command/execution history is in QA_REPORT.md.
+- Observed synthetic paths: classic remains 1317 ticks / display 21.95 seconds. Long route is 394.37 m gate-to-gate versus 136.16 m classic and completes in 3526 ticks / display 58.76 seconds. Pause at tick 562 for 120 calls advanced nothing; reset/retry carried the partial ghost and reproduced the normal route frame for frame. The post approach was fixed in route guidance, reducing its measured sector from 826 to 224 ticks.
+- Recovery: pre-expansion archive above; checkpoints/alternate-route-integrated-0.2.0-20261201.zip preserves the initial integrated draft; checkpoints/alternate-route-final-0.2.0-20261201.zip preserves final source/build/evidence. Each new named archive has its own SHA256 file and was created without overwriting another. STAGING_PATHS.txt lists exact current files.
+- Next executable action: open build/Ghost-Lab.html, choose The Long Way Home and press Enter. T/X retries with the prior ghost; R/View returns to ready carrying it. For an immediate scripted replay, import qa/long-reference-attempt.json. Requested source work is complete; actual browser visuals/audio/device feel await authorized use. No further implementation is blocked on browser access.
+- Git and scope: same branch codex/bon3d-ghost-lab-20261201, unchanged HEAD f3363cf62a7ff0a664c85c548f4fd48ac723d7b9. Prior index.lock denial remains; no retry, metadata workaround, push or deployment. All writes stay in prototypes/ghost-lab/. No asynchronous work continues after delivery.
+
+## Prior completed 0.1.0 checkpoint (historical)
+
+- Branch: codex/bon3d-ghost-lab-20261201. Base: f3363cf.
+- Scope: only prototypes/ghost-lab/. Offline trial, previous attempt ghost, pause/reset, personal best, repeat and replay controls. No production runtime or campaign save changes.
+- Milestone 2 integrated: eight-ring circuit with rolling tunnel and jump bar, production Player motor, keyboard/touch/standard pad input, WebGPU with WebGL2 fallback, previous-attempt/PB ghosts, replay seek/step/speed, session records and manual tape export/import. No hidden save writes.
+- Current artifact: build/Ghost-Lab.html, 906756 bytes, SHA256 35bb288f543ab0f26aca0e758d6c23dd766f0cf1a85257287007f89bba4cb25b. First packing failure is preserved in checkpoints/milestone-1.zip and explained in qa/milestone-1-packing-failure.md; use only the current corrected artifact.
+- Evidence: strict typecheck, offline bundling and packed-script integrity passed. Five headless checks plus two real-handler synthetic UI checks passed. Ordinary-input lap: 1317 ticks / 21.95 seconds, eight gates, 1318 poses. See QA_REPORT.md and qa/. No browser run or real device observation.
+- Recovery: checkpoints/milestone-2.zip preserves the final source, artifact, tests and evidence with relative paths. checkpoints/SHA256SUMS.txt hashes both milestone archives. STAGING_PATHS.txt is the exact named recovery inventory; generated test bundles and the machine-specific typecheck config are reproducible and excluded from Git.
+- Next executable action: open build/Ghost-Lab.html locally, press Enter to start, or import qa/reference-attempt.json for a scripted replay. Assess actual visuals/feel when authorized. Source work and the requested synthetic verification are complete; no implementation task is blocked on browser access.
+- Limits: browser permission denied in related runs and will not be bypassed. Human visual, audio and device acceptance remain separate.
+- Git: one named-path staging attempt failed creating the worktree index.lock with Permission denied. No commit was created, no retry/bypass occurred, and HEAD remains f3363cf62a7ff0a664c85c548f4fd48ac723d7b9. See GIT_HANDOFF.md and qa/git-output.txt. No network or push is authorized for this assignment.
+- Delivery state: local source integrated and offline artifact packed; ordinary-input route and UI interactions synthetically observed; actual browser play, audio, Fold7/Xbox feel and owner acceptance unobserved; deployment unchanged. No work continues asynchronously after this turn.

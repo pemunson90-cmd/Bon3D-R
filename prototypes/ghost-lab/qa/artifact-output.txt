@@ -1,0 +1,5 @@
+Packed artifact integrity passed.
+917057 bytes
+SHA256 80cb014fa7db1dffa87f4b2e81b617a8ce24bf499fa717c16510e89c28ae8d4c
+One parseable inline script, inline CSS, no external asset elements, source hashes match, license included, unique DOM IDs.
+Static and syntax evidence only; no browser or GPU execution.

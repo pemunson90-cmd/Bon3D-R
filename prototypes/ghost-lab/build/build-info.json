@@ -1,0 +1,51 @@
+{
+  "build": "Ghost Lab 0.2.0",
+  "bytes": 917057,
+  "sha256": "80cb014fa7db1dffa87f4b2e81b617a8ce24bf499fa717c16510e89c28ae8d4c",
+  "source": [
+    {
+      "name": "core.ts",
+      "sha256": "da084e23521629a7a0d23cdb7e5ef2e66c132a5c7c243a5f5093caa5dea6be69"
+    },
+    {
+      "name": "routes.ts",
+      "sha256": "7339b2f6f7e9e0d666ccbe9e7fd5e530abda2e9ad424ae2641b881e09865a936"
+    },
+    {
+      "name": "app.ts",
+      "sha256": "e765216838690f71d948c7025a69e78652b59050f357d4861a09287c5415f6bf"
+    },
+    {
+      "name": "input.ts",
+      "sha256": "4dbceb580b5fe86794922b1381a2994deba9f0415a623409296a35da7aa3adb9"
+    },
+    {
+      "name": "render.ts",
+      "sha256": "2d032bb691a5368afcdf3b14b26b61fd5423104f4baa04343655e8a40ec57bd1"
+    },
+    {
+      "name": "style.css",
+      "sha256": "7f59c7c4bc7d787d3a30268431700e0faac782b70448f0531afb4ac2041dab96"
+    },
+    {
+      "name": "index.html",
+      "sha256": "036a4ffa4e35a188fff26c29c0130148392ff225b7f231ee2e303f09056a007e"
+    },
+    {
+      "name": "../../src/sim/player.ts",
+      "sha256": "bc64849fee3bf1cc0f16837beb1b2e2d54db7eef8d0b61b2087f2ee64ebcf854"
+    },
+    {
+      "name": "../../src/sim/colliders.ts",
+      "sha256": "9fbb0e57f6e71ac341c903047f5fa60b49583d657225326f10ff62fee58a9ede"
+    },
+    {
+      "name": "../../src/sim/math.ts",
+      "sha256": "3a0e5590e94481ec06bbb956feee32fdf018361d95a0769591a31e76f0660a2d"
+    },
+    {
+      "name": "../../src/sim/terrain.ts",
+      "sha256": "83a72e395babca059f8cc16c2ecfd93cfb00da9a1f67ab8fd7c1e58f44a7592e"
+    }
+  ]
+}

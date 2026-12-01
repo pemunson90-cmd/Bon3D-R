@@ -1,0 +1,25 @@
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { spawnSync } from 'node:child_process';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { lab, modules } from './build.mjs';
+
+const outDir = join(lab, 'build');
+const qaDir = join(lab, 'qa');
+mkdirSync(outDir, { recursive: true });
+mkdirSync(qaDir, { recursive: true });
+const require = createRequire(join(modules, '_ghost_lab_verify.cjs'));
+const { rolldown } = await import(pathToFileURL(require.resolve('rolldown')).href);
+const job = await rolldown({ input: join(lab, 'tests', 'core.test.ts'), external: ['node:*'], platform: 'node' });
+const compiled = await job.generate({ format: 'esm' });
+await job.close();
+const code = compiled.output[0].code;
+const testFile = join(outDir, 'core.test.mjs');
+writeFileSync(testFile, code);
+const result = spawnSync(process.execPath, ['--test', testFile], { cwd: lab, encoding: 'utf8' });
+const output = `${result.stdout ?? ''}${result.stderr ?? ''}`;
+writeFileSync(join(qaDir, 'core-output.txt'), output);
+process.stdout.write(output);
+if (result.error) throw result.error;
+if (result.status !== 0) process.exitCode = result.status ?? 1;

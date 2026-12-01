@@ -1,0 +1,12 @@
+Synthetic events and DOM controls in Node VM; renderer is a recording stub. No browser or GPU used.
+✔ keyboard, independent touch holds and standard pad emit single edges and release cleanly (10.4777ms)
+✔ bundled UI starts, pauses, preserves a reset attempt, watches it and races again (39.2737ms)
+✔ alternate route locks during a run and retry compares its partial ghost without sharing route records (43.9937ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 276.5642

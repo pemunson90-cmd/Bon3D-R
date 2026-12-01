@@ -1,0 +1,6 @@
+# Reproducible local-only verification outputs.
+/build/core.test.mjs
+/build/expansion.test.mjs
+/build/ui-app.synthetic.js
+/build/ui-input.synthetic.js
+/qa/typecheck-config.json

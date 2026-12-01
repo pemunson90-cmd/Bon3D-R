@@ -1,0 +1,684 @@
+{
+  "build": "Ghost Lab 0.2.0",
+  "source": "Scripted movement inputs through the production Player motor and Ghost Lab trial simulation.",
+  "normal": {
+    "classic": {
+      "course": "marrow-circuit-1",
+      "finished": true,
+      "reason": "Finished",
+      "ticks": 1317,
+      "time": "0:21.95",
+      "frames": 1317,
+      "poses": 1318,
+      "distanceMeters": 127.21,
+      "routeLengthMeters": 136.16,
+      "splits": [
+        {
+          "gate": "launch",
+          "tick": 99,
+          "sector": 99,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "bend",
+          "tick": 247,
+          "sector": 148,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "tunnel",
+          "tick": 409,
+          "sector": 162,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "north",
+          "tick": 569,
+          "sector": 160,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "east",
+          "tick": 894,
+          "sector": 325,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "hop",
+          "tick": 1087,
+          "sector": 193,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "home",
+          "tick": 1231,
+          "sector": 144,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "finish",
+          "tick": 1317,
+          "sector": 86,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        }
+      ],
+      "reference": null
+    },
+    "first": {
+      "course": "long-way-home-1",
+      "finished": true,
+      "reason": "Finished",
+      "ticks": 4159,
+      "time": "1:09.31",
+      "frames": 4159,
+      "poses": 4160,
+      "distanceMeters": 379.52,
+      "routeLengthMeters": 395.73,
+      "splits": [
+        {
+          "gate": "launch",
+          "tick": 99,
+          "sector": 99,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "bend",
+          "tick": 247,
+          "sector": 148,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "tunnel",
+          "tick": 409,
+          "sector": 162,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "fork",
+          "tick": 547,
+          "sector": 138,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "west-tunnel",
+          "tick": 714,
+          "sector": 167,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "west-hop",
+          "tick": 960,
+          "sector": 246,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "southwest",
+          "tick": 1159,
+          "sector": 199,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "south",
+          "tick": 1385,
+          "sector": 226,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "southeast",
+          "tick": 1626,
+          "sector": 241,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "east-turn",
+          "tick": 1804,
+          "sector": 178,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "east-straight",
+          "tick": 2029,
+          "sector": 225,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "northeast",
+          "tick": 2280,
+          "sector": 251,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "north-hop",
+          "tick": 2503,
+          "sector": 223,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "northwest",
+          "tick": 2731,
+          "sector": 228,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "north",
+          "tick": 2910,
+          "sector": 179,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "east",
+          "tick": 3736,
+          "sector": 826,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "hop",
+          "tick": 3929,
+          "sector": 193,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "home",
+          "tick": 4073,
+          "sector": 144,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "finish",
+          "tick": 4159,
+          "sector": 86,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        }
+      ],
+      "reference": null
+    },
+    "repeated": {
+      "course": "long-way-home-1",
+      "finished": true,
+      "reason": "Finished",
+      "ticks": 4159,
+      "time": "1:09.31",
+      "frames": 4159,
+      "poses": 4160,
+      "distanceMeters": 379.52,
+      "routeLengthMeters": 395.73,
+      "splits": [
+        {
+          "gate": "launch",
+          "tick": 99,
+          "sector": 99,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "bend",
+          "tick": 247,
+          "sector": 148,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "tunnel",
+          "tick": 409,
+          "sector": 162,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "fork",
+          "tick": 547,
+          "sector": 138,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "west-tunnel",
+          "tick": 714,
+          "sector": 167,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "west-hop",
+          "tick": 960,
+          "sector": 246,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "southwest",
+          "tick": 1159,
+          "sector": 199,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "south",
+          "tick": 1385,
+          "sector": 226,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "southeast",
+          "tick": 1626,
+          "sector": 241,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "east-turn",
+          "tick": 1804,
+          "sector": 178,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "east-straight",
+          "tick": 2029,
+          "sector": 225,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "northeast",
+          "tick": 2280,
+          "sector": 251,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "north-hop",
+          "tick": 2503,
+          "sector": 223,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "northwest",
+          "tick": 2731,
+          "sector": 228,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "north",
+          "tick": 2910,
+          "sector": 179,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "east",
+          "tick": 3736,
+          "sector": 826,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "hop",
+          "tick": 3929,
+          "sector": 193,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "home",
+          "tick": 4073,
+          "sector": 144,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "finish",
+          "tick": 4159,
+          "sector": 86,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        }
+      ],
+      "reference": {
+        "ticks": 4159,
+        "splits": [
+          99,
+          247,
+          409,
+          547,
+          714,
+          960,
+          1159,
+          1385,
+          1626,
+          1804,
+          2029,
+          2280,
+          2503,
+          2731,
+          2910,
+          3736,
+          3929,
+          4073,
+          4159
+        ],
+        "finished": true,
+        "label": "Prior attempt"
+      }
+    },
+    "bars": [
+      {
+        "bar": "west-hop",
+        "tick": 863,
+        "clearanceMeters": 0.197
+      },
+      {
+        "bar": "north-hop",
+        "tick": 2616,
+        "clearanceMeters": 0.191
+      },
+      {
+        "bar": "hop-bar",
+        "tick": 3887,
+        "clearanceMeters": 0.189
+      }
+    ]
+  },
+  "pauseResetRetry": {
+    "pausedInputFrames": 120,
+    "pausedAtTick": 562,
+    "pausedPlayerPose": {
+      "x": -30.649891226525767,
+      "y": 0.4999999999999999,
+      "z": -23.504529174436875,
+      "yaw": -0.4683790126021443,
+      "form": "torso",
+      "roll": 118.03680044660297,
+      "gliding": false,
+      "charge": 0
+    },
+    "pausedGhostPose": {
+      "x": -30.649891226525767,
+      "y": 0.4999999999999999,
+      "z": -23.504529174436875,
+      "yaw": -0.4683790126021443,
+      "form": "torso",
+      "roll": 118.03680044660297,
+      "gliding": false,
+      "charge": 0
+    },
+    "pausePreservedClockFramesSplitsAndPoses": true,
+    "partial": {
+      "course": "long-way-home-1",
+      "finished": false,
+      "reason": "Reset",
+      "ticks": 562,
+      "time": "0:09.36",
+      "frames": 562,
+      "poses": 563,
+      "distanceMeters": 59.02,
+      "routeLengthMeters": 395.73,
+      "splits": [
+        {
+          "gate": "launch",
+          "tick": 99,
+          "sector": 99,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "bend",
+          "tick": 247,
+          "sector": 148,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "tunnel",
+          "tick": 409,
+          "sector": 162,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "fork",
+          "tick": 547,
+          "sector": 138,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        }
+      ],
+      "reference": {
+        "ticks": 4159,
+        "splits": [
+          99,
+          247,
+          409,
+          547,
+          714,
+          960,
+          1159,
+          1385,
+          1626,
+          1804,
+          2029,
+          2280,
+          2503,
+          2731,
+          2910,
+          3736,
+          3929,
+          4073,
+          4159
+        ],
+        "finished": true,
+        "label": "Completed reference"
+      }
+    },
+    "finalGhostPoseTick": 562,
+    "firstMissingGhostPoseTick": 563,
+    "rerunMatchesNormalFramesAndPoses": true,
+    "scoredRuns": 1,
+    "rerun": {
+      "course": "long-way-home-1",
+      "finished": true,
+      "reason": "Finished",
+      "ticks": 4159,
+      "time": "1:09.31",
+      "frames": 4159,
+      "poses": 4160,
+      "distanceMeters": 379.52,
+      "routeLengthMeters": 395.73,
+      "splits": [
+        {
+          "gate": "launch",
+          "tick": 99,
+          "sector": 99,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "bend",
+          "tick": 247,
+          "sector": 148,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "tunnel",
+          "tick": 409,
+          "sector": 162,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "fork",
+          "tick": 547,
+          "sector": 138,
+          "cumulativeDelta": 0,
+          "sectorDelta": 0
+        },
+        {
+          "gate": "west-tunnel",
+          "tick": 714,
+          "sector": 167,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "west-hop",
+          "tick": 960,
+          "sector": 246,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "southwest",
+          "tick": 1159,
+          "sector": 199,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "south",
+          "tick": 1385,
+          "sector": 226,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "southeast",
+          "tick": 1626,
+          "sector": 241,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "east-turn",
+          "tick": 1804,
+          "sector": 178,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "east-straight",
+          "tick": 2029,
+          "sector": 225,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "northeast",
+          "tick": 2280,
+          "sector": 251,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "north-hop",
+          "tick": 2503,
+          "sector": 223,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "northwest",
+          "tick": 2731,
+          "sector": 228,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "north",
+          "tick": 2910,
+          "sector": 179,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "east",
+          "tick": 3736,
+          "sector": 826,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "hop",
+          "tick": 3929,
+          "sector": 193,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "home",
+          "tick": 4073,
+          "sector": 144,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        },
+        {
+          "gate": "finish",
+          "tick": 4159,
+          "sector": 86,
+          "cumulativeDelta": null,
+          "sectorDelta": null
+        }
+      ],
+      "reference": {
+        "ticks": 562,
+        "splits": [
+          99,
+          247,
+          409,
+          547
+        ],
+        "finished": false,
+        "label": "Prior attempt"
+      }
+    }
+  },
+  "isolation": {
+    "classicBestTicks": 1317,
+    "longBestTicks": 4159,
+    "rejectedCrossCourseReference": true,
+    "identicalImportedFramesAndPoses": [
+      "marrow-circuit-1",
+      "long-way-home-1"
+    ],
+    "quicker": {
+      "sector": 120,
+      "cumulativeDelta": -30,
+      "sectorDelta": -30
+    },
+    "slower": {
+      "sector": 240,
+      "cumulativeDelta": 30,
+      "sectorDelta": 60
+    }
+  }
+}

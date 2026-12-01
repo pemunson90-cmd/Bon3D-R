@@ -1,0 +1,13 @@
+✔ ordinary inputs complete all eight gates in order with exact tick and split accounting (27.5926ms)
+✔ pause, countdown, reset and personal best keep elapsed race time and incomplete attempts separate (13.6346ms)
+✔ the same per-frame tape replays identical rev, form, jump and glide motor states (17.0005ms)
+✔ FixedClock partitions preserve all ordinary ticks and a long hitch pauses cleanly (3.1415ms)
+✔ import re-simulates a valid tape and rejects invalid or state-forged tapes (27.3847ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 259.6283

@@ -1,0 +1,11 @@
+✔ the longer route clears all nineteen gates and all three bars with an exact prior ghost (57.4213ms)
+✔ pause freezes a live ghost and reset keeps only the partial tape for a fresh, full-score retry (30.8116ms)
+✔ classic and alternate tapes replay deterministically with separate records and signed deltas (59.6891ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 334.1709

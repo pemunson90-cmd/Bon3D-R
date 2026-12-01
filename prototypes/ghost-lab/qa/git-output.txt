@@ -1,0 +1,4 @@
+Command: git add --pathspec-from-file=prototypes/ghost-lab/STAGING_PATHS.txt
+Result: exit code 1
+fatal: Unable to create 'C:/Users/Archi/Documents/Codex Homebase C/Bon3D-R-astra-world-20261201/.git/worktrees/Bon3D-R-astra-ghost-lab-20261201/index.lock': Permission denied
+No retry or permission bypass. No commit or push.
