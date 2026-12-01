@@ -5,6 +5,7 @@ import { AudioSys } from '../audio/audio';
 import { Settings } from './settings';
 import { BONES, SKILLS, LORE } from '../data/defs';
 import { GfxInfo } from '../render/renderer';
+import { drawPortrait } from './portraits';
 
 export interface App {
   settings: Settings;
@@ -36,7 +37,7 @@ export class UI {
   private hud: HTMLElement; private ribs: HTMLElement; private frag: HTMLElement; private funny: HTMLElement; private wing: HTMLElement; private wingBar: HTMLElement;
   private tr: HTMLElement; private boss: HTMLElement; private zone: HTMLElement; private toasts: HTMLElement; private prompt: HTMLElement; private fork: HTMLElement;
   private caption: HTMLElement; private skip: HTMLElement; private fade: HTMLElement; private flashEl: HTMLElement;
-  private dlg: HTMLElement; private dlgWho: HTMLElement; private dlgText: HTMLElement; private dlgMore: HTMLElement; private portrait: HTMLCanvasElement;
+  private dlg: HTMLElement; private dlgWho: HTMLElement; private dlgText: HTMLElement; private dlgMore: HTMLElement; private portrait: HTMLCanvasElement; private lastOpen: boolean | null = null;
   private card: HTMLElement; private menuEl: HTMLElement; private notice: HTMLElement; private rotate: HTMLElement;
   private stack: Menu[] = [];
   private lastRibs = ''; private lastShown = -1; private lastLine: unknown = null; private lastCard: unknown = null; private zoneT = 0;
@@ -57,7 +58,7 @@ export class UI {
     this.skip.addEventListener('pointerdown', e => { e.preventDefault(); this.input.press('jump'); });
     this.fade = mk('', root); this.fade.id = 'fade'; this.flashEl = mk('', root); this.flashEl.id = 'flash';
     this.dlg = mk('click hide', root); this.dlg.id = 'dialogue';
-    this.portrait = document.createElement('canvas'); this.portrait.width = this.portrait.height = 32; this.dlg.appendChild(this.portrait);
+    this.portrait = document.createElement('canvas'); this.portrait.width = this.portrait.height = 128; this.dlg.appendChild(this.portrait);
     const body = mk('', this.dlg); body.style.flex = '1';
     this.dlgWho = mk('who', body); this.dlgText = mk('text', body); this.dlgMore = mk('more', this.dlg);
     this.dlg.addEventListener('pointerdown', e => { e.preventDefault(); this.input.press('interact'); });
@@ -172,8 +173,11 @@ export class UI {
     this.dlg.classList.toggle('hide', !d);
     if (d) {
       const line = d.lines[d.i];
-      if (line !== this.lastLine) { this.lastLine = line; this.lastShown = -1; this.dlgWho.textContent = line.who; this.dlgWho.style.display = line.who ? '' : 'none'; drawPortrait(this.portrait, line.who); }
+      if (line !== this.lastLine) { this.lastLine = line; this.lastShown = -1; this.dlgWho.textContent = line.who; this.dlgWho.style.display = line.who ? '' : 'none'; this.lastOpen = null; }
       const n = Math.floor(d.shown);
+      // the portrait talks along with the text, like the speaker's 3D face does
+      const open = n < line.text.length && Math.floor(d.shown / 3) % 2 === 0;
+      if (open !== this.lastOpen) { this.lastOpen = open; drawPortrait(this.portrait, line.who, open); }
       if (n !== this.lastShown) {
         if (n > this.lastShown && n % 3 === 0 && n < line.text.length) this.audio.chirp(line.who);
         this.lastShown = n; this.dlgText.textContent = line.text.slice(0, n);
@@ -385,28 +389,5 @@ export class UI {
   showChoice(g: Game) {
     const c = g.choice!; const last = c.options.length - 1;
     this.push({ title: c.title, cls: 'clear', focus: 0, back: () => { this.closeAll(); g.pickChoice(last); }, items: c.options.map((o, i) => ({ kind: 'btn' as const, label: o, act: () => { this.closeAll(); g.pickChoice(i); } })) });
-  }
-}
-
-// ───────────────────────── tiny code-drawn portraits ─────────────────────────
-function drawPortrait(cv: HTMLCanvasElement, who: string) {
-  const c = cv.getContext('2d')!; c.clearRect(0, 0, 32, 32);
-  const r = (col: string, x: number, y: number, w: number, h: number) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
-  const circ = (col: string, x: number, y: number, rad: number) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, rad, 0, 6.3); c.fill(); };
-  r('#241a2c', 0, 0, 32, 32);
-  switch (who) {
-    case 'Francis': r('#86a85f', 8, 9, 16, 17); r('#1c1a22', 7, 6, 18, 5); r('#4a6a9a', 8, 2, 16, 5); r('#e6e6e6', 8, 5, 16, 1); r('#5d7a40', 8, 12, 16, 3); r('#ffe27a', 11, 15, 3, 2); r('#ffe27a', 18, 15, 3, 2); r('#1c1a22', 12, 21, 8, 1); r('#9aa0a8', 5, 16, 3, 3); r('#9aa0a8', 24, 16, 3, 3); r('#3a4a6a', 6, 26, 20, 6); break;
-    case 'Nose Fur Alpha 2': circ('#6f6c98', 16, 17, 10); c.fillStyle = '#b26c3c'; c.beginPath(); c.moveTo(7, 12); c.lineTo(5, 1); c.lineTo(13, 9); c.fill(); c.beginPath(); c.moveTo(25, 12); c.lineTo(27, 1); c.lineTo(19, 9); c.fill();
-      r('#ff4a4a', 9, 14, 14, 3); r('#3d3b5c', 14, 20, 4, 3); c.strokeStyle = '#e6dcc0'; c.lineWidth = 1; for (let i = -3; i <= 3; i++) { c.beginPath(); c.moveTo(16, 23); c.lineTo(16 + i * 3, 30); c.stroke(); } break;
-    case 'Lilith': circ('#3a1232', 16, 14, 12); r('#3a1232', 5, 14, 22, 18); circ('#cba9dc', 16, 17, 8); r('#3a1232', 8, 8, 16, 4); c.fillStyle = '#1c1418'; c.beginPath(); c.moveTo(8, 8); c.lineTo(5, 0); c.lineTo(12, 6); c.fill(); c.beginPath(); c.moveTo(24, 8); c.lineTo(27, 0); c.lineTo(20, 6); c.fill();
-      r('#ffc04a', 11, 16, 3, 2); r('#ffc04a', 18, 16, 3, 2); r('#1c0818', 10, 14, 5, 1); r('#1c0818', 17, 14, 5, 1); r('#7a1a30', 14, 22, 6, 1); r('#7a1a30', 19, 21, 2, 1); r('#8a2d46', 8, 27, 16, 5); break;
-    case 'You': c.strokeStyle = '#e9e2c8'; c.lineWidth = 2; for (let i = 0; i < 4; i++) { c.beginPath(); c.ellipse(16, 14 + i * 4, 9 - Math.abs(i - 1.5), 2, 0, 0, 6.3); c.stroke(); } r('#e9e2c8', 15, 11, 2, 17);
-      c.fillStyle = '#e2aa3f'; c.font = 'bold 10px Georgia, serif'; c.textAlign = 'center'; c.fillText('?', 16, 9); break;
-    case 'The Custodian': circ('#7f9a84', 16, 18, 9); r('#4a5a7a', 7, 6, 18, 6); r('#4a5a7a', 7, 11, 22, 2); r('#ffe27a', 11, 17, 3, 3); r('#ffe27a', 18, 17, 3, 3); r('#56705c', 12, 23, 8, 1); c.fillStyle = '#7f9a84'; c.beginPath(); c.moveTo(7, 16); c.lineTo(1, 12); c.lineTo(7, 21); c.fill(); c.beginPath(); c.moveTo(25, 16); c.lineTo(31, 12); c.lineTo(25, 21); c.fill(); break;
-    case 'Mortimer': circ('#e8eef2', 16, 14, 10); r('#e8eef2', 6, 14, 20, 16); circ('#17121c', 12, 14, 2.4); circ('#17121c', 20, 14, 2.4); c.fillStyle = '#17121c'; c.beginPath(); c.ellipse(16, 21, 2.5, 3.5, 0, 0, 6.3); c.fill(); r('#4a3524', 6, 3, 20, 3); r('#4a3524', 10, 0, 12, 4); break;
-    case 'Barb': circ('#d9a441', 16, 6, 5); circ('#8fae7a', 16, 16, 9); r('#f2f2d0', 11, 14, 3, 3); r('#f2f2d0', 18, 14, 3, 3); r('#17121c', 12, 15, 1, 1); r('#17121c', 19, 15, 1, 1); r('#4a1f2e', 12, 21, 8, 1); r('#d98aa4', 6, 26, 20, 6); r('#f2ead8', 11, 26, 10, 6); break;
-    case 'Gourdon': circ('#e8862a', 16, 18, 11); r('#a02a2a', 8, 4, 16, 5); r('#1c1a22', 8, 8, 20, 2); c.fillStyle = '#ffe27a'; c.beginPath(); c.moveTo(10, 18); c.lineTo(12, 14); c.lineTo(14, 18); c.fill(); c.beginPath(); c.moveTo(18, 18); c.lineTo(20, 14); c.lineTo(22, 18); c.fill(); r('#ffe27a', 11, 22, 10, 2); r('#4f6a2a', 15, 1, 2, 3); break;
-    case 'Count Overdraft': r('#2a1830', 2, 20, 28, 12); circ('#d8dce6', 16, 15, 9); c.fillStyle = '#16141c'; c.beginPath(); c.moveTo(7, 12); c.lineTo(16, 16); c.lineTo(25, 12); c.lineTo(25, 5); c.lineTo(7, 5); c.fill(); r('#ff5a5a', 11, 16, 3, 2); r('#ff5a5a', 18, 16, 3, 2); r('#7a1a2a', 13, 22, 6, 1); r('#a02a2a', 13, 27, 6, 5); break;
-    default: r('#c9bd98', 6, 6, 20, 20); r('#8a7a50', 6, 6, 20, 2); r('#8a7a50', 6, 24, 20, 2); for (let i = 0; i < 4; i++) r('#5a4a30', 9, 11 + i * 3, 14 - (i % 2) * 4, 1);
   }
 }

@@ -3,7 +3,7 @@
 // that swap for expressions and for talking. Poses are driven procedurally from simulation state.
 import * as THREE from 'three/webgpu';
 import { box, cyl, sph, cone, torus, at, merge, shade, paint } from './geo';
-import { Atlas, Face, fit, skin, place, lathe, tube, blob, capsule, eye, brow, mouth, faceBase } from './model';
+import { Atlas, Face, fit, skin, place, lathe, tube, blob, capsule, eye, brow, mouth, faceBase, spiral, arcEye } from './model';
 import { C } from './props';
 import { Game } from '../sim/game';
 import { Francis, Bat, Lilith, Boss } from '../sim/bosses';
@@ -212,16 +212,6 @@ export class PlayerView {
 }
 
 // ───────────────────────── Francis ─────────────────────────
-function spiral(c: CanvasRenderingContext2D, x: number, y: number, r: number, col: string) {
-  c.strokeStyle = col; c.lineWidth = 1.8; c.beginPath();
-  for (let a = 0; a < Math.PI * 5; a += 0.3) { const rr = r * a / (Math.PI * 5); const px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr; if (a === 0) c.moveTo(px, py); else c.lineTo(px, py); }
-  c.stroke();
-}
-function arcEye(c: CanvasRenderingContext2D, x: number, y: number, w: number, col: string, up = true) {
-  c.strokeStyle = col; c.lineWidth = 2.6; c.lineCap = 'round'; c.beginPath();
-  c.moveTo(x - w / 2, y + (up ? 2 : -2)); c.quadraticCurveTo(x, y + (up ? -w * 0.5 : w * 0.5), x + w / 2, y + (up ? 2 : -2)); c.stroke();
-}
-
 export class FrancisView {
   root = new THREE.Group(); body = new THREE.Group(); head = new THREE.Group();
   arms: THREE.Group[] = []; fore: THREE.Group[] = []; legs: THREE.Group[] = [];
