@@ -31,6 +31,7 @@ const pct = (v: number) => Math.round(v * 100) + '%';
 
 export class UI {
   root: HTMLElement;
+  private shape!: HTMLElement; private shapeKey = '';
   private hud: HTMLElement; private ribs: HTMLElement; private frag: HTMLElement; private funny: HTMLElement; private wing: HTMLElement; private wingBar: HTMLElement;
   private tr: HTMLElement; private boss: HTMLElement; private zone: HTMLElement; private toasts: HTMLElement; private prompt: HTMLElement; private fork: HTMLElement;
   private caption: HTMLElement; private skip: HTMLElement; private fade: HTMLElement; private flashEl: HTMLElement;
@@ -46,7 +47,7 @@ export class UI {
     const mk = (cls: string, parent: HTMLElement = root, tag = 'div'): HTMLElement => { const e = document.createElement(tag); e.className = cls; parent.appendChild(e); return e; };
     this.hud = mk(''); this.hud.id = 'hud';
     const tl = mk('hud-tl', this.hud);
-    this.ribs = mk('ribs', tl); this.frag = mk('counter', tl); this.funny = mk('counter gold', tl); this.wing = mk('wing hide', tl);
+    this.ribs = mk('ribs', tl); this.frag = mk('counter', tl); this.funny = mk('counter gold', tl); this.shape = mk('shape hide', tl); this.wing = mk('wing hide', tl);
     this.wing.innerHTML = '<span>WING</span><div class="bar"><i></i></div><span class="pip"></span>'; this.wingBar = this.wing.querySelector('i')!;
     this.tr = mk('hud-tr', this.hud);
     this.boss = mk('boss hide', this.hud); this.zone = mk('zone title-font', this.hud); this.toasts = mk('toasts', this.hud);
@@ -94,7 +95,7 @@ export class UI {
   bark(who: string, text: string) { this.toast(`<b>${esc(who)}:</b> ${esc(text)}`, 'bark', 4.2); }
   showZone(name: string) { this.zone.textContent = name; this.zone.classList.add('on'); this.zoneT = 2.6; }
   private fmt(text: string): string { return this.input.tokens(text).replace(/\[([^\]]+)\]/g, '<b>$1</b>'); }
-  refreshLabels() { for (const h of this.hints) h.el.innerHTML = this.fmt(h.raw); this.promptKey = ''; this.lastCard = null; if (this.menuOpen) this.render(); }
+  refreshLabels() { for (const h of this.hints) h.el.innerHTML = this.fmt(h.raw); this.promptKey = ''; this.shapeKey = '?'; this.lastCard = null; if (this.menuOpen) this.render(); }
 
   update(g: Game, dt: number, inGame: boolean) {
     for (let i = this.hints.length - 1; i >= 0; i--) { const h = this.hints[i]; h.t -= dt; if (h.t <= 0) { h.el.remove(); this.hints.splice(i, 1); } }
@@ -117,6 +118,11 @@ export class UI {
       this.frag.innerHTML = `${BONE('#efe6c9')}<span>${st.fragments}<small> / ${st.fragmentsTotal}</small></span>`;
       this.funny.innerHTML = `${BONE('#e2aa3f')}<span>${st.funny}<small> / ${st.funnyTotal}</small></span>`;
     }
+    const sk = g.bones.has('legs') ? p.form + this.input.device : '';
+    if (sk !== this.shapeKey) {
+      this.shapeKey = sk; this.shape.classList.toggle('hide', !sk);
+      if (sk) this.shape.innerHTML = `<b>${p.form === 'upright' ? 'STANDING' : 'TORSO'}</b> <span>${esc(this.input.label('form'))}: ${p.form === 'upright' ? 'fall to pieces' : 'stand up'}</span>`;
+    }
     const showWing = g.bones.has('wing') && (!p.grounded || p.gliding) && g.mode === 'play';
     this.wing.classList.toggle('hide', !showWing);
     if (showWing) {
@@ -128,7 +134,7 @@ export class UI {
     const b = g.activeBoss();
     const bk = b ? `${b.id}|${b.hits}|${b.vulnerable}` : '';
     if (bk !== this.bossKey) {
-      this.bossKey = bk; this.boss.classList.toggle('hide', !b);
+      this.bossKey = bk; this.boss.classList.toggle('hide', !b); this.toasts.classList.toggle('low', !!b);
       if (b) {
         let pips = '';
         for (let i = 0; i < b.maxHits; i++) pips += `<div class="pip ${i < b.maxHits - b.hits ? '' : 'gone'}"></div>`;
@@ -272,15 +278,16 @@ export class UI {
   showPause(g: Game) {
     const a = this.app;
     const items: Item[] = [
+      { kind: 'text', label: '', html: `<small style="opacity:.75;letter-spacing:.1em">WHAT NOW</small><br>${esc(g.objective())}` },
       { kind: 'btn', label: 'Resume', act: () => a.resume() },
       { kind: 'btn', label: 'Bones & Memories', act: () => this.showLog(g) },
       { kind: 'btn', label: 'Controls', act: () => this.showControls() },
       { kind: 'btn', label: 'Options', act: () => this.showOptions() },
       { kind: 'btn', label: 'Restart from checkpoint', act: () => this.confirm('Back to the checkpoint?', 'You keep every bone, memory and collectible. You only lose your position.', 'Restart from checkpoint', () => a.restartCheckpoint()) },
     ];
-    if (g.sliceComplete) items.splice(1, 0, { kind: 'btn', label: 'Opening act results', act: () => { this.closeAll(); g.showComplete(); } });
+    if (g.sliceComplete) items.splice(2, 0, { kind: 'btn', label: 'Opening act results', act: () => { this.closeAll(); g.showComplete(); } });
     items.push({ kind: 'btn', label: 'Quit to title', act: () => this.confirm('Quit to title?', 'Progress is saved at checkpoints and pickups.', 'Quit to title', () => a.quitToTitle()) });
-    this.push({ title: 'Paused', items, focus: 0, back: () => a.resume() });
+    this.push({ title: 'Paused', items, focus: 1, back: () => a.resume() });
   }
 
   showOptions() {

@@ -1,0 +1,65 @@
+# Bon3D/R: decision log
+
+Every default taken while building the slice, with the reason and how to undo it. IDs are stable.
+Source labels follow the PDD: **P** = Pat's binding decision, **D** = default taken here under the
+creative delegation in P29. Nothing below is canon just because it shipped; say the word and it changes.
+
+## Decisions
+
+| ID | Decision | Why | To change it |
+|---|---|---|---|
+| X01 | Full three-boss opening act, not a shorter slice. | PDD §1.3 and §9.3 make it the proposed baseline; P12 asks for a memorable starting place rather than a duration. | Scope is data: remove zones or encounters in `src/sim/level.ts` and `game.ts`. |
+| X02 | three.js pinned at exactly 0.187.0, `WebGPURenderer` from `three/webgpu`, automatic WebGL2 fallback, `?gl=1` to force the fallback. | P13/P24. The renderer options and backend flags were read from the installed package before use, not assumed. | `package.json`, `src/render/renderer.ts`. |
+| X03 | TypeScript, Vite, vitest. One runtime dependency (three). | Reproducible build, static output, no backend. | — |
+| X04 | Simulation has no rendering or browser code and steps at a fixed 60 Hz. | Lets the whole game be played by a script in tests; movement never depends on frame rate. | — |
+| X05 | Own kinematic collision: spheres against boxes, pitched boxes (ramps) and cylinders. No physics library. The same shapes are drawn as the level. | Deterministic, small, and collision can never disagree with what is visible (PDD §4.3 asks for a non-tumbling motor). | `src/sim/colliders.ts`, `player.ts`. |
+| X06 | Bone order: Lumbar Support (tutorial) → sword (causeway) → legs (from Francis) → Bone Wing (from the bat) → Kiss Mark (from Lilith). No skull, no arms. | P14 puts the skull last and makes reconfiguration core. Legs are needed for the configuration contract in §4.1.1, so they arrive early enough to matter. | `BONES` in `src/data/defs.ts`; grant points in `game.ts`. |
+| X07 | Two shapes: rolling torso and standing. Switched on LB / C / FORM. Heart On is on Y / Q. | A dedicated, always-available button for the core mechanic (PDD §4.2 asks for a configuration selector on every scheme). | `DEFAULT_BINDINGS`, `PAD` in `src/input/input.ts`. |
+| X08 | The wing gives one extra jump in either shape, but glides only when standing. It is drawn as a pair; the item stays "Bone Wing", singular. | Keeps both shapes useful after the wing and gives the shapes exclusive traversal (P14). Pair vs single was left open in the PDD. | `player.ts` (glide condition), `characters.ts` (`wingGeo`). |
+| X09 | Legs that are "set down" are carried as a crossed-bone bundle on the back. Bones can never be dropped in the world or lost. | PDD §4.1.1: never lose a permanently acquired bone. | `PlayerView` in `characters.ts`. |
+| X10 | Damage does not knock pieces off. | P26 left this open; forced shape changes mid-fight would fight the controls. Not built rather than half-built. | Would be a hook in `Game.hurtPlayer`. |
+| X11 | Lilith's reward is **Heart On**, delivered as a kiss mark on the sternum. | Pat said "Fable picks". It is the PDD's own fallback, and with this level it has clear puzzle use (heart locks, dragging a caged block onto a button, pulling pickups, opening a cage in town) and combat use (yanks and stuns pests). The other nine candidates stay in the PDD pool. | `doHeart` in `game.ts`; text in `defs.ts`. |
+| X12 | The slice completes when you stand at the world marker beyond the heart gate, not at the moment of reconciliation. | Acceptance item A20 wants the reward to open a physical threshold; ending there makes the player use it once. | `updateTriggers` in `game.ts`. |
+| X13 | Franken Line: two branches that rejoin; no choice means the Belfry Express; options that would double back are never offered; the cart can hop; barriers cost a rib; running out rolls you back to the station you left; quick travel appears once both stations are known. | PDD §5.3. The "no doubling back" rule exists because a test found a rider who made no choice looping between the junction and the merge forever. | `stepRail`, `onward`, `forkFor` in `game.ts`; track shapes in `rail.ts`. |
+| X14 | Four ribs; a fall costs only position; checkpoints heal fully and save. | PDD §4.5 defaults; forgiving retries. | `game.ts`. |
+| X15 | Rev and brake share a button: it brakes first, and the wind-up only begins once nearly stopped. Jump cancels a wind-up. | Without this, braking near a hazard and letting go fired the torso into it (found by the test bot in the steam corridor). | `player.ts`. |
+| X16 | While walking or rolling, lips up to about a quarter of a metre are stepped over. In the air the strict slope limit applies, so ledges still need a real jump. | A 6 cm seam at the top of Lilith's ramp blocked walking back up (found by the completionist test). | `walkNy` in `player.ts`. |
+| X17 | A puzzle gate latches open for good once a block is parked on its button. Standing on the button yourself only holds it while you stand there. | Otherwise Heart On could later drag the block off and shut a gate behind the player. | `updatePlates` in `game.ts`. |
+| X18 | Collecting: 40 fragments (counter only), 3 Funny Bones (two open the pub cellar for a fifth rib), 2 mementos (lore). No currency, shop or badge system. | P21/P22/P28: collectathon first, major pickups with gameplay consequences, no grind gate. | `level.ts`, `collect` in `game.ts`. |
+| X19 | Names written for the slice: The Big Finish, Sore Loser's Causeway, Dead End, Belfry Works, The Belfry, Wingding Terraces, The Old Flame, World's Edge; The Custodian, Mortimer, Barb, Gourdon, Count Overdraft; ankle biters and rivet rats; Rev Roll, Stand-Up Routine, Fall to Pieces, Wing It; The Heirloom, Lumbar Support, the Spare Spare Rib. From the PDD's candidate list: Dead End, Stiff Upper Lip, Grave Mistakes, Marrow Tomorrow, Pelvic Thrust, Spare Ribs, Funny Bones, Heart On. | P29 delegation. Only the title, Franken Line, Nose Fur Alpha 2, Bone Wing and Muscle Memory were approved names. | Strings in `src/data/defs.ts` and `src/sim/level.ts`. |
+| X20 | The villain appears only as a cloaked silhouette with red eyes in the opening, and he walks off west carrying a skull. Lilith's last line says he "has your skull". | PDD §2.3 asks for an obscured figure and no name or origin. **That he personally holds the skull is something I added** to give the ending a direction to point; it is not established by Pat. | Opening staging in `main.ts`; the `ending` lines in `defs.ts`. |
+| X21 | Tone: innuendo, puns and mild swearing ("prick", "pissed", and the PDD's own "Christ"). No graphic sexual or violent imagery. Lilith is drawn clothed. | P05, PDD §2.4 and §7.2. | `defs.ts`. |
+| X22 | One graphics joke: the single high-resolution "ray-traced" puddle that bankrupted Count Overdraft. | PDD §2.4 says use one, not a running gag. | `buildPuddle` in `world.ts`. |
+| X23 | All dialogue is text with per-character synthesised blips. There is no separate subtitles switch because text is the only channel. | PDD §7.4. | — |
+| X24 | Saves go to `localStorage` with a backup slot; a damaged save is kept aside and reported, never overwritten silently. Saved at checkpoints, rewards and pickups. | PDD §8.3. | `src/sim/save.ts`. |
+| X25 | Blob shadows only; no real-time shadow maps. | The blob under the character is the classic landing aid and costs nothing on a phone. PDD §8.1 mentions testing shadows: there are no shadow maps to test. | Would be a light setting in `world.ts`. |
+| X26 | UI is a DOM overlay using system fonts. No font files are shipped. | Crisp text at any resolution; nothing to license. | `src/ui/`. |
+| X27 | Solid props (trees, lamps, benches, townsfolk, checkpoint posts) have invisible colliders; signposts do not. | Nobody should walk through furniture, but a signpost in a narrow path should not block it. | `Builder.prop` in `level.ts`. |
+| X28 | Lock-on only steers the camera. | PDD §4.5: optional, not required for ordinary play. | `camera.ts`. |
+| X29 | Not built: boss rematches, damage-induced disassembly, a Windows executable, badge points, companions as active partners. | All marked optional, open or later in the PDD. | — |
+| X30 | The PDD's suggested `Interactable / Damageable / WeightReceiver / AbilityGate` interfaces are realised as typed data lists handled by `Game`, not as classes. | Less code for the same behaviour at this size. | — |
+| X31 | Published to GitHub Pages from a `gh-pages` branch by `npm run deploy`, using ordinary commits and pushes. | Pat approved Pages if free. GitHub's documentation states Pages "is available in public repositories with GitHub Free"; the repository is public. | Delete the branch or turn Pages off in repository settings. |
+| X32 | `window.__bon3dr` is left in the build. | Used for the browser checks in the QA report; harmless. | Last lines of `src/main.ts`. |
+| X33 | This repository's commits use the account's GitHub no-reply address. | GitHub rejected the first push with "GH007: Your push would publish a private email address". The setting is local to this clone. One unpushed local commit was re-authored; nothing on GitHub was rewritten. | `git config --local user.email`. |
+
+## Deviations from the PDD, in one place
+
+| PDD says | Built | Decision |
+|---|---|---|
+| §4.1 table: after Francis the body is unchanged by default | Francis returns the legs | X06 |
+| §4.2: Y = equipped ability, LB = optional defensive action, D-pad = equipment | Y = Heart On, LB = change shape, D-pad = movement and menus | X07 |
+| §8.4: SliceComplete follows LilithReconciled | Completion is at the world marker after using her reward | X12 |
+| §8.1: test shadows | Blob shadows only | X25 |
+| §8.5: `dist/` as the playable output | `dist/` is built on demand and published to `gh-pages`; the committed artifact is `build/Bon3D-R.html` | — |
+| §6.2: subtitles setting | Not a setting; all speech is text | X23 |
+
+## Open questions for Pat
+
+1. Names in X19: keep, change, or leave as placeholders?
+2. X20: is "the villain has the skull" acceptable, or should the ending not say where it is?
+3. Heart On as Lilith's gift (X11): keep, or try another from the pool?
+4. Should damage knock pieces off (X10)?
+5. One wing or two (X08)?
+6. Legs from Francis (X06): right moment, or too early?
+7. Swearing level (X21): about right?
+8. Difficulty and length: the test bot beats each boss in under 30 seconds of game time and the critical path in about 3 minutes without reading anything. Human numbers need a human.

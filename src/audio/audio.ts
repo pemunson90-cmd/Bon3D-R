@@ -160,7 +160,7 @@ export class AudioSys {
   private applyVol() {
     if (!this.ctx) return;
     const t = this.ctx.currentTime;
-    this.musicBus.gain.setTargetAtTime(this.vol.music * 0.55, t, 0.05);
+    this.musicBus.gain.setTargetAtTime(this.vol.music * 0.72, t, 0.05);
     this.sfxBus.gain.setTargetAtTime(this.vol.sfx * 0.9, t, 0.05);
     this.voiceBus.gain.setTargetAtTime(this.vol.voice * 0.7, t, 0.05);
   }
@@ -247,7 +247,7 @@ export class AudioSys {
     this.cur = { id, gain: g, step: 0, next: t + 0.12 };
   }
   private duck(sec: number) {
-    if (!this.ctx) return; const t = this.ctx.currentTime, v = this.vol.music * 0.55;
+    if (!this.ctx) return; const t = this.ctx.currentTime, v = this.vol.music * 0.72;
     this.musicBus.gain.cancelScheduledValues(t); this.musicBus.gain.setTargetAtTime(v * 0.3, t, 0.04); this.musicBus.gain.setTargetAtTime(v, t + sec, 0.25);
   }
   private seq(bus: AudioNode, inst: string, notes: string, stepDur: number, vol: number, t0: number) {

@@ -97,6 +97,13 @@ describe('full route', () => {
     expect(g.bones.has('legs')).toBe(true);
     expect(g.player.form).toBe('upright');
     expect(g.flags.has('rail_unlocked')).toBe(true);
+    // he stays in the yard as a friend you can talk to
+    const f = g.bosses.francis;
+    bot.go(f.pos.x + 1.6, f.pos.z - 1.6, { tol: 0.8, timeout: 10 });
+    expect(g.prompt?.label).toContain('Francis');
+    bot.press('interact'); expect(g.mode).toBe('dialogue'); bot.settle();
+    expect(g.hurtPlayer(f.pos.x, f.pos.z)).toBe(true);        // (sanity: damage still works outside dialogue)
+    g.player.health = g.player.maxHealth;
   });
 
   it('save/reload after Francis keeps rewards and the friend state', () => {
@@ -182,6 +189,10 @@ describe('full route', () => {
     expect(g.bones.has('wing')).toBe(true);
     expect(g.skills.has('wing')).toBe(true);
     expect(g.bosses.bat.state).toBe('friend');
+    const nb = g.bosses.bat;
+    bot.go(nb.pos.x - 1.5, nb.pos.z - 1.5, { tol: 0.9, timeout: 10 });
+    expect(g.prompt?.label).toContain('Nose Fur Alpha 2');
+    bot.press('interact'); expect(g.mode).toBe('dialogue'); bot.settle();
   });
 
   it('resumed run: reload the save after the bat and carry on from the checkpoint', () => {

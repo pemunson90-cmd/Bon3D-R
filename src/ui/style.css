@@ -22,6 +22,9 @@ html, body { margin: 0; height: 100%; background: #07060c; overflow: hidden; col
 .counter { display: flex; align-items: center; gap: .4em; font-weight: 900; font-size: 1.15em; text-shadow: 0 2px 0 var(--ink), 0 0 6px #000; }
 .counter svg { width: 1.5em; height: 1.5em; filter: drop-shadow(0 2px 0 var(--ink)); }
 .counter.gold { color: var(--gold); }
+.shape { font-size: .82em; text-shadow: 0 2px 0 var(--ink), 0 0 6px #000; }
+.shape b { color: var(--gold); letter-spacing: .08em; }
+.shape span { opacity: .85; }
 .wing { display: flex; align-items: center; gap: .4em; font-weight: 900; text-shadow: 0 2px 0 var(--ink); }
 .wing .bar { width: 7em; height: .7em; border: 2px solid var(--ink); background: rgba(0, 0, 0, .5); border-radius: 6px; overflow: hidden; }
 .wing .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--bone), #9fd8ff); }
@@ -35,6 +38,7 @@ html, body { margin: 0; height: 100%; background: #07060c; overflow: hidden; col
 .zone { position: absolute; left: 0; right: 0; top: 22%; text-align: center; font-size: 2.6em; opacity: 0; text-shadow: 0 3px 0 var(--ink), 0 0 14px #000; transition: opacity .6s; }
 .zone.on { opacity: 1; }
 .toasts { position: absolute; left: 50%; top: calc(4.6em + var(--safe-t)); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; width: min(92vw, 44em); }
+.toasts.low { top: calc(7.6em + var(--safe-t)); }
 .toast { background: rgba(23, 18, 28, .86); border: 3px solid var(--ink); outline: 2px solid var(--bone2); border-radius: 10px; padding: .45em .9em; text-align: center; animation: drop .25s; }
 .toast.hint { background: rgba(58, 44, 64, .94); outline-color: var(--gold); font-weight: 700; }
 .toast.bark { outline-color: var(--pink); font-style: italic; }

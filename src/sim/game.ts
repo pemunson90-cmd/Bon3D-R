@@ -228,6 +228,20 @@ export class Game implements BossHost {
     };
   }
 
+  /** One-line nudge toward the next step, shown in the pause menu. Derived from progress, never stored. */
+  objective(): string {
+    if (this.sliceComplete) return 'The opening act is done. Everything left is optional: fragments, Funny Bones, friends to pester.';
+    if (!this.bones.has('lumbar')) return 'There is a piece of you up on the rubble in The Big Finish. Take the ramp and bounce the gap.';
+    if (!this.flags.has('gong_arena')) return 'Rev up and smash the rubble by the east wall, then ring the bell behind it.';
+    if (!this.bones.has('sword')) return 'The east gate is open. Something pointy is stuck in a stone on the causeway.';
+    if (!this.defeated.has('francis')) return 'Francis is sulking in his yard, south of Dead End. Go and be caught. Or not caught.';
+    if (!this.stations.has('stationB')) return 'The Franken Line is running. Board at Dead End station, on the east side of town.';
+    if (!this.defeated.has('bat')) return 'Climb Belfry Works: fold up for the pipe, stand up for the step, mind the crushers. The bat is at the top.';
+    if (!this.defeated.has('lilith')) return 'Wing it down the terraces from the Belfry to The Old Flame. Someone there is not happy with you.';
+    if (!this.flags.has('latch_gate')) return 'Lilith left a mark. Use Heart On near the heart locks on the gate behind her.';
+    return 'Past the heart gate: a button, a caged block, and the edge of the world. Things come when you call.';
+  }
+
   say(idOrLines: string | Line[], onDone?: () => void) {
     const lines = typeof idOrLines === 'string' ? DIALOGUE[idOrLines] : idOrLines;
     if (!lines || !lines.length) { onDone?.(); return; }
@@ -437,7 +451,7 @@ export class Game implements BossHost {
   gateWantsOpen(g: GateDef): boolean {
     const r = g.rule;
     if (r.flag) return this.flags.has(r.flag);
-    if (r.plate) return !!this.plateDown[r.plate];
+    if (r.plate) return !!this.plateDown[r.plate] || this.flags.has('latch:' + r.plate);
     if (r.fight) return !(this.bosses as any)[r.fight].active;
     if (r.needBoss) return this.defeated.has(r.needBoss) && !(this.bosses as any)[r.needBoss].active;
     return false;
@@ -462,7 +476,11 @@ export class Game implements BossHost {
       let down = false;
       if (p.grounded && hyp(p.pos.x - pl.pos.x, p.pos.z - pl.pos.z) < pl.r && Math.abs(p.pos.y - p.r - pl.pos.y) < 0.5) down = true;
       for (const b of this.blocks) {
-        if (hyp(b.col.c.x - pl.pos.x, b.col.c.z - pl.pos.z) < pl.r * 0.95 && Math.abs(b.col.c.y - 0.6 - pl.pos.y) < 0.4) down = true;
+        if (hyp(b.col.c.x - pl.pos.x, b.col.c.z - pl.pos.z) < pl.r * 0.95 && Math.abs(b.col.c.y - 0.6 - pl.pos.y) < 0.4) {
+          down = true;
+          // a block parked on a plate latches its gate open for good, so nothing can shut behind the player later
+          if (!this.flags.has('latch:' + pl.id)) { this.flags.add('latch:' + pl.id); this.sfx('unlock', pl.pos.x, pl.pos.y, pl.pos.z); this.toast('Click. That gate is staying open.'); this.save(); }
+        }
       }
       if (down !== this.plateDown[pl.id]) {
         this.plateDown[pl.id] = down;

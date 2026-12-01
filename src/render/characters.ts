@@ -46,7 +46,7 @@ export class PlayerView {
   legs: { hip: THREE.Group; knee: THREE.Group }[] = [];
   wings: { root: THREE.Group; fore: THREE.Group; side: number }[] = [];
   visRoll = 0; lastRoll = 0; walk = 0; flapT = 0; lastAir = 0; rb = 0; heading = 0; glideK = 0; standK = 0; lastForm = '';
-  assembleT = 0;
+  assembleT = 0; idleT = 0;
 
   constructor(m: Mats) {
     const b = C.bone, bd = 0xb9ad8c;
@@ -107,6 +107,10 @@ export class PlayerView {
     if (this.assembleT > 0) this.assembleT -= dt;
     const pop = this.assembleT > 0 ? 1 + Math.sin(this.assembleT / 0.3 * Math.PI) * 0.25 : 1;
     this.standK = damp(this.standK, upright ? 1 : 0, 16, dt);
+    // restless when left alone: he looks about, fidgets, taps a foot (personality without a face, P19)
+    this.idleT = (sp < 0.25 && p.grounded && g.mode === 'play' && !p.charging && thrust === 0) ? this.idleT + dt : 0;
+    const fid = this.idleT > 3 ? Math.min(1, (this.idleT - 3) / 0.6) : 0;
+    const look = fid * Math.sin(this.idleT * 1.7) * 0.55, hopF = fid * Math.max(0, Math.sin(this.idleT * 2.4 + 1) - 0.86) * 0.9;
 
     this.lumbar.visible = has('lumbar');
     this.sword.visible = has('sword');
@@ -139,7 +143,7 @@ export class PlayerView {
       const bob = p.grounded ? Math.abs(Math.sin(this.walk)) * 0.05 * stride : 0;
       const lean = this.glideK * 1.05 + stride * 0.12 - thrust * 0.45;
       this.torso.position.set(0, 1.03 + bob - this.glideK * 0.25, this.glideK * 0.3 - thrust * 0.1);
-      this.torso.rotation.set(lean, 0, Math.sin(this.walk) * 0.06 * stride);
+      this.torso.rotation.set(lean, look, Math.sin(this.walk) * 0.06 * stride + fid * Math.sin(this.idleT * 3.1) * 0.04);
       this.torso.scale.set(pop, (1 - p.landSquash * 0.15) * pop, pop);
       this.pelvis.position.set(0, 0.5 + bob * 0.6, thrust * 0.3);
       this.pelvis.rotation.set(-thrust * 0.55 + this.glideK * 0.5, 0, 0);
@@ -150,6 +154,7 @@ export class PlayerView {
         let hipR = Math.sin(ph) * 0.75 * stride, kneeR = Math.max(0, -Math.cos(ph)) * 1.0 * stride;
         if (air) { hipR = p.gliding ? 0.9 : -0.7 + i * 0.25; kneeR = p.gliding ? 0.2 : 1.1; }
         hipR -= thrust * 0.35;
+        if (fid > 0 && i === 0 && !air) kneeR = Math.max(0, Math.sin(this.idleT * 9)) * 0.5 * fid;   // foot tap
         l.hip.rotation.x = damp(l.hip.rotation.x, -hipR, 22, dt); l.knee.rotation.x = damp(l.knee.rotation.x, kneeR, 22, dt);
         l.hip.position.y = 0.48 + bob * 0.6; l.hip.position.z = thrust * 0.26;
       }
@@ -163,8 +168,8 @@ export class PlayerView {
       if (this.rb < 0.98) this.visRoll = dampAngle(this.visRoll, 0, (1 - this.rb) * 14, dt);
       const squash = 1 - p.landSquash * 0.22 - (p.charging ? 0.1 : 0);
       const jig = p.charging ? Math.sin(time * 60) * 0.02 * p.charge : 0;
-      this.torso.position.set(jig, lerp(0.1, 0, this.rb) - (1 - squash) * 0.3, 0);
-      this.torso.rotation.set(this.visRoll, 0, 0);
+      this.torso.position.set(jig, lerp(0.1, 0, this.rb) - (1 - squash) * 0.3 + hopF, 0);
+      this.torso.rotation.set(this.visRoll, look, fid * Math.sin(this.idleT * 2.9) * 0.08);
       this.torso.scale.set((1 + (1 - squash) * 0.5) * pop, squash * pop, pop);
       const oy = lerp(-0.3, -0.08, this.rb);
       this.pelvis.position.set(jig, oy * Math.cos(this.visRoll) - thrust * 0.02, oy * Math.sin(this.visRoll) + thrust * 0.32);
@@ -477,7 +482,9 @@ export function cartModel(m: Mats): THREE.Group {
   const ir = 0x4a4d58, cu = C.copper;
   const g = new THREE.Group();
   const parts = [at(box(1.5, 0.12, 2.1, ir), 0, 0.42, 0), at(box(0.1, 0.7, 2.1, cu, 0x7a4a26), -0.74, 0.8, 0), at(box(0.1, 0.7, 2.1, cu, 0x7a4a26), 0.74, 0.8, 0),
-    at(box(1.5, 0.7, 0.1, cu, 0x7a4a26), 0, 0.8, 1.04), at(box(1.5, 0.7, 0.1, cu, 0x7a4a26), 0, 0.8, -1.04), at(box(1.62, 0.1, 2.24, ir), 0, 1.18, 0),
+    at(box(1.5, 0.7, 0.1, cu, 0x7a4a26), 0, 0.8, 1.04), at(box(1.5, 0.7, 0.1, cu, 0x7a4a26), 0, 0.8, -1.04),
+    // open-topped tub: a rim of four strips, not a lid
+    at(box(0.14, 0.1, 2.3, ir), -0.76, 1.18, 0), at(box(0.14, 0.1, 2.3, ir), 0.76, 1.18, 0), at(box(1.66, 0.1, 0.14, ir), 0, 1.18, 1.08), at(box(1.66, 0.1, 0.14, ir), 0, 1.18, -1.08),
     at(cyl(0.05, 0.05, 0.4, 5, ir), 0, 1.3, 1.15), at(cyl(0.07, 0.07, 0.3, 6, 0x9aa0a8), -0.82, 0.86, 0.6, 0, 0, Math.PI / 2), at(cyl(0.07, 0.07, 0.3, 6, 0x9aa0a8), 0.82, 0.86, 0.6, 0, 0, Math.PI / 2)];
   for (const [x, z] of [[-0.7, 0.7], [0.7, 0.7], [-0.7, -0.7], [0.7, -0.7]]) parts.push(at(cyl(0.3, 0.3, 0.12, 9, 0x2a2c34), x, 0.3, z, 0, 0, Math.PI / 2));
   g.add(mk(parts, m.vc), mk([at(box(0.2, 0.24, 0.2, 0xffe0a0, 0xf2a03a), 0, 1.62, 1.15)], m.glow));

@@ -12,7 +12,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "deploy": "npm run build && node scripts/deploy-pages.mjs",
-    "check": "tsc --noEmit && vitest run"
+    "check": "tsc --noEmit && vitest run",
+    "single": "npm run build && node scripts/single-file.mjs"
   },
   "repository": {
     "type": "git",

@@ -435,7 +435,7 @@ export function buildLevel(): Level {
   B.box(19.7, 16.1, -41.3, 0.3, 2.1, 0.8, 'brick'); B.box(19.7, 16.1, -37.3, 0.3, 2.1, 0.8, 'brick');
   B.box(19.7, 17.5, -39.3, 0.3, 0.7, 1.2, 'brick');
   plates.push({ id: 'plate_pen', pos: v3(15.5, 14, -39.3), r: 1.1 });
-  block('block_pen', 9.5, 14, -39.3, v3(8, 14, -41.4), v3(17, 14, -37.6));
+  block('block_pen', 9.8, 14, -39.3, v3(9.4, 14, -41.4), v3(17, 14, -38.4));   // bounds leave room to get behind it on every side
   item('memo_guide', 'memo', 24.5, 14.8, -39, 'works', true, { ref: 'lore_guide' });
   frag(22.2, 14.7, -40.5); frag(26, 14.7, -37.8);
   // signal box steps (wing alternative)
