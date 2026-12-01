@@ -12,6 +12,18 @@ commit `9367b39`; its screenshots are kept in [`docs/qa/screens/build-f9178a8/`]
 | Site bundle | `assets/index-viR3VVYX.js`, 1,143,133 bytes, SHA-256 `131f0eddba0b61bb6d0f8ae4f94d522816eccf4b54610b860a60e9c1ad568c54`; `assets/index-DDjZswqq.css`, SHA-256 `84ba6f6aba8acfd2f8ecefc6f8a5aba7c32880f7da23eedf131812a7bd6cb335` |
 | Live site | https://pemunson90-cmd.github.io/Bon3D-R/ served exactly those two files when checked (hashes computed in the page from the downloaded bytes: "131f0eddba0b61bb6d0f8ae4f94d522816eccf4b54610b860a60e9c1ad568c54 1143133" and "84ba6f6aba8acfd2f8ecefc6f8a5aba7c32880f7da23eedf131812a7bd6cb335 14063") |
 
+**Addendum, later the same day (one change after everything below was gathered).** Pat asked for the
+cornered camera to follow the industry standard. The next commit after `0ce9da0` makes the level
+camera the default (it keeps its angle, comes closer, and the hero is hidden within 1.15 m) and turns
+the overhead camera described in this report into an Options switch, off by default (DECISIONS X50).
+For that commit: `npm test` gave "Test Files  7 passed (7) / Tests  104 passed (104)" (the extra test
+is the level style in `tests/camera.test.ts`); the single file was rebuilt, 1,158,541 bytes, SHA-256
+`d0af404459bcdf81c8a7530d02c4fb4ea34a25b6bfc76c611e348337f2e33ff8`; the site bundle became
+`assets/index-BeEHLwT1.js`, SHA-256 `6864682a607af7511101cf8ec6cff26365ad6905a273b52aac1e6c24afa11c8f`.
+**The in-app replays, screenshots and browser measurements below were not repeated on it.** They
+describe `0ce9da0`, where the overhead camera was always on; screens `30` and `31` now show the
+optional style.
+
 Machine: Windows (NT 10.0), Chromium inside the Claude desktop app, WebGPU adapter reported as
 "nvidia turing". One machine only.
 
@@ -214,9 +226,11 @@ acted on was first reproduced by a test or confirmed in the source.
 
 - Feel, difficulty, frame rate and sound quality are unverified (see the top of this report).
 - Boss fights are tuned by a script. A person may find them short or easy, or the opposite.
-- Near the edge of a boss arena, with the camera pointing at the middle, the camera looks down from
-  above and the boss can be off the top of the screen until the hero steps in a metre or two. Chosen
-  over the hero vanishing; whether it feels right needs play.
+- Backed right against a wall or the edge of a boss arena, with the camera pointing away from it, the
+  hero is hidden (at once, not with a fade) and the view is from just behind their head until they
+  step away. That is the default since the addendum at the top. With "Overhead camera when cornered"
+  switched on, the camera looks down from above instead and the boss can be off the top of the screen.
+  Which feels right needs play.
 - Only keyboard keys can be rebound; controller and touch layouts are fixed.
 - A controller alone may not be able to start the sound until one tap, click or key press.
 - No boss rematches, no damage-knocks-pieces-off, no Windows executable (all optional or open in the PDD).

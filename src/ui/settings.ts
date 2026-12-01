@@ -5,13 +5,13 @@ export interface Settings {
   music: number; sfx: number; voice: number;
   sens: number; invertY: boolean; invertX: boolean; autoCam: boolean; camDist: number;
   textSpeed: number; shake: number; renderScale: number; retro: boolean; rumble: boolean; touchScale: number;
-  showFps: boolean;
+  showFps: boolean; overheadCam: boolean;
   bindings: Bindings;
 }
 export const SETTINGS_KEY = 'bon3dr.settings.v1';
 export const defaultSettings = (): Settings => ({
   music: 0.7, sfx: 0.8, voice: 0.8, sens: 1, invertY: false, invertX: false, autoCam: true, camDist: 5,
-  textSpeed: 1, shake: 1, renderScale: 1, retro: false, rumble: true, touchScale: 1, showFps: false,
+  textSpeed: 1, shake: 1, renderScale: 1, retro: false, rumble: true, touchScale: 1, showFps: false, overheadCam: false,
   bindings: JSON.parse(JSON.stringify(DEFAULT_BINDINGS)),
 });
 

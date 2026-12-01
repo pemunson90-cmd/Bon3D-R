@@ -231,7 +231,7 @@ async function boot() {
       if (game.mode === 'cutscene' && game.cutscene) stageOpening(game.cutscene.t);
       if (game.mode === 'choice' && game.choice && !ui.menuOpen) { input.holdNav(); ui.showChoice(game); }
       if (game.mode === 'complete' && !ui.menuOpen) { input.holdNav(); ui.showComplete(game); }
-      cam.update(game, input.lookX, input.lookY, dt, { sens: 1, invertY: settings.invertY, invertX: settings.invertX, auto: settings.autoCam && !(input.device === 'kbm' && document.pointerLockElement === canvas), lock: input.lock, shakeScale: settings.shake, dist: settings.camDist }, time, input.take('recenter'), external ? 1 : Math.min(1, acc / STEP));
+      cam.update(game, input.lookX, input.lookY, dt, { sens: 1, invertY: settings.invertY, invertX: settings.invertX, auto: settings.autoCam && !(input.device === 'kbm' && document.pointerLockElement === canvas), lock: input.lock, shakeScale: settings.shake, dist: settings.camDist, overhead: settings.overheadCam }, time, input.take('recenter'), external ? 1 : Math.min(1, acc / STEP));
     }
 
     // events raised outside a step (a menu action, a respawn from the pause menu) are delivered this frame too
@@ -259,7 +259,7 @@ async function boot() {
   gfx.renderer.setAnimationLoop(() => frame());
 
   // Debug handle for automated checks and curious people. Not used by the game itself.
-  const camOpts = () => ({ sens: 1, invertY: settings.invertY, invertX: settings.invertX, auto: false, lock: input.lock, shakeScale: 0, dist: settings.camDist });
+  const camOpts = () => ({ sens: 1, invertY: settings.invertY, invertX: settings.invertX, auto: false, lock: input.lock, shakeScale: 0, dist: settings.camDist, overhead: settings.overheadCam });
   (window as any).__bon3dr = {
     game, world, cam, input, audio, gfx, ui, app, get state() { return state; },
     /** Hand the simulation to an outside driver: the frame loop stops stepping it. */

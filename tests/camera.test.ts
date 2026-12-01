@@ -11,7 +11,7 @@ import { CameraRig, CamOpts } from '../src/render/camera';
 import { HOLLOW } from '../src/sim/level';
 
 const DT = 1 / 60;
-const OPTS: CamOpts = { sens: 1, invertY: false, invertX: false, auto: true, lock: false, shakeScale: 0, dist: 5 };
+const OPTS: CamOpts = { sens: 1, invertY: false, invertX: false, auto: true, lock: false, shakeScale: 0, dist: 5, overhead: true };
 const run = (g: Game, sec: number, inp: Partial<SimInput> = {}) => { for (let i = 0; i < Math.round(sec * 60); i++) { g.step(DT, { ...emptyInput(), ...inp }); g.events.length = 0; } };
 function fresh(): Game { const g = new Game(new MemoryKV()); g.newGame(); run(g, 1); run(g, DT, { skip: true }); run(g, 0.5); return g; }
 
@@ -48,7 +48,23 @@ function settle(g: Game, cam: CameraRig, yaw: number, pitch = 0.36) {
   for (let i = 0; i < 120; i++) cam.update(g, 0, 0, 1 / 30, OPTS, 0, false);
 }
 
-describe('camera with a wall right behind the hero', () => {
+describe('camera in the default level style', () => {
+  it('backed against a wall it keeps the angle it was given and only comes closer; near enough that the hero is hidden, not filling the screen', () => {
+    const g = fresh(), cam = new CameraRig(); cam.setAspect(16 / 9);
+    const LEVEL: CamOpts = { ...OPTS, overhead: false };
+    const a = 1.05, ux = Math.sin(a), uz = Math.cos(a);
+    g.player.teleport(ux * 13.5, g.player.pos.y, uz * 13.5); run(g, 0.3);
+    cam.yaw = Math.atan2(-ux, -uz); cam.pitch = 0.36;
+    run(g, 3, { mx: ux, mz: uz });                                   // into the wall behind the lens
+    for (let i = 0; i < 120; i++) cam.update(g, 0, 0, 1 / 30, LEVEL, 0, false);
+    const p = g.player, c = cam.cam.position;
+    const angle = Math.atan2(c.y - (p.pos.y + 0.55), Math.hypot(c.x - p.pos.x, c.z - p.pos.z));
+    expect(angle).toBeCloseTo(0.36, 1);                              // no swing upwards
+    expect(bodyDist(g, cam)).toBeLessThan(HIDE); expect(bodyDist(g, cam)).toBeGreaterThan(0.6);
+  });
+});
+
+describe('camera in the optional overhead style, with a wall right behind the hero', () => {
   it('rolling back-first into the arena wall and staying there, the hero is never hidden and never leaves the screen', () => {
     const g = fresh(), cam = new CameraRig(); cam.setAspect(16 / 9);
     const a = 1.05, ux = Math.sin(a), uz = Math.cos(a);              // a plain stretch of the rim wall

@@ -4,7 +4,8 @@ import { Game } from '../sim/game';
 import { sphereBlocked } from '../sim/colliders';
 import { wrapAngle, clamp, smooth, lerp } from '../sim/math';
 
-export interface CamOpts { sens: number; invertY: boolean; invertX: boolean; auto: boolean; lock: boolean; shakeScale: number; dist: number }
+/** `overhead`: the optional style that swings up over a cornered hero. Off (the default), the camera keeps the angle the player chose and only comes closer, as most third-person games do. */
+export interface CamOpts { sens: number; invertY: boolean; invertX: boolean; auto: boolean; lock: boolean; shakeScale: number; dist: number; overhead?: boolean }
 
 const OPENING: { t: number; p: number[]; l: number[] }[] = [
   { t: 0, p: [14, 20, 34], l: [0, 6, -6] },
@@ -164,7 +165,7 @@ export class CameraRig {
         }
         return [best, lift];
       };
-      let [best, wantLift] = swing(0);
+      let [best, wantLift] = o.overhead ? swing(0) : [o.dist, 0];
       // touching the wall there is no room even for that (the hero used to vanish): as the room runs out, stand the
       // boom a little in front of the hero, where it can go straight up. Decided from the hero's own position, so
       // it cannot flip-flop.
@@ -177,7 +178,7 @@ export class CameraRig {
         }
       }
       this.fwd += (wantFwd - this.fwd) * Math.min(1, dt * (wantFwd > this.fwd ? 7 : 2.5));
-      if (this.fwd > 0.01) [best, wantLift] = swing(this.fwd);
+      if (o.overhead && this.fwd > 0.01) [best, wantLift] = swing(this.fwd);
       this.lift += (wantLift - this.lift) * Math.min(1, dt * (wantLift > this.lift ? 7 : 2.5));
       const ep = Math.min(1.4, this.pitch + this.lift);
       // pull in when geometry is in the way; ease back out
