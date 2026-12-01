@@ -49,3 +49,68 @@ World state is per factory instance. There is no campaign/save write, service,
 asset import, dialogue API, test hook, or runtime import from the existing game.
 Rendering, controller feel, real audio, touch ergonomics and device performance
 are unobserved until the parent lane's permitted browser/device acceptance.
+
+## atlas35.3 expansion: After-hours Rehearsal
+
+The world grows from 38 by 40 to 66 by 57 units. The old midway and its three
+bowling lanes keep their coordinates and height. New terrain begins outside the
+old central footprint: a western bank rises about five units, a northern service
+ridge reaches about six, and an eastern ramp descends to the midway. A broad
+painted circuit connects both sides, with enough room to line up committed bursts.
+The high path has a stitched artificial mountain backdrop and a haunted facade;
+the west entrance has a backstage office and living scare actor Milly; the east
+return hosts a translucent ghost focus group. These are new candidate scene facts,
+not predecessor lore or adopted canon.
+
+The optional goal is separate from the main rosette. Milly hires the player to
+perform two directional gong cues, seek the ghost audience's review, and book one
+of two shows. Legs choose a quiet Moonlight Matinee with cyan lighting and a slow
+observation wheel. Torso chooses a loud Panic Encore with amber lighting, a faster
+wheel and livelier ghost motion. Both outcomes complete the same optional goal.
+The carousel remains a scenic attraction; SHOW ON does not claim boarding or a
+ride controller. No combat, rail riding or new imported assets are implied.
+
+### Exact ordinary-input expanded route
+
+Inputs below are world-space; camera-relative player controls are handled by the
+shared input module. Ordinary movement is sufficient between all named waypoints.
+
+1. From spawn or prize counter, go via `(-12,13)` to Milly at `(-24,8)`. Stop and
+   press F while grounded within three units. This accepts the rehearsal.
+2. Follow the western bank to the first cyan launch pad `(-28,-9)`. Face north
+   and press E with movement `(0,-1)`. Continue for 45 fixed ticks, then brake
+   for 30 ticks. The burst strikes Understudy gong `(-28,-18)`.
+3. Continue to `(-28,-28)`, then travel east along the high ridge to the second
+   launch pad `(5,-28)`. Face east and press E with movement `(1,0)`. Continue
+   45 ticks and brake for 30. This strikes Encore gong `(14,-28)`.
+4. Continue east to `(25,-28)`, then down the eastern ramp to `(26,-13)`. Stop
+   and press F by the ghost focus group's review stand. Both cues are required.
+5. Return via `(26,9)`, `(18,13)`, `(-12,13)`, then `(-24,8)`. This is a larger
+   alternate loop with separate approach and return routes, not a remote menu jump.
+6. To choose quiet, switch to upright with Tab if necessary and press F by Milly.
+   To choose loud, remain or switch to torso and press F. The choice is final for
+   this run; restart reconstructs both gongs, review state, NPC state and show choice.
+
+The full route is safe before or after the main goal. Region skills no longer
+check `game.completed`, so root's post-goal exploration can use Rib Rocket. Main
+prize redemption still happens only at its counter and does not finish the optional
+goal. Optional completion never calls `game.finish`.
+
+### Exact constraints and refusal checks
+
+- Gong contact requires accepted rehearsal, torso, active burst, speed above
+  10, horizontal distance below 1.5, feet within 1.1 of local gong terrain, and
+  directional dot product above 0.7. Understudy expects north, Encore east.
+- Walking into a gong, bursting before acceptance, or a wrong-direction impact
+  cannot light its cue. Invalid contact stops the burst and pushes outside the
+  gong footprint with an explicit hint; no failure destroys accepted progress.
+- Ghost focus group interaction before both cues gives a live remaining count,
+  does not grant the review and cannot complete the optional goal.
+- Returning to Milly before the review gives the next real step. Airborne or remote
+  F cannot accept, collect the review, choose the show or redeem the main prize.
+- `optionalGoals()[0]` has stable id `scareground-after-hours`. Its `complete` is
+  true only after local return-and-choice. Its progress names the booked show.
+
+This content worker did not run build, tests or browser tools. Root owns the
+bounded old-route, expanded-route and branch verification. Physical rendering,
+latency, sound, controller and touch observations remain unclaimed here.

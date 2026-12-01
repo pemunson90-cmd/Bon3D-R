@@ -1,4 +1,57 @@
-# Atlas35 local evidence
+# Atlas35.3 expanded routes: current evidence
+
+Date: 2026-12-01. Starting HEAD `1e965dfd8418a8456f81d2cc0fc33009affe19c7`, branch `codex/bon3d-atlas35-20261201`. All follow-up changes are confined to `prototypes/atlas35/`. Current source is uncommitted; no new push, deployment or main integration is claimed.
+
+Final artifact: `build/Bon3D-R-Atlas35.html`, **892,759 bytes**, SHA256 `e56fe8dbb3ce93cf20ef738816c85fba1085bc404bb774800e26f2153d669b27`. Machine-readable identity is in `build/receipt.json`. The preceding atlas35.2 artifact was exclusively checkpointed before editing and remains intact.
+
+## Expansion delivered
+
+| World | Old bounds | New bounds | Playable addition |
+|---|---|---|---|
+| Scareground | 38 x 40 | 66 x 57 | West ascent, northern service ridge and eastern return; two physical directional gong cues, ghost review, return to Milly and quiet/loud show choice |
+| Dead Sea Resort | 34 x 34 | 52 x 48 | Clifftop promenade, shell-arch cove and seabed return; buoyant lease salvage with physical hotelier/clerk return branches |
+| Bone Chilling Heights | 34 x 46 | 60 x 55 | Western thermal shelf, crystal grotto, reusable steam lifts and lower return; airborne kettle pickup and porter delivery |
+
+These bounds are terrain dimensions, not a human estimate of enjoyment or playtime. New scenery includes the backstage office, haunted facade, artificial mountain, ghost audience, coastal lookout, sea stacks, drowned postbox, fan coral, thermal crystals, camp sled and route lights. All are authored procedural assets. Reward state drives visible props, marker text, local dialogue and optional progress. Graphics remain unobserved.
+
+Main completion no longer freezes the visit. Keep exploring resumes play with a fixed main finish time, while optional completion is recorded separately. Selector, restart, touch buttons and controller continuation all lead to the same world state. No campaign save is touched.
+
+## Exact verification performed in this follow-up
+
+1. `node prototypes/atlas35/build.mjs`: run at first integration and after the marker fix; both passed, 15 modules and one offline artifact. Existing deprecation warning about `inlineDynamicImports` remains. No dependency upgrade was needed.
+2. `node node_modules/typescript/bin/tsc -p prototypes/atlas35/tsconfig.json`: run at those same two boundaries; both passed without diagnostics.
+3. `node prototypes/atlas35/verify-expanded.mjs`: one run, all six ordinary-input scenarios passed. Full evidence and tapes: `qa/atlas35.3/2026-12-01T22-20-01-792Z/`. No teleport, position fixture or recovery was used. It covers all three original main goals, all new outbound and return paths, both Scareground show choices, both resort lease recipients, alpine forward/reverse travel and post-main optional play.
+4. `node prototypes/atlas35/verify-shell.mjs`: one run passed. `qa/atlas35.3/shell.txt` records actual main-module state transitions using mocked rendering and DOM/input/storage stand-ins. Explicit completion fixtures test the shell, not gameplay reachability. Keep exploring, paused timing, frozen main time, optional record deduplication, restart, destination switching and controller A/B/Start are covered.
+5. `node prototypes/atlas35/verify-scene.mjs`: initial CPU scene probe found a duplicate Heights label; the same bounded probe was rerun once after the fix and passed. Initial output is `qa/atlas35.3/scene-before-marker-fix.txt`; final output is `qa/atlas35.3/scene.txt`. No renderer initialization or draw was performed.
+
+The original input module is unchanged, so its prior bounded event evidence was reused. Neither the main game's suite nor the old atlas35.2 route runner was rerun. No test hooks, browser origin, server listener or cloud service was introduced.
+
+| Scenario | Simulated seconds | Traversed world units | Result |
+|---|---:|---:|---|
+| Main Scareground then quiet backstage show | 47.62 | 316.9 | Passed |
+| Optional loud show plus refusal encounters | 58.67 | 392.7 | Passed |
+| Main Resort then hotel lease via low return | 57.03 | 184.9 | Passed |
+| Optional guest co-op via uphill return | 24.68 | 112.7 | Passed |
+| Main Heights then reverse thermal approach | 39.12 | 151.5 | Passed |
+| Optional forward thermal route and reverse return | 35.32 | 161.9 | Passed |
+
+These are optimized scripted routes, not real-time human play measurements. Refusal cases include unaccepted rehearsal, incomplete ghost review, missing lease and remote release, unlifted crate contact, grounded hammer, one-vent kettle access and empty-handed delivery. Repeat recipients cannot change settled outcomes. Fresh factory checks clear main and optional progression.
+
+## Fix and evidence correspondence
+
+The CPU scene probe found `refuge-label` used by both the Refuge bell and lodge. The lodge now uses `lodge-label`, preserving both independent labels. This is the sole world-source change after the successful expanded path run; it changes presentation identity only. Route logic and physics did not change, so the route run was reused rather than repeated. The final scene probe and final build include the corrected identifier.
+
+CPU scene counts: Scareground 480 props/12 labels, Resort 301 props/8 labels, Heights 318 props/11 labels. Each scene uses five shared prop-shape geometries plus terrain and skirt. Scene switching disposes old geometry exactly once and retains no old root children. These observations verify CPU resource construction, not GPU memory usage, FPS or latency.
+
+## Acceptance still open
+
+No browser, GPU render, screenshot, listening, Fold7, physical controller, frame-rate or human feel observation was made. Prior browser denials were respected. Next permitted acceptance should inspect the enlarged route sightlines, under-water crate readability, steam/ice transparency, elevated kettle label, both reward appearances, HUD size on touch screens, and actual Keep exploring/controller behavior. Build and simulation evidence cannot settle those questions.
+
+Named recovery checkpoints and exact candidate-only staging instructions are in `EXPANSION_CHECKPOINT.md`. Prior evidence below is preserved as history and refers to atlas35.2, not the current artifact.
+
+---
+
+# Atlas35.2 local evidence (historical)
 
 Identity: `atlas35.2`, 2026-12-01. Candidate branch: `codex/bon3d-atlas35-20261201`. Base HEAD: `07f9a863bb56c8155aa5f7c257e669888c6e9634`. Source is uncommitted in this checkout. No commit, push, main integration, deployment or owner acceptance is claimed.
 

@@ -16,3 +16,15 @@ All entries below are reversible implementation choices under Pat's explicit ind
 | A35-10 | No main integration, deployment, new service, hooks or package changes | Delivery is the reviewable candidate source and offline artifact on the named candidate branch only |
 
 The existing package dependencies were copied read-only from the already installed local world checkout into this candidate's ignored `node_modules`. That other checkout was not modified. No package installation or network dependency retrieval was used.
+
+## Atlas35.3 owner-authorized expansion
+
+| ID | Decision | Reason and consequence |
+|---|---|---|
+| A35-11 | Preserve atlas35.2 source and HTML in a new exclusive checkpoint before editing | Keeps a verified prior candidate recoverable without a Git metadata write |
+| A35-12 | Add an outward loop and separate optional goal to each existing world | Expands only atlas 3, 4 and 5; preserves original coordinates and goals |
+| A35-13 | Separate main completion time from the running visit | Keep exploring makes optional paths available after the finish overlay; records cannot count the same main finish twice |
+| A35-14 | Use physical recipient/form choices for optional outcomes | Milly's two shows and the resort's two lease outcomes have distinct dialogue and scenery; no detached choice menu or remote reward |
+| A35-15 | Thermal caps become reusable movement tools after rescue | The kettle quest changes traversal and leaves both steam lifts available |
+| A35-16 | Reuse one procedural geometry per prop shape in each scene | Avoids allocating identical geometry for hundreds of new scenery objects; no GPU/FPS improvement is claimed without rendering evidence |
+| A35-17 | Preserve baseline evidence and write expanded verification under new timestamped paths | A failed run or later artifact cannot silently replace the record of an earlier milestone |

@@ -1,0 +1,137 @@
+{
+  "identity": "atlas35.3",
+  "runId": "2026-12-01T22-20-01-792Z",
+  "pass": true,
+  "sources": [
+    {
+      "path": "src/sim.ts",
+      "sha256": "a16a059e953f5f00167071027086cbbe77e93b1dfdc6b07987e65e42c7bca637"
+    },
+    {
+      "path": "src/types.ts",
+      "sha256": "098e701c9df991df9644930b838d80d48e07ef43d164a41966e0b434d005ff8e"
+    },
+    {
+      "path": "src/worlds/scareground.ts",
+      "sha256": "e828fa3b34c048ec4a07d33dc535a1b30f6cde743d6770afa1c7130e52fd6e97"
+    },
+    {
+      "path": "src/worlds/resort.ts",
+      "sha256": "26999520fd0dbd8acb737cd8e0ee26393915c2ab358ac077dc81eb65df84ee8f"
+    },
+    {
+      "path": "src/worlds/heights.ts",
+      "sha256": "196cef05178742913aa10aa6f946cc0bce556dd3b3b2de006788052e17fea2d4"
+    }
+  ],
+  "results": [
+    {
+      "name": "scareground-post-main-quiet",
+      "world": 3,
+      "pass": true,
+      "seconds": 47.616666666665246,
+      "meters": 316.92495441561806,
+      "steps": 2857,
+      "goal": {
+        "id": "scareground-after-hours",
+        "title": "After-hours Rehearsal",
+        "description": "Take the service ridge, burst both directional gongs, get a ghost review, then book a quiet or loud show with Milly.",
+        "progress": "Moonlight Matinee booked",
+        "complete": true
+      },
+      "mainComplete": true,
+      "mainTime": 18.050000000000257,
+      "recoveries": 0
+    },
+    {
+      "name": "scareground-optional-loud",
+      "world": 3,
+      "pass": true,
+      "seconds": 58.66666666666462,
+      "meters": 392.71897321563023,
+      "steps": 3520,
+      "goal": {
+        "id": "scareground-after-hours",
+        "title": "After-hours Rehearsal",
+        "description": "Take the service ridge, burst both directional gongs, get a ghost review, then book a quiet or loud show with Milly.",
+        "progress": "Panic Encore booked",
+        "complete": true
+      },
+      "mainComplete": false,
+      "mainTime": null,
+      "recoveries": 0
+    },
+    {
+      "name": "resort-post-main-hotel",
+      "world": 4,
+      "pass": true,
+      "seconds": 57.03333333333138,
+      "meters": 184.9189294681657,
+      "steps": 3422,
+      "goal": {
+        "id": "resort-lease",
+        "title": "A room of one's own",
+        "description": "Take the west cliff and cove loop. Raise the red lease crate, then choose fixed hotel rent or a guest co-op.",
+        "progress": "Complete: fixed hotel lease; room light restored",
+        "complete": true
+      },
+      "mainComplete": true,
+      "mainTime": 27.88333333333303,
+      "recoveries": 0
+    },
+    {
+      "name": "resort-optional-coop",
+      "world": 4,
+      "pass": true,
+      "seconds": 24.683333333333213,
+      "meters": 112.66932102605523,
+      "steps": 1481,
+      "goal": {
+        "id": "resort-lease",
+        "title": "A room of one's own",
+        "description": "Take the west cliff and cove loop. Raise the red lease crate, then choose fixed hotel rent or a guest co-op.",
+        "progress": "Complete: guest co-op; three beach chairs occupied",
+        "complete": true
+      },
+      "mainComplete": false,
+      "mainTime": null,
+      "recoveries": 0
+    },
+    {
+      "name": "heights-post-main-reverse",
+      "world": 5,
+      "pass": true,
+      "seconds": 39.11666666666573,
+      "meters": 151.52385880976223,
+      "steps": 2347,
+      "goal": {
+        "id": "heights-hot-lunch",
+        "title": "Hot Lunch, Cold Feet",
+        "description": "Follow the western thermal shelf, crack both vents, ride the grotto plume, catch the kettle and return it to Porter Rime.",
+        "progress": "Thermal Service pin earned",
+        "complete": true
+      },
+      "mainComplete": true,
+      "mainTime": 12.066666666666846,
+      "recoveries": 0
+    },
+    {
+      "name": "heights-optional-forward-return",
+      "world": 5,
+      "pass": true,
+      "seconds": 35.316666666665945,
+      "meters": 161.8902042474641,
+      "steps": 2119,
+      "goal": {
+        "id": "heights-hot-lunch",
+        "title": "Hot Lunch, Cold Feet",
+        "description": "Follow the western thermal shelf, crack both vents, ride the grotto plume, catch the kettle and return it to Porter Rime.",
+        "progress": "Thermal Service pin earned",
+        "complete": true
+      },
+      "mainComplete": false,
+      "mainTime": null,
+      "recoveries": 0
+    }
+  ]
+}

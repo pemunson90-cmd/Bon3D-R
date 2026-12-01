@@ -1,5 +1,15 @@
 # Bon3D/R atlas 3 to 5 candidate
 
+Current expansion: **atlas35.3**. Each original world now has a larger alternate loop and an optional quest with a physical return. Main completion offers **Keep exploring**; main time stays fixed while the visit continues. The live optional panel shows the current stage, and the comparison selector remembers optional completion separately from the main goal. Start a fresh visit to try the other outcome.
+
+| Expanded route | Optional encounter and outcome |
+|---|---|
+| Scareground backstage ridge, western ascent and eastern return | Rehearse two directional gongs for Milly, obtain the ghost audience's review, choose a quiet show in legs or a loud show in torso form |
+| Resort western clifftop promenade, shell-arch cove and seabed return | Raise a drowned lease crate; physically return to the hotelier for fixed rent or the lookout clerk for guest ownership |
+| Heights western thermal shelf, crystal grotto and lower return | Break two vent caps, ride steam to catch Rime's kettle in the air, carry it back for the Thermal Service pin |
+
+The original bowling, sun and bell goals remain. Optional goals work before or after them. Exact expanded routes are in `notes/`; the active follow-up checkpoint is `EXPANSION_CHECKPOINT.md`. The atlas35.2 source/build was preserved before any expansion in the exclusive `checkpoints/atlas35.2-before-route-expansion-20261201/` directory.
+
 Open `build/Bon3D-R-Atlas35.html` in a current WebGPU or WebGL2 capable browser. It is one offline file containing the three worlds, renderer, original procedural geometry, UI and optional synthesized sound. No server, account, network asset or installation is needed for that artifact. Browser presentation has not been observed in this lane because the existing browser denial was respected.
 
 Choose a destination in the comparison selector. Each visit starts a fresh small challenge. Return to Compare to pause and try another. Completion counts and best times are stored under the isolated `bon3d-atlas35-candidate-v1` browser key when storage is available. Active runs are session-only. No campaign save is read or written.
@@ -43,8 +53,10 @@ node prototypes/atlas35/verify.mjs
 node prototypes/atlas35/verify-input.mjs
 ```
 
-The first command writes only this subtree's `dist/` and `build/`. No main build script is changed. The last two are opt-in bounded checks, never hooks. `verify.mjs` drives the real fixed-step simulation with ordinary input from spawn and saves routes in `qa/`; it does not teleport to prove completion. `verify-input.mjs` drives event stand-ins with no browser or device. Do not repeat either without a source change or unresolved delivery question.
+The first command writes only this subtree's `dist/` and `build/`. No main build script is changed. Verification is opt-in, never hooks. `verify.mjs` now forwards to `verify-expanded.mjs`; the superseded atlas35.2 runner is preserved verbatim in `verification-history/`, with its original output retained. Expanded verification covers the original goals plus all new routes and reward branches and saves each run under a new `qa/atlas35.3/` timestamp. It never teleports to prove completion. `verify-input.mjs` drives event stand-ins with no browser or device. Do not repeat checks without a source change or unresolved delivery question.
 
-Current evidence and limits are in `QA.md`. Candidate decisions and scene continuity are in `DECISIONS.md` and `CONTINUITY.md`. Source-specific notes are in `notes/`. The unique integration checkpoint is `../../docs/HANDOFF_ATLAS35_20261201.md`. Existing preview/runtime files and global current-state documents remain untouched.
+`python prototypes/atlas35/checkpoint.py UNIQUE-NAME milestone-note` preserves a source/evidence archive, offline artifact and hash manifest exclusively under a new name. It refuses to overwrite any existing checkpoint.
+
+Current evidence and limits are in `QA.md`. Candidate decisions and scene continuity are in `DECISIONS.md` and `CONTINUITY.md`. Source-specific notes are in `notes/`. The current expansion checkpoint is `EXPANSION_CHECKPOINT.md`; `../../docs/HANDOFF_ATLAS35_20261201.md` records the earlier delivery. Existing preview/runtime files and global current-state documents remain untouched.
 
 All art, geometry, dialogue, SVG card illustrations and cue synthesis in this subtree are authored in code for this candidate. Three.js 0.187.0 is the existing pinned renderer; its MIT notice is in `THREE-LICENSE.txt` and embedded into the offline HTML. No cloud service or paid API was used.

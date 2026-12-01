@@ -15,5 +15,5 @@ html=html.replace('</body>',`<!-- Bundled Three.js 0.187.0 license:\n${threeLice
 mkdirSync(join(root,'build'),{recursive:true});
 const out=join(root,'build/Bon3D-R-Atlas35.html');writeFileSync(out,html);
 const bytes=Buffer.byteLength(html),sha256=createHash('sha256').update(html).digest('hex');
-const receipt={identity:'atlas35.2',date:'2026-12-01',artifact:'build/Bon3D-R-Atlas35.html',bytes,sha256,sourceScope:'prototypes/atlas35 only',worlds:[3,4,5],externalAssets:0};
+const receipt={identity:'atlas35.3',date:'2026-12-01',artifact:'build/Bon3D-R-Atlas35.html',bytes,sha256,sourceScope:'prototypes/atlas35 only',worlds:[3,4,5],externalAssets:0};
 writeFileSync(join(root,'build/receipt.json'),JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt,null,2));

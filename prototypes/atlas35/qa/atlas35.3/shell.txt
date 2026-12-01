@@ -1,0 +1,33 @@
+Atlas35.3 shell state simulation
+View.init/build/draw are mocked; DOM, localStorage, RAF and gamepad are stand-ins.
+src/main.ts SHA256 086ed67567da5ee342478ceed060db4f8d8978d2e3453fba4c1082c0772436b2
+src/input.ts SHA256 51469eeddcb272ad234eef94bef254ea04cfc5409fdc44a7fd95eea75da2b97a
+src/sim.ts SHA256 a16a059e953f5f00167071027086cbbe77e93b1dfdc6b07987e65e42c7bca637
+index.html SHA256 571f81bb93ed0751ba5c6a0426c3e1c2c8c8a32cca0c3933174ecfb2209a09f0
+PASS Initial ready shell offers only three destinations before creating a visit
+PASS Destination button starts the actual world factory and ordinary simulation
+PASS Starting records a visit without inventing completion
+PASS Compare offers resume and freezes simulation elapsed time
+PASS Resume button returns to the same active visit
+FIXTURE: call game.finish("shell fixture") to isolate completion workflow, not gameplay reachability.
+PASS Completion fixture displays Keep exploring without discarding the visit
+PASS Completion modal pauses the simulation
+PASS First completion records the captured main time exactly once
+PASS Keep exploring resumes elapsed time while preserving the main finish time
+PASS Continued exploration does not duplicate completion or replace best time
+PASS Compare after main completion still offers paused visit resume
+PASS Completed visit resumes through selector without resetting goal state
+FIXTURE: optionalGoals returns the actual goal id with complete=true to isolate record persistence.
+PASS Optional completion adds one isolated record and saves once across repeated HUD updates
+PASS Optional fixture updates the shell goal summary from its live state
+PASS Restart reconstructs main and optional gameplay state
+PASS Restart preserves historical comparison records separately from fresh goals
+PASS Controller A continues from the completion modal without changing main time
+PASS Controller Start opens Compare and pauses the completed visit
+PASS Controller B resumes the completed visit from Compare
+PASS Controller B also continues directly from the completion modal
+PASS Switching destination creates a fresh independent world with its own optional state
+PASS Comparison memory remains separated by world
+PASS Shell completes the bounded transition sequence without its error surface
+LIMIT: State transitions used actual main.ts and real simulation with explicit completion fixtures. View methods were mocked. No browser layout, GPU, rendering, human/device input, audio, or player-route evidence is claimed.
+RESULT PASSED; 0 unresolved failure(s).

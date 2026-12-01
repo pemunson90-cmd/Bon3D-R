@@ -7,6 +7,7 @@ export class View {
   shadow:THREE.Mesh; ring:THREE.Mesh; meshes=new Map<string,THREE.Mesh>(); labels=new Map<string,HTMLElement>();
   renderer!:THREE.WebGPURenderer; yaw=0; zoom=22; backend=''; world:World|null=null;
   follow=new THREE.Vector3(); private initialized=false; private roll=0;
+  private scratch=new THREE.Vector3(); private geometries=new Map<Prop['shape'],THREE.BufferGeometry>();
   constructor(public canvas:HTMLCanvasElement){
     this.scene.add(this.root,this.hero);
     this.scene.add(new THREE.HemisphereLight(0xfff4df,0x52637b,2.4));
@@ -46,7 +47,9 @@ export class View {
   }
   resize(){if(!this.initialized)return;this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));this.renderer.setSize(innerWidth,innerHeight,false);this.camera.aspect=innerWidth/innerHeight;this.camera.updateProjectionMatrix();}
   build(world:World,game:GameState){
-    this.root.traverse(obj=>{if(obj instanceof THREE.Mesh){obj.geometry.dispose();const materials=Array.isArray(obj.material)?obj.material:[obj.material];materials.forEach(m=>m.dispose());}});
+    const disposed=new Set<THREE.BufferGeometry>();
+    this.root.traverse(obj=>{if(obj instanceof THREE.Mesh){if(!disposed.has(obj.geometry)){obj.geometry.dispose();disposed.add(obj.geometry);}const materials=Array.isArray(obj.material)?obj.material:[obj.material];materials.forEach(m=>m.dispose());}});
+    this.geometries.clear();
     this.root.clear();this.meshes.clear();document.querySelector('#labels')!.replaceChildren();this.labels.clear();this.world=world;
     this.scene.background=new THREE.Color(world.palette.sky);this.scene.fog=new THREE.Fog(world.palette.fog,38,95);
     const b=world.bounds,n=90,vertices:number[]=[],colors:number[]=[],indices:number[]=[];
@@ -72,8 +75,11 @@ export class View {
     this.follow.set(game.player.x,game.player.y,game.player.z);this.yaw=world.id===5?Math.PI:0;this.zoom=22;this.roll=0;
   }
   prop(p:Prop){
-    let geometry:THREE.BufferGeometry;
-    switch(p.shape){case 'sphere':geometry=new THREE.SphereGeometry(.5,10,7);break;case 'cone':geometry=new THREE.ConeGeometry(.5,1,8);break;case 'cylinder':geometry=new THREE.CylinderGeometry(.5,.5,1,10);break;case 'torus':geometry=new THREE.TorusGeometry(.5,.1,6,24);break;default:geometry=new THREE.BoxGeometry(1,1,1);}
+    let geometry=this.geometries.get(p.shape);
+    if(!geometry){
+      switch(p.shape){case 'sphere':geometry=new THREE.SphereGeometry(.5,10,7);break;case 'cone':geometry=new THREE.ConeGeometry(.5,1,8);break;case 'cylinder':geometry=new THREE.CylinderGeometry(.5,.5,1,10);break;case 'torus':geometry=new THREE.TorusGeometry(.5,.1,6,24);break;default:geometry=new THREE.BoxGeometry(1,1,1);}
+      this.geometries.set(p.shape,geometry);
+    }
     const material=new THREE.MeshStandardMaterial({color:p.color,roughness:.8,flatShading:true,transparent:(p.opacity??1)<1,opacity:p.opacity??1,depthWrite:(p.opacity??1)>=1,emissive:p.glow?p.color:0x000000,emissiveIntensity:p.glow?.6:0});
     return new THREE.Mesh(geometry,material);
   }
@@ -87,11 +93,11 @@ export class View {
     else{this.body.position.y=p.grounded?Math.sin(this.roll*1.4)*Math.min(.035,speed*.006):0;this.legs.children.forEach((c,i)=>{c.rotation.x=Math.sin(this.roll*1.2+(i%2)*Math.PI)*Math.min(.35,speed*.07);});}
     this.shadow.position.set(p.x,w.ground(p.x,p.z)+.035,p.z);this.shadow.scale.setScalar(1+Math.max(0,p.y-w.ground(p.x,p.z))*.08);
     this.ring.position.set(p.x,p.y+.1,p.z);this.ring.visible=game.skillTime>0;this.ring.scale.setScalar(1+Math.sin(game.elapsed*14)*.12);
-    this.follow.lerp(new THREE.Vector3(p.x,p.y+.6,p.z),1-Math.exp(-7*dt));
+    this.follow.lerp(this.scratch.set(p.x,p.y+.6,p.z),1-Math.exp(-7*dt));
     this.camera.position.set(this.follow.x+Math.sin(this.yaw)*this.zoom,this.follow.y+this.zoom*.82,this.follow.z+Math.cos(this.yaw)*this.zoom);
     this.camera.lookAt(this.follow.x,this.follow.y,this.follow.z);
     this.camera.updateMatrixWorld();
-    for(const marker of w.markers){const label=this.labels.get(marker.id)!;const v=new THREE.Vector3(marker.x,marker.y,marker.z).project(this.camera);const far=Math.hypot(marker.x-p.x,marker.z-p.z)>27;label.hidden=marker.visible===false||far||v.z>1||Math.abs(v.x)>1||Math.abs(v.y)>1;label.style.left=`${(v.x*.5+.5)*innerWidth}px`;label.style.top=`${(-v.y*.5+.5)*innerHeight}px`;label.textContent=marker.text;if(marker.color)label.style.borderColor=marker.color;}
+    for(const marker of w.markers){const label=this.labels.get(marker.id)!;const v=this.scratch.set(marker.x,marker.y,marker.z).project(this.camera);const far=Math.hypot(marker.x-p.x,marker.z-p.z)>27;label.hidden=marker.visible===false||far||v.z>1||Math.abs(v.x)>1||Math.abs(v.y)>1;label.style.left=`${(v.x*.5+.5)*innerWidth}px`;label.style.top=`${(-v.y*.5+.5)*innerHeight}px`;label.textContent=marker.text;if(marker.color)label.style.borderColor=marker.color;}
     this.renderer.render(this.scene,this.camera);
     // Restore authored offsets after the temporary torso rotation pivot.
     if(p.form==='torso')this.body.children.forEach(c=>{c.position.y+=.9;});

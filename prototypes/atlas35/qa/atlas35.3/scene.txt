@@ -1,0 +1,60 @@
+Atlas35.3 CPU scene construction and resource lifecycle
+render.ts SHA256 e99f618db87080706b110866adfa10f1c433f04628cdb08eab00e77e4d5f9c5e
+PASS Scareground visit 1: scene references the current world instance
+PASS Scareground visit 1: prop identities match the authored world
+PASS Scareground visit 1: marker identities match the authored world
+PASS Scareground visit 1: labels contain the current authored text only
+PASS Scareground visit 1: root contains terrain, skirt and exactly the current props
+PASS Scareground visit 1: prop geometry sharing is bounded to one buffer per shape, at most five
+PASS Scareground visit 1: all 8281 sampled terrain vertices are finite
+PASS Scareground visit 1: sampled terrain normals are finite
+PASS Scareground visit 1: sampled rendered terrain agrees with collision ground within float precision
+PASS Scareground visit 1: only two additional terrain buffers exist
+COUNTS Scareground visit 1: 480 props, 12 labels, 482 root children, 5 shared prop geometries, 7 total root geometries.
+PASS Dead Sea Resort visit 2: all prior root geometries disposed exactly once
+PASS Dead Sea Resort visit 2: no prior root object survives the switch
+PASS Dead Sea Resort visit 2: prior labels detached
+PASS Dead Sea Resort visit 2: scene references the current world instance
+PASS Dead Sea Resort visit 2: prop identities match the authored world
+PASS Dead Sea Resort visit 2: marker identities match the authored world
+PASS Dead Sea Resort visit 2: labels contain the current authored text only
+PASS Dead Sea Resort visit 2: root contains terrain, skirt and exactly the current props
+PASS Dead Sea Resort visit 2: prop geometry sharing is bounded to one buffer per shape, at most five
+PASS Dead Sea Resort visit 2: all 8281 sampled terrain vertices are finite
+PASS Dead Sea Resort visit 2: sampled terrain normals are finite
+PASS Dead Sea Resort visit 2: sampled rendered terrain agrees with collision ground within float precision
+PASS Dead Sea Resort visit 2: only two additional terrain buffers exist
+COUNTS Dead Sea Resort visit 2: 301 props, 8 labels, 303 root children, 5 shared prop geometries, 7 total root geometries.
+PASS Bone Chilling Heights visit 3: all prior root geometries disposed exactly once
+PASS Bone Chilling Heights visit 3: no prior root object survives the switch
+PASS Bone Chilling Heights visit 3: prior labels detached
+PASS Bone Chilling Heights visit 3: scene references the current world instance
+PASS Bone Chilling Heights visit 3: prop identities match the authored world
+PASS Bone Chilling Heights visit 3: marker identities match the authored world
+PASS Bone Chilling Heights visit 3: labels contain the current authored text only
+PASS Bone Chilling Heights visit 3: root contains terrain, skirt and exactly the current props
+PASS Bone Chilling Heights visit 3: prop geometry sharing is bounded to one buffer per shape, at most five
+PASS Bone Chilling Heights visit 3: all 8281 sampled terrain vertices are finite
+PASS Bone Chilling Heights visit 3: sampled terrain normals are finite
+PASS Bone Chilling Heights visit 3: sampled rendered terrain agrees with collision ground within float precision
+PASS Bone Chilling Heights visit 3: only two additional terrain buffers exist
+COUNTS Bone Chilling Heights visit 3: 318 props, 11 labels, 320 root children, 5 shared prop geometries, 7 total root geometries.
+PASS Scareground visit 4: all prior root geometries disposed exactly once
+PASS Scareground visit 4: no prior root object survives the switch
+PASS Scareground visit 4: prior labels detached
+PASS Scareground visit 4: scene references the current world instance
+PASS Scareground visit 4: prop identities match the authored world
+PASS Scareground visit 4: marker identities match the authored world
+PASS Scareground visit 4: labels contain the current authored text only
+PASS Scareground visit 4: root contains terrain, skirt and exactly the current props
+PASS Scareground visit 4: prop geometry sharing is bounded to one buffer per shape, at most five
+PASS Scareground visit 4: all 8281 sampled terrain vertices are finite
+PASS Scareground visit 4: sampled terrain normals are finite
+PASS Scareground visit 4: sampled rendered terrain agrees with collision ground within float precision
+PASS Scareground visit 4: only two additional terrain buffers exist
+COUNTS Scareground visit 4: 480 props, 12 labels, 482 root children, 5 shared prop geometries, 7 total root geometries.
+PASS Disposed buffers stay disposed exactly once across all subsequent switches
+PASS Current scene buffers remain live after construction
+PASS No renderer instance was constructed or initialized
+LIMIT: CPU scene objects and EventTarget stand-ins only. No renderer init, draw, GPU allocation, browser DOM behavior, screenshots, visual acceptance, FPS, latency or device performance was measured.
+RESULT PASSED; 0 unresolved failure(s).

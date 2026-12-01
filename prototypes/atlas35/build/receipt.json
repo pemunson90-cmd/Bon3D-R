@@ -1,9 +1,9 @@
 {
-  "identity": "atlas35.2",
+  "identity": "atlas35.3",
   "date": "2026-12-01",
   "artifact": "build/Bon3D-R-Atlas35.html",
-  "bytes": 870266,
-  "sha256": "5f1450f73f7b390c9d734f934dc8ea407ed4b87f052090bfb30b5c63f3cccfeb",
+  "bytes": 892759,
+  "sha256": "e56fe8dbb3ce93cf20ef738816c85fba1085bc404bb774800e26f2153d669b27",
   "sourceScope": "prototypes/atlas35 only",
   "worlds": [
     3,

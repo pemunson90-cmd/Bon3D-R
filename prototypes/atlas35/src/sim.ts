@@ -4,9 +4,9 @@ export function createGame(world: World): GameState {
   const { x, z } = world.spawn;
   const game: GameState = {
     player: { x, z, y: world.ground(x,z), vx: 0, vy: 0, vz: 0, yaw: Math.PI, grounded: true, form: world.spawn.form ?? 'upright' },
-    elapsed: 0, completed: false, falls: 0, skillTime: 0, message: world.skillHint, messageTime: 7, cue: 0,
+    elapsed: 0, completed: false, mainTime: null, falls: 0, skillTime: 0, message: world.skillHint, messageTime: 7, cue: 0,
     say(text, seconds = 4) { this.message = text; this.messageTime = seconds; this.cue++; },
-    finish(text) { if (!this.completed) { this.completed = true; this.say(text, 12); } },
+    finish(text) { if (!this.completed) { this.completed = true; this.mainTime = this.elapsed; this.say(text, 12); } },
     recover(text) {
       const p = this.player;
       p.x = x; p.z = z; p.y = world.ground(x,z); p.vx = p.vy = p.vz = 0; p.grounded = true;
@@ -17,7 +17,7 @@ export function createGame(world: World): GameState {
 }
 
 export function step(world: World, game: GameState, input: InputFrame, dt = 1/60) {
-  if (game.completed) return;
+  // The main goal ends its timer, not the visit. Optional routes remain playable.
   const p = game.player;
   game.elapsed += dt;
   game.messageTime = Math.max(0,game.messageTime-dt);

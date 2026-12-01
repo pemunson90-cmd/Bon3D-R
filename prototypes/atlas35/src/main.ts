@@ -14,11 +14,11 @@ const view=new View($<HTMLCanvasElement>('game'));
 const input=new Inputs();
 let current:World|null=null,game:GameState|null=null,selected=0,paused=true,wasComplete=false,ready=false;
 let accumulator=0,last=performance.now(),cue=0,audioOn=false,audioContext:AudioContext|null=null;
-type RecordEntry={best:number;visits:number;completions:number};
+type RecordEntry={best:number;visits:number;completions:number;optional:string[]};
 let records:Record<string,RecordEntry>={};
 try{
   const stored=JSON.parse(localStorage.getItem('bon3d-atlas35-candidate-v1')??'{}');
-  for(const id of [3,4,5]){const r=stored?.[id];if(r&&Number.isFinite(r.best)&&r.best>=0&&Number.isInteger(r.visits)&&r.visits>=0&&Number.isInteger(r.completions)&&r.completions>=0)records[id]={best:r.best,visits:r.visits,completions:r.completions};}
+  for(const id of [3,4,5]){const r=stored?.[id];if(r&&Number.isFinite(r.best)&&r.best>=0&&Number.isInteger(r.visits)&&r.visits>=0&&Number.isInteger(r.completions)&&r.completions>=0)records[id]={best:r.best,visits:r.visits,completions:r.completions,optional:Array.isArray(r.optional)?r.optional.filter((v:unknown)=>typeof v==='string'):[]};}
 }catch{/* Comparison records are optional. Fresh runs never depend on browser storage. */}
 const save=()=>{try{localStorage.setItem('bon3d-atlas35-candidate-v1',JSON.stringify(records));}catch{/* Offline private windows may decline optional comparison memory. */}};
 const clock=(seconds:number)=>`${Math.floor(seconds/60)}:${Math.floor(seconds%60).toString().padStart(2,'0')}`;
@@ -41,36 +41,39 @@ function refreshCards(){
   $('cards').replaceChildren();
   catalog.forEach((w,i)=>{
     const record=records[w.id];const card=document.createElement('article');card.className='card';card.style.setProperty('--accent',w.palette.accent);card.style.setProperty('--wash',w.palette.ground);
-    card.innerHTML=`<div class="card-art">${art[i]}<span class="card-num">ATLAS 0${w.id}</span></div><div class="card-body"><h3>${w.title}</h3><p class="sub">${w.subtitle}</p><dl><dt>Move</dt><dd>${w.traversal}</dd><dt>Skill</dt><dd>${w.skill}</dd><dt>Goal</dt><dd>${w.goal}</dd></dl><div class="best">${record?.completions?`${record.completions} clear${record.completions===1?'':'s'} · best ${clock(record.best)}`:record?.visits?'Visited · goal still open':'Unvisited · a fresh set of bones'}</div><button data-visit="${i}" ${ready?'':'disabled'}>${ready?'Visit destination':'Preparing renderer...'}</button></div>`;
+    const detour=w.optionalGoals?.()[0];
+    card.innerHTML=`<div class="card-art">${art[i]}<span class="card-num">ATLAS 0${w.id}</span></div><div class="card-body"><h3>${w.title}</h3><p class="sub">${w.subtitle}</p><dl><dt>Move</dt><dd>${w.traversal}</dd><dt>Skill</dt><dd>${w.skill}</dd><dt>Goal</dt><dd>${w.goal}</dd>${detour?`<dt>Detour</dt><dd>${detour.title}</dd>`:''}</dl><div class="best">${record?.completions?`${record.completions} clear${record.completions===1?'':'s'} · best ${clock(record.best)}`:record?.visits?'Visited · goal still open':'Unvisited · a fresh set of bones'}${detour?`<br>${record?.optional.includes(detour.id)?'Optional goal previously completed':'Optional goal undiscovered'}`:''}</div><button data-visit="${i}" ${ready?'':'disabled'}>${ready?'Visit destination':'Preparing renderer...'}</button></div>`;
     card.querySelector('button')!.addEventListener('click',()=>start(i));$('cards').append(card);
   });
 }
 function start(index:number){
   if(!ready)return;
   selected=index;current=factories[index]();game=createGame(current);view.build(current,game);wasComplete=false;cue=game.cue;
-  const old=records[current.id];records[current.id]={best:Number.isFinite(old?.best)?old.best:0,visits:(old?.visits??0)+1,completions:old?.completions??0};save();
+  const old=records[current.id];records[current.id]={best:Number.isFinite(old?.best)?old.best:0,visits:(old?.visits??0)+1,completions:old?.completions??0,optional:old?.optional??[]};save();
   $('world-title').textContent=current.title;$('world-subtitle').textContent=`ATLAS 0${current.id} / ${current.subtitle}`;$('skill-name').textContent=current.skill;
   $('complete').hidden=true;$('hud').hidden=false;$('map-panel').hidden=false;$('controls').hidden=false;$('touch').hidden=!isTouch();
+  $<HTMLDetailsElement>('optional-panel').open=innerHeight>=650;hudTick=0;pending=emptyInput();
   menu(false);tone([220,330,440][index]);
 }
 function menu(show:boolean){
   if(!game&&!show)return;
-  paused=show||!!game?.completed;input.enabled=!paused;input.clear();accumulator=0;
-  $('selector').hidden=!show;$('resume').hidden=!game||game.completed;
-  if(show){refreshCards();$('complete').hidden=true;}else if(game?.completed)$('complete').hidden=false;
+  paused=show;input.enabled=!paused;input.clear();accumulator=0;pending=emptyInput();
+  $('selector').hidden=!show;$('resume').hidden=!game;$('complete').hidden=true;
+  if(show)refreshCards();
 }
 input.onMenu=()=>menu(Boolean($('selector').hidden));input.onRestart=()=>{if(game)start(selected);};
 $('compare').onclick=()=>menu(true);$('restart').onclick=()=>start(selected);$('resume').onclick=()=>menu(false);
 $('again').onclick=()=>start(selected);$('next').onclick=()=>menu(true);
+$('explore').onclick=()=>menu(false);
 $('sound').onclick=()=>{audioOn=!audioOn;$('sound').textContent=audioOn?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',String(audioOn));tone(480);};
 const isTouch=()=>matchMedia('(pointer: coarse)').matches||navigator.maxTouchPoints>0;
 document.body.classList.toggle('touch',isTouch());
 let menuIndex=0;
 input.onNavigate=(direction)=>{menuIndex=(menuIndex+direction+3)%3;($('cards').querySelectorAll('button')[menuIndex] as HTMLButtonElement)?.focus();};
-input.onConfirm=()=>{if(!$('selector').hidden)start(menuIndex);else if(game?.completed)menu(true);};
-input.onBack=()=>{if(!$('selector').hidden&&game&&!game.completed)menu(false);};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&game&&!game.completed)menu(true);});
-window.addEventListener('blur',()=>{if(game&&!game.completed)menu(true);});
+input.onConfirm=()=>{if(!$('selector').hidden)start(menuIndex);else if(!$('complete').hidden)menu(false);};
+input.onBack=()=>{if(game&&(!$('selector').hidden||!$('complete').hidden))menu(false);};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&game)menu(true);});
+window.addEventListener('blur',()=>{if(game)menu(true);});
 const map=$<HTMLCanvasElement>('map'),ctx=map.getContext('2d')!;
 function drawMap(w:World,g:GameState){
   const b=w.bounds,sx=(x:number)=>8+(x-b.minX)/(b.maxX-b.minX)*164,sz=(z:number)=>8+(z-b.minZ)/(b.maxZ-b.minZ)*164;
@@ -84,13 +87,20 @@ let hudTick=0;
 function updateHud(dt:number){
   if(!game||!current)return;hudTick-=dt;if(hudTick>0)return;hudTick=.1;
   const h=current.hud(game);$('objective').textContent=h.objective;$('progress').textContent=h.progress;$('hint').textContent=h.hint;
-  $('form-status').textContent=`${game.player.form==='torso'?'TORSO':'LEGS'}${input.gamepadConnected?' / XBOX CONNECTED':''}`;$('timer').textContent=clock(game.elapsed);
+  const optional=current.optionalGoals?.()??[];$('optional-panel').hidden=optional.length===0;
+  $('optional-summary').textContent=optional.map(goal=>`${goal.complete?'Done':'Optional'}: ${goal.title}`).join(' / ');
+  $('optional-progress').textContent=optional.map(goal=>goal.progress).join(' / ');
+  $('optional-description').textContent=optional.map(goal=>goal.description).join(' ');
+  const record=records[current.id];let updated=false;
+  for(const goal of optional)if(goal.complete&&!record.optional.includes(goal.id)){record.optional.push(goal.id);updated=true;}
+  if(updated)save();
+  $('form-status').textContent=`${game.player.form==='torso'?'TORSO':'LEGS'}${input.gamepadConnected?' / XBOX CONNECTED':''}`;$('timer').textContent=game.mainTime===null?clock(game.elapsed):`Main ${clock(game.mainTime)} / visit ${clock(game.elapsed)}`;
   $('message').textContent=game.message;$('message').style.opacity=game.messageTime>0?'1':'0';drawMap(current,game);
   if(game.cue!==cue){tone(game.completed?660:current.id===3?220:current.id===4?440:550,game.completed?.35:.13);cue=game.cue;}
   if(game.completed&&!wasComplete){
     wasComplete=true;paused=true;input.enabled=false;input.clear();
-    const record=records[current.id];record.completions++;record.best=record.best>0?Math.min(record.best,game.elapsed):game.elapsed;save();
-    $('finish-title').textContent=current.title+' complete';$('finish-copy').textContent=`${game.message} Time ${clock(game.elapsed)}. Your next visit starts fresh.`;$('complete').hidden=false;
+    const time=game.mainTime??game.elapsed;record.completions++;record.best=record.best>0?Math.min(record.best,time):time;save();
+    $('finish-title').textContent=current.title+' main goal complete';$('finish-copy').textContent=`${game.message} Time ${clock(time)}. Keep exploring for optional routes, or start a fresh visit.`;$('complete').hidden=false;
   }
 }
 function frame(now:number){
@@ -110,4 +120,4 @@ function frame(now:number){
 let pending=emptyInput();
 function showError(error:unknown){const e=$('error');e.hidden=false;e.textContent=`The local prototype could not continue: ${error instanceof Error?error.message:String(error)}. Restart this file in a WebGPU or WebGL2 capable browser. The candidate source and offline build stay local.`;paused=true;input.enabled=false;}
 refreshCards();
-view.init().then(()=>{ready=true;$('backend').textContent=`atlas35.2 / ${view.backend} / original procedural assets / local candidate`;refreshCards();requestAnimationFrame(frame);}).catch(showError);
+view.init().then(()=>{ready=true;$('backend').textContent=`atlas35.3 / ${view.backend} / expanded routes / local candidate`;refreshCards();requestAnimationFrame(frame);}).catch(showError);
