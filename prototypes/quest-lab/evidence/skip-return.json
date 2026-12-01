@@ -1,0 +1,88 @@
+{
+  "prototype": "bon3dr.quest-lab",
+  "schemaVersion": 1,
+  "build": "quest-lab 0.2.0",
+  "actions": [
+    {
+      "type": "skip",
+      "id": "gate"
+    },
+    {
+      "type": "move",
+      "to": "mechanism"
+    },
+    {
+      "type": "move",
+      "to": "ridge"
+    },
+    {
+      "type": "work",
+      "id": "align"
+    },
+    {
+      "type": "work",
+      "id": "parcel"
+    },
+    {
+      "type": "move",
+      "to": "mechanism"
+    },
+    {
+      "type": "move",
+      "to": "yard"
+    },
+    {
+      "type": "work",
+      "id": "deliver"
+    },
+    {
+      "type": "move",
+      "to": "cache"
+    },
+    {
+      "type": "work",
+      "id": "gear"
+    },
+    {
+      "type": "move",
+      "to": "mechanism"
+    },
+    {
+      "type": "work",
+      "id": "fit"
+    },
+    {
+      "type": "work",
+      "id": "prime"
+    },
+    {
+      "type": "move",
+      "to": "ridge"
+    },
+    {
+      "type": "work",
+      "id": "align"
+    },
+    {
+      "type": "return"
+    }
+  ],
+  "state": {
+    "checkpointId": "yard",
+    "flags": [
+      "gear_found",
+      "parcel_found",
+      "power_primed",
+      "quest_lab_gate_done",
+      "quest_lab_parcel_done",
+      "quest_lab_signal_done"
+    ],
+    "requests": {
+      "gate": "skipped",
+      "signal": "available",
+      "parcel": "available"
+    },
+    "moves": 8,
+    "shortcutUses": 1
+  }
+}

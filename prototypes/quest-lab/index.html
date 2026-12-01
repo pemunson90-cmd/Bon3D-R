@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Quest Lab | Bon3D/R candidate</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="shell">
+  <header class="topbar"><div><div class="eyebrow">BON3D/R / INDEPENDENT CANDIDATE</div><h1>Small favors.<br>Real consequences.</h1><p class="subtitle">Explore, help, skip, come back. The world remembers what you do.</p></div><div class="build"><span class="pill">OFFLINE QUEST LAB</span><p id="build-label"></p><span class="muted">Fixture space / no campaign content</span></div></header>
+  <div class="statusbar"><div class="stat"><span>LOCATION</span><strong id="location"></strong></div><div class="stat"><span>FAVORS</span><strong id="favor-count"></strong></div><div class="stat"><span>TRAVEL</span><strong id="travel-count"></strong></div><div class="stat"><span>SESSION</span><strong id="save-status">Memory only</strong></div></div>
+  <main class="layout"><div class="play-column">
+    <section class="panel"><div class="panel-head"><h2>The test space</h2><span class="tag" id="mode-label">YOUR RUN</span></div>
+      <div class="scene"><svg id="world" role="img" aria-labelledby="scene-title scene-desc" viewBox="0 0 800 400"></svg></div>
+      <div class="scene-caption" id="scene-caption"></div><div class="inventory" id="inventory"></div>
+      <h3>Travel</h3><p class="muted">Choose a connected stop. A locked shortcut tells you what is missing.</p><div class="travel-grid" id="travel"></div>
+      <h3>Act here</h3><div class="action-grid" id="actions"></div>
+    </section>
+    <section class="feedback" role="status" aria-live="polite" aria-atomic="true"><strong id="feedback-title">Start anywhere</strong><p id="feedback-body">Recover the gear at Parts rack, or leave the requests aside and take the outside route. You can act before accepting.</p></section>
+    <section class="panel"><div class="panel-head"><h2>Replay &amp; compare</h2><span class="tag">THREE PATHS</span></div><p class="muted">Preview a route without changing your run. Step through every action and consequence, or take control at any point.</p><div class="route-cards" id="routes"></div>
+      <div class="replay-controls"><button id="replay-own">Replay my run</button><button id="replay-back">Previous</button><button id="replay-next">Next step</button><button id="replay-play">Play replay</button><button id="replay-resume">Return to my run</button><button id="replay-fork">Take control here</button><button id="export-replay">Export viewed route</button></div>
+      <label class="scrub-label" for="replay-position">Replay position <output id="replay-label">Live</output></label><input id="replay-position" type="range" min="0" max="0" value="0" disabled>
+      <p id="replay-note" class="muted">Your action history is recorded as you play, including blocked attempts.</p>
+    </section>
+    <section class="panel"><div class="panel-head"><h2>Action history</h2><span class="tag" id="log-count">0 ACTIONS</span></div><ol id="log" class="log-list"></ol></section>
+  </div><aside class="quest-column">
+    <section class="panel"><div class="panel-head"><h2>Local favors</h2><span class="tag">OPTIONAL</span></div><p class="muted">Track or skip freely. Finishing the work grants the reward immediately.</p><div id="quest-list"></div><button class="primary" id="badge">Guest badge return</button><p id="badge-hint" class="muted"></p></section>
+    <section class="panel"><h2>Your session</h2><p class="muted" id="storage-note">Autosave uses a separate lab slot. Export a JSON copy for reliable file-to-file continuation.</p><div class="toolbar"><button id="export">Export my run</button><label class="file-label">Import lab JSON<input id="import" type="file" accept=".json,application/json"></label><button id="restore">Restore saved run</button><button id="new-run">Fresh run</button><button id="undo-run">Undo branch / fresh run</button><button id="sound" aria-pressed="false">Sound: off</button></div><p id="session-note" role="status"></p>
+      <details><summary>How to play</summary><p>Tap or click Travel, then an action at that stop. Keyboard: Tab to a control, Enter or Space to use it. Optional controller: D-pad selects a control, A activates it. Click Sound once for local synthesized cues.</p><p>The white token is you. The mint token is the caretaker. Colored links are unlocked shortcuts. Dotted links stay unavailable until their favor is complete. Requests never lock travel along the outside route.</p><p>Replay is a separate view. Return to my run restores your live state. Take control here keeps the prefix as a new branch and archives your previous run in memory. Export before closing for a durable copy.</p></details>
+    </section>
+  </aside></main><footer>Candidate fixture only. No dialogue, world layout, campaign integration or production save migration is proposed. Browser, touch, audio and physical controller acceptance pending.</footer>
+</div><script src="core.js"></script><script src="app.js"></script></body></html>

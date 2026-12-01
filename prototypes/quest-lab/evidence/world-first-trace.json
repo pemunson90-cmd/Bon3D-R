@@ -1,0 +1,222 @@
+[
+  {
+    "n": 1,
+    "action": {
+      "type": "move",
+      "to": "cache"
+    },
+    "ok": true,
+    "title": "Parts rack",
+    "message": "Outside route taken. Favors are optional.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "cache",
+      "flags": [],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available"
+      },
+      "moves": 1,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 2,
+    "action": {
+      "type": "work",
+      "id": "gear"
+    },
+    "ok": true,
+    "title": "Gear recovered",
+    "message": "Carry it to Gate works. Finding it before accepting the favor still counts.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "cache",
+      "flags": [
+        "gear_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available"
+      },
+      "moves": 1,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 3,
+    "action": {
+      "type": "move",
+      "to": "mechanism"
+    },
+    "ok": true,
+    "title": "Gate works",
+    "message": "Outside route taken. Favors are optional.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "mechanism",
+      "flags": [
+        "gear_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available"
+      },
+      "moves": 2,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 4,
+    "action": {
+      "type": "work",
+      "id": "fit"
+    },
+    "ok": true,
+    "title": "Crossing open",
+    "message": "The gear is fitted. Workshop / landing is now a direct route. The caretaker has moved to the landing.",
+    "tone": "reward",
+    "state": {
+      "checkpointId": "mechanism",
+      "flags": [
+        "gear_found",
+        "quest_lab_gate_done"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available"
+      },
+      "moves": 2,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 5,
+    "action": {
+      "type": "move",
+      "to": "yard"
+    },
+    "ok": true,
+    "title": "Workshop",
+    "message": "Outside route taken. Favors are optional.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "yard",
+      "flags": [
+        "gear_found",
+        "quest_lab_gate_done"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available"
+      },
+      "moves": 3,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 6,
+    "action": {
+      "type": "move",
+      "to": "landing"
+    },
+    "ok": true,
+    "title": "Far landing",
+    "message": "Cross the repaired gate. You saved the outside walk.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "landing",
+      "flags": [
+        "gear_found",
+        "quest_lab_gate_done"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available"
+      },
+      "moves": 4,
+      "shortcutUses": 1
+    }
+  },
+  {
+    "n": 7,
+    "action": {
+      "type": "work",
+      "id": "visit"
+    },
+    "ok": true,
+    "title": "Inspecting the open crossing",
+    "message": "1 / 3 favors complete. Parcel service is waiting for the delivery. Completed world actions count even if you never tracked a request.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "landing",
+      "flags": [
+        "gear_found",
+        "quest_lab_gate_done"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available"
+      },
+      "moves": 4,
+      "shortcutUses": 1
+    }
+  },
+  {
+    "n": 8,
+    "action": {
+      "type": "accept",
+      "id": "gate"
+    },
+    "ok": true,
+    "title": "Already done",
+    "message": "A working crossing is complete. The world already counted your work; no second reward.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "landing",
+      "flags": [
+        "gear_found",
+        "quest_lab_gate_done"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available"
+      },
+      "moves": 4,
+      "shortcutUses": 1
+    }
+  },
+  {
+    "n": 9,
+    "action": {
+      "type": "work",
+      "id": "visit"
+    },
+    "ok": true,
+    "title": "Inspecting the open crossing",
+    "message": "1 / 3 favors complete. Parcel service is waiting for the delivery. Completed world actions count even if you never tracked a request.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "landing",
+      "flags": [
+        "gear_found",
+        "quest_lab_gate_done"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available"
+      },
+      "moves": 4,
+      "shortcutUses": 1
+    }
+  }
+]

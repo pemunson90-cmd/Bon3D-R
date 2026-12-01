@@ -1,0 +1,31 @@
+{
+  "build": "quest-lab 0.2.0",
+  "generatedAt": "2026-12-01T22:08:44.168Z",
+  "kind": "Node fake-DOM event adapter evidence only; no rendered browser, real DOM or real localStorage",
+  "checks": [
+    {
+      "question": "Does the app boot and apply world actions through its actual event adapter?",
+      "result": "PASS"
+    },
+    {
+      "question": "Do preview stepping, autoplay and return leave the live saved run unchanged?",
+      "result": "PASS"
+    },
+    {
+      "question": "Can a replay prefix become live and undo restore the preceding run?",
+      "result": "PASS"
+    },
+    {
+      "question": "Does backup recovery retain corrupt bytes, including when storage is full?",
+      "result": "PASS"
+    },
+    {
+      "question": "Can the session play when all browser storage calls are denied?",
+      "result": "PASS"
+    },
+    {
+      "question": "Does a rejected import preserve the current live run?",
+      "result": "PASS"
+    }
+  ]
+}

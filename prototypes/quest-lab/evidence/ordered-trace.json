@@ -1,0 +1,355 @@
+[
+  {
+    "n": 1,
+    "action": {
+      "type": "accept",
+      "id": "gate"
+    },
+    "ok": true,
+    "title": "Favor tracked",
+    "message": "Find the gear, then fit it at Gate works.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "yard",
+      "flags": [],
+      "requests": {
+        "gate": "active",
+        "signal": "available",
+        "parcel": "available"
+      },
+      "moves": 0,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 2,
+    "action": {
+      "type": "accept",
+      "id": "signal"
+    },
+    "ok": true,
+    "title": "Favor tracked",
+    "message": "Prime the supply at Gate works, then align the signal above.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "yard",
+      "flags": [],
+      "requests": {
+        "gate": "active",
+        "signal": "active",
+        "parcel": "available"
+      },
+      "moves": 0,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 3,
+    "action": {
+      "type": "accept",
+      "id": "parcel"
+    },
+    "ok": true,
+    "title": "Favor tracked",
+    "message": "Recover the parcel at Signal platform and bring it to the caretaker.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "yard",
+      "flags": [],
+      "requests": {
+        "gate": "active",
+        "signal": "active",
+        "parcel": "active"
+      },
+      "moves": 0,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 4,
+    "action": {
+      "type": "move",
+      "to": "cache"
+    },
+    "ok": true,
+    "title": "Parts rack",
+    "message": "Outside route taken. Favors are optional.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "cache",
+      "flags": [],
+      "requests": {
+        "gate": "active",
+        "signal": "active",
+        "parcel": "active"
+      },
+      "moves": 1,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 5,
+    "action": {
+      "type": "work",
+      "id": "gear"
+    },
+    "ok": true,
+    "title": "Gear recovered",
+    "message": "Carry it to Gate works. Finding it before accepting the favor still counts.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "cache",
+      "flags": [
+        "gear_found"
+      ],
+      "requests": {
+        "gate": "active",
+        "signal": "active",
+        "parcel": "active"
+      },
+      "moves": 1,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 6,
+    "action": {
+      "type": "move",
+      "to": "mechanism"
+    },
+    "ok": true,
+    "title": "Gate works",
+    "message": "Outside route taken. Favors are optional.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "mechanism",
+      "flags": [
+        "gear_found"
+      ],
+      "requests": {
+        "gate": "active",
+        "signal": "active",
+        "parcel": "active"
+      },
+      "moves": 2,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 7,
+    "action": {
+      "type": "work",
+      "id": "fit"
+    },
+    "ok": true,
+    "title": "Crossing open",
+    "message": "The gear is fitted. Workshop / landing is now a direct route. The caretaker has moved to the landing.",
+    "tone": "reward",
+    "state": {
+      "checkpointId": "mechanism",
+      "flags": [
+        "gear_found",
+        "quest_lab_gate_done"
+      ],
+      "requests": {
+        "gate": "active",
+        "signal": "active",
+        "parcel": "active"
+      },
+      "moves": 2,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 8,
+    "action": {
+      "type": "work",
+      "id": "prime"
+    },
+    "ok": true,
+    "title": "Supply primed",
+    "message": "The signal can now be aligned at Signal platform. The gate does not need to be repaired.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "mechanism",
+      "flags": [
+        "gear_found",
+        "power_primed",
+        "quest_lab_gate_done"
+      ],
+      "requests": {
+        "gate": "active",
+        "signal": "active",
+        "parcel": "active"
+      },
+      "moves": 2,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 9,
+    "action": {
+      "type": "move",
+      "to": "ridge"
+    },
+    "ok": true,
+    "title": "Signal platform",
+    "message": "Outside route taken. Favors are optional.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "ridge",
+      "flags": [
+        "gear_found",
+        "power_primed",
+        "quest_lab_gate_done"
+      ],
+      "requests": {
+        "gate": "active",
+        "signal": "active",
+        "parcel": "active"
+      },
+      "moves": 3,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 10,
+    "action": {
+      "type": "work",
+      "id": "align"
+    },
+    "ok": true,
+    "title": "Signal lit",
+    "message": "The beacon shines. Signal platform / workshop lift is now usable.",
+    "tone": "reward",
+    "state": {
+      "checkpointId": "ridge",
+      "flags": [
+        "gear_found",
+        "power_primed",
+        "quest_lab_gate_done",
+        "quest_lab_signal_done"
+      ],
+      "requests": {
+        "gate": "active",
+        "signal": "active",
+        "parcel": "active"
+      },
+      "moves": 3,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 11,
+    "action": {
+      "type": "work",
+      "id": "parcel"
+    },
+    "ok": true,
+    "title": "Parcel collected",
+    "message": "Deliver to the caretaker at Far landing.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "ridge",
+      "flags": [
+        "gear_found",
+        "parcel_found",
+        "power_primed",
+        "quest_lab_gate_done",
+        "quest_lab_signal_done"
+      ],
+      "requests": {
+        "gate": "active",
+        "signal": "active",
+        "parcel": "active"
+      },
+      "moves": 3,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 12,
+    "action": {
+      "type": "move",
+      "to": "landing"
+    },
+    "ok": true,
+    "title": "Far landing",
+    "message": "Outside route taken. Favors are optional.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "landing",
+      "flags": [
+        "gear_found",
+        "parcel_found",
+        "power_primed",
+        "quest_lab_gate_done",
+        "quest_lab_signal_done"
+      ],
+      "requests": {
+        "gate": "active",
+        "signal": "active",
+        "parcel": "active"
+      },
+      "moves": 4,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 13,
+    "action": {
+      "type": "work",
+      "id": "deliver"
+    },
+    "ok": true,
+    "title": "Service running",
+    "message": "The caretaker unpacks the parcel. Landing / parts-rack shuttle is now usable. Three favors complete: guest badge return is now available.",
+    "tone": "reward",
+    "state": {
+      "checkpointId": "landing",
+      "flags": [
+        "gear_found",
+        "parcel_found",
+        "power_primed",
+        "quest_lab_gate_done",
+        "quest_lab_parcel_done",
+        "quest_lab_signal_done"
+      ],
+      "requests": {
+        "gate": "active",
+        "signal": "active",
+        "parcel": "active"
+      },
+      "moves": 4,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 14,
+    "action": {
+      "type": "return"
+    },
+    "ok": true,
+    "title": "Guest badge used",
+    "message": "Returned to the workshop. All completed favors remain complete.",
+    "tone": "reward",
+    "state": {
+      "checkpointId": "yard",
+      "flags": [
+        "gear_found",
+        "parcel_found",
+        "power_primed",
+        "quest_lab_gate_done",
+        "quest_lab_parcel_done",
+        "quest_lab_signal_done"
+      ],
+      "requests": {
+        "gate": "active",
+        "signal": "active",
+        "parcel": "active"
+      },
+      "moves": 5,
+      "shortcutUses": 1
+    }
+  }
+]

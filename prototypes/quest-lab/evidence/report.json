@@ -1,0 +1,146 @@
+{
+  "build": "quest-lab 0.2.0",
+  "generatedAt": "2026-12-01T22:08:44.056Z",
+  "kind": "Focused Node simulation and artifact evidence; no browser execution",
+  "artifactSha256": "a3ac4744afd900c09979fe2fbafe1868c575f7872a5dfd391fcdc9a0d91cccdb",
+  "checks": [
+    {
+      "question": "Can an ordered run earn all three favors and use the guest badge?",
+      "result": "PASS"
+    },
+    {
+      "question": "Does completing work before the request open real travel and credit it only once?",
+      "result": "PASS"
+    },
+    {
+      "question": "Can a skipped favor be completed later after an honest prerequisite denial?",
+      "result": "PASS"
+    },
+    {
+      "question": "Do all three shortcuts actually allow travel only after their rewards?",
+      "result": "PASS"
+    },
+    {
+      "question": "Can the player reach the far side while skipping all favors?",
+      "result": "PASS"
+    },
+    {
+      "question": "Can wrong-location, missing-item or premature badge actions grant nothing?",
+      "result": "PASS"
+    },
+    {
+      "question": "Are rewards idempotent and input state immutable?",
+      "result": "PASS"
+    },
+    {
+      "question": "Do reloads and replay prefixes reproduce every route with no lost or ghost state?",
+      "result": "PASS"
+    },
+    {
+      "question": "Are malformed, foreign, tampered and oversized tapes rejected?",
+      "result": "PASS"
+    },
+    {
+      "question": "Is the packaged artifact self-contained, syntactically valid and wired to existing controls?",
+      "result": "PASS"
+    }
+  ],
+  "routes": [
+    {
+      "id": "ordered",
+      "name": "01 / Follow the requests",
+      "actions": 14,
+      "blocked": [],
+      "final": {
+        "checkpointId": "yard",
+        "flags": [
+          "gear_found",
+          "parcel_found",
+          "power_primed",
+          "quest_lab_gate_done",
+          "quest_lab_parcel_done",
+          "quest_lab_signal_done"
+        ],
+        "requests": {
+          "gate": "active",
+          "signal": "active",
+          "parcel": "active"
+        },
+        "moves": 5,
+        "shortcutUses": 1
+      },
+      "npc": {
+        "at": "landing",
+        "service": true,
+        "status": "Service running"
+      },
+      "favors": 3
+    },
+    {
+      "id": "world-first",
+      "name": "02 / Work before words",
+      "actions": 9,
+      "blocked": [],
+      "final": {
+        "checkpointId": "landing",
+        "flags": [
+          "gear_found",
+          "quest_lab_gate_done"
+        ],
+        "requests": {
+          "gate": "available",
+          "signal": "available",
+          "parcel": "available"
+        },
+        "moves": 4,
+        "shortcutUses": 1
+      },
+      "npc": {
+        "at": "landing",
+        "service": false,
+        "status": "Inspecting the open crossing"
+      },
+      "favors": 1
+    },
+    {
+      "id": "skip-return",
+      "name": "03 / Leave it for later",
+      "actions": 16,
+      "blocked": [
+        4
+      ],
+      "final": {
+        "checkpointId": "yard",
+        "flags": [
+          "gear_found",
+          "parcel_found",
+          "power_primed",
+          "quest_lab_gate_done",
+          "quest_lab_parcel_done",
+          "quest_lab_signal_done"
+        ],
+        "requests": {
+          "gate": "skipped",
+          "signal": "available",
+          "parcel": "available"
+        },
+        "moves": 8,
+        "shortcutUses": 1
+      },
+      "npc": {
+        "at": "landing",
+        "service": true,
+        "status": "Service running"
+      },
+      "favors": 3
+    }
+  ],
+  "unobserved": [
+    "browser rendering",
+    "real file-origin persistence",
+    "touch",
+    "physical controller",
+    "audio playback",
+    "owner acceptance"
+  ]
+}

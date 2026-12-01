@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Quest Lab | Bon3D/R candidate</title><style>:root {
+  color-scheme: dark;
+  --ink: #f4efdf;
+  --muted: #b6b4c4;
+  --subtle: #85859c;
+  --night: #17162d;
+  --deep: #201e3c;
+  --panel: #282644;
+  --panel-raised: #302d4d;
+  --line: rgba(234, 229, 210, .13);
+  --mint: #9be4c2;
+  --mint-dark: #294d48;
+  --amber: #f2c878;
+  --rose: #f0a3a1;
+  --radius: 20px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; background: var(--night); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 48% -18%, #393450 0, #211f3b 42rem, var(--night) 82rem);
+  line-height: 1.5;
+}
+button, input { font: inherit; }
+button { color: inherit; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+button:disabled { cursor: not-allowed; opacity: .48; filter: saturate(.55); }
+
+.shell { width: min(1320px, calc(100% - 48px)); margin: 0 auto; padding: 28px 0 24px; }
+.topbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 18px 32px;
+  padding: 12px 4px 24px;
+}
+.eyebrow {
+  margin: 0 0 7px;
+  color: var(--mint);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+h1 { margin: 0; font-size: clamp(2rem, 4vw, 3.35rem); line-height: 1.04; letter-spacing: -.045em; }
+.subtitle { max-width: 65ch; margin: 10px 0 0; color: var(--muted); font-size: .98rem; }
+.build { color: var(--subtle); font-size: .77rem; text-align: right; white-space: nowrap; }
+.statusbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(23, 22, 45, .62);
+}
+.stat { display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 3px 11px; border-radius: 999px; background: rgba(255,255,255,.055); color: var(--muted); font-size: .82rem; }
+.stat strong { color: var(--ink); font-weight: 750; }
+.stat .accent { color: var(--mint); }
+.layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(310px, .9fr); align-items: start; gap: 18px; }
+.play-column, .quest-column { display: grid; gap: 18px; min-width: 0; }
+.panel {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, rgba(48,45,77,.96), rgba(35,33,61,.96));
+  box-shadow: 0 18px 44px rgba(7, 7, 20, .17), inset 0 1px rgba(255,255,255,.035);
+}
+.panel-head { display: flex; align-items: start; justify-content: space-between; gap: 16px; margin-bottom: 13px; }
+.panel-head h2, .panel h2 { margin: 0; font-size: 1.12rem; letter-spacing: -.02em; }
+.panel-head p { margin: 4px 0 0; color: var(--muted); font-size: .86rem; }
+.panel-head .tag { flex: 0 0 auto; }
+.scene {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(240, 232, 207, .14);
+  border-radius: 16px;
+  background: linear-gradient(#34324f, #59506a 62%, #84715f);
+  aspect-ratio: 2 / 1;
+}
+.scene svg { display: block; width: 100%; height: 100%; }
+.scene .land { fill: #b99e75; stroke: #e4c891; stroke-width: 2; }
+.scene .path { fill: none; stroke: #e5c788; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; opacity: .78; }
+.scene .shortcut { fill: none; stroke: var(--mint); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 10 9; opacity: .94; }
+.scene .gate { fill: #6f5268; stroke: #e9bd79; stroke-width: 3; }
+.scene .gate.open { fill: #476960; stroke: var(--mint); }
+.scene .beacon { fill: #302c50; stroke: var(--amber); stroke-width: 3; }
+.scene .beacon.lit { fill: var(--amber); filter: drop-shadow(0 0 8px rgba(242,200,120,.72)); }
+.scene .npc { fill: #e4a886; stroke: #523a52; stroke-width: 2; }
+.scene .npc.active { fill: var(--mint); }
+.scene .player { fill: var(--ink); stroke: #605b88; stroke-width: 3; }
+.scene .station { fill: #292744; stroke: #a9a1c1; stroke-width: 2; }
+.scene .station.open { stroke: var(--mint); }
+.scene .label { fill: #f7f1de; font-size: 15px; font-weight: 750; paint-order: stroke; stroke: #292641; stroke-width: 4px; stroke-linejoin: round; }
+.scene .small-label { fill: #ded7c7; font-size: 11px; font-weight: 650; paint-order: stroke; stroke: #292641; stroke-width: 3px; stroke-linejoin: round; }
+.scene-caption { display: flex; justify-content: space-between; gap: 12px; margin-top: 9px; color: var(--muted); font-size: .78rem; }
+.travel-grid, .action-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 13px; }
+.action-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+button {
+  min-height: 46px;
+  padding: 10px 13px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--panel-raised);
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.25;
+  transition: background-color .16s ease, border-color .16s ease, transform .16s ease;
+}
+button:hover:not(:disabled) { transform: translateY(-1px); border-color: rgba(255,255,255,.18); background: #393653; }
+button:active:not(:disabled) { transform: translateY(0); }
+button.primary { color: #172b2a; background: var(--mint); }
+button.primary:hover:not(:disabled) { background: #b3f0d3; }
+button.secondary { color: var(--ink); border-color: var(--line); background: rgba(255,255,255,.055); }
+button.danger { color: #ffd0c9; border-color: rgba(240,163,161,.27); background: rgba(144,66,78,.18); }
+.feedback { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; border-color: rgba(155,228,194,.24); }
+.feedback::before { content: ""; width: 10px; height: 10px; margin: 7px 0 0 2px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 5px rgba(155,228,194,.1); }
+#feedback-title { margin: 0; color: var(--mint); font-size: .93rem; }
+#feedback-body { margin: 3px 0 0; color: var(--muted); font-size: .9rem; }
+.quest-card { padding: 15px; border: 1px solid var(--line); border-radius: 15px; background: rgba(15,15,32,.18); }
+.quest-card + .quest-card { margin-top: 10px; }
+.quest-top { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.quest-top h3 { margin: 0; font-size: .98rem; }
+.quest-status { color: var(--amber); font-size: .73rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.quest-status.done { color: var(--mint); }
+.quest-card p { margin: 8px 0; color: var(--muted); font-size: .85rem; }
+.quest-progress { margin: 11px 0; padding: 0; list-style: none; counter-reset: step; }
+.quest-progress li { position: relative; display: flex; gap: 9px; align-items: baseline; padding: 5px 0; color: var(--subtle); font-size: .8rem; }
+.quest-progress li::before { counter-increment: step; content: counter(step); display: inline-grid; place-items: center; width: 22px; height: 22px; flex: 0 0 22px; border: 1px solid var(--line); border-radius: 50%; color: var(--muted); font-size: .68rem; font-weight: 800; }
+.quest-progress li.done { color: var(--ink); }
+.quest-progress li.done::before { content: "✓"; border-color: rgba(155,228,194,.42); color: var(--mint); background: rgba(155,228,194,.1); }
+.quest-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.quest-actions button { flex: 1 1 120px; }
+#quest-list { display: grid; gap: 10px; }
+.controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.controls p { margin: 0; color: var(--muted); font-size: .82rem; }
+.controls strong { display: block; margin-bottom: 2px; color: var(--ink); font-size: .84rem; }
+.toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.toolbar > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.toolbar button { min-height: 46px; padding: 8px 11px; font-size: .82rem; }
+.replay-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.route-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.route-card { min-height: 92px; padding: 12px; border: 1px solid var(--line); border-radius: 13px; background: rgba(15,15,32,.18); }
+.route-card h3 { margin: 0 0 4px; font-size: .87rem; }
+.route-card p { margin: 0; color: var(--muted); font-size: .78rem; }
+.log-list { display: grid; gap: 8px; max-height: 230px; overflow: auto; margin: 0; padding: 0 2px 0 0; list-style: none; }
+.log-list li { padding: 8px 10px; border-left: 2px solid rgba(155,228,194,.45); border-radius: 0 8px 8px 0; background: rgba(15,15,32,.17); color: var(--muted); font-size: .8rem; }
+.tag, .pill { display: inline-flex; align-items: center; width: fit-content; min-height: 24px; padding: 3px 9px; border: 1px solid rgba(242,200,120,.25); border-radius: 999px; color: var(--amber); background: rgba(242,200,120,.08); font-size: .7rem; font-weight: 800; letter-spacing: .025em; }
+.pill { margin: 3px 4px 0 0; border-color: rgba(155,228,194,.23); color: var(--mint); background: rgba(155,228,194,.08); }
+.inventory { display: flex; flex-wrap: wrap; gap: 4px; }
+.muted { color: var(--muted); }
+details { border-top: 1px solid var(--line); padding-top: 12px; }
+details summary { width: fit-content; color: var(--muted); cursor: pointer; font-size: .84rem; font-weight: 700; }
+.file-label { position: relative; display: inline-flex; align-items: center; min-height: 46px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: rgba(255,255,255,.055); cursor: pointer; font-size: .82rem; font-weight: 700; }
+.file-label:hover { background: #393653; }
+.file-label input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); clip-path: inset(50%); white-space: nowrap; }
+.file-label:focus-within { outline: 3px solid var(--amber); outline-offset: 3px; }
+footer { display: flex; justify-content: space-between; gap: 16px; padding: 18px 4px 4px; color: var(--subtle); font-size: .75rem; }
+
+button small { display: block; margin-top: 6px; font-size: .75rem; font-weight: 450; line-height: 1.4; }
+.route-card { text-align: left; }
+.route-card strong { display: block; margin-top: 10px; }
+.route-cards { grid-template-columns: 1fr; margin-bottom: 16px; }
+.feedback { display: block; padding: 18px 20px; border: 1px solid rgba(155,228,194,.35); border-radius: 16px; background: rgba(41,77,72,.28); }
+.feedback::before { display: none; }
+.feedback[data-tone="blocked"] { border-color: var(--amber); background: rgba(150,108,37,.13); }
+.feedback[data-tone="blocked"] #feedback-title { color: var(--amber); }
+.feedback[data-tone="reward"] { background: rgba(41,100,72,.4); }
+.quest-card.complete { border-color: rgba(155,228,194,.5); }
+.quest-card.complete .quest-status { color: var(--mint); }
+.quest-card.skipped .quest-status { color: var(--muted); }
+.log-list strong { display: block; margin-top: 5px; color: var(--ink); }
+.log-list p { margin: 4px 0; }
+.log-list .blocked { border-color: var(--amber); }
+.scrub-label { display: flex; justify-content: space-between; margin-top: 16px; font-size: .84rem; }
+#replay-position { width: 100%; min-height: 44px; accent-color: var(--mint); }
+#badge { width: 100%; margin-top: 14px; }
+#session-note { font-size: .8rem; color: var(--amber); }
+h3 { font-size: .94rem; margin-bottom: 5px; }
+.quest-progress li::before { display: none; }
+
+@media (max-width: 920px) {
+  .layout { grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); }
+  .panel { padding: 15px; }
+  .action-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .shell { width: min(100% - 28px, 560px); padding-top: 16px; }
+  .topbar { grid-template-columns: 1fr; gap: 8px; padding-bottom: 18px; }
+  .build { text-align: left; }
+  .layout { grid-template-columns: 1fr; }
+  .quest-column { grid-row: auto; }
+  .scene-caption { flex-direction: column; gap: 3px; }
+}
+@media (max-width: 430px) {
+  .shell { width: calc(100% - 20px); }
+  .panel { padding: 13px; border-radius: 16px; }
+  .statusbar { gap: 6px; padding: 9px; }
+  .stat { padding-inline: 9px; font-size: .76rem; }
+  .travel-grid, .route-cards { grid-template-columns: 1fr; }
+  .action-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .action-grid button { padding-inline: 8px; font-size: .84rem; }
+  .controls { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style></head>
+<body><div class="shell">
+  <header class="topbar"><div><div class="eyebrow">BON3D/R / INDEPENDENT CANDIDATE</div><h1>Small favors.<br>Real consequences.</h1><p class="subtitle">Explore, help, skip, come back. The world remembers what you do.</p></div><div class="build"><span class="pill">OFFLINE QUEST LAB</span><p id="build-label"></p><span class="muted">Fixture space / no campaign content</span></div></header>
+  <div class="statusbar"><div class="stat"><span>LOCATION</span><strong id="location"></strong></div><div class="stat"><span>FAVORS</span><strong id="favor-count"></strong></div><div class="stat"><span>TRAVEL</span><strong id="travel-count"></strong></div><div class="stat"><span>SESSION</span><strong id="save-status">Memory only</strong></div></div>
+  <main class="layout"><div class="play-column">
+    <section class="panel"><div class="panel-head"><h2>The test space</h2><span class="tag" id="mode-label">YOUR RUN</span></div>
+      <div class="scene"><svg id="world" role="img" aria-labelledby="scene-title scene-desc" viewBox="0 0 800 400"></svg></div>
+      <div class="scene-caption" id="scene-caption"></div><div class="inventory" id="inventory"></div>
+      <h3>Travel</h3><p class="muted">Choose a connected stop. A locked shortcut tells you what is missing.</p><div class="travel-grid" id="travel"></div>
+      <h3>Act here</h3><div class="action-grid" id="actions"></div>
+    </section>
+    <section class="feedback" role="status" aria-live="polite" aria-atomic="true"><strong id="feedback-title">Start anywhere</strong><p id="feedback-body">Recover the gear at Parts rack, or leave the requests aside and take the outside route. You can act before accepting.</p></section>
+    <section class="panel"><div class="panel-head"><h2>Replay &amp; compare</h2><span class="tag">THREE PATHS</span></div><p class="muted">Preview a route without changing your run. Step through every action and consequence, or take control at any point.</p><div class="route-cards" id="routes"></div>
+      <div class="replay-controls"><button id="replay-own">Replay my run</button><button id="replay-back">Previous</button><button id="replay-next">Next step</button><button id="replay-play">Play replay</button><button id="replay-resume">Return to my run</button><button id="replay-fork">Take control here</button><button id="export-replay">Export viewed route</button></div>
+      <label class="scrub-label" for="replay-position">Replay position <output id="replay-label">Live</output></label><input id="replay-position" type="range" min="0" max="0" value="0" disabled>
+      <p id="replay-note" class="muted">Your action history is recorded as you play, including blocked attempts.</p>
+    </section>
+    <section class="panel"><div class="panel-head"><h2>Action history</h2><span class="tag" id="log-count">0 ACTIONS</span></div><ol id="log" class="log-list"></ol></section>
+  </div><aside class="quest-column">
+    <section class="panel"><div class="panel-head"><h2>Local favors</h2><span class="tag">OPTIONAL</span></div><p class="muted">Track or skip freely. Finishing the work grants the reward immediately.</p><div id="quest-list"></div><button class="primary" id="badge">Guest badge return</button><p id="badge-hint" class="muted"></p></section>
+    <section class="panel"><h2>Your session</h2><p class="muted" id="storage-note">Autosave uses a separate lab slot. Export a JSON copy for reliable file-to-file continuation.</p><div class="toolbar"><button id="export">Export my run</button><label class="file-label">Import lab JSON<input id="import" type="file" accept=".json,application/json"></label><button id="restore">Restore saved run</button><button id="new-run">Fresh run</button><button id="undo-run">Undo branch / fresh run</button><button id="sound" aria-pressed="false">Sound: off</button></div><p id="session-note" role="status"></p>
+      <details><summary>How to play</summary><p>Tap or click Travel, then an action at that stop. Keyboard: Tab to a control, Enter or Space to use it. Optional controller: D-pad selects a control, A activates it. Click Sound once for local synthesized cues.</p><p>The white token is you. The mint token is the caretaker. Colored links are unlocked shortcuts. Dotted links stay unavailable until their favor is complete. Requests never lock travel along the outside route.</p><p>Replay is a separate view. Return to my run restores your live state. Take control here keeps the prefix as a new branch and archives your previous run in memory. Export before closing for a durable copy.</p></details>
+    </section>
+  </aside></main><footer>Candidate fixture only. No dialogue, world layout, campaign integration or production save migration is proposed. Browser, touch, audio and physical controller acceptance pending.</footer>
+</div><script>/* Candidate fixture only. No campaign identifiers or persistence imports. */
+globalThis.QuestLab = (() => {
+  'use strict';
+  const BUILD = 'quest-lab 0.2.0';
+  const MAX_ACTIONS = 2000;
+  const PLACES = {
+    yard: 'Workshop', cache: 'Parts rack', mechanism: 'Gate works',
+    ridge: 'Signal platform', landing: 'Far landing',
+  };
+  const QUESTS = [
+    { id: 'gate', name: 'A working crossing', flag: 'quest_lab_gate_done',
+      description: 'Find the gear, then fit it at Gate works.',
+      reward: 'Workshop / landing crossing opens. The caretaker moves to the landing.',
+      steps: [['gear_found', 'Recover the gear at Parts rack'], ['quest_lab_gate_done', 'Fit the gear at Gate works']] },
+    { id: 'signal', name: 'Bring the signal back', flag: 'quest_lab_signal_done',
+      description: 'Prime the supply at Gate works, then align the signal above.',
+      reward: 'Signal lights up. Platform / workshop lift opens.',
+      steps: [['power_primed', 'Prime the supply at Gate works'], ['quest_lab_signal_done', 'Align the signal at Signal platform']] },
+    { id: 'parcel', name: 'Finish the delivery', flag: 'quest_lab_parcel_done',
+      description: 'Recover the parcel at Signal platform and bring it to the caretaker.',
+      reward: 'The caretaker starts service. Landing / parts-rack shuttle opens.',
+      steps: [['parcel_found', 'Collect the parcel at Signal platform'], ['quest_lab_parcel_done', 'Deliver to the caretaker, wherever they are']] },
+  ];
+  const EDGES = [['yard','cache'], ['yard','mechanism'], ['cache','mechanism'], ['mechanism','ridge'], ['ridge','landing']];
+  const LINKS = [
+    { ends: ['yard','landing'], flag: QUESTS[0].flag, label: 'Cross the repaired gate' },
+    { ends: ['ridge','yard'], flag: QUESTS[1].flag, label: 'Ride the signal lift' },
+    { ends: ['landing','cache'], flag: QUESTS[2].flag, label: 'Ride the parcel shuttle' },
+  ];
+  const WORK = {
+    gear: { label: 'Recover gear', place: 'cache' },
+    fit: { label: 'Fit gear', place: 'mechanism' },
+    prime: { label: 'Prime supply', place: 'mechanism' },
+    align: { label: 'Align signal', place: 'ridge' },
+    parcel: { label: 'Collect parcel', place: 'ridge' },
+    deliver: { label: 'Deliver parcel', place: 'npc' },
+    visit: { label: 'Check caretaker', place: 'npc' },
+  };
+  function fresh() {
+    return { at: 'yard', flags: new Set(), requests: { gate:'available', signal:'available', parcel:'available' }, moves:0, uses:0 };
+  }
+  function count(s) { return QUESTS.filter(q => s.flags.has(q.flag)).length; }
+  function npc(s) {
+    return { at:s.flags.has(QUESTS[0].flag) ? 'landing' : 'yard',
+      service:s.flags.has(QUESTS[2].flag),
+      status:s.flags.has(QUESTS[2].flag) ? 'Service running' : s.flags.has(QUESTS[0].flag) ? 'Inspecting the open crossing' : 'Waiting at the workshop' };
+  }
+  function status(s, q) { return s.flags.has(q.flag) ? 'complete' : s.requests[q.id]; }
+  function snapshot(s) {
+    return { checkpointId:s.at, flags:[...s.flags].sort(), requests:{...s.requests}, moves:s.moves, shortcutUses:s.uses };
+  }
+  function validAction(a) {
+    if (!a || typeof a !== 'object' || Array.isArray(a)) return false;
+    const keys = Object.keys(a).sort().join(',');
+    if (a.type === 'move') return keys === 'to,type' && typeof a.to === 'string' && Object.hasOwn(PLACES,a.to);
+    if (a.type === 'work') return keys === 'id,type' && typeof a.id === 'string' && Object.hasOwn(WORK,a.id);
+    if (a.type === 'accept' || a.type === 'skip') return keys === 'id,type' && QUESTS.some(q => q.id === a.id);
+    return a.type === 'return' && keys === 'type';
+  }
+  function travel(s) {
+    return Object.entries(PLACES).filter(([id]) => id !== s.at).map(([id,name]) => {
+      const normal = EDGES.some(e => e.includes(s.at) && e.includes(id));
+      const link = LINKS.find(e => e.ends.includes(s.at) && e.ends.includes(id));
+      const open = link && s.flags.has(link.flag);
+      return { id, name, allowed:normal || !!open, shortcut:!!open,
+        detail:open ? link.label : normal ? 'Walk the outside route' : link ? 'Favor required for this shortcut' : 'No direct connection. Follow the outside route.' };
+    });
+  }
+  function step(previous, action) {
+    const s = { ...previous, flags:new Set(previous.flags), requests:{...previous.requests} };
+    const result = (ok,title,message,tone='info') => ({ state:s, ok, title, message, tone });
+    const deny = (message) => result(false,'Not yet',message,'blocked');
+    if (!validAction(action)) return deny('This is not a recognized lab action.');
+    if (action.type === 'move') {
+      const route = travel(s).find(x => x.id === action.to);
+      if (!route) return deny('You are already here.');
+      if (!route.allowed) return deny(route.detail);
+      s.at = action.to; s.moves++; if (route.shortcut) s.uses++;
+      return result(true,PLACES[s.at],route.shortcut ? `${route.detail}. You saved the outside walk.` : 'Outside route taken. Favors are optional.');
+    }
+    if (action.type === 'return') {
+      if (count(s) < 3) return deny('Complete any three local favors for the guest badge.');
+      if (s.at === 'yard') return deny('You are already at the workshop.');
+      s.at = 'yard'; s.moves++; s.uses++;
+      return result(true,'Guest badge used','Returned to the workshop. All completed favors remain complete.','reward');
+    }
+    if (action.type === 'accept' || action.type === 'skip') {
+      const q = QUESTS.find(x => x.id === action.id);
+      if (s.flags.has(q.flag)) return result(true,'Already done',`${q.name} is complete. The world already counted your work; no second reward.`);
+      const next = action.type === 'accept' ? 'active' : 'skipped';
+      s.requests[q.id] = next;
+      return result(true,next === 'active' ? 'Favor tracked' : 'Favor set aside', next === 'active' ? q.description : 'The outside route remains open. Your actions can still finish this favor later.');
+    }
+    const work = WORK[action.id];
+    const here = work.place === 'npc' ? npc(s).at : work.place;
+    if (s.at !== here) return deny(`Go to ${PLACES[here]} to ${work.label.toLowerCase()}.`);
+    const finish = (id,title,message) => {
+      const q = QUESTS.find(q => q.id === id);
+      if (s.flags.has(q.flag)) return result(true,'Already complete','The mechanism still works. No duplicate favor or reward.');
+      s.flags.add(q.flag);
+      const badge = count(s) === 3 ? ' Three favors complete: guest badge return is now available.' : '';
+      return result(true,title,message + badge,'reward');
+    };
+    switch(action.id) {
+      case 'gear':
+        if (s.flags.has('gear_found')) return result(true,'Rack already searched','One gear recovered. It cannot be collected twice.');
+        s.flags.add('gear_found');
+        return result(true,'Gear recovered','Carry it to Gate works. Finding it before accepting the favor still counts.');
+      case 'fit':
+        if (!s.flags.has('gear_found')) return deny('The mechanism needs a gear. Recover one at Parts rack first.');
+        return finish('gate','Crossing open','The gear is fitted. Workshop / landing is now a direct route. The caretaker has moved to the landing.');
+      case 'prime':
+        if (s.flags.has('power_primed')) return result(true,'Supply already primed','The next step is to align the signal at Signal platform.');
+        s.flags.add('power_primed');
+        return result(true,'Supply primed','The signal can now be aligned at Signal platform. The gate does not need to be repaired.');
+      case 'align':
+        if (!s.flags.has('power_primed')) return deny('No power. Prime the supply at Gate works, then return here.');
+        return finish('signal','Signal lit','The beacon shines. Signal platform / workshop lift is now usable.');
+      case 'parcel':
+        if (s.flags.has('parcel_found')) return result(true,'Parcel already collected','One parcel only. Check the caretaker marker for the delivery location.');
+        s.flags.add('parcel_found');
+        return result(true,'Parcel collected',`Deliver to the caretaker at ${PLACES[npc(s).at]}.`);
+      case 'deliver':
+        if (!s.flags.has('parcel_found')) return deny('Collect the parcel at Signal platform before delivering.');
+        return finish('parcel','Service running','The caretaker unpacks the parcel. Landing / parts-rack shuttle is now usable.');
+      case 'visit':
+        return result(true,npc(s).status,`${count(s)} / 3 favors complete. ${npc(s).service ? 'Parcel shuttle service is available.' : 'Parcel service is waiting for the delivery.'} Completed world actions count even if you never tracked a request.`);
+    }
+  }
+  function replay(actions, limit=actions.length) {
+    if (!Array.isArray(actions) || actions.length > MAX_ACTIONS || !actions.every(validAction)) throw new Error('Invalid or oversized action tape.');
+    if (!Number.isInteger(limit) || limit < 0 || limit > actions.length) throw new Error('Invalid replay position.');
+    let state = fresh(); const events = [];
+    for (const [i,a] of actions.slice(0,limit).entries()) {
+      const r = step(state,a); state = r.state;
+      events.push({ n:i+1, action:{...a}, ok:r.ok, title:r.title, message:r.message, tone:r.tone, state:snapshot(state) });
+    }
+    return {state,events};
+  }
+  function pack(actions) {
+    const {state} = replay(actions);
+    return {prototype:'bon3dr.quest-lab',schemaVersion:1,build:BUILD,actions:actions.map(a=>({...a})),state:snapshot(state)};
+  }
+  function unpack(raw) {
+    if (typeof raw !== 'string' || raw.length > 500000) throw new Error('Use a lab JSON file under 500 KB.');
+    let d; try { d = JSON.parse(raw); } catch { throw new Error('This file is not valid JSON.'); }
+    if (!d || d.prototype !== 'bon3dr.quest-lab' || d.schemaVersion !== 1) throw new Error('This is not a supported quest-lab tape. Campaign saves are not imported.');
+    const r = replay(d.actions);
+    if (JSON.stringify(snapshot(r.state)) !== JSON.stringify(d.state)) throw new Error('Tape and saved state disagree. Current play was preserved.');
+    return { actions:d.actions.map(a=>({...a})),...r };
+  }
+  const m = to => ({type:'move',to}); const w = id => ({type:'work',id});
+  const a = id => ({type:'accept',id}); const skip = id => ({type:'skip',id});
+  const SCENARIOS = [
+    {id:'ordered',name:'01 / Follow the requests',kind:'Ordered',description:'Track all favors. Repair, signal, deliver, then use your guest badge.',
+      actions:[a('gate'),a('signal'),a('parcel'),m('cache'),w('gear'),m('mechanism'),w('fit'),w('prime'),m('ridge'),w('align'),w('parcel'),m('landing'),w('deliver'),{type:'return'}]},
+    {id:'world-first',name:'02 / Work before words',kind:'Skipped request',description:'Repair without accepting. Meet the relocated caretaker, then track the already finished favor.',
+      actions:[m('cache'),w('gear'),m('mechanism'),w('fit'),m('yard'),m('landing'),w('visit'),a('gate'),w('visit')]},
+    {id:'skip-return',name:'03 / Leave it for later',kind:'Skipped favor + recovery',description:'Skip the gate. Take the outside route, try the unpowered signal, deliver first, and return to repair.',
+      actions:[skip('gate'),m('mechanism'),m('ridge'),w('align'),w('parcel'),m('mechanism'),m('yard'),w('deliver'),m('cache'),w('gear'),m('mechanism'),w('fit'),w('prime'),m('ridge'),w('align'),{type:'return'}]},
+  ];
+  return {BUILD,MAX_ACTIONS,PLACES,QUESTS,EDGES,LINKS,WORK,SCENARIOS,fresh,count,npc,status,snapshot,travel,step,replay,pack,unpack,validAction};
+})();
+</script><script>(() => {
+  'use strict';
+  const Q = globalThis.QuestLab;
+  const $ = id => document.getElementById(id);
+  const KEY = 'bon3dr.prototype.quest-lab.v1';
+  const BACKUP = KEY + '.bak';
+  let live = [], viewed = null, cursor = 0, replayName = '', timer = null, archived = null;
+  let saveLabel = 'Memory only', storageAvailable = true, soundEnabled = false, audio = null;
+  let corruptSequence = 0;
+  const coords = {yard:[125,280],cache:[130,95],mechanism:[365,255],ridge:[500,90],landing:[680,265]};
+  const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const button = (label,data,detail='',disabled=false) => `<button ${data} ${disabled?'disabled':''}>${esc(label)}${detail?`<small>${esc(detail)}</small>`:''}</button>`;
+  const current = () => Q.replay(viewed || live,viewed ? cursor : live.length);
+  const say = (title,message,tone='info') => {
+    $('feedback-title').textContent = title; $('feedback-body').textContent = message;
+    $('feedback-title').parentElement.dataset.tone = tone;
+  };
+  function cue(tone) {
+    if (!soundEnabled || !audio || audio.state !== 'running') return;
+    const osc = audio.createOscillator(), gain = audio.createGain();
+    osc.type = 'sine'; osc.frequency.setValueAtTime(tone === 'reward' ? 660 : tone === 'blocked' ? 150 : 380,audio.currentTime);
+    gain.gain.setValueAtTime(0.055,audio.currentTime); gain.gain.exponentialRampToValueAtTime(0.001,audio.currentTime+0.18);
+    osc.connect(gain).connect(audio.destination); osc.start(); osc.stop(audio.currentTime+0.19);
+  }
+  function preserveRaw(raw) {
+    if (!raw) return;
+    try { localStorage.setItem(KEY+'.corrupt.'+Date.now()+'.'+(++corruptSequence),raw); }
+    catch { storageAvailable=false;saveLabel='Export to keep'; }
+  }
+  function readSaved() {
+    try {
+      const raw = localStorage.getItem(KEY), backup = localStorage.getItem(BACKUP);
+      if (raw) {
+        try { return {actions:Q.unpack(raw).actions,message:'Restored the saved lab run.'}; }
+        catch { preserveRaw(raw); }
+      }
+      if (backup) {
+        try { return {actions:Q.unpack(backup).actions,message:'Recovered the previous valid lab backup. Damaged data was kept.'}; }
+        catch { preserveRaw(backup); }
+      }
+      if (raw || backup) return {actions:null,message:'Saved lab data could not be read. Damaged data was kept. Import a JSON export or begin a fresh run.'};
+      return {actions:null,message:'Ready. This lab never reads campaign save slots.'};
+    } catch {
+      storageAvailable = false; saveLabel = 'Export to keep';
+      return {actions:null,message:'Browser storage is unavailable. Play and replay work in memory; export JSON to keep your run.'};
+    }
+  }
+  function save() {
+    if (!storageAvailable) return;
+    try {
+      const previous = localStorage.getItem(KEY);
+      if (previous) {
+        let valid = false; try { Q.unpack(previous); valid = true; } catch { preserveRaw(previous); }
+        if (!storageAvailable) throw new Error('Damaged slot could not be preserved.');
+        if (valid) localStorage.setItem(BACKUP,previous);
+      }
+      localStorage.setItem(KEY,JSON.stringify(Q.pack(live)));
+      saveLabel = 'Saved locally';
+    } catch { storageAvailable = false; saveLabel = 'Export to keep'; $('session-note').textContent = 'Autosave unavailable. Your current run remains in memory. Export JSON before closing.'; }
+  }
+  function scene(s) {
+    const npc = Q.npc(s), p = coords[s.at], n = coords[npc.at];
+    let out = '<title id="scene-title">Quest fixture space</title><desc id="scene-desc">'+esc(`You are at ${Q.PLACES[s.at]}. Caretaker: ${npc.status}, at ${Q.PLACES[npc.at]}. ${Q.count(s)} favors complete.`)+'</desc>';
+    out += '<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern></defs><rect width="800" height="400" rx="20" fill="#141c29"/><rect width="800" height="400" fill="url(#grid)"/>';
+    for (const [a,b] of Q.EDGES) {
+      const [x,y] = coords[a], [xx,yy] = coords[b];
+      out += `<path d="M${x} ${y}L${xx} ${yy}" stroke="#536071" stroke-width="10" fill="none"/><path d="M${x} ${y}L${xx} ${yy}" stroke="#9ba3b0" stroke-opacity=".4" stroke-dasharray="3 12" stroke-width="2"/>`;
+    }
+    Q.LINKS.forEach((link,i) => {
+      const [x,y] = coords[link.ends[0]], [xx,yy] = coords[link.ends[1]], open = s.flags.has(link.flag);
+      const curve = i===0 ? `Q400 395 ${xx} ${yy}` : i===1 ? `Q290 85 ${xx} ${yy}` : `Q445 185 ${xx} ${yy}`;
+      out += `<path d="M${x} ${y}${curve}" fill="none" stroke="${open?['#e8b96c','#76d9c0','#a9a1fa'][i]:'#394357'}" stroke-width="${open?7:3}" ${open?'':'stroke-dasharray="7 9"'}/>`;
+    });
+    for (const [id,[x,y]] of Object.entries(coords)) {
+      const selected = s.at===id;
+      out += `<g transform="translate(${x} ${y})"><rect x="-48" y="-28" width="96" height="56" rx="13" fill="${selected?'#344458':'#273143'}" stroke="${selected?'#f4e9d4':'#596377'}" stroke-width="2"/><text y="48" text-anchor="middle" fill="#f0e5d0" font-size="15" font-family="system-ui">${esc(Q.PLACES[id])}</text>`;
+      if (id === 'mechanism') out += `<path d="M-20 20V-20H20V20" fill="none" stroke="#e8b96c" stroke-width="5"/><path d="${s.flags.has(Q.QUESTS[0].flag)?'M-18 -17L-38 -34':'M-18 -17L18 17 M-18 17L18 -17'}" fill="none" stroke="#e8b96c" stroke-width="5"/>`;
+      if (id === 'ridge') out += `<path d="M0 20V-16" stroke="#9eabbc" stroke-width="5"/><circle cy="-16" r="11" fill="${s.flags.has(Q.QUESTS[1].flag)?'#8cf0d0':'#596377'}"/>${s.flags.has(Q.QUESTS[1].flag)?'<path d="M-17 -18L-33 -24 M17 -18L33 -24 M0 -33V-45" stroke="#8cf0d0" stroke-width="3"/>':''}`;
+      if (id === 'cache') out += `<path d="M-25 19V-17H25V19M-25 3H25" fill="none" stroke="#a9a1fa" stroke-width="4"/>${s.flags.has('gear_found')?'':'<circle cx="0" cy="-6" r="7" fill="none" stroke="#e8b96c" stroke-width="4"/>'}`;
+      if (id === 'yard') out += '<path d="M-26 14V-9L0 -24L26 -9V14Z" fill="none" stroke="#bac7d9" stroke-width="3"/>';
+      if (id === 'landing') out += '<path d="M-26 7H26M-18 7V20M18 7V20" stroke="#bac7d9" stroke-width="4"/>';
+      out += '</g>';
+    }
+    out += `<g transform="translate(${n[0]+36} ${n[1]-32})"><circle r="16" fill="#76d9c0" stroke="#142b2c" stroke-width="3"/><path d="M-6 4Q0 -6 6 4" fill="none" stroke="#142b2c" stroke-width="3"/><text y="-23" text-anchor="middle" fill="#76d9c0" font-family="system-ui" font-size="12">CARETAKER</text>${npc.service?'<rect x="-11" y="19" width="22" height="12" rx="3" fill="#a9a1fa"/>':''}</g>`;
+    out += `<g transform="translate(${p[0]-34} ${p[1]-34})"><circle r="16" fill="#fff5e2" stroke="#18202b" stroke-width="3"/><circle cx="-5" cy="-2" r="3" fill="#18202b"/><circle cx="5" cy="-2" r="3" fill="#18202b"/><path d="M-5 7H5" stroke="#18202b" stroke-width="3"/><text y="-23" text-anchor="middle" fill="#fff5e2" font-family="system-ui" font-size="12">YOU</text></g>`;
+    out += '<text x="24" y="377" fill="#9ba8b9" font-family="system-ui" font-size="12">OUTSIDE ROUTE: solid grey / SHORTCUTS: colored when open</text>';
+    $('world').innerHTML = out;
+  }
+  function render() {
+    const focusKey = document.activeElement?.dataset?.key;
+    const {state:s,events} = current(), npc = Q.npc(s), isReplay = !!viewed;
+    $('build-label').textContent = Q.BUILD;
+    $('location').textContent = Q.PLACES[s.at]; $('favor-count').textContent = `${Q.count(s)} / 3`;
+    $('travel-count').textContent = `${s.moves} moves / ${s.uses} shortcuts`;
+    $('save-status').textContent = isReplay ? 'Replay preview' : saveLabel;
+    $('mode-label').textContent = isReplay ? replayName : 'YOUR RUN';
+    scene(s);
+    $('scene-caption').textContent = `Caretaker: ${npc.status} at ${Q.PLACES[npc.at]}.`;
+    const items = [];
+    if (s.flags.has('gear_found') && !s.flags.has(Q.QUESTS[0].flag)) items.push('Carrying gear');
+    if (s.flags.has('parcel_found') && !s.flags.has(Q.QUESTS[2].flag)) items.push('Carrying parcel');
+    if (s.flags.has('power_primed')) items.push('Supply primed');
+    if (Q.count(s) === 3) items.push('Guest badge');
+    $('inventory').innerHTML = (items.length ? items : ['Pockets empty']).map(x=>`<span class="pill">${esc(x)}</span>`).join('');
+    $('travel').innerHTML = Q.travel(s).map(r=>button(r.name,`data-move="${r.id}" data-key="move-${r.id}" class="${r.shortcut?'primary':'secondary'}"`,r.detail,isReplay)).join('');
+    $('actions').innerHTML = Object.entries(Q.WORK).filter(([,w])=>(w.place==='npc'?npc.at:w.place)===s.at).map(([id,w])=>button(w.label,`data-work="${id}" data-key="work-${id}"`, '',isReplay)).join('');
+    $('quest-list').innerHTML = Q.QUESTS.map(q=>{
+      const st = Q.status(s,q), complete = st==='complete';
+      return `<article class="quest-card ${st}"><div class="quest-top"><h3>${q.name}</h3><span class="quest-status">${st}</span></div><ul class="quest-progress">${q.steps.map(([flag,label])=>`<li class="${s.flags.has(flag)?'done':''}">${s.flags.has(flag)?'&#10003;':'&#9675;'} ${esc(label)}</li>`).join('')}</ul><p>${esc(q.reward)}</p><div class="quest-actions">${button(complete?'Check completion':st==='skipped'?'Track again':'Track favor',`data-accept="${q.id}" data-key="accept-${q.id}"`,'',isReplay)}${complete?'':button('Skip for now',`data-skip="${q.id}" data-key="skip-${q.id}"`,'',isReplay || st==='skipped')}</div></article>`;
+    }).join('');
+    $('badge').disabled = isReplay || Q.count(s)<3 || s.at==='yard';
+    $('badge-hint').textContent = Q.count(s)<3 ? 'Three favors unlock return to the workshop from any stop.' : s.at==='yard' ? 'Guest badge earned. You are already home.' : 'Guest badge ready. Return without losing progress.';
+    $('replay-position').max = viewed?.length || 0; $('replay-position').value = isReplay?cursor:0; $('replay-position').disabled = !isReplay;
+    $('replay-label').textContent = isReplay?`${cursor} / ${viewed.length}`:'Live';
+    $('replay-back').disabled = !isReplay || cursor===0;
+    $('replay-next').disabled = !isReplay || cursor===viewed.length;
+    $('replay-play').disabled = !isReplay || viewed.length===0;
+    $('replay-resume').disabled = !isReplay; $('replay-fork').disabled = !isReplay;
+    $('replay-play').textContent = timer?'Pause replay':'Play replay';
+    $('replay-note').textContent = isReplay ? 'Preview only. Live state and autosave stay untouched until you take control.' : 'Your action history is recorded as you play, including blocked attempts.';
+    $('log-count').textContent = `${events.length} ACTIONS`;
+    $('log').innerHTML = events.length ? events.slice(-10).reverse().map(e=>`<li class="${e.ok?'':'blocked'}"><span class="tag">${e.n.toString().padStart(2,'0')} / ${e.ok?'APPLIED':'BLOCKED'}</span><strong>${esc(e.title)}</strong><p>${esc(e.message)}</p></li>`).join('') : '<li class="muted">No actions yet. Every move and attempted action will appear here.</li>';
+    $('undo-run').disabled = !archived;
+    if (focusKey) document.querySelector(`[data-key="${focusKey}"]`)?.focus({preventScroll:true});
+  }
+  function act(action) {
+    if (viewed) return;
+    if (live.length >= Q.MAX_ACTIONS) { say('Run is full','Export this run, then start a fresh one. Nothing was discarded.','blocked'); return; }
+    const result = Q.step(Q.replay(live).state,action);
+    live.push({...action}); save(); render(); say(result.title,result.message,result.tone); cue(result.tone);
+  }
+  function stop() { if (timer) clearInterval(timer); timer = null; }
+  function showStep() {
+    render(); const events = current().events, e = events.at(-1);
+    if (e) { say(`Replay ${cursor}: ${e.title}`,e.message,e.tone); cue(e.tone); }
+    else say('Replay start','A fresh world. Advance to see each action and its visible consequence.');
+  }
+  function startReplay(actions,name) {
+    stop(); viewed=actions.map(a=>({...a})); cursor=0; replayName=name; showStep();
+  }
+  function switchLive(actions,message) {
+    stop(); archived=live.map(a=>({...a})); live=actions.map(a=>({...a})); viewed=null; save(); render(); say('Your run',message);
+  }
+  function download(actions) {
+    const blob = new Blob([JSON.stringify(Q.pack(actions),null,2)],{type:'application/json'});
+    const url = URL.createObjectURL(blob), link = document.createElement('a');
+    link.href=url; link.download=`quest-lab-${new Date().toISOString().replace(/[:.]/g,'-')}.json`;
+    document.body.append(link); link.click(); link.remove(); setTimeout(()=>URL.revokeObjectURL(url),5000);
+    $('session-note').textContent='JSON export requested. It contains this run and its replay tape.';
+  }
+  $('routes').innerHTML=Q.SCENARIOS.map(r=>`<button class="route-card" data-route="${r.id}"><span class="tag">${r.kind}</span><strong>${r.name}</strong><small>${r.description}</small></button>`).join('');
+  document.addEventListener('click',event=>{
+    const b=event.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.move) act({type:'move',to:b.dataset.move});
+    if (b.dataset.work) act({type:'work',id:b.dataset.work});
+    if (b.dataset.accept) act({type:'accept',id:b.dataset.accept});
+    if (b.dataset.skip) act({type:'skip',id:b.dataset.skip});
+    if (b.dataset.route) { const r=Q.SCENARIOS.find(r=>r.id===b.dataset.route); startReplay(r.actions,r.name); }
+  });
+  $('badge').onclick=()=>act({type:'return'});
+  $('replay-own').onclick=()=>startReplay(live,'YOUR RUN / REPLAY');
+  $('replay-back').onclick=()=>{stop();cursor=Math.max(0,cursor-1);showStep();};
+  $('replay-next').onclick=()=>{stop();cursor=Math.min(viewed.length,cursor+1);showStep();};
+  $('replay-position').oninput=()=>{stop();cursor=Number($('replay-position').value);showStep();};
+  $('replay-resume').onclick=()=>{stop();viewed=null;render();say('Your run restored','Replay did not change your actions or saved progress.');};
+  $('replay-fork').onclick=()=>switchLive(viewed.slice(0,cursor),'You now control this point in the route. Undo restores your previous run.');
+  $('replay-play').onclick=()=>{
+    if (timer) { stop(); render(); return; }
+    if (cursor===viewed.length) cursor=0;
+    timer=setInterval(()=>{cursor++;if(cursor>=viewed.length)stop();showStep();},1400);showStep();
+  };
+  $('export').onclick=()=>download(live);
+  $('export-replay').onclick=()=>download(viewed?viewed.slice(0,cursor):live);
+  $('new-run').onclick=()=>switchLive([],'Fresh world ready. Undo restores the previous run for this session.');
+  $('undo-run').onclick=()=>{if(archived)switchLive(archived,'Previous run restored. Undo again swaps between these two runs.');};
+  $('restore').onclick=()=>{const r=readSaved();if(r.actions)switchLive(r.actions,r.message);else{render();say('Saved run',r.message);}};
+  $('import').onchange=async event=>{
+    const file=event.target.files[0];if(!file)return;
+    try {if(file.size>500000)throw new Error('Use a lab JSON file under 500 KB.');const r=Q.unpack(await file.text());switchLive(r.actions,'Imported run reconstructed from its actions. Undo restores your previous run.');}
+    catch(error){say('Import rejected',error.message,'blocked');}
+    event.target.value='';
+  };
+  $('sound').onclick=async()=>{
+    try {
+      if(!soundEnabled){const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw new Error();audio ||= new Audio();await audio.resume();}
+      soundEnabled=!soundEnabled;$('sound').textContent=`Sound: ${soundEnabled?'on':'off'}`;$('sound').setAttribute('aria-pressed',String(soundEnabled));cue('info');
+    }catch{$('session-note').textContent='Audio unavailable. Every consequence also has visible feedback.';}
+  };
+  let lastPad=[];
+  function padFrame() {
+    let pad;
+    try { pad=navigator.getGamepads?.()?.find(p=>p?.connected); }
+    catch { lastPad=[];requestAnimationFrame(padFrame);return; }
+    if(pad){
+      const down=pad.buttons.map(b=>b.pressed), pressed=i=>down[i]&&!lastPad[i];
+      const controls=[...document.querySelectorAll('button:not(:disabled),summary,input[type="range"]:not(:disabled),input[type="file"]')].filter(e=>e.getClientRects().length);
+      if(pressed(12)||pressed(14)||pressed(13)||pressed(15)){
+        const dir=(pressed(12)||pressed(14))?-1:1, at=controls.indexOf(document.activeElement);
+        controls[(at+dir+controls.length)%controls.length]?.focus();
+      }
+      if(pressed(0)&&controls.includes(document.activeElement))document.activeElement.click();
+      lastPad=down;
+    }else lastPad=[];
+    requestAnimationFrame(padFrame);
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();render();}});
+  const loaded=readSaved();if(loaded.actions){live=loaded.actions;saveLabel='Saved run loaded';}
+  $('session-note').textContent=loaded.message;render();requestAnimationFrame(padFrame);
+})();
+</script></body></html>
