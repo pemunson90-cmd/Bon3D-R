@@ -1,0 +1,99 @@
+
+> bon3d-r@0.2.0-preview.1 test
+> vitest run tests/route.test.ts tests/hundred.test.ts tests/rail-placement.test.ts --reporter=verbose
+
+
+ RUN  v5.1.2 C:/Users/Archi/Documents/Codex Homebase C/Bon3D-R-astra-railpolish-20261201
+
+ ✓ tests/route.test.ts > full route > opening: torso spawns at the ruined arena, no skull, rolling works 32ms
+ ✓ tests/route.test.ts > full route > tutorial: ramp, bounce the gap, recover the first bone (Muscle Memory: Rev Roll) 84ms
+ ✓ tests/rail-placement.test.ts > rail placement > places torso on the cart on the boarding frame 18ms
+ ✓ tests/rail-placement.test.ts > rail placement > places upright on the cart on the boarding frame 3ms
+ ✓ tests/rail-placement.test.ts > rail placement > drops buffered on-foot motion when boarding 3ms
+ ✓ tests/rail-placement.test.ts > rail placement > clears cart interpolation when parking at stationA mid-hop 4ms
+ ✓ tests/rail-placement.test.ts > rail placement > clears cart interpolation when parking at stationB mid-hop 2ms
+ ✓ tests/rail-placement.test.ts > rail placement > returns torso to supported station height on arrival and quick travel 18ms
+ ✓ tests/rail-placement.test.ts > rail placement > returns upright to supported station height on arrival and quick travel 4ms
+ ✓ tests/rail-placement.test.ts > rail placement > keeps both parked tubs solid for torso approaching from the platform 57ms
+ ✓ tests/route.test.ts > full route > rev roll smashes the rubble and rings the bell; east gate opens 161ms
+stdout | tests/rail-placement.test.ts > rail placement > keeps the actual torso rider mesh above the cart floor after motion
+rider bounds torso [ -0.49622756242752075, 0.5118607401847839, -0.6098614820718269 ] [ 0.49622756242752075, 1.8385696318239837, 0.6896749902969731 ]
+
+ ✓ tests/rail-placement.test.ts > rail placement > keeps both parked tubs solid for upright approaching from the platform 74ms
+ ✓ tests/rail-placement.test.ts > rail placement > keeps the actual torso rider mesh above the cart floor after motion 126ms
+ ✓ tests/route.test.ts > full route > sword: hilt-first into the pelvis; brambles need it 136ms
+stdout | tests/rail-placement.test.ts > rail placement > keeps the actual upright rider mesh above the cart floor after motion
+rider bounds upright [ -0.42507809105792876, 0.5150000059604645, -0.6098614820718269 ] [ 0.42507809105792876, 2.588569631823984, 0.6896749902969731 ]
+
+ ✓ tests/hundred.test.ts > completionist run > arena as a torso: tutorial pickups, the spire climb, the vault puzzle 585ms
+stdout | tests/rail-placement.test.ts > rail placement > keeps the body on the same pitched and hopping cart on the left route in both directions
+ride anchors left {
+  maxAnchorError: 7.105427357601002e-15,
+  maxPitch: 0.35951638918671963,
+  maxHop: 1.1722222222222232
+}
+
+ ✓ tests/rail-placement.test.ts > rail placement > keeps the actual upright rider mesh above the cart floor after motion 73ms
+ ✓ tests/rail-placement.test.ts > rail placement > keeps the body on the same pitched and hopping cart on the left route in both directions 138ms
+stdout | tests/rail-placement.test.ts > rail placement > keeps the body on the same pitched and hopping cart on the right route in both directions
+ride anchors right {
+  maxAnchorError: 7.105427357601002e-15,
+  maxPitch: 0.35951638918671963,
+  maxHop: 1.1722222222222232
+}
+
+ ✓ tests/rail-placement.test.ts > rail placement > keeps the body on the same pitched and hopping cart on the right route in both directions 119ms
+stdout | tests/rail-placement.test.ts > rail placement > does not leave the stopped torso mesh inside the parked tub
+parked tub intersections torso {
+  intersections: 0,
+  player: { x: 18, y: 14.5, z: -49.206228449191016 }
+}
+
+stdout | tests/route.test.ts > full route > town to the yard; Francis is beatable as a torso with no later upgrades
+[route] Francis fight: 16.3s sim time, hits taken 0, deaths 0
+
+ ✓ tests/route.test.ts > full route > town to the yard; Francis is beatable as a torso with no later upgrades 403ms
+stdout | tests/rail-placement.test.ts > rail placement > does not leave the stopped upright mesh inside the parked tub
+parked tub intersections upright {
+  intersections: 0,
+  player: { x: 18, y: 14.4, z: -48.809999999999995 }
+}
+
+ ✓ tests/rail-placement.test.ts > rail placement > parks the visible cart and its solids together after a mid-ride checkpoint recovery 13ms
+ ✓ tests/rail-placement.test.ts > rail placement > does not leave the stopped torso mesh inside the parked tub 83ms
+ ✓ tests/rail-placement.test.ts > rail placement > does not leave the stopped upright mesh inside the parked tub 93ms
+ ✓ tests/hundred.test.ts > completionist run > gong, causeway, sword, town pickups, the lunchbox crate 433ms
+ ✓ tests/route.test.ts > full route > save/reload after Francis keeps rewards and the friend state 5ms
+ ✓ tests/route.test.ts > full route > Franken Line: scenic branch with hops and a Funny Bone, arrive at Belfry Works 226ms
+ ✓ tests/route.test.ts > full route > works: low pipe needs the torso, the step needs legs, lever opens the tower gate 176ms
+ ✓ tests/route.test.ts > full route > crusher corridor and tower ramps up to the Belfry 126ms
+ ✓ tests/hundred.test.ts > completionist run > Francis, then the scenic line with every pickup on it 369ms
+stdout | tests/route.test.ts > full route > Nose Fur Alpha 2 is beatable from the ground without the wing
+[route] Nose Fur Alpha 2 fight: 27.4s sim time, hits taken 1, deaths 0
+
+ ✓ tests/route.test.ts > full route > Nose Fur Alpha 2 is beatable from the ground without the wing 377ms
+ ✓ tests/hundred.test.ts > completionist run > works: the pen puzzle with the block (pre-wing solution), corridor pickups 412ms
+ ✓ tests/route.test.ts > full route > resumed run: reload the save after the bat and carry on from the checkpoint 19ms
+ ✓ tests/route.test.ts > full route > wing school: extra jump up the step, glide across to the perch and the porch 332ms
+ ✓ tests/hundred.test.ts > completionist run > the bat, then back for the wing revisit: glide from the overlook to the north ledge 607ms
+stdout | tests/route.test.ts > full route > Lilith: sparring fight, reconciliation, Heart On
+[route] Lilith fight: 24.8s sim time, hits taken 2, deaths 0
+
+ ✓ tests/route.test.ts > full route > Lilith: sparring fight, reconciliation, Heart On 336ms
+stdout | tests/route.test.ts > full route > Heart On opens the world gate; reaching the threshold completes the slice
+[route] complete: sim play time 2.9 min, fragments 11/40, funny 1/3, total hits taken 2, deaths 0 (since reload)
+
+ ✓ tests/route.test.ts > full route > Heart On opens the world gate; reaching the threshold completes the slice 185ms
+ ✓ tests/route.test.ts > full route > after completion: keep exploring, friends talk, state survives another reload 58ms
+ ✓ tests/hundred.test.ts > completionist run > two Funny Bones open the cellar: the Spare Spare Rib raises maximum health 267ms
+ ✓ tests/hundred.test.ts > completionist run > express line to Belfry Works, terraces and the updraft perch 533ms
+stdout | tests/hundred.test.ts > completionist run > Lilith, the shortcut lever, the heart-locked cage in town, and 100% at the world gate
+[100%] fragments 40/40, funny 3/3, mementos 2/2, max health 5, sim time 6.4 min, deaths 0, hits taken 9
+
+ ✓ tests/hundred.test.ts > completionist run > Lilith, the shortcut lever, the heart-locked cage in town, and 100% at the world gate 1110ms
+
+ Test Files  3 passed (3)
+      Tests  39 passed (39)
+   Start at  16:53:10
+   Duration  5.13s (tests 86%, transform 8%, import 5%)
+

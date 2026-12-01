@@ -1,0 +1,60 @@
+
+> bon3d-r@0.2.0-preview.1 test
+> vitest run tests/rail-placement.test.ts --reporter=verbose
+
+
+ RUN  v5.1.2 C:/Users/Archi/Documents/Codex Homebase C/Bon3D-R-astra-railpolish-20261201
+
+stdout | tests/rail-placement.test.ts > rail placement > keeps the actual torso rider mesh above the cart floor after motion
+rider bounds torso [ -0.49622756242752075, 0.5118607401847839, -0.6098614820718269 ] [ 0.49622756242752075, 1.8385696318239837, 0.6896749902969731 ]
+
+ ✓ tests/rail-placement.test.ts > rail placement > places torso on the cart on the boarding frame 14ms
+ ✓ tests/rail-placement.test.ts > rail placement > places upright on the cart on the boarding frame 2ms
+ ✓ tests/rail-placement.test.ts > rail placement > drops buffered on-foot motion when boarding 2ms
+ ✓ tests/rail-placement.test.ts > rail placement > clears cart interpolation when parking at stationA mid-hop 4ms
+ ✓ tests/rail-placement.test.ts > rail placement > clears cart interpolation when parking at stationB mid-hop 2ms
+ ✓ tests/rail-placement.test.ts > rail placement > returns torso to supported station height on arrival and quick travel 12ms
+ ✓ tests/rail-placement.test.ts > rail placement > returns upright to supported station height on arrival and quick travel 4ms
+ ✓ tests/rail-placement.test.ts > rail placement > keeps the parked tub solid for torso approaching from the platform 23ms
+ ✓ tests/rail-placement.test.ts > rail placement > keeps the parked tub solid for upright approaching from the platform 31ms
+ ✓ tests/rail-placement.test.ts > rail placement > keeps the actual torso rider mesh above the cart floor after motion 81ms
+stdout | tests/rail-placement.test.ts > rail placement > keeps the actual upright rider mesh above the cart floor after motion
+rider bounds upright [ -0.42507809105792876, 0.5150000059604645, -0.6098614820718269 ] [ 0.42507809105792876, 2.588569631823984, 0.6896749902969731 ]
+
+stdout | tests/rail-placement.test.ts > rail placement > keeps the body on the same pitched and hopping cart on the left route in both directions
+ride anchors left {
+  maxAnchorError: 7.105427357601002e-15,
+  maxPitch: 0.35951638918671963,
+  maxHop: 1.1722222222222232
+}
+
+ ✓ tests/rail-placement.test.ts > rail placement > keeps the actual upright rider mesh above the cart floor after motion 43ms
+ ✓ tests/rail-placement.test.ts > rail placement > keeps the body on the same pitched and hopping cart on the left route in both directions 139ms
+stdout | tests/rail-placement.test.ts > rail placement > keeps the body on the same pitched and hopping cart on the right route in both directions
+ride anchors right {
+  maxAnchorError: 7.105427357601002e-15,
+  maxPitch: 0.35951638918671963,
+  maxHop: 1.1722222222222232
+}
+
+stdout | tests/rail-placement.test.ts > rail placement > does not leave the stopped torso mesh inside the parked tub
+parked tub intersections torso {
+  intersections: 0,
+  player: { x: 18, y: 14.5, z: -49.206228449191016 }
+}
+
+ ✓ tests/rail-placement.test.ts > rail placement > keeps the body on the same pitched and hopping cart on the right route in both directions 99ms
+ ✓ tests/rail-placement.test.ts > rail placement > does not leave the stopped torso mesh inside the parked tub 59ms
+stdout | tests/rail-placement.test.ts > rail placement > does not leave the stopped upright mesh inside the parked tub
+parked tub intersections upright {
+  intersections: 0,
+  player: { x: 18, y: 14.4, z: -48.809999999999995 }
+}
+
+ ✓ tests/rail-placement.test.ts > rail placement > does not leave the stopped upright mesh inside the parked tub 52ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  16:52:04
+   Duration  1.21s (tests 61%, transform 19%, import 18%, worker 1%)
+

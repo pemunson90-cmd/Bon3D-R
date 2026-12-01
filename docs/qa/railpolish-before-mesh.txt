@@ -1,0 +1,59 @@
+
+> bon3d-r@0.2.0-preview.1 test
+> vitest run tests/rail-placement.test.ts -t actual.*rider mesh --reporter=verbose
+
+
+ RUN  v5.1.2 C:/Users/Archi/Documents/Codex Homebase C/Bon3D-R-astra-railpolish-20261201
+
+stdout | tests/rail-placement.test.ts > rail placement > keeps the actual torso rider mesh above the cart floor after motion
+rider bounds torso [ -0.49622756242752075, 0.4518607980773057, -0.6098797244972167 ] [ 0.5381622082598593, 1.7786474534741354, 0.9910980522054182 ]
+
+stdout | tests/rail-placement.test.ts > rail placement > keeps the actual upright rider mesh above the cart floor after motion
+rider bounds upright [ -0.42507809105792876, 0.45449215855284597, -0.6621444132816453 ] [ 0.42507809105792876, 2.5785696318239837, 0.6896749902969731 ]
+
+ ↓ tests/rail-placement.test.ts > rail placement > places torso on the cart on the boarding frame
+ ↓ tests/rail-placement.test.ts > rail placement > places upright on the cart on the boarding frame
+ ↓ tests/rail-placement.test.ts > rail placement > drops buffered on-foot motion when boarding
+ ↓ tests/rail-placement.test.ts > rail placement > clears cart interpolation when parking at stationA mid-hop
+ ↓ tests/rail-placement.test.ts > rail placement > clears cart interpolation when parking at stationB mid-hop
+ ↓ tests/rail-placement.test.ts > rail placement > returns torso to supported station height on arrival and quick travel
+ ↓ tests/rail-placement.test.ts > rail placement > returns upright to supported station height on arrival and quick travel
+ ↓ tests/rail-placement.test.ts > rail placement > keeps the parked tub solid for torso approaching from the platform
+ ↓ tests/rail-placement.test.ts > rail placement > keeps the parked tub solid for upright approaching from the platform
+ × tests/rail-placement.test.ts > rail placement > keeps the actual torso rider mesh above the cart floor after motion 94ms
+   → expected 0.4518607980773057 to be greater than or equal to 0.48
+ × tests/rail-placement.test.ts > rail placement > keeps the actual upright rider mesh above the cart floor after motion 34ms
+   → expected 0.45449215855284597 to be greater than or equal to 0.48
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rail-placement.test.ts > rail placement > keeps the actual torso rider mesh above the cart floor after motion
+AssertionError: expected 0.4518607980773057 to be greater than or equal to 0.48
+ ❯ tests/rail-placement.test.ts:110:26
+    108|     }
+    109|     console.log('rider bounds', form, bounds.min.toArray(), bounds.max…
+    110|     expect(bounds.min.y).toBeGreaterThanOrEqual(0.48);
+       |                          ^
+    111|   });
+    112| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/rail-placement.test.ts > rail placement > keeps the actual upright rider mesh above the cart floor after motion
+AssertionError: expected 0.45449215855284597 to be greater than or equal to 0.48
+ ❯ tests/rail-placement.test.ts:110:26
+    108|     }
+    109|     console.log('rider bounds', form, bounds.min.toArray(), bounds.max…
+    110|     expect(bounds.min.y).toBeGreaterThanOrEqual(0.48);
+       |                          ^
+    111|   });
+    112| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 skipped (11)
+   Start at  16:48:39
+   Duration  646ms (import 35%, tests 32%, transform 31%, worker 2%)
+

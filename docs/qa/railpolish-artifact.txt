@@ -1,0 +1,5 @@
+{
+  "output": "build/Bon3D-R-railpolish-20261201.html",
+  "bytes": 1194621,
+  "sha256": "c16e993dd36fa1208b14ad724ca7035820803fc0213fc46286ee1809abe7018d"
+}

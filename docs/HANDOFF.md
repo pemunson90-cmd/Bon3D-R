@@ -1,3 +1,9 @@
+# Active rail/cart lane | 2026-12-01
+
+Current branch: `codex/bon3d-railpolish-20261201`, exact preview base `07f9a863`.
+The scoped checkpoint and delivery evidence live in [RAIL_POLISH_HANDOFF.md](RAIL_POLISH_HANDOFF.md).
+The integration preview handoff below is preserved as history for this independent lane.
+
 # Active Codex checkpoint | 2026-12-01
 
 - Branch: `codex/bon3d-expanded-world-20261201`. HEAD remains `28221a29f24beb0fadc31a29c8286bee94a17c3d`; implementation is uncommitted in this isolated checkout. No new commit or push is claimed.

@@ -1,0 +1,182 @@
+
+> bon3d-r@0.2.0-preview.1 test
+> vitest run tests/rail-placement.test.ts --reporter=verbose
+
+
+ RUN  v5.1.2 C:/Users/Archi/Documents/Codex Homebase C/Bon3D-R-astra-railpolish-20261201
+
+stdout | tests/rail-placement.test.ts > rail placement > keeps the actual torso rider mesh above the cart floor after motion
+rider bounds torso [ -0.49622756242752075, 0.5980230381245213, -0.5642015526819638 ] [ 0.5381622082598593, 1.5359052652889025, 0.9703077539831753 ]
+
+ × tests/rail-placement.test.ts > rail placement > places torso on the cart on the boarding frame 12ms
+   → expected 2.799999999999997 to be less than 0.3
+ × tests/rail-placement.test.ts > rail placement > places upright on the cart on the boarding frame 2ms
+   → expected 2.799999999999997 to be less than 0.3
+ × tests/rail-placement.test.ts > rail placement > drops buffered on-foot motion when boarding 6ms
+   → expected [ 0.1, 0.1, 0.2, 0.12, 0.8 ] to deeply equal [ +0, +0, +0, +0, +0 ]
+ × tests/rail-placement.test.ts > rail placement > clears cart interpolation when parking at stationA mid-hop 3ms
+   → expected { x: 18, y: 14.6, z: -50 } to deeply equal { x: 61, y: 0.6, z: +0 }
+ × tests/rail-placement.test.ts > rail placement > clears cart interpolation when parking at stationB mid-hop 2ms
+   → expected { x: 61, y: 0.6, z: +0 } to deeply equal { x: 18, y: 14.6, z: -50 }
+ × tests/rail-placement.test.ts > rail placement > returns torso to supported station height on arrival and quick travel 2ms
+   → expected 0.29999999999999893 to be close to +0, received difference is 0.29999999999999893, but expected 0.0005
+ × tests/rail-placement.test.ts > rail placement > returns upright to supported station height on arrival and quick travel 1ms
+   → expected 0.3999999999999986 to be close to +0, received difference is 0.3999999999999986, but expected 0.0005
+ × tests/rail-placement.test.ts > rail placement > keeps the parked tub solid for torso approaching from the platform 23ms
+   → expected -52.04000000000002 to be greater than -48.75
+ × tests/rail-placement.test.ts > rail placement > keeps the parked tub solid for upright approaching from the platform 24ms
+   → expected -51.27499999999979 to be greater than -48.85
+ ✓ tests/rail-placement.test.ts > rail placement > keeps the actual torso rider mesh above the cart floor after motion 47ms
+stdout | tests/rail-placement.test.ts > rail placement > keeps the actual upright rider mesh above the cart floor after motion
+rider bounds upright [ -0.42507809105792876, 0.5614192059948591, -0.6621444132816453 ] [ 0.42507809105792876, 2.5785696318239837, 0.6896749902969731 ]
+
+ ✓ tests/rail-placement.test.ts > rail placement > keeps the actual upright rider mesh above the cart floor after motion 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rail-placement.test.ts > rail placement > places torso on the cart on the boarding frame
+ FAIL  tests/rail-placement.test.ts > rail placement > places upright on the cart on the boarding frame
+AssertionError: expected 2.799999999999997 to be less than 0.3
+ ❯ tests/rail-placement.test.ts:44:86
+     42|     const g = ready(form);
+     43|     g.board('stationA');
+     44|     expect(Math.hypot(g.player.pos.x - g.cart.pos.x, g.player.pos.z - …
+       |                                                                                      ^
+     45|     expect(g.player.pos.y - g.cart.pos.y).toBeGreaterThan(0.9);
+     46|     expect(g.player.prev).toEqual(g.player.pos);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/rail-placement.test.ts > rail placement > drops buffered on-foot motion when boarding
+AssertionError: expected [ 0.1, 0.1, 0.2, 0.12, 0.8 ] to deeply equal [ +0, +0, +0, +0, +0 ]
+
+- Expected
++ Received
+
+  [
+-   0,
+-   0,
+-   0,
+-   0,
+-   0,
++   0.1,
++   0.1,
++   0.2,
++   0.12,
++   0.8,
+  ]
+
+ ❯ tests/rail-placement.test.ts:55:106
+     53|     g.player.thrustT = 0.12; g.player.landSquash = 0.8;
+     54|     g.board('stationA');
+     55|     expect([g.player.jumpBuf, g.player.coyote, g.player.airTime, g.pla…
+       |                                                                                                          ^
+     56|   });
+     57|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/rail-placement.test.ts > rail placement > clears cart interpolation when parking at stationA mid-hop
+AssertionError: expected { x: 18, y: 14.6, z: -50 } to deeply equal { x: 61, y: 0.6, z: +0 }
+
+- Expected
++ Received
+
+  {
+-   "x": 61,
+-   "y": 0.6,
+-   "z": 0,
++   "x": 18,
++   "y": 14.6,
++   "z": -50,
+  }
+
+ ❯ tests/rail-placement.test.ts:64:25
+     62|     finishAt(g, station);
+     63|     expect(g.cart.riding).toBe(false);
+     64|     expect(g.cart.prev).toEqual(g.cart.pos);
+       |                         ^
+     65|     expect(g.cart.prevHop).toBe(0);
+     66|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/rail-placement.test.ts > rail placement > clears cart interpolation when parking at stationB mid-hop
+AssertionError: expected { x: 61, y: 0.6, z: +0 } to deeply equal { x: 18, y: 14.6, z: -50 }
+
+- Expected
++ Received
+
+  {
+-   "x": 18,
+-   "y": 14.6,
+-   "z": -50,
++   "x": 61,
++   "y": 0.6,
++   "z": 0,
+  }
+
+ ❯ tests/rail-placement.test.ts:64:25
+     62|     finishAt(g, station);
+     63|     expect(g.cart.riding).toBe(false);
+     64|     expect(g.cart.prev).toEqual(g.cart.pos);
+       |                         ^
+     65|     expect(g.cart.prevHop).toBe(0);
+     66|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/rail-placement.test.ts > rail placement > returns torso to supported station height on arrival and quick travel
+AssertionError: expected 0.29999999999999893 to be close to +0, received difference is 0.29999999999999893, but expected 0.0005
+ ❯ tests/rail-placement.test.ts:75:37
+     73|       const p = g.player, st = STATIONS[station];
+     74|       const floor = surfaceBelow(g.cols, st.platform.x, st.platform.y,…
+     75|       expect(p.pos.y - p.r - floor).toBeCloseTo(0, 3);
+       |                                     ^
+     76|       expect(p.grounded).toBe(true);
+     77|       expect(p.prev).toEqual(p.pos);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/rail-placement.test.ts > rail placement > returns upright to supported station height on arrival and quick travel
+AssertionError: expected 0.3999999999999986 to be close to +0, received difference is 0.3999999999999986, but expected 0.0005
+ ❯ tests/rail-placement.test.ts:75:37
+     73|       const p = g.player, st = STATIONS[station];
+     74|       const floor = surfaceBelow(g.cols, st.platform.x, st.platform.y,…
+     75|       expect(p.pos.y - p.r - floor).toBeCloseTo(0, 3);
+       |                                     ^
+     76|       expect(p.grounded).toBe(true);
+     77|       expect(p.prev).toEqual(p.pos);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/rail-placement.test.ts > rail placement > keeps the parked tub solid for torso approaching from the platform
+AssertionError: expected -52.04000000000002 to be greater than -48.75
+ ❯ tests/rail-placement.test.ts:90:28
+     88|     g.quickTravel('stationB');
+     89|     for (let i = 0; i < 60; i++) g.step(DT, { ...emptyInput(), mz: -1 …
+     90|     expect(g.player.pos.z).toBeGreaterThan(-49.2 + g.player.r - 0.05);
+       |                            ^
+     91|     expect(g.prompt?.kind).toBe('board');
+     92|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  tests/rail-placement.test.ts > rail placement > keeps the parked tub solid for upright approaching from the platform
+AssertionError: expected -51.27499999999979 to be greater than -48.85
+ ❯ tests/rail-placement.test.ts:90:28
+     88|     g.quickTravel('stationB');
+     89|     for (let i = 0; i < 60; i++) g.step(DT, { ...emptyInput(), mz: -1 …
+     90|     expect(g.player.pos.z).toBeGreaterThan(-49.2 + g.player.r - 0.05);
+       |                            ^
+     91|     expect(g.prompt?.kind).toBe('board');
+     92|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 2 passed (11)
+   Start at  16:48:22
+   Duration  1.06s (transform 58%, tests 21%, import 20%, worker 1%)
+

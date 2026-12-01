@@ -9,14 +9,12 @@ import { Game } from '../sim/game';
 import { Francis, Bat, Lilith, Boss } from '../sim/bosses';
 import { lerp, clamp, smooth, wrapAngle } from '../sim/math';
 import { TUNE } from '../sim/player';
+import { CART_BODY_BOXES, RAIL_HALF_GAUGE } from '../sim/cart';
+export { CART_RIDER_HEIGHT, RAIL_HALF_GAUGE, RAIL_HEIGHT } from '../sim/cart';
 
 export interface Mats { vc: THREE.Material; vc2: THREE.Material; glow: THREE.Material }
 /** Who is talking right now, and whether their mouth is open this instant. */
 export interface Speech { who: string; open: boolean }
-
-export const RAIL_HALF_GAUGE = 0.48;
-export const RAIL_HEIGHT = 0.12;
-export const CART_RIDER_HEIGHT = 1 - RAIL_HEIGHT / 2;
 
 export function playerCameraOpacity(distance: number, upright: boolean, legacyPop = false): number {
   const opacity = smooth(upright ? (distance - 0.55) / 1.25 : (distance - 0.42) / 1.16);
@@ -154,6 +152,12 @@ export class PlayerView {
     between(this.root, p.prev, p.pos, alpha);
     const upright = p.form === 'upright';
     const sp = p.speedH(), riding = g.cart.riding;
+    if (riding) {
+      // Boarding finishes the on-foot pose before seating; a tumble must not sweep through the tub.
+      this.heading = p.yaw; this.rb = 0; this.visRoll = 0; this.lastRoll = p.rollPhase;
+      this.glideK = 0; this.flapT = 0; this.assembleT = 0; this.showK = 0;
+      for (const l of this.legs) { l.hip.rotation.x = 0; l.knee.rotation.x = 0; }
+    }
     const rolling = !upright && !p.charging && p.thrustT <= 0 && sp > 0.65;
     this.heading = dampAngle(this.heading, rolling ? Math.atan2(p.vel.x, p.vel.z) : p.yaw, 18, dt);
     this.root.rotation.set(0, this.heading, 0, 'YXZ');
@@ -161,7 +165,7 @@ export class PlayerView {
     this.root.visible = g.deadT <= 0 && !blink;
     const thrust = p.thrustT > 0 && !riding ? Math.sin((1 - p.thrustT / TUNE.thrustDuration) * Math.PI) : 0;
     this.sword.rotation.x = riding ? -1.1 : -0.16;
-    if (p.form !== this.lastForm) { this.assembleT = this.lastForm ? 0.3 : 0; this.lastForm = p.form; }
+    if (p.form !== this.lastForm) { this.assembleT = this.lastForm && !riding ? 0.3 : 0; this.lastForm = p.form; }
     if (this.assembleT > 0) this.assembleT -= dt;
     const pop = this.assembleT > 0 ? 1 + Math.sin(this.assembleT / 0.3 * Math.PI) * 0.25 : 1;
     this.standK = damp(this.standK, upright ? 1 : 0, 16, dt);
@@ -815,10 +819,7 @@ export class EnemyView {
 export function cartModel(m: Mats): { cart: THREE.Group; wheels: THREE.Mesh } {
   const ir = 0x565a68, cu = C.copper;
   const cart = new THREE.Group();
-  const parts = [at(box(1.5, 0.12, 2.1, ir), 0, 0.42, 0), at(box(0.1, 0.7, 2.1, cu, 0x7a4a26), -0.74, 0.8, 0), at(box(0.1, 0.7, 2.1, cu, 0x7a4a26), 0.74, 0.8, 0),
-    at(box(1.5, 0.7, 0.1, cu, 0x7a4a26), 0, 0.8, 1.04), at(box(1.5, 0.7, 0.1, cu, 0x7a4a26), 0, 0.8, -1.04),
-    // open-topped tub: a rim of four strips, not a lid
-    at(box(0.14, 0.1, 2.3, ir), -0.76, 1.18, 0), at(box(0.14, 0.1, 2.3, ir), 0.76, 1.18, 0), at(box(1.66, 0.1, 0.14, ir), 0, 1.18, 1.08), at(box(1.66, 0.1, 0.14, ir), 0, 1.18, -1.08),
+  const parts = [...CART_BODY_BOXES.map(b => at(box(b.w, b.h, b.d, b.copper ? cu : ir, b.copper ? 0x7a4a26 : undefined), b.x, b.y, b.z)),
     at(cyl(0.05, 0.05, 0.4, 5, ir), 0, 1.3, 1.15), at(cyl(0.07, 0.07, 0.3, 6, 0x9aa0a8), -0.82, 0.86, 0.6, 0, 0, Math.PI / 2), at(cyl(0.07, 0.07, 0.3, 6, 0x9aa0a8), 0.82, 0.86, 0.6, 0, 0, Math.PI / 2)];
   const wheelParts: THREE.BufferGeometry[] = [];
   for (const z of [-0.7, 0.7]) {

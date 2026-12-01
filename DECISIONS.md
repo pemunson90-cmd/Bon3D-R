@@ -103,3 +103,15 @@ no-badge default without changing its collectible economy.
 
 No Necropolis, Mourning Wood, companion, new Heart On quest or public release is included in this
 preview. Those remain future work subject to the existing product scope and owner priorities.
+
+## Independent rail/cart polish, 2026-12-01
+
+| ID | Local implementation decision | Reason and scope |
+|---|---|---|
+| RAIL01 | Use one cart transform for simulated and rendered rider anchors, with immediate boarding placement and cleared parking history. Reset stale on-foot pose on boarding. | Reproduced platform/body mismatch and floor penetration in exact preview `07f9a863`. Cart form-specific body clearance is corrected without changing the authored pickup envelope, route, controls or camera model. |
+| RAIL02 | Derive parked tub collision from its existing mesh boxes, with tight wheel/axle box bounds; retain the open top. | Both forms previously passed through the visible cart. Solids exist only when unlocked and parked, and move with it on arrival, travel or recovery. No track geometry changes. |
+| RAIL03 | Place dismounts on the existing station support surface using the current body radius. | Fixed spawn offsets left 0.3-0.4 m of unsupported height. This applies to arrival, derail recovery and quick travel while retaining station coordinates, progression, saves and feedback. |
+
+Evidence and limitations: [rail/cart candidate checkpoint](docs/RAIL_POLISH_HANDOFF.md).
+These are reversible implementation details for the authorized independent lane, not new lore or
+an owner acceptance ruling. No renderer observation is claimed.

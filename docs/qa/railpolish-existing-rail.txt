@@ -1,0 +1,54 @@
+
+> bon3d-r@0.2.0-preview.1 test
+> vitest run tests/systems.test.ts -t Franken Line --reporter=verbose
+
+
+ RUN  v5.1.2 C:/Users/Archi/Documents/Codex Homebase C/Bon3D-R-astra-railpolish-20261201
+
+ ↓ tests/systems.test.ts > movement > is deterministic: the same inputs give the same position
+ ↓ tests/systems.test.ts > movement > torso bounce and upright jump reach the designed heights
+ ↓ tests/systems.test.ts > movement > releasing jump early gives a shorter hop
+ ↓ tests/systems.test.ts > movement > jump buffer: pressing just before landing still jumps
+ ↓ tests/systems.test.ts > movement > coyote time: a jump just after rolling off a ledge still works
+ ↓ tests/systems.test.ts > movement > brake stops a rolling torso quickly and does not launch it
+ ↓ tests/systems.test.ts > movement > rev roll launches faster than normal rolling and only as a torso
+ ↓ tests/systems.test.ts > movement > wing: one extra jump, glide caps the fall and both reset on landing
+ ↓ tests/systems.test.ts > movement > a torso with the wing gets the extra bounce but cannot glide
+ ↓ tests/systems.test.ts > movement > falling off the world returns to the checkpoint with full health
+ ↓ tests/systems.test.ts > anatomy, Muscle Memory and prerequisites > acquiring a bone is idempotent
+ ↓ tests/systems.test.ts > anatomy, Muscle Memory and prerequisites > a pickup cannot be collected twice
+ ↓ tests/systems.test.ts > anatomy, Muscle Memory and prerequisites > every bone and skill definition is consistent
+ ↓ tests/systems.test.ts > anatomy, Muscle Memory and prerequisites > skills in a save without their bone are dropped on load (state set directly)
+ ↓ tests/systems.test.ts > anatomy, Muscle Memory and prerequisites > remembered skills persist when set down, but only work in the right shape
+ ↓ tests/systems.test.ts > anatomy, Muscle Memory and prerequisites > standing up is refused where there is no headroom, with nothing changed
+ ↓ tests/systems.test.ts > anatomy, Muscle Memory and prerequisites > changing shape works on a slope, by a wall, in the air and after reload
+ ↓ tests/systems.test.ts > anatomy, Muscle Memory and prerequisites > permanent rewards survive damage and death
+ ↓ tests/systems.test.ts > saving > round-trips every durable field
+ ↓ tests/systems.test.ts > saving > a corrupt save is reported and kept aside, never silently erased
+ ↓ tests/systems.test.ts > saving > a broken main slot falls back to the backup
+ ↓ tests/systems.test.ts > saving > rejects wrong schema versions and wrong shapes
+ ↓ tests/systems.test.ts > saving > a failing storage does not crash and is reported
+ ↓ tests/systems.test.ts > saving > an interrupted boss victory is repaired on load (state set directly)
+ ↓ tests/systems.test.ts > encounters > Francis: first visit plays the intro, a hit outside a window is blocked, a hit inside counts
+ ↓ tests/systems.test.ts > encounters > losing to Francis: back to the checkpoint, fight reset, gate open, no intro the second time
+ ↓ tests/systems.test.ts > encounters > skipping the victory dialogue still grants the reward
+ ↓ tests/systems.test.ts > encounters > nothing can hurt the player during dialogue
+ ↓ tests/systems.test.ts > encounters > bosses are not interactable or checkpoint-able mid-fight, and dialogue data exists for every state
+ ↓ tests/systems.test.ts > encounters > Lilith is never hostile after her fight and none of the three is removed
+ ✓ tests/systems.test.ts > Franken Line > graph: both stations connect, both branches rejoin 3ms
+ ✓ tests/systems.test.ts > Franken Line > fork labels name destinations; no choice defaults to the express; station is locked before Francis 70ms
+ ✓ tests/systems.test.ts > Franken Line > return trip works, quick travel appears once both stations are known 50ms
+ ✓ tests/systems.test.ts > Franken Line > cart failure: running out of ribs on the barriers rolls you back to the station you left 22ms
+ ✓ tests/systems.test.ts > Franken Line > rail controls take priority: jump hops the cart, movement does not move the player 17ms
+ ↓ tests/systems.test.ts > world rules > authored content budget (PDD §3.2)
+ ↓ tests/systems.test.ts > world rules > levers need someone tall; pulling twice does nothing extra
+ ↓ tests/systems.test.ts > world rules > the Funny Bone gate is transparent and not circular: no Funny Bone sits behind it
+ ↓ tests/systems.test.ts > world rules > the pen can also be solved by wing: up the tall crate and over the wall (state set directly)
+ ↓ tests/systems.test.ts > world rules > without the wing the tall crate is out of reach (state set directly)
+ ↓ tests/systems.test.ts > world rules > the slice only completes at the world marker after Lilith and with both gates opened (state set directly)
+
+ Test Files  1 passed (1)
+      Tests  5 passed | 36 skipped (41)
+   Start at  16:52:35
+   Duration  621ms (tests 45%, transform 36%, import 17%, worker 3%)
+

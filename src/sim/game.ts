@@ -1,6 +1,6 @@
 // Game simulation: progression, interactables, encounters, rail, dialogue and saving.
 // No rendering or browser APIs in here, so the whole thing can be stepped headless in tests.
-import { Collider, Contact, sphereVs, sphereBlocked, surfaceBelow } from './colliders';
+import { Collider, Contact, makeBox, sphereVs, sphereBlocked, surfaceBelow } from './colliders';
 import { V3, v3, hyp, dist3, clamp, approach, rng, yawOf, angleApproach } from './math';
 import { Player, SimInput, emptyInput, Form, TUNE } from './player';
 import { AimTarget, assistedThrustYaw, clearThrustPath } from './combat';
@@ -10,6 +10,7 @@ import {
 } from './level';
 import { Boss, BossHost, Francis, Bat, Lilith } from './bosses';
 import { RailSeg, railPos, STATIONS } from './rail';
+import { CART_COLLISION_BOXES, cartRiderLocal, cartPoint, cartPose } from './cart';
 import { KV, MemoryKV, SaveData, SCHEMA, loadSave, writeSave, clearSave, LoadStatus } from './save';
 import { BONES, SKILLS, DIALOGUE, LORE, TUTORIALS, Line, SkillDef } from '../data/defs';
 import { defaultLegacyJank, LEGACY_JANK, legacyJankEnabled } from '../data/legacy-jank';
@@ -28,6 +29,7 @@ export interface Cart {
   riding: boolean; at: string; seg: string; dir: number; s: number; speed: number;
   hopY: number; hopV: number; pos: V3; tan: V3; yaw: number; fork: Fork | null; from: string; hopHit: Set<string>;
   prev: V3; prevHop: number;   // one step ago, for the renderer
+  pitch: number; prevPitch: number; prevYaw: number;
 }
 
 const _c: Contact = { nx: 0, ny: 0, nz: 0, depth: 0 };
@@ -70,6 +72,11 @@ export class Game implements BossHost {
   bosses: { francis: Francis; bat: Bat; lilith: Lilith };
   bossList: Boss[];
   cart: Cart;
+  private cartSolids = CART_COLLISION_BOXES.map((b, i) => {
+    const col = makeBox(`cart_tub_${i}`, 0, 0, 0, b.w / 2, b.h / 2, b.d / 2, 'iron');
+    col.hidden = true; col.noCam = true; col.on = false;
+    return col;
+  });
   zone = 'arena';
   prompt: { label: string; kind: string } | null = null;
   deadT = 0;
@@ -85,12 +92,13 @@ export class Game implements BossHost {
   constructor(kv?: KV) {
     this.kv = kv ?? new MemoryKV();
     this.level = buildLevel();
-    this.cols = this.level.colliders;
+    this.cols = [...this.level.colliders, ...this.cartSolids];
     this.bosses = { francis: new Francis(), bat: new Bat(), lilith: new Lilith() };
     this.bossList = [this.bosses.francis, this.bosses.bat, this.bosses.lilith];
     this.cart = {
       riding: false, at: 'stationA', seg: 'seg_a', dir: 1, s: 0, speed: 0, hopY: 0, hopV: 0,
       pos: v3(), tan: v3(0, 0, 1), yaw: 0, fork: null, from: 'stationA', hopHit: new Set(), prev: v3(), prevHop: 0,
+      pitch: 0, prevPitch: 0, prevYaw: 0,
     };
     this.resetRuntime();
   }
@@ -332,7 +340,9 @@ export class Game implements BossHost {
     this.placeAtCheckpoint();
     if (wantUpright) p.setForm('upright', this.cols);
     this.drops.length = 0;
-    this.cart.riding = false;
+    if (this.cart.riding) {
+      this.cart.riding = false; this.cart.at = this.cart.from; this.parkCart();
+    }
     this.mode = 'play';
     this.emit({ t: 'respawn' });
   }
@@ -363,7 +373,8 @@ export class Game implements BossHost {
     // where moving things were before this step, so the renderer can draw between two steps (nothing reads these here)
     for (const b of this.bossList) { b.prev.x = b.pos.x; b.prev.y = b.pos.y; b.prev.z = b.pos.z; }
     for (const e of this.enemies) { e.prev.x = e.pos.x; e.prev.y = e.pos.y; e.prev.z = e.pos.z; }
-    { const c = this.cart; c.prev.x = c.pos.x; c.prev.y = c.pos.y; c.prev.z = c.pos.z; c.prevHop = c.hopY; }
+    { const c = this.cart; c.prev.x = c.pos.x; c.prev.y = c.pos.y; c.prev.z = c.pos.z; c.prevHop = c.hopY; c.prevYaw = c.yaw; c.prevPitch = c.pitch; }
+    for (const col of this.cartSolids) col.on = !this.cart.riding && this.flags.has('rail_unlocked');
     if (this.mode === 'rail') { const p = this.player; p.prev.x = p.pos.x; p.prev.y = p.pos.y; p.prev.z = p.pos.z; }
     if (this.hintCool > 0) this.hintCool -= dt;
     this.updateGates(dt);
@@ -1132,7 +1143,7 @@ export class Game implements BossHost {
   quickTravel(to: string) {
     const st = STATIONS[to];
     this.cart.at = to; this.parkCart();
-    this.player.teleport(st.platform.x, st.platform.y + 0.2, st.platform.z);
+    this.placeBesideCart(st);
     this.player.invuln = RESPAWN_GRACE;
     this.activateCheckpoint(st.checkpoint, false);
     this.sfx('whistle'); this.toast(`Quick travel: ${st.name}.`);
@@ -1190,6 +1201,26 @@ export class Game implements BossHost {
     this.cart.yaw = Math.atan2(this.cart.tan.x * dir, this.cart.tan.z * dir);
     this.cart.seg = seg.id; this.cart.dir = dir; this.cart.s = dir > 0 ? 0 : seg.length;
     this.cart.speed = 0; this.cart.hopY = 0; this.cart.hopV = 0; this.cart.fork = null;
+    this.cart.pitch = -Math.asin(clamp(this.cart.tan.y * dir, -1, 1));
+    // Parking is a discontinuity (also used for quick travel and recovery), never an old ride frame.
+    Object.assign(this.cart.prev, this.cart.pos);
+    this.cart.prevHop = 0; this.cart.prevYaw = this.cart.yaw; this.cart.prevPitch = this.cart.pitch;
+    const pose = cartPose(this.cart);
+    this.cartSolids.forEach((col, i) => {
+      cartPoint(pose, CART_COLLISION_BOXES[i], col.c);
+      col.yaw = pose.yaw; col.pitch = pose.pitch;
+      col.cy = Math.cos(pose.yaw); col.sy = Math.sin(pose.yaw);
+      col.cp = Math.cos(pose.pitch); col.sp = Math.sin(pose.pitch);
+      col.on = !this.cart.riding && this.flags.has('rail_unlocked');
+    });
+  }
+
+  private placeBesideCart(st: typeof STATIONS[string]) {
+    const p = this.player, normal = v3(0, 1, 0);
+    const floor = surfaceBelow(this.cols, st.platform.x, st.platform.y, st.platform.z, 2, normal);
+    p.teleport(st.platform.x, floor === null ? st.platform.y + 0.2 : floor + p.r, st.platform.z);
+    p.jumpBuf = 0; p.coyote = 0; p.airTime = 0; p.landSquash = 0;
+    p.grounded = floor !== null; p.gnx = normal.x; p.gny = normal.y; p.gnz = normal.z;
   }
 
   board(stationId: string) {
@@ -1197,12 +1228,14 @@ export class Game implements BossHost {
     const c = this.cart;
     c.at = stationId; c.from = stationId; this.parkCart();
     c.riding = true; c.hopHit.clear();
+    for (const col of this.cartSolids) col.on = false;
+    const seat = cartPoint(cartPose(c), cartRiderLocal(this.player.form === 'upright'), v3());
+    this.player.teleport(seat.x, seat.y, seat.z, c.yaw);
+    this.player.jumpBuf = 0; this.player.coyote = 0; this.player.airTime = 0; this.player.landSquash = 0;
     this.mode = 'rail';
     this.stations.add(stationId);
     this.sfx('whistle'); this.emit({ t: 'board' });
     this.tut('tut_rail');
-    this.player.vel.x = this.player.vel.y = this.player.vel.z = 0;
-    this.player.gliding = false; this.player.charging = false;
   }
 
   /** Segments the cart can continue onto from the end of `seg` without doubling back on itself. */
@@ -1267,13 +1300,15 @@ export class Game implements BossHost {
     }
     railPos(seg, c.s, c.pos, c.tan);
     c.yaw = angleApproach(c.yaw, Math.atan2(c.tan.x * c.dir, c.tan.z * c.dir), 6 * dt);
-    p.pos.x = c.pos.x; p.pos.y = c.pos.y + 1.0 + c.hopY; p.pos.z = c.pos.z; p.yaw = c.yaw;
+    c.pitch = -Math.asin(clamp(c.tan.y * c.dir, -1, 1));
+    cartPoint(cartPose(c), cartRiderLocal(p.form === 'upright'), p.pos); p.yaw = c.yaw;
     if (p.invuln > 0) p.invuln -= dt;
     if (p.hurtFlash > 0) p.hurtFlash -= dt;
     // pickups on the line
     for (const pk of this.pickups) {
       if (!pk.visible || !pk.def.rail) continue;
-      if (Math.hypot(pk.pos.x - p.pos.x, (pk.pos.y - p.pos.y) * 0.9, pk.pos.z - p.pos.z) < 1.5) this.collect(pk);
+      // Keep the authored pickup envelope independent of the corrected body pose.
+      if (Math.hypot(pk.pos.x - c.pos.x, (pk.pos.y - c.pos.y - 1 - c.hopY) * 0.9, pk.pos.z - c.pos.z) < 1.5) this.collect(pk);
     }
     // hop barriers on the scenic loop
     for (const h of this.level.railHops) {
@@ -1286,7 +1321,7 @@ export class Game implements BossHost {
             // cart failure: back to the departure station, no harm done
             const from = c.from; c.riding = false; c.at = from; this.parkCart();
             const st = STATIONS[from];
-            p.teleport(st.platform.x, st.platform.y + 0.2, st.platform.z);
+            this.placeBesideCart(st);
             p.invuln = RESPAWN_GRACE;
             this.activateCheckpoint(st.checkpoint, false);
             this.mode = 'play'; this.toast('Derailed. The cart rolls you back to the station.'); this.emit({ t: 'respawn' });
@@ -1303,7 +1338,7 @@ export class Game implements BossHost {
     const c = this.cart, st = STATIONS[stationId];
     c.riding = false; c.at = stationId; this.parkCart();
     this.stations.add(stationId);
-    this.player.teleport(st.platform.x, st.platform.y + 0.2, st.platform.z);
+    this.placeBesideCart(st);
     this.player.invuln = RESPAWN_GRACE;
     this.mode = 'play';
     this.activateCheckpoint(st.checkpoint, false);

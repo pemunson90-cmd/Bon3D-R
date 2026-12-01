@@ -1,5 +1,9 @@
 # Bon3D/R: design baseline of the built slice
 
+Rail/cart lane supplement: [candidate state and preservation evidence](docs/RAIL_POLISH_HANDOFF.md).
+This checkout adds focused boarding, rider and dismount placement polish to the preview described
+below. It does not establish a new product milestone or owner acceptance.
+
 Current implementation: **v0.2B preview 1**, 2026-12-01, governed by the amendment in
 [`docs/Bon3D-R_PDD_v0.4.md`](docs/Bon3D-R_PDD_v0.4.md) and its preserved v0.3 baseline. This describes what the slice
 actually contains. Labels follow the PDD: **P** = Pat's binding decisions, **D** = defaults taken

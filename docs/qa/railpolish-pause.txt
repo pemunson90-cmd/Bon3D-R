@@ -1,0 +1,13 @@
+
+> bon3d-r@0.2.0-preview.1 test
+> vitest run tests/regress.test.ts -t results screen opened from the pause menu during a ride
+
+
+ RUN  v5.1.2 C:/Users/Archi/Documents/Codex Homebase C/Bon3D-R-astra-railpolish-20261201
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 23 skipped (24)
+   Start at  16:55:21
+   Duration  412ms (transform 50%, import 27%, tests 18%, worker 4%)
+

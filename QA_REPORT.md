@@ -1,5 +1,12 @@
 # Bon3D/R: QA report
 
+## Rail/cart candidate supplement, 2026-12-01
+
+Current evidence for this independent lane is in
+[RAIL_POLISH_HANDOFF.md](docs/RAIL_POLISH_HANDOFF.md), including measured defects, scoped
+verification, artifact hashes and remaining rendered acceptance. The preview evidence below is
+preserved as history and is not a claim of a new whole-suite run or browser observation.
+
 ## Current local preview, 2026-12-01
 
 | Item | Current evidence |
