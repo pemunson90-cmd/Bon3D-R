@@ -149,7 +149,8 @@ export class Player {
         const dl = hyp(ddx, ddz);
         if (dl <= a) { v.x = tx; v.z = tz; } else { v.x += ddx / dl * a; v.z += ddz / dl * a; }
       } else {
-        const fr = (upright ? T.groundDecel : this.boostT > 0 ? 1.5 : 5) * dt;
+        // letting go of the stick slows a torso within about two metres; a rev launch keeps rolling
+        const fr = (upright ? T.groundDecel : this.boostT > 0 ? 1.5 : 11) * dt;
         const ns = Math.max(0, sp - fr);
         if (sp > 1e-5) { v.x *= ns / sp; v.z *= ns / sp; }
       }

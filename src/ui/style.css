@@ -138,3 +138,18 @@ table.keys td:last-child { text-align: right; color: var(--gold); font-weight: 8
 @keyframes drop { from { transform: translateY(-10px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes cardin { from { transform: translateX(-50%) translateY(30px) scale(.9); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .toast, #card, .rib.pop { animation: none; } }
+
+/* short screens (a folded phone in landscape): tighter menus, smaller logo */
+@media (max-height: 480px) {
+  .logo { top: calc(2vh + var(--safe-t)); }
+  .logo .big { font-size: min(13vw, 21vh); }
+  .logo .sub { font-size: min(2.6vw, 4.2vh); margin-top: .3em; }
+  #menu.title { padding-bottom: calc(2vh + var(--safe-b)); }
+  #menu.title .panel { padding: .4em .7em; }
+  .panel { padding: .5em .8em; max-height: 94vh; }
+  .panel h1 { margin-bottom: .25em; font-size: 1.3em; }
+  .item { min-height: 2em; padding: .28em .8em; margin: .12em 0; }
+  .zone { font-size: 1.9em; top: 16%; }
+  #dialogue { padding: .5em .8em; }
+  #dialogue canvas { width: 3.6em; height: 3.6em; }
+}

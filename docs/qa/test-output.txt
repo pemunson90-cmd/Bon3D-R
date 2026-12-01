@@ -1,81 +1,81 @@
 
  RUN  v5.1.2 C:/Users/Archi/Documents/Claude Cowork Homebase C/repos/Bon3D-R
 
- ✓ tests/smoke.test.ts > sim smoke > starts, skips the opening and rests on the arena floor 26ms
- ✓ tests/smoke.test.ts > sim smoke > rolls when told to 17ms
+ ✓ tests/smoke.test.ts > sim smoke > starts, skips the opening and rests on the arena floor 28ms
+ ✓ tests/smoke.test.ts > sim smoke > rolls when told to 16ms
  ✓ tests/smoke.test.ts > sim smoke > has the authored content counts 2ms
- ✓ tests/systems.test.ts > movement > is deterministic: the same inputs give the same position 66ms
- ✓ tests/systems.test.ts > movement > torso bounce and upright jump reach the designed heights 43ms
- ✓ tests/route.test.ts > full route > opening: torso spawns at the ruined arena, no skull, rolling works 18ms
- ✓ tests/route.test.ts > full route > tutorial: ramp, bounce the gap, recover the first bone (Muscle Memory: Rev Roll) 49ms
- ✓ tests/route.test.ts > full route > rev roll smashes the rubble and rings the bell; east gate opens 56ms
- ✓ tests/systems.test.ts > movement > releasing jump early gives a shorter hop 18ms
- ✓ tests/systems.test.ts > movement > jump buffer: pressing just before landing still jumps 15ms
- ✓ tests/systems.test.ts > movement > coyote time: a jump just after rolling off a ledge still works 22ms
- ✓ tests/systems.test.ts > movement > brake stops a rolling torso quickly and does not launch it 25ms
+ ✓ tests/systems.test.ts > movement > is deterministic: the same inputs give the same position 63ms
+ ✓ tests/systems.test.ts > movement > torso bounce and upright jump reach the designed heights 45ms
+ ✓ tests/route.test.ts > full route > opening: torso spawns at the ruined arena, no skull, rolling works 17ms
+ ✓ tests/route.test.ts > full route > tutorial: ramp, bounce the gap, recover the first bone (Muscle Memory: Rev Roll) 41ms
+ ✓ tests/route.test.ts > full route > rev roll smashes the rubble and rings the bell; east gate opens 47ms
+ ✓ tests/systems.test.ts > movement > releasing jump early gives a shorter hop 11ms
+ ✓ tests/systems.test.ts > movement > jump buffer: pressing just before landing still jumps 12ms
+ ✓ tests/systems.test.ts > movement > coyote time: a jump just after rolling off a ledge still works 20ms
+ ✓ tests/systems.test.ts > movement > brake stops a rolling torso quickly and does not launch it 19ms
  ✓ tests/systems.test.ts > movement > rev roll launches faster than normal rolling and only as a torso 41ms
- ✓ tests/hundred.test.ts > completionist run > arena as a torso: tutorial pickups, the spire climb, the vault puzzle 236ms
+ ✓ tests/hundred.test.ts > completionist run > arena as a torso: tutorial pickups, the spire climb, the vault puzzle 210ms
+[route] Francis fight: 15.4s sim time, hits taken 1, deaths 0
  ✓ tests/systems.test.ts > movement > wing: one extra jump, glide caps the fall and both reset on landing 33ms
- ✓ tests/systems.test.ts > movement > a torso with the wing gets the extra bounce but cannot glide 12ms
- ✓ tests/systems.test.ts > movement > falling off the world returns to the checkpoint with full health 26ms
- ✓ tests/systems.test.ts > anatomy, Muscle Memory and prerequisites > acquiring a bone is idempotent 19ms
- ✓ tests/systems.test.ts > anatomy, Muscle Memory and prerequisites > a pickup cannot be collected twice 13ms
-[route] Francis fight: 21.8s sim time, hits taken 2, deaths 0
- ✓ tests/route.test.ts > full route > sword: hilt-first into the pelvis; brambles need it 67ms
- ✓ tests/route.test.ts > full route > town to the yard; Francis is beatable as a torso with no later upgrades 157ms
- ✓ tests/hundred.test.ts > completionist run > gong, causeway, sword, town pickups, the lunchbox crate 155ms
+ ✓ tests/systems.test.ts > movement > a torso with the wing gets the extra bounce but cannot glide 14ms
+ ✓ tests/systems.test.ts > movement > falling off the world returns to the checkpoint with full health 23ms
+ ✓ tests/systems.test.ts > anatomy, Muscle Memory and prerequisites > acquiring a bone is idempotent 10ms
+ ✓ tests/systems.test.ts > anatomy, Muscle Memory and prerequisites > a pickup cannot be collected twice 12ms
  ✓ tests/systems.test.ts > anatomy, Muscle Memory and prerequisites > every bone and skill definition is consistent 2ms
- ✓ tests/systems.test.ts > anatomy, Muscle Memory and prerequisites > skills in a save without their bone are dropped on load (state set directly) 7ms
- ✓ tests/systems.test.ts > anatomy, Muscle Memory and prerequisites > remembered skills persist when set down, but only work in the right shape 7ms
- ✓ tests/systems.test.ts > anatomy, Muscle Memory and prerequisites > standing up is refused where there is no headroom, with nothing changed 8ms
- ✓ tests/systems.test.ts > anatomy, Muscle Memory and prerequisites > changing shape works on a slope, by a wall, in the air and after reload 27ms
+ ✓ tests/systems.test.ts > anatomy, Muscle Memory and prerequisites > skills in a save without their bone are dropped on load (state set directly) 8ms
+ ✓ tests/route.test.ts > full route > sword: hilt-first into the pelvis; brambles need it 63ms
+ ✓ tests/route.test.ts > full route > town to the yard; Francis is beatable as a torso with no later upgrades 142ms
+ ✓ tests/hundred.test.ts > completionist run > gong, causeway, sword, town pickups, the lunchbox crate 149ms
+ ✓ tests/systems.test.ts > anatomy, Muscle Memory and prerequisites > remembered skills persist when set down, but only work in the right shape 8ms
+ ✓ tests/systems.test.ts > anatomy, Muscle Memory and prerequisites > standing up is refused where there is no headroom, with nothing changed 9ms
+ ✓ tests/systems.test.ts > anatomy, Muscle Memory and prerequisites > changing shape works on a slope, by a wall, in the air and after reload 29ms
  ✓ tests/systems.test.ts > anatomy, Muscle Memory and prerequisites > permanent rewards survive damage and death 16ms
- ✓ tests/systems.test.ts > saving > round-trips every durable field 7ms
+ ✓ tests/systems.test.ts > saving > round-trips every durable field 9ms
  ✓ tests/systems.test.ts > saving > a corrupt save is reported and kept aside, never silently erased 1ms
- ✓ tests/systems.test.ts > saving > a broken main slot falls back to the backup 9ms
- ✓ tests/systems.test.ts > saving > rejects wrong schema versions and wrong shapes 5ms
- ✓ tests/systems.test.ts > saving > a failing storage does not crash and is reported 7ms
+ ✓ tests/systems.test.ts > saving > a broken main slot falls back to the backup 7ms
+ ✓ tests/systems.test.ts > saving > rejects wrong schema versions and wrong shapes 6ms
+ ✓ tests/systems.test.ts > saving > a failing storage does not crash and is reported 8ms
  ✓ tests/systems.test.ts > saving > an interrupted boss victory is repaired on load (state set directly) 7ms
- ✓ tests/route.test.ts > full route > save/reload after Francis keeps rewards and the friend state 3ms
- ✓ tests/route.test.ts > full route > Franken Line: scenic branch with hops and a Funny Bone, arrive at Belfry Works 96ms
- ✓ tests/route.test.ts > full route > works: low pipe needs the torso, the step needs legs, lever opens the tower gate 88ms
- ✓ tests/hundred.test.ts > completionist run > Francis, then the scenic line with every pickup on it 216ms
- ✓ tests/systems.test.ts > encounters > Francis: first visit plays the intro, a hit outside a window is blocked, a hit inside counts 32ms
- ✓ tests/systems.test.ts > encounters > losing to Francis: back to the checkpoint, fight reset, gate open, no intro the second time 29ms
- ✓ tests/systems.test.ts > encounters > skipping the victory dialogue still grants the reward 119ms
+ ✓ tests/systems.test.ts > encounters > Francis: first visit plays the intro, a hit outside a window is blocked, a hit inside counts 30ms
+ ✓ tests/route.test.ts > full route > save/reload after Francis keeps rewards and the friend state 4ms
+ ✓ tests/route.test.ts > full route > Franken Line: scenic branch with hops and a Funny Bone, arrive at Belfry Works 91ms
+ ✓ tests/route.test.ts > full route > works: low pipe needs the torso, the step needs legs, lever opens the tower gate 102ms
+ ✓ tests/hundred.test.ts > completionist run > Francis, then the scenic line with every pickup on it 177ms
+ ✓ tests/systems.test.ts > encounters > losing to Francis: back to the checkpoint, fight reset, gate open, no intro the second time 33ms
+ ✓ tests/systems.test.ts > encounters > skipping the victory dialogue still grants the reward 81ms
  ✓ tests/systems.test.ts > encounters > nothing can hurt the player during dialogue 4ms
- ✓ tests/systems.test.ts > encounters > bosses are not interactable or checkpoint-able mid-fight, and dialogue data exists for every state 0ms
- ✓ tests/systems.test.ts > encounters > Lilith is never hostile after her fight and none of the three is removed 10ms
+ ✓ tests/systems.test.ts > encounters > bosses are not interactable or checkpoint-able mid-fight, and dialogue data exists for every state 1ms
+ ✓ tests/systems.test.ts > encounters > Lilith is never hostile after her fight and none of the three is removed 11ms
  ✓ tests/systems.test.ts > Franken Line > graph: both stations connect, both branches rejoin 0ms
- ✓ tests/systems.test.ts > Franken Line > fork labels name destinations; no choice defaults to the express; station is locked before Francis 20ms
- ✓ tests/systems.test.ts > Franken Line > return trip works, quick travel appears once both stations are known 20ms
+ ✓ tests/systems.test.ts > Franken Line > fork labels name destinations; no choice defaults to the express; station is locked before Francis 19ms
+ ✓ tests/systems.test.ts > Franken Line > return trip works, quick travel appears once both stations are known 32ms
  ✓ tests/systems.test.ts > Franken Line > cart failure: running out of ribs on the barriers rolls you back to the station you left 10ms
  ✓ tests/systems.test.ts > Franken Line > rail controls take priority: jump hops the cart, movement does not move the player 7ms
  ✓ tests/systems.test.ts > world rules > authored content budget (PDD §3.2) 1ms
  ✓ tests/systems.test.ts > world rules > levers need someone tall; pulling twice does nothing extra 9ms
  ✓ tests/systems.test.ts > world rules > the Funny Bone gate is transparent and not circular: no Funny Bone sits behind it 0ms
- ✓ tests/systems.test.ts > world rules > the pen can also be solved by wing: up the tall crate and over the wall (state set directly) 29ms
-[route] Bat fight: 27.8s sim time, hits taken 2, deaths 0
- ✓ tests/route.test.ts > full route > crusher corridor and tower ramps up to the Belfry 55ms
- ✓ tests/route.test.ts > full route > Nose Fur Alpha 2 is beatable from the ground without the wing 181ms
- ✓ tests/systems.test.ts > world rules > without the wing the tall crate is out of reach (state set directly) 45ms
- ✓ tests/systems.test.ts > world rules > the slice only completes at the world marker after Lilith (state set directly) 20ms
- ✓ tests/hundred.test.ts > completionist run > works: the pen puzzle with the block (pre-wing solution), corridor pickups 232ms
- ✓ tests/route.test.ts > full route > resumed run: reload the save after the bat and carry on from the checkpoint 10ms
- ✓ tests/route.test.ts > full route > wing school: extra jump up the step, glide across to the perch and the porch 170ms
+ ✓ tests/systems.test.ts > world rules > the pen can also be solved by wing: up the tall crate and over the wall (state set directly) 30ms
+ ✓ tests/systems.test.ts > world rules > without the wing the tall crate is out of reach (state set directly) 37ms
+ ✓ tests/systems.test.ts > world rules > the slice only completes at the world marker after Lilith (state set directly) 14ms
+[route] Bat fight: 27.9s sim time, hits taken 1, deaths 0
+ ✓ tests/route.test.ts > full route > crusher corridor and tower ramps up to the Belfry 59ms
+ ✓ tests/route.test.ts > full route > Nose Fur Alpha 2 is beatable from the ground without the wing 193ms
+ ✓ tests/hundred.test.ts > completionist run > works: the pen puzzle with the block (pre-wing solution), corridor pickups 223ms
+ ✓ tests/route.test.ts > full route > resumed run: reload the save after the bat and carry on from the checkpoint 5ms
+ ✓ tests/route.test.ts > full route > wing school: extra jump up the step, glide across to the perch and the porch 143ms
 [route] Lilith fight: 25.3s sim time, hits taken 2, deaths 0
- ✓ tests/route.test.ts > full route > Lilith: sparring fight, reconciliation, Heart On 132ms
+ ✓ tests/route.test.ts > full route > Lilith: sparring fight, reconciliation, Heart On 130ms
+ ✓ tests/hundred.test.ts > completionist run > the bat, then back for the wing revisit: glide from the overlook to the north ledge 299ms
 [route] complete: sim play time 3.0 min, fragments 13/40, funny 1/3, total hits taken 3, deaths 0 (since reload)
- ✓ tests/hundred.test.ts > completionist run > the bat, then back for the wing revisit: glide from the overlook to the north ledge 322ms
- ✓ tests/route.test.ts > full route > Heart On opens the world gate; reaching the threshold completes the slice 76ms
- ✓ tests/route.test.ts > full route > after completion: keep exploring, friends talk, state survives another reload 23ms
- ✓ tests/hundred.test.ts > completionist run > two Funny Bones open the cellar: the Spare Spare Rib raises maximum health 83ms
- ✓ tests/hundred.test.ts > completionist run > express line to Belfry Works, terraces and the updraft perch 217ms
-[100%] fragments 40/40, funny 3/3, mementos 2/2, max health 5, sim time 6.1 min, deaths 0, hits taken 7
- ✓ tests/hundred.test.ts > completionist run > Lilith, the shortcut lever, the heart-locked cage in town, and 100% at the world gate 430ms
+ ✓ tests/route.test.ts > full route > Heart On opens the world gate; reaching the threshold completes the slice 94ms
+ ✓ tests/route.test.ts > full route > after completion: keep exploring, friends talk, state survives another reload 28ms
+ ✓ tests/hundred.test.ts > completionist run > two Funny Bones open the cellar: the Spare Spare Rib raises maximum health 103ms
+ ✓ tests/hundred.test.ts > completionist run > express line to Belfry Works, terraces and the updraft perch 235ms
+[100%] fragments 40/40, funny 3/3, mementos 2/2, max health 5, sim time 6.0 min, deaths 0, hits taken 3
+ ✓ tests/hundred.test.ts > completionist run > Lilith, the shortcut lever, the heart-locked cage in town, and 100% at the world gate 447ms
 
  Test Files  4 passed (4)
       Tests  67 passed (67)
-   Start at  01:25:46
-   Duration  2.20s (tests 93%, import 5%, transform 2%)
+   Start at  01:29:27
+   Duration  2.16s (tests 92%, import 5%, transform 3%)
 

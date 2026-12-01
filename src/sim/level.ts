@@ -74,7 +74,7 @@ export function zoneAt(p: V3, prev: string): string {
   if (d(YARD) < 10.6) return 'yard';
   if (p.x > 29.5 && p.x < 62 && p.z > -16 && p.z < 23) return 'town';
   if (p.x >= 19 && p.x <= 29.5 && Math.abs(p.z) < 5) return 'causeway';
-  if (d(ARENA) < 19.5 && p.y < 12) return 'arena';
+  if (d(ARENA) < 22.5 && p.y < 12) return 'arena';
   if (p.x < -19 && p.x > -51 && Math.abs(p.z) < 5 && p.y < 9.5) return 'hollow';
   return prev;
 }

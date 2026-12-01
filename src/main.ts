@@ -83,6 +83,14 @@ async function boot() {
     canQuit: () => window.matchMedia?.('(display-mode: standalone)').matches ?? false,
     quit: () => window.close(),
     fps: () => Math.round(fps),
+    canFullscreen: () => !!document.documentElement.requestFullscreen && document.fullscreenEnabled !== false,
+    isFullscreen: () => !!document.fullscreenElement,
+    toggleFullscreen() {
+      if (document.fullscreenElement) { void document.exitFullscreen?.(); return; }
+      document.documentElement.requestFullscreen?.({ navigationUI: 'hide' } as any)
+        .then(() => (screen.orientation as any)?.lock?.('landscape')?.catch?.(() => { /* not supported everywhere */ }))
+        .catch(() => ui.toast('Fullscreen was refused by the browser.'));
+    },
   };
   const ui = new UI(uiRoot, input, audio, app);
 
@@ -90,6 +98,7 @@ async function boot() {
   window.addEventListener('resize', resize);
   window.addEventListener('orientationchange', () => setTimeout(resize, 120));
   window.visualViewport?.addEventListener('resize', resize);
+  document.addEventListener('fullscreenchange', () => setTimeout(resize, 80));
   app.applySettings();
 
   input.onDevice = () => ui.refreshLabels();
@@ -205,7 +214,7 @@ async function boot() {
       if (game.mode === 'cutscene' && game.cutscene) stageOpening(game.cutscene.t);
       if (game.mode === 'choice' && game.choice && !ui.menuOpen) ui.showChoice(game);
       if (game.mode === 'complete' && !ui.menuOpen) ui.showComplete(game);
-      cam.update(game, input.lookX, input.lookY, dt, { sens: 1, invertY: settings.invertY, invertX: settings.invertX, auto: settings.autoCam, lock: input.lock, shakeScale: settings.shake, dist: settings.camDist }, time, input.take('recenter'));
+      cam.update(game, input.lookX, input.lookY, dt, { sens: 1, invertY: settings.invertY, invertX: settings.invertX, auto: settings.autoCam && !(input.device === 'kbm' && document.pointerLockElement === canvas), lock: input.lock, shakeScale: settings.shake, dist: settings.camDist }, time, input.take('recenter'));
     }
 
     const alpha = inGame && !ui.menuOpen ? Math.min(1, acc / STEP) : 1;
@@ -221,7 +230,8 @@ async function boot() {
         lock: !!game.activeBoss(), interact: !!game.prompt || game.mode === 'dialogue',
       }, game.prompt ? ({ talk: 'TALK', read: 'READ', lever: 'PULL', board: 'RIDE' } as Record<string, string>)[game.prompt.kind] ?? 'ACT' : 'NEXT');
     }
-    input.wantPointerLock = inGame && !ui.menuOpen && (game.mode === 'play' || game.mode === 'rail');
+    // keep the mouse captured through dialogue and cutscenes; only menus release it
+    input.wantPointerLock = inGame && !ui.menuOpen && game.mode !== 'choice' && game.mode !== 'complete';
     if (!input.wantPointerLock && document.pointerLockElement === canvas) document.exitPointerLock();
 
     audio.music(musicFor());

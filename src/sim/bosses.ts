@@ -73,7 +73,8 @@ export abstract class Boss {
       w.r += w.speed * dt;
       const d = hyp(p.pos.x - w.x, p.pos.z - w.z);
       const bottom = p.pos.y - p.r;
-      if (Math.abs(d - w.r) < 0.5 && bottom < w.y + 0.45 && bottom > w.y - 1.5) g.hurtPlayer(w.x, w.z, 6);
+      // forgiving: any real hop clears it (the visible band is taller than the part that hurts)
+      if (Math.abs(d - w.r) < 0.45 && bottom < w.y + 0.3 && bottom > w.y - 1.5) g.hurtPlayer(w.x, w.z, 6);
       if (w.r > w.max) this.waves.splice(i, 1);
     }
   }

@@ -14,6 +14,7 @@ export interface App {
   newGame(): void; continueGame(): void; resume(): void; quitToTitle(): void; restartCheckpoint(): void;
   applySettings(): void; reloadWith(forceGL: boolean): void; canQuit(): boolean; quit(): void;
   fps(): number;
+  canFullscreen(): boolean; isFullscreen(): boolean; toggleFullscreen(): void;
 }
 
 interface Item {
@@ -262,6 +263,7 @@ export class UI {
     items.push({ kind: 'btn', label: 'New Game', act: () => { if (has) this.confirm('Start over?', 'This replaces your saved game. The old save cannot be brought back.', 'Start a new game', () => a.newGame()); else a.newGame(); } });
     items.push({ kind: 'btn', label: 'Options', act: () => this.showOptions() });
     items.push({ kind: 'btn', label: 'Controls', act: () => this.showControls() });
+    if (a.canFullscreen() && !a.isFullscreen()) items.push({ kind: 'btn', label: 'Fullscreen', act: () => { a.toggleFullscreen(); setTimeout(() => { if (this.menuOpen) this.showTitle(); }, 400); } });
     if (a.canQuit()) items.push({ kind: 'btn', label: 'Quit', act: () => a.quit() });
     const note = a.saveNote();
     this.push({
@@ -303,6 +305,7 @@ export class UI {
         sl('Camera distance', 'camDist', 3, 7, 0.5, v => v.toFixed(1) + ' m'), sl('Text speed', 'textSpeed', 0.5, 3, 0.25, x), sl('Screen shake', 'shake', 0, 1, 0.25),
         tg('Controller rumble', 'rumble'), sl('Touch control size', 'touchScale', 0.7, 1.5, 0.1, x),
         sl('Render scale', 'renderScale', 0.5, 1, 0.1), tg('Retro pixel mode', 'retro'), tg('Show frame rate', 'showFps'),
+        ...(this.app.canFullscreen() ? [{ kind: 'toggle' as const, label: 'Fullscreen', get: () => this.app.isFullscreen(), set: () => { this.app.toggleFullscreen(); setTimeout(() => { if (this.menuOpen) this.render(); }, 350); } }] : []),
         { kind: 'text', label: '', html: `<b>Renderer:</b> ${esc(g.backend)} &middot; three.js r${esc(g.three)}<br><small>Adapter: ${esc(g.adapter)}${g.note ? '<br>' + esc(g.note) : ''}</small>` },
         { kind: 'btn', label: g.forcedWebGL ? 'Use WebGPU again (reloads)' : 'Test WebGL2 fallback (reloads)', act: () => this.app.reloadWith(!g.forcedWebGL) },
         { kind: 'btn', label: 'Back', act: () => this.pop() },
