@@ -197,7 +197,7 @@ export function buildLevel(): Level {
   };
 
   // ───────────────────────── Zone A: The Big Finish (ruined final-boss arena) ─────────────────────────
-  B.cyl(0, 0, 0, 19, 8, 'arena').uv = 0.25;
+  { const c = B.cyl(0, 0, 0, 19, 8, 'arena'); c.uv = 0.25; c.skirt = 11; }
   // rim wall: 28 segments, east (0) and west (14) left open for gates
   const rimGaps = B.ring(0, 0, 0, 18.5, 5, 1.2, 28, [0, 14], 'ruin');
   gate('gate_east', rimGaps[0].x, 0, rimGaps[0].z, rimGaps[0].yaw, rimGaps[0].len, 4.2, { flag: 'gong_arena' }, 'portcullis');
@@ -285,7 +285,7 @@ export function buildLevel(): Level {
   B.prop('torch', -16.6, 0, 3.6, 0, 1); B.prop('torch', -16.6, 0, -3.6, 0, 1);
 
   // ───────────────────────── Causeway ─────────────────────────
-  B.floor(18.6, -3.6, 30, 3.6, 0, 6, 'stone');
+  B.floor(18.6, -3.6, 30, 3.6, 0, 6, 'stone').slab = 1.1;
   B.box(24.3, 0.45, -3.4, 5.7, 0.45, 0.25, 'ruin').noCam = true;
   B.box(24.3, 0.45, 3.4, 5.7, 0.45, 0.25, 'ruin').noCam = true;
   item('bone_sword', 'bone', 22, 1.0, 0, 'causeway', false, { ref: 'sword' });
@@ -298,7 +298,7 @@ export function buildLevel(): Level {
   frag(20, 0.7, -2); frag(24, 0.7, 2);
 
   // ───────────────────────── Town: Dead End ─────────────────────────
-  B.floor(30, -15, 60, 15, 0, 6, 'cobble').uv = 0.3;
+  { const c = B.floor(30, -15, 60, 15, 0, 6, 'cobble'); c.uv = 0.3; c.skirt = 12; }
   // boundary walls (leave openings: west causeway, south road, east station)
   B.box(30.3, 1.2, -9.3, 0.3, 1.2, 5.7, 'brick'); B.box(30.3, 1.2, 9.3, 0.3, 1.2, 5.7, 'brick');
   B.box(45, 1.2, -14.7, 15, 1.2, 0.3, 'brick');
@@ -361,7 +361,7 @@ export function buildLevel(): Level {
   checkpoint('cp_stationA', 56, 0.5, -3.2, Math.PI / 2, 'Dead End Station');
 
   // road south + crate nook
-  B.floor(34, 15, 42, 22.6, 0, 6, 'dirt');
+  B.floor(34, 15, 42, 22.6, 0, 6, 'dirt').slab = 1.2;
   B.box(34.2, 0.6, 18.6, 0.2, 0.6, 3.8, 'brick').noCam = true; B.box(41.8, 0.6, 18.6, 0.2, 0.6, 3.8, 'brick').noCam = true;
   crate('crate_road1', 40.6, 0, 16.3, 0.6, 'crate'); crate('crate_road2', 40.6, 0, 17.6, 0.6, 'crate');
   item('memo_lunchbox', 'memo', 40.6, 0.7, 17.6, 'town', true, { inCrate: 'crate_road2', ref: 'lore_lunchbox' });
@@ -374,7 +374,7 @@ export function buildLevel(): Level {
       'Someone has added: "biters bite. poke them with something pointy."']);
 
   // ───────────────────────── Francis's yard ─────────────────────────
-  B.cyl(YARD.x, 0, YARD.z, 10.6, 6, 'yard').uv = 0.3;
+  { const c = B.cyl(YARD.x, 0, YARD.z, 10.6, 6, 'yard'); c.uv = 0.3; c.skirt = 10; }
   const yardGaps = B.ring(YARD.x, 0, YARD.z, 10.1, 3, 0.8, 20, [15], 'iron');
   gate('gate_yard', yardGaps[0].x, 0, yardGaps[0].z, yardGaps[0].yaw, yardGaps[0].len, 2.8, { fight: 'francis' }, 'bars');
   for (const a of [Math.PI / 2, Math.PI * 7 / 6, Math.PI * 11 / 6]) {
@@ -382,7 +382,7 @@ export function buildLevel(): Level {
     c.tag = 'coil';
     B.prop('coiltop', c.c.x, 3.2, c.c.z, 0, 1);
   }
-  B.floor(33.5, 42, 42.5, 48, 0, 6, 'dirt');
+  B.floor(33.5, 42, 42.5, 48, 0, 6, 'dirt').skirt = 7;
   B.prop('shed', 38, 0, 45.2, Math.PI, 1);
   B.prop('gear', 28.6, 1.2, 36, 0.4, 1.4); B.prop('gear', 47.2, 1.0, 37, -0.5, 1.1);
 
@@ -405,7 +405,7 @@ export function buildLevel(): Level {
   }
 
   // ───────────────────────── Belfry Works plateau ─────────────────────────
-  B.floor(-14, -64, 28, -36, 14, 26, 'works').uv = 0.25;
+  { const c = B.floor(-14, -64, 28, -36, 14, 26, 'works'); c.uv = 0.25; c.skirt = 22; }
   // south parapet with the overlook opening, north + east parapets
   B.box(-9.5, 14.5, -36.25, 4.5, 0.5, 0.25, 'iron').noCam = true;
   B.box(11.5, 14.5, -36.25, 6.5, 0.5, 0.25, 'iron').noCam = true;
@@ -414,26 +414,26 @@ export function buildLevel(): Level {
   // station B
   B.prop('stationroof', 18, 14, -52.6, Math.PI / 2, 1, { text: 'BELFRY WORKS' });
   sign('sign_stationB', 21.4, 14, -46.6, 0, 'Franken Line',
-    ['"FRANKEN LINE — Belfry Works. Mind the bat. He is doing his best."',
+    ['"FRANKEN LINE — Belfry Works. Mind Nose Fur Alpha 2. He is doing his best."',
       '"Low pipe ahead: tall customers must fold. Step ahead: short customers must unfold."']);
   checkpoint('cp_stationB', 15, 14, -46.6, Math.PI / 2, 'Belfry Works Station');
   enemies.push({ id: 'rat_1', kind: 'rat', home: v3(11, 14, -57), roam: 3 });
   enemies.push({ id: 'rat_2', kind: 'rat', home: v3(12.5, 14, -44.5), roam: 2.5 });
   frag(12, 14.7, -52); frag(9, 14.7, -50);
   // two-solution pen: block on plate, or over the wall with the wing from the signal box
-  B.box(23.6, 16.1, -42.3, 4.1, 2.1, 0.3, 'brick');
-  B.box(19.7, 16.1, -39.3, 0.3, 2.1, 3.3, 'brick');
-  B.box(27.7, 16.1, -39.3, 0.3, 2.1, 3.3, 'brick').noCam = true;
-  B.box(23.7, 16.1, -36.3, 4.3, 2.1, 0.3, 'brick').noCam = true;
+  B.box(23.6, 16.1, -42.3, 4.1, 2.1, 0.3, 'tower');
+  B.box(19.7, 16.1, -39.3, 0.3, 2.1, 3.3, 'tower');
+  B.box(27.7, 16.1, -39.3, 0.3, 2.1, 3.3, 'tower').noCam = true;
+  B.box(23.7, 16.1, -36.3, 4.3, 2.1, 0.3, 'tower').noCam = true;
   // gate sits in the west wall
   gates.push((() => {
     const col = makeBox('gate_pen', 19.7, 15.4, -39.3, 0.32, 1.4, 1.2, 'gate'); col.tag = 'gate'; col.hidden = true; B.cols.push(col);
     return { id: 'gate_pen', cols: [col], rule: { plate: 'plate_pen' }, pos: v3(19.7, 14, -39.3), yaw: 0, w: 2.4, h: 2.8, style: 'bars' } as GateDef;
   })());
   // (carve: the west wall is two pieces around the gate)
-  B.cols.splice(B.cols.findIndex(c => c.c.x === 19.7 && c.mat === 'brick'), 1);
-  B.box(19.7, 16.1, -41.3, 0.3, 2.1, 0.8, 'brick'); B.box(19.7, 16.1, -37.3, 0.3, 2.1, 0.8, 'brick');
-  B.box(19.7, 17.5, -39.3, 0.3, 0.7, 1.2, 'brick');
+  B.cols.splice(B.cols.findIndex(c => c.c.x === 19.7 && c.mat === 'tower'), 1);
+  B.box(19.7, 16.1, -41.3, 0.3, 2.1, 0.8, 'tower'); B.box(19.7, 16.1, -37.3, 0.3, 2.1, 0.8, 'tower');
+  B.box(19.7, 17.5, -39.3, 0.3, 0.7, 1.2, 'tower');
   plates.push({ id: 'plate_pen', pos: v3(15.5, 14, -39.3), r: 1.1 });
   block('block_pen', 9.8, 14, -39.3, v3(9.4, 14, -41.4), v3(17, 14, -38.4));   // bounds leave room to get behind it on every side
   item('memo_guide', 'memo', 24.5, 14.8, -39, 'works', true, { ref: 'lore_guide' });
@@ -450,8 +450,8 @@ export function buildLevel(): Level {
   B.prop('spyglass', -2.6, 14, -37.2, 0, 1);
 
   // dividing wall with the low pipe (torso only)
-  B.box(7, 17, -57.5, 0.6, 3, 6.5, 'brick'); B.box(7, 17, -42.5, 0.6, 3, 6.5, 'brick');
-  B.box(7, 17.63, -50, 0.6, 2.37, 1.0, 'brick');
+  B.box(7, 17, -57.5, 0.6, 3, 6.5, 'tower'); B.box(7, 17, -42.5, 0.6, 3, 6.5, 'tower');
+  B.box(7, 17.63, -50, 0.6, 2.37, 1.0, 'tower');
   B.box(7, 15.4, -50, 2.0, 0.14, 1.0, 'pipe').noCam = true;          // pipe roof (clearance 1.26)
   B.box(7, 14.63, -51.12, 2.0, 0.63, 0.12, 'pipe').noCam = true; B.box(7, 14.63, -48.88, 2.0, 0.63, 0.12, 'pipe').noCam = true;
   sign('sign_pipe', 10.4, 14, -47.6, Math.PI / 2, 'Low pipe',
@@ -519,8 +519,8 @@ export function buildLevel(): Level {
     ['"UPDRAFT. Glide into it. It is the only thing in this town that will lift you up without wanting something."']);
 
   // ───────────────────────── The Old Flame (Lilith) ─────────────────────────
-  B.cyl(HOLLOW.x, 8, HOLLOW.z, 9.8, 3, 'hollow').uv = 0.3;
-  B.cyl(HOLLOW.x, 5, HOLLOW.z, 6, 20, 'tower').noCam = true;
+  { const c = B.cyl(HOLLOW.x, 8, HOLLOW.z, 9.8, 3, 'hollow'); c.uv = 0.3; c.skirt = 13; }
+  { const c = B.cyl(HOLLOW.x, 5, HOLLOW.z, 6, 20, 'tower'); c.noCam = true; c.hidden = true; }
   // balustrade: 24 segs; east (0), west (12), porch (segment 20 ≈ -60°)
   const lilGaps = B.ring(HOLLOW.x, 8, HOLLOW.z, 9.6, 1.1, 0.5, 24, [0, 12, 20], 'gothic', true);
   gate('gate_lil_east', lilGaps[0].x, 8, lilGaps[0].z, lilGaps[0].yaw, lilGaps[0].len, 2.6, { fight: 'lilith' }, 'bars');
@@ -538,7 +538,7 @@ export function buildLevel(): Level {
   // low kerbs so a rolling torso does not drift off the long ramp
   B.ramp(-50.4, 8.45, -2.65, -24, 0.45, -2.65, 0.3, 'gothic', 0.5).noCam = true;
   B.ramp(-50.4, 8.45, 2.65, -24, 0.45, 2.65, 0.3, 'gothic', 0.5).noCam = true;
-  B.floor(-24, -2.7, -18.2, 2.7, 0, 5, 'stone');
+  B.floor(-24, -2.7, -18.2, 2.7, 0, 5, 'stone').slab = 1.1;
   levers.push({ id: 'lever_west', pos: v3(-21, 0, 1.9), flag: 'lever_west', yaw: Math.PI });
   sign('sign_west', -22.4, 0, -1.9, 0, 'Shortcut',
     ['"THE BIG FINISH (rear entrance). Pull lever. Tall customers only."']);
@@ -570,7 +570,7 @@ export function buildLevel(): Level {
   sign('sign_world', -71.6, 8, -1.6, Math.PI / 2, 'Heart lock',
     ['"WORLD GATE. Weight on the button opens it. The weight is in the cage. The cage is not for you."',
       '"If only something could tug at it from a distance. — L."']);
-  B.cyl(OVERLOOK.x, 8, OVERLOOK.z, 6.4, 2, 'hollow');
+  B.cyl(OVERLOOK.x, 8, OVERLOOK.z, 6.4, 2, 'hollow').skirt = 9;
   B.box(-80.4, 7.3, 0, 1.6, 0.7, 2.6, 'hollow');
   B.prop('worldarch', -91.4, 8, 0, Math.PI / 2, 1);
   B.prop('marker', OVERLOOK.x - 2, 8, 0, Math.PI / 2, 1);

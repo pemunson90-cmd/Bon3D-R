@@ -51,7 +51,7 @@ export const SKILLS: Record<string, SkillDef> = {
     id: 'wing', name: 'Wing It', requiredCapabilityIds: ['airjump'], forms: ['torso', 'upright'], actionId: 'jump',
     tooltip: 'A second jump in mid-air. Standing tall, hold to glide and ride updrafts.',
     how: 'Press {jump} again in the air. Standing up: HOLD {jump} to glide.',
-    history: 'Your shoulder blades remember: the high road over the Belfry, and a bat shouting "flap, idiot, flap".',
+    history: 'Your shoulder blades remember: the high road over the Belfry, and Nose Fur Alpha 2 shouting "flap, idiot, flap".',
   },
   heart: {
     id: 'heart', name: 'Heart On', requiredCapabilityIds: ['heart'], forms: ['torso', 'upright'], actionId: 'ability',
@@ -155,7 +155,7 @@ export const DIALOGUE: Record<string, Line[]> = {
   ],
   francis_win2: [
     { who: 'Francis', text: 'And the Franken Line is yours again. I laid half that track because of you. Station\'s back in town, east side.' },
-    { who: 'Francis', text: 'The bat up at the Belfry will want to see you. He\'s been minding your wing. Mind the fork past the first bend: left is quick, right is... scenic. I was going through something when I built it.' },
+    { who: 'Francis', text: 'Nose Fur Alpha 2 up at the Belfry will want to see you. He\'s been minding your wing. Mind the fork past the first bend: left is quick, right is... scenic. I was going through something when I built it.' },
   ],
   francis_friend: [
     { who: 'Francis', text: 'I found my lunchbox, you know. The other one\'s out there somewhere. Probably dented. Like its owner.' },
@@ -187,7 +187,7 @@ export const DIALOGUE: Record<string, Line[]> = {
     { who: 'Nose Fur Alpha 2', text: 'The overlook on the works faces The Big Finish. With a wing, the north ledge is reachable again. You used to sulk there. I timed it.' },
   ],
   lilith_intro: [
-    { who: 'Lilith', text: 'Well, well. Look what the bat dragged in. Half a boyfriend.' },
+    { who: 'Lilith', text: 'Well, well. Look what Nose Fur Alpha 2 dragged in. Half a boyfriend.' },
     { who: 'Lilith', text: 'Go on, then. Say it. Say my name.' },
     you('*hopeful, clueless rattle*'),
     { who: 'Lilith', text: '...Nothing. Two entire adventures, and you look at me like I\'m the tutorial.' },
@@ -211,7 +211,7 @@ export const DIALOGUE: Record<string, Line[]> = {
     { who: 'Lilith', text: 'When you find your skull, I want to be the first thing it remembers. I\'ll know if I\'m not.' },
   ],
   lilith_friend2: [
-    { who: 'Lilith', text: 'Francis and the bat send their love. They didn\'t say it like that. I\'m translating from Idiot.' },
+    { who: 'Lilith', text: 'Francis and Nose Fur Alpha 2 send their love. They didn\'t say it like that. I\'m translating from Idiot.' },
     { who: 'Lilith', text: 'Go on, bonehead. The world\'s that way. I\'ll catch you up when it gets interesting.' },
   ],
   ending: [

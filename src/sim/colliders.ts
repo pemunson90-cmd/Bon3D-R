@@ -17,6 +17,8 @@ export interface Collider {
   br: number;     // bounding radius
   cy: number; sy: number; cp: number; sp: number;
   uv: number;     // texture tiling scale hint
+  skirt: number;  // render hint: >0 means a floating island; only a lip of the sides is drawn and a rock underside of this depth hangs below
+  slab: number;   // render hint: >0 draws the piece as a slab this thick (collision stays full depth)
 }
 
 export interface Contact { nx: number; ny: number; nz: number; depth: number }
@@ -26,7 +28,7 @@ export function makeBox(id: string, cx: number, cy: number, cz: number, hx: numb
   return {
     id, kind: 'box', c: { x: cx, y: cy, z: cz }, h: { x: hx, y: hy, z: hz }, yaw, pitch, mat,
     on: true, tag: '', noCam: false, hidden: false, br: Math.sqrt(hx * hx + hy * hy + hz * hz),
-    cy: Math.cos(yaw), sy: Math.sin(yaw), cp: Math.cos(pitch), sp: Math.sin(pitch), uv: 1,
+    cy: Math.cos(yaw), sy: Math.sin(yaw), cp: Math.cos(pitch), sp: Math.sin(pitch), uv: 1, skirt: 0, slab: 0,
   };
 }
 
@@ -34,7 +36,7 @@ export function makeCyl(id: string, cx: number, cy: number, cz: number, r: numbe
   return {
     id, kind: 'cyl', c: { x: cx, y: cy, z: cz }, h: { x: r, y: hy, z: r }, yaw: 0, pitch: 0, mat,
     on: true, tag: '', noCam: false, hidden: false, br: Math.sqrt(r * r + hy * hy),
-    cy: 1, sy: 0, cp: 1, sp: 0, uv: 1,
+    cy: 1, sy: 0, cp: 1, sp: 0, uv: 1, skirt: 0, slab: 0,
   };
 }
 

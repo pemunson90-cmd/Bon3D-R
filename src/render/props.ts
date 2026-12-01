@@ -1,6 +1,7 @@
 // Decorative props, all built from primitives in code and merged into the static batches.
 import * as THREE from 'three/webgpu';
-import { Batcher, box, cyl, sph, cone, torus, plane, at, merge, shade } from './geo';
+import { box, cyl, sph, cone, torus, plane, at, merge, shade } from './geo';
+import { Batcher } from './batch';
 import { textTexture } from './textures';
 import { PropDef } from '../sim/level';
 
@@ -86,12 +87,7 @@ export function buildProp(ctx: PropCtx, p: PropDef) {
     case 'pedestal':
       add([at(cyl(0.55, 0.7, 0.25, 8, C.stone), 0, 0.12, 0), at(cyl(0.38, 0.45, 0.5, 8, C.stone), 0, 0.5, 0), at(cyl(0.6, 0.5, 0.14, 8, C.gold), 0, 0.8, 0)]);
       break;
-    case 'crater': {
-      const parts = [at(cyl(2.3, 2.3, 0.03, 20, 0x3b3a36, 0x3b3a36), 0, 0, 0), at(cyl(1.5, 1.5, 0.035, 16, 0x2c2a28, 0x2c2a28), 0, 0.005, 0), at(cyl(0.8, 0.8, 0.04, 12, 0x201e1d, 0x201e1d), 0, 0.01, 0)];
-      for (let i = 0; i < 9; i++) { const a = i * 0.7 + 0.2; parts.push(at(box(0.06, 0.03, 1.2 + (i % 3) * 0.5, 0x262422), Math.sin(a) * 2.5, 0.005, Math.cos(a) * 2.5, 0, a)); }
-      add(parts);
-      break;
-    }
+    case 'crater': break;   // now a scorch baked into the floor's vertex colours (bake.ts)
     case 'chalk': {
       // chalk outline of where the rest of him used to be
       const cv = document.createElement('canvas'); cv.width = cv.height = 256;
@@ -131,6 +127,7 @@ export function buildProp(ctx: PropCtx, p: PropDef) {
     case 'torch':
       add([at(cyl(0.08, 0.12, 2.4, 6, C.iron), 0, 1.2, 0), at(cyl(0.34, 0.16, 0.34, 7, C.iron), 0, 2.5, 0)]);
       b.add('glow', at(cone(0.22, 0.55, 5, 0xffd27a, 0xff7a2a), 0, 2.95, 0), p.x, p.y, p.z, 0, 1);
+      ctx.emitters.push({ x: p.x, y: p.y + 2.8, z: p.z, kind: 'flame', rate: 16, acc: 0 });
       ctx.glows.push({ x: p.x, y: p.y + 3.0, z: p.z, color: 0xff9a3a, size: 3.2, flicker: 0.5 });
       break;
     case 'swordstone':

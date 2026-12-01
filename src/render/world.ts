@@ -1,8 +1,14 @@
-// Scene assembly: static level meshes from colliders + props, dynamic object views, sky, zone ambience.
+// Scene assembly (PDD §7.1, §7.2). The static world is unlit geometry with lighting baked into vertex
+// colours (see bake.ts); characters and moving objects are lit by three real lights that follow a
+// probe of the same baked data, so everything sits in the same light.
 import * as THREE from 'three/webgpu';
-import { Batcher, box, cyl, sph, cone, torus, at, merge, shade } from './geo';
-import { worldTexture, moonTexture } from './textures';
+import { box, cyl, sph, cone, torus, at, merge } from './geo';
+import { Batcher } from './batch';
+import { Baker, BakeLight, MOON_DIR } from './bake';
+import { worldTexture, skyTexture, mistTexture, foliageTexture } from './paint';
+import { moonTexture } from './textures';
 import { buildProp, textBoard, PropCtx, Glow, Spinner, Emitter, C } from './props';
+import { buildSkirts, dressWorld, scatterFoliage, hangVines, moodLights } from './scenery';
 import { Effects, Glows, Shadows } from './effects';
 import { PlayerView, FrancisView, BatView, LilithView, EnemyView, Mats, npcModel, cartModel, villainModel, vulnerableStars, bossTop } from './characters';
 import { Game, SimEvent } from '../sim/game';
@@ -11,32 +17,38 @@ import { railPos } from '../sim/rail';
 import { GateDef, PropDef, YARD, BELFRY, HOLLOW } from '../sim/level';
 import { rng } from '../sim/math';
 
-interface Amb { fog: number; top: number; mid: number; hor: number; hemiSky: number; hemiGround: number; sun: number; near: number; far: number }
-const AMB: Record<string, Amb> = {
-  arena: { fog: 0x1e2c33, top: 0x070a1c, mid: 0x16233f, hor: 0x2f4a4a, hemiSky: 0x9fc4d8, hemiGround: 0x2c3d2e, sun: 0xd8e6ff, near: 34, far: 170 },
-  town: { fog: 0x2b2233, top: 0x0a081c, mid: 0x231a3d, hor: 0x5a3550, hemiSky: 0xd8b0a0, hemiGround: 0x3a2c2a, sun: 0xffe0c0, near: 32, far: 165 },
-  yard: { fog: 0x21302c, top: 0x08101a, mid: 0x152a30, hor: 0x2f5a4a, hemiSky: 0xa8d8c0, hemiGround: 0x3a3020, sun: 0xe8f0d8, near: 32, far: 165 },
-  rail: { fog: 0x1f2440, top: 0x060818, mid: 0x18204a, hor: 0x3a3a6a, hemiSky: 0xa8b8e8, hemiGround: 0x2a2a40, sun: 0xd8e0ff, near: 40, far: 190 },
-  works: { fog: 0x262040, top: 0x080618, mid: 0x1c1640, hor: 0x443a70, hemiSky: 0xb0a8e8, hemiGround: 0x302a44, sun: 0xe0d8ff, near: 34, far: 170 },
-  hollow: { fog: 0x3a1e2e, top: 0x12061a, mid: 0x3a1430, hor: 0x8a3a44, hemiSky: 0xf0b0a0, hemiGround: 0x40202a, sun: 0xffd8b0, near: 30, far: 160 },
+interface Zone { fog: number; tint: number; near: number; far: number }
+const ZONES: Record<string, Zone> = {
+  arena: { fog: 0x1b2a38, tint: 0xb4cfe6, near: 40, far: 200 },
+  town: { fog: 0x2c2238, tint: 0xe6c0c8, near: 38, far: 190 },
+  yard: { fog: 0x1f3030, tint: 0xb4e4d4, near: 38, far: 190 },
+  rail: { fog: 0x1e2446, tint: 0xbcc6f4, near: 46, far: 220 },
+  works: { fog: 0x262046, tint: 0xc6baf4, near: 40, far: 200 },
+  hollow: { fog: 0x3a1e32, tint: 0xf4b6c0, near: 36, far: 185 },
 };
-AMB.causeway = AMB.arena; AMB.belfry = AMB.works; AMB.terraces = AMB.works; AMB.threshold = AMB.hollow;
+ZONES.causeway = ZONES.arena; ZONES.belfry = ZONES.works; ZONES.terraces = ZONES.works; ZONES.threshold = ZONES.hollow;
 
 const mk = (parts: THREE.BufferGeometry[], mat: THREE.Material) => new THREE.Mesh(merge(parts), mat);
 const damp = (a: number, b: number, rate: number, dt: number) => a + (b - a) * (1 - Math.exp(-rate * dt));
+const lin = (hex: number): number[] => { const c = new THREE.Color(hex); return [c.r, c.g, c.b]; };
 
 export class WorldView {
   scene = new THREE.Scene();
   mats: Mats;
-  fx = new Effects(); glows = new Glows(110); shadows = new Shadows(40);
+  baker: Baker;
+  fx = new Effects(); glows = new Glows(130); shadows = new Shadows(40);
   player: PlayerView; francis: FrancisView; bat: BatView; lilith: LilithView;
   stars: THREE.Group;
   villain: THREE.Group;
   cart: THREE.Group;
-  hemi: THREE.HemisphereLight; sun: THREE.DirectionalLight; fill: THREE.DirectionalLight;
-  sky: THREE.Mesh; starsMesh: THREE.Mesh; moon: THREE.Mesh; mist: THREE.Mesh;
-  private texMats = new Map<string, THREE.Material>();
-  private amb = { fog: new THREE.Color(), top: new THREE.Color(), mid: new THREE.Color(), hor: new THREE.Color(), hemiSky: new THREE.Color(), hemiGround: new THREE.Color(), sun: new THREE.Color(), near: 34, far: 170 };
+  hemi: THREE.HemisphereLight; sun: THREE.DirectionalLight; key: THREE.PointLight;
+  sky: THREE.Mesh; moon: THREE.Mesh; mist: THREE.Mesh[] = []; clouds: THREE.Mesh;
+  stats = { bakeMs: 0, verts: 0, bakes: 0, foliage: 0, lights: 0 };
+  private statMats = new Map<string, THREE.Material>();
+  private dynMats = new Map<string, THREE.Material>();
+  private fogC = new THREE.Color(0x1b2a38); private tintC = new THREE.Color(0xb4cfe6); private near = 40; private far = 200;
+  private probe = { sky: [0.5, 0.6, 0.7], ground: [0.2, 0.3, 0.25], sun: [0.5, 0.6, 0.7], key: { x: 0, y: 0, z: 0, r: 0, g: 0, b: 0, k: 0 } };
+  private pSky = new THREE.Color(0.5, 0.6, 0.7); private pGround = new THREE.Color(0.2, 0.3, 0.25); private pSun = new THREE.Color(0.5, 0.6, 0.7);
   private spinners: Spinner[] = []; private emitters: Emitter[] = [];
   private gates: { def: GateDef; obj: THREE.Object3D }[] = [];
   private crates: { id: string; obj: THREE.Object3D }[] = [];
@@ -44,7 +56,7 @@ export class WorldView {
   private plates: { id: string; btn: THREE.Mesh; mat: THREE.MeshLambertMaterial; y: number }[] = [];
   private gongs: { id: string; flag: string; disc: THREE.Object3D; swing: number }[] = [];
   private levers: { flag: string; arm: THREE.Object3D }[] = [];
-  private latches: { flag: string; obj: THREE.Mesh; mat: THREE.MeshBasicMaterial; glow: Glow & { on: number } }[] = [];
+  private latches: { flag: string; obj: THREE.Mesh; mat: THREE.MeshBasicMaterial; glow: { on: number; color: number } }[] = [];
   private cps: { id: string; mat: THREE.MeshBasicMaterial; glow: { on: number; color: number } }[] = [];
   private fragMesh!: THREE.InstancedMesh; private fragIdx: number[] = [];
   private items: { i: number; obj: THREE.Object3D; glow?: { on: number; x: number; y: number; z: number } }[] = [];
@@ -65,112 +77,111 @@ export class WorldView {
     const glow = new THREE.MeshBasicMaterial({ vertexColors: true });
     this.mats = { vc, vc2, glow };
     const L = game.level, S = this.scene;
+    const t0 = performance.now();
 
-    // lights
-    this.hemi = new THREE.HemisphereLight(0xffffff, 0x444444, 2.0);
-    this.sun = new THREE.DirectionalLight(0xffffff, 2.2); this.sun.position.set(-40, 70, 30);
-    this.fill = new THREE.DirectionalLight(0xffb070, 0.5); this.fill.position.set(50, 20, -30);
-    S.add(this.hemi, this.sun, this.fill);
-    S.fog = new THREE.Fog(0x1e2c33, 34, 170);
-    this.setAmbience('arena', true);
+    // lights for characters and moving objects only (the world itself is baked and unlit)
+    this.hemi = new THREE.HemisphereLight(0xffffff, 0x444444, Math.PI);
+    this.sun = new THREE.DirectionalLight(0xffffff, Math.PI); this.sun.position.set(MOON_DIR[0] * 60, MOON_DIR[1] * 60, MOON_DIR[2] * 60);
+    this.key = new THREE.PointLight(0xffaa55, 0, 0, 0);
+    S.add(this.hemi, this.sun, this.key);
+    S.fog = new THREE.Fog(0x1b2a38, 40, 200);
 
-    // sky dome, stars, moon, mist sea
-    const skyGeo = new THREE.SphereGeometry(300, 20, 12);
-    skyGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(skyGeo.getAttribute('position').count * 3), 3));
-    this.sky = new THREE.Mesh(skyGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }));
+    // sky: painted panorama, moon, drifting cloud deck, and a sea of mist under the islands
+    this.sky = new THREE.Mesh(new THREE.SphereGeometry(420, 32, 16), new THREE.MeshBasicMaterial({ map: skyTexture(), side: THREE.BackSide, fog: false, depthWrite: false }));
     this.sky.renderOrder = -10; this.sky.frustumCulled = false; S.add(this.sky);
-    const sp: THREE.BufferGeometry[] = [];
-    for (let i = 0; i < 240; i++) {
-      const a = this.r() * Math.PI * 2, el = 0.08 + this.r() * 1.4, R = 280, s = 0.7 + this.r() * 1.3;
-      const g = new THREE.PlaneGeometry(s, s); const k = 0.5 + this.r() * 0.5;
-      const col = new Float32Array(12).fill(k); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-      g.lookAt(new THREE.Vector3(-Math.cos(a) * Math.cos(el), -Math.sin(el), -Math.sin(a) * Math.cos(el)));
-      g.translate(Math.cos(a) * Math.cos(el) * R, Math.sin(el) * R, Math.sin(a) * Math.cos(el) * R);
-      sp.push(g);
-    }
-    this.starsMesh = new THREE.Mesh(merge(sp), new THREE.MeshBasicMaterial({ vertexColors: true, fog: false, depthWrite: false }));
-    this.starsMesh.renderOrder = -9; this.starsMesh.frustumCulled = false; S.add(this.starsMesh);
-    this.moon = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), new THREE.MeshBasicMaterial({ map: moonTexture(), transparent: true, fog: false, depthWrite: false }));
+    this.moon = new THREE.Mesh(new THREE.PlaneGeometry(92, 92), new THREE.MeshBasicMaterial({ map: moonTexture(), transparent: true, fog: false, depthWrite: false }));
     this.moon.renderOrder = -8; this.moon.frustumCulled = false; S.add(this.moon);
-    this.mist = new THREE.Mesh(new THREE.CircleGeometry(420, 28).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x1e2c33 }));
-    this.mist.position.y = -13.4; S.add(this.mist);
+    const mistTex = mistTexture();
+    const layer = (y: number, size: number, rep: number, opacity: number, order: number) => {
+      const g = new THREE.PlaneGeometry(size, size).rotateX(-Math.PI / 2);
+      const uv = g.getAttribute('uv') as THREE.BufferAttribute; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * rep, uv.getY(i) * rep);
+      const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: mistTex, color: 0x1b2a38, transparent: true, opacity, depthWrite: false }));
+      m.position.y = y; m.renderOrder = order; m.frustumCulled = false; S.add(m); return m;
+    };
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x1b2a38 }));
+    floor.position.y = -17; floor.frustumCulled = false; S.add(floor); this.mist.push(floor);
+    this.mist.push(layer(-13.2, 1200, 10, 0.85, 1), layer(-10.4, 1200, 7, 0.5, 1));
+    this.clouds = layer(118, 1600, 5, 0.32, -7); (this.clouds.material as THREE.MeshBasicMaterial).fog = false; (this.clouds.material as THREE.MeshBasicMaterial).side = THREE.DoubleSide;
 
-    // ── static world ──
+    // ── static world: geometry first, then lights, then one bake ──
+    this.baker = new Baker(L.colliders);
     const b = new Batcher();
     for (const c of L.colliders) b.addCollider(c);
     const glowDefs: Glow[] = [];
     const ctx: PropCtx = { b, scene: S, glows: glowDefs, spinners: this.spinners, emitters: this.emitters, vcMat: vc };
     for (const p of L.props) { if (p.type === 'puddle') this.buildPuddle(p); else buildProp(ctx, p); }
     this.buildRail(b, game, ctx);
-    this.buildFar(b);
+    this.buildFar();
     for (const h of L.hazards) {
       if (h.kind !== 'steam') continue;
       b.add('vc', merge([at(cyl(0.18, 0.24, 0.5, 6, C.copper), 0, -h.half.y + 0.1, -h.half.z - 0.2, 0.4), at(cyl(0.18, 0.24, 0.5, 6, C.copper), 0, -h.half.y + 0.1, h.half.z + 0.2, -0.4),
         at(box(0.7, 0.05, h.half.z * 2, 0x2a2940), 0, -h.half.y - 0.37, 0)]), h.pos.x, h.pos.y, h.pos.z, 0, 1);
     }
-    this.staticMeshes = b.build(k => this.matFor(k));
+    const lights: BakeLight[] = moodLights();
+    for (const g of glowDefs) { const c = lin(g.color), k = 0.95; lights.push({ x: g.x, y: g.y, z: g.z, r: c[0] * k, g: c[1] * k, b: c[2] * k, radius: Math.max(4, g.size * 2.5) }); }
+    buildSkirts(L, b);
+    dressWorld(L, b, lights);
+    this.baker.setLights(lights);
+    this.stats.foliage = scatterFoliage(L, b, this.baker);
+    hangVines(L, b);
+    this.staticMeshes = b.build(k => this.staticMat(k), this.baker);
     for (const m of this.staticMeshes) S.add(m);
     for (const g of glowDefs) this.glows.add(g.x, g.y, g.z, g.color, g.size, g.flicker);
+    this.stats.bakeMs = Math.round(performance.now() - t0); this.stats.verts = b.verts; this.stats.bakes = this.baker.bakes; this.stats.lights = lights.length;
 
     // ── dynamic views ──
     for (const g of L.gates) { const obj = this.gateView(g); S.add(obj); this.gates.push({ def: g, obj }); }
     for (const c of L.crates) {
       let obj: THREE.Object3D;
       const hx = c.col.h.x, hy = c.col.h.y;
-      if (c.kind === 'crate') obj = new THREE.Mesh(new THREE.BoxGeometry(hx * 2, hy * 2, hx * 2), this.matFor('crate'));
+      if (c.kind === 'crate') obj = new THREE.Mesh(new THREE.BoxGeometry(hx * 2, hy * 2, hx * 2), this.dynMat('crate'));
       else if (c.kind === 'rubble') {
         const parts: THREE.BufferGeometry[] = [];
-        for (let i = 0; i < 5; i++) parts.push(at(new THREE.BoxGeometry(0.6 + this.r() * 0.5, 0.5 + this.r() * 0.5, 0.6 + this.r() * 0.4), (this.r() - 0.5) * 0.5, -hy + 0.3 + i * 0.26, (this.r() - 0.5) * 0.5, this.r(), this.r() * 3, this.r()));
-        obj = new THREE.Mesh(merge(parts), this.matFor('rubble'));
+        for (let i = 0; i < 6; i++) parts.push(at(new THREE.DodecahedronGeometry(0.42 + this.r() * 0.22, 0), (this.r() - 0.5) * 0.6, -hy + 0.3 + i * 0.2, (this.r() - 0.5) * 0.6, this.r() * 3, this.r() * 3, this.r(), 1, 0.8, 1));
+        obj = new THREE.Mesh(merge(parts), this.dynMat('rubble'));
       } else {
-        const parts: THREE.BufferGeometry[] = [at(new THREE.SphereGeometry(hx * 1.02, 7, 5), 0, 0, 0, 0, 0, 0, 1, 0.92, 1)];
-        const g = new THREE.Group(); g.add(new THREE.Mesh(merge(parts), this.matFor('bramble')));
+        const g = new THREE.Group(); g.add(new THREE.Mesh(at(new THREE.IcosahedronGeometry(hx * 1.05, 1), 0, 0, 0, 0, 0, 0, 1, 0.9, 1), this.dynMat('bramble')));
         const th: THREE.BufferGeometry[] = [];
-        for (let i = 0; i < 14; i++) { const a = this.r() * 6.28, e = (this.r() - 0.3) * 1.4; th.push(at(cone(0.07, 0.5, 4, 0x6a4a34, 0x2d3a24), Math.cos(a) * Math.cos(e) * hx, Math.sin(e) * hy, Math.sin(a) * Math.cos(e) * hx, Math.PI / 2 - e, -a + Math.PI / 2, 0)); }
+        for (let i = 0; i < 18; i++) { const a = this.r() * 6.28, e = (this.r() - 0.3) * 1.4; th.push(at(cone(0.07, 0.5, 4, 0x8a6444, 0x34442a), Math.cos(a) * Math.cos(e) * hx, Math.sin(e) * hy, Math.sin(a) * Math.cos(e) * hx, Math.PI / 2 - e, -a + Math.PI / 2, 0)); }
         g.add(mk(th, vc)); obj = g;
       }
       obj.position.set(c.home.x, c.home.y, c.home.z); S.add(obj); this.crates.push({ id: c.id, obj });
     }
-    L.blocks.forEach((bl, i) => {
-      const obj = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 1.2), this.matFor('block')); S.add(obj); this.blocks.push({ i, obj });
-      void bl;
-    });
+    L.blocks.forEach((_bl, i) => { const obj = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 1.2), this.dynMat('block')); S.add(obj); this.blocks.push({ i, obj }); });
     for (const pl of L.plates) {
-      S.add(this.place(mk([at(cyl(pl.r, pl.r + 0.1, 0.1, 14, C.iron), 0, 0.05, 0)], vc), pl.pos.x, pl.pos.y, pl.pos.z));
+      S.add(this.place(mk([at(cyl(pl.r, pl.r + 0.12, 0.1, 16, 0x565a68), 0, 0.05, 0), at(torus(pl.r * 0.92, 0.05, 0xb26c3c, Math.PI * 2, 4, 16), 0, 0.1, 0, Math.PI / 2)], vc), pl.pos.x, pl.pos.y, pl.pos.z));
       const mat = new THREE.MeshLambertMaterial({ color: 0xc23a3a });
-      const btn = new THREE.Mesh(new THREE.CylinderGeometry(pl.r * 0.78, pl.r * 0.78, 0.16, 14), mat);
+      const btn = new THREE.Mesh(new THREE.CylinderGeometry(pl.r * 0.78, pl.r * 0.82, 0.16, 16), mat);
       btn.position.set(pl.pos.x, pl.pos.y + 0.14, pl.pos.z); S.add(btn);
       this.plates.push({ id: pl.id, btn, mat, y: pl.pos.y });
     }
     for (const g of L.gongs) {
-      const frame = mk([at(cyl(0.07, 0.09, 2.2, 6, C.dwood), 0, 0, -0.95), at(cyl(0.07, 0.09, 2.2, 6, C.dwood), 0, 0, 0.95), at(box(0.14, 0.14, 2.2, C.dwood), 0, 1.1, 0)], vc);
-      const disc = mk([at(cyl(0.72, 0.72, 0.07, 14, C.gold, 0x9a7020), 0, -0.85, 0, 0, 0, Math.PI / 2), at(cyl(0.2, 0.2, 0.1, 8, 0xf2d27a), 0, -0.85, 0, 0, 0, Math.PI / 2),
+      const frameM = mk([at(cyl(0.07, 0.09, 2.2, 6, C.dwood), 0, 0, -0.95), at(cyl(0.07, 0.09, 2.2, 6, C.dwood), 0, 0, 0.95), at(box(0.14, 0.14, 2.2, C.dwood), 0, 1.1, 0)], vc);
+      const disc = mk([at(cyl(0.72, 0.72, 0.07, 16, C.gold, 0x9a7020), 0, -0.85, 0, 0, 0, Math.PI / 2), at(cyl(0.2, 0.2, 0.1, 8, 0xf2d27a), 0, -0.85, 0, 0, 0, Math.PI / 2),
         at(cyl(0.015, 0.015, 0.3, 3, C.iron), 0, -0.1, -0.4), at(cyl(0.015, 0.015, 0.3, 3, C.iron), 0, -0.1, 0.4)], vc);
       disc.position.y = 1.1;
-      const grp = new THREE.Group(); grp.add(frame, disc); grp.position.set(g.pos.x, g.pos.y, g.pos.z); grp.rotation.y = g.yaw + Math.PI / 2; S.add(grp);
+      const grp = new THREE.Group(); grp.add(frameM, disc); grp.position.set(g.pos.x, g.pos.y, g.pos.z); grp.rotation.y = g.yaw + Math.PI / 2; S.add(grp);
       this.gongs.push({ id: g.id, flag: g.flag, disc, swing: 0 });
     }
     for (const l of L.levers) {
-      const arm = new THREE.Group(); arm.add(mk([at(cyl(0.04, 0.05, 1.0, 5, C.iron), 0, 0.5, 0), at(sph(0.11, C.red, 0x7a2020), 0, 1.02, 0)], vc)); arm.position.y = 0.55;
-      const grp = new THREE.Group(); grp.add(mk([at(box(0.5, 0.55, 0.36, C.iron), 0, 0.28, 0), at(box(0.56, 0.08, 0.42, C.copper), 0, 0.55, 0)], vc), arm);
+      const arm = new THREE.Group(); arm.add(mk([at(cyl(0.04, 0.05, 1.0, 5, 0x9aa0a8), 0, 0.5, 0), at(sph(0.12, C.red, 0x7a2020), 0, 1.02, 0)], vc)); arm.position.y = 0.55;
+      const grp = new THREE.Group(); grp.add(mk([at(box(0.5, 0.55, 0.36, 0x565a68), 0, 0.28, 0), at(box(0.56, 0.08, 0.42, C.copper), 0, 0.55, 0)], vc), arm);
       grp.position.set(l.pos.x, l.pos.y, l.pos.z); grp.rotation.y = l.yaw; S.add(grp);
       this.levers.push({ flag: l.flag, arm });
     }
     for (const l of L.latches) {
       const mat = new THREE.MeshBasicMaterial({ color: 0xff5a8a });
-      const obj = new THREE.Mesh(merge([at(new THREE.SphereGeometry(0.26, 8, 6), -0.17, 0.1, 0), at(new THREE.SphereGeometry(0.26, 8, 6), 0.17, 0.1, 0), at(new THREE.ConeGeometry(0.4, 0.55, 4), 0, -0.28, 0, Math.PI, Math.PI / 4, 0, 1, 1, 0.6)]), mat);
+      const obj = new THREE.Mesh(merge([at(new THREE.SphereGeometry(0.26, 10, 8), -0.17, 0.1, 0), at(new THREE.SphereGeometry(0.26, 10, 8), 0.17, 0.1, 0), at(new THREE.ConeGeometry(0.4, 0.55, 4), 0, -0.28, 0, Math.PI, Math.PI / 4, 0, 1, 1, 0.6)]), mat);
       obj.position.set(l.pos.x, l.pos.y, l.pos.z); obj.rotation.y = Math.PI / 2; S.add(obj);
-      const glow2 = this.glows.add(l.pos.x, l.pos.y, l.pos.z, 0xff5a8a, 2.4, 0.5);
-      this.latches.push({ flag: l.flag, obj, mat, glow: glow2 as any });
+      this.latches.push({ flag: l.flag, obj, mat, glow: this.glows.add(l.pos.x, l.pos.y, l.pos.z, 0xff5a8a, 2.4, 0.5) });
     }
     for (const cp of L.checkpoints) {
       if (cp.id === 'cp_spawn') continue;
       const mat = new THREE.MeshBasicMaterial({ color: 0x445066 });
       const grp = new THREE.Group();
       grp.add(mk([at(cyl(0.3, 0.4, 0.2, 8, C.dstone), 0, 0.1, 0), at(cyl(0.06, 0.08, 1.9, 6, C.bone, 0xb9ad8c), 0, 1.1, 0), at(sph(0.1, C.bone), 0, 2.08, -0.07), at(sph(0.1, C.bone), 0, 2.08, 0.07),
-        at(box(0.06, 0.06, 0.7, C.bone), 0, 1.75, 0.3), at(cyl(0.012, 0.012, 0.3, 3, C.iron), 0, 1.58, 0.58)], vc));
+        at(box(0.06, 0.06, 0.7, C.bone), 0, 1.75, 0.3), at(cyl(0.012, 0.012, 0.3, 3, 0x9aa0a8), 0, 1.58, 0.58)], vc));
       const lan = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.32, 0.26), mat); lan.position.set(0, 1.32, 0.58); grp.add(lan);
-      // sits just off the trigger point so it never blocks the path
       const ox = Math.cos(cp.yaw) * 1.25, oz = -Math.sin(cp.yaw) * 1.25;
       grp.position.set(cp.pos.x + ox, cp.pos.y, cp.pos.z + oz); grp.rotation.y = cp.yaw; S.add(grp);
       const lx = cp.pos.x + ox + Math.sin(cp.yaw) * 0.58, lz = cp.pos.z + oz + Math.cos(cp.yaw) * 0.58;
@@ -178,8 +189,8 @@ export class WorldView {
       this.cps.push({ id: cp.id, mat, glow: glow2 });
     }
     // pickups
-    const fragGeo = merge([at(cyl(0.045, 0.045, 0.3, 5, C.bone, 0xc9bf9c), 0, 0, 0, 0, 0, 0.6), at(sph(0.07, C.bone, 0xc9bf9c, 5, 4), 0.085, 0.125, 0), at(sph(0.07, C.bone, 0xc9bf9c, 5, 4), -0.085, -0.125, 0),
-      at(sph(0.06, C.bone, 0xc9bf9c, 5, 4), 0.12, 0.07, 0), at(sph(0.06, C.bone, 0xc9bf9c, 5, 4), -0.12, -0.07, 0)]);
+    const fragGeo = merge([at(cyl(0.045, 0.045, 0.3, 6, C.bone, 0xc9bf9c), 0, 0, 0, 0, 0, 0.6), at(sph(0.07, C.bone, 0xc9bf9c, 6, 5), 0.085, 0.125, 0), at(sph(0.07, C.bone, 0xc9bf9c, 6, 5), -0.085, -0.125, 0),
+      at(sph(0.06, C.bone, 0xc9bf9c, 6, 5), 0.12, 0.07, 0), at(sph(0.06, C.bone, 0xc9bf9c, 6, 5), -0.12, -0.07, 0)]);
     game.pickups.forEach((pk, i) => { if (pk.def.type === 'fragment') this.fragIdx.push(i); });
     this.fragMesh = new THREE.InstancedMesh(fragGeo, glow, this.fragIdx.length);
     this.fragMesh.frustumCulled = false; this.fragMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); S.add(this.fragMesh);
@@ -187,13 +198,11 @@ export class WorldView {
       if (pk.def.type === 'fragment') return;
       const obj = this.itemView(pk.def.type, pk.def.id, pk.def.ref);
       S.add(obj);
-      const it: any = { i, obj };
+      const it: { i: number; obj: THREE.Object3D; glow?: { on: number; x: number; y: number; z: number } } = { i, obj };
       if (pk.def.type !== 'memo') it.glow = this.glows.add(pk.pos.x, pk.pos.y, pk.pos.z, pk.def.type === 'funny' ? 0xffd04a : 0xfff0c0, 2.6, 0.4);
       this.items.push(it);
     });
-    for (let i = 0; i < 6; i++) {
-      const m = mk([at(torus(0.22, 0.05, 0xfff4d0, Math.PI * 1.2, 4, 8), 0, 0, 0)], glow); m.visible = false; S.add(m); this.dropMeshes.push(m);
-    }
+    for (let i = 0; i < 6; i++) { const m = mk([at(torus(0.22, 0.05, 0xfff4d0, Math.PI * 1.2, 4, 8), 0, 0, 0)], glow); m.visible = false; S.add(m); this.dropMeshes.push(m); }
     for (const e of game.enemies) { const v = new EnemyView(e.def.kind, this.mats); S.add(v.root); this.enemies.push(v); }
     for (const n of L.npcs) {
       const obj = npcModel(n.kind, this.mats);
@@ -204,9 +213,10 @@ export class WorldView {
     for (const h of L.hazards) {
       if (h.kind !== 'crusher') continue;
       const obj = new THREE.Group();
-      obj.add(new THREE.Mesh(new THREE.BoxGeometry(h.half.x * 2, h.half.y * 2, h.half.z * 2), this.matFor('works')));
-      obj.add(mk([at(box(h.half.x * 2.04, 0.2, h.half.z * 2.04, 0xd9b23c), 0, h.half.y - 0.1, 0), at(box(h.half.x * 2.04, 0.2, h.half.z * 2.04, 0xd9b23c), 0, -h.half.y + 0.1, 0),
-        at(cyl(0.16, 0.16, 3.4, 6, 0x9aa0a8), 0, 0, -h.half.z - 1.7, Math.PI / 2)], vc));
+      obj.add(new THREE.Mesh(new THREE.BoxGeometry(h.half.x * 2, h.half.y * 2, h.half.z * 2), this.dynMat('iron')));
+      obj.add(new THREE.Mesh(new THREE.BoxGeometry(h.half.x * 2.04, 0.3, h.half.z * 2.04).translate(0, h.half.y - 0.15, 0), this.dynMat('hazard')));
+      obj.add(new THREE.Mesh(new THREE.BoxGeometry(h.half.x * 2.04, 0.3, h.half.z * 2.04).translate(0, -h.half.y + 0.15, 0), this.dynMat('hazard')));
+      obj.add(mk([at(cyl(0.16, 0.16, 3.4, 8, 0x9aa0a8), 0, 0, -h.half.z - 1.7, Math.PI / 2)], vc));
       obj.position.set(h.pos.x, h.pos.y, h.pos.z); S.add(obj);
       this.crushers.push({ id: h.id, obj, axis: h.axis ?? 'z', x: h.pos.x, z: h.pos.z });
     }
@@ -227,8 +237,8 @@ export class WorldView {
     for (let i = 0; i < 6; i++) {
       const g = new THREE.Group();
       const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85, depthWrite: false, side: THREE.DoubleSide });
-      g.add(new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.55, 40, 1, true), mat));
-      const flat = new THREE.Mesh(new THREE.RingGeometry(0.93, 1.0, 40).rotateX(-Math.PI / 2), mat); flat.position.y = -0.24; g.add(flat);
+      g.add(new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.55, 48, 1, true), mat));
+      const flat = new THREE.Mesh(new THREE.RingGeometry(0.93, 1.0, 48).rotateX(-Math.PI / 2), mat); flat.position.y = -0.24; g.add(flat);
       g.visible = false; S.add(g); this.waves.push(g);
     }
     for (let i = 0; i < 6; i++) {
@@ -236,7 +246,7 @@ export class WorldView {
       m.visible = false; S.add(m); this.sparkDecals.push(m);
     }
     for (let i = 0; i < 6; i++) {
-      const m = new THREE.Mesh(merge([at(new THREE.SphereGeometry(0.2, 7, 5), -0.13, 0.08, 0), at(new THREE.SphereGeometry(0.2, 7, 5), 0.13, 0.08, 0), at(new THREE.ConeGeometry(0.31, 0.42, 4), 0, -0.2, 0, Math.PI, Math.PI / 4, 0, 1, 1, 0.6)]),
+      const m = new THREE.Mesh(merge([at(new THREE.SphereGeometry(0.2, 8, 6), -0.13, 0.08, 0), at(new THREE.SphereGeometry(0.2, 8, 6), 0.13, 0.08, 0), at(new THREE.ConeGeometry(0.31, 0.42, 4), 0, -0.2, 0, Math.PI, Math.PI / 4, 0, 1, 1, 0.6)]),
         new THREE.MeshBasicMaterial({ color: 0xff5a8a }));
       m.visible = false; S.add(m); this.kisses.push(m);
     }
@@ -252,25 +262,36 @@ export class WorldView {
 
   private place<T extends THREE.Object3D>(o: T, x: number, y: number, z: number, ry = 0): T { o.position.set(x, y, z); o.rotation.y = ry; return o; }
 
-  matFor(key: string): THREE.Material {
-    if (key === 'vc') return this.mats.vc;
-    if (key === 'glow') return this.mats.glow;
-    let m = this.texMats.get(key);
-    if (!m) { m = new THREE.MeshLambertMaterial({ map: worldTexture(key), vertexColors: true }); this.texMats.set(key, m); }
+  /** Unlit, baked materials for the static world. */
+  private staticMat(key: string): THREE.Material {
+    let m = this.statMats.get(key);
+    if (!m) {
+      if (key === 'vc' || key === 'glow') m = new THREE.MeshBasicMaterial({ vertexColors: true });
+      else if (key === 'foliage') m = new THREE.MeshBasicMaterial({ map: foliageTexture(), vertexColors: true, alphaTest: 0.5, side: THREE.DoubleSide });
+      else m = new THREE.MeshBasicMaterial({ map: worldTexture(key), vertexColors: true });
+      this.statMats.set(key, m);
+    }
+    return m;
+  }
+  /** Lit, textured materials for things that move. */
+  private dynMat(key: string): THREE.Material {
+    let m = this.dynMats.get(key);
+    if (!m) { m = new THREE.MeshLambertMaterial({ map: worldTexture(key) }); this.dynMats.set(key, m); }
     return m;
   }
 
   private gateView(g: GateDef): THREE.Object3D {
     const grp = new THREE.Group();
-    const ir = 0x3f434d, parts: THREE.BufferGeometry[] = [];
+    const ir = 0x565a68, parts: THREE.BufferGeometry[] = [];
     const bars = (w: number, h: number, x: number, z: number, alongZ: boolean) => {
-      const n = Math.max(2, Math.round(w / 0.45));
+      const n = Math.max(2, Math.round(w / 0.42));
       for (let i = 0; i <= n; i++) {
         const d = -w / 2 + (i / n) * w;
-        parts.push(at(cyl(0.05, 0.05, h, 5, ir), x + (alongZ ? 0 : d), h / 2, z + (alongZ ? d : 0)));
+        parts.push(at(cyl(0.05, 0.05, h, 6, ir, 0x2e3038), x + (alongZ ? 0 : d), h / 2, z + (alongZ ? d : 0)));
         if (g.style === 'portcullis') parts.push(at(cone(0.08, 0.22, 4, ir), x + (alongZ ? 0 : d), 0.05, z + (alongZ ? d : 0), Math.PI));
+        else parts.push(at(cone(0.07, 0.2, 4, 0xb26c3c), x + (alongZ ? 0 : d), h + 0.08, z + (alongZ ? d : 0)));
       }
-      for (const f of [0.22, 0.86]) parts.push(at(box(alongZ ? 0.1 : w + 0.1, 0.1, alongZ ? w + 0.1 : 0.1, ir), x, h * f, z));
+      for (const f of [0.2, 0.55, 0.88]) parts.push(at(box(alongZ ? 0.1 : w + 0.1, 0.1, alongZ ? w + 0.1 : 0.1, ir, 0x2e3038), x, h * f, z));
     };
     if (g.style === 'cage') {
       bars(2.2, 2.2, 0, -1.1, false); bars(2.2, 2.2, 0, 1.1, false); bars(2.2, 2.2, -1.1, 0, true); bars(2.2, 2.2, 1.1, 0, true);
@@ -278,7 +299,7 @@ export class WorldView {
     } else bars(g.w, g.h, 0, 0, true);
     grp.add(mk(parts, this.mats.vc));
     if (g.style === 'heartgate') grp.add(mk([at(sph(0.42, 0xff5a8a, 0xc02a5a), 0.02, g.h * 0.6, -0.27), at(sph(0.42, 0xff5a8a, 0xc02a5a), 0.02, g.h * 0.6, 0.27), at(cone(0.62, 0.8, 4, 0xff5a8a, 0xc02a5a), 0.02, g.h * 0.6 - 0.55, 0, Math.PI, 0, 0, 0.5, 1, 1)], this.mats.glow));
-    if (g.style === 'funnygate') grp.add(mk([at(cyl(0.07, 0.07, 0.8, 5, 0xffd04a), 0, g.h * 0.55, -0.6, 0.6), at(cyl(0.07, 0.07, 0.8, 5, 0xffd04a), 0, g.h * 0.55, 0.6, -0.6),
+    if (g.style === 'funnygate') grp.add(mk([at(cyl(0.07, 0.07, 0.8, 6, 0xffd04a), 0, g.h * 0.55, -0.6, 0.6), at(cyl(0.07, 0.07, 0.8, 6, 0xffd04a), 0, g.h * 0.55, 0.6, -0.6),
       at(sph(0.11, 0xffd04a), 0, g.h * 0.55 + 0.33, -0.83), at(sph(0.11, 0xffd04a), 0, g.h * 0.55 - 0.33, -0.37), at(sph(0.11, 0xffd04a), 0, g.h * 0.55 + 0.33, 0.83), at(sph(0.11, 0xffd04a), 0, g.h * 0.55 - 0.33, 0.37)], this.mats.glow));
     grp.position.set(g.pos.x, g.pos.y, g.pos.z); grp.rotation.y = g.yaw;
     return grp;
@@ -286,9 +307,9 @@ export class WorldView {
 
   private itemView(type: string, id: string, ref?: string): THREE.Object3D {
     const { vc, glow } = this.mats;
-    if (type === 'funny') return mk([at(cyl(0.07, 0.07, 0.62, 6, 0xffd04a, 0xd99a20), 0, 0, 0, 0, 0, 0.5), at(sph(0.12, 0xffe27a, 0xd99a20, 6, 5), 0.2, 0.27, 0), at(sph(0.12, 0xffe27a, 0xd99a20, 6, 5), 0.1, 0.33, 0),
-      at(sph(0.12, 0xffe27a, 0xd99a20, 6, 5), -0.2, -0.27, 0), at(sph(0.12, 0xffe27a, 0xd99a20, 6, 5), -0.1, -0.33, 0)], glow);
-    if (type === 'upgrade') return mk([at(torus(0.34, 0.06, 0xfff4d0, Math.PI * 1.15, 5, 10), 0, 0, 0), at(sph(0.08, 0xfff4d0), 0.34, 0, 0)], glow);
+    if (type === 'funny') return mk([at(cyl(0.07, 0.07, 0.62, 8, 0xffd04a, 0xd99a20), 0, 0, 0, 0, 0, 0.5), at(sph(0.12, 0xffe27a, 0xd99a20, 8, 6), 0.2, 0.27, 0), at(sph(0.12, 0xffe27a, 0xd99a20, 8, 6), 0.1, 0.33, 0),
+      at(sph(0.12, 0xffe27a, 0xd99a20, 8, 6), -0.2, -0.27, 0), at(sph(0.12, 0xffe27a, 0xd99a20, 8, 6), -0.1, -0.33, 0)], glow);
+    if (type === 'upgrade') return mk([at(torus(0.34, 0.06, 0xfff4d0, Math.PI * 1.15, 6, 12), 0, 0, 0), at(sph(0.08, 0xfff4d0), 0.34, 0, 0)], glow);
     if (type === 'memo') {
       if (id === 'memo_lunchbox') return mk([at(box(0.55, 0.34, 0.3, 0xb83a3a, 0x7a2222), 0, 0, 0), at(torus(0.12, 0.025, 0x9aa0a8, Math.PI, 4, 6), 0, 0.17, 0), at(box(0.3, 0.18, 0.02, 0xe6dcb8), 0, 0, 0.16), at(box(0.12, 0.08, 0.03, 0x8a5a3a), 0, 0, 0.17)], vc);
       return mk([at(box(0.5, 0.64, 0.03, C.paper, 0xc9bd92), 0, 0, 0, 0.2, 0, 0.1), at(box(0.34, 0.04, 0.04, 0x3a3340), 0, 0.18, 0.02, 0.2, 0, 0.1), at(box(0.34, 0.03, 0.04, 0x6a6a78), 0, 0.05, 0.02, 0.2, 0, 0.1), at(box(0.3, 0.03, 0.04, 0x6a6a78), -0.02, -0.06, 0.02, 0.2, 0, 0.1)], vc);
@@ -296,11 +317,11 @@ export class WorldView {
     if (ref === 'sword') {
       const steel = 0xd3dbe6;
       const m = mk([at(cone(0.075, 1.15, 4, steel, 0x8f9aab), 0, -0.4, 0, Math.PI, 0, 0, 1, 1, 0.28), at(box(0.38, 0.07, 0.08, C.gold, 0x8a6424), 0, 0.2, 0),
-        at(cyl(0.035, 0.04, 0.32, 5, 0x5a2a1a), 0, 0.38, 0), at(sph(0.07, C.gold), 0, 0.57, 0)], vc);
+        at(cyl(0.035, 0.04, 0.32, 6, 0x5a2a1a), 0, 0.38, 0), at(sph(0.07, C.gold), 0, 0.57, 0)], vc);
       m.rotation.z = 0.5;
       return m;
     }
-    return mk([0, 1, 2].map(i => at(cyl(0.13, 0.14, 0.12, 7, C.bone, 0xb9ad8c), 0, -0.17 + i * 0.17, 0)).concat([at(box(0.08, 0.5, 0.06, C.bone), 0, 0, -0.14)]), vc);
+    return mk([0, 1, 2].map(i => at(cyl(0.13, 0.14, 0.12, 8, C.bone, 0xb9ad8c), 0, -0.17 + i * 0.17, 0)).concat([at(box(0.08, 0.5, 0.06, C.bone), 0, 0, -0.14)]), vc);
   }
 
   private buildPuddle(p: PropDef) {
@@ -330,14 +351,14 @@ export class WorldView {
         const dx = p1.x - p0.x, dy = p1.y - p0.y, dz = p1.z - p0.z, lh = Math.hypot(dx, dz), len = Math.hypot(lh, dy);
         if (len < 0.01) continue;
         const yaw = Math.atan2(dx, dz), pitch = -Math.atan2(dy, lh);
-        const g = merge([at(box(0.09, 0.12, len + 0.03, 0x8a8f9c, 0x4a4d58), -0.48, 0, 0), at(box(0.09, 0.12, len + 0.03, 0x8a8f9c, 0x4a4d58), 0.48, 0, 0)]);
+        const g = merge([at(box(0.09, 0.12, len + 0.03, 0xa8aebc, 0x565a68), -0.48, 0, 0), at(box(0.09, 0.12, len + 0.03, 0xa8aebc, 0x565a68), 0.48, 0, 0)]);
         at(g, 0, 0, 0, pitch, 0, 0);
         b.add('vc', g, (p0.x + p1.x) / 2, (p0.y + p1.y) / 2, (p0.z + p1.z) / 2, yaw, 1);
-        if (sleeper++ % 2 === 0) b.add('vc', at(box(1.5, 0.1, 0.24, C.dwood), 0, -0.1, 0, pitch, 0, 0), p0.x, p0.y, p0.z, yaw, 1);
+        if (sleeper++ % 2 === 0) b.add('vc', at(box(1.5, 0.1, 0.24, 0x6b4a2a, 0x3d2a18), 0, -0.1, 0, pitch, 0, 0), p0.x, p0.y, p0.z, yaw, 1);
       }
     }
     for (const h of game.level.railHops) {
-      b.add('vc', merge([at(cyl(0.3, 0.3, 1.7, 8, 0xd9b23c, 0x9a7a20), 0, 0.42, 0, 0, 0, Math.PI / 2), at(cyl(0.31, 0.31, 0.3, 8, 0x16141c), -0.5, 0.42, 0, 0, 0, Math.PI / 2), at(cyl(0.31, 0.31, 0.3, 8, 0x16141c), 0.5, 0.42, 0, 0, 0, Math.PI / 2),
+      b.add('vc', merge([at(cyl(0.3, 0.3, 1.7, 10, 0xd9b23c, 0x9a7a20), 0, 0.42, 0, 0, 0, Math.PI / 2), at(cyl(0.31, 0.31, 0.3, 10, 0x16141c), -0.5, 0.42, 0, 0, 0, Math.PI / 2), at(cyl(0.31, 0.31, 0.3, 10, 0x16141c), 0.5, 0.42, 0, 0, 0, Math.PI / 2),
         at(box(0.14, 0.5, 0.14, C.dwood), -0.95, 0.2, 0), at(box(0.14, 0.5, 0.14, C.dwood), 0.95, 0.2, 0)]), h.pos.x, h.pos.y, h.pos.z, h.yaw, 1);
     }
     // fork signage at the junction (names destinations, not track numbers)
@@ -347,7 +368,7 @@ export class WorldView {
     textBoard(ctx, 'SCENIC SKULL LOOP >>', j.x + 2.2, j.y + 2.6, j.z + 5, 0, 3.4, 0.5, { tw: 384, th: 56, bg: '#3a1c2c', fg: '#f1e2b8', border: '#d9a441' });
   }
 
-  private buildFar(b: Batcher) {
+  private buildFar() {
     // the greater world beyond World's Edge: unlit silhouettes with a few lit windows
     const sil = new THREE.MeshBasicMaterial({ color: 0x1a1226, fog: false });
     const parts: THREE.BufferGeometry[] = [];
@@ -359,32 +380,6 @@ export class WorldView {
     const win: THREE.BufferGeometry[] = [];
     for (let i = 0; i < 16; i++) win.push(at(box(1.6, 2.4, 1.6, 0xffc04a, 0xffc04a), -241.5 + (i % 2) * 0.1, 4 + (i * 7.3) % 40, -20 + ((i * 13.7) % 80)));
     const wm = new THREE.Mesh(merge(win), new THREE.MeshBasicMaterial({ vertexColors: true, fog: false })); wm.frustumCulled = false; this.scene.add(wm);
-    void b; void shade;
-  }
-
-  setAmbience(zone: string, snap = false, dt = 0) {
-    const a = AMB[zone] ?? AMB.arena, cur = this.amb;
-    const k = snap ? 1 : 1 - Math.exp(-1.6 * dt);
-    const tmp = new THREE.Color();
-    cur.fog.lerp(tmp.setHex(a.fog), k); cur.top.lerp(tmp.setHex(a.top), k); cur.mid.lerp(tmp.setHex(a.mid), k); cur.hor.lerp(tmp.setHex(a.hor), k);
-    cur.hemiSky.lerp(tmp.setHex(a.hemiSky), k); cur.hemiGround.lerp(tmp.setHex(a.hemiGround), k); cur.sun.lerp(tmp.setHex(a.sun), k);
-    cur.near += (a.near - cur.near) * k; cur.far += (a.far - cur.far) * k;
-  }
-
-  private applyAmbience() {
-    const cur = this.amb, fog = this.scene.fog as THREE.Fog;
-    fog.color.copy(cur.fog); fog.near = cur.near; fog.far = cur.far;
-    this.hemi.color.copy(cur.hemiSky); this.hemi.groundColor.copy(cur.hemiGround); this.sun.color.copy(cur.sun);
-    (this.mist.material as THREE.MeshBasicMaterial).color.copy(cur.fog);
-    const pos = this.sky.geometry.getAttribute('position'), col = this.sky.geometry.getAttribute('color') as THREE.BufferAttribute;
-    const c = new THREE.Color();
-    for (let i = 0; i < pos.count; i++) {
-      const h = pos.getY(i) / 300;
-      if (h < 0) c.copy(cur.fog); else if (h < 0.22) c.copy(cur.hor).lerp(cur.mid, h / 0.22); else c.copy(cur.mid).lerp(cur.top, Math.min(1, (h - 0.22) / 0.55));
-      if (h >= 0 && h < 0.05) c.lerp(cur.fog, 1 - h / 0.05);
-      col.setXYZ(i, c.r, c.g, c.b);
-    }
-    col.needsUpdate = true;
   }
 
   handleEvent(e: SimEvent) {
@@ -392,18 +387,48 @@ export class WorldView {
     if (e.t === 'sfx' && e.id === 'gong') for (const g of this.gongs) g.swing = 1;
   }
 
+  /** Fog, sky tint and the lights that fall on characters, all following where the player is. */
+  private atmosphere(game: Game, dt: number, time: number, cam: THREE.Camera) {
+    const z = ZONES[game.zone] ?? ZONES.arena, k = 1 - Math.exp(-1.6 * dt);
+    const tmp = new THREE.Color();
+    this.fogC.lerp(tmp.setHex(z.fog), k); this.tintC.lerp(tmp.setHex(z.tint), k);
+    this.near += (z.near - this.near) * k; this.far += (z.far - this.far) * k;
+    const fog = this.scene.fog as THREE.Fog; fog.color.copy(this.fogC); fog.near = this.near; fog.far = this.far;
+    (this.sky.material as THREE.MeshBasicMaterial).color.copy(this.tintC);
+    // the sea of mist: the floor matches the fog, the drifting layers catch a little moonlight
+    this.mist.forEach((m, i) => { const c = (m.material as THREE.MeshBasicMaterial).color; c.copy(this.fogC); if (i > 0) c.lerp(this.tintC, 0.3 + i * 0.08); });
+    (this.clouds.material as THREE.MeshBasicMaterial).color.copy(this.tintC).multiplyScalar(0.55);
+    this.sky.position.copy(cam.position); this.sky.rotation.y = time * 0.002;
+    this.moon.position.set(cam.position.x + MOON_DIR[0] * 380, cam.position.y + MOON_DIR[1] * 380, cam.position.z + MOON_DIR[2] * 380); this.moon.lookAt(cam.position);
+    // scroll the mist and clouds by sliding the (tiling) planes; no texture animation needed
+    const tile = [1400, 120, 171.4], sp = [0, 1.1, -0.7];
+    this.mist.forEach((m, i) => { m.position.x = cam.position.x - ((cam.position.x - time * sp[i]) % tile[i]); m.position.z = cam.position.z - ((cam.position.z - time * sp[i] * 0.6) % tile[i]); });
+    this.clouds.position.x = cam.position.x - ((cam.position.x - time * 2.2) % 320); this.clouds.position.z = cam.position.z - ((cam.position.z - time * 0.9) % 320);
+
+    const p = game.player.pos;
+    this.baker.probe(p.x, p.y, p.z, this.probe);
+    const pr = this.probe, kl = 1 - Math.exp(-7 * dt);
+    this.pSky.lerp(tmp.setRGB(pr.sky[0], pr.sky[1], pr.sky[2]), kl); this.pGround.lerp(tmp.setRGB(pr.ground[0], pr.ground[1], pr.ground[2]), kl); this.pSun.lerp(tmp.setRGB(pr.sun[0], pr.sun[1], pr.sun[2]), kl);
+    this.hemi.color.copy(this.pSky); this.hemi.groundColor.copy(this.pGround); this.sun.color.copy(this.pSun);
+    this.sun.position.set(p.x + MOON_DIR[0] * 60, p.y + MOON_DIR[1] * 60, p.z + MOON_DIR[2] * 60); this.sun.target.position.set(p.x, p.y, p.z); this.sun.target.updateMatrixWorld();
+    const key = pr.key;
+    if (key.k > 0.02) {
+      this.key.position.lerp(this._p.set(key.x, key.y, key.z), this.key.intensity < 0.05 ? 1 : kl);
+      this.key.color.lerp(tmp.setRGB(key.r, key.g, key.b), kl);
+      this.key.intensity += (Math.min(1.4, key.k) * Math.PI * 0.8 - this.key.intensity) * kl;
+    } else this.key.intensity += (0 - this.key.intensity) * kl;
+  }
+
   update(game: Game, dt: number, alpha: number, time: number, cam: THREE.Camera) {
     const L = game.level, p = game.player, fx = this.fx;
-    this.setAmbience(game.zone, false, dt); this.applyAmbience();
-    this.sky.position.copy(cam.position); this.starsMesh.position.copy(cam.position);
-    this.moon.position.set(cam.position.x - 235, cam.position.y + 105, cam.position.z - 60); this.moon.lookAt(cam.position);
-    this.mist.position.x = cam.position.x; this.mist.position.z = cam.position.z;
-    for (const s of this.spinners) (s.obj.rotation as any)[s.axis] += s.speed * dt;
+    this.atmosphere(game, dt, time, cam);
+    for (const s of this.spinners) (s.obj.rotation as unknown as Record<string, number>)[s.axis] += s.speed * dt;
     for (const em of this.emitters) {
       em.acc += dt * em.rate;
       while (em.acc > 1) {
         em.acc -= 1;
         if (em.kind === 'smoke') fx.spawn({ shape: 'puff', x: em.x + fx.rand(0.3), y: em.y, z: em.z + fx.rand(0.3), vx: 0.6 + fx.rand(0.3), vy: 1.6, vz: fx.rand(0.3), life: 3.2, size: 1.2, size2: 4.5, color: 0x4a4458 });
+        else if (em.kind === 'flame') fx.spawn({ shape: 'soft', x: em.x + fx.rand(0.08), y: em.y, z: em.z + fx.rand(0.08), vy: 1.3 + this.r() * 0.6, life: 0.4, size: 0.55, size2: 0.08, color: this.r() < 0.5 ? 0xffb04a : 0xff7a2a });
         else fx.spawn({ shape: 'star', x: em.x + fx.rand(1.4), y: em.y, z: em.z + fx.rand(0.9), vy: 0.3, life: 0.5, size: 0.05, size2: 0.5, color: 0xffffff });
       }
     }
@@ -420,7 +445,7 @@ export class WorldView {
       l.mat.color.setHex(open ? 0xffe27a : 0xff5a8a);
       const s = open ? 0.6 : 1 + Math.sin(time * 5) * 0.08;
       l.obj.scale.setScalar(damp(l.obj.scale.x, s, 10, dt)); l.obj.rotation.y += dt * (open ? 0.4 : 1.4);
-      l.glow.on = open ? 0.3 : 1; (l.glow as any).color = open ? 0xffe27a : 0xff5a8a;
+      l.glow.on = open ? 0.3 : 1; l.glow.color = open ? 0xffe27a : 0xff5a8a;
     }
     for (const c of this.cps) { const on = c.id === game.checkpointId; c.mat.color.setHex(on ? 0x9dffc8 : 0x445066); c.glow.on = damp(c.glow.on, on ? 1 : 0, 6, dt); }
 
@@ -534,7 +559,7 @@ export class WorldView {
     sh.begin();
     if (this.player.root.visible) { const gy = surfaceBelow(cols, p.pos.x, p.pos.y, p.pos.z); sh.put(p.pos.x, gy, p.pos.z, 1.25, gy === null ? 0 : p.pos.y - p.r - gy); }
     for (const boss of game.bossList) {
-      if ((boss as any).hidden) continue;
+      if ((boss as unknown as { hidden?: boolean }).hidden) continue;
       const gy = surfaceBelow(cols, boss.pos.x, boss.pos.y + 0.5, boss.pos.z);
       sh.put(boss.pos.x, gy, boss.pos.z, boss.id === 'francis' ? 3.0 : boss.id === 'bat' ? 2.6 : 1.3, gy === null ? 0 : Math.max(0, boss.pos.y - gy - 0.9));
     }

@@ -236,7 +236,7 @@ export class Game implements BossHost {
     if (!this.bones.has('sword')) return 'The east gate is open. Something pointy is stuck in a stone on the causeway.';
     if (!this.defeated.has('francis')) return 'Francis is sulking in his yard, south of Dead End. Go and be caught. Or not caught.';
     if (!this.stations.has('stationB')) return 'The Franken Line is running. Board at Dead End station, on the east side of town.';
-    if (!this.defeated.has('bat')) return 'Climb Belfry Works: fold up for the pipe, stand up for the step, mind the crushers. The bat is at the top.';
+    if (!this.defeated.has('bat')) return 'Climb Belfry Works: fold up for the pipe, stand up for the step, mind the crushers. Nose Fur Alpha 2 is at the top.';
     if (!this.defeated.has('lilith')) return 'Wing it down the terraces from the Belfry to The Old Flame. Someone there is not happy with you.';
     if (!this.flags.has('latch_gate')) return 'Lilith left a mark. Use Heart On near the heart locks on the gate behind her.';
     return 'Past the heart gate: a button, a caged block, and the edge of the world. Things come when you call.';

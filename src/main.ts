@@ -48,6 +48,7 @@ async function boot() {
   const audio = new AudioSys();
   let state: 'title' | 'play' = 'title';
   let fps = 60, time = 0, acc = 0, last = performance.now(), skipNext = false, cutFx = 0;
+  let freeCam: number[] | null = null;   // debug: fixed camera for screenshots
 
   const app: App = {
     settings, gfx: gfx.info,
@@ -217,6 +218,7 @@ async function boot() {
       cam.update(game, input.lookX, input.lookY, dt, { sens: 1, invertY: settings.invertY, invertX: settings.invertX, auto: settings.autoCam && !(input.device === 'kbm' && document.pointerLockElement === canvas), lock: input.lock, shakeScale: settings.shake, dist: settings.camDist }, time, input.take('recenter'));
     }
 
+    if (freeCam) { cam.cam.position.set(freeCam[0], freeCam[1], freeCam[2]); cam.cam.lookAt(freeCam[3], freeCam[4], freeCam[5]); }
     const alpha = inGame && !ui.menuOpen ? Math.min(1, acc / STEP) : 1;
     world.update(game, ui.menuOpen && inGame ? 0 : dt, alpha, time, cam.cam);
     if (!inGame) { world.player.root.visible = false; world.cart.visible = false; world.villain.visible = false; }
@@ -248,6 +250,8 @@ async function boot() {
   const camOpts = () => ({ sens: 1, invertY: settings.invertY, invertX: settings.invertX, auto: false, lock: input.lock, shakeScale: 0, dist: settings.camDist });
   (window as any).__bon3dr = {
     game, world, cam, input, audio, gfx, ui, app, get state() { return state; },
+    /** Fixed camera for screenshots: view(x, y, z, lookX, lookY, lookZ), or view() to release. */
+    view(...v: number[]) { freeCam = v.length === 6 ? v : null; },
     /** Step the simulation directly (the frame loop may be throttled in a background tab). */
     adv(sec: number, inp: Record<string, unknown> = {}) {
       const n = Math.max(1, Math.round(sec * 60));

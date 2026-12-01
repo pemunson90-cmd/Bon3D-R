@@ -184,7 +184,7 @@ describe('full route', () => {
     bot.go(-30, -56, { timeout: 6 });
     bot.settle();
     expect(g.bosses.bat.active).toBe(true);
-    { const t0 = bot.t, h0 = bot.hurt, d0 = bot.deaths; bot.fightBat(); console.log(`[route] Bat fight: ${(bot.t - t0).toFixed(1)}s sim time, hits taken ${bot.hurt - h0}, deaths ${bot.deaths - d0}`); }
+    { const t0 = bot.t, h0 = bot.hurt, d0 = bot.deaths; bot.fightBat(); console.log(`[route] Nose Fur Alpha 2 fight: ${(bot.t - t0).toFixed(1)}s sim time, hits taken ${bot.hurt - h0}, deaths ${bot.deaths - d0}`); }
     expect(g.defeated.has('bat')).toBe(true);
     expect(g.bones.has('wing')).toBe(true);
     expect(g.skills.has('wing')).toBe(true);
