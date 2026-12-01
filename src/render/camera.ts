@@ -46,13 +46,17 @@ export class CameraRig {
   /** For the bone-card shot: the side of the hero with the clearest view (not inside a boss, a wall or a fence). */
   private pickCardYaw(g: Game, x: number, y: number, z: number, yaw0: number): number {
     let best = yaw0, bestScore = -1;
+    const h0 = g.player.form === 'upright' ? 0.5 : -0.1;
     for (const off of [0, 0.7, -0.7, 1.4, -1.4, 2.2, -2.2, Math.PI]) {
       let free = 3.4;
       for (const sway of [-0.3, 0, 0.3]) {
         const a = yaw0 + off + sway, sx = Math.sin(a), cz = Math.cos(a);
         for (let d = 0.7; d <= 3.41 && d < free; d += 0.3) {
-          const px = x + sx * d, py = y + 0.6 + 0.5 * (d / 3.4), pz = z + cz * d;
-          let hit = sphereBlocked(g.cols, px, py, pz, 0.3, true);
+          // along the real line of sight, from the body out to where the lens will be
+          const px = x + sx * d, py = y + h0 + (1.1 - h0) * (d / 3.4), pz = z + cz * d;
+          // everything solid counts here, including props the orbit camera is allowed to pass through:
+          // for this shot anything between the lens and the hero spoils it (the bone's own pedestal, for one)
+          let hit = sphereBlocked(g.cols, px, py, pz, 0.3, false);
           if (!hit) for (const b of g.bossList) if (!(b as any).hidden && Math.abs(py - b.pos.y - 1.2) < 3 && Math.hypot(px - b.pos.x, pz - b.pos.z) < b.bodyR + 0.7) hit = true;
           if (hit) { free = d; break; }
         }

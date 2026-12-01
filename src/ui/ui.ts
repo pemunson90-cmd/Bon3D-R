@@ -83,8 +83,10 @@ export class UI {
   setFade(on: boolean) { this.fade.style.opacity = on ? '1' : '0'; }
   flash() { this.flashEl.style.transition = 'none'; this.flashEl.style.opacity = '0.85'; requestAnimationFrame(() => { this.flashEl.style.transition = 'opacity .5s'; this.flashEl.style.opacity = '0'; }); }
   setCaption(text: string) { if (text) { this.caption.textContent = text; this.caption.classList.add('on'); } else this.caption.classList.remove('on'); }
-  setNotice(text: string, onClick?: () => void) {
-    this.notice.classList.toggle('hide', !text); this.notice.textContent = text;
+  /** `corner`: tuck it into the top-right corner (in play, where the bottom edge belongs to dialogue and cards). */
+  setNotice(text: string, onClick?: () => void, corner = false) {
+    this.notice.classList.toggle('hide', !text); this.notice.classList.toggle('corner', corner);
+    if (this.notice.textContent !== text) this.notice.textContent = text;
     this.notice.onclick = onClick ? () => onClick() : null;
   }
   fatal(msg: string) {
@@ -222,6 +224,7 @@ export class UI {
     const m = this.stack[this.stack.length - 1];
     this.menuEl.classList.toggle('hide', !m);
     this.input.touchRoot.classList.toggle('off-play', !!m);
+    this.toasts.classList.toggle('menu', !!m);   // only system messages show over a menu, not gameplay hints
     if (!m) { this.menuEl.innerHTML = ''; this.rendered = null; return; }
     // redrawing the same menu keeps its scroll position; only focus moved by keys or a pad is scrolled into view
     const oldPanel = this.menuEl.querySelector('.panel') as HTMLElement | null;

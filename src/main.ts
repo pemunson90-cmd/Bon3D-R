@@ -66,7 +66,7 @@ async function boot() {
       input.clearPresses(); acc = 0;
     },
     continueGame() {
-      if (!game.continueGame()) { ui.toast('That save could not be loaded.'); return; }
+      if (!game.continueGame()) { ui.toast('That save could not be loaded.', 'sys'); return; }
       ui.closeAll(); state = 'play'; cam.snapBehind(game.player.yaw);
       ui.setHudVisible(true); ui.setFade(true); setTimeout(() => ui.setFade(false), 60);
       input.clearPresses(); acc = 0;
@@ -93,7 +93,7 @@ async function boot() {
       if (document.fullscreenElement) { void document.exitFullscreen?.(); return; }
       document.documentElement.requestFullscreen?.({ navigationUI: 'hide' } as any)
         .then(() => (screen.orientation as any)?.lock?.('landscape')?.catch?.(() => { /* not supported everywhere */ }))
-        .catch(() => ui.toast('Fullscreen was refused by the browser.'));
+        .catch(() => ui.toast('Fullscreen was refused by the browser.', 'sys'));
     },
   };
   const ui = new UI(uiRoot, input, audio, app);
@@ -107,7 +107,7 @@ async function boot() {
 
   input.onDevice = () => ui.refreshLabels();
   input.onGesture = () => { void audio.unlock(); };
-  input.onPad = (on, id) => ui.toast(on ? `Controller connected: ${id.split('(')[0].trim()}` : 'Controller disconnected.');
+  input.onPad = (on, id) => ui.toast(on ? `Controller connected: ${id.split('(')[0].trim()}` : 'Controller disconnected.', 'sys');
   gfx.onLost = msg => {
     // stop everything under the message: the frame loop, the simulation and the sound
     gfx.renderer.setAnimationLoop(null); audio.suspend(); input.releaseAll();
@@ -251,7 +251,7 @@ async function boot() {
     audio.music(musicFor());
     const p = game.player;
     audio.loops(dt, { charging: inGame && !ui.menuOpen && p.charging, charge: p.charge, gliding: inGame && !ui.menuOpen && p.gliding, rail: inGame && !ui.menuOpen && game.mode === 'rail', railSpeed: game.cart.speed });
-    ui.setNotice(audio.waiting && !document.hidden ? 'Sound is waiting for one tap, click or key press.' : '', unlock);
+    ui.setNotice(audio.waiting && !document.hidden ? 'Sound is waiting for one tap, click or key press.' : '', unlock, inGame);
 
     gfx.renderer.render(world.scene, cam.cam);
   }
