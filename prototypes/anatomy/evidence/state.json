@@ -1,0 +1,19 @@
+{
+  "kind": "bounded simulation, no renderer/device evidence",
+  "observations": [
+    {
+      "question": "Can a form switch reconstruct inside the low hatch?",
+      "answer": "Rejected with feedback, torso retained.",
+      "x": 7.9288888888888875
+    },
+    {
+      "question": "Does falling recover, and does Retry clear attempt state?",
+      "answer": "Returned to a valid spawn with kit intact; Retry cleared timer, falls and events."
+    },
+    {
+      "question": "Does a one-second input diverge materially at 60 vs 120 fixed steps?",
+      "answer": "Position differs by less than 6 cm.",
+      "difference": 0.008402777777772208
+    }
+  ]
+}

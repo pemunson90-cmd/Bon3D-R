@@ -1,0 +1,507 @@
+{
+  "kind": "ordinary-input simulation only",
+  "dt": 0.008333333333333333,
+  "results": [
+    {
+      "course": "01-long-arm",
+      "pass": true,
+      "time": 3.658333333333323,
+      "falls": 0,
+      "events": [
+        [
+          "land",
+          2
+        ],
+        [
+          "jump",
+          1
+        ],
+        [
+          "grab",
+          1
+        ],
+        [
+          "swing",
+          2
+        ],
+        [
+          "ring",
+          2
+        ],
+        [
+          "release",
+          1
+        ],
+        [
+          "finish",
+          1
+        ]
+      ],
+      "metrics": {
+        "maxSpeed": 6,
+        "maxHeight": 2.0618059931677695,
+        "grabs": 1,
+        "forms": 0
+      },
+      "stages": [
+        {
+          "label": "bank",
+          "time": 1.13,
+          "x": 3.81,
+          "y": 0,
+          "z": 0,
+          "rings": []
+        },
+        {
+          "label": "swing release",
+          "time": 2.14,
+          "x": 9.82,
+          "y": 0.71,
+          "z": 0,
+          "grab": "creek-branch",
+          "rings": [
+            "swing-arc"
+          ]
+        },
+        {
+          "label": "far bank finish",
+          "time": 3.66,
+          "x": 18.92,
+          "y": 0,
+          "z": 0,
+          "rings": [
+            "swing-arc",
+            "far-bank"
+          ]
+        }
+      ],
+      "sequence": [
+        {
+          "time": 0.008,
+          "event": "land"
+        },
+        {
+          "time": 1.142,
+          "event": "jump"
+        },
+        {
+          "time": 1.333,
+          "event": "grab"
+        },
+        {
+          "time": 1.433,
+          "event": "swing"
+        },
+        {
+          "time": 1.475,
+          "event": "ring"
+        },
+        {
+          "time": 2.15,
+          "event": "swing"
+        },
+        {
+          "time": 2.15,
+          "event": "release"
+        },
+        {
+          "time": 2.8,
+          "event": "ring"
+        },
+        {
+          "time": 2.925,
+          "event": "land"
+        },
+        {
+          "time": 3.658,
+          "event": "finish"
+        }
+      ]
+    },
+    {
+      "course": "06-sea-breeze",
+      "pass": true,
+      "time": 5.5833333333334005,
+      "falls": 0,
+      "events": [
+        [
+          "land",
+          2
+        ],
+        [
+          "jump",
+          1
+        ],
+        [
+          "glide",
+          1
+        ],
+        [
+          "wind",
+          1
+        ],
+        [
+          "ring",
+          2
+        ],
+        [
+          "finish",
+          1
+        ]
+      ],
+      "metrics": {
+        "maxSpeed": 6.016666666666667,
+        "maxHeight": 12.108055555555575,
+        "grabs": 0,
+        "forms": 0
+      },
+      "stages": [
+        {
+          "label": "boardwalk lip",
+          "time": 1.17,
+          "x": 3.01,
+          "y": 1,
+          "z": 0,
+          "rings": []
+        },
+        {
+          "label": "ride draft",
+          "time": 2.62,
+          "x": 7.4,
+          "y": 8.05,
+          "z": 0,
+          "rings": [
+            "draft-ring"
+          ]
+        },
+        {
+          "label": "lighthouse approach",
+          "time": 4.77,
+          "x": 18.01,
+          "y": 10.18,
+          "z": 0,
+          "rings": [
+            "draft-ring"
+          ]
+        },
+        {
+          "label": "lighthouse finish",
+          "time": 5.58,
+          "x": 22.91,
+          "y": 6,
+          "z": 0,
+          "rings": [
+            "draft-ring",
+            "lighthouse-ring"
+          ]
+        }
+      ],
+      "sequence": [
+        {
+          "time": 0.008,
+          "event": "land"
+        },
+        {
+          "time": 1.175,
+          "event": "jump"
+        },
+        {
+          "time": 1.567,
+          "event": "glide"
+        },
+        {
+          "time": 1.567,
+          "event": "wind"
+        },
+        {
+          "time": 1.783,
+          "event": "ring"
+        },
+        {
+          "time": 5.108,
+          "event": "ring"
+        },
+        {
+          "time": 5.317,
+          "event": "land"
+        },
+        {
+          "time": 5.583,
+          "event": "finish"
+        }
+      ]
+    },
+    {
+      "course": "08-hang-time",
+      "pass": true,
+      "time": 4.991666666666704,
+      "falls": 0,
+      "events": [
+        [
+          "land",
+          2
+        ],
+        [
+          "jump",
+          1
+        ],
+        [
+          "grab",
+          1
+        ],
+        [
+          "swing",
+          2
+        ],
+        [
+          "ring",
+          3
+        ],
+        [
+          "release",
+          1
+        ],
+        [
+          "glide",
+          1
+        ],
+        [
+          "finish",
+          1
+        ]
+      ],
+      "metrics": {
+        "maxSpeed": 6.279709546029866,
+        "maxHeight": 5.376404300588792,
+        "grabs": 1,
+        "forms": 0
+      },
+      "stages": [
+        {
+          "label": "launch bank",
+          "time": 1.35,
+          "x": 4.11,
+          "y": 3,
+          "z": 0,
+          "rings": []
+        },
+        {
+          "label": "front of swing",
+          "time": 2.67,
+          "x": 12.03,
+          "y": 4.03,
+          "z": 0,
+          "grab": "celestial-hook",
+          "rings": [
+            "swing-window"
+          ]
+        },
+        {
+          "label": "observatory approach",
+          "time": 4.34,
+          "x": 22.02,
+          "y": 3.58,
+          "z": 0,
+          "rings": [
+            "swing-window",
+            "flight-window",
+            "observatory-ring"
+          ]
+        },
+        {
+          "label": "observatory finish",
+          "time": 4.99,
+          "x": 25.92,
+          "y": 2,
+          "z": 0,
+          "rings": [
+            "swing-window",
+            "flight-window",
+            "observatory-ring"
+          ]
+        }
+      ],
+      "sequence": [
+        {
+          "time": 0.008,
+          "event": "land"
+        },
+        {
+          "time": 1.358,
+          "event": "jump"
+        },
+        {
+          "time": 1.567,
+          "event": "grab"
+        },
+        {
+          "time": 1.667,
+          "event": "swing"
+        },
+        {
+          "time": 1.742,
+          "event": "ring"
+        },
+        {
+          "time": 2.683,
+          "event": "swing"
+        },
+        {
+          "time": 2.683,
+          "event": "release"
+        },
+        {
+          "time": 3.017,
+          "event": "glide"
+        },
+        {
+          "time": 3.042,
+          "event": "ring"
+        },
+        {
+          "time": 4.217,
+          "event": "ring"
+        },
+        {
+          "time": 4.658,
+          "event": "land"
+        },
+        {
+          "time": 4.992,
+          "event": "finish"
+        }
+      ]
+    },
+    {
+      "course": "10-service-course",
+      "pass": true,
+      "time": 4.666666666666688,
+      "falls": 0,
+      "events": [
+        [
+          "land",
+          2
+        ],
+        [
+          "form",
+          2
+        ],
+        [
+          "rev",
+          1
+        ],
+        [
+          "ring",
+          4
+        ],
+        [
+          "jump",
+          1
+        ],
+        [
+          "glide",
+          1
+        ],
+        [
+          "finish",
+          1
+        ]
+      ],
+      "metrics": {
+        "maxSpeed": 14.85,
+        "maxHeight": 3.3549958333333216,
+        "grabs": 0,
+        "forms": 2
+      },
+      "stages": [
+        {
+          "label": "ramp crest",
+          "time": 2.8,
+          "x": 20.54,
+          "y": 2.56,
+          "z": 0,
+          "rings": [
+            "hatch-ring",
+            "launch-ring"
+          ]
+        },
+        {
+          "label": "Wing transfer",
+          "time": 4.18,
+          "x": 29.03,
+          "y": 2,
+          "z": 0,
+          "rings": [
+            "hatch-ring",
+            "launch-ring",
+            "air-service",
+            "pass-ring"
+          ]
+        },
+        {
+          "label": "serving pass finish",
+          "time": 4.67,
+          "x": 31.93,
+          "y": 2,
+          "z": 0,
+          "rings": [
+            "hatch-ring",
+            "launch-ring",
+            "air-service",
+            "pass-ring"
+          ]
+        }
+      ],
+      "sequence": [
+        {
+          "time": 0.008,
+          "event": "land"
+        },
+        {
+          "time": 0.092,
+          "event": "form"
+        },
+        {
+          "time": 1.05,
+          "event": "rev"
+        },
+        {
+          "time": 1.542,
+          "event": "ring"
+        },
+        {
+          "time": 2.6,
+          "event": "ring"
+        },
+        {
+          "time": 2.808,
+          "event": "jump"
+        },
+        {
+          "time": 2.817,
+          "event": "form"
+        },
+        {
+          "time": 3.058,
+          "event": "glide"
+        },
+        {
+          "time": 3.058,
+          "event": "ring"
+        },
+        {
+          "time": 4.033,
+          "event": "land"
+        },
+        {
+          "time": 4.075,
+          "event": "ring"
+        },
+        {
+          "time": 4.667,
+          "event": "finish"
+        }
+      ]
+    }
+  ]
+}

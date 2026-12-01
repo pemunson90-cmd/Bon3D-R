@@ -1,0 +1,89 @@
+{
+  "at": "2026-12-01T22:03:32.781Z",
+  "checks": [
+    "One inline script parsed without execution",
+    "No external HTML asset references",
+    "No unfilled placeholders",
+    "App DOM IDs present in shell",
+    "No em dashes in new authored top-level files"
+  ],
+  "scope": "Static package checks only. No browser, WebGL, audio or device was exercised.",
+  "files": {
+    "Bon3D-R-Anatomy-Lab.html": {
+      "bytes": 651619,
+      "sha256": "6181f41e3181a170b97adbab015832b6586dee226a0a47648cba772c732127cf"
+    },
+    "CONTRACT.md": {
+      "bytes": 5079,
+      "sha256": "c8cb22608ba70302cb9c6283d096127bcf06c0ff5082a48dd0c86ea94c931345"
+    },
+    "DECISIONS.md": {
+      "bytes": 2603,
+      "sha256": "2d5ac48b3757c6594973af8093359b0d423a3d56f47c6be48bc96356ad8671de"
+    },
+    "DOT_HANDOFF.md": {
+      "bytes": 2565,
+      "sha256": "b86a106332c5c59fedccce64037bb8f96a37f5638649bb92eddccb182453e40f"
+    },
+    "QA.md": {
+      "bytes": 7482,
+      "sha256": "d8a1df53117321f3c8bc56fbffb280e54696e2b1d25364eb0dc58f4c3816b2cb"
+    },
+    "README.md": {
+      "bytes": 6489,
+      "sha256": "a02c1ed0c313e9b5ac3eac2aca22b33e817fef416bdbf1b9aa85baa54105f719"
+    },
+    "app.mjs": {
+      "bytes": 12315,
+      "sha256": "4e7a9ec395c337b91149b1c8412d1a8b6a715f37d599cdbe2a27e57409e453b8"
+    },
+    "build.mjs": {
+      "bytes": 2677,
+      "sha256": "cf533c58dd6a27e8172d06abf1d500b638fe2ded68b0d8059a8a2785627e07ba"
+    },
+    "controls.mjs": {
+      "bytes": 12074,
+      "sha256": "7d4c7c0be558dc248a912f3437ac09e499f7e3ee2ff454da69ce78b7e3202fab"
+    },
+    "courses.mjs": {
+      "bytes": 16663,
+      "sha256": "93fc3321b2ff5ee280a23a38cd5412bc28dda79abf9548986a95fa51efa06772"
+    },
+    "model.mjs": {
+      "bytes": 15383,
+      "sha256": "bde3d788fe07f7833c4e6816f517a9e54b2c68fd6c3c0d85dfbe2b3f4c43e719"
+    },
+    "package-receipt.mjs": {
+      "bytes": 2063,
+      "sha256": "ced495433728097c5bb1fe94a4b665f213186a046c010a133669d8d89551df2a"
+    },
+    "render.mjs": {
+      "bytes": 28926,
+      "sha256": "b2abb24be451a4d3a410f56c82921c7eeb35fde4e46bbd9fa9f66bf2519d26df"
+    },
+    "shell.html": {
+      "bytes": 8297,
+      "sha256": "09396916ba5b1fcda8c043065a330a288d3e56691cfe9e2274f3bc182cda3143"
+    },
+    "style.css": {
+      "bytes": 15636,
+      "sha256": "f77321a80e0b423433d00b60fa2f5b04b0e5506ffe58afb4a23744c78cda3898"
+    },
+    "verify-controls.mjs": {
+      "bytes": 9838,
+      "sha256": "0f3e3b53238ccf32bcd3d86ba489a3e72e1a11e47248a3eb723af9796df463c0"
+    },
+    "verify-flight.mjs": {
+      "bytes": 3100,
+      "sha256": "1fad5d591b09326b1f31d43ec80b3e7319c9a9bc4773b5575d263cd715aa0b21"
+    },
+    "verify-routes.mjs": {
+      "bytes": 5468,
+      "sha256": "a064371db9a8f67946ec74bea57ac8086d98cc1b45e2fa55b8c5ec3121ab2ed9"
+    },
+    "verify-state.mjs": {
+      "bytes": 2339,
+      "sha256": "1c2a9e44e44bbb086f75c358ef4d68c945b8c1e066448615dc7e72e43f81961f"
+    }
+  }
+}
