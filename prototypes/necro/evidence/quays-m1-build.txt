@@ -1,0 +1,37 @@
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 20 modules transformed.
+rendering chunks...
+computing gzip size...
+prototypes/necro/dist/index.html                     2.61 kB │ gzip:   1.25 kB
+prototypes/necro/dist/assets/style-Bgb31N3c.css      8.57 kB │ gzip:   2.68 kB
+prototypes/necro/dist/assets/index-Dcsj3cMS.js   1,210.22 kB │ gzip: 340.45 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 372ms
+{
+  "build": "necro-0.2.0-quays",
+  "date": "2026-12-01T22:19:02.086Z",
+  "bytes": 1221315,
+  "sha256": "8c17d209fd675a5679ac1d883f74d0df5c5420e8e14c1e27afacf40951545597",
+  "file": "playable/Necropolis.html",
+  "sourceFiles": [
+    "audio.mjs",
+    "avatar.mjs",
+    "camera.mjs",
+    "content.mjs",
+    "identity.mjs",
+    "main.mjs",
+    "navigation.mjs",
+    "quays-world.mjs",
+    "sim-notes.md",
+    "sim.mjs",
+    "style.css",
+    "world-view.mjs",
+    "world.mjs"
+  ]
+}

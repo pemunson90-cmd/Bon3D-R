@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101e29"><title>Necropolis | The City That Never Wakes</title>
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <canvas id="view" aria-label="Necropolis three dimensional playable city"></canvas>
+  <div id="curtain"></div>
+  <div id="vignette"></div>
+  <header id="masthead"><div class="monogram">N<span>02</span></div><div><div class="eyebrow">BON3D / R &nbsp; · &nbsp; ATLAS STUDY 02</div><h1>NECROPOLIS</h1><div id="district">THE CITY THAT NEVER WAKES</div></div></header>
+  <aside id="objective"><div id="task-tabs"><button id="track-postal" aria-label="Track the original postal errand">POSTAL</button><button id="track-quays" aria-label="Track the Widow's Quay favor">QUAYS</button></div><span class="eyebrow" id="objective-label">CIVIC ERRAND</span><h2 id="objective-title">Arrive in the city</h2><p id="objective-detail"></p><div id="progress"></div><div id="lead-distance"></div></aside>
+  <aside id="map-card"><div class="map-heading"><span class="eyebrow">MUNICIPAL SURVEY</span><button id="map-open" aria-label="Open district map and notebook">M</button></div><canvas id="minimap" width="240" height="240" aria-label="City map showing your position and discovered locations"></canvas><div id="map-caption">STREET / ROOF / UNDERCROFT</div></aside>
+  <div id="discovery" role="status"><small>NEIGHBORHOOD DISCOVERED</small><strong></strong><span></span></div>
+  <div id="toast" role="status"></div>
+  <div id="prompt"></div>
+  <div id="travel"><span>FRANKEN LINE</span><strong></strong><progress max="1" value="0"></progress></div>
+  <footer><div id="form-chip">LEGS</div><div id="controls">WASD move · SPACE jump / hold glide · E interact · F fold · drag view · R recenter · M map</div><button id="pause-open" aria-label="Open pause menu">Ⅱ</button><button id="sound" aria-label="Toggle sound">SOUND OFF</button></footer>
+  <div id="touch"><div id="stick" aria-label="Movement joystick"><i></i></div><div class="touch-actions"><button data-action="form">FOLD</button><button data-action="interact">USE</button><button data-action="brake">BRAKE</button><button data-action="jump">JUMP</button></div></div>
+  <div id="overlay" role="dialog" aria-modal="true"><div id="panel"></div></div>
+  <div id="build-id">NECRO 0.2.0 · WIDOW'S QUAY</div>
+  <script type="module" src="./src/main.mjs"></script>
+</body>
+</html>

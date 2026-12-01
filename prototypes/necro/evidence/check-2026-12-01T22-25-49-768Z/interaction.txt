@@ -1,0 +1,6 @@
+{"check":"fresh civic route","frames":5797,"flags":{"job":true,"roofMail":true,"canalMail":true,"permit":true,"lift":true,"souvenir":false,"quayJob":false,"quayParcel":false,"quayDirect":false,"quayRelay":false,"quayRestored":false,"quayToken":false},"discovered":["arrival","plaza","office","roofs","red_fright","canal","quay_canal","undertaking","financial"],"checkpoint":{"scene":"city","x":40,"y":-4,"z":-42},"recoveries":0}
+{"check":"fresh open transit and locked Financial destination","completedRides":1}
+{"check":"safe save restoration, both lift directions, malformed checkpoint and isolated save identity"}
+{"check":"duct collision, low-ceiling form refusal, north ramp and retained letter on retrieval"}
+{"check":"ordinary jump and held glide to optional keepsake","position":[-10.058295897176631,6,-29]}
+Bounded interaction simulation passed. This is not browser, renderer, touch, physical controller or audio evidence.

@@ -1,0 +1,19 @@
+{
+  "build": "necro-0.1.0",
+  "date": "2026-12-01T22:06:26.052Z",
+  "bytes": 1197386,
+  "sha256": "4e65d9a16548fa53ba9767c47dc226d403a7244a90d32146b927420f6f791d4c",
+  "file": "playable/Necropolis.html",
+  "sourceFiles": [
+    "audio.mjs",
+    "avatar.mjs",
+    "camera.mjs",
+    "content.mjs",
+    "main.mjs",
+    "sim-notes.md",
+    "sim.mjs",
+    "style.css",
+    "world-view.mjs",
+    "world.mjs"
+  ]
+}

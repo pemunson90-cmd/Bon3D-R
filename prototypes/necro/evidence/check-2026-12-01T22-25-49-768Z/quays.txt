@@ -1,0 +1,64 @@
+{
+  "results": [
+    {
+      "route": "direct / upper bridge / rooftop loop / restored shortcut / return train",
+      "frames": 5629,
+      "flags": {
+        "job": false,
+        "roofMail": false,
+        "canalMail": false,
+        "permit": false,
+        "lift": false,
+        "souvenir": false,
+        "quayJob": true,
+        "quayParcel": false,
+        "quayDirect": true,
+        "quayRelay": false,
+        "quayRestored": true,
+        "quayToken": true
+      },
+      "discovered": [
+        "arrival",
+        "quay",
+        "quay_roofs",
+        "quay_canal"
+      ],
+      "recoveries": 0
+    },
+    {
+      "route": "relay / old canal / dry culvert / restored shortcut / return train",
+      "frames": 4808,
+      "flags": {
+        "job": false,
+        "roofMail": false,
+        "canalMail": false,
+        "permit": false,
+        "lift": false,
+        "souvenir": false,
+        "quayJob": true,
+        "quayParcel": false,
+        "quayDirect": false,
+        "quayRelay": true,
+        "quayRestored": true,
+        "quayToken": false
+      },
+      "discovered": [
+        "arrival",
+        "quay",
+        "red_fright",
+        "plaza",
+        "canal",
+        "quay_canal"
+      ],
+      "recoveries": 0
+    },
+    {
+      "check": "same v1 save defaults, durable first delivery and recovery persistence"
+    },
+    {
+      "check": "partial imported parcel pass normalizes to an actionable handover"
+    }
+  ],
+  "totalFrames": 10517,
+  "evidence": "simulation only; no browser, GPU, touch, physical controller or audio observation"
+}

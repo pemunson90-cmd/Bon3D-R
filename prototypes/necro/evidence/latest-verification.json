@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-01T22:25:49.768Z",
+  "node": "v24.14.1",
+  "scope": "Explicit Necropolis-only interaction, UI logic and CPU scene checks. No browser/GPU/audio/device observation.",
+  "results": [
+    {
+      "name": "interaction",
+      "exitCode": 0,
+      "passed": true,
+      "output": "evidence/check-2026-12-01T22-25-49-768Z/interaction.txt"
+    },
+    {
+      "name": "quays",
+      "exitCode": 0,
+      "passed": true,
+      "output": "evidence/check-2026-12-01T22-25-49-768Z/quays.txt"
+    },
+    {
+      "name": "ui",
+      "exitCode": 0,
+      "passed": true,
+      "output": "evidence/check-2026-12-01T22-25-49-768Z/ui.txt"
+    },
+    {
+      "name": "scene",
+      "exitCode": 0,
+      "passed": true,
+      "output": "evidence/check-2026-12-01T22-25-49-768Z/scene.txt"
+    }
+  ],
+  "sourceHashes": {
+    "audio.mjs": "a0ebfecb31074e1798fce957ba76341f78e4d07417c6c03b01b667ab47f53e4b",
+    "avatar.mjs": "b624d7d10e0817606fb1dea2e2c4d3d3093db2ef5ef2ec03c5050f91d8302184",
+    "camera.mjs": "4f2fb674e06b50472a33e7a6a00b50f4da6c867d0de8c510afeb4deded1674b0",
+    "content.mjs": "2507458f8d187eed94bb90ee8915cdddf925b0cb91c198ab1389118107414392",
+    "identity.mjs": "832686517408be1a1b75ffa8c91cce28ea8cb865e80258f856d67a2fda4e5463",
+    "main.mjs": "1a2368fedfbd71b3d1fbbacfdf2282a2836aaadc01119dc7ca30cb13e8be821a",
+    "navigation.mjs": "c4bc4350d91910994ce978eebe00dda3011a1a67a4544e8766663471a4686642",
+    "quays-world.mjs": "d7764bec4bd6621cf8d4e092f26c78771741f3d8f9dea9359f59e58c92cdac1e",
+    "sim-notes.md": "36e25ccb0971b0267e84981822aad318d4f752e551961413bf156bb9a234a5a2",
+    "sim.mjs": "bae2d36ae0fa69a3d6ae13a3db7757ad7b4e322bdb6059942442f1a2f1df7f8c",
+    "style.css": "73aa9cc5a618347ddda1170ea4dc69d22e12731c0e6a31d2ae45dbab69aaccb3",
+    "world-view.mjs": "5b4b793f0dd8a8bda841ca31621a4bb3b5b4470fb4be9f0b413b9d65cf68f70b",
+    "world.mjs": "10a2402d26d2cf14159f9a00329af8c3beb9cf9015831756d16b1f0cf1be7a5a"
+  }
+}

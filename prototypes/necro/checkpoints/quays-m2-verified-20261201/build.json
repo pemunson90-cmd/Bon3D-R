@@ -1,0 +1,22 @@
+{
+  "build": "necro-0.2.0-quays",
+  "date": "2026-12-01T22:26:15.406Z",
+  "bytes": 1227288,
+  "sha256": "a46f9d618d4ceac284e14f3aab0e20e3c567d731f9df471a255ae86652762d88",
+  "file": "playable/Necropolis.html",
+  "sourceFiles": [
+    "audio.mjs",
+    "avatar.mjs",
+    "camera.mjs",
+    "content.mjs",
+    "identity.mjs",
+    "main.mjs",
+    "navigation.mjs",
+    "quays-world.mjs",
+    "sim-notes.md",
+    "sim.mjs",
+    "style.css",
+    "world-view.mjs",
+    "world.mjs"
+  ]
+}

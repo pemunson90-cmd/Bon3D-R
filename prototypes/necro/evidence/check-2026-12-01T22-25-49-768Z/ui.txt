@@ -1,0 +1,8 @@
+{"check":"real main UI boot and 144 Hz input-edge retention","renderer":"no-op stub, zero GPU output"}
+{"check":"keyboard doorway, interior service, dialogue dismissal and saved job"}
+{"check":"simultaneous touch move/brake/jump and pointer cancellation"}
+{"check":"transit menu locks Financial; controller A selects available destination; ride disembarks"}
+{"check":"pause/resume through shipping UI"}
+{"check":"postal/quays task tabs, two delivery leads, keeper/nurse/valve UI, fourth-stop boarding and notebook tracking","simulationFrames":2796,"storageKeys":["bon3dr.necro.prototype.v1"],"notObserved":["browser layout","GPU pixels","physical controller","touch device","audio"]}
+(node:45820) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
