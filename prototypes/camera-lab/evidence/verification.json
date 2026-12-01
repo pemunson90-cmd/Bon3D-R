@@ -1,0 +1,388 @@
+{
+  "build": "Camera Lab 0.4.0 | 2026-12-01",
+  "verifiedAt": "2026-12-01T22:23:30.792Z",
+  "kind": "Node synthetic verification",
+  "browserUsed": false,
+  "networkUsed": false,
+  "sourceHashes": {
+    "world.mjs": "d86739e43dfc94dcd0f79d73cf45e023d326ef7f7fa1f732a7b0cc7c5148d11f",
+    "sim.mjs": "b3b2ef5e7c970be006310b9ab6ebfc03bdc2f85eb55e87e2d547705ec5af8ad4",
+    "camera.mjs": "7ddde9444cc227cc89a0c55c998f724647be5123689b00b1368a6d77d4bd4674",
+    "orientation.mjs": "3ea602a56e5e11e70b7f8821b56e207dd6f8d85dcaa326d4b8a5c20d37eaf97d",
+    "input.mjs": "bde71e8ba0095fd73a7f5152f0e310b1361c0f59f553f758a7b7824d712a8824",
+    "verify.mjs": "9889c50fbd042f536b0a1c7498a3410b446294f010e3aad46a0981157364b8f2"
+  },
+  "passed": 8,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Continuous wall, roof and near-plane clearance",
+      "pass": true,
+      "detail": {
+        "cases": 18,
+        "steps": 4320,
+        "minVisibility": 1,
+        "maxClearance": 0.42615595078495255
+      }
+    },
+    {
+      "name": "Recovery improves pillar distance and holds its chosen side",
+      "pass": true,
+      "detail": {
+        "classicDistance": 1.2713145099504772,
+        "recoveryDistanceBeforeClear": 5.389701307980512,
+        "maxSideRadians": 0.6283185307179586,
+        "sideFlips": 0,
+        "returnedDistance": 5.399999979456854
+      }
+    },
+    {
+      "name": "Shared pose and intent remain immutable across both modes",
+      "pass": true,
+      "detail": {
+        "steps": 240,
+        "samePlayer": true,
+        "sameTarget": true,
+        "mutation": false
+      }
+    },
+    {
+      "name": "Zero recovery strength preserves requested orientation",
+      "pass": true,
+      "detail": {
+        "sideAngle": 0,
+        "distance": 1.2713145099504772
+      }
+    },
+    {
+      "name": "Lock is opt-in, releases when obscured and cancels on manual look",
+      "pass": true,
+      "detail": {
+        "lockedYaw": 0.0125,
+        "releaseAfterSeconds": 0.5,
+        "finalStatus": "No visible landmark"
+      }
+    },
+    {
+      "name": "Inversion, sensitivity, recenter and turn-rate controls",
+      "pass": true,
+      "detail": {
+        "maxYawStep": 0.012500000000000067,
+        "rateLimit": 0.0125,
+        "recenterError": 0.014299997455142321
+      }
+    },
+    {
+      "name": "Gamepad deadzone, action edges and disconnect release",
+      "pass": true,
+      "detail": {
+        "deadzone": true,
+        "oneEdgePerPress": true,
+        "disconnectedStateCleared": true
+      }
+    },
+    {
+      "name": "Ordinary-input obstacle course including all landings",
+      "pass": true,
+      "detail": {
+        "steps": 2864,
+        "seconds": 23.866666666666667,
+        "jumps": 4,
+        "gates": 9,
+        "falls": 0,
+        "route": [
+          {
+            "name": "arrival",
+            "arrived": true,
+            "x": 0,
+            "y": 0,
+            "z": 3.9383172039335905,
+            "gate": 1,
+            "falls": 0,
+            "steps": 177
+          },
+          {
+            "name": "lane",
+            "arrived": true,
+            "x": 0,
+            "y": 0,
+            "z": 10.637661058994988,
+            "gate": 1,
+            "falls": 0,
+            "steps": 427
+          },
+          {
+            "name": "dogleg inside",
+            "arrived": true,
+            "x": 1.5870225666873006,
+            "y": 0,
+            "z": 10.698206337273033,
+            "gate": 1,
+            "falls": 0,
+            "steps": 541
+          },
+          {
+            "name": "dogleg turn",
+            "arrived": true,
+            "x": 1.648542538475505,
+            "y": 0,
+            "z": 12.5380223479413,
+            "gate": 1,
+            "falls": 0,
+            "steps": 662
+          },
+          {
+            "name": "dogleg outside",
+            "arrived": true,
+            "x": 3.238896467288474,
+            "y": 0,
+            "z": 12.598271391071199,
+            "gate": 2,
+            "falls": 0,
+            "steps": 777
+          },
+          {
+            "name": "underpass",
+            "arrived": true,
+            "x": 3.299985435093348,
+            "y": 0,
+            "z": 19.938858695201173,
+            "gate": 3,
+            "falls": 0,
+            "steps": 1045
+          },
+          {
+            "name": "first takeoff",
+            "arrived": true,
+            "x": 3.2999993105908905,
+            "y": 0,
+            "z": 20.88847392182021,
+            "gate": 3,
+            "falls": 0,
+            "steps": 1143
+          },
+          {
+            "name": "first landing",
+            "arrived": true,
+            "x": 3.3000000506672444,
+            "y": 0.5999999999999999,
+            "z": 23.117325570866402,
+            "gate": 4,
+            "falls": 0,
+            "steps": 1233
+          },
+          {
+            "name": "second takeoff",
+            "arrived": true,
+            "x": 3.300000002218749,
+            "y": 0.5999999999999999,
+            "z": 24.187242235112393,
+            "gate": 4,
+            "falls": 0,
+            "steps": 1334
+          },
+          {
+            "name": "second landing",
+            "arrived": true,
+            "x": 3.2999999999468774,
+            "y": 1.3,
+            "z": 26.838240082104743,
+            "gate": 5,
+            "falls": 0,
+            "steps": 1461
+          },
+          {
+            "name": "third takeoff",
+            "arrived": true,
+            "x": 2.249730442944815,
+            "y": 1.3,
+            "z": 27.661697815446736,
+            "gate": 5,
+            "falls": 0,
+            "steps": 1569
+          },
+          {
+            "name": "third landing",
+            "arrived": true,
+            "x": 0.2581850181103433,
+            "y": 1.9999999999999998,
+            "z": 29.377965674589735,
+            "gate": 6,
+            "falls": 0,
+            "steps": 1696
+          },
+          {
+            "name": "fourth takeoff",
+            "arrived": true,
+            "x": -1.4495938021670263,
+            "y": 1.9999999999999998,
+            "z": 30.614582689123864,
+            "gate": 6,
+            "falls": 0,
+            "steps": 1824
+          },
+          {
+            "name": "fourth landing",
+            "arrived": true,
+            "x": -3.439304909989877,
+            "y": 2.7,
+            "z": 32.013091664154175,
+            "gate": 6,
+            "falls": 0,
+            "steps": 1938
+          },
+          {
+            "name": "court approach",
+            "arrived": true,
+            "x": -2.64801563659425,
+            "y": 2.7,
+            "z": 32.66123818509142,
+            "gate": 6,
+            "falls": 0,
+            "steps": 2039
+          },
+          {
+            "name": "court wall bypass",
+            "arrived": true,
+            "x": -2.6010120011660134,
+            "y": 2.7,
+            "z": 34.63720530126252,
+            "gate": 7,
+            "falls": 0,
+            "steps": 2163
+          },
+          {
+            "name": "upper court",
+            "arrived": true,
+            "x": -3.641935960104779,
+            "y": 2.7,
+            "z": 35.07632699437838,
+            "gate": 7,
+            "falls": 0,
+            "steps": 2266
+          },
+          {
+            "name": "bridge approach",
+            "arrived": true,
+            "x": -3.9980194118233245,
+            "y": 2.7,
+            "z": 38.937432163668376,
+            "gate": 7,
+            "falls": 0,
+            "steps": 2441
+          },
+          {
+            "name": "bridge",
+            "arrived": true,
+            "x": -3.99999222913566,
+            "y": 2.7,
+            "z": 42.93762404270362,
+            "gate": 8,
+            "falls": 0,
+            "steps": 2619
+          },
+          {
+            "name": "finish",
+            "arrived": true,
+            "x": -3.9999999962121517,
+            "y": 2.7,
+            "z": 49.438272155926754,
+            "gate": 9,
+            "falls": 0,
+            "steps": 2864
+          }
+        ],
+        "events": [
+          {
+            "step": 49,
+            "event": "gate",
+            "gate": 1,
+            "x": 0,
+            "y": 0,
+            "z": 1.6190066829076888
+          },
+          {
+            "step": 677,
+            "event": "gate",
+            "gate": 2,
+            "x": 2.00823319527933,
+            "y": 0,
+            "z": 12.561137824713315
+          },
+          {
+            "step": 936,
+            "event": "gate",
+            "gate": 3,
+            "x": 3.2995666449581176,
+            "y": 0,
+            "z": 18.341987981882006
+          },
+          {
+            "step": 1219,
+            "event": "gate",
+            "gate": 4,
+            "x": 3.3000000748483034,
+            "y": 0.5999999999999999,
+            "z": 23.01039702056479
+          },
+          {
+            "step": 1408,
+            "event": "gate",
+            "gate": 5,
+            "x": 3.2999999997472984,
+            "y": 1.3,
+            "z": 26.414134689687632
+          },
+          {
+            "step": 1643,
+            "event": "gate",
+            "gate": 6,
+            "x": 0.6245191387258707,
+            "y": 1.9999999999999998,
+            "z": 29.173649030587768
+          },
+          {
+            "step": 2057,
+            "event": "gate",
+            "gate": 7,
+            "x": -2.627422974104465,
+            "y": 2.7,
+            "z": 33.13686232202501
+          },
+          {
+            "step": 2535,
+            "event": "gate",
+            "gate": 8,
+            "x": -3.9998938210349997,
+            "y": 2.7,
+            "z": 42.15507562582358
+          },
+          {
+            "step": 2747,
+            "event": "finish",
+            "gate": 9,
+            "x": -3.999999855429985,
+            "y": 2.7,
+            "z": 47.53053298002144
+          }
+        ],
+        "camera": {
+          "classic": {
+            "minDistance": 0.5410277126167914,
+            "noClearance": 0
+          },
+          "recovery": {
+            "minDistance": 0.5628381798358554,
+            "noClearance": 0,
+            "safetyResets": 0
+          }
+        }
+      }
+    }
+  ],
+  "limits": [
+    "No real browser or GPU output observed.",
+    "No physical controller, touchscreen, Fold7 or camera comfort acceptance.",
+    "This validates the isolated lab, not current game runtime or campaign."
+  ]
+}

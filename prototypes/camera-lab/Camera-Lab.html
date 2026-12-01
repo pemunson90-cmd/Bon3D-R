@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Bon3D/R | Camera Lab</title><style>:root{font-family:Segoe UI,system-ui,sans-serif;color:#e9efeb;background:#0b1319;--mint:#91e2c4;--amber:#f5bd72;--line:#2a3a40;--muted:#9aaeb1;color-scheme:dark}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,select{border:1px solid #385058;border-radius:6px;background:#17262e;color:#e9efeb}button{cursor:pointer;padding:10px 13px;font-size:12px;font-weight:650}button:hover{background:#243c43;border-color:var(--mint)}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--mint);outline-offset:3px}button:disabled{opacity:.4;cursor:default}button:disabled:hover{background:#17262e;border-color:#385058}button.selected{color:#101e21;background:var(--mint);border-color:var(--mint)}kbd{font:10px ui-monospace,monospace;border:1px solid currentColor;border-radius:3px;padding:1px 4px;opacity:.7;margin-left:6px}header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;border-bottom:1px solid var(--line);gap:15px}.wordmark{font-weight:900;font-size:25px;letter-spacing:-1.6px;line-height:1}.wordmark span{color:var(--mint)}.wordmark small{display:block;font:9px ui-monospace,monospace;letter-spacing:2px;margin-top:7px;color:#9bb3b4}.header-note{font:10px ui-monospace,monospace;letter-spacing:1.2px;color:var(--muted)}.header-note i{display:inline-block;width:6px;height:6px;background:var(--mint);border-radius:50%;margin-right:8px}.header-note span{display:block;margin:5px 0 0 14px;font-size:9px;color:#7c959a;letter-spacing:.3px}main{display:grid;grid-template-columns:minmax(0,1fr) 310px;max-width:1900px;margin:auto}.play-column{padding:18px;min-width:0}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.tabs{display:flex;gap:5px}.tabs button{min-width:65px}.tabs span{font-weight:450;margin-left:5px}#viewport{position:relative;height:clamp(360px,65vh,850px);min-height:360px;overflow:hidden;border:1px solid #30464d;border-radius:9px;background:#0e1720}#scene{display:block;width:100%;height:100%;touch-action:none}#view-labels{display:flex;position:absolute;top:0;left:0;right:0;pointer-events:none;background:linear-gradient(#101d27dd,transparent);padding:15px 13px 35px}#view-labels>div{width:50%;font:10px ui-monospace,monospace;letter-spacing:1px}#view-labels>div+div{padding-left:14px}#view-labels b{font:700 12px Segoe UI,sans-serif;display:inline-block;padding:5px 8px;background:#294249;color:var(--mint);border-radius:4px;margin-right:7px}#view-labels>div+div b{background:#493b2c;color:var(--amber)}#view-labels small{display:block;margin:7px 0 0 35px;font:10px Segoe UI,sans-serif;color:#bed1d4;letter-spacing:0}#toast{position:absolute;top:82px;left:50%;transform:translateX(-50%);background:#13282eee;border:1px solid #5b8885;box-shadow:0 4px 25px #0004;border-radius:6px;padding:10px 17px;font-size:13px;max-width:90%;text-align:center;pointer-events:none;opacity:0;transition:opacity .15s}#toast.show{opacity:1}#heading{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);padding:8px 14px;background:#0b1924cc;border:1px solid #52686c55;border-radius:6px;text-align:center;pointer-events:none;white-space:nowrap}#heading span{font:11px ui-monospace,monospace;color:var(--mint)}#heading small{display:block;font-size:9px;color:#bdcacc;margin-top:4px}.telemetry{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:6px;margin-top:9px;background:#101d24}.telemetry>div{padding:11px 13px;font:11px ui-monospace,monospace;line-height:1.65;min-height:61px}.telemetry>div+div{border-left:1px solid var(--line)}.telemetry strong{color:var(--mint);font-size:12px}.telemetry>div+div strong{color:var(--amber)}.telemetry small{font:10px Segoe UI,sans-serif;color:var(--muted)}.route-strip{display:flex;gap:24px;align-items:center;padding:20px 3px;border-bottom:1px solid var(--line)}.route-strip>div:first-child{flex:1}.route-strip small,.section-title,.panel-heading>small{font:9px ui-monospace,monospace;letter-spacing:1.8px;color:var(--muted)}.route-strip strong{display:block;font-size:17px;margin-top:6px}.route-strip p{color:var(--muted);font-size:11px;margin:6px 0 0}.run-stat{text-align:right}.run-stat strong{font:23px ui-monospace,monospace;margin-bottom:4px}.run-stat small{font-size:8px}aside{padding:25px 22px;background:#101c23;border-left:1px solid var(--line)}h1{font-size:32px;letter-spacing:-1.2px;line-height:1.06;margin:12px 0 14px;font-weight:650}.panel-heading p{color:var(--muted);font-size:12px;line-height:1.7;margin:0}.panel-heading>small{color:var(--mint)}aside section{border-top:1px solid var(--line);margin-top:23px;padding-top:19px}.section-title{color:#d4e1df;font-weight:600;letter-spacing:.6px;margin-bottom:16px;display:flex;justify-content:space-between}.section-title span{font-size:8px;font-weight:400;letter-spacing:.5px;color:#7f969b}label{display:block;font-size:11px;margin:13px 0 0;color:#bdcece}select{padding:8px;width:100%;margin-top:7px;font-size:11px}output{float:right;color:var(--mint);font:10px ui-monospace,monospace}input[type=range]{width:100%;accent-color:var(--mint);height:18px;margin:7px 0 0;cursor:pointer}.checks{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:12px 0}.checks label{font-size:10px;line-height:1.4;display:flex;align-items:center;margin:2px 0}.checks label:nth-child(n+3){grid-column:span 2}.checks input{accent-color:var(--mint);margin:0 7px 0 0}.lock-button{width:100%;display:flex;align-items:center;gap:9px;margin-top:12px;font-size:11px}.lock-button b{flex:1;text-align:left;font-weight:500}.lock-button[aria-pressed=true]{border-color:var(--amber);color:var(--amber)}.micro{font-size:10px;color:var(--muted);line-height:1.6;margin:9px 0 0}#map{width:100%;height:175px;background:#0b151c;border-radius:6px;border:1px solid var(--line)}.station-row{display:flex;gap:7px;margin-top:8px}.station-row select{margin:0}.station-row button{padding:6px 12px}.record-buttons{display:flex;gap:8px}.record-buttons button{flex:1}.quiet{margin-top:11px;width:100%;background:transparent;color:var(--muted);font-size:10px}footer{border-top:1px solid var(--line);margin-top:22px;padding-top:15px;font:9px ui-monospace,monospace;color:#81999d;display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px}footer p{font:10px Segoe UI,sans-serif;line-height:1.6;margin:0}#instructions{background:#14252c;border:1px solid var(--line);padding:12px 18px;border-radius:6px;margin-top:12px}#instructions p{font-size:12px;line-height:1.8;margin:5px 0;color:#b6cbcd}#instructions b{color:var(--mint)}[hidden]{display:none!important}#pause-overlay{position:absolute;inset:0;background:#0b1526bb;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}#pause-overlay strong{font-size:30px}#pause-overlay span{font-size:12px;color:var(--muted);margin-top:12px}#touch-controls{position:absolute;bottom:20px;left:16px;right:16px;display:none;justify-content:space-between;align-items:end;pointer-events:none}body.touch #touch-controls{display:flex}body.touch #heading{bottom:140px}#move-pad{width:102px;height:102px;border-radius:50%;border:1px solid #9dd6c877;background:#172f3c99;pointer-events:auto;touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#beddd5}#move-pad span{font:9px ui-monospace,monospace;letter-spacing:1px}#move-pad i{font:35px Segoe UI,sans-serif;font-style:normal}.touch-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;pointer-events:auto}.touch-actions button{min-height:43px;font-size:10px;touch-action:manipulation}.touch-actions .jump{grid-column:span 2;height:51px;background:#284a47;border-color:#83c6b0}.held{border-color:var(--mint)!important;background:#2d5355aa!important}#fatal{position:fixed;inset:25%;z-index:10;background:#391e24;color:#ffe1d6;border:1px solid #f99;padding:28px;font-size:16px;line-height:1.6}.reticle{position:absolute;color:var(--amber);font-size:22px;line-height:1;transform:translate(-50%,-50%);pointer-events:none;text-shadow:0 1px 4px #000}.reticle small{font:9px ui-monospace,monospace;display:block;white-space:nowrap}@media(max-width:1050px){main{grid-template-columns:minmax(0,1fr) 270px}aside{padding:22px 16px}.tabs span{display:none}.route-strip{gap:13px}.route-strip button{max-width:100px}.header-note{display:none}}@media(max-width:750px){header{height:65px;padding:0 15px}main{display:block}.play-column{padding:10px}aside{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel-heading{grid-column:span 2}h1 br{display:none}.panel-heading p{max-width:420px}aside section{margin-top:0}footer{grid-column:span 2}#viewport{height:61vh;min-height:340px}.route-strip{flex-wrap:wrap}.route-strip>div:first-child{min-width:40%}.route-strip button{max-width:none}.telemetry>div{font-size:10px;padding:8px}.telemetry small{font-size:9px}#view-labels{padding:12px 8px 30px}#view-labels>div{font-size:8px;letter-spacing:0}#view-labels small{font-size:9px;margin-left:0}#heading small{display:none}}@media(max-width:430px){aside{display:block}aside section{margin-top:23px}.route-strip{gap:10px}.route-strip>div:first-child{flex-basis:100%}.route-strip button{margin-left:auto}.run-stat{text-align:left}.tabs button{min-width:56px;padding:9px}.toolbar>button{padding:9px}.telemetry small{display:block}.touch-actions button{min-width:56px;padding:8px}#move-pad{width:88px;height:88px}.header-note{display:none}}
+</style></head>
+<body>
+<header><div class="wordmark">BON3D<span>/R</span><small>EXPLORATION CAMERA LAB</small></div><div class="header-note"><i></i> LOCAL EXPERIMENT <span id="build-id"></span></div><button id="help" aria-expanded="false" aria-controls="instructions">Controls <kbd>?</kbd></button></header>
+<main>
+<section class="play-column" aria-label="Playable camera comparison">
+  <div class="toolbar"><div class="tabs" role="group" aria-label="Camera view"><button data-view="split" class="selected" aria-pressed="true">A + B <span>compare</span></button><button data-view="classic" aria-pressed="false">A <span>simple boom</span></button><button data-view="recovery" aria-pressed="false">B <span>recovery</span></button></div><button data-action="pause" id="pause">Pause <kbd>P</kbd></button></div>
+  <div id="viewport"><canvas id="scene" tabindex="0" aria-label="3D obstacle course. WASD to move, Space to jump, drag to look, L to lock a landmark, V to recenter."></canvas>
+    <div id="view-labels"><div><b>A</b> SIMPLE BOOM <small>Simplified comparator</small></div><div><b>B</b> SIGHTLINE RECOVERY <small>Bounded side adjustment</small></div></div>
+    <div id="toast" role="status" aria-live="polite"></div><div id="pause-overlay" hidden><strong>Paused</strong><span>Press P, Menu or Resume</span></div>
+    <div id="reticles"></div><div id="heading"><span id="heading-text">Forward +Z</span><small>Movement follows the shared heading</small></div>
+    <div id="touch-controls"><div id="move-pad" aria-label="Touch movement pad"><span>MOVE</span><i>+</i></div><div class="touch-actions"><button data-action="toggleLock">LOCK</button><button data-action="recenter">CENTER</button><button data-action="jump" class="jump">JUMP</button></div></div>
+  </div>
+  <div class="telemetry"><div id="metric-a"></div><div id="metric-b"></div></div>
+  <section class="route-strip"><div><small>SHORT COURSE</small><strong id="objective">Find the first marker</strong><p id="course-hint">One player. One terrain. Two camera solutions.</p></div><div class="run-stat"><strong id="gates">0/9</strong><small id="gates-label">GATES</small></div><div class="run-stat"><strong id="timer">0:00</strong><small>TIME</small></div><button data-action="reset">Restart course <kbd>R</kbd></button></section>
+  <div id="instructions" hidden><p><b>Move</b> WASD / left stick / touch pad. <b>Jump</b> Space / A / JUMP. <b>Precision walk</b> Shift / RT. <b>Look</b> drag scene / arrow keys / right stick. <b>Landmark lock</b> L / LT press / LOCK. <b>Recenter</b> V / R3 / CENTER. <b>Compare</b> C / Y. <b>Pause</b> P / Menu.</p><p>Lock is off at launch. Manual look releases it. Lock only steers the view; it does not aim attacks. Side recovery preserves your movement heading. No roll, shake, zoom pulses or saved settings. All progress stays in this tab.</p></div>
+</section>
+<aside aria-label="Camera lab controls">
+  <div class="panel-heading"><small>EXPERIMENT 03</small><h1>Keep the route<br>in sight.</h1><p>Close walls. Low ceilings. Small landings. Compare both cameras on exactly the same movement.</p></div>
+  <section><div class="section-title">Orientation comfort <span>SHARED</span></div>
+    <label>Preset <select id="preset"><option value="balanced">Balanced recovery</option><option value="steady">Steady heading</option><option value="manual">Manual placement</option></select></label>
+    <label>Boom distance <output id="distance-out"></output><input id="distance" type="range" min="3" max="7.5" step=".1" value="5.4"></label>
+    <label>Look sensitivity <output id="sensitivity-out"></output><input id="sensitivity" type="range" min=".3" max="2" step=".1" value="1"></label>
+    <label>Side recovery <output id="recovery-out"></output><input id="recovery" type="range" min="0" max="1" step=".1" value=".8"></label>
+    <label>Return speed <output id="return-out"></output><input id="return" type="range" min=".5" max="4" step=".25" value="1.75"></label>
+    <div class="checks"><label><input id="invert-x" type="checkbox">Invert look X</label><label><input id="invert-y" type="checkbox">Invert look Y</label><label><input id="auto-follow" type="checkbox">Follow movement after 1.5s</label><label><input id="touch-toggle" type="checkbox">Show touch controls</label></div>
+    <button data-action="toggleLock" id="lock-button" class="lock-button" aria-pressed="false"><span>◇</span> <b id="lock-status">Free look</b> <kbd>L</kbd></button><p class="micro">Lock a visible landmark on request. Look manually to release. View rotation is eased; movement direction follows the shared heading.</p>
+  </section>
+  <section><div class="section-title">Obstacle course <span>PRACTICE</span></div><canvas id="map" width="270" height="175" aria-label="Top-down course map"></canvas><div class="station-row"><select id="station" aria-label="Practice station"></select><button id="visit">Go</button></div><p class="micro" id="station-hint"></p></section>
+  <section id="compare-panel"><div class="section-title">Repeat the comparison <span>IN MEMORY</span></div><div class="record-buttons"><button id="record">Record route</button><button id="replay" disabled>Replay</button></div><p class="micro" id="record-status">Record the shared movement and look input, then replay it through both cameras.</p><button id="export" class="quiet">Export comparison report</button></section>
+  <footer><span id="device">Keyboard</span><span>OFFLINE / NO SAVES</span><p>Prototype only. Browser rendering, device input and comfort have not been observed by the agent.</p></footer>
+</aside></main>
+<div id="fatal" role="alert" hidden></div>
+<script>'use strict';
+const MODULES={};
+MODULES["world.mjs"]=(()=>{
+// Original non-canon course. Drawn solids and player/camera solids share these boxes.
+const BUILD = 'Camera Lab 0.4.0 | 2026-12-01';
+const floorIds=new Set(['arrival','alley-floor','catch-basin','step-one','step-two','step-three','step-four','upper-court','narrow-bridge','finish-island']);
+const box = (id, x, y, z, w, h, d, color, kind = floorIds.has(id)?'floor':'solid') => ({id, min:{x:x-w/2,y,z:z-d/2}, max:{x:x+w/2,y:y+h,z:z+d/2},color,kind});
+const stone=[.23,.31,.34], wall=[.32,.35,.42], cap=[.42,.47,.49], moss=[.32,.43,.36];
+const world = {
+  boxes: [
+    box('arrival',0,-1,0,16,1,12,stone),
+    box('alley-floor',2,-1,14,12,1,16,stone),
+    box('left-alley',-2.7,0,11.5,1,4.2,13,wall),
+    box('right-alley',2.7,0,8.5,1,4.6,7,wall),
+    box('dogleg-wall',-.6,0,12.6,3.2,3.5,1,wall),
+    box('outer-dogleg',5.1,0,16.5,.8,4,11,wall),
+    box('roof-left-post',1.3,0,16,.6,2.8,4.6,wall),
+    box('low-roof',3.2,2.8,16,4.4,.55,4.6,cap),
+    box('roof-end-pillar',4.3,0,19,.7,3.8,.8,wall),
+    box('catch-basin',.5,-2.1,28,17,.8,12,moss),
+    box('step-one',3.3,-1.3,23.1,3.6,1.9,3.4,cap),
+    box('step-two',3.3,-1.3,26.9,3.2,2.6,3.2,cap),
+    box('step-three',-.2,-1.3,29.4,3.4,3.3,3.4,cap),
+    box('step-four',-3.7,-1.3,32,3.4,4,3.4,cap),
+    box('upper-court',-3.8,1.7,37,7.6,1,6.8,stone),
+    box('court-left',-7.5,2.7,36.5,.7,4.4,7.8,wall),
+    box('court-back',-5.3,2.7,33.7,3.8,4.4,.7,wall),
+    box('court-pillar',-.5,2.7,37,1,4.8,1.3,wall),
+    box('narrow-bridge',-4,2.1,43,2, .6,6,cap),
+    box('finish-island',-4,1.5,50,11,1.2,8,moss),
+    box('finish-screen',-.8,2.7,48,.75,4.8,3,wall),
+    box('finish-monument',-7.1,2.7,51,1.3,4.2,1.3,cap),
+  ],
+  beacons: [
+    {id:'arrival-lamp',x:0,y:1.4,baseY:0,z:4.5,color:[.4,.9,.78]},
+    {id:'roof-lamp',x:3.1,y:1.5,baseY:0,z:20,color:[.4,.9,.78]},
+    {id:'court-lamp',x:-3.7,y:4.2,baseY:2.7,z:38.5,color:[1,.69,.33]},
+    {id:'finish-lamp',x:-4,y:4.2,baseY:2.7,z:51,color:[1,.69,.33]},
+  ],
+  pads: [
+    {id:'start',name:'01 / Arrival',x:0,y:0,z:0,yaw:0,description:'Walk into the narrow lane. Drag the view to inspect the walls.'},
+    {id:'dogleg',name:'02 / Blind dogleg',x:0,y:0,z:9.5,yaw:0,description:'Go around the end of the blocking wall, then pass beneath the low roof.'},
+    {id:'roof',name:'03 / Low roof',x:3.1,y:0,z:16,yaw:0,description:'Orbit under the roof. Watch the camera pull in and wait before extending.'},
+    {id:'steps',name:'04 / Rising gaps',x:3.3,y:0,z:20.5,yaw:0,description:'Jump onto each pale step toward the upper court.'},
+    {id:'corner',name:'05 / Upper corner',x:-6.1,y:2.7,z:35.2,yaw:Math.PI/2,description:'Back into the corner and orbit. Compare side recovery with the simple boom.'},
+    {id:'bridge',name:'06 / Narrow bridge',x:-4,y:2.7,z:38.5,yaw:0,description:'Cross the narrow bridge. Lock the gold beacon only when you want orientation help.'},
+  ],
+  gates: [
+    {name:'Arrival',x:0,y:0,z:3.6,r:2},
+    {name:'Dogleg',x:3.3,y:0,z:13.5,r:1.6},
+    {name:'Underpass',x:3.1,y:0,z:19.9,r:1.6},
+    {name:'First landing',x:3.3,y:.6,z:23.1,r:1.2},
+    {name:'Second landing',x:3.3,y:1.3,z:26.9,r:1.2},
+    {name:'Third landing',x:-.2,y:2,z:29.4,r:1.25},
+    {name:'Upper court',x:-3.7,y:2.7,z:34.7,r:1.9},
+    {name:'Bridge',x:-4,y:2.7,z:43,r:.85},
+    {name:'Finish',x:-4,y:2.7,z:49.5,r:2},
+  ]
+};
+const spawn = {...world.pads[0]};
+
+return {BUILD,world,spawn};
+})();
+MODULES["sim.mjs"]=(()=>{
+const {world, spawn} = MODULES["world.mjs"];
+const clamp = (x,a,b) => Math.max(a,Math.min(b,x));
+const angle = x => Math.atan2(Math.sin(x),Math.cos(x));
+function createPlayer(pad=spawn) {
+  return {x:pad.x,y:pad.y,z:pad.z,yaw:pad.yaw||0,vx:0,vy:0,vz:0,grounded:true,coyote:.1,buffer:0,time:0,falls:0,gate:0,finished:false,checkpoint:{...pad}};
+}
+function respawn(p) {
+  const {falls,gate,time,checkpoint,finished,finishTime}=p;
+  Object.assign(p,createPlayer(checkpoint),{falls,gate,time,finished,finishTime,checkpoint});
+}
+const R=.29, H=1.7;
+const intersects = (p,b) => p.x+R>b.min.x && p.x-R<b.max.x && p.z+R>b.min.z && p.z-R<b.max.z && p.y+H>b.min.y+.001 && p.y<b.max.y-.001;
+function stepPlayer(p,input,dt,boxes=world.boxes) {
+  p.time+=dt;
+  let mx=input.x||0,mz=input.z||0;
+  const mag=Math.hypot(mx,mz); if(mag>1){mx/=mag;mz/=mag;}
+  const speed=input.precision?2.1:4.5, k=1-Math.exp(-(p.grounded?19:7)*dt);
+  p.vx+=(mx*speed-p.vx)*k; p.vz+=(mz*speed-p.vz)*k;
+  if(Math.hypot(mx,mz)>.1)p.yaw+=angle(Math.atan2(mx,mz)-p.yaw)*Math.min(1,dt*16);
+  p.coyote=p.grounded?.1:Math.max(0,p.coyote-dt);
+  p.buffer=input.jump?.13:Math.max(0,p.buffer-dt);
+  if(p.buffer>0 && p.coyote>0){p.vy=8;p.grounded=false;p.coyote=0;p.buffer=0;}
+  // Axis-separated swept movement. Fixed 120 Hz keeps the body below the thinnest wall width per step.
+  for(const axis of ['x','z']) {
+    const velocity=axis==='x'?'vx':'vz';
+    p[axis]+=p[velocity]*dt;
+    for(const b of boxes) if(intersects(p,b)) {
+      if(p[velocity]>0)p[axis]=b.min[axis]-R;
+      else if(p[velocity]<0)p[axis]=b.max[axis]+R;
+      p[velocity]=0;
+    }
+  }
+  const oldY=p.y;
+  p.vy-=22*dt; p.y+=p.vy*dt; p.grounded=false;
+  for(const b of boxes) {
+    if(p.x+R<=b.min.x || p.x-R>=b.max.x || p.z+R<=b.min.z || p.z-R>=b.max.z)continue;
+    if(p.vy<=0 && oldY>=b.max.y-.006 && p.y<=b.max.y){p.y=b.max.y;p.vy=0;p.grounded=true;}
+    else if(p.vy>0 && oldY+H<=b.min.y+.006 && p.y+H>=b.min.y){p.y=b.min.y-H;p.vy=0;}
+  }
+  let event=null;
+  const g=world.gates[p.gate];
+  if(g && p.grounded && Math.hypot(p.x-g.x,p.z-g.z)<g.r && Math.abs(p.y-g.y)<.25){
+    p.gate++; event='gate';
+    if(p.gate===3 || p.gate===7)p.checkpoint={x:g.x,y:g.y,z:g.z,yaw:p.yaw};
+    if(p.gate===world.gates.length){p.finished=true;p.finishTime=p.time;event='finish';}
+  }
+  if(p.y<-7){p.falls++;respawn(p);event='fall';}
+  return event;
+}
+function moveIntent(x,z,yaw) {
+  return {x:-x*Math.cos(yaw)+z*Math.sin(yaw),z:x*Math.sin(yaw)+z*Math.cos(yaw)};
+}
+
+return {clamp,angle,createPlayer,respawn,stepPlayer,moveIntent};
+})();
+MODULES["camera.mjs"]=(()=>{
+// Isolated exploration-camera experiment. No game runtime imports.
+const CAM_EPS = 1e-7;
+const camClamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const camMix = (a, b, k) => a + (b - a) * k;
+const camCopy = p => ({ x: p.x, y: p.y, z: p.z });
+const camDistance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+const camPoint = (a, b, t) => ({ x: camMix(a.x, b.x, t), y: camMix(a.y, b.y, t), z: camMix(a.z, b.z, t) });
+const camInside = (p, b, pad) => p.x > b.min.x - pad && p.x < b.max.x + pad
+  && p.y > b.min.y - pad && p.y < b.max.y + pad && p.z > b.min.z - pad && p.z < b.max.z + pad;
+
+/** A conservative sphere test using boxes expanded by padding. */
+function pointBlocked(p, boxes, padding = 0) {
+  return boxes.some(box => camInside(p, box, padding));
+}
+
+/** Continuous segment versus expanded axis-aligned boxes. t is in [0, 1]. */
+function segmentHit(a, b, boxes, padding = 0) {
+  let result = null;
+  for (const box of boxes) {
+    let enter = 0, leave = 1, normal = { x: 0, y: 0, z: 0 }, miss = false;
+    for (const axis of ['x', 'y', 'z']) {
+      const delta = b[axis] - a[axis], lo = box.min[axis] - padding, hi = box.max[axis] + padding;
+      if (Math.abs(delta) < CAM_EPS) {
+        if (a[axis] < lo || a[axis] > hi) { miss = true; break; }
+        continue;
+      }
+      let near = (lo - a[axis]) / delta, far = (hi - a[axis]) / delta;
+      let sign = -1;
+      if (near > far) { [near, far] = [far, near]; sign = 1; }
+      if (near > enter) { enter = near; normal = { x: 0, y: 0, z: 0 }; normal[axis] = sign; }
+      leave = Math.min(leave, far);
+      if (enter > leave) { miss = true; break; }
+    }
+    if (!miss && leave >= 0 && enter <= 1 && (!result || enter < result.t)) {
+      result = { t: Math.max(0, enter), id: box.id, normal };
+    }
+  }
+  return result;
+}
+
+function camBoomEnd(pivot, yaw, pitch, distance) {
+  const horizontal = Math.cos(pitch) * distance;
+  return { x: pivot.x - Math.sin(yaw) * horizontal, y: pivot.y + Math.sin(pitch) * distance,
+    z: pivot.z - Math.cos(yaw) * horizontal };
+}
+
+// A target near a wall may touch its expanded volume. Permit exiting that margin
+// only when moving away from the actual wall. Never ignore an actual solid overlap.
+function camBoomBoxes(pivot, end, boxes, radius) {
+  return boxes.filter(box => {
+    if (!camInside(pivot, box, radius) || camInside(pivot, box, 0)) return true;
+    const nearest = ['x', 'y', 'z'].flatMap(axis => [
+      { axis, sign: -1, depth: pivot[axis] - (box.min[axis] - radius) },
+      { axis, sign: 1, depth: box.max[axis] + radius - pivot[axis] }
+    ]).sort((a, b) => a.depth - b.depth)[0];
+    return (end[nearest.axis] - pivot[nearest.axis]) * nearest.sign <= 0;
+  });
+}
+
+function camReach(pivot, yaw, pitch, distance, boxes, radius) {
+  const end = camBoomEnd(pivot, yaw, pitch, distance);
+  const hit = segmentHit(pivot, end, camBoomBoxes(pivot, end, boxes, radius), radius);
+  return { distance: hit ? Math.max(0, distance * hit.t - 0.035) : distance, hit };
+}
+
+function createCamera(mode = 'recovery') {
+  return { mode, position: { x: 0, y: 3, z: -5 }, target: { x: 0, y: 1.1, z: 0 },
+    distance: 5, obstruction: null, status: 'open', sideAngle: 0, blocked: false,
+    visibility: 1, clearance: 0.26, safetyReset: false,
+    _ready: false, _obstructedFor: 0, _clearFor: 0, _holdFor: 0, _wantedSide: 0,
+    _lastPose: null };
+}
+
+/**
+ * Both modes consume the same pose and orientation intent. Recovery changes only
+ * camera placement, never player heading or the meaning of movement input.
+ * aspect/fov guard the actual near plane, with a conservative minimum sphere.
+ */
+function stepCamera(state, pose, intent, obstacles, options = {}, dt = 1 / 60) {
+  dt = camClamp(Number.isFinite(dt) ? dt : 1 / 60, 0, 0.1);
+  const desiredDistance = camClamp(options.distance ?? 5.4, 2.4, 8);
+  const aspect = camClamp(options.aspect ?? 1.6, 0.35, 4);
+  const fov = camClamp(options.fov ?? 62, 40, 100);
+  const near = 0.08;
+  const planeRadius = near * Math.sqrt(1 + Math.tan(fov * Math.PI / 360) ** 2 * (1 + aspect ** 2)) + 0.025;
+  const radius = Math.max(camClamp(options.radius ?? 0.26, 0.14, 0.65), planeRadius);
+  const strength = camClamp(options.recoveryStrength ?? 1, 0, 1);
+  const returnSpeed = camClamp(options.returnSpeed ?? 2.5, 0.5, 8);
+  const yaw = Number.isFinite(intent.yaw) ? intent.yaw : 0;
+  const pitch = camClamp(Number.isFinite(intent.pitch) ? intent.pitch : 0.3, -0.12, 0.95);
+  const target = { x: pose.x, y: pose.y + 1.1, z: pose.z };
+  const teleported = !state._ready || (state._lastPose && camDistance(pose, state._lastPose) > 3);
+  if (teleported) {
+    state.sideAngle = 0; state._wantedSide = 0; state._clearFor = 0;
+    state._holdFor = 0; state._obstructedFor = 0; state.distance = desiredDistance;
+  }
+  const straight = camReach(target, yaw, pitch, desiredDistance, obstacles, radius);
+  const isObstructed = straight.distance < desiredDistance - 0.12;
+  state._obstructedFor = isObstructed ? state._obstructedFor + dt : 0;
+  state._clearFor = isObstructed ? 0 : state._clearFor + dt;
+  state._holdFor = Math.max(0, state._holdFor - dt);
+  const recovery = state.mode === 'recovery' && strength > 0;
+
+  if (recovery && isObstructed && state._obstructedFor > 0.12) {
+    const maxSide = 50 * Math.PI / 180 * strength;
+    const candidates = [0, -0.24, 0.24, -0.48, 0.48, -0.72, 0.72, -1, 1].map(s => s * maxSide);
+    const currentReach = camReach(target, yaw + state._wantedSide, pitch, desiredDistance, obstacles, radius);
+    let chosen = state._wantedSide;
+    let bestScore = currentReach.distance - Math.abs(chosen) * 0.72;
+    for (const side of candidates) {
+      const sample = camReach(target, yaw + side, pitch, desiredDistance, obstacles, radius);
+      const switchingSides = side * state._wantedSide < 0;
+      const score = sample.distance - Math.abs(side) * 0.72 - (switchingSides ? 0.65 : 0);
+      // A new side needs meaningful clearance, not a tiny numerical improvement.
+      if (score > bestScore + 0.42 && (state._holdFor === 0 || currentReach.distance < 1.15)) {
+        bestScore = score; chosen = side;
+      }
+    }
+    if (Math.abs(chosen - state._wantedSide) > 0.001) { state._wantedSide = chosen; state._holdFor = 0.5; }
+  } else if (!recovery || state._clearFor > 0.55) state._wantedSide = 0;
+
+  // Bound angular velocity rather than snapping to a newly discovered candidate.
+  const sideDelta = state._wantedSide - state.sideAngle;
+  const sideRate = Math.abs(state._wantedSide) < Math.abs(state.sideAngle) ? 0.55 * returnSpeed : 1.05;
+  state.sideAngle += camClamp(sideDelta, -sideRate * dt, sideRate * dt);
+  if (!recovery) state.sideAngle = 0;
+  const selected = camReach(target, yaw + state.sideAngle, pitch, desiredDistance, obstacles, radius);
+  const extending = selected.distance > state.distance;
+  const canExtend = !recovery || state._clearFor > 0.28 || Math.abs(state.sideAngle) > 0.04;
+  if (!extending || teleported) state.distance = selected.distance;
+  else if (canExtend) state.distance += (selected.distance - state.distance) * (1 - Math.exp(-returnSpeed * dt));
+  state.distance = Math.min(state.distance, selected.distance);
+  let position = camBoomEnd(target, yaw + state.sideAngle, pitch, state.distance);
+  let safetyReset = false;
+
+  // Final continuous travel guard. Angular smoothing alone can cut a corner.
+  // A freshly safe radial boom is still required if a moving subject rounds a wall.
+  if (recovery && !teleported && segmentHit(state.position, position, obstacles, radius)) {
+    let safe = null;
+    for (let i = 15; i >= 0; i--) {
+      const point = camBoomEnd(target, yaw + state.sideAngle, pitch, state.distance * i / 16);
+      if (!pointBlocked(point, obstacles, radius)
+        && !segmentHit(state.position, point, obstacles, radius)
+        && !segmentHit(target, point, obstacles, 0.035)) { safe = point; break; }
+    }
+    if (safe) { position = safe; state.distance = camDistance(target, safe); }
+    else safetyReset = true;
+  }
+
+  // Additional sightline samples cover the torso rather than a single centre ray.
+  const subjectSamples = [target, { x: pose.x, y: pose.y + 0.45, z: pose.z },
+    { x: pose.x, y: pose.y + 1.6, z: pose.z }];
+  const visible = subjectSamples.filter(sample => !segmentHit(position, sample, obstacles, 0.02)).length;
+  state.position = position;
+  state.target = target;
+  state.clearance = radius;
+  state.obstruction = straight.hit?.id ?? null;
+  state.blocked = isObstructed;
+  state.visibility = visible / subjectSamples.length;
+  state.safetyReset = safetyReset;
+  state.status = pointBlocked(position, obstacles, radius) ? 'no clearance'
+    : safetyReset ? 'safety retract'
+    : recovery && Math.abs(state.sideAngle) > 0.04 ? (state._wantedSide === 0 ? 'returning' : 'side recovery')
+    : isObstructed ? 'boom retracted'
+    : state.distance < desiredDistance - 0.15 ? 'returning' : 'open';
+  state._lastPose = camCopy(pose);
+  state._ready = true;
+  return state;
+}
+
+return {pointBlocked,segmentHit,createCamera,stepCamera};
+})();
+MODULES["orientation.mjs"]=(()=>{
+const {angle,clamp} = MODULES["sim.mjs"];
+const {segmentHit} = MODULES["camera.mjs"];
+function createOrientation(yaw=0) {
+  return {yaw,pitch:.32,lockId:null,lockStatus:'Free look',sinceLook:10,blockedTime:0,recentering:false};
+}
+function stepOrientation(s,p,input,targets,boxes,o,dt) {
+  const eye={x:p.x,y:p.y+1.15,z:p.z};
+  const look=Math.abs(input.lookX||0)+Math.abs(input.lookY||0)>.0001;
+  if(look){
+    s.yaw=angle(s.yaw-(input.lookX||0)*o.sensitivity*(o.invertX?-1:1));
+    s.pitch=clamp(s.pitch+(input.lookY||0)*o.sensitivity*(o.invertY?-1:1),-.18,1.05);
+    s.sinceLook=0;
+    if(s.recentering)s.lockStatus='Free look';
+    s.recentering=false;
+    if(s.lockId){s.lockId=null;s.lockStatus='Released by look';}
+  } else s.sinceLook+=dt;
+  if(input.toggleLock){
+    if(s.lockId){s.lockId=null;s.lockStatus='Lock off';}
+    else {
+      const candidates=targets.filter(t=>Math.hypot(t.x-p.x,t.z-p.z)<20 && !segmentHit(eye,t,boxes,.08));
+      candidates.sort((a,b)=>{
+        const score=t=>Math.abs(angle(Math.atan2(t.x-p.x,t.z-p.z)-s.yaw))*5+Math.hypot(t.x-p.x,t.z-p.z)*.1;
+        return score(a)-score(b);
+      });
+      const target=candidates.find(t=>Math.abs(angle(Math.atan2(t.x-p.x,t.z-p.z)-s.yaw))<Math.PI*.65);
+      s.lockId=target?.id||null;s.lockStatus=target?'Landmark locked':'No visible landmark';s.blockedTime=0;
+    }
+  }
+  if(input.recenter){s.lockId=null;s.lockStatus='Recentring';s.recentering=true;s.sinceLook=0;}
+  let goal=null;
+  if(s.lockId){
+    const target=targets.find(t=>t.id===s.lockId);
+    const visible=target && Math.hypot(target.x-p.x,target.z-p.z)<=22 && !segmentHit(eye,target,boxes,.08);
+    s.blockedTime=visible?0:s.blockedTime+dt;
+    if(!visible)s.lockStatus='Lock obscured'; else s.lockStatus='Landmark locked';
+    if(s.blockedTime>.45 || !target){s.lockId=null;s.lockStatus='Lock released: obstructed';}
+    else if(visible)goal=Math.atan2(target.x-p.x,target.z-p.z);
+  } else if(s.recentering)goal=p.yaw;
+  else if(o.autoFollow && s.sinceLook>1.5 && Math.hypot(p.vx,p.vz)>1.2) {
+    const forward=Math.atan2(p.vx,p.vz);
+    if(Math.abs(angle(forward-s.yaw))<2.4)goal=forward;
+  }
+  if(goal!==null && !look){
+    const d=angle(goal-s.yaw), rate=o.turnRate;
+    s.yaw=angle(s.yaw+clamp(d*(1-Math.exp(-4*dt)),-rate*dt,rate*dt));
+    if(s.recentering){s.pitch+=(.32-s.pitch)*(1-Math.exp(-4*dt));if(Math.abs(d)<.015){s.recentering=false;s.lockStatus='Free look';}}
+  }
+  return s;
+}
+
+return {createOrientation,stepOrientation};
+})();
+MODULES["renderer.mjs"]=(()=>{
+// Minimal local display support for the camera experiment. No production renderer imports.
+const SKY = [0.055, 0.09, 0.13];
+const UP = { x: 0, y: 1, z: 0 };
+const minus = (a, b) => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z });
+const dot = (a, b) => a.x * b.x + a.y * b.y + a.z * b.z;
+const cross = (a, b) => ({ x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x });
+const unit = a => { const d = Math.hypot(a.x, a.y, a.z) || 1; return { x: a.x / d, y: a.y / d, z: a.z / d }; };
+
+function viewBasis(camera) {
+  let forward = unit(minus(camera.target, camera.position));
+  if (Math.abs(forward.y) > 0.9999) forward = unit({ x: forward.x, y: forward.y, z: 0.015 });
+  const right = unit(cross(forward, UP));
+  return { forward, right, up: cross(right, forward) };
+}
+
+function projectPoint(camera, point, width, height, fov = 62) {
+  const basis = viewBasis(camera), delta = minus(point, camera.position);
+  const depth = dot(delta, basis.forward), scale = height / (2 * Math.tan(fov * Math.PI / 360));
+  if (depth <= 0.08) return null;
+  const x = width / 2 + dot(delta, basis.right) * scale / depth;
+  const y = height / 2 - dot(delta, basis.up) * scale / depth;
+  return { x, y, depth, visible: x >= 0 && x <= width && y >= 0 && y <= height };
+}
+
+function cameraMatrix(camera, aspect, fov = 62) {
+  const b = viewBasis(camera), p = camera.position, z = { x: -b.forward.x, y: -b.forward.y, z: -b.forward.z };
+  const v = [b.right.x, b.up.x, z.x, 0, b.right.y, b.up.y, z.y, 0,
+    b.right.z, b.up.z, z.z, 0, -dot(b.right, p), -dot(b.up, p), -dot(z, p), 1];
+  const f = 1 / Math.tan(fov * Math.PI / 360), near = 0.08, far = 160;
+  const projection = [f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) / (near - far), -1,
+    0, 0, 2 * far * near / (near - far), 0];
+  const result = new Float32Array(16);
+  for (let col = 0; col < 4; col++) for (let row = 0; row < 4; row++) {
+    for (let k = 0; k < 4; k++) result[col * 4 + row] += projection[k * 4 + row] * v[col * 4 + k];
+  }
+  return result;
+}
+
+function vertex(out, p, normal, color) { out.push(p.x, p.y, p.z, normal.x, normal.y, normal.z, ...color); }
+function quad(out, a, b, c, d, normal, color) {
+  for (const p of [a, b, c, a, c, d]) vertex(out, p, normal, color);
+}
+function box(out, min, max, color) {
+  const p = (x, y, z) => ({ x, y, z });
+  const a = min, b = max;
+  quad(out, p(a.x, a.y, a.z), p(a.x, a.y, b.z), p(a.x, b.y, b.z), p(a.x, b.y, a.z), { x: -1, y: 0, z: 0 }, color);
+  quad(out, p(b.x, a.y, b.z), p(b.x, a.y, a.z), p(b.x, b.y, a.z), p(b.x, b.y, b.z), { x: 1, y: 0, z: 0 }, color);
+  quad(out, p(a.x, b.y, b.z), p(b.x, b.y, b.z), p(b.x, b.y, a.z), p(a.x, b.y, a.z), UP, color);
+  quad(out, p(a.x, a.y, a.z), p(b.x, a.y, a.z), p(b.x, a.y, b.z), p(a.x, a.y, b.z), { x: 0, y: -1, z: 0 }, color);
+  quad(out, p(b.x, a.y, a.z), p(a.x, a.y, a.z), p(a.x, b.y, a.z), p(b.x, b.y, a.z), { x: 0, y: 0, z: -1 }, color);
+  quad(out, p(a.x, a.y, b.z), p(b.x, a.y, b.z), p(b.x, b.y, b.z), p(a.x, b.y, b.z), { x: 0, y: 0, z: 1 }, color);
+}
+function surface(out, x, y, z, halfX, halfZ, color) {
+  quad(out, { x: x - halfX, y, z: z - halfZ }, { x: x - halfX, y, z: z + halfZ },
+    { x: x + halfX, y, z: z + halfZ }, { x: x + halfX, y, z: z - halfZ }, UP, color);
+}
+function ring(out, center, radius, width, color, vertical = false) {
+  for (let i = 0; i < 28; i++) {
+    const a = i / 28 * Math.PI * 2, b = (i + 1) / 28 * Math.PI * 2;
+    const p = (angle, r) => vertical ? { x: center.x + Math.cos(angle) * r, y: center.y + Math.sin(angle) * r, z: center.z }
+      : { x: center.x + Math.cos(angle) * r, y: center.y, z: center.z + Math.sin(angle) * r };
+    quad(out, p(a, radius), p(b, radius), p(b, radius - width), p(a, radius - width), vertical ? { x: 0, y: 0, z: -1 } : UP, color);
+  }
+}
+function rod(out, a, b, radius, color) {
+  const axis = unit(minus(b, a));
+  const first = unit(cross(axis, Math.abs(axis.y) < 0.9 ? UP : { x: 1, y: 0, z: 0 }));
+  const second = cross(axis, first);
+  const sides = 6;
+  const point = (base, angle) => ({ x: base.x + radius * (first.x * Math.cos(angle) + second.x * Math.sin(angle)),
+    y: base.y + radius * (first.y * Math.cos(angle) + second.y * Math.sin(angle)),
+    z: base.z + radius * (first.z * Math.cos(angle) + second.z * Math.sin(angle)) });
+  for (let i = 0; i < sides; i++) {
+    const lo = i / sides * Math.PI * 2, hi = (i + 1) / sides * Math.PI * 2, mid = (lo + hi) / 2;
+    const n = { x: first.x * Math.cos(mid) + second.x * Math.sin(mid), y: first.y * Math.cos(mid) + second.y * Math.sin(mid), z: first.z * Math.cos(mid) + second.z * Math.sin(mid) };
+    quad(out, point(a, lo), point(a, hi), point(b, hi), point(b, lo), n, color);
+  }
+}
+
+function worldMesh(world) {
+  const data = [];
+  for (const b of world.boxes) {
+    const color = b.color || [0.23, 0.32, 0.35];
+    box(data, b.min, b.max, color);
+    if (/floor|platform|bridge|step|ground|landing/.test(b.kind || '')) {
+      const w = b.max.x - b.min.x, d = b.max.z - b.min.z;
+      const y = b.max.y + 0.005, grid = color.map(c => Math.min(1, c * 1.18 + 0.035));
+      for (let x = Math.ceil(b.min.x); x < b.max.x; x += 2) surface(data, x, y, (b.min.z + b.max.z) / 2, 0.012, d / 2, grid);
+      for (let z = Math.ceil(b.min.z); z < b.max.z; z += 2) surface(data, (b.min.x + b.max.x) / 2, y, z, w / 2, 0.012, grid);
+    }
+  }
+  return new Float32Array(data);
+}
+
+function heroMesh(out, player, world, time) {
+  const c = Math.cos(player.yaw), s = Math.sin(player.yaw);
+  const local = (x, y, z) => ({ x: player.x + x * c + z * s, y: player.y + y, z: player.z - x * s + z * c });
+  const bone = [0.88, 0.85, 0.69], bright = [1, 0.98, 0.85], joint = [0.36, 0.38, 0.35], scarf = [1, 0.48, 0.23];
+  const speed = Math.hypot(player.vx || 0, player.vz || 0);
+  const gait = player.grounded ? Math.sin(time * 11) * Math.min(0.25, speed * 0.055) : 0.12;
+  // No skull: the lab uses a ribcage, spine and limbs as its orientation silhouette.
+  rod(out, local(0, 0.77, 0), local(0, 1.43, 0), 0.07, bone);
+  for (const h of [1.02, 1.18, 1.33]) {
+    rod(out, local(-0.26, h, -0.03), local(0.26, h, -0.03), 0.048, bright);
+    for (const side of [-1, 1]) rod(out, local(side * 0.26, h, -0.03), local(side * 0.20, h - 0.06, 0.16), 0.045, bone);
+  }
+  rod(out, local(-0.21, 0.77, 0), local(0.21, 0.77, 0), 0.12, bone);
+  rod(out, local(-0.34, 1.42, 0), local(0.34, 1.42, 0), 0.07, bone);
+  rod(out, local(-0.13, 1.48, 0.03), local(0.15, 1.48, 0.03), 0.09, scarf);
+  for (const side of [-1, 1]) {
+    const swing = gait * side;
+    const hip = local(side * 0.16, 0.74, 0), knee = local(side * 0.17, 0.4, swing), foot = local(side * 0.19, 0.08, -swing);
+    rod(out, hip, knee, 0.075, bone); rod(out, knee, foot, 0.055, bright);
+    rod(out, foot, local(side * 0.19, 0.08, 0.18 - swing), 0.085, bone);
+    const shoulder = local(side * 0.34, 1.4, 0), elbow = local(side * 0.41, 1.07, -swing), hand = local(side * 0.42, 0.88, 0.10 - swing);
+    rod(out, shoulder, elbow, 0.06, bone); rod(out, elbow, hand, 0.05, bright);
+    rod(out, knee, local(side * 0.17, 0.42, swing), 0.09, joint);
+  }
+  let ground = -Infinity;
+  for (const b of world.boxes) if (player.x >= b.min.x && player.x <= b.max.x && player.z >= b.min.z && player.z <= b.max.z && b.max.y <= player.y + 0.08) ground = Math.max(ground, b.max.y);
+  if (Number.isFinite(ground)) ring(out, { x: player.x, y: ground + 0.012, z: player.z }, 0.37, 0.10, [0.07, 0.11, 0.13]);
+}
+
+const VERTEX_SOURCE = `
+attribute vec3 aPosition;
+attribute vec3 aNormal;
+attribute vec3 aColor;
+uniform mat4 uViewProjection;
+uniform vec3 uEye;
+varying vec3 vColor;
+varying float vDistance;
+void main() {
+  vec3 light = normalize(vec3(-0.45, 0.85, -0.35));
+  float diffuse = max(0.0, dot(aNormal, light));
+  float rim = max(0.0, dot(aNormal, normalize(vec3(0.6, 0.3, 0.5))));
+  vColor = aColor * (0.46 + diffuse * 0.53 + rim * 0.15);
+  vDistance = distance(aPosition, uEye);
+  gl_Position = uViewProjection * vec4(aPosition, 1.0);
+}`;
+const FRAGMENT_SOURCE = `
+precision mediump float;
+varying vec3 vColor;
+varying float vDistance;
+uniform vec3 uSky;
+void main() {
+  float fog = smoothstep(22.0, 100.0, vDistance);
+  gl_FragColor = vec4(mix(vColor, uSky, fog), 1.0);
+}`;
+
+function createRenderer(canvas) {
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'default' });
+  if (!gl) throw new Error('This offline lab needs WebGL. Enable hardware acceleration or use another local browser when permitted.');
+  const compile = (type, source) => {
+    const shader = gl.createShader(type); gl.shaderSource(shader, source); gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(`Local shader compilation failed: ${gl.getShaderInfoLog(shader)}`);
+    return shader;
+  };
+  const vertexShader = compile(gl.VERTEX_SHADER, VERTEX_SOURCE), fragmentShader = compile(gl.FRAGMENT_SHADER, FRAGMENT_SOURCE);
+  const program = gl.createProgram(); gl.attachShader(program, vertexShader); gl.attachShader(program, fragmentShader); gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(`Local renderer linking failed: ${gl.getProgramInfoLog(program)}`);
+  gl.useProgram(program);
+  const attributes = ['aPosition', 'aNormal', 'aColor'].map(name => gl.getAttribLocation(program, name));
+  const vpLocation = gl.getUniformLocation(program, 'uViewProjection'), eyeLocation = gl.getUniformLocation(program, 'uEye'), skyLocation = gl.getUniformLocation(program, 'uSky');
+  const staticBuffer = gl.createBuffer(), dynamicBuffer = gl.createBuffer();
+  let currentBoxes = null, staticCount = 0;
+  gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.disable(gl.CULL_FACE);
+  gl.uniform3fv(skyLocation, SKY);
+  function bind(buffer) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    attributes.forEach((location, index) => { gl.enableVertexAttribArray(location); gl.vertexAttribPointer(location, 3, gl.FLOAT, false, 36, index * 12); });
+  }
+  function render(world, player, cameras, opts = {}) {
+    const ratio = Math.min(2, globalThis.devicePixelRatio || 1);
+    const width = Math.max(1, Math.round(canvas.clientWidth * ratio)), height = Math.max(1, Math.round(canvas.clientHeight * ratio));
+    if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
+    if (world.boxes !== currentBoxes) {
+      currentBoxes = world.boxes; const data = worldMesh(world); staticCount = data.length / 9;
+      gl.bindBuffer(gl.ARRAY_BUFFER, staticBuffer); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    }
+    const dynamic = [];
+    heroMesh(dynamic, player, world, opts.time || 0);
+    for (const beacon of world.beacons || []) {
+      const done = opts.completed?.has(beacon.id);
+      const color = done ? [0.39, 0.64, 0.53] : beacon.color || [1, 0.68, 0.29];
+      const base = { x: beacon.x, y: (beacon.baseY ?? beacon.y-1.4) + 0.014, z: beacon.z };
+      ring(dynamic, base, 0.62, done ? 0.10 : 0.07, color);
+      if (!done) {
+        ring(dynamic, { ...base, y: beacon.y }, 0.34, 0.06, color, true);
+        rod(dynamic, { ...base, y: beacon.y - 0.32 }, { ...base, y: beacon.y + 0.32 }, 0.035, color);
+      }
+      if (opts.lockedId === beacon.id) ring(dynamic, { ...base, y: base.y + 0.011 }, 0.82, 0.07, [0.48, 0.93, 0.98]);
+    }
+    if (opts.showGuides) for (const [i,gate] of (world.gates || []).entries()) {
+      const color = i < player.gate ? [0.29,0.58,0.48] : i === player.gate ? [1,0.71,0.32] : [0.51,0.78,0.70];
+      ring(dynamic, {x:gate.x,y:gate.y+0.021,z:gate.z}, Math.min(.65,gate.r*.6), .055, color);
+    }
+    if (opts.showGuides) for (const pad of world.pads || []) {
+      if (!Number.isFinite(pad.x) || !Number.isFinite(pad.z)) continue;
+      ring(dynamic, { x: pad.x, y: (pad.y || 0) + 0.018, z: pad.z }, pad.radius || 0.7, 0.045, pad.color || [0.43, 0.71, 0.72]);
+    }
+    const dynamicData = new Float32Array(dynamic);
+    gl.bindBuffer(gl.ARRAY_BUFFER, dynamicBuffer); gl.bufferData(gl.ARRAY_BUFFER, dynamicData, gl.DYNAMIC_DRAW);
+    gl.enable(gl.SCISSOR_TEST);
+    const count = Math.max(1, cameras.length);
+    cameras.forEach((camera, index) => {
+      const left = Math.floor(width * index / count), right = Math.floor(width * (index + 1) / count), viewportWidth = right - left;
+      gl.viewport(left, 0, viewportWidth, height); gl.scissor(left, 0, viewportWidth, height);
+      gl.clearColor(...SKY, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.uniformMatrix4fv(vpLocation, false, cameraMatrix(camera, viewportWidth / height, opts.fov || 62));
+      gl.uniform3f(eyeLocation, camera.position.x, camera.position.y, camera.position.z);
+      bind(staticBuffer); gl.drawArrays(gl.TRIANGLES, 0, staticCount);
+      bind(dynamicBuffer); gl.drawArrays(gl.TRIANGLES, 0, dynamicData.length / 9);
+    });
+    gl.disable(gl.SCISSOR_TEST);
+  }
+  return { render, destroy() { gl.deleteBuffer(staticBuffer); gl.deleteBuffer(dynamicBuffer); gl.deleteProgram(program); gl.deleteShader(vertexShader); gl.deleteShader(fragmentShader); } };
+}
+
+return {viewBasis,projectPoint,cameraMatrix,createRenderer};
+})();
+MODULES["input.mjs"]=(()=>{
+function deadzone(x,y,threshold=.18) {
+  const length=Math.hypot(x,y);if(length<threshold)return {x:0,y:0};
+  const scale=Math.min(1,(length-threshold)/(1-threshold))/length;return {x:x*scale,y:y*scale};
+}
+function gamepadSample(pad,previous=[]) {
+  if(!pad || pad.connected===false)return {move:{x:0,y:0},look:{x:0,y:0},jump:false,toggleLock:false,recenter:false,pause:false,swap:false,precision:false,buttons:[]};
+  const buttons=pad.buttons.map(b=>!!b.pressed || b.value>.5);
+  const edge=i=>!!buttons[i]&&!previous[i];
+  return {move:deadzone(pad.axes[0]||0,-(pad.axes[1]||0)),look:deadzone(pad.axes[2]||0,pad.axes[3]||0),jump:edge(0),toggleLock:edge(6),recenter:edge(11),pause:edge(9),swap:edge(3),precision:!!buttons[7],buttons};
+}
+function createInput(canvas,root) {
+  const keys=new Set(),pulses=new Set(),pointers=new Map();
+  let dx=0,dy=0,padPrev=[],move={x:0,y:0},device='Keyboard';
+  const focused=()=>['INPUT','SELECT','TEXTAREA','BUTTON'].includes(document.activeElement?.tagName);
+  const actions={Space:'jump',KeyL:'toggleLock',KeyV:'recenter',KeyP:'pause',Escape:'pause',KeyC:'swap',KeyR:'reset'};
+  const movement=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight'];
+  window.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.altKey||e.metaKey||focused())return;
+    if(actions[e.code]||movement.includes(e.code)){e.preventDefault();keys.add(e.code);device='Keyboard';if(!e.repeat&&actions[e.code])pulses.add(actions[e.code]);}
+  });
+  window.addEventListener('keyup',e=>keys.delete(e.code));
+  function release(){keys.clear();pulses.clear();pointers.clear();dx=0;dy=0;move={x:0,y:0};padPrev=[];root.querySelectorAll('.held').forEach(b=>b.classList.remove('held'));}
+  window.addEventListener('blur',release);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)release();});
+  window.addEventListener('orientationchange',release);
+  canvas.addEventListener('contextmenu',e=>e.preventDefault());
+  function bindSurface(el,type){
+    el.addEventListener('pointerdown',e=>{
+      if(type==='look'&&e.pointerType==='mouse'&&e.button!==0&&e.button!==2)return;
+      if(type==='move'&&Array.from(pointers.values()).some(p=>p.type==='move'))return;
+      e.preventDefault();if(type==='look')canvas.focus({preventScroll:true});el.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{type,x:e.clientX,y:e.clientY,ox:e.clientX,oy:e.clientY});device=e.pointerType==='touch'?'Touch':'Mouse';el.classList.add('held');
+    });
+    el.addEventListener('pointermove',e=>{
+      const p=pointers.get(e.pointerId);if(!p)return;
+      if(p.type==='move'){move={x:Math.max(-1,Math.min(1,(e.clientX-p.ox)/48)),y:Math.max(-1,Math.min(1,(p.oy-e.clientY)/48))};}
+      else {dx+=e.clientX-p.x;dy+=e.clientY-p.y;}
+      p.x=e.clientX;p.y=e.clientY;
+    });
+    const end=e=>{const p=pointers.get(e.pointerId);if(p?.type==='move')move={x:0,y:0};pointers.delete(e.pointerId);el.classList.remove('held');};
+    for(const event of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(event,end);
+  }
+  bindSurface(canvas,'look');bindSurface(root.querySelector('#move-pad'),'move');
+  root.querySelectorAll('[data-action]').forEach(el=>{
+    el.addEventListener('click',()=>{pulses.add(el.dataset.action);el.blur();});
+  });
+  return {release,pulse:a=>pulses.add(a),read(dt){
+    let pads=[];try{pads=navigator.getGamepads?.()||[];}catch{}
+    const pad=Array.from(pads).find(p=>p&&p.connected!==false),g=gamepadSample(pad,padPrev);padPrev=g.buttons;
+    if(pad&&(Math.hypot(g.move.x,g.move.y,g.look.x,g.look.y)>.05||g.buttons.some(Boolean)))device='Controller';
+    let x=(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0)+move.x+g.move.x;
+    let z=(keys.has('KeyW')?1:0)-(keys.has('KeyS')?1:0)+move.y+g.move.y;
+    const m=Math.hypot(x,z);if(m>1){x/=m;z/=m;}
+    const lookX=((keys.has('ArrowRight')?1:0)-(keys.has('ArrowLeft')?1:0)+g.look.x)*dt*1.8+dx*.004;
+    const lookY=((keys.has('ArrowDown')?1:0)-(keys.has('ArrowUp')?1:0)+g.look.y)*dt*1.45+dy*.004;
+    const result={x,z,lookX,lookY,precision:keys.has('ShiftLeft')||keys.has('ShiftRight')||g.precision,device};
+    for(const a of ['jump','toggleLock','recenter','pause','swap','reset'])result[a]=pulses.has(a)||!!g[a];
+    pulses.clear();dx=0;dy=0;return result;
+  }};
+}
+
+return {deadzone,gamepadSample,createInput};
+})();
+MODULES["replay.mjs"]=(()=>{
+// Bounded, in-memory input recording. Never touches game saves or browser storage.
+const replayClone = value => JSON.parse(JSON.stringify(value));
+const replayFinite = (value, fallback = 0) => Number.isFinite(value) ? value : fallback;
+
+function replayCameraStats(camera, index) {
+  return { mode: camera?.mode ?? (index ? 'recovery' : 'classic'), frames: 0,
+    blockedFrames: 0, distanceSum: 0, minDistance: null, maxDistance: null,
+    visibilitySum: 0, sideSwitches: 0, safetyResets: 0, safetyResetFrames: 0,
+    angleMotion: 0, maxSideAngle: 0, obstructions: Object.create(null),
+    _side: 0, _angle: replayFinite(camera?.sideAngle), _reset: false };
+}
+
+/** initial is {player, orientation, cameras, practice}; all snapshots are copies. */
+function createRecording(initial, { build = 'Camera Lab', stepHz = 120, maxSeconds = 90 } = {}) {
+  if (!initial?.player || !initial?.orientation || !Array.isArray(initial?.cameras)) {
+    throw new TypeError('Recording requires player, orientation and cameras snapshots.');
+  }
+  if (!Number.isFinite(stepHz) || stepHz <= 0) throw new RangeError('stepHz must be positive.');
+  const seconds = Math.min(90, Math.max(1 / stepHz, replayFinite(maxSeconds, 90)));
+  const maxFrames = Math.min(10800, Math.max(1, Math.floor(seconds * stepHz)));
+  const snapshot = replayClone(initial);
+  return { schema: 1, build: String(build), stepHz, maxFrames, maxSeconds: maxFrames / stepHz,
+    status: 'recording', finishReason: null, initial: snapshot, frames: [],
+    endPlayer: replayClone(initial.player), elapsedSeconds: 0,
+    cameraStats: initial.cameras.map(replayCameraStats) };
+}
+
+/** Append one actual fixed-step input. Returns false after recording the last allowed frame. */
+function recordFrame(tape, controls, options, player, cameras) {
+  if (tape.status !== 'recording' || tape.frames.length >= tape.maxFrames) return false;
+  tape.frames.push({ controls: replayClone(controls), options: replayClone(options) });
+  tape.endPlayer = replayClone(player);
+  tape.elapsedSeconds = tape.frames.length / tape.stepHz;
+  cameras.forEach((camera, index) => {
+    const stat = tape.cameraStats[index] ?? (tape.cameraStats[index] = replayCameraStats(camera, index));
+    const distance = replayFinite(camera.distance), visibility = replayFinite(camera.visibility);
+    const angle = replayFinite(camera.sideAngle), side = Math.abs(angle) > 0.04 ? Math.sign(angle) : 0;
+    stat.frames++;
+    if (camera.blocked) stat.blockedFrames++;
+    stat.distanceSum += distance;
+    stat.minDistance = stat.minDistance === null ? distance : Math.min(stat.minDistance, distance);
+    stat.maxDistance = stat.maxDistance === null ? distance : Math.max(stat.maxDistance, distance);
+    stat.visibilitySum += visibility;
+    if (side && stat._side && side !== stat._side) stat.sideSwitches++;
+    if (side) stat._side = side;
+    stat.angleMotion += Math.abs(angle - stat._angle);
+    stat.maxSideAngle = Math.max(stat.maxSideAngle, Math.abs(angle));
+    stat._angle = angle;
+    if (camera.safetyReset) {
+      stat.safetyResetFrames++;
+      if (!stat._reset) stat.safetyResets++;
+    }
+    stat._reset = !!camera.safetyReset;
+    if (camera.obstruction != null) {
+      const id = String(camera.obstruction);
+      stat.obstructions[id] = (stat.obstructions[id] || 0) + 1;
+    }
+  });
+  if (tape.frames.length >= tape.maxFrames) {
+    tape.status = 'complete'; tape.finishReason = 'capacity';
+    return false;
+  }
+  return true;
+}
+
+function finalizeRecording(tape, player = tape.endPlayer) {
+  tape.endPlayer = replayClone(player);
+  tape.elapsedSeconds = tape.frames.length / tape.stepHz;
+  tape.status = 'complete';
+  tape.finishReason ??= 'stopped';
+  return tape;
+}
+
+function createPlayback(tape) {
+  if (tape?.schema !== 1 || !Array.isArray(tape.frames) || !Number.isFinite(tape.stepHz) || tape.stepHz <= 0) {
+    throw new TypeError('Unsupported camera lab recording.');
+  }
+  // A copy keeps playback and the original capture independent of later UI changes.
+  return { index: 0, initial: replayClone(tape.initial), endPlayer: replayClone(tape.endPlayer),
+    frames: replayClone(tape.frames), stepHz: tape.stepHz, build: tape.build };
+}
+
+function nextPlayback(playback) {
+  if (playback.index >= playback.frames.length) return null;
+  return replayClone(playback.frames[playback.index++]);
+}
+
+function comparisonReport(tape) {
+  const summaries = tape.cameraStats.map(stat => ({
+    mode: stat.mode, frames: stat.frames, blockedFrames: stat.blockedFrames,
+    blockedSeconds: stat.blockedFrames / tape.stepHz,
+    averageDistance: stat.frames ? stat.distanceSum / stat.frames : null,
+    minDistance: stat.minDistance, maxDistance: stat.maxDistance,
+    averageSampledVisibility: stat.frames ? stat.visibilitySum / stat.frames : null,
+    sideSwitches: stat.sideSwitches, safetyResets: stat.safetyResets,
+    safetyResetFrames: stat.safetyResetFrames,
+    sideAngleMotionDegrees: stat.angleMotion * 180 / Math.PI,
+    maxSideAngleDegrees: stat.maxSideAngle * 180 / Math.PI,
+    obstructionFrames: replayClone(stat.obstructions),
+  }));
+  return { schema: 1, build: tape.build, evidenceType: 'runtime telemetry',
+    status: tape.status, finishReason: tape.finishReason, frames: tape.frames.length,
+    stepHz: tape.stepHz, elapsedSeconds: tape.frames.length / tape.stepHz,
+    sharedPlayerAndInput: true, initialPlayer: replayClone(tape.initial.player),
+    finalPlayer: replayClone(tape.endPlayer), practice: !!tape.initial.practice,
+    cameras: summaries,
+    definitions: {
+      blocked: 'The intended straight boom intersects geometry; side recovery may still have a clear view.',
+      sampledVisibility: 'Fraction of three body sample rays without geometry occlusion; not visible pixel coverage.',
+      safetyResets: 'Episodes where a moving subject required immediate radial placement after travel guard failure.',
+      angleMotion: 'Total absolute lateral-recovery angle change, excluding the shared manual orientation.',
+    },
+    limitations: [
+      'Telemetry does not establish comfort, visual quality, frame rate, audio quality or physical-device acceptance.',
+      'The report does not identify whether the input was human or scripted; synthetic verification is labeled separately.',
+      'Both views use the same movement simulation and orientation intent. Recovery offset never rotates movement input.',
+    ] };
+}
+
+return {createRecording,recordFrame,finalizeRecording,createPlayback,nextPlayback,comparisonReport};
+})();
+MODULES["app.mjs"]=(()=>{
+const {world,BUILD} = MODULES["world.mjs"];
+const {createPlayer,stepPlayer,moveIntent} = MODULES["sim.mjs"];
+const {createCamera,stepCamera,segmentHit} = MODULES["camera.mjs"];
+const {createOrientation,stepOrientation} = MODULES["orientation.mjs"];
+const {createRenderer,projectPoint} = MODULES["renderer.mjs"];
+const {createInput} = MODULES["input.mjs"];
+const {createRecording,recordFrame,finalizeRecording,createPlayback,nextPlayback,comparisonReport} = MODULES["replay.mjs"];
+const $=id=>document.getElementById(id);
+const scene=$('scene');
+let renderer;
+try{renderer=createRenderer(scene);}catch(error){$('fatal').hidden=false;$('fatal').textContent='The lab needs a browser with WebGL enabled. '+error.message;throw error;}
+let player=createPlayer(),orientation=createOrientation(),cameras=[createCamera('classic'),createCamera('recovery')];
+let view='split',paused=false,last=0,accumulator=0,hudClock=0,toastUntil=0,practice=false;
+let recording=null,tape=null,playback=null,pending={lookX:0,lookY:0},lastReplay=null;
+let validatedAspect=0;
+const input=createInput(scene,document),map=$('map').getContext('2d');
+const options={distance:5.4,sensitivity:1,recoveryStrength:.8,returnSpeed:1.75,invertX:false,invertY:false,autoFollow:false,turnRate:1.05,fov:62};
+$('build-id').textContent=BUILD;
+const toast=message=>{$('toast').textContent=message;$('toast').classList.add('show');toastUntil=performance.now()+3100;};
+function setView(value){view=value;document.querySelectorAll('[data-view]').forEach(b=>{b.classList.toggle('selected',b.dataset.view===view);b.setAttribute('aria-pressed',String(b.dataset.view===view));});const labels=$('view-labels').children;labels[0].hidden=view==='recovery';labels[1].hidden=view==='classic';for(const label of labels)label.style.width=view==='split'?'50%':'100%';}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{setView(b.dataset.view);b.blur();}));
+function setPaused(value){paused=value;input.release();pending={lookX:0,lookY:0};accumulator=0;$('pause-overlay').hidden=!value;$('pause').innerHTML=value?'Resume <kbd>P</kbd>':'Pause <kbd>P</kbd>';}
+function reset(pad=world.pads[0],isPractice=false){if(recording)stopRecording();if(playback)stopPlayback(false);player=createPlayer(pad);orientation=createOrientation(pad.yaw);cameras=[createCamera('classic'),createCamera('recovery')];practice=isPractice;player.gate=isPractice?[0,1,2,3,6,7][world.pads.indexOf(pad)]:0;accumulator=0;pending={lookX:0,lookY:0};input.release();seedCameras();toast(isPractice?pad.description:'Course reset. Follow the mint route, then climb toward the gold beacon.');}
+$('help').addEventListener('click',()=>{const expanded=$('instructions').hidden;$('instructions').hidden=!expanded;$('help').setAttribute('aria-expanded',String(expanded));});
+for(const [id,key,suffix] of [['distance','distance',' m'],['sensitivity','sensitivity','x'],['recovery','recoveryStrength',''],['return','returnSpeed','']]){
+  const sync=()=>{options[key]=Number($(id).value);$(id+'-out').textContent=options[key].toFixed(id==='return'?2:1)+suffix;};
+  $(id).addEventListener('input',sync);sync();
+}
+for(const [id,key] of [['invert-x','invertX'],['invert-y','invertY'],['auto-follow','autoFollow']])$(id).addEventListener('change',()=>options[key]=$(id).checked);
+$('touch-toggle').checked=matchMedia('(pointer:coarse)').matches;
+function touch(){document.body.classList.toggle('touch',$('touch-toggle').checked);}$('touch-toggle').addEventListener('change',touch);touch();
+$('preset').addEventListener('change',()=>{const preset=$('preset').value;$('recovery').value=preset==='balanced'?.8:preset==='steady'?.35:0;$('return').value=preset==='balanced'?1.75:1;$('auto-follow').checked=false;options.autoFollow=false;for(const id of ['recovery','return'])$(id).dispatchEvent(new Event('input'));toast(preset==='manual'?'Manual placement: side recovery off; collision retraction remains active.':'Comfort preset applied. Automatic follow stays off.');});
+world.pads.forEach((pad,i)=>{const opt=document.createElement('option');opt.value=String(i);opt.textContent=pad.name;$('station').appendChild(opt);});
+function stationHint(){$('station-hint').textContent=world.pads[Number($('station').value)].description;}$('station').addEventListener('change',stationHint);stationHint();
+$('visit').addEventListener('click',()=>reset(world.pads[Number($('station').value)],true));
+const clone=value=>JSON.parse(JSON.stringify(value));
+const cameraAspect=()=>scene.clientWidth/(view==='split'?2:1)/Math.max(1,scene.clientHeight);
+function seedCameras(){validatedAspect=cameraAspect();for(const c of cameras)stepCamera(c,player,orientation,world.boxes,{...options,aspect:validatedAspect},0);}
+function updateRecordUi(){
+  $('record').textContent=recording?'Stop recording':'Record route';$('record').disabled=!!playback;
+  $('replay').textContent=playback?'Stop replay':'Replay';$('replay').disabled=!!recording||!tape?.frames.length;
+  $('export').disabled=!tape?.frames.length||!!recording;
+  for(const id of ['preset','distance','sensitivity','recovery','return','invert-x','invert-y','auto-follow','station','visit'])$(id).disabled=!!playback;
+}
+function syncOptionUi(){
+  for(const [id,key] of [['distance','distance'],['sensitivity','sensitivity'],['recovery','recoveryStrength'],['return','returnSpeed']]){$(id).value=options[key];$(id).dispatchEvent(new Event('input'));}
+  for(const [id,key] of [['invert-x','invertX'],['invert-y','invertY'],['auto-follow','autoFollow']])$(id).checked=options[key];
+}
+function stopRecording(){
+  if(!recording)return;finalizeRecording(recording,player);tape=recording;recording=null;
+  $('record-status').textContent=`Recorded ${(tape.frames.length/120).toFixed(1)}s. Replay restores the starting pose and the recorded controls.`;updateRecordUi();
+}
+function stopPlayback(completed){
+  if(!playback)return;
+  if(completed){
+    const end=tape.endPlayer,error=Math.hypot(player.x-end.x,player.y-end.y,player.z-end.z);
+    lastReplay={completed:true,frames:playback.index,positionError:error,gateMatches:player.gate===end.gate,fallsMatch:player.falls===end.falls};
+    $('record-status').textContent=`Replay complete. End position error ${error.toFixed(6)} m; gates ${player.gate}/${end.gate}.`;
+    toast(error<.00001?'Replay matched the recorded player route.':'Replay finished with a different endpoint. Export the report to inspect.');
+  } else $('record-status').textContent='Replay stopped. Live controls restored.';
+  playback=null;pending={lookX:0,lookY:0};input.release();syncOptionUi();updateRecordUi();
+}
+$('record').addEventListener('click',()=>{
+  if(recording){stopRecording();return;}
+  recording=createRecording(clone({player,orientation,cameras,practice,options}),{build:BUILD,stepHz:120,maxSeconds:90});
+  lastReplay=null;setPaused(false);$('record-status').textContent='Recording shared input, up to 90 seconds. Move, jump and orbit normally.';updateRecordUi();$('record').blur();
+});
+$('replay').addEventListener('click',()=>{
+  if(playback){stopPlayback(false);return;}if(!tape?.frames.length)return;
+  playback=createPlayback(tape);const start=clone(playback.initial);
+  player=start.player;orientation=start.orientation;cameras=start.cameras;practice=start.practice;Object.assign(options,start.options);
+  setPaused(false);syncOptionUi();updateRecordUi();$('replay').blur();$('record-status').textContent='Replaying recorded input. Pause and view switching remain available.';
+});
+$('export').addEventListener('click',()=>{
+  if(!tape)return;const report={...comparisonReport(tape),lastReplay,course:'Camera Lab non-canon obstacle course',notes:['A/B share one player simulation, terrain, input and orientation.','Recorded input is in memory only. Refresh clears the tape.','Camera clearance uses the current viewport during replay.','Telemetry measures geometry; it does not establish comfort or visible screen framing.']};
+  const blob=new Blob([JSON.stringify(report,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='Bon3D-R-camera-comparison.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('export').blur();
+});
+updateRecordUi();
+window.addEventListener('blur',()=>setPaused(true));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)setPaused(true);});
+function drawMap(){
+  const w=270,h=175,s=2.5,px=x=>w/2-x*s,pz=z=>h-15-z*s;
+  map.clearRect(0,0,w,h);
+  for(const b of world.boxes){map.fillStyle=b.max.y-b.min.y>3?'#506068':'#243a40';map.fillRect(px(b.max.x),pz(b.max.z),(b.max.x-b.min.x)*s,(b.max.z-b.min.z)*s);}
+  map.strokeStyle='#769e9655';map.lineWidth=1;map.beginPath();world.gates.forEach((g,i)=>{if(i)map.lineTo(px(g.x),pz(g.z));else map.moveTo(px(g.x),pz(g.z));});map.stroke();
+  world.gates.forEach((g,i)=>{map.fillStyle=i<player.gate?'#91e2c4':i===player.gate?'#f5bd72':'#52666a';map.beginPath();map.arc(px(g.x),pz(g.z),i===player.gate?3.5:2,0,Math.PI*2);map.fill();});
+  const x=px(player.x),y=pz(player.z);map.fillStyle='#ffffff';map.beginPath();map.arc(x,y,3,0,Math.PI*2);map.fill();map.strokeStyle='#ffffff';map.beginPath();map.moveTo(x,y);map.lineTo(x-Math.sin(orientation.yaw)*10,y-Math.cos(orientation.yaw)*10);map.stroke();
+  map.fillStyle='#94aaa9';map.font='9px monospace';map.fillText('START',10,160);map.fillText('FINISH',10,35);map.fillText('shared pose',10,15);
+}
+function updateHud(){
+  cameras.forEach((c,i)=>{$(i?'metric-b':'metric-a').innerHTML=`<strong>${i?'B':'A'} / ${c.status}</strong><br>${c.distance.toFixed(2)} m &nbsp; ${Math.round(c.visibility*3)}/3 body rays <small>${c.obstruction||'clear geometry'}</small>`;});
+  $('lock-status').textContent=orientation.lockStatus;$('lock-button').setAttribute('aria-pressed',String(!!orientation.lockId));
+  $('gates').textContent=`${player.gate}/${world.gates.length}`;
+  $('gates-label').textContent=practice?'PRACTICE':'GATES';
+  const sec=Math.floor(player.finishTime??player.time);$('timer').textContent=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;
+  $('objective').textContent=player.finished?(practice?'Practice segment complete':'Course complete'):`${practice?'Practice / ':''}Next: ${world.gates[player.gate]?.name||'Finish'}`;
+  $('course-hint').textContent=practice?'Practice starts skip earlier gates. Restart course for a full run.':player.finished?`Finished with ${player.falls} fall${player.falls===1?'':'s'}. Compare comfort, then try another view.`:'Follow the pale steps. Gold rings mark progress gates. Both views share your input.';
+  $('heading-text').textContent=`HEADING ${((orientation.yaw*180/Math.PI+360)%360).toFixed(0)}° · LOCK ${orientation.lockId?'ON':'OFF'}`;
+  drawMap();
+  const visible=view==='split'?cameras:[cameras[view==='classic'?0:1]],width=scene.clientWidth/visible.length,height=scene.clientHeight;
+  $('reticles').replaceChildren();
+  const target=world.beacons.find(t=>t.id===orientation.lockId);
+  if(target)visible.forEach((c,i)=>{const p=projectPoint(c,target,width,height,options.fov);if(!p?.visible||segmentHit(c.position,target,world.boxes,.03))return;const el=document.createElement('div');el.className='reticle';el.style.left=(p.x+i*width)+'px';el.style.top=p.y+'px';el.innerHTML='◇<small>LOCK</small>';$('reticles').appendChild(el);});
+}
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000||1/60);last=now;
+  const controls=input.read(dt);$('device').textContent=controls.device;
+  if(controls.pause)setPaused(!paused);
+  if(controls.swap){setView(view==='split'?'recovery':view==='recovery'?'classic':'split');}
+  if(controls.reset)reset();
+  if(!paused){
+    pending.lookX+=controls.lookX;pending.lookY+=controls.lookY;
+    for(const action of ['jump','toggleLock','recenter'])pending[action]=pending[action]||controls[action];
+    accumulator+=dt;
+    while(accumulator>=1/120){
+      let tick,settings;
+      if(playback){
+        const entry=nextPlayback(playback);if(!entry){stopPlayback(true);accumulator=0;break;}
+        tick=entry.controls;settings={...entry.options,aspect:cameraAspect()};Object.assign(options,entry.options);
+      } else {
+        tick={x:controls.x,z:controls.z,precision:controls.precision,...pending};
+        pending={lookX:0,lookY:0};settings={...options,aspect:cameraAspect()};
+      }
+      stepOrientation(orientation,player,tick,world.beacons,world.boxes,settings,1/120);
+      const movement=moveIntent(tick.x,tick.z,orientation.yaw);
+      const event=stepPlayer(player,{...movement,jump:tick.jump,precision:tick.precision},1/120);accumulator-=1/120;
+      for(const c of cameras)stepCamera(c,player,orientation,world.boxes,settings,1/120);
+      validatedAspect=settings.aspect;
+      if(recording&&!recordFrame(recording,tick,settings,player,cameras)){stopRecording();toast('90-second recording captured. Replay is ready.');}
+      if(event==='fall')toast('Back at the last safe landing. Camera orientation preserved.');
+      if(event==='gate')toast(`${world.gates[player.gate-1].name} reached`);
+      if(event==='finish')toast(practice?'Practice segment complete. Restart course for a full run.':'Course complete. Try the same route with a different camera view.');
+    }
+  }
+  // Revalidate a resized near plane without advancing the camera's recovery timers.
+  if(Math.abs(validatedAspect-cameraAspect())>.00001)seedCameras();
+  renderer.render(world,player,view==='split'?cameras:[cameras[view==='classic'?0:1]],{...options,time:player.time,lockedId:orientation.lockId,completed:new Set(),showGuides:true});
+  hudClock+=dt;if(hudClock>.1){hudClock=0;updateHud();if(recording)$('record-status').textContent=`Recording ${(recording.frames.length/120).toFixed(1)} / 90 seconds. Stop when you have a useful route.`;}
+  if(now>toastUntil)$('toast').classList.remove('show');
+  requestAnimationFrame(frame);
+}
+toast('Move with WASD. Drag to look. Space to jump. Both views share your route.');
+seedCameras();
+requestAnimationFrame(frame);
+
+return {};
+})();</script></body></html>

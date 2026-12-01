@@ -1,0 +1,18 @@
+{
+  "artifact": "prototypes/camera-lab/Camera-Lab.html",
+  "bytes": 71278,
+  "sha256": "3f2ecf6dfbf869b2333a8bb7aff9b4232a9f140cf4f8359993a1ab0976919155",
+  "sourceFiles": [
+    "world.mjs",
+    "sim.mjs",
+    "camera.mjs",
+    "orientation.mjs",
+    "renderer.mjs",
+    "input.mjs",
+    "replay.mjs",
+    "app.mjs",
+    "style.css",
+    "index.template.html",
+    "build.mjs"
+  ]
+}

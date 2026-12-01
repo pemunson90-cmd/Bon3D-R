@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Bon3D/R | Camera Lab</title><style>/* INLINE_STYLE */</style></head>
+<body>
+<header><div class="wordmark">BON3D<span>/R</span><small>EXPLORATION CAMERA LAB</small></div><div class="header-note"><i></i> LOCAL EXPERIMENT <span id="build-id"></span></div><button id="help" aria-expanded="false" aria-controls="instructions">Controls <kbd>?</kbd></button></header>
+<main>
+<section class="play-column" aria-label="Playable camera comparison">
+  <div class="toolbar"><div class="tabs" role="group" aria-label="Camera view"><button data-view="split" class="selected" aria-pressed="true">A + B <span>compare</span></button><button data-view="classic" aria-pressed="false">A <span>simple boom</span></button><button data-view="recovery" aria-pressed="false">B <span>recovery</span></button></div><button data-action="pause" id="pause">Pause <kbd>P</kbd></button></div>
+  <div id="viewport"><canvas id="scene" tabindex="0" aria-label="3D obstacle course. WASD to move, Space to jump, drag to look, L to lock a landmark, V to recenter."></canvas>
+    <div id="view-labels"><div><b>A</b> SIMPLE BOOM <small>Simplified comparator</small></div><div><b>B</b> SIGHTLINE RECOVERY <small>Bounded side adjustment</small></div></div>
+    <div id="toast" role="status" aria-live="polite"></div><div id="pause-overlay" hidden><strong>Paused</strong><span>Press P, Menu or Resume</span></div>
+    <div id="reticles"></div><div id="heading"><span id="heading-text">Forward +Z</span><small>Movement follows the shared heading</small></div>
+    <div id="touch-controls"><div id="move-pad" aria-label="Touch movement pad"><span>MOVE</span><i>+</i></div><div class="touch-actions"><button data-action="toggleLock">LOCK</button><button data-action="recenter">CENTER</button><button data-action="jump" class="jump">JUMP</button></div></div>
+  </div>
+  <div class="telemetry"><div id="metric-a"></div><div id="metric-b"></div></div>
+  <section class="route-strip"><div><small>SHORT COURSE</small><strong id="objective">Find the first marker</strong><p id="course-hint">One player. One terrain. Two camera solutions.</p></div><div class="run-stat"><strong id="gates">0/9</strong><small id="gates-label">GATES</small></div><div class="run-stat"><strong id="timer">0:00</strong><small>TIME</small></div><button data-action="reset">Restart course <kbd>R</kbd></button></section>
+  <div id="instructions" hidden><p><b>Move</b> WASD / left stick / touch pad. <b>Jump</b> Space / A / JUMP. <b>Precision walk</b> Shift / RT. <b>Look</b> drag scene / arrow keys / right stick. <b>Landmark lock</b> L / LT press / LOCK. <b>Recenter</b> V / R3 / CENTER. <b>Compare</b> C / Y. <b>Pause</b> P / Menu.</p><p>Lock is off at launch. Manual look releases it. Lock only steers the view; it does not aim attacks. Side recovery preserves your movement heading. No roll, shake, zoom pulses or saved settings. All progress stays in this tab.</p></div>
+</section>
+<aside aria-label="Camera lab controls">
+  <div class="panel-heading"><small>EXPERIMENT 03</small><h1>Keep the route<br>in sight.</h1><p>Close walls. Low ceilings. Small landings. Compare both cameras on exactly the same movement.</p></div>
+  <section><div class="section-title">Orientation comfort <span>SHARED</span></div>
+    <label>Preset <select id="preset"><option value="balanced">Balanced recovery</option><option value="steady">Steady heading</option><option value="manual">Manual placement</option></select></label>
+    <label>Boom distance <output id="distance-out"></output><input id="distance" type="range" min="3" max="7.5" step=".1" value="5.4"></label>
+    <label>Look sensitivity <output id="sensitivity-out"></output><input id="sensitivity" type="range" min=".3" max="2" step=".1" value="1"></label>
+    <label>Side recovery <output id="recovery-out"></output><input id="recovery" type="range" min="0" max="1" step=".1" value=".8"></label>
+    <label>Return speed <output id="return-out"></output><input id="return" type="range" min=".5" max="4" step=".25" value="1.75"></label>
+    <div class="checks"><label><input id="invert-x" type="checkbox">Invert look X</label><label><input id="invert-y" type="checkbox">Invert look Y</label><label><input id="auto-follow" type="checkbox">Follow movement after 1.5s</label><label><input id="touch-toggle" type="checkbox">Show touch controls</label></div>
+    <button data-action="toggleLock" id="lock-button" class="lock-button" aria-pressed="false"><span>◇</span> <b id="lock-status">Free look</b> <kbd>L</kbd></button><p class="micro">Lock a visible landmark on request. Look manually to release. View rotation is eased; movement direction follows the shared heading.</p>
+  </section>
+  <section><div class="section-title">Obstacle course <span>PRACTICE</span></div><canvas id="map" width="270" height="175" aria-label="Top-down course map"></canvas><div class="station-row"><select id="station" aria-label="Practice station"></select><button id="visit">Go</button></div><p class="micro" id="station-hint"></p></section>
+  <section id="compare-panel"><div class="section-title">Repeat the comparison <span>IN MEMORY</span></div><div class="record-buttons"><button id="record">Record route</button><button id="replay" disabled>Replay</button></div><p class="micro" id="record-status">Record the shared movement and look input, then replay it through both cameras.</p><button id="export" class="quiet">Export comparison report</button></section>
+  <footer><span id="device">Keyboard</span><span>OFFLINE / NO SAVES</span><p>Prototype only. Browser rendering, device input and comfort have not been observed by the agent.</p></footer>
+</aside></main>
+<div id="fatal" role="alert" hidden></div>
+<script>/* INLINE_SCRIPT */</script></body></html>

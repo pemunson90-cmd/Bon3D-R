@@ -1,0 +1,164 @@
+{
+  "kind": "Packed artifact API smoke check",
+  "artifact": "prototypes/camera-lab/Camera-Lab.html",
+  "sha256": "3f2ecf6dfbf869b2333a8bb7aff9b4232a9f140cf4f8359993a1ab0976919155",
+  "environment": "Node VM with minimal DOM/WebGL API doubles; no browser, real GPU or network",
+  "passed": 13,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Packed artifact is self-contained and matches its build manifest",
+      "pass": true,
+      "detail": {
+        "bytes": 71278,
+        "sha256": "3f2ecf6dfbf869b2333a8bb7aff9b4232a9f140cf4f8359993a1ab0976919155",
+        "inlineScripts": 1,
+        "externalDependencies": 0,
+        "uniqueElementIds": 47
+      }
+    },
+    {
+      "name": "Packed script starts and draws a shared scene into two equal views",
+      "pass": true,
+      "detail": {
+        "frames": 15,
+        "drawCalls": 60,
+        "viewports": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 550,
+            "height": 620
+          },
+          {
+            "x": 550,
+            "y": 0,
+            "width": 550,
+            "height": 620
+          }
+        ],
+        "lockAtLaunch": false,
+        "shaderCompilation": "stubbed, not observed"
+      }
+    },
+    {
+      "name": "View, help and comfort controls update their wired state",
+      "pass": true,
+      "detail": {
+        "viewModes": 3,
+        "helpExpanded": true,
+        "distanceInput": "6.7 m",
+        "manualPresetSideRecovery": 0
+      }
+    },
+    {
+      "name": "Keyboard movement and jump reach the shared player simulation",
+      "pass": true,
+      "detail": {
+        "distanceMoved": 1.467364357962083,
+        "meshHeightIncrease": 1.1970833539962769
+      }
+    },
+    {
+      "name": "Focused comfort control does not also move the character",
+      "pass": true,
+      "detail": {
+        "focusTag": "INPUT",
+        "unexpectedMovement": 0
+      }
+    },
+    {
+      "name": "Blur pauses, clears held input and prevents low-rate catch-up",
+      "pass": true,
+      "detail": {
+        "backgroundIntervalMs": 5000,
+        "pausedMovement": 0,
+        "heldInputCleared": true
+      }
+    },
+    {
+      "name": "Landmark lock is opt-in and manual camera input releases it",
+      "pass": true,
+      "detail": {
+        "lockedOnRequest": true,
+        "releasedByLook": true,
+        "cancelledLookStayedStill": true
+      }
+    },
+    {
+      "name": "Mock controller moves, switches view and clears on disconnect",
+      "pass": true,
+      "detail": {
+        "mockMovement": true,
+        "viewButton": true,
+        "disconnectReleased": true,
+        "physicalControllerObserved": false
+      }
+    },
+    {
+      "name": "Touch pad cancellation clears movement and capture styling",
+      "pass": true,
+      "detail": {
+        "cancelledMovement": true,
+        "cancelledStyle": true,
+        "physicalTouchObserved": false
+      }
+    },
+    {
+      "name": "Practice controls change the player station and reset recovers course start",
+      "pass": true,
+      "detail": {
+        "roofStation": {
+          "x": 3.1,
+          "z": 16
+        },
+        "resetPosition": {
+          "x": 0,
+          "z": 0
+        }
+      }
+    },
+    {
+      "name": "A jump edge survives animation frames shorter than a simulation tick",
+      "pass": true,
+      "detail": {
+        "substepFramesMs": [
+          1,
+          1,
+          7
+        ],
+        "meshRiseBeforeTick": 0,
+        "meshRiseAfterTick": 0.06513893604278564
+      }
+    },
+    {
+      "name": "Record, paused replay and export preserve the shared route and settings",
+      "pass": true,
+      "detail": {
+        "recordedFrames": 188,
+        "playbackFrames": 188,
+        "positionError": 0,
+        "exportedCameraSummaries": 2,
+        "replayFromPause": true,
+        "playbackPause": true,
+        "liveInputIgnored": true,
+        "recordedSettingRestored": true
+      }
+    },
+    {
+      "name": "Runtime never requests network or game storage",
+      "pass": true,
+      "detail": {
+        "forbiddenCalls": [],
+        "glApiCallsObserved": 3450,
+        "nonFiniteGeometry": false
+      }
+    }
+  ],
+  "limits": [
+    "API doubles do not enforce every DOM/WebGL rule.",
+    "Shader compilation/linking return success in the double; real shader execution is unverified.",
+    "No pixels, frame rate, actual keyboard/controller/touch, audio or human comfort are observed.",
+    "Offline file launch remains unobserved because browser permission was denied."
+  ]
+}

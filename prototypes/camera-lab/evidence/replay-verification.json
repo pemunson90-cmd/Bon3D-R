@@ -1,0 +1,122 @@
+{
+  "evidenceType": "synthetic Node verification",
+  "build": "Camera Lab 0.4.0 | 2026-12-01",
+  "passed": true,
+  "fixedSteps": 600,
+  "stepHz": 120,
+  "result": "Exact player, orientation and both camera states after JSON roundtrip replay.",
+  "answered": [
+    "Fixed-step controls and changing settings roundtrip deterministically",
+    "Snapshots and recorded frames are isolated from caller mutation",
+    "Capacity and finalized recordings refuse additional frames",
+    "Telemetry summaries contain finite results"
+  ],
+  "report": {
+    "schema": 1,
+    "build": "Camera Lab 0.4.0 | 2026-12-01",
+    "evidenceType": "runtime telemetry",
+    "status": "complete",
+    "finishReason": "stopped",
+    "frames": 600,
+    "stepHz": 120,
+    "elapsedSeconds": 5,
+    "sharedPlayerAndInput": true,
+    "initialPlayer": {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "vx": 0,
+      "vy": 0,
+      "vz": 0,
+      "grounded": true,
+      "coyote": 0.1,
+      "buffer": 0,
+      "time": 0,
+      "falls": 0,
+      "gate": 0,
+      "finished": false,
+      "checkpoint": {
+        "id": "start",
+        "name": "01 / Arrival",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "yaw": 0,
+        "description": "Walk into the narrow lane. Drag the view to inspect the walls."
+      }
+    },
+    "finalPlayer": {
+      "x": -1.7642761927124917,
+      "y": 0,
+      "z": 11.15265404723873,
+      "yaw": -0.611203063036065,
+      "vx": -1.1214730578148142e-7,
+      "vy": 0,
+      "vz": 1.6004786294813584e-7,
+      "grounded": true,
+      "coyote": 0.1,
+      "buffer": 0,
+      "time": 5.000000000000038,
+      "falls": 0,
+      "gate": 1,
+      "finished": false,
+      "checkpoint": {
+        "id": "start",
+        "name": "01 / Arrival",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "yaw": 0,
+        "description": "Walk into the narrow lane. Drag the view to inspect the walls."
+      }
+    },
+    "practice": false,
+    "cameras": [
+      {
+        "mode": "classic",
+        "frames": 600,
+        "blockedFrames": 0,
+        "blockedSeconds": 0,
+        "averageDistance": 5.180000000000075,
+        "minDistance": 4.3,
+        "maxDistance": 5.4,
+        "averageSampledVisibility": 1,
+        "sideSwitches": 0,
+        "safetyResets": 0,
+        "safetyResetFrames": 0,
+        "sideAngleMotionDegrees": 0,
+        "maxSideAngleDegrees": 0,
+        "obstructionFrames": {}
+      },
+      {
+        "mode": "recovery",
+        "frames": 600,
+        "blockedFrames": 0,
+        "blockedSeconds": 0,
+        "averageDistance": 5.180000000000075,
+        "minDistance": 4.3,
+        "maxDistance": 5.4,
+        "averageSampledVisibility": 1,
+        "sideSwitches": 0,
+        "safetyResets": 0,
+        "safetyResetFrames": 0,
+        "sideAngleMotionDegrees": 0,
+        "maxSideAngleDegrees": 0,
+        "obstructionFrames": {}
+      }
+    ],
+    "definitions": {
+      "blocked": "The intended straight boom intersects geometry; side recovery may still have a clear view.",
+      "sampledVisibility": "Fraction of three body sample rays without geometry occlusion; not visible pixel coverage.",
+      "safetyResets": "Episodes where a moving subject required immediate radial placement after travel guard failure.",
+      "angleMotion": "Total absolute lateral-recovery angle change, excluding the shared manual orientation."
+    },
+    "limitations": [
+      "Telemetry does not establish comfort, visual quality, frame rate, audio quality or physical-device acceptance.",
+      "The report does not identify whether the input was human or scripted; synthetic verification is labeled separately.",
+      "Both views use the same movement simulation and orientation intent. Recovery offset never rotates movement input."
+    ]
+  },
+  "limits": "No browser, GPU, physical input or perceptual comfort observation."
+}
