@@ -16,7 +16,7 @@ export const DEFAULT_BINDINGS: Bindings = {
 };
 const PAD: Record<Action, number> = { jump: 0, interact: 1, attack: 2, ability: 3, form: 4, lock: 6, charge: 7, pause: 9, recenter: 11 };
 const PAD_LABEL: Record<Action, string> = { jump: 'A', interact: 'B', attack: 'X', ability: 'Y', form: 'LB', lock: 'LT', charge: 'RT', pause: 'Menu', recenter: 'R3' };
-const TOUCH_LABEL: Record<Action, string> = { jump: 'JUMP', interact: 'the action button', attack: 'POKE', ability: 'HEART', form: 'FORM', lock: 'LOCK', charge: 'REV', pause: 'II', recenter: 'CAM' };
+const TOUCH_LABEL: Record<Action, string> = { jump: 'JUMP', interact: 'the green button', attack: 'POKE', ability: 'HEART', form: 'FORM', lock: 'LOCK', charge: 'REV', pause: 'II', recenter: 'CAM' };
 
 export const prettyKey = (code: string): string =>
   code.replace(/^Key/, '').replace(/^Digit/, '').replace('ShiftLeft', 'Shift').replace('ShiftRight', 'R-Shift').replace('ControlLeft', 'Ctrl').replace('ControlRight', 'R-Ctrl')

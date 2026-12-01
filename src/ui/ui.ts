@@ -140,7 +140,10 @@ export class UI {
     const pk = pr + this.input.device;
     if (pk !== this.promptKey) {
       this.promptKey = pk; this.prompt.classList.toggle('hide', !pr);
-      if (pr) this.prompt.innerHTML = `<b>${esc(this.input.label('interact'))}</b> ${esc(pr)}`;
+      if (pr) {
+        const tl = ({ talk: 'TALK', read: 'READ', lever: 'PULL', board: 'RIDE' } as Record<string, string>)[g.prompt!.kind] ?? 'ACT';
+        this.prompt.innerHTML = `<b>${esc(this.input.device === 'touch' ? tl : this.input.label('interact'))}</b> ${esc(pr)}`;
+      }
     }
     // rail fork
     const f = g.mode === 'rail' ? g.cart.fork : null;

@@ -235,7 +235,30 @@ async function boot() {
   gfx.renderer.setAnimationLoop(frame);
 
   // Debug handle for automated checks and curious people. Not used by the game itself.
-  (window as any).__bon3dr = { game, world, cam, input, audio, gfx, ui, app, get state() { return state; } };
+  const camOpts = () => ({ sens: 1, invertY: settings.invertY, invertX: settings.invertX, auto: false, lock: input.lock, shakeScale: 0, dist: settings.camDist });
+  (window as any).__bon3dr = {
+    game, world, cam, input, audio, gfx, ui, app, get state() { return state; },
+    /** Step the simulation directly (the frame loop may be throttled in a background tab). */
+    adv(sec: number, inp: Record<string, unknown> = {}) {
+      const n = Math.max(1, Math.round(sec * 60));
+      for (let i = 0; i < n; i++) {
+        const s = { ...emptyInput(), ...inp } as any;
+        if (i > 0) { s.jump = false; s.attack = false; s.interact = false; s.ability = false; s.form = false; s.skip = false; }
+        game.step(STEP, s);
+        if (game.events.length) { for (const e of game.events) onEvent(e); game.events.length = 0; }
+      }
+      for (let i = 0; i < 40; i++) cam.update(game, 0, 0, 1 / 30, camOpts(), time, false);
+      return { mode: game.mode, pos: game.player.pos, zone: game.zone };
+    },
+    /** Put the player somewhere and aim the camera (debug/screenshot aid only). */
+    tp(x: number, y: number, z: number, camYaw?: number, pitch?: number) {
+      game.player.teleport(x, y, z);
+      if (camYaw !== undefined) cam.yaw = camYaw; if (pitch !== undefined) cam.pitch = pitch;
+      for (let i = 0; i < 30; i++) game.step(STEP, emptyInput());
+      game.events.length = 0;
+      for (let i = 0; i < 60; i++) cam.update(game, 0, 0, 1 / 30, camOpts(), time, false);
+    },
+  };
 }
 
 boot().catch(err => { console.error(err); });

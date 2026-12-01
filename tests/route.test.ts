@@ -40,7 +40,7 @@ describe('full route', () => {
     bot.go(-3.4, 8.2);
     bot.go(1.6, 8, { timeout: 6 });
     // roll along the first platform and bounce across the 2 m gap
-    bot.go(10, 8.3, { tol: 0.9, timeout: 8, jumpIf: b => b.p.pos.x > 5.45 && b.p.pos.x < 6.4 && b.p.grounded });
+    bot.go(9.3, 8.2, { tol: 0.9, timeout: 8, jumpIf: b => b.p.pos.x > 5.45 && b.p.pos.x < 6.4 && b.p.grounded });
     bot.settle();
     expect(g.bones.has('lumbar')).toBe(true);
     expect(g.skills.has('rev')).toBe(true);
@@ -48,7 +48,7 @@ describe('full route', () => {
   });
 
   it('rev roll smashes the rubble and rings the bell; east gate opens', () => {
-    bot.go(10, 4.5); bot.go(10, 1.2);
+    bot.go(8.8, 7); bot.go(10, 5.6); bot.go(10, 1.2);
     bot.go(13, 2.5, { tol: 1.2 });           // checkpoint
     expect(g.checkpointId).toBe('cp_arena');
     bot.go(4.5, -8, { timeout: 10 });
@@ -155,7 +155,7 @@ describe('full route', () => {
     bot.go(-8, -50, { tol: 1.2 });
     expect(g.checkpointId).toBe('cp_works');
     expect(g.gateAmt.gate_tower).toBe(0);
-    bot.go(-8, -54.3, { tol: 0.6 });
+    bot.go(-6.4, -52); bot.go(-8, -54.3, { tol: 0.6 });
     expect(g.prompt?.kind).toBe('lever');
     bot.press('interact');
     expect(g.flags.has('lever_tower')).toBe(true);

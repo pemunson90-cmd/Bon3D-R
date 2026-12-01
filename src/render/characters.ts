@@ -124,9 +124,12 @@ export class PlayerView {
     for (const w of this.wings) {
       const open = Math.max(this.glideK, this.flapT > 0 ? 0.9 : 0);
       const wob = this.glideK * Math.sin(time * 9 + w.side) * 0.06;
-      w.root.rotation.z = w.side * (lerp(-1.25, 0.12, open) + flap * 0.7 + wob);
-      w.root.rotation.y = w.side * lerp(0.5, 0.0, open);
-      w.fore.rotation.z = w.side * lerp(2.3, 0.1, open);
+      // folded: upper bone hangs down the back, forearm doubles back up, membrane pleats shut
+      w.root.rotation.z = lerp(-1.45, 0.12, open) + flap * 0.7 + wob;
+      w.root.rotation.y = lerp(0.25, 0.0, open);
+      w.fore.rotation.z = lerp(2.75, 0.1, open);
+      w.fore.scale.z = lerp(0.22, 1, open);
+      w.root.scale.set(w.side, 1, lerp(0.6, 1, open));
     }
 
     if (upright) {

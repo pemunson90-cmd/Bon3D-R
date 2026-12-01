@@ -222,8 +222,8 @@ export function textTexture(text: string, opts: { w?: number; h?: number; bg?: s
   return t;
 }
 
-function spriteCanvas(size: number, draw: (c: CanvasRenderingContext2D, s: number) => void): THREE.Texture {
-  const cv = document.createElement('canvas'); cv.width = cv.height = size;
+function spriteCanvas(size: number, draw: (c: CanvasRenderingContext2D, s: number) => void, height = size): THREE.Texture {
+  const cv = document.createElement('canvas'); cv.width = size; cv.height = height;
   draw(cv.getContext('2d')!, size);
   const t = new THREE.CanvasTexture(cv);
   t.colorSpace = THREE.SRGBColorSpace;
@@ -257,7 +257,7 @@ export function particleAtlas(): THREE.Texture {
     [x, y] = at(6); c.beginPath(); c.ellipse(x, y, 20, 9, 0.7, 0, 6.3); c.fill();
     // puff
     [x, y] = at(7); for (const [dx, dy, r] of [[-10, 4, 14], [8, 6, 13], [0, -8, 15], [12, -6, 10], [-12, -6, 10]]) { g = c.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, r); g.addColorStop(0, 'rgba(255,255,255,0.95)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.beginPath(); c.arc(x + dx, y + dy, r, 0, 6.3); c.fill(); }
-  });
+    }, 128);
   atlasTex.magFilter = THREE.LinearFilter;
   return atlasTex;
 }

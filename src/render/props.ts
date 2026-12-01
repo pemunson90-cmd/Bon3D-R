@@ -87,8 +87,8 @@ export function buildProp(ctx: PropCtx, p: PropDef) {
       add([at(cyl(0.55, 0.7, 0.25, 8, C.stone), 0, 0.12, 0), at(cyl(0.38, 0.45, 0.5, 8, C.stone), 0, 0.5, 0), at(cyl(0.6, 0.5, 0.14, 8, C.gold), 0, 0.8, 0)]);
       break;
     case 'crater': {
-      const parts = [at(cyl(3.2, 3.2, 0.04, 16, 0x24211f, 0x24211f), 0, 0, 0), at(cyl(1.9, 1.9, 0.05, 12, 0x141210, 0x141210), 0, 0.01, 0)];
-      for (let i = 0; i < 9; i++) { const a = i * 0.7 + 0.2; parts.push(at(box(0.09, 0.03, 2.4 + (i % 3), 0x141210), Math.sin(a) * 3.6, 0.01, Math.cos(a) * 3.6, 0, a)); }
+      const parts = [at(cyl(2.3, 2.3, 0.03, 20, 0x3b3a36, 0x3b3a36), 0, 0, 0), at(cyl(1.5, 1.5, 0.035, 16, 0x2c2a28, 0x2c2a28), 0, 0.005, 0), at(cyl(0.8, 0.8, 0.04, 12, 0x201e1d, 0x201e1d), 0, 0.01, 0)];
+      for (let i = 0; i < 9; i++) { const a = i * 0.7 + 0.2; parts.push(at(box(0.06, 0.03, 1.2 + (i % 3) * 0.5, 0x262422), Math.sin(a) * 2.5, 0.005, Math.cos(a) * 2.5, 0, a)); }
       add(parts);
       break;
     }

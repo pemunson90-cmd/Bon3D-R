@@ -128,6 +128,17 @@ class Builder {
   }
   prop(type: string, x: number, y: number, z: number, yaw = 0, s = 1, extra: Partial<PropDef> = {}) {
     this.props.push({ type, x, y, z, yaw, s, ...extra });
+    // solid props get an invisible collider so nobody walks through furniture
+    const solid: Record<string, [number, number, boolean]> = {   // radius, height, camera ignores it
+      tree: [0.34, 3.4, true], lamp: [0.14, 3.2, true], torch: [0.16, 2.6, true], tombstone: [0.4, 1.0, true], pumpkin: [0.36, 0.7, true],
+      bench: [0.75, 0.9, true], lovebench: [0.8, 1.0, true], dummy: [0.38, 2.3, true], chimney: [0.95, 9, false], spyglass: [0.2, 1.5, true],
+      pedestal: [0.6, 0.85, true], sign: [0.12, 1.5, true],
+    };
+    const d = solid[type];
+    if (d) {
+      const c = makeCyl(this.id('p'), x, y + d[1] * s / 2, z, d[0] * s, d[1] * s / 2, 'stone');
+      c.hidden = true; c.noCam = d[2]; this.cols.push(c);
+    }
   }
 }
 
@@ -551,7 +562,7 @@ export function buildLevel(): Level {
   enemies.push({ id: 'biter_3', kind: 'biter', home: v3(-73, 8, 0.6), roam: 2.2, needFlag: 'latch_gate' });
   enemies.push({ id: 'biter_4', kind: 'biter', home: v3(-76, 8, -0.6), roam: 2.2, needFlag: 'latch_gate' });
   enemies.push({ id: 'biter_5', kind: 'biter', home: v3(-74.5, 8, 1.6), roam: 2.2, needFlag: 'latch_gate' });
-  checkpoint('cp_threshold', -71.4, 8, 1.4, Math.PI / 2, 'World\'s Edge');
+  checkpoint('cp_threshold', -71.4, 8, 1.4, -Math.PI / 2, 'World\'s Edge');
   sign('sign_world', -71.6, 8, -1.6, Math.PI / 2, 'Heart lock',
     ['"WORLD GATE. Weight on the button opens it. The weight is in the cage. The cage is not for you."',
       '"If only something could tug at it from a distance. — L."']);
@@ -574,6 +585,12 @@ export function buildLevel(): Level {
     B.prop('farrock', x, y, z, x, s);
 
   checkpoint('cp_spawn', 0, 0, 13, Math.PI, 'The Big Finish');
+  for (const n of npcs) { const c = makeCyl('npc_' + n.id, n.pos.x, n.pos.y + 0.9, n.pos.z, 0.46, 0.9, 'stone'); c.hidden = true; c.noCam = true; B.cols.push(c); }
+  for (const cp of checkpoints) {
+    if (cp.id === 'cp_spawn') continue;
+    const c = makeCyl('post_' + cp.id, cp.pos.x + Math.cos(cp.yaw) * 1.25, cp.pos.y + 1.0, cp.pos.z - Math.sin(cp.yaw) * 1.25, 0.2, 1.0, 'stone');
+    c.hidden = true; c.noCam = true; B.cols.push(c);
+  }
   for (const c of collectibles) if (!c.zone) c.zone = zoneAt(c.pos, 'works');
   return {
     colliders: B.cols, props: B.props, collectibles, crates, plates, gates, gongs, levers, blocks, pads, updrafts,
