@@ -1,0 +1,12 @@
+{
+  "identity": "v0.2B preview 4 | 2026-12-01",
+  "base": "64a5dd08041abc1e2f5d59aafd2c9f60b3b2ae20",
+  "artifact": "build/Bon3D-R.html",
+  "bytes": 1221890,
+  "sha256": "A0219708C98D2FB234842FFCCD18EDB5E6EE386619B3DEF889DA1C36ACF852B3",
+  "checks": "55-module build, typecheck, 5 terrain, 4 garden, 1 turnout and 8 campaign checks passed",
+  "tapeSha256": "264E11B359EEE8CF549275499A0E35E7FACB40BBC6CFCADC9B60072A934EE734",
+  "browserVerified": false,
+  "ownerAccepted": false,
+  "deployed": false
+}

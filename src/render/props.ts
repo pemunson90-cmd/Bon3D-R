@@ -6,6 +6,7 @@ import { textTexture } from './textures';
 import { PropDef } from '../sim/level';
 import { architectureBoxes } from './architecture';
 import { interiorFurnishing } from './interior-furnishings';
+import { gardenProp } from './garden-props';
 
 export const C = {
   bone: 0xe9e2c8, wood: 0x6b4a2a, dwood: 0x3d2a18, iron: 0x3a3d46, stone: 0x8a8c82, dstone: 0x55574f,
@@ -58,6 +59,8 @@ export function buildProp(ctx: PropCtx, p: PropDef) {
   const add = (parts: THREE.BufferGeometry[], mat = 'vc') => b.add(mat, merge(parts), p.x, p.y, p.z, p.yaw, p.s);
   const furnishing = interiorFurnishing(p.type);
   if (furnishing) { add(furnishing); return; }
+  const garden = gardenProp(p.type);
+  if (garden) { add(garden); return; }
   const architecture = () => architectureBoxes(p.type).map(part =>
     at(box(part.w, part.h, part.d, part.color, part.shade), part.x, part.y, part.z, part.pitch, part.yaw));
   const fwd = (d: number, side = 0) => [p.x + Math.sin(p.yaw) * d + Math.cos(p.yaw) * side, p.z + Math.cos(p.yaw) * d - Math.sin(p.yaw) * side];

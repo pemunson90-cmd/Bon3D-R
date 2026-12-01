@@ -1,0 +1,48 @@
+[
+  {
+    "node": "junction",
+    "baselineEndpointGap": 0.3783093273115318,
+    "portSeamError": 0,
+    "unsupportedWheelSamples": 2,
+    "maxWheelHeightDifference": 0.12773934623695699,
+    "topTriangles": 6,
+    "uniqueTopTriangles": 6,
+    "portDistances": [
+      {
+        "seg": "seg_a",
+        "trim": 2.5
+      },
+      {
+        "seg": "seg_direct",
+        "trim": 2.5
+      },
+      {
+        "seg": "seg_scenic",
+        "trim": 2.5
+      }
+    ]
+  },
+  {
+    "node": "merge",
+    "baselineEndpointGap": 0.13534254120560094,
+    "portSeamError": 0,
+    "unsupportedWheelSamples": 22,
+    "maxWheelHeightDifference": 0.8508916495644185,
+    "topTriangles": 5,
+    "uniqueTopTriangles": 5,
+    "portDistances": [
+      {
+        "seg": "seg_direct",
+        "trim": 6
+      },
+      {
+        "seg": "seg_scenic",
+        "trim": 6
+      },
+      {
+        "seg": "seg_b",
+        "trim": 6
+      }
+    ]
+  }
+]

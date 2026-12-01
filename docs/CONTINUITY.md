@@ -64,3 +64,13 @@ remains unobserved. No additional predecessor history is asserted.
 Rail placement, controls accessibility and audio mixing introduce no new lore. C1-C22, resident
 dialogue, collectible totals and saved favor identities are preserved. No predecessor history is
 inferred from these technical improvements.
+
+## Authored local facts in preview 4
+
+| ID | Current local fact | Where |
+|---|---|---|
+| C23 | Bell Gardens stretches east of the copper bell; its long ridge and shorter meadow path return to Quiet Corner. A wind harp marks the lookout. | Connected terrain, signs and art |
+| C24 | A mechanical Bell Tender holds a route card asking visitors to walk on the lonely grass and explaining the two-shape garden round. | Readable card beside the keeper prop; no voiced NPC conversation |
+| C25 | A completed garden round counts as a local favor and opens a return draft from the wind harp to Dead End. | Activity reward, saved flag and return marker |
+
+No new predecessor history, world-atlas claim or mandatory campaign beat is asserted.

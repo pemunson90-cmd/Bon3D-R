@@ -1,0 +1,4 @@
+
+> bon3d-r@0.2.0-preview.4 typecheck
+> tsc --noEmit
+

@@ -11,6 +11,7 @@ import { buildProp, textBoard, PropCtx, Glow, Spinner, Emitter, C } from './prop
 import { buildSkirts, dressWorld, scatterFoliage, hangVines, moodLights } from './scenery';
 import { Effects, Glows, Shadows } from './effects';
 import { ActivityView } from './activities';
+import { buildTurnouts, railSpan, RAIL_WIDTH } from './rail-turnouts';
 import { PlayerView, FrancisView, BatView, LilithView, EnemyView, Mats, Speech, npcModel, cartModel, villainModel, vulnerableStars, bossTop } from './characters';
 import { RAIL_HALF_GAUGE, RAIL_HEIGHT, cartRiderLocal, cartPoint, cartPose } from '../sim/cart';
 import { Game, SimEvent } from '../sim/game';
@@ -363,10 +364,11 @@ export class WorldView {
   private buildRail(b: Batcher, game: Game, ctx: PropCtx) {
     const rail = game.level.rail, p0 = { x: 0, y: 0, z: 0 }, p1 = { x: 0, y: 0, z: 0 };
     const t0 = v3(), t1 = v3();
+    const turnouts = buildTurnouts(rail);
+    for (const turnout of turnouts) b.add('vc', turnout.geometry, turnout.centre.x, turnout.centre.y, turnout.centre.z, 0, 1);
     for (const seg of Object.values(rail.segs)) {
       // The cart's axle spacing extends beyond a station's stopping point.
-      const start = rail.nodes[seg.from].station ? -0.85 : 0;
-      const end = seg.length + (rail.nodes[seg.to].station ? 0.85 : 0);
+      const [start, end] = railSpan(rail, turnouts, seg.id);
       const sample = (s: number, p: typeof p0, t: typeof t0) => {
         const at = Math.min(seg.length, Math.max(0, s));
         railPos(seg, at, p, t);
@@ -382,7 +384,7 @@ export class WorldView {
         // faces on the same plane along straight runs, and left seams on sharper bends.
         const a = Math.hypot(t0.x, t0.z) || 1, d = Math.hypot(t1.x, t1.z) || 1;
         const rails = [-RAIL_HALF_GAUGE, RAIL_HALF_GAUGE].map(side => {
-          const piece = box(0.09, RAIL_HEIGHT, 1, 0xa8aebc, 0x565a68);
+          const piece = box(RAIL_WIDTH, RAIL_HEIGHT, 1, 0xa8aebc, 0x565a68);
           const pos = piece.getAttribute('position');
           for (let i = 0; i < pos.count; i++) {
             const end = pos.getZ(i) > 0;

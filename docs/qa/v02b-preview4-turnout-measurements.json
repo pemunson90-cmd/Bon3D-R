@@ -1,0 +1,306 @@
+[
+  {
+    "node": "junction",
+    "baselineEndpointGap": 0.3783093273115318,
+    "maxPortSurfaceDifference": 1.7187445548002242e-8,
+    "unsupportedWheelSamples": 0,
+    "maxWheelHeightDifference": 0.05162437850542162,
+    "missingAt": [],
+    "heightAt": [
+      {
+        "seg": "seg_a",
+        "n": 0,
+        "side": -0.48,
+        "error": 0.007927367227911264
+      },
+      {
+        "seg": "seg_a",
+        "n": 0,
+        "side": 0.48,
+        "error": 0.01182111587199991
+      },
+      {
+        "seg": "seg_a",
+        "n": 5,
+        "side": -0.48,
+        "error": 0.012777301321280243
+      },
+      {
+        "seg": "seg_a",
+        "n": 6,
+        "side": -0.48,
+        "error": 0.01374541958384562
+      },
+      {
+        "seg": "seg_a",
+        "n": 7,
+        "side": -0.48,
+        "error": 0.014713537846410107
+      },
+      {
+        "seg": "seg_a",
+        "n": 8,
+        "side": -0.48,
+        "error": 0.01568165584032727
+      },
+      {
+        "seg": "seg_a",
+        "n": 9,
+        "side": -0.48,
+        "error": 0.015923662590487775
+      },
+      {
+        "seg": "seg_direct",
+        "n": 0,
+        "side": 0.48,
+        "error": 0.018592993234663735
+      },
+      {
+        "seg": "seg_direct",
+        "n": 1,
+        "side": 0.48,
+        "error": 0.019466962126397147
+      },
+      {
+        "seg": "seg_scenic",
+        "n": 0,
+        "side": -0.48,
+        "error": 0.03986522034949175
+      },
+      {
+        "seg": "seg_scenic",
+        "n": 0,
+        "side": 0.48,
+        "error": 0.05162437850542162
+      }
+    ],
+    "topTriangles": 779,
+    "uniqueTopTriangles": 779,
+    "portDistances": [
+      {
+        "seg": "seg_a",
+        "trim": 0.45000000000000284
+      },
+      {
+        "seg": "seg_direct",
+        "trim": 0.45
+      },
+      {
+        "seg": "seg_scenic",
+        "trim": 0.45
+      }
+    ]
+  },
+  {
+    "node": "merge",
+    "baselineEndpointGap": 0.13534254120560094,
+    "maxPortSurfaceDifference": 2.6656005909678365e-8,
+    "unsupportedWheelSamples": 0,
+    "maxWheelHeightDifference": 0.026913105292682926,
+    "missingAt": [],
+    "heightAt": [
+      {
+        "seg": "seg_direct",
+        "n": 0,
+        "side": -0.48,
+        "error": 0.00008729799342838129
+      },
+      {
+        "seg": "seg_direct",
+        "n": 1,
+        "side": -0.48,
+        "error": 0.0013844603023707713
+      },
+      {
+        "seg": "seg_direct",
+        "n": 2,
+        "side": -0.48,
+        "error": 0.0026755761610908757
+      },
+      {
+        "seg": "seg_direct",
+        "n": 3,
+        "side": -0.48,
+        "error": 0.00396669201981098
+      },
+      {
+        "seg": "seg_direct",
+        "n": 4,
+        "side": -0.48,
+        "error": 0.005247548554109971
+      },
+      {
+        "seg": "seg_direct",
+        "n": 5,
+        "side": -0.48,
+        "error": 0.006526698766411487
+      },
+      {
+        "seg": "seg_direct",
+        "n": 6,
+        "side": -0.48,
+        "error": 0.007805849059412895
+      },
+      {
+        "seg": "seg_direct",
+        "n": 7,
+        "side": -0.48,
+        "error": 0.009084999352414302
+      },
+      {
+        "seg": "seg_direct",
+        "n": 8,
+        "side": -0.48,
+        "error": 0.010364214539239358
+      },
+      {
+        "seg": "seg_direct",
+        "n": 9,
+        "side": -0.48,
+        "error": 0.011857315387941159
+      },
+      {
+        "seg": "seg_direct",
+        "n": 10,
+        "side": -0.48,
+        "error": 0.012850302684967618
+      },
+      {
+        "seg": "seg_direct",
+        "n": 11,
+        "side": -0.48,
+        "error": 0.013843290034348643
+      },
+      {
+        "seg": "seg_direct",
+        "n": 12,
+        "side": -0.48,
+        "error": 0.014836306892617446
+      },
+      {
+        "seg": "seg_direct",
+        "n": 13,
+        "side": -0.48,
+        "error": 0.015942113947343517
+      },
+      {
+        "seg": "seg_direct",
+        "n": 14,
+        "side": -0.48,
+        "error": 0.017050990092663698
+      },
+      {
+        "seg": "seg_direct",
+        "n": 15,
+        "side": -0.48,
+        "error": 0.01815986623798388
+      },
+      {
+        "seg": "seg_direct",
+        "n": 16,
+        "side": -0.48,
+        "error": 0.019263655665664958
+      },
+      {
+        "seg": "seg_direct",
+        "n": 17,
+        "side": -0.48,
+        "error": 0.019406764870373794
+      },
+      {
+        "seg": "seg_scenic",
+        "n": 6,
+        "side": 0.48,
+        "error": 0.019436157079403882
+      },
+      {
+        "seg": "seg_scenic",
+        "n": 7,
+        "side": 0.48,
+        "error": 0.020090594875120826
+      },
+      {
+        "seg": "seg_scenic",
+        "n": 8,
+        "side": 0.48,
+        "error": 0.02073551916019184
+      },
+      {
+        "seg": "seg_scenic",
+        "n": 9,
+        "side": 0.48,
+        "error": 0.021994998596157556
+      },
+      {
+        "seg": "seg_scenic",
+        "n": 10,
+        "side": 0.48,
+        "error": 0.023164510794642934
+      },
+      {
+        "seg": "seg_scenic",
+        "n": 11,
+        "side": 0.48,
+        "error": 0.02365270318841567
+      },
+      {
+        "seg": "seg_scenic",
+        "n": 12,
+        "side": 0.48,
+        "error": 0.024088963089224646
+      },
+      {
+        "seg": "seg_scenic",
+        "n": 13,
+        "side": 0.48,
+        "error": 0.02463593280937587
+      },
+      {
+        "seg": "seg_scenic",
+        "n": 14,
+        "side": 0.48,
+        "error": 0.02554833473799384
+      },
+      {
+        "seg": "seg_scenic",
+        "n": 15,
+        "side": 0.48,
+        "error": 0.025893306026476492
+      },
+      {
+        "seg": "seg_scenic",
+        "n": 16,
+        "side": 0.48,
+        "error": 0.026206095924214023
+      },
+      {
+        "seg": "seg_scenic",
+        "n": 17,
+        "side": 0.48,
+        "error": 0.026518889898614117
+      },
+      {
+        "seg": "seg_scenic",
+        "n": 18,
+        "side": 0.48,
+        "error": 0.026913105292682926
+      }
+    ],
+    "topTriangles": 665,
+    "uniqueTopTriangles": 665,
+    "portDistances": [
+      {
+        "seg": "seg_direct",
+        "trim": 0.45000000000000284
+      },
+      {
+        "seg": "seg_scenic",
+        "trim": 0.45000000000000284
+      },
+      {
+        "seg": "seg_b",
+        "trim": 0.45
+      }
+    ]
+  }
+]

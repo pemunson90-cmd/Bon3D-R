@@ -1,6 +1,85 @@
 # Bon3D/R: QA report
 
-## Current local preview 3, 2026-12-01
+## Current local preview 4, 2026-12-01
+
+| Item | Evidence |
+|---|---|
+| Base | Verified local HEAD `64a5dd08041abc1e2f5d59aafd2c9f60b3b2ae20`, published Preview 3 supplied by Dot; same `codex/bon3d-expanded-world-20261201` branch |
+| Baseline preserved first | `build/Bon3D-R-v0.2B-preview3-before-bell-gardens.html`, SHA256 `4BD2432EF74D5B4438DAAFDE3133379B4A9BAC3DC6F13435B11F38E6F2EDBB11`; [receipt](build/checkpoints/SHA256SUMS-preview4-baseline.txt) |
+| Delivery identity | `v0.2B preview 4`, package `0.2.0-preview.4`; `build/Bon3D-R.html`, 1,221,890 bytes; SHA256 `A0219708C98D2FB234842FFCCD18EDB5E6EE386619B3DEF889DA1C36ACF852B3` |
+| Build before polish | 54-module expansion build; [receipt](docs/qa/v02b-preview4-expansion-build-output.txt). Preserved early HTML is a pre-fix development milestone, not the delivery build. |
+| Final build and typecheck | Passed: [55-module production/single build](docs/qa/v02b-preview4-delivery-build-output.txt), [typecheck](docs/qa/v02b-preview4-final-typecheck-output.txt) |
+| New paths, activity and turnout | 5 current checks passed; [accepted output](docs/qa/v02b-preview4-additions-output.txt) |
+| Existing terrain contract | 5 passed in the [initial expansion run](docs/qa/v02b-preview4-expansion-first-output.txt). That receipt also includes two subsequent corrected failures in new tests. Terrain source was unchanged afterward; no redundant rerun. |
+| Current main route | All 8 completionist campaign checks passed; [output](docs/qa/v02b-preview4-campaign-output.txt). Fresh `tapes/hundred.json` recorded, hash `264E11B359EEE8CF549275499A0E35E7FACB40BBC6CFCADC9B60072A934EE734`, byte-identical to Preview 3's campaign tape. |
+| Private entry | Vite started at `http://127.0.0.1:5178/`; packed entry `/build/Bon3D-R.html`. Startup observed, browser entry not accessed. |
+| Recovery/publication | Final ZIP and checksums under `build/checkpoints/`; exact named staging paths and guarded candidate-only commands in `docs/DOT_GIT_HANDOFF.md`. No Git writes or public deployment by this session. |
+
+### Actual expansion and scoped Coherence Pass
+
+- The Common footprint grows from 1,502.5 to 3,770.5 square metres, a 150.9% increase. The added
+  ridge route is 112.68 m in plan view, the meadow alternative 44.29 m, and the crosswalk 22.01 m.
+  These are authored geometry/waypoint measurements, not play time or perceived size. See
+  [world measurements](docs/qa/v02b-preview4-world-measurements.json).
+- Both paths link the existing copper-bell ridge and Quiet Corner. Current simulation checks walk
+  them from a town save in both torso and standing form, with no damage/death. Terrain rendering and
+  collision still share one mesh, and the existing town seams, camera slope diagnostic and station
+  gate boundary remain covered. The former eastern cliff assertions now use the expanded cliff.
+- Bell Tender's Round requires recovered Legs, then alternates torso and standing stages. The
+  route card explains the pruning arch, wind harp, seed beds, reward and free walking return.
+  Tests read it, reject an early start, complete the round with ordinary inputs, reload the earned
+  flag and use the unlocked return draft to Dead End. Completion uses existing health/favor/save
+  events and the three-favor badge threshold. Markers show shape mismatch; HUD instructions now
+  name the required shape even for grounded stages. Control bindings are unchanged.
+- `cp_bell_gardens` is the only added checkpoint. Its post and new solid garden props use matching
+  collision envelopes. A respawn fixture and camera probes at the keeper/lookout passed. Bell
+  flowers, the mechanical keeper and wind harp instantiate as real procedural meshes without a
+  renderer. Initial flower construction failed because cone arguments were reversed; this was
+  fixed and exercised before the final build. The other initial failure was an incorrect test
+  prompt name (`travel` versus existing `door`), not a failed return mechanism.
+- The keeper is a local mechanical prop with a readable route card. No NPC conversation engine,
+  authored-dialogue lane, experimental atlas, independent transit graph or external asset was added.
+  Existing world activities, interiors, lore, saves and public campaign remain in place.
+
+### Turnout evidence and limits
+
+The previous independently oriented rail endpoints differ by 0.3783 m at the fork and 0.1353 m at
+merge. Compact 0.45 m swept steel connectors join those roots. Their clipped plan-view union creates
+one top surface instead of overlapping branch faces inside the connector. A large flat/fan deck was
+rejected after probes showed missing support and up to 0.85 m grade mismatch; a broad swept deck
+also mixed the lower express grade with the scenic grade. The final compact surfaces preserve the
+existing rail graph, route grades, speeds, pickups, controls and save identities.
+
+The accepted [mesh measurements](docs/qa/v02b-preview4-turnout-measurements.json) use actual Three
+geometry, vertical wheel-path probes and closest-surface checks, without GPU rendering:
+
+| Junction | Unsupported wheel samples | Maximum wheel-height difference | Maximum port-to-surface difference | Unique top triangles |
+|---|---:|---:|---:|---:|
+| Fork | 0 | 0.05163 m | 0.000000018 m | 779 |
+| Merge | 0 | 0.02692 m | 0.000000027 m | 665 |
+
+Float32 boundary probes allow 0.000005 m horizontal tolerance. No duplicate top triangles were found.
+This addresses the root join; it does not establish perceived smoothness, broader rail crossings,
+rendered z-fighting or hardware frame time. Earlier diagnostic receipts, including files with
+`first`, `swept`, `diagnostic` and `final` in their historical names, contain prototype failures.
+The accepted result is `v02b-preview4-additions-output.txt`; no failure is hidden or counted as a pass.
+
+There are **18 distinct passing current checks**: 5 terrain, 4 gardens, 1 turnout and 8 campaign.
+The four gardens checks were rerun after adding matching prop/post solids; the turnout diagnostic
+was iterated only while geometry failures remained. Unchanged audio/input/interior/full-suite checks
+were not repeated. The fresh main-route tape's identical checksum is additional progression evidence. A subsequent text-only correction removed a misleading color word from the route card to match the actual start marker. The delivery build was regenerated; gameplay code was unchanged.
+
+Created/integrated: expanded terrain, paths, round, local encounter/art and turnout root connectors.
+Built/available: private normal-entry single file and local server. Observed: ordinary-input simulation
+paths/campaign, procedural meshes and camera/turnout geometry probes. Not observed: Pat's browser
+entry, current WebGPU/WebGL2 play/replay, physical Fold7/Xbox, assistive technology, sound, latency,
+FPS or feel. Owner acceptance remains pending. Public game unchanged.
+
+Browser origin approval remains denied. No browser retry, alternate surface, CDP or origin probe
+was used to bypass it. No other checkout, global hook, service, recorder, security setting or secret
+was accessed or changed; Git worktree metadata only was listed. Dot owns candidate publication after
+terminal completion. See [active checkpoint](docs/HANDOFF.md) and [Dot guide](docs/DOT_GIT_HANDOFF.md).
+## Historical preview 3 evidence, 2026-12-01
 
 | Item | Evidence |
 |---|---|

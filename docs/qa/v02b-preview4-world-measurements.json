@@ -1,0 +1,12 @@
+{
+  "baseline": "64a5dd0",
+  "priorCommonFootprintSquareMetres": 1502.5,
+  "currentCommonFootprintSquareMetres": 3770.5,
+  "increasePercent": 150.9,
+  "authoredRouteHorizontalMetres": {
+    "ridge": 112.68,
+    "meadow": 44.29,
+    "crosswalk": 22.01
+  },
+  "evidence": "Authored outline and waypoints; not measured play time or rendered acceptance"
+}

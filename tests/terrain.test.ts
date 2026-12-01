@@ -52,10 +52,10 @@ it('shares exact heights and ground normals at both town seams and keeps the cli
     expect(contact.ny).toBeGreaterThan(TUNE.walkNy);
     expect(sphereVs(ground, x, y + 3, z, 0.5, contact)).toBe(false);
   }
-  expect(terrainHeight(terrain, 110, 27)).toBeNull();
-  expect(sphereVs(ground, 103.1, -3, 29, 0.5, contact)).toBe(true);
+  expect(terrainHeight(terrain, 155, 45)).toBeNull();
+  expect(sphereVs(ground, 147.1, -3, 45, 0.5, contact)).toBe(true);
   expect(contact.nx).toBeGreaterThan(0.5);
-  expect(sphereVs(ground, 103.8, -3, 29, 0.5, contact)).toBe(false);
+  expect(sphereVs(ground, 147.8, -3, 45, 0.5, contact)).toBe(false);
   expect(sphereVs(ground, 80, -9.2, 27, 0.5, contact)).toBe(true);
   expect(contact.ny).toBeLessThan(-0.9);
 });

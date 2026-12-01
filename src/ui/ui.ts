@@ -147,7 +147,9 @@ export class UI {
     this.activityHud.classList.toggle('hide', !trial || g.mode !== 'play');
     if (run && trial) {
       const next = trial.stages[run.stage];
-      const how = next?.grounded ? 'LAND inside the ring' : next?.gliding ? 'GLIDE through the ring' : next?.form === 'torso' ? 'ROLL through the ring' : next?.form === 'upright' ? 'STAND and reach the ring' : 'Reach the next ring';
+      const how = next?.gliding ? 'GLIDE through the ring' : next?.form === 'torso' ? 'ROLL through the ring'
+        : next?.form === 'upright' ? (next.grounded ? 'STAND on the ground inside the ring' : 'STAND and reach the ring')
+          : next?.grounded ? 'LAND inside the ring' : 'Reach the next ring';
       this.activityHud.textContent = `${trial.name} | ${run.stage - 1}/${trial.stages.length - 1} | ${how}${trial.seconds ? ` | ${Math.max(0, Math.ceil(trial.seconds - run.elapsed))}s` : ''}`;
     }
     // ribs

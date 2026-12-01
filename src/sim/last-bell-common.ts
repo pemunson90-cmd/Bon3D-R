@@ -3,6 +3,7 @@ import type { Level } from './level';
 import { makeBox, makeCyl, makeTerrain } from './colliders';
 import { createTerrain, terrainFace, terrainHeight } from './terrain';
 import { smooth, v3, type V3 } from './math';
+import { appendBellGardens, BELL_GARDEN_ROUTES } from './bell-gardens';
 
 export const LAST_BELL_ROUTES: Record<string, [number, number][]> = {
   bowl: [[58, 9], [64, 10], [69, 15], [72, 22], [77, 29], [73, 34], [65, 29], [60, 21], [57, 16], [57, 9], [58, 9]],
@@ -12,11 +13,12 @@ export const LAST_BELL_ROUTES: Record<string, [number, number][]> = {
 
 function authoredHeight(x: number, z: number): number {
   const hill = (cx: number, cz: number, rx: number, rz: number, h: number) => h * Math.exp(-(((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2));
-  return smooth((x - 62) / 9) * (0.55 + hill(90, 23, 7.8, 13, 5.7) + hill(80, 38, 9, 6, 2.4) - hill(73, 24, 7, 8, 1.65));
+  const gardens = smooth((x - 96) / 12) * (hill(134, 46, 16, 18, 6.9) + hill(116, 64, 19, 9, 2.7) - hill(112, 43, 9, 11, 0.8));
+  return smooth((x - 62) / 9) * (0.55 + hill(90, 23, 7.8, 13, 5.7) + hill(80, 38, 9, 6, 2.4) - hill(73, 24, 7, 8, 1.65)) + gardens;
 }
 function pathDistance(x: number, z: number): number {
   let best = Infinity;
-  for (const route of Object.values(LAST_BELL_ROUTES)) for (let i = 1; i < route.length; i++) {
+  for (const route of [...Object.values(LAST_BELL_ROUTES), ...Object.values(BELL_GARDEN_ROUTES)]) for (let i = 1; i < route.length; i++) {
     const [ax, az] = route[i - 1], [bx, bz] = route[i];
     const dx = bx - ax, dz = bz - az;
     const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
@@ -29,8 +31,9 @@ export function appendLastBellCommon(level: Level): void {
   const terrain = createTerrain(-9);
   // A radial mesh follows a hand-shaped outline, including the two flush town connections.
   // The western edge never enters the yard or gives access to the locked station.
-  const outline: [number, number][] = [[60, 7], [67, 8], [74, 5], [84, 6], [94, 10], [101, 19],
-    [103, 29], [99, 39], [90, 46], [78, 47], [68, 43], [61, 35], [58, 26], [55, 20], [55, 15], [60, 15]];
+  const outline: [number, number][] = [[60, 7], [67, 8], [74, 5], [84, 6], [94, 10], [106, 15],
+    [124, 20], [140, 31], [147, 45], [143, 58], [132, 68], [115, 72], [99, 65], [88, 53],
+    [78, 47], [68, 43], [61, 35], [58, 26], [55, 20], [55, 15], [60, 15]];
   const edge: [number, number][] = [];
   for (let i = 0; i < outline.length; i++) {
     const a = outline[i], b = outline[(i + 1) % outline.length];
@@ -42,8 +45,9 @@ export function appendLastBellCommon(level: Level): void {
     const x = (a.x + b.x + c.x) / 3, z = (a.z + b.z + c.z) / 3;
     terrainFace(terrain, a, b, c, pathDistance(x, z) < 1.65 ? 'dirt' : 'arena');
   };
-  for (let r = 1; r <= 17; r++) rings.push(edge.map(([ex, ez]) => {
-    const x = 80 + (ex - 80) * r / 17, z = 27 + (ez - 27) * r / 17;
+  const ringCount = 34;
+  for (let r = 1; r <= ringCount; r++) rings.push(edge.map(([ex, ez]) => {
+    const x = 80 + (ex - 80) * r / ringCount, z = 27 + (ez - 27) * r / ringCount;
     return v3(x, authoredHeight(x, z), z);
   }));
   for (let i = 0; i < edge.length; i++) {
@@ -53,7 +57,7 @@ export function appendLastBellCommon(level: Level): void {
       const a = rings[r - 1][i], b = rings[r - 1][j], c = rings[r][j], d = rings[r][i];
       face(a, b, c); face(a, c, d);
     }
-    const a = rings[16][i], b = rings[16][j], lowA = v3(a.x, -9, a.z), lowB = v3(b.x, -9, b.z);
+    const a = rings[ringCount - 1][i], b = rings[ringCount - 1][j], lowA = v3(a.x, -9, a.z), lowB = v3(b.x, -9, b.z);
     terrainFace(terrain, a, b, lowB, 'rock'); terrainFace(terrain, a, lowB, lowA, 'rock');
     terrainFace(terrain, v3(80, -9, 27), lowA, lowB, 'rock');
   }
@@ -92,7 +96,7 @@ export function appendLastBellCommon(level: Level): void {
     'The bell marks the high road. The Finale Spire marks the way home.']);
   sign('ridge', 87, 17, 'THE HIGH ROAD', [
     'Follow the ridge around the bell, then down past the southern knoll. No wing required.',
-    'The spyglass points back across Dead End to the Finale Spire.']);
+    'East beyond the bell: Bell Gardens. The long ridge and short meadow path both return to Quiet Corner.']);
   sign('nook', 77, 41.7, 'QUIET CORNER', [
     'Someone put a bench behind the hill. For once, there is no admission charge.',
     'West takes you back to town. East rejoins the bell loop.']);
@@ -109,4 +113,5 @@ export function appendLastBellCommon(level: Level): void {
   prop('bench', 77.3, 42.8, Math.PI);
   for (const [x, z, s] of [[66, 18, 0.9], [66, 32, 1.1], [71, 40, 0.8], [83, 43, 1.2], [98, 30, 1.0], [96, 16, 1.1], [78, 8, 0.8]]) prop('tree', x, z, x, s);
   for (const [x, z] of [[64, 12.5], [74, 15], [83, 12], [95.8, 26], [87, 38], [66, 27]]) prop('lamp', x, z);
+  appendBellGardens(level, terrain);
 }

@@ -73,7 +73,7 @@ export const ZONE_NAMES: Record<string, string> = {
 
 export function zoneAt(p: V3, prev: string): string {
   if (p.x > 320 && p.z > 310) return p.x < 380 ? 'pub' : 'attic';
-  if (p.x > 55 && p.x < 104 && p.z > 5 && p.z < 48 && p.y < 12) return 'town';
+  if (p.x > 55 && p.x < 150 && p.z > 5 && p.z < 74 && p.y < 12) return 'town';
   if (p.x > -2 && p.x < 34 && p.z > 17 && p.z < 48 && p.y < 12) return 'commons';
   const d = (c: V3) => Math.hypot(p.x - c.x, p.z - c.z);
   if (p.x < -68.5 && p.y > 4) return 'threshold';

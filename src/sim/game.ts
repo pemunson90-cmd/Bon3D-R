@@ -1010,7 +1010,8 @@ export class Game implements BossHost {
 
   private startActivity(def: ActivityDef) {
     if (def.needCapability && !this.player.caps.has(def.needCapability)) {
-      this.hint(def.needCapability === 'glide' ? 'That high route is waiting for the Bone Wing.' : 'Try again after remembering the right move.');
+      this.hint(def.needCapability === 'glide' ? 'That high route is waiting for the Bone Wing.'
+        : def.needCapability === 'stand' ? 'Come back after Francis returns your legs. This round uses both shapes.' : 'Try again after remembering the right move.');
       this.sfx('deny'); return;
     }
     this.activity = { id: def.id, stage: 1, elapsed: 0 };

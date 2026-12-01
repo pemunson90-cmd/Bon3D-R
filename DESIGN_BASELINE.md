@@ -1,6 +1,6 @@
 # Bon3D/R: design baseline of the built slice
 
-Current implementation: **v0.2B preview 3**, 2026-12-01, governed by the amendment in
+Current implementation: **v0.2B preview 4**, 2026-12-01, governed by the amendment in
 [`docs/Bon3D-R_PDD_v0.4.md`](docs/Bon3D-R_PDD_v0.4.md) and its preserved v0.3 baseline. This describes what the slice
 actually contains. Labels follow the PDD: **P** = Pat's binding decisions, **D** = defaults taken
 during the build (all logged in [`DECISIONS.md`](DECISIONS.md) and reversible).
@@ -14,10 +14,11 @@ free exploration. Platform: HTML + three.js 0.187.0 with a WebGPU backend, WebGL
 All content generated in code (P13).
 
 The preview integrates v0.2A refinements and a bounded v0.2B expansion. Preview 1 was committed by
-Dot at `07f9a86` and preview 2 at `f3363cf`. Preview 3 narrowly ports the completed rail, controls
-accessibility and audio candidates onto that baseline. It has 45 passing affected checks and one
-eight-step completionist campaign path; prior evidence is reused for unchanged areas. Browser and
-owner acceptance remain pending. The public deployment was not changed. Evidence is in `QA_REPORT.md`.
+Dot at `07f9a86`, preview 2 at `f3363cf` and preview 3 at `64a5dd0`. Preview 4 grows an existing route
+under Pat's direct expansion instruction, then addresses rail turnout roots. There are 18 passing
+current checks across terrain, additions and one completionist campaign path. Prior evidence is
+reused for unchanged areas. Browser and owner acceptance remain pending. The public deployment was
+not changed. Evidence is in `QA_REPORT.md`.
 
 Preview 3 keeps the existing cart model and travel rules, sharing one transform for simulation and
 rendering, adding parked tub/wheel collision, and grounding arrivals at both stations. Controls help
@@ -27,6 +28,19 @@ Music keeps its existing compositions and cue priority, with separate scene, duc
 echo through the music mute, continuous crossfades and audio-clock handling of rail clacks/suspension.
 These are functional integration results, not a claim of observed rendering or listening quality.
 
+Preview 4 expands the Common footprint from 1,502.5 to 3,770.5 square metres. Bell Gardens connects
+the existing copper-bell ridge and Quiet Corner with a 112.68 m scenic ridge route and a 44.29 m
+meadow alternative, plus a crosswalk. Both body forms can traverse the paths without a Wing. The
+Bell Tender's Round uses recovered Legs to alternate rolling and standing; completion restores
+health, earns a fifth available local favor and opens a return draft to Dead End. The old three-favor
+guest badge threshold stays unchanged. A new checkpoint, wind harp, bell flowers and mechanical
+keeper route card make this a place to use, not an atlas or separate transit prototype.
+
+At the existing rail fork and merge, compact 0.45 m swept steel throats connect the independently
+oriented rail ends. Their graded surfaces preserve the authored graph and avoid a large flat deck
+through the lower express route. Simulated wheel paths are supported; real rendered appearance
+still needs acceptance. No rail controls, routes, speeds, station IDs or pickups changed.
+
 ## Dead End expansion
 
 | Place or activity | Availability | Result |
@@ -35,20 +49,22 @@ These are functional integration results, not a claim of observed rendering or l
 | The Longest Attic: High Shelf Inventory | Legs; room and normal exit accessible earlier | Shelf jumps and catwalk; parcel chute shortcut |
 | Last Orders Green: Rib Rally | Torso, before Francis | Low circuit around the Bone Dial landmark; lift to the crest |
 | Last Orders Green: Last Flight | Bone Wing, standing | Double jump, glide rings and a landing on an isolated perch; return draft |
-| Guest badge | Any three of the four favors | Pause-menu return to Dead End outside fights, rail rides and death |
+| Bell Gardens: Bell Tender's Round | Legs; both walking paths accessible earlier | Alternate torso and standing, restore ribs, unlock a return draft to Dead End |
+| Guest badge | Any three of the five favors | Pause-menu return to Dead End outside fights, rail rides and death |
 
-Two interior rooms, eight explicit travel links, four activities and four new checkpoints are
+Two interior rooms, nine explicit travel links, five activities and five expansion checkpoints are
 authored. The commons has a lower rolling circuit and a hillside climb with a separate descent.
 Rings show the current and next target, the HUD states the required action, and the log records
 permanent rewards. Completed activities can be replayed and restore ribs; they add no duplicate
 collectible count. Death, Continue and doorway travel clear an unfinished run. Existing save schema
 1 stores the new completion flags and checkpoint IDs without changing old collectible IDs.
 
-Last Bell Common adds a separate southeast district at x55..103, z5..47. Continuous sculpted ground
+Last Bell Common and Bell Gardens form a southeast district at x55..147, z5..72. Continuous sculpted ground
 forms a low bowl, ridge loop, quiet rear path and two flush town connections. Rendered triangles,
 sphere collision and ground normals come from one closed mesh. A copper bell is the landmark; the
 area uses Dead End's existing ambience and save model. A visible retaining fence preserves the
-station gate. This is optional exploration, with no new activity, collectible, checkpoint or save flag.
+station gate. Bell Gardens adds one optional activity, checkpoint and completion flag, with no new
+collectible IDs or changes to mandatory progression.
 Last Orders Green remains intact to the southwest.
 
 The existing interior layouts now have windows, timber trim, a bottle shelf and attic bedding.

@@ -1,5 +1,16 @@
 # Independent native-session record
 
+## Preview 4 lead work
+
+Pat directly assigned the lead a substantial existing-route expansion and turnout polish from
+published Preview 3 `64a5dd0`. Bell Gardens extends the current Common and reuses its terrain,
+activities, saves and local return mechanism. The Bell Tender's useful flavor encounter is a
+mechanical prop with a route card, not a parallel authored-dialogue implementation. Turnout work is
+limited to the existing renderer's junction roots; no standalone transit graph or rail controls.
+The worktree inventory includes independent labs. Only their Git metadata was listed; their source
+was not read or changed, and no native session was launched. Experimental atlas, authored dialogue,
+standalone transit and all other lanes remain outside this delivery. See X67-X69 and current QA.
+
 ## Preview 3 integration status
 
 The owner subsequently supplied three completed candidates and authorized their integration into

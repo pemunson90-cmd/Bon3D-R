@@ -4,7 +4,7 @@ The third game in a beloved series nobody has played. A late-1990s-style 3D plat
 dismembered skeleton rolling around as a ribcage, getting his bones (and his friends) back, with a sword
 stuck hilt-first in his pelvis.
 
-This repository contains the **v0.2B preview 3** implementation under the amendment in
+This repository contains the **v0.2B preview 4** implementation under the amendment in
 [`docs/Bon3D-R_PDD_v0.4.md`](docs/Bon3D-R_PDD_v0.4.md): the ruined final-boss arena, three reunion
 bosses (Francis, Nose Fur Alpha 2, Lilith), the Franken Line minecart with a real fork, the Bone Wing,
 body reconfiguration, and a first look over the edge of the wider world. The preview adds camera,
@@ -12,6 +12,9 @@ checkpoint and control refinements, two playable interiors, Last Orders Green an
 Last Bell Common outside Dead End. Preview 2 reduces static geometry storage and particle churn.
 Preview 3 adds solid parked carts, aligned boarding and riding poses, help for every input device,
 clearer key rebinding, and audio fades with reliable mute and interruption handling.
+Preview 4 extends Last Bell Common into Bell Gardens, with a long ridge and shorter meadow route,
+a shape-changing garden round, a useful Bell Tender route card, new garden art and compact rail
+turnout connectors. The existing campaign, controls and save identities remain.
 It is integrated and packaged locally; browser and owner acceptance are pending. See
 [`QA_REPORT.md`](QA_REPORT.md) for evidence and [`docs/HANDOFF.md`](docs/HANDOFF.md) for Git status.
 
@@ -41,7 +44,7 @@ The development session uses `npm run dev -- --port 5178 --strictPort` at
 `http://127.0.0.1:5178/`. This address reaches this PC only. To try the packed file through the same
 server, open `http://127.0.0.1:5178/build/Bon3D-R.html`. The browser origin approval gate blocked
 agent testing here. No phone-accessible preview was published. Options shows the build identity
-`v0.2B preview 3 | 2026-12-01` and actual renderer.
+`v0.2B preview 4 | 2026-12-01` and actual renderer.
 
 ## What to try in the preview
 
@@ -57,7 +60,9 @@ agent testing here. No phone-accessible preview was published. Options shows the
 - Take Dead End's southeast opening to Last Bell Common. Follow the low dirt loop through the bowl,
   climb the continuous ridge around the copper bell, or find the quiet path behind the hill. Both
   torso and legs can return through either town connection; no new unlock is needed.
-- Check Bones & Memories for four optional favors. Any three earn a guest badge in Pause that
+- Follow the copper bell's east path into Bell Gardens. The long ridge and shorter meadow path
+  join Quiet Corner. Read the Bell Tender's card; after Francis, try the round at the start ring.
+- Check Bones & Memories for five optional favors. Any three earn a guest badge in Pause that
   returns to Dead End during ordinary exploration. Original collectible totals remain 40 fragments,
   3 Funny Bones and 2 memorabilia; the pub cellar and all three bosses are still present.
 - Try steering, braking, a standing jump followed by FORM and a landing roll, and the POKE cooldown
