@@ -278,6 +278,7 @@ export function buildLevel(): Level {
   B.box(24.3, 0.45, -3.4, 5.7, 0.45, 0.25, 'ruin').noCam = true;
   B.box(24.3, 0.45, 3.4, 5.7, 0.45, 0.25, 'ruin').noCam = true;
   item('bone_sword', 'bone', 22, 1.0, 0, 'causeway', false, { ref: 'sword' });
+  B.cyl(22, 0.7, 0, 0.72, 0.7, 'column', 'swordstone');
   B.prop('swordstone', 22, 0, 0, 0, 1);
   crate('bramble_1', 26, 0, -2.2, 1.12, 'bramble', 1.0);
   crate('bramble_2', 26, 0, 0, 1.12, 'bramble', 1.0);
@@ -370,7 +371,8 @@ export function buildLevel(): Level {
     c.tag = 'coil';
     B.prop('coiltop', c.c.x, 3.2, c.c.z, 0, 1);
   }
-  B.prop('shed', 38, 0, 44.6, Math.PI, 1);
+  B.floor(33.5, 42, 42.5, 48, 0, 6, 'dirt');
+  B.prop('shed', 38, 0, 45.2, Math.PI, 1);
   B.prop('gear', 28.6, 1.2, 36, 0.4, 1.4); B.prop('gear', 47.2, 1.0, 37, -0.5, 1.1);
 
   // ───────────────────────── Franken Line decoration + pickups ─────────────────────────
@@ -405,7 +407,7 @@ export function buildLevel(): Level {
       '"Low pipe ahead: tall customers must fold. Step ahead: short customers must unfold."']);
   checkpoint('cp_stationB', 15, 14, -46.6, Math.PI / 2, 'Belfry Works Station');
   enemies.push({ id: 'rat_1', kind: 'rat', home: v3(11, 14, -57), roam: 3 });
-  enemies.push({ id: 'rat_2', kind: 'rat', home: v3(9, 14, -45), roam: 2.5 });
+  enemies.push({ id: 'rat_2', kind: 'rat', home: v3(12.5, 14, -44.5), roam: 2.5 });
   frag(12, 14.7, -52); frag(9, 14.7, -50);
   // two-solution pen: block on plate, or over the wall with the wing from the signal box
   B.box(23.6, 16.1, -42.3, 4.1, 2.1, 0.3, 'brick');
@@ -436,17 +438,17 @@ export function buildLevel(): Level {
   B.prop('spyglass', -2.6, 14, -37.2, 0, 1);
 
   // dividing wall with the low pipe (torso only)
-  B.box(5, 17, -57.5, 0.6, 3, 6.5, 'brick'); B.box(5, 17, -42.5, 0.6, 3, 6.5, 'brick');
-  B.box(5, 17.63, -50, 0.6, 2.37, 1.0, 'brick');
-  B.box(5, 15.4, -50, 2.0, 0.14, 1.0, 'pipe').noCam = true;          // pipe roof (clearance 1.26)
-  B.box(5, 14.63, -51.12, 2.0, 0.63, 0.12, 'pipe').noCam = true; B.box(5, 14.63, -48.88, 2.0, 0.63, 0.12, 'pipe').noCam = true;
-  sign('sign_pipe', 8.2, 14, -48, Math.PI / 2, 'Low pipe',
+  B.box(7, 17, -57.5, 0.6, 3, 6.5, 'brick'); B.box(7, 17, -42.5, 0.6, 3, 6.5, 'brick');
+  B.box(7, 17.63, -50, 0.6, 2.37, 1.0, 'brick');
+  B.box(7, 15.4, -50, 2.0, 0.14, 1.0, 'pipe').noCam = true;          // pipe roof (clearance 1.26)
+  B.box(7, 14.63, -51.12, 2.0, 0.63, 0.12, 'pipe').noCam = true; B.box(7, 14.63, -48.88, 2.0, 0.63, 0.12, 'pipe').noCam = true;
+  sign('sign_pipe', 10.4, 14, -47.6, Math.PI / 2, 'Low pipe',
     ['"STAFF SHORTCUT. Clearance: one ribcage. Legs not included."']);
   // steam corridor
-  hazards.push({ id: 'steam_1', kind: 'steam', pos: v3(1.4, 14.9, -50), half: v3(0.5, 0.9, 2.6), period: 3.2, on: 1.2, phase: 0 });
-  hazards.push({ id: 'steam_2', kind: 'steam', pos: v3(-2.2, 14.9, -50), half: v3(0.5, 0.9, 2.6), period: 3.2, on: 1.2, phase: 1.6 });
-  B.box(-0.4, 14.6, -53, 4.2, 0.6, 0.3, 'pipe').noCam = true; B.box(-0.4, 14.6, -47, 4.2, 0.6, 0.3, 'pipe').noCam = true;
-  frag(-0.4, 14.7, -50);
+  hazards.push({ id: 'steam_1', kind: 'steam', pos: v3(2.6, 14.9, -50), half: v3(0.5, 0.9, 2.6), period: 3.2, on: 1.2, phase: 0 });
+  hazards.push({ id: 'steam_2', kind: 'steam', pos: v3(-1.0, 14.9, -50), half: v3(0.5, 0.9, 2.6), period: 3.2, on: 1.2, phase: 1.6 });
+  B.box(0.2, 14.6, -53, 4.8, 0.6, 0.3, 'pipe').noCam = true; B.box(0.2, 14.6, -47, 4.8, 0.6, 0.3, 'pipe').noCam = true;
+  frag(0.8, 14.7, -50);
   // raised deck (needs legs): 1.3 m step
   B.floor(-14, -64, -5, -38, 15.3, 1.3, 'deck').uv = 0.4;
   B.box(-9.5, 14.4, -37.6, 4.5, 0.4, 0.4, 'iron').noCam = true;

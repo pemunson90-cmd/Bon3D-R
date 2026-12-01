@@ -118,7 +118,8 @@ export class Player {
 
     // ── rev / brake ──
     const braking = inp.charge && this.grounded && this.knockT <= 0 && !this.frozen;
-    const canCharge = braking && !upright && this.caps.has('charge');
+    // braking comes first: the wind-up only starts once the torso has nearly stopped
+    const canCharge = braking && !upright && this.caps.has('charge') && (this.charging || sp < 1.5);
     if (canCharge) {
       if (!this.charging) { this.charging = true; emit('rev_start'); }
       this.charge = Math.min(1, this.charge + dt / T.chargeTime);

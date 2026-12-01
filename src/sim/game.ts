@@ -701,7 +701,7 @@ export class Game implements BossHost {
     for (const pk of this.pickups) {
       if (!pk.visible || pk.def.rail) continue;
       if (pk.pull) this.magnet(pk.pos, dt);
-      const reach = (pk.def.type === 'fragment' ? 0.75 : 0.9) + p.r;
+      const reach = (pk.def.type === 'fragment' ? 0.75 : pk.def.type === 'bone' ? 1.25 : 0.9) + p.r;
       const dy = pk.pos.y - p.pos.y;
       const top = p.form === 'upright' ? 1.6 : 0;
       const dyy = dy > top ? dy - top : dy < 0 ? dy : 0;
@@ -783,7 +783,7 @@ export class Game implements BossHost {
     if (!this.tutorials.has('tut_bounce') && hyp(p.pos.x + 2, p.pos.z - 8) < 4) this.tut('tut_bounce');
     if (!this.tutorials.has('tut_block') && hyp(p.pos.x + 12, p.pos.z - 2.5) < 3) this.tut('tut_block');
     if (this.bones.has('legs')) {
-      if (p.form === 'upright' && p.pos.x > 5.6 && p.pos.x < 9 && Math.abs(p.pos.z + 50) < 2.4 && p.pos.y > 13) this.tut('tut_lowpipe');
+      if (p.form === 'upright' && p.pos.x > 7.6 && p.pos.x < 11 && Math.abs(p.pos.z + 50) < 2.4 && p.pos.y > 13) this.tut('tut_lowpipe');
       if (p.form === 'torso' && p.pos.x > -5 && p.pos.x < -2.6 && p.pos.z < -39 && p.pos.y > 13 && p.pos.y < 15) this.tut('tut_step');
     }
     // Funny Bone turnstile

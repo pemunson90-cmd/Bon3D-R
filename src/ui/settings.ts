@@ -1,0 +1,38 @@
+import { Bindings, DEFAULT_BINDINGS, ACTIONS } from '../input/input';
+import { KV } from '../sim/save';
+
+export interface Settings {
+  music: number; sfx: number; voice: number;
+  sens: number; invertY: boolean; invertX: boolean; autoCam: boolean; camDist: number;
+  textSpeed: number; shake: number; renderScale: number; retro: boolean; rumble: boolean; touchScale: number;
+  showFps: boolean;
+  bindings: Bindings;
+}
+export const SETTINGS_KEY = 'bon3dr.settings.v1';
+export const defaultSettings = (): Settings => ({
+  music: 0.7, sfx: 0.8, voice: 0.8, sens: 1, invertY: false, invertX: false, autoCam: true, camDist: 5,
+  textSpeed: 1, shake: 1, renderScale: 1, retro: false, rumble: true, touchScale: 1, showFps: false,
+  bindings: JSON.parse(JSON.stringify(DEFAULT_BINDINGS)),
+});
+
+export function loadSettings(kv: KV): Settings {
+  const s = defaultSettings();
+  try {
+    const raw = kv.getItem(SETTINGS_KEY);
+    if (raw) {
+      const d = JSON.parse(raw);
+      for (const k of Object.keys(s) as (keyof Settings)[]) {
+        if (k === 'bindings') continue;
+        if (typeof d[k] === typeof s[k]) (s as any)[k] = d[k];
+      }
+      if (d.bindings && typeof d.bindings === 'object') {
+        for (const a of ACTIONS) if (Array.isArray(d.bindings[a]) && d.bindings[a].every((x: unknown) => typeof x === 'string') && d.bindings[a].length) s.bindings[a] = d.bindings[a];
+      }
+    }
+  } catch { /* corrupt settings fall back to defaults */ }
+  const cl = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+  s.music = cl(s.music, 0, 1); s.sfx = cl(s.sfx, 0, 1); s.voice = cl(s.voice, 0, 1); s.sens = cl(s.sens, 0.3, 2.5);
+  s.camDist = cl(s.camDist, 3, 7); s.textSpeed = cl(s.textSpeed, 0.5, 3); s.shake = cl(s.shake, 0, 1); s.renderScale = cl(s.renderScale, 0.5, 1); s.touchScale = cl(s.touchScale, 0.7, 1.5);
+  return s;
+}
+export function saveSettings(kv: KV, s: Settings) { try { kv.setItem(SETTINGS_KEY, JSON.stringify(s)); } catch { /* ignore */ } }

@@ -1,0 +1,124 @@
+// Third-person orbit camera with collision pull-in, boss lock-on, rail chase and scripted shots (PDD §4.4).
+import * as THREE from 'three/webgpu';
+import { Game } from '../sim/game';
+import { sphereBlocked } from '../sim/colliders';
+import { wrapAngle, clamp, smooth, lerp } from '../sim/math';
+
+export interface CamOpts { sens: number; invertY: boolean; invertX: boolean; auto: boolean; lock: boolean; shakeScale: number; dist: number }
+
+const OPENING: { t: number; p: number[]; l: number[] }[] = [
+  { t: 0, p: [14, 20, 34], l: [0, 6, -6] },
+  { t: 3.2, p: [6, 9, 26], l: [-4, 7, -4] },
+  { t: 5.6, p: [9, 4.5, 22], l: [-10, 6, 4] },
+  { t: 8.2, p: [5, 3.2, 20], l: [-14, 5, 6] },
+  { t: 9.6, p: [1.5, 2.6, 18.4], l: [0, 0.8, 13] },
+  { t: 11, p: [0, 2.4, 17.7], l: [0, 1.1, 13] },
+];
+
+export class CameraRig {
+  cam = new THREE.PerspectiveCamera(62, 16 / 9, 0.15, 900);
+  yaw = Math.PI; pitch = 0.36; distCur = 5;
+  target = new THREE.Vector3(0, 1, 13);
+  private shake = 0; private sinceLook = 9; private look = new THREE.Vector3();
+  private blend = 1; private fromP = new THREE.Vector3(); private fromL = new THREE.Vector3(); private lastMode = '';
+  private curL = new THREE.Vector3();
+
+  setAspect(a: number) {
+    this.cam.aspect = a;
+    this.cam.fov = a < 1.25 ? clamp(62 * Math.pow(1.25 / a, 0.62), 62, 96) : 62;
+    this.cam.updateProjectionMatrix();
+  }
+  addShake(a: number) { this.shake = Math.min(1.2, this.shake + a); }
+  snapBehind(yaw: number) { this.yaw = yaw; this.pitch = 0.36; this.sinceLook = 9; }
+  /** Forward (x, z) of the camera on the ground plane, for camera-relative movement. */
+  forward(): [number, number] { return [Math.sin(this.yaw), Math.cos(this.yaw)]; }
+
+  title(time: number) {
+    const a = time * 0.07 + 0.6;
+    this.cam.position.set(Math.sin(a) * 36, 13 + Math.sin(time * 0.11) * 2, Math.cos(a) * 36);
+    this.cam.lookAt(-2, 7, -3);
+    this.lastMode = 'title';
+  }
+
+  update(g: Game, lookX: number, lookY: number, dt: number, o: CamOpts, time: number, recenter: boolean) {
+    const p = g.player, cam = this.cam;
+    const mode = g.mode === 'cutscene' ? 'cut' : g.mode === 'card' ? 'card' : g.mode === 'rail' ? 'rail' : 'orbit';
+    if (mode !== this.lastMode) {
+      // ease between camera modes instead of cutting
+      this.fromP.copy(cam.position); this.fromL.copy(this.curL); this.blend = this.lastMode === 'title' || this.lastMode === '' ? 1 : 0;
+      if (this.lastMode === 'rail' || this.lastMode === 'cut') { this.yaw = p.yaw; this.pitch = 0.36; }
+      this.lastMode = mode;
+    }
+    const wantP = new THREE.Vector3(), wantL = new THREE.Vector3();
+
+    if (mode === 'cut' && g.cutscene) {
+      const t = g.cutscene.t;
+      let i = 0; while (i < OPENING.length - 2 && OPENING[i + 1].t <= t) i++;
+      const a = OPENING[i], b = OPENING[i + 1], k = smooth((t - a.t) / (b.t - a.t));
+      wantP.set(lerp(a.p[0], b.p[0], k), lerp(a.p[1], b.p[1], k), lerp(a.p[2], b.p[2], k));
+      wantL.set(lerp(a.l[0], b.l[0], k), lerp(a.l[1], b.l[1], k), lerp(a.l[2], b.l[2], k));
+      this.yaw = Math.PI; this.pitch = 0.36; this.distCur = 5;
+      this.target.set(p.pos.x, p.pos.y + 0.6, p.pos.z);
+    } else if (mode === 'card') {
+      const a = p.yaw + Math.sin(time * 0.6) * 0.5;
+      wantL.set(p.pos.x, p.pos.y + (p.form === 'upright' ? 0.8 : 0.2), p.pos.z);
+      wantP.set(p.pos.x + Math.sin(a) * 3.6, p.pos.y + 1.4, p.pos.z + Math.cos(a) * 3.6);
+    } else if (mode === 'rail') {
+      const c = g.cart;
+      this.yaw += wrapAngle(c.yaw - this.yaw) * Math.min(1, dt * 3.2);
+      this.pitch += (0.3 - this.pitch) * Math.min(1, dt * 3);
+      const lx = c.pos.x + Math.sin(c.yaw) * 4, lz = c.pos.z + Math.cos(c.yaw) * 4;
+      this.target.lerp(new THREE.Vector3(lx, c.pos.y + 1.5, lz), Math.min(1, dt * 8));
+      const d = 9.5;
+      wantL.copy(this.target);
+      wantP.set(this.target.x - Math.sin(this.yaw) * d * Math.cos(this.pitch), this.target.y + d * Math.sin(this.pitch), this.target.z - Math.cos(this.yaw) * d * Math.cos(this.pitch));
+    } else {
+      const inMenu = g.mode !== 'play';
+      const sx = (o.invertX ? -1 : 1) * lookX, sy = (o.invertY ? -1 : 1) * lookY;
+      if (!inMenu && (Math.abs(sx) > 1e-4 || Math.abs(sy) > 1e-4)) { this.yaw = wrapAngle(this.yaw - sx * o.sens); this.pitch = clamp(this.pitch + sy * o.sens, -0.4, 1.3); this.sinceLook = 0; }
+      else this.sinceLook += dt;
+      if (recenter) { this.yaw = p.yaw; this.pitch = 0.36; this.sinceLook = 9; }
+      const boss = g.activeBoss();
+      if (o.lock && boss && !(boss as any).hidden) {
+        const want = Math.atan2(boss.pos.x - p.pos.x, boss.pos.z - p.pos.z);
+        this.yaw += wrapAngle(want - this.yaw) * Math.min(1, dt * 6);
+        const dy = boss.pos.y - p.pos.y, dh = Math.hypot(boss.pos.x - p.pos.x, boss.pos.z - p.pos.z);
+        const wp = clamp(0.42 - Math.atan2(dy, dh + 3) * 0.75, -0.2, 0.75);
+        this.pitch += (wp - this.pitch) * Math.min(1, dt * 4);
+      } else if (o.auto && !inMenu && this.sinceLook > 1.3 && p.speedH() > 1.6) {
+        const d = wrapAngle(Math.atan2(p.vel.x, p.vel.z) - this.yaw);
+        if (Math.abs(d) < 2.5) this.yaw = wrapAngle(this.yaw + Math.sin(d) * dt * 1.15);
+        if (this.sinceLook > 3) this.pitch += (0.36 - this.pitch) * Math.min(1, dt * 0.6);
+      }
+      const ty = p.pos.y + (p.form === 'upright' ? 1.15 : 0.55);
+      const k = Math.min(1, dt * 14);
+      this.target.x += (p.pos.x - this.target.x) * k; this.target.z += (p.pos.z - this.target.z) * k;
+      this.target.y += (ty - this.target.y) * Math.min(1, dt * 9);
+      // pull in when geometry is in the way; ease back out
+      const cp = Math.cos(this.pitch), spv = Math.sin(this.pitch);
+      const dx = -Math.sin(this.yaw) * cp, dy = spv, dz = -Math.cos(this.yaw) * cp;
+      let free = o.dist;
+      for (let d = 0.5; d <= o.dist + 0.01; d += 0.25) {
+        if (sphereBlocked(g.cols, this.target.x + dx * d, this.target.y + dy * d, this.target.z + dz * d, 0.3, true)) { free = Math.max(0.9, d - 0.3); break; }
+      }
+      if (free < this.distCur) this.distCur = free; else this.distCur += (free - this.distCur) * Math.min(1, dt * 3.5);
+      wantL.copy(this.target);
+      wantP.set(this.target.x + dx * this.distCur, this.target.y + dy * this.distCur, this.target.z + dz * this.distCur);
+    }
+
+    if (this.blend < 1) {
+      this.blend = Math.min(1, this.blend + dt * 1.8);
+      const k = smooth(this.blend);
+      wantP.lerpVectors(this.fromP, wantP, k); wantL.lerpVectors(this.fromL, wantL, k);
+    }
+    this.curL.copy(wantL);
+    if (this.shake > 0) {
+      this.shake = Math.max(0, this.shake - dt * 2.4);
+      const s = this.shake * this.shake * 0.35 * o.shakeScale;
+      wantP.x += (Math.random() - 0.5) * s; wantP.y += (Math.random() - 0.5) * s; wantP.z += (Math.random() - 0.5) * s;
+    }
+    cam.position.copy(wantP);
+    cam.lookAt(wantL);
+    void this.look;
+  }
+}

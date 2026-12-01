@@ -115,29 +115,39 @@ export function sphereBlocked(cols: Collider[], x: number, y: number, z: number,
   return false;
 }
 
-/** Highest solid surface under a point (within maxDrop), or null. Used for blob shadows and NPC grounding. */
-export function groundBelow(cols: Collider[], x: number, y: number, z: number, maxDrop = 30): number | null {
-  // March a small sphere downward; cheap and good enough for shadows.
-  const r = 0.12;
-  let lo = y - maxDrop, hi = y;
-  if (!sphereBlocked(cols, x, lo, z, r) && !columnHit(cols, x, y, z, maxDrop, r)) return null;
-  // coarse march then bisect
-  let yy = y;
-  const stepSize = 0.5;
-  let found = false;
-  while (yy > y - maxDrop) {
-    if (sphereBlocked(cols, x, yy, z, r)) { found = true; lo = yy; hi = yy + stepSize; break; }
-    yy -= stepSize;
+/**
+ * Height of the highest solid top surface directly under (x, z) that is not above `y` (+ a small tolerance),
+ * or null. Analytic per collider, so it is cheap enough to call every frame for blob shadows.
+ */
+export function surfaceBelow(cols: Collider[], x: number, y: number, z: number, maxDrop = 40): number | null {
+  let best = -Infinity;
+  const limit = y + 0.25;
+  for (let i = 0; i < cols.length; i++) {
+    const c = cols[i];
+    if (!c.on) continue;
+    const dx = x - c.c.x, dz = z - c.c.z;
+    if (dx * dx + dz * dz > c.br * c.br) continue;
+    let top: number;
+    if (c.kind === 'cyl') {
+      if (dx * dx + dz * dz > c.h.x * c.h.x) continue;
+      top = c.c.y + c.h.y;
+    } else if (c.sp === 0) {
+      const lx = dx * c.cy - dz * c.sy, lz = dx * c.sy + dz * c.cy;
+      if (Math.abs(lx) > c.h.x || Math.abs(lz) > c.h.z) continue;
+      top = c.c.y + c.h.y;
+    } else {
+      // pitched box: intersect the vertical line with the top plane, then check the hit is on the face
+      const ux = c.sp * c.sy, uy = c.cp, uz = c.sp * c.cy; // local up in world space
+      if (uy < 0.2) continue;
+      const px = c.c.x + ux * c.h.y, py = c.c.y + uy * c.h.y, pz = c.c.z + uz * c.h.y;
+      top = py - (ux * (x - px) + uz * (z - pz)) / uy;
+      const wx = x - c.c.x, wy = top - c.c.y, wz = z - c.c.z;
+      const x1 = wx * c.cy - wz * c.sy, z1 = wx * c.sy + wz * c.cy;
+      const lz = -wy * c.sp + z1 * c.cp;
+      if (Math.abs(x1) > c.h.x || Math.abs(lz) > c.h.z) continue;
+    }
+    if (top <= limit && top > best) best = top;
   }
-  if (!found) return null;
-  for (let i = 0; i < 8; i++) {
-    const mid = (lo + hi) / 2;
-    if (sphereBlocked(cols, x, mid, z, r)) lo = mid; else hi = mid;
-  }
-  return lo - r + 0.02;
-}
-
-function columnHit(cols: Collider[], x: number, y: number, z: number, maxDrop: number, r: number): boolean {
-  for (let yy = y; yy > y - maxDrop; yy -= 0.5) if (sphereBlocked(cols, x, yy, z, r)) return true;
-  return false;
+  if (best === -Infinity || best < y - maxDrop) return null;
+  return best;
 }
