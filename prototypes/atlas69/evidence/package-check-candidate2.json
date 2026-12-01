@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-01T22:22:52.880Z",
+  "pass": true,
+  "build": "atlas69-candidate.2",
+  "artifactBytes": 943317,
+  "sha256": "5f8e0056fa846220e759bd6f9b8095cb29546528ad9e37a042beadd886089dae",
+  "inlineScriptSyntax": "pass",
+  "externalScriptsAndStyles": 0,
+  "embeddedLicense": true,
+  "sourceHashesVerified": 18,
+  "authoredFilesChecked": 29,
+  "worldNumbers": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "rendered": false
+}

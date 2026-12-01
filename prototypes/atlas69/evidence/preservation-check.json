@@ -1,0 +1,89 @@
+{
+  "at": "2026-12-01T22:22:51.805Z",
+  "pass": true,
+  "baseline": "4fc8e8204f396ee8ffe7292b256a0613dcb1576f",
+  "baselineArtifactHash": "cc730e2e29ab4d0332fef51f2de268ecb63410798c214a2168b2abceb0c80799",
+  "worlds": [
+    {
+      "id": "denile",
+      "originalSurfaces": 11,
+      "currentSurfaces": 20,
+      "originalItems": 4,
+      "currentItems": 6,
+      "originalBounds": {
+        "minX": -18,
+        "maxX": 28,
+        "minZ": -25,
+        "maxZ": 23
+      },
+      "currentBounds": {
+        "minX": -42,
+        "maxX": 28,
+        "minZ": -66,
+        "maxZ": 23
+      },
+      "originalGameplayDescriptorsPreserved": true
+    },
+    {
+      "id": "industrial",
+      "originalSurfaces": 13,
+      "currentSurfaces": 22,
+      "originalItems": 4,
+      "currentItems": 6,
+      "originalBounds": {
+        "minX": -12,
+        "maxX": 25,
+        "minZ": -22,
+        "maxZ": 22
+      },
+      "currentBounds": {
+        "minX": -12,
+        "maxX": 58,
+        "minZ": -54,
+        "maxZ": 22
+      },
+      "originalGameplayDescriptorsPreserved": true
+    },
+    {
+      "id": "appetit",
+      "originalSurfaces": 10,
+      "currentSurfaces": 22,
+      "originalItems": 4,
+      "currentItems": 6,
+      "originalBounds": {
+        "minX": -22,
+        "maxX": 22,
+        "minZ": -18,
+        "maxZ": 21
+      },
+      "currentBounds": {
+        "minX": -22,
+        "maxX": 54,
+        "minZ": -23,
+        "maxZ": 24
+      },
+      "originalGameplayDescriptorsPreserved": true
+    },
+    {
+      "id": "beyond",
+      "originalSurfaces": 9,
+      "currentSurfaces": 16,
+      "originalItems": 4,
+      "currentItems": 6,
+      "originalBounds": {
+        "minX": -21,
+        "maxX": 27,
+        "minZ": -28,
+        "maxZ": 23
+      },
+      "currentBounds": {
+        "minX": -28,
+        "maxX": 27,
+        "minZ": -52,
+        "maxZ": 23
+      },
+      "originalGameplayDescriptorsPreserved": true
+    }
+  ],
+  "method": "Original authored data compared to candidate commit; no runtime rendering"
+}

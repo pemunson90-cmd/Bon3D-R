@@ -1,0 +1,490 @@
+{
+  "at": "2026-12-01T22:22:23.283Z",
+  "pass": true,
+  "command": "node prototypes/atlas69/evidence/motif-check.mjs",
+  "method": "CPU construction of production createMotif, finite attributes/bounds, index and normal consistency, retained animation references, explicit disposal",
+  "rendered": false,
+  "performanceMeasured": false,
+  "families": 12,
+  "declaredWorldInstances": 20,
+  "perWorld": {
+    "denile": {
+      "instances": 6,
+      "meshes": 30,
+      "triangles": 1932,
+      "animatedGroups": 1
+    },
+    "industrial": {
+      "instances": 5,
+      "meshes": 28,
+      "triangles": 6660,
+      "animatedGroups": 6
+    },
+    "appetit": {
+      "instances": 5,
+      "meshes": 20,
+      "triangles": 1984,
+      "animatedGroups": 0
+    },
+    "beyond": {
+      "instances": 4,
+      "meshes": 25,
+      "triangles": 2096,
+      "animatedGroups": 2
+    }
+  },
+  "sourceHashes": {
+    "../src/motifs.js": "f25e6cc4c64ae0aaa56980cb3fcaaf9b927ffb190695ae343fe2058809817e68",
+    "../src/view.js": "097ca411664631804a529ec0384c800d9949363496ccfbda46e3834bbb6008e4"
+  },
+  "rows": [
+    {
+      "label": "family:papyrus",
+      "motif": "papyrus",
+      "meshes": 5,
+      "materials": 4,
+      "vertices": 840,
+      "triangles": 280,
+      "animatedGroups": 0,
+      "boundsSize": [
+        2.994,
+        3.147,
+        2.5
+      ]
+    },
+    {
+      "label": "family:sarcophagus",
+      "motif": "sarcophagus",
+      "meshes": 5,
+      "materials": 5,
+      "vertices": 564,
+      "triangles": 188,
+      "animatedGroups": 0,
+      "boundsSize": [
+        1.825,
+        3.695,
+        1.33
+      ]
+    },
+    {
+      "label": "family:waterwheel",
+      "motif": "waterwheel",
+      "meshes": 5,
+      "materials": 3,
+      "vertices": 2148,
+      "triangles": 716,
+      "animatedGroups": 1,
+      "boundsSize": [
+        4.4,
+        4.196,
+        4.25
+      ]
+    },
+    {
+      "label": "family:coil",
+      "motif": "coil",
+      "meshes": 7,
+      "materials": 5,
+      "vertices": 7092,
+      "triangles": 2364,
+      "animatedGroups": 1,
+      "boundsSize": [
+        2.68,
+        4.855,
+        2.2
+      ]
+    },
+    {
+      "label": "family:crane",
+      "motif": "crane",
+      "meshes": 4,
+      "materials": 4,
+      "vertices": 1116,
+      "triangles": 372,
+      "animatedGroups": 0,
+      "boundsSize": [
+        5.9,
+        6.525,
+        2
+      ]
+    },
+    {
+      "label": "family:gear",
+      "motif": "gear",
+      "meshes": 5,
+      "materials": 4,
+      "vertices": 2340,
+      "triangles": 780,
+      "animatedGroups": 2,
+      "boundsSize": [
+        3.739,
+        3.232,
+        1.25
+      ]
+    },
+    {
+      "label": "family:fork",
+      "motif": "fork",
+      "meshes": 4,
+      "materials": 4,
+      "vertices": 936,
+      "triangles": 312,
+      "animatedGroups": 0,
+      "boundsSize": [
+        1.617,
+        5.7,
+        1.7
+      ]
+    },
+    {
+      "label": "family:cake",
+      "motif": "cake",
+      "meshes": 6,
+      "materials": 6,
+      "vertices": 1848,
+      "triangles": 616,
+      "animatedGroups": 0,
+      "boundsSize": [
+        3.899,
+        3.443,
+        4.1
+      ]
+    },
+    {
+      "label": "family:citrus",
+      "motif": "citrus",
+      "meshes": 3,
+      "materials": 3,
+      "vertices": 1116,
+      "triangles": 372,
+      "animatedGroups": 0,
+      "boundsSize": [
+        2.34,
+        2.728,
+        0.799
+      ]
+    },
+    {
+      "label": "family:telescope",
+      "motif": "telescope",
+      "meshes": 6,
+      "materials": 4,
+      "vertices": 1560,
+      "triangles": 520,
+      "animatedGroups": 0,
+      "boundsSize": [
+        2.174,
+        3.953,
+        1.228
+      ]
+    },
+    {
+      "label": "family:orrery",
+      "motif": "orrery",
+      "meshes": 9,
+      "materials": 6,
+      "vertices": 2388,
+      "triangles": 796,
+      "animatedGroups": 1,
+      "boundsSize": [
+        3.043,
+        4.381,
+        4.406
+      ]
+    },
+    {
+      "label": "family:comet",
+      "motif": "comet",
+      "meshes": 4,
+      "materials": 4,
+      "vertices": 780,
+      "triangles": 260,
+      "animatedGroups": 1,
+      "boundsSize": [
+        4.227,
+        3.709,
+        2.878
+      ]
+    },
+    {
+      "label": "denile:14",
+      "motif": "waterwheel",
+      "meshes": 5,
+      "materials": 3,
+      "vertices": 2148,
+      "triangles": 716,
+      "animatedGroups": 1,
+      "boundsSize": [
+        7.04,
+        6.713,
+        6.8
+      ]
+    },
+    {
+      "label": "denile:15",
+      "motif": "sarcophagus",
+      "meshes": 5,
+      "materials": 5,
+      "vertices": 564,
+      "triangles": 188,
+      "animatedGroups": 0,
+      "boundsSize": [
+        2.638,
+        4.434,
+        2.323
+      ]
+    },
+    {
+      "label": "denile:16",
+      "motif": "sarcophagus",
+      "meshes": 5,
+      "materials": 5,
+      "vertices": 564,
+      "triangles": 188,
+      "animatedGroups": 0,
+      "boundsSize": [
+        2.35,
+        4.064,
+        1.991
+      ]
+    },
+    {
+      "label": "denile:17",
+      "motif": "papyrus",
+      "meshes": 5,
+      "materials": 4,
+      "vertices": 840,
+      "triangles": 280,
+      "animatedGroups": 0,
+      "boundsSize": [
+        5.09,
+        5.349,
+        4.25
+      ]
+    },
+    {
+      "label": "denile:18",
+      "motif": "papyrus",
+      "meshes": 5,
+      "materials": 4,
+      "vertices": 840,
+      "triangles": 280,
+      "animatedGroups": 0,
+      "boundsSize": [
+        5.988,
+        6.293,
+        5
+      ]
+    },
+    {
+      "label": "denile:19",
+      "motif": "papyrus",
+      "meshes": 5,
+      "materials": 4,
+      "vertices": 840,
+      "triangles": 280,
+      "animatedGroups": 0,
+      "boundsSize": [
+        4.192,
+        4.405,
+        3.5
+      ]
+    },
+    {
+      "label": "industrial:13",
+      "motif": "coil",
+      "meshes": 7,
+      "materials": 5,
+      "vertices": 7092,
+      "triangles": 2364,
+      "animatedGroups": 1,
+      "boundsSize": [
+        4.02,
+        7.282,
+        3.3
+      ]
+    },
+    {
+      "label": "industrial:14",
+      "motif": "coil",
+      "meshes": 7,
+      "materials": 5,
+      "vertices": 7092,
+      "triangles": 2364,
+      "animatedGroups": 1,
+      "boundsSize": [
+        4.556,
+        8.253,
+        3.74
+      ]
+    },
+    {
+      "label": "industrial:15",
+      "motif": "crane",
+      "meshes": 4,
+      "materials": 4,
+      "vertices": 1116,
+      "triangles": 372,
+      "animatedGroups": 0,
+      "boundsSize": [
+        8.303,
+        9.135,
+        4.861
+      ]
+    },
+    {
+      "label": "industrial:16",
+      "motif": "gear",
+      "meshes": 5,
+      "materials": 4,
+      "vertices": 2340,
+      "triangles": 780,
+      "animatedGroups": 2,
+      "boundsSize": [
+        2.697,
+        4.524,
+        5.343
+      ]
+    },
+    {
+      "label": "industrial:17",
+      "motif": "gear",
+      "meshes": 5,
+      "materials": 4,
+      "vertices": 2340,
+      "triangles": 780,
+      "animatedGroups": 2,
+      "boundsSize": [
+        7.141,
+        6.14,
+        4.205
+      ]
+    },
+    {
+      "label": "appetit:0",
+      "motif": "fork",
+      "meshes": 4,
+      "materials": 4,
+      "vertices": 936,
+      "triangles": 312,
+      "animatedGroups": 0,
+      "boundsSize": [
+        3.46,
+        10.26,
+        3.577
+      ]
+    },
+    {
+      "label": "appetit:1",
+      "motif": "cake",
+      "meshes": 6,
+      "materials": 6,
+      "vertices": 1848,
+      "triangles": 616,
+      "animatedGroups": 0,
+      "boundsSize": [
+        9.358,
+        8.263,
+        9.84
+      ]
+    },
+    {
+      "label": "appetit:2",
+      "motif": "citrus",
+      "meshes": 3,
+      "materials": 3,
+      "vertices": 1116,
+      "triangles": 372,
+      "animatedGroups": 0,
+      "boundsSize": [
+        5.85,
+        6.819,
+        1.998
+      ]
+    },
+    {
+      "label": "appetit:3",
+      "motif": "citrus",
+      "meshes": 3,
+      "materials": 3,
+      "vertices": 1116,
+      "triangles": 372,
+      "animatedGroups": 0,
+      "boundsSize": [
+        3.978,
+        4.637,
+        1.359
+      ]
+    },
+    {
+      "label": "appetit:4",
+      "motif": "fork",
+      "meshes": 4,
+      "materials": 4,
+      "vertices": 936,
+      "triangles": 312,
+      "animatedGroups": 0,
+      "boundsSize": [
+        2.581,
+        6.84,
+        2.634
+      ]
+    },
+    {
+      "label": "beyond:0",
+      "motif": "telescope",
+      "meshes": 6,
+      "materials": 4,
+      "vertices": 1560,
+      "triangles": 520,
+      "animatedGroups": 0,
+      "boundsSize": [
+        4.153,
+        6.72,
+        3.74
+      ]
+    },
+    {
+      "label": "beyond:1",
+      "motif": "orrery",
+      "meshes": 9,
+      "materials": 6,
+      "vertices": 2388,
+      "triangles": 796,
+      "animatedGroups": 1,
+      "boundsSize": [
+        6.391,
+        9.2,
+        9.252
+      ]
+    },
+    {
+      "label": "beyond:2",
+      "motif": "comet",
+      "meshes": 4,
+      "materials": 4,
+      "vertices": 780,
+      "triangles": 260,
+      "animatedGroups": 1,
+      "boundsSize": [
+        10.168,
+        8.16,
+        10.204
+      ]
+    },
+    {
+      "label": "beyond:3",
+      "motif": "telescope",
+      "meshes": 6,
+      "materials": 4,
+      "vertices": 1560,
+      "triangles": 520,
+      "animatedGroups": 0,
+      "boundsSize": [
+        3.063,
+        5.929,
+        3.675
+      ]
+    }
+  ]
+}

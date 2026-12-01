@@ -2,9 +2,18 @@
 export const DT = 1 / 60;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const approach = (v, t, d) => v < t ? Math.min(v + d, t) : Math.max(v - d, t);
-export const activeSurfaces = s => s.world.surfaces.filter(p => !p.requires || s.flags.has(p.requires));
-export const requiredPickups = w => w.pickups.filter(p => !p.optional);
+export const activeSurfaces = s => {
+  // Geometry is static; only latched route flags change visibility/collision.
+  // Cache the active list until a flag is added rather than allocate at 60Hz.
+  if (s.surfaceCache?.flagCount !== s.flags.size) s.surfaceCache = {
+    flagCount: s.flags.size, values: s.world.surfaces.filter(p => !p.requires || s.flags.has(p.requires)),
+  };
+  return s.surfaceCache.values;
+};
+export const requiredPickups = w => w.pickups.filter(p => !p.optional && !p.quest);
 export const readyForGoal = s => requiredPickups(s.world).every(p => s.collected.has(p.id));
+export const leg2Ready = s => !!s.world.leg2 && s.world.leg2.pickupIds.every(id => s.collected.has(id));
+export const leg2Complete = s => !!s.world.leg2 && s.flags.has(s.world.leg2.completeFlag);
 export function emit(s, type, text) {
   s.events.push({ n: ++s.eventId, type, text, time: s.time });
   if (s.events.length > 80) s.events.shift();
@@ -16,7 +25,7 @@ export function createState(world) {
     charge: 6, sink: 0, complete: false, completedAt: 0, deaths: 0, checkpoint: { ...world.spawn },
     checkpointId: 'arrival', anchorTime: 0, anchoredOn: '', groundId: '', coyote: 0,
     jumpBuffer: 0, abilityCooldown: 0, dashTime: 0, bounceCooldown: 0, returnRequested: false,
-    ruleStatus: world.rule, lastRecovery: '', mechanicUses: 0, maxY: world.spawn.y,
+    ruleStatus: world.rule, lastRecovery: '', mechanicUses: 0, maxY: world.spawn.y, leg2CompletedAt: 0, surfaceCache: null,
   };
   emit(s, 'arrival', `${world.title}: ${world.goal}`);
   return s;
@@ -34,9 +43,9 @@ export function nearestInteraction(s) {
     .sort((a, b) => a.distance - b.distance)[0]?.i || null;
 }
 export function interact(s) {
-  const wasComplete = s.complete;
   const i = nearestInteraction(s);
   if (!i) { emit(s, 'hint', 'Move close to a sign, clerk, switch or return ring to interact.'); return; }
+  const wasComplete = i.doneFlag ? s.flags.has(i.doneFlag) : i.kind === 'quest' ? s.flags.has(i.flag) : s.complete;
   if (i.requires?.some(id => !s.flags.has(id) && !s.collected.has(id))) {
     emit(s, 'hint', i.hint || 'Collect the marked items before using this.'); return;
   }
@@ -45,8 +54,12 @@ export function interact(s) {
     emit(s, 'hint', `${requiredPickups(s.world).filter(p => !s.collected.has(p.id)).map(p => p.label).join(', ')} still needed.`); return;
   }
   if (i.kind === 'goal' && !s.complete) {
-    s.complete = true; s.completedAt = s.time;
-    emit(s, 'complete', `${i.label}: destination cleared. Explore, reset, or return to compare.`);
+    s.complete = true; s.completedAt = s.time; s.flags.add('core-clear');
+    emit(s, 'complete', `${i.label}: first errand complete.${s.world.leg2 ? ' A connected local favor is now available.' : ' Explore, reset, or return to compare.'}`);
+  }
+  if (i.kind === 'quest' && i.flag && !s.flags.has(i.flag)) {
+    s.flags.add(i.flag); s.leg2CompletedAt = s.time;
+    emit(s, 'questcomplete', `${s.world.leg2?.title || i.label}: local favor complete. Your return shortcut is open.`);
   }
   if (i.kind === 'switch' && i.flag) {
     const fresh = !s.flags.has(i.flag); s.flags.add(i.flag);
@@ -170,7 +183,8 @@ export function step(s, input = {}, dt = DT) {
     if (s.collected.has(item.id) || (item.requires && !s.flags.has(item.requires))) continue;
     if (Math.hypot(p.x - item.x, p.z - item.z) < 1.05 && Math.abs(p.y + .75 - item.y) < 1.15) {
       s.collected.add(item.id); emit(s, 'pickup', `${item.label}${item.optional ? ' (optional)' : ''} collected.`);
-      if (readyForGoal(s)) emit(s, 'hint', 'All required items found. Return to the marked goal and interact.');
+      if (item.quest && leg2Ready(s) && !leg2Complete(s)) emit(s, 'hint', `Everything for ${s.world.leg2.title} is ready. Return to its quest marker and interact.`);
+      else if (!item.quest && !s.complete && readyForGoal(s)) emit(s, 'hint', 'All first-errand items found. Return to the marked goal and interact.');
     }
   }
   if (input.interact) interact(s);

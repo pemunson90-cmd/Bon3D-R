@@ -2,7 +2,7 @@
 
 Open `Atlas69.html` in a browser. It is one offline file: no server, install, account, external assets or network requests are required by the application. The picker offers exactly four destinations. The existing campaign is untouched.
 
-Build identity: `atlas69-candidate.1`, 2026-12-01. Independent, reversible experiments under PDD v0.4 section 16. No new canon, campaign progression, owner acceptance or deployment is asserted.
+Build identity: `atlas69-candidate.2`, 2026-12-01. Each first errand now opens a second connected district and local favor. Independent, reversible experiments under PDD v0.4 section 16. No new canon, campaign progression, owner acceptance or deployment is asserted. The current delivery checkpoint is `CONTINUATION.md`.
 
 ## Four playable studies
 
@@ -13,7 +13,20 @@ Build identity: `atlas69-candidate.1`, 2026-12-01. Independent, reversible exper
 | 08 Bone Appetit | Butter retains momentum, torso rebounds on dough, burner heat launches the player on steam. | Collect three ingredients and return to the plating desk. The lower counter catches ordinary missed launches. |
 | 09 The Great Beyond | Toggle low gravity for higher, longer jumps. Six airborne seconds recharge on safe ground with normal gravity. | Gather three charts, file them, clear the observatory desk. Filing opens a descending return gallery requiring no gravity charge. |
 
-Each destination has one optional collectible, local society dialogue, original procedural landmarks, a silent headless skeleton with two forms, safe recovery, route notes, and a visible objective checklist. The comparison table records clears, best in-game time and latest recovery count. In-progress runs stay in memory until the page closes; returning through the picker resumes that run. Reset is in Pause. Completed records use only the separate `bon3dr.atlas69.candidate1.records` key. Storage failure falls back to memory without blocking play.
+Each destination retains one optional collectible, local society dialogue, a silent headless skeleton with two forms, safe recovery and route notes. The checklist follows the active leg, while the comparison table records each leg's clear count and best in-game time. In-progress runs stay in memory until the page closes; returning through the picker resumes that run. Reset is in Pause. Storage failure falls back to memory without blocking play.
+
+## Connected second legs
+
+| Existing destination | New district and reason to explore | Consequence and physical return |
+|---|---|---|
+| De Nile | Accept the Irrigation Appeal beside the archive. Cross two longer sand channels to retrieve a ceramic axle and reed gasket from the Dry Reedworks. | Restore the village pump. The waterwheel begins turning and turquoise dry levees reconnect to the original archive. |
+| Industrial Reanimation | Take the Night Shift request at quality control. Two perpendicular annex conveyors lead to elevated safety-coil relays. | Release the stranded night crew by restoring their catwalk. Amber modules connect back to quality control and dispatch. |
+| Bone Appetit | After plating supper, open Midnight Patisserie from the east service counter. Chain a dough launch, butter transit and stronger steam lift for starter and citrus glaze. | Restore night service. Lavender shelves form a descending route back to the original kitchen. |
+| Great Beyond | After boundary clearance, accept the Far-Side Relay repair. Reach two higher violet moons for damaged lens pieces. | Repair the beacon and unlock a descending magenta gallery joining the original return route. |
+
+The original errands still clear with their original three objects. Each local favor has two separate quest objects and its own completion flag, dialogue and shortcut. The four-way picker records both legs separately. Current records use `bon3dr.atlas69.candidate2.records`; candidate 1 records are left intact. Favor time starts at the first errand's completion, so it includes acceptance and travel. Reset clears both legs of the current run and retains result records.
+
+World bounds and walkable courses are larger, with the original gameplay descriptors preserved exactly. Twenty placed procedural motifs add faience/papyrus/waterwheel silhouettes, factory coils/cranes/gears, pastry/citrus/utensils, and telescopes/orreries/comets. Map mode now includes a schematic of the actual platforms, items, interactions and player. Dashed routes indicate geometry still gated by a quest.
 
 ## Controls
 
@@ -48,6 +61,6 @@ On another setup, pass the absolute path of an existing `rolldown/dist/index.mjs
 
 ## Evidence and continuation
 
-See `QA.md`, `DECISIONS.md`, `CONTINUITY.md`, `evidence/`, and `../../docs/HANDOFF_ATLAS69.md`. Four ordinary-input completion routes, all four optional routes, recovery/reset behavior and synthetic input checks passed. This is code and simulation evidence. No browser was launched because the browser gate was denied in the earlier lanes. GPU rendering, actual sound, real Fold7/controller input, frame rate, comfort and owner acceptance are pending. Do not use the simulation times as human playtime estimates.
+See `CONTINUATION.md`, `QA.md`, `DECISIONS.md`, `CONTINUITY.md` and `evidence/`. Four fresh-spawn original-errand -> second-quest -> physical-return routes passed with zero unplanned recovery. All original optional pickups still pass. Original surfaces, objects, interactions and spawn points were compared against commit `4fc8e82`; all remain. Procedural motif construction and final offline packaging passed CPU/source checks. This is code and simulation evidence. No browser was launched because the browser gate was denied in the earlier lanes. GPU rendering, actual sound, real Fold7/controller input, frame rate, comfort and owner acceptance are pending. Do not use the simulation times as human playtime estimates.
 
-WebGPU is selected when available, with Three.js WebGL2 fallback and an actual backend label. `?gl=1` forces WebGL2. No screenshots or rendering claims are supplied. The named candidate is the only authorized Git target; Git staging was denied locally, so source/artifact checkpoints and exact Dot steps are preserved in the unique handoff.
+WebGPU is selected when available, with Three.js WebGL2 fallback and an actual backend label. `?gl=1` forces WebGL2. No screenshots or rendering claims are supplied. The named candidate is the only Git target. Candidate 1 was committed by Dot between turns; follow-up status and recovery paths are in `CONTINUATION.md`. Immutable baseline, intermediate and final checkpoints stay under `checkpoints/`.

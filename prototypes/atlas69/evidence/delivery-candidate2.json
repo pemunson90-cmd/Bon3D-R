@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-01T22:26:29.4725753Z",
+  "build": "atlas69-candidate.2",
+  "branch": "codex/bon3d-atlas69-20261201",
+  "head": "4fc8e8204f396ee8ffe7292b256a0613dcb1576f",
+  "stagingPaths": [
+    "prototypes/atlas69/"
+  ],
+  "outsideSubtreeUnchanged": true,
+  "baselineHtmlUnchanged": true,
+  "archiveEntriesVerified": 50,
+  "productionSourceHashesVerified": 18,
+  "git": "Staging attempted once and denied: index.lock Permission denied",
+  "committedByThisTurn": false,
+  "pushed": false,
+  "deployed": false,
+  "browserObserved": false,
+  "artifacts": [
+    {
+      "path": "prototypes/atlas69/Atlas69.html",
+      "bytes": 943317,
+      "sha256": "5f8e0056fa846220e759bd6f9b8095cb29546528ad9e37a042beadd886089dae"
+    },
+    {
+      "path": "prototypes/atlas69/checkpoints/atlas69-before-second-legs-20261201/source.zip",
+      "bytes": 842739,
+      "sha256": "ec52455e8594264db9d2a278a1ff81f2297b65fb182d178ad2e5494e98d645aa"
+    },
+    {
+      "path": "prototypes/atlas69/checkpoints/atlas69-second-legs-milestone1-20261201/source.zip",
+      "bytes": 868720,
+      "sha256": "cedc53a4b56e50d381cfa7005dcd2716e70e73d5592f138a43abfb1cecbe5710"
+    },
+    {
+      "path": "prototypes/atlas69/checkpoints/atlas69-second-legs-final-20261201/Atlas69.html",
+      "bytes": 943317,
+      "sha256": "5f8e0056fa846220e759bd6f9b8095cb29546528ad9e37a042beadd886089dae"
+    },
+    {
+      "path": "prototypes/atlas69/checkpoints/atlas69-second-legs-final-20261201/source.zip",
+      "bytes": 884056,
+      "sha256": "870e0faf5b42b3a45c5b18cc815357b6aafcc52a70c365e8e8c719fc834a3680"
+    }
+  ]
+}

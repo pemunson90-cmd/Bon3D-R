@@ -2,14 +2,17 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { parseArgs } from 'node:util';
 import { createState, step, DT } from '../src/sim.js';
 import appetit from '../src/worlds/appetit.js';
 import beyond from '../src/worlds/beyond.js';
 
-const selection = process.argv[2];
+const { values: options } = parseArgs({ options: { world: { type:'string' }, output: { type:'string', default:'./extras89.json' } } });
+const selection = options.world;
+if(selection&&!['appetit','beyond'].includes(selection))throw new Error('Unknown world selection; no verification performed.');
 const report = { generatedAt: new Date().toISOString(), method: 'Fresh-state ordinary-input routes. No coordinates, velocities, flags, charge or pickups injected.', caveats: ['Simulation only. No browser, visual readability, real-time feel, audio or physical device verification.'], routes: [] };
 if (selection) {
-  try { report.routes = JSON.parse(readFileSync(new URL('./extras89.json', import.meta.url), 'utf8')).routes.filter(r => r.id !== selection); } catch {}
+  try { report.routes = JSON.parse(readFileSync(new URL(options.output, import.meta.url), 'utf8')).routes.filter(r => r.id !== selection); } catch {}
 }
 function route(world, optionalId, execute) {
   if (selection && world.id !== selection) return;
@@ -75,6 +78,6 @@ route(beyond, 'comet-stamp', ({ s, tick, go, leap, mark }) => {
   assert.equal(s.ability, false); assert.ok(s.charge > 5.9);
 });
 
-writeFileSync(new URL('./extras89.json', import.meta.url), JSON.stringify(report, null, 2) + '\n');
+writeFileSync(new URL(options.output, import.meta.url), JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify(report, null, 2));
 if (report.routes.some(r => !r.pass)) process.exitCode = 1;

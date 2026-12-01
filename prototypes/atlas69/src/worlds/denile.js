@@ -18,8 +18,24 @@ export default {
     accent: '#39d9c7', secondary: '#e9c06c', danger: '#df7550',
   },
   spawn: { x: 0, y: 0, z: 15 },
-  bounds: { minX: -18, maxX: 28, minZ: -25, maxZ: 23 },
+  bounds: { minX: -42, maxX: 28, minZ: -66, maxZ: 23 },
   voidY: -10,
+  leg2: {
+    id: 'leg2', title: 'The Irrigation Appeal',
+    summary: 'Beyond the archive, a dry village needs its waterwheel back. Recover the ceramic axle and reed gasket, restore the pump, and take the new dry return levee.',
+    entryFlag: 'irrigation-open', completeFlag: 'irrigation-restored', pickupIds: ['ceramic-axle', 'reed-gasket'],
+    route: [
+      'After filing your first three stamps, speak at the Irrigation Appeal desk on the west side of the archive. The north survey bridge rises.',
+      'Walk north to (0,-32), collapse and roll west across the blue-edged sand canal. Jump the 0.6m lip onto the kiln island at (-24,-32) and collect the ceramic axle.',
+      'Roll north across the long reed channel. Keep moving through the sand and jump onto the pump court at (-24,-56) for the reed gasket.',
+      'Bring both parts to the water registrar at (-26,-58). The waterwheel starts and a dry east levee opens.',
+      'Take the dry levee east to (-2,-56), then south along x=0 back to the archive. The original departure window and route to the quay remain open.',
+    ],
+  },
+  districts: [
+    { id: 'customs', name: 'Last Respects Customs', description: 'Burial forms, shifting stairs and quicksand queues.', x: 3, z: -2, radius: 24, color: '#d7b080' },
+    { id: 'reedworks', name: 'The Dry Reedworks', description: 'Blue faience, dead canals and a waterwheel waiting for its appeal.', x: -14, z: -43, radius: 25, color: '#42b6bd' },
+  ],
   surfaces: [
     // The basin is real sinking sand, not a decorative solid-looking fake floor.
     { id: 'buried-basin', x: 4, y: -2, z: -1, w: 44, d: 44, h: 3, kind: 'sand', color: '#ab824b' },
@@ -34,12 +50,25 @@ export default {
     { id: 'raised-archive', x: 0, y: 3.2, z: -17, w: 10, d: 6, h: 5.2, kind: 'stone', color: '#e3c68e' },
     { id: 'dry-return', x: -3.2, y: 0.15, z: 4, w: 2, d: 10, h: 2.15, kind: 'stone', requires: 'tomb-aligned', color: '#49a69b' },
     { id: 'counterfeit-pedestal', x: -8, y: 1.5, z: -4, w: 4, d: 4, h: 3.5, kind: 'stone', color: '#b99b72' },
+    // A physically connected second leg beyond the north wall of the archive.
+    // The two sand channels are longer than a single jump; safe islands reset sink.
+    { id: 'survey-bridge', x: 0, y: 3.2, z: -25, w: 5, d: 10, h: 1, kind: 'stone', requires: 'irrigation-open', color: '#56aeb2' },
+    { id: 'survey-turn', x: 0, y: 3.2, z: -32, w: 5, d: 4, h: 1, kind: 'stone', requires: 'irrigation-open', color: '#7cbdba' },
+    { id: 'faience-canal', x: -10, y: 3.2, z: -32, w: 20, d: 5, h: 1.3, kind: 'sand', requires: 'irrigation-open', color: '#b9a66e' },
+    { id: 'kiln-island', x: -24, y: 3.8, z: -32, w: 8, d: 8, h: 2, kind: 'stone', checkpoint: true, requires: 'irrigation-open', color: '#80c5bd' },
+    { id: 'reed-channel', x: -24, y: 3.8, z: -44, w: 6, d: 16, h: 1.7, kind: 'sand', requires: 'irrigation-open', color: '#b8a676' },
+    { id: 'waterwheel-court', x: -24, y: 4.4, z: -56, w: 10, d: 8, h: 2.6, kind: 'stone', checkpoint: true, requires: 'irrigation-open', color: '#81c8c6' },
+    { id: 'restored-east-levee', x: -12, y: 4.4, z: -56, w: 14, d: 4, h: 1, kind: 'stone', requires: 'irrigation-restored', color: '#40d1ce' },
+    { id: 'restored-turn', x: -2, y: 3.8, z: -56, w: 6, d: 4, h: 1, kind: 'stone', requires: 'irrigation-restored', color: '#66b9c5' },
+    { id: 'restored-survey-levee', x: 0, y: 3.2, z: -42, w: 5, d: 24, h: 1, kind: 'stone', requires: 'irrigation-restored', color: '#68c9c4' },
   ],
   pickups: [
     { id: 'silt-stamp', x: 0, y: 0.9, z: 3, label: 'Silt stamp' },
     { id: 'burial-stamp', x: 20, y: 2.1, z: -4, label: 'Burial stamp' },
     { id: 'archive-stamp', x: 0, y: 4.1, z: -16, label: 'Archive stamp', requires: 'tomb-aligned' },
     { id: 'counterfeit-stamp', x: -8, y: 2.4, z: -4, label: 'Optional: stamp of authenticity', optional: true },
+    { id: 'ceramic-axle', x: -24, y: 4.7, z: -32, label: 'Ceramic pump axle', quest: 'leg2', requires: 'irrigation-open' },
+    { id: 'reed-gasket', x: -24, y: 5.3, z: -56, label: 'Reed pressure gasket', quest: 'leg2', requires: 'irrigation-open' },
   ],
   interactables: [
     { id: 'quay-return', x: 0, y: 0, z: 17.6, kind: 'return', label: 'Return to atlas', hint: 'Leave this vignette at any time.', lines: ['The departure form is mercifully blank.'] },
@@ -64,6 +93,23 @@ export default {
       doneLines: ['Your application remains accepted, even if you leave.'],
     },
     { id: 'archive-return', x: 3.2, y: 3.2, z: -17, kind: 'return', label: 'Archive departure window', hint: 'Return to the comparison picker.', lines: ['No additional stamps required.'] },
+    {
+      id: 'irrigation-appeal', x: -3, y: 3.2, z: -18.3, kind: 'switch', flag: 'irrigation-open', requires: ['core-clear'], doneFlag: 'irrigation-restored',
+      label: 'Accept the Irrigation Appeal', hint: 'File your arrival first. The reedworks need a pump axle and gasket.',
+      lines: ['Registrar Sedge: Your arrival is approved. Wonderful. The village water has been appealing its departure for forty years.', 'Our axle is at the west kiln. The gasket washed up at the north pump. Take the new survey bridge, keep rolling through the canals, and bring both to my pump court.'],
+      doneLines: ['Registrar Sedge: Running water. We had nearly forgotten it could do that without a permit. The east levee is yours.'],
+    },
+    {
+      id: 'kiln-keeper', x: -26.2, y: 3.8, z: -30, kind: 'npc', doneFlag: 'irrigation-restored', label: 'Kiln keeper Nef', hint: 'Ask about the abandoned reedworks.',
+      lines: ['Nef: We glazed the whole canal blue so future archaeologists would know it used to be wet.', 'Take the axle north. Stay in one piece on the sand. Or fewer pieces, if that makes you faster.'],
+      doneLines: ['Nef: The village can make pots again. We were running out of things to bury applications in.'],
+    },
+    {
+      id: 'restore-irrigation', x: -26, y: 4.4, z: -58, kind: 'quest', flag: 'irrigation-restored', doneFlag: 'irrigation-restored', requires: ['irrigation-open', 'ceramic-axle', 'reed-gasket'],
+      label: 'Restore the village pump', hint: 'Bring the ceramic axle and reed gasket to the water registrar.',
+      lines: ['Registrar Sedge fits the axle. The reed seal holds. The wheel turns and the dry east levee rises.', 'Water restored. The village may now complain about something else.'],
+      doneLines: ['The pump is running. Take the turquoise levee east, then south to the archive. No sand on the return trip.'],
+    },
   ],
   props: [
     // Pyramid and obelisks sit behind the walkable course, leaving the camera open.
@@ -81,6 +127,16 @@ export default {
     { type: 'cylinder', x: 25, y: -0.1, z: -3, r: 1.3, h: 3, color: '#c88344' },
     { type: 'torus', x: -13, y: -0.9, z: 4, r: 2, color: '#e1c085', ry: 0.6 },
     { type: 'box', x: 13, y: -0.8, z: 13, w: 4, h: 1.8, d: 2, color: '#967649', ry: 0.35 },
+    // Faience canals and reed silhouettes distinguish the second district.
+    { motif: 'waterwheel', x: -33.5, y: 2.5, z: -56, scale: 1.6, color: '#58c5c5', activeFlag: 'irrigation-restored' },
+    { motif: 'sarcophagus', x: 5, y: 3.2, z: -26, scale: 1.2, color: '#247c92', ry: 0.4 },
+    { motif: 'sarcophagus', x: -29.8, y: 3.8, z: -31, scale: 1.1, color: '#287789', ry: -0.3 },
+    { motif: 'papyrus', x: -29.6, y: 2.2, z: -40, scale: 1.7, color: '#718f62' },
+    { motif: 'papyrus', x: -18.5, y: 2.2, z: -47, scale: 2, color: '#7c9c66' },
+    { motif: 'papyrus', x: -30, y: 2.2, z: -51, scale: 1.4, color: '#7eaa75' },
+    { type: 'box', x: -31.8, y: 1.9, z: -43, w: 3.2, h: 0.2, d: 31, color: '#246b89' },
+    { type: 'box', x: -12, y: 2, z: -36.5, w: 22, h: 0.2, d: 2, color: '#296c85' },
+    { type: 'cone', x: -37, y: 2, z: -64, r: 8, h: 8, color: '#9c955e', ry: 0.6 },
   ],
   labels: [
     { x: 0, y: 3.5, z: 9, text: 'ROLL TO SKIM THE SAND' },
@@ -88,6 +144,10 @@ export default {
     { x: 13, y: 3.9, z: -4, text: 'BURIAL STAMP  >' },
     { x: 0, y: 7.4, z: -18.4, text: 'DEPARTMENT OF LAST RESPECTS' },
     { x: -8, y: 4.3, z: -4, text: 'OPTIONAL: GENUINE FAKE' },
+    { x: 0, y: 6.5, z: -25, text: 'LEG 2: THE IRRIGATION APPEAL' },
+    { x: -14, y: 6.4, z: -32, text: '< KILN AXLE: KEEP ROLLING' },
+    { x: -24, y: 7.1, z: -40, text: 'PUMP COURT: NORTH' },
+    { x: -24, y: 8.1, z: -58, text: 'RESTORE WATER / OPEN LEVEE' },
   ],
   route: [
     'From the quay at (0,15), collapse and roll north across the 10m silt crossing. Collect the silt stamp at (0,3). Jump the 0.6m lip onto the plaza at (0,-4).',

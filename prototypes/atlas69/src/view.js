@@ -1,4 +1,5 @@
 import * as THREE from '../vendor/three.webgpu.js';
+import { createMotif } from './motifs.js';
 
 // Atlas experiments own this renderer. Geometry comes directly from the collision
 // surfaces; decoration never creates an invisible ledge or a compulsory obstacle.
@@ -276,6 +277,17 @@ export async function createView(canvas) {
   }
 
   function drawProp(p) {
+    if (p.motif) {
+      const motif = createMotif(p, current.palette);
+      if (motif) {
+        content.add(motif.group);
+        for (const animation of motif.animations) animated.push({ type: 'motif', ...animation });
+        // These authored motifs stand outside player routes but still provide
+        // camera clearance. Their meshes are batched by material per joint.
+        motif.group.traverse(obj => { if (obj.isMesh) occluders.push(obj); });
+      }
+      return;
+    }
     let geometry;
     const w = p.w ?? (p.r !== undefined ? p.r * 2 : 1), h = p.h ?? 1, d = p.d ?? w, r = p.r ?? w / 2;
     if (p.type === 'cylinder') geometry = new THREE.CylinderGeometry(r, r, h, 10);
@@ -292,12 +304,23 @@ export async function createView(canvas) {
 
   function drawPickup(p) {
     const group = new THREE.Group(); group.position.set(p.x, p.y, p.z); content.add(group);
-    const color = p.optional ? '#f6a6e2' : current.palette.accent;
-    const token = mesh(new THREE.OctahedronGeometry(0.34), color, group);
-    const hoop = torus(0, 0, 0, 0.52, 0.025, '#fff5d5', group);
+    const color = p.optional ? '#f6a6e2' : p.quest ? current.palette.secondary : current.palette.accent;
+    let geometry = new THREE.OctahedronGeometry(0.34);
+    if (p.quest) {
+      geometry.dispose();
+      geometry = current.mechanic === 'sand' ? new THREE.BoxGeometry(.43, .6, .16)
+        : current.mechanic === 'magnet' ? new THREE.TorusGeometry(.28, .1, 5, 8)
+          : current.mechanic === 'heat' ? new THREE.SphereGeometry(.32, 8, 6)
+            : new THREE.DodecahedronGeometry(.33, 0);
+    }
+    const token = mesh(geometry, color, group);
+    const hoop = p.quest
+      ? mesh(new THREE.TorusGeometry(.55, .035, 4, 4), '#fff5d5', group)
+      : torus(0, 0, 0, 0.52, 0.025, '#fff5d5', group);
+    if (p.quest) hoop.rotation.z = Math.PI / 4;
     const stem = mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.55, 5), color, group, true);
     stem.position.y = -0.7;
-    const marker = label(p.optional ? 'BONUS' : p.label, p.x, p.y + 1.1, p.z, 3.5, true);
+    const marker = label(p.optional ? 'BONUS' : p.quest ? 'LEG 2: ' + p.label : p.label, p.x, p.y + 1.1, p.z, p.quest ? 4.3 : 3.5, true);
     pickups.push({ p, group, token, hoop, marker, locked: null });
   }
 
@@ -330,7 +353,17 @@ export async function createView(canvas) {
   function drawInteractable(item) {
     const group = new THREE.Group(); group.position.set(item.x, item.y, item.z); content.add(group);
     let indicator;
-    if (item.kind === 'return' || item.kind === 'goal') {
+    if (item.kind === 'quest') {
+      indicator = mesh(new THREE.TorusGeometry(1.12, .09, 5, 4), current.palette.secondary, group);
+      indicator.position.y = 1.3; indicator.rotation.z = Math.PI / 4;
+      const inner = mesh(new THREE.TorusGeometry(.73, .035, 4, 4), '#eee0ba', group);
+      inner.position.y = 1.3; inner.rotation.z = Math.PI / 4;
+      for (const x of [-1.15, 1.15]) {
+        cylinder(x,.6,0,.12,1.2,current.palette.secondary,group);
+        const pennant=box(x,1.65,0,.32,.65,.09,current.palette.accent,group);pennant.rotation.z=x<0?-.15:.15;
+      }
+      const floorRing=torus(0,.045,0,1.3,.045,current.palette.secondary,group);floorRing.rotation.x=-Math.PI/2;
+    } else if (item.kind === 'return' || item.kind === 'goal') {
       const color = item.kind === 'return' ? '#b2dae6' : current.palette.accent;
       indicator = torus(0, 1.28, 0, 1.1, 0.09, color, group);
       cylinder(-1.12, 0.48, 0, 0.13, 0.95, color, group);
@@ -342,21 +375,27 @@ export async function createView(canvas) {
       indicator = sphere(0, 0.85, 0, 0.24, current.palette.accent, group);
       const handle = cylinder(0, 0.7, 0, 0.05, 0.45, '#e4e0cd', group);
       handle.rotation.z = -0.35;
+      if (item.flag === current.leg2?.entryFlag) {
+        const badge=mesh(new THREE.TorusGeometry(.46,.055,4,4),current.palette.secondary,group);
+        badge.position.y=1.5;badge.rotation.z=Math.PI/4;
+        for(const x of [-.12,.12])box(x,1.5,0,.055,.38,.05,'#eee0ba',group);
+      }
     } else drawNpc(group);
-    const marker = label(item.kind === 'return' ? 'RETURN TO ATLAS' : item.label, item.x, item.y + 2.7, item.z, item.kind === 'return' ? 4 : 4.5, true);
-    interactables.push({ item, group, indicator, marker });
+    const marker = label(item.kind === 'return' ? 'RETURN TO ATLAS' : item.label, item.x, item.y + (item.kind === 'quest' ? 3 : 2.7), item.z, item.kind === 'return' ? 4 : 4.5, true);
+    interactables.push({ item, group, indicator, marker, markerState: '' });
   }
 
   function drawBackdrop() {
     const { bounds: b, palette: p, mechanic } = current;
     const cx = (b.minX + b.maxX) / 2, cz = (b.minZ + b.maxZ) / 2;
     if (mechanic === 'sand') {
-      const ground = mesh(new THREE.PlaneGeometry(350, 350), p.fog);
+      const width=b.maxX-b.minX, depth=b.maxZ-b.minZ;
+      const ground = mesh(new THREE.PlaneGeometry(Math.max(350,width+200),Math.max(350,depth+200)), p.fog);
       ground.rotation.x = -Math.PI / 2; ground.position.set(cx, -4, cz);
       for (let i = 0; i < 13; i++) {
-        const a = i / 13 * TAU, r = 55 + (i % 3) * 12;
+        const a = i / 13 * TAU;
         const dune = mesh(new THREE.ConeGeometry(13 + i % 4 * 4, 11 + i % 3 * 5, 4), i % 2 ? p.secondary : p.ground);
-        dune.position.set(cx + Math.cos(a) * r, -2, cz + Math.sin(a) * r);
+        dune.position.set(cx + Math.cos(a) * (width/2+42+(i%3)*9), -2, cz + Math.sin(a) * (depth/2+42+(i%3)*9));
         dune.rotation.y = a;
       }
     } else if (mechanic === 'magnet') {
@@ -370,8 +409,9 @@ export async function createView(canvas) {
       const floor = mesh(new THREE.PlaneGeometry(300, 300), '#1c2930');
       floor.rotation.x = -Math.PI / 2; floor.position.y = -11;
     } else if (mechanic === 'heat') {
-      const counter = box(cx, -7, cz, 160, 5, 140, '#7c4541');
-      box(cx, -4.4, cz, 160, 0.15, 140, '#d8b192');
+      const width=Math.max(160,b.maxX-b.minX+70),depth=Math.max(140,b.maxZ-b.minZ+70);
+      box(cx, -7, cz, width, 5, depth, '#7c4541');
+      box(cx, -4.4, cz, width, 0.15, depth, '#d8b192');
       for (let i = 0; i < 7; i++) {
         const x = b.minX - 12 + i * 13, z = b.minZ - 17;
         const jar = cylinder(x, 3, z, 3.2, 14, i % 2 ? '#647663' : '#b78061');
@@ -484,10 +524,10 @@ export async function createView(canvas) {
       group.visible = visible; marker.visible = visible;
       if (locked !== pickup.locked) {
         pickup.locked = locked;
-        token.material.color.set(locked ? '#84909c' : item.optional ? '#f6a6e2' : current.palette.accent);
+        token.material.color.set(locked ? '#84909c' : item.optional ? '#f6a6e2' : item.quest ? current.palette.secondary : current.palette.accent);
         hoop.material.color.set(locked ? '#637180' : '#fff5d5');
         const oldMap = marker.material.map;
-        marker.material.map = textTexture(locked ? 'LOCKED: ' + item.label : item.optional ? 'BONUS' : item.label, current.palette.accent, true);
+        marker.material.map = textTexture(locked ? 'LOCKED: ' + item.label : item.optional ? 'BONUS' : item.quest ? 'LEG 2: ' + item.label : item.label, current.palette.accent, true);
         marker.material.needsUpdate = true; oldMap.dispose();
       }
       token.rotation.y = t * 1.5;
@@ -495,15 +535,32 @@ export async function createView(canvas) {
       token.position.y = Math.sin(t * 3 + item.x) * 0.09;
       marker.material.opacity = 1;
     }
-    for (const { item, indicator } of interactables) {
+    for (const interaction of interactables) {
+      const { item, indicator, marker } = interaction;
+      const prerequisites = !item.requires || item.requires.every(flag => state.flags.has(flag) || state.collected.has(flag));
       if (item.kind === 'goal' && indicator) {
-        const ready = current.pickups.filter(token => !token.optional).every(token => state.collected.has(token.id))
-          && (!item.requires || item.requires.every(flag => state.flags.has(flag) || state.collected.has(flag)));
+        const ready = current.pickups.filter(token => !token.optional && !token.quest).every(token => state.collected.has(token.id)) && prerequisites;
         indicator.material.color.set(state.complete ? '#adffd5' : ready ? current.palette.accent : '#7e8c96');
         indicator.scale.setScalar(ready && !state.complete ? 1 + Math.sin(t * 3) * 0.025 : 1);
         indicator.rotation.z = t * 0.13;
+      } else if (item.kind === 'quest' && indicator) {
+        const complete = state.flags.has(item.flag);
+        indicator.material.color.set(complete ? '#adffd5' : prerequisites ? current.palette.secondary : '#7e8c96');
+        indicator.scale.setScalar(prerequisites && !complete ? 1 + Math.sin(t*3)*.025 : 1);
+        const status = complete ? 'LEG 2 COMPLETE' : prerequisites ? 'READY: ' + item.label : item.label;
+        if (interaction.markerState !== status) {
+          const old = marker.material.map;
+          marker.material.map = textTexture(status,current.palette.secondary,true);marker.material.needsUpdate=true;old.dispose();
+          interaction.markerState=status;
+        }
       } else if (item.kind === 'switch' && indicator) {
-        indicator.material.color.set(state.flags.has(item.flag) ? '#adffd5' : current.palette.accent);
+        indicator.material.color.set(state.flags.has(item.flag) ? '#adffd5' : prerequisites ? current.palette.accent : '#7e8c96');
+        if (item.flag === current.leg2?.entryFlag) {
+          const status=state.flags.has(item.flag)?'LEG 2 ACCEPTED':prerequisites?'ACCEPT: '+current.leg2.title:'FINISH LEG 1 TO ACCEPT';
+          if(interaction.markerState!==status){
+            const old=marker.material.map;marker.material.map=textTexture(status,current.palette.secondary,true);marker.material.needsUpdate=true;old.dispose();interaction.markerState=status;
+          }
+        }
       }
     }
     for (const a of animated) {
@@ -518,6 +575,12 @@ export async function createView(canvas) {
           puff.material.opacity = (1 - phase) * 0.38;
         });
       } else if (a.type === 'orbit') a.obj.rotation.z = t * 0.03;
+      else if (a.type === 'motif') {
+        const active=!a.activeFlag||state.flags.has(a.activeFlag);
+        if(a.hideInactive)a.obj.visible=active;
+        if(!active){a.startedAt=undefined;a.obj.rotation[a.axis]=a.base;}
+        else {a.startedAt??=t;a.obj.rotation[a.axis]=a.base+(t-a.startedAt)*a.speed;}
+      }
     }
     if (input.recenter) { yaw = 0; pitch = 0.79; distance = 13; fresh = true; }
     yaw += input.yaw || 0;

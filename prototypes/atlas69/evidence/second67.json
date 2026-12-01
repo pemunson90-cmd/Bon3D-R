@@ -1,0 +1,193 @@
+{
+  "method": "Fixed-step ordinary movement, jump, form, ability and use actions. No teleports or injected state.",
+  "notObserved": [
+    "Browser rendering",
+    "Actual audio",
+    "Physical device input",
+    "Real-time feel"
+  ],
+  "attempts": [
+    {
+      "at": "2026-12-01T22:18:39.679Z",
+      "command": "node prototypes/atlas69/evidence/second67.mjs",
+      "results": [
+        {
+          "world": "denile",
+          "passed": true,
+          "steps": 2407,
+          "primaryCompleteAt": 15.83,
+          "secondCompleteAt": 29.08,
+          "totalRouteSeconds": 40.03,
+          "routeRecoveries": 0,
+          "checkpointAfterReturn": "waterwheel-court",
+          "recoveryRetainsBothLegs": true,
+          "resetClearsBothLegs": true,
+          "physicalReturn": true,
+          "pickups": [
+            "archive-stamp",
+            "burial-stamp",
+            "ceramic-axle",
+            "reed-gasket",
+            "silt-stamp"
+          ],
+          "flags": [
+            "core-clear",
+            "irrigation-open",
+            "irrigation-restored",
+            "tomb-aligned"
+          ],
+          "notes": [
+            {
+              "label": "Original three-stamp goal remains independently completable",
+              "seconds": 15.83,
+              "x": 0,
+              "y": 3.2,
+              "z": -18.326,
+              "ground": "raised-archive",
+              "deaths": 0
+            },
+            {
+              "label": "West canal crossed and kiln axle recovered",
+              "seconds": 23.98,
+              "x": -24.071,
+              "y": 3.8,
+              "z": -32,
+              "ground": "kiln-island",
+              "deaths": 0
+            },
+            {
+              "label": "North reed channel crossed and pump gasket recovered",
+              "seconds": 28.5,
+              "x": -24,
+              "y": 4.4,
+              "z": -56.068,
+              "ground": "waterwheel-court",
+              "deaths": 0
+            },
+            {
+              "label": "Pump restored and dry return levee unlocked",
+              "seconds": 29.08,
+              "x": -25.951,
+              "y": 4.4,
+              "z": -57.95,
+              "ground": "waterwheel-court",
+              "deaths": 0
+            },
+            {
+              "label": "Connected dry return reaches original archive geometry",
+              "seconds": 39.32,
+              "x": 0,
+              "y": 3.2,
+              "z": -16.859,
+              "ground": "raised-archive",
+              "deaths": 0
+            },
+            {
+              "label": "Original departure window returns to comparison",
+              "seconds": 40.03,
+              "x": 3.358,
+              "y": 3.2,
+              "z": -16.997,
+              "ground": "raised-archive",
+              "deaths": 0
+            }
+          ],
+          "hashes": {
+            "../src/sim.js": "f1d088b239176289da5770c12cd12025c1e43a1db63cea8e2b94addef0b89d1b",
+            "../src/worlds/denile.js": "ef4df78e56628eba18ceaa6c57a9bf05b7717ca778be18fdfa7a32f2d0836e95"
+          }
+        },
+        {
+          "world": "industrial",
+          "passed": true,
+          "steps": 3393,
+          "primaryCompleteAt": 18.98,
+          "secondCompleteAt": 44.75,
+          "totalRouteSeconds": 56.47,
+          "routeRecoveries": 0,
+          "checkpointAfterReturn": "safety-coil-two",
+          "recoveryRetainsBothLegs": true,
+          "resetClearsBothLegs": true,
+          "physicalReturn": true,
+          "pickups": [
+            "east-relay",
+            "factory-spine",
+            "safety-relay-one",
+            "safety-relay-two",
+            "west-relay"
+          ],
+          "flags": [
+            "assembly-raised",
+            "coil-east",
+            "coil-west",
+            "core-clear",
+            "night-shift-open",
+            "night-shift-safe",
+            "safety-coil-one",
+            "safety-coil-two"
+          ],
+          "notes": [
+            {
+              "label": "Original backbone goal remains independently completable",
+              "seconds": 18.98,
+              "x": 15,
+              "y": 3.5,
+              "z": -15.625,
+              "ground": "quality-balcony",
+              "deaths": 0
+            },
+            {
+              "label": "North-pushing east belt crossed and first safety relay charged",
+              "seconds": 31.97,
+              "x": 45.069,
+              "y": 4.1,
+              "z": -14,
+              "ground": "safety-coil-one",
+              "deaths": 0
+            },
+            {
+              "label": "West-pushing north belt crossed and second safety relay charged",
+              "seconds": 43.45,
+              "x": 45,
+              "y": 4.7,
+              "z": -42.155,
+              "ground": "safety-coil-two",
+              "deaths": 0
+            },
+            {
+              "label": "Crew catwalk restored",
+              "seconds": 44.75,
+              "x": 46.911,
+              "y": 4.7,
+              "z": -43.918,
+              "ground": "safety-coil-two",
+              "deaths": 0
+            },
+            {
+              "label": "Connected amber catwalk returns to original quality balcony",
+              "seconds": 56.12,
+              "x": 18,
+              "y": 3.5,
+              "z": -15.071,
+              "ground": "quality-balcony",
+              "deaths": 0
+            },
+            {
+              "label": "Original dispatch portal returns to comparison",
+              "seconds": 56.47,
+              "x": 17.641,
+              "y": 3.5,
+              "z": -14.564,
+              "ground": "quality-balcony",
+              "deaths": 0
+            }
+          ],
+          "hashes": {
+            "../src/sim.js": "f1d088b239176289da5770c12cd12025c1e43a1db63cea8e2b94addef0b89d1b",
+            "../src/worlds/industrial.js": "2ad48de502249af1442de43a4551bd70f04426ce55a13e89b52e9d257977d147"
+          }
+        }
+      ]
+    }
+  ]
+}

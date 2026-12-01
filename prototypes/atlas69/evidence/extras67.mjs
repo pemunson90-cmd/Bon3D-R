@@ -88,7 +88,7 @@ for (const [question, run] of [
   try { results.push({ question, passed: true, ...run() }); }
   catch (error) { results.push({ question, passed: false, error: error.message }); }
 }
-writeFileSync(new URL('./extras67.json', import.meta.url), JSON.stringify({
+writeFileSync(new URL(process.argv[2] || './extras67.json', import.meta.url), JSON.stringify({
   recordedAt: new Date().toISOString(),
   evidenceKind: 'Ordinary input simulation only; no browser, render or device observation',
   results,

@@ -1,0 +1,204 @@
+{
+  "at": "2026-12-01T22:18:23.405Z",
+  "method": "Ordinary input simulation from fresh spawn through original goal, connected second leg, quest outcome, physical return to old terrain and atlas portal.",
+  "caveats": [
+    "No browser, renderer, audible output, physical device or human feel observation.",
+    "No player coordinates, velocities, items, flags or charge injected."
+  ],
+  "attempts": [
+    {
+      "at": "2026-12-01T22:18:23.405Z",
+      "world": "appetit",
+      "pass": true,
+      "steps": 3367
+    },
+    {
+      "at": "2026-12-01T22:18:23.405Z",
+      "world": "beyond",
+      "pass": true,
+      "steps": 4051
+    }
+  ],
+  "results": [
+    {
+      "world": "appetit",
+      "pass": true,
+      "steps": 3367,
+      "seconds": 56.12,
+      "coreGoalSeconds": 23.13,
+      "leg2GoalSeconds": 42.15,
+      "requiredCoreItems": [
+        "butter",
+        "crumb",
+        "stock"
+      ],
+      "questItems": [
+        "night-starter",
+        "citrus-glaze"
+      ],
+      "completedFlag": "night-service-restored",
+      "physicalReturn": true,
+      "recoveryRetainsProgress": true,
+      "freshReset": true,
+      "sourceHashes": {
+        "../src/sim.js": "f1d088b239176289da5770c12cd12025c1e43a1db63cea8e2b94addef0b89d1b",
+        "../src/worlds/appetit.js": "c9186a10f35de5a4fc20a41201bb42fb5140d676b88ca2bb3c8a75c8adb1b67c"
+      },
+      "notes": [
+        {
+          "label": "Original civic supper plated",
+          "seconds": 23.13,
+          "x": 0.11,
+          "y": 0.04,
+          "z": 15.09,
+          "ground": "mise-en-place",
+          "deaths": 0
+        },
+        {
+          "label": "Connected night service opened",
+          "seconds": 25.22,
+          "x": 8.84,
+          "y": 0,
+          "z": 14.02,
+          "ground": "kitchen-counter",
+          "deaths": 0
+        },
+        {
+          "label": "Second dough launch reached night starter",
+          "seconds": 31.87,
+          "x": 27,
+          "y": 2.6,
+          "z": -0.95,
+          "ground": "starter-shelf",
+          "deaths": 0
+        },
+        {
+          "label": "Stronger steam reached citrus loft",
+          "seconds": 39.03,
+          "x": 42,
+          "y": 4.5,
+          "z": -11.14,
+          "ground": "citrus-loft",
+          "deaths": 0
+        },
+        {
+          "label": "Night service restored; shortcut unfolded",
+          "seconds": 42.15,
+          "x": 32.15,
+          "y": 3,
+          "z": -12.26,
+          "ground": "night-dessert-pass",
+          "deaths": 0
+        },
+        {
+          "label": "Connected return reached original kitchen counter",
+          "seconds": 51.83,
+          "x": 12.16,
+          "y": 0.12,
+          "z": 5,
+          "ground": "dessert-return-link",
+          "deaths": 0
+        },
+        {
+          "label": "Original kitchen portal returned to atlas",
+          "seconds": 56.02,
+          "x": -3.35,
+          "y": 0.04,
+          "z": 13.94,
+          "ground": "mise-en-place",
+          "deaths": 0
+        }
+      ]
+    },
+    {
+      "world": "beyond",
+      "pass": true,
+      "steps": 4051,
+      "seconds": 67.52,
+      "coreGoalSeconds": 24.18,
+      "leg2GoalSeconds": 43.23,
+      "requiredCoreItems": [
+        "chart-rise",
+        "chart-drift",
+        "chart-return"
+      ],
+      "questItems": [
+        "near-lens",
+        "far-lens"
+      ],
+      "completedFlag": "relay-beacon-lit",
+      "physicalReturn": true,
+      "recoveryRetainsProgress": true,
+      "freshReset": true,
+      "sourceHashes": {
+        "../src/sim.js": "f1d088b239176289da5770c12cd12025c1e43a1db63cea8e2b94addef0b89d1b",
+        "../src/worlds/beyond.js": "9d17c542e3eafacfe0a0f3eb574b9625c1cd8cf834e3021448ac61aafefd1094"
+      },
+      "notes": [
+        {
+          "label": "Original boundary desk cleared",
+          "seconds": 24.18,
+          "x": 1.65,
+          "y": 6,
+          "z": -19.4,
+          "ground": "final-observatory",
+          "deaths": 0
+        },
+        {
+          "label": "Eastern slipway connected to original observatory",
+          "seconds": 27.7,
+          "x": 8.86,
+          "y": 6,
+          "z": -17.94,
+          "ground": "relay-slipway",
+          "deaths": 0
+        },
+        {
+          "label": "Near lens recovered; relay checkpoint reached",
+          "seconds": 34.43,
+          "x": 9,
+          "y": 8,
+          "z": -30.84,
+          "ground": "near-relay-moon",
+          "deaths": 0
+        },
+        {
+          "label": "Three-metre gravity ascent reached far lens",
+          "seconds": 41.73,
+          "x": -3.89,
+          "y": 11,
+          "z": -40.89,
+          "ground": "far-relay-moon",
+          "deaths": 0
+        },
+        {
+          "label": "Far-side beacon repaired",
+          "seconds": 43.23,
+          "x": -7.38,
+          "y": 11,
+          "z": -43.41,
+          "ground": "far-relay-moon",
+          "deaths": 0
+        },
+        {
+          "label": "Unpowered new return joined original golden gallery",
+          "seconds": 55.05,
+          "x": -10.16,
+          "y": 6,
+          "z": -18,
+          "ground": "home-gallery-a",
+          "deaths": 0
+        },
+        {
+          "label": "Original arrival portal returned to atlas",
+          "seconds": 67.42,
+          "x": -3.74,
+          "y": 1,
+          "z": 15.15,
+          "ground": "home-gallery-d",
+          "deaths": 0
+        }
+      ]
+    }
+  ]
+}

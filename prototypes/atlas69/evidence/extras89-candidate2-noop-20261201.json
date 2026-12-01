@@ -1,0 +1,77 @@
+{
+  "generatedAt": "2026-12-01T22:22:50.183Z",
+  "method": "Fresh-state ordinary-input routes. No coordinates, velocities, flags, charge or pickups injected.",
+  "caveats": [
+    "Simulation only. No browser, visual readability, real-time feel, audio or physical device verification."
+  ],
+  "routes": [
+    {
+      "id": "appetit",
+      "optionalId": "pepper",
+      "pass": true,
+      "completedRouteSeconds": 12.43,
+      "steps": 750,
+      "routeDeaths": 0,
+      "manualRecoveryRetainedOptional": true,
+      "recoveryCheckpoint": "mise-en-place",
+      "hashes": {
+        "../src/sim.js": "67b63ab72fbf126f0d08a32003e87e81b62cad920a5a36c0125a87e67f313687",
+        "../src/worlds/appetit.js": "16cdf52a37545b6a3f664cfa837908cf08bb03d4a3bed2f62b23d8e1f14ee21f"
+      },
+      "notes": [
+        {
+          "name": "Steam launch landed on pepper mill",
+          "seconds": 6.87,
+          "x": 0.64,
+          "y": 5,
+          "z": -4.53,
+          "ground": "pepper-mill-cap",
+          "deaths": 0
+        },
+        {
+          "name": "Physical kitchen return after pepper",
+          "seconds": 12.43,
+          "x": -3.46,
+          "y": 0.04,
+          "z": 13.85,
+          "ground": "mise-en-place",
+          "deaths": 0
+        }
+      ]
+    },
+    {
+      "id": "beyond",
+      "optionalId": "comet-stamp",
+      "pass": true,
+      "completedRouteSeconds": 28.38,
+      "steps": 1707,
+      "routeDeaths": 0,
+      "manualRecoveryRetainedOptional": true,
+      "recoveryCheckpoint": "second-observation",
+      "hashes": {
+        "../src/sim.js": "67b63ab72fbf126f0d08a32003e87e81b62cad920a5a36c0125a87e67f313687",
+        "../src/worlds/beyond.js": "b824a6c6baf7a2e6741abb22329bc02fc89bdb61d6b351a32906df4ba79c0319"
+      },
+      "notes": [
+        {
+          "name": "Low-gravity landing on comet perch",
+          "seconds": 21.02,
+          "x": 21.89,
+          "y": 5.5,
+          "z": 1.89,
+          "ground": "comet-perch",
+          "deaths": 0
+        },
+        {
+          "name": "Returned to second observation island",
+          "seconds": 28.38,
+          "x": 12.12,
+          "y": 4,
+          "z": -8.89,
+          "ground": "second-observation",
+          "deaths": 0
+        }
+      ]
+    }
+  ]
+}

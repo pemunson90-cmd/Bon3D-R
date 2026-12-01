@@ -18,7 +18,14 @@ const modules=['denile','industrial','appetit','beyond'];
 const worlds=await Promise.all(modules.map(id=>import(new URL(`src/worlds/${id}.js`,base))));
 assert.deepEqual(worlds.map(w=>w.default.number),[6,7,8,9]);
 for(const {default:w} of worlds){
-  assert.equal(w.pickups.filter(p=>!p.optional).length,3);
+  assert.equal(w.pickups.filter(p=>!p.optional&&!p.quest).length,3);
+  assert.equal(w.pickups.filter(p=>p.quest==='leg2').length,2);
+  assert.ok(w.leg2?.entryFlag&&w.leg2.completeFlag,'Second-leg state contract');
+  const entry=w.interactables.find(i=>i.flag===w.leg2.entryFlag);
+  const quest=w.interactables.find(i=>i.kind==='quest'&&i.flag===w.leg2.completeFlag);
+  assert.ok(entry.requires.includes('core-clear'),'First errand gates the local favor');
+  assert.ok(w.leg2.pickupIds.every(id=>quest.requires.includes(id)&&w.pickups.some(p=>p.id===id&&p.quest)),'Quest items actually gate outcome');
+  assert.ok(w.surfaces.some(s=>s.requires===w.leg2.completeFlag),'Quest unlocks tangible return geometry');
   assert.equal(new Set(w.surfaces.map(s=>s.id)).size,w.surfaces.length);
   assert.ok(w.interactables.some(i=>i.kind==='return'));assert.ok(w.interactables.some(i=>i.kind==='goal'));
 }
@@ -26,4 +33,4 @@ let authoredFiles=0;
 function scan(directory){for(const entry of readdirSync(new URL(directory,base),{withFileTypes:true})){const file=directory+entry.name;if(entry.isDirectory()){if(!['vendor','checkpoints'].includes(entry.name))scan(file+'/');}else if(/\.(js|mjs|md|css)$/.test(file)){assert.equal(readFileSync(new URL(file,base),'utf8').includes(String.fromCharCode(8212)),false,`No authored em dash in ${file}`);authoredFiles++;}}}
 scan('');
 const result={at:new Date().toISOString(),pass:true,build:receipt.build,artifactBytes:Buffer.byteLength(html),sha256:receipt.sha256,inlineScriptSyntax:'pass',externalScriptsAndStyles:0,embeddedLicense:true,sourceHashesVerified:Object.keys(receipt.sourceHashes).length,authoredFilesChecked:authoredFiles,worldNumbers:[6,7,8,9],rendered:false};
-writeFileSync(new URL('evidence/package-check.json',base),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));
+writeFileSync(new URL('evidence/package-check-candidate2.json',base),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));

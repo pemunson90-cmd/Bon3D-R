@@ -1,5 +1,20 @@
 # Atlas 6 to 9 prototype module contract
 
+## Candidate 2 connected-leg extension
+
+Current owner assignment: keep all four existing trips, add a substantial connected second leg with local quest, stronger art and verified return. Baseline is immutable in checkpoints/atlas69-before-second-legs-20261201. Work only in prototypes/atlas69 for this follow-up. Root owns sim/main/input/build/docs. Workers own explicitly assigned modules. Browser remains denied.
+
+- Preserve first-leg geometry/pickup IDs/goals and original optional objects. First goal sets flag `core-clear` and state.complete as before. Do not make new items requirements of the original goal.
+- Each world adds `leg2: { id:'leg2', title, summary, entryFlag, completeFlag, pickupIds:[...], route:[...] }`. Two new quest objects minimum, with `quest:'leg2'` on the pickup records. They are required only for this leg. Root requiredPickups ignores quest items for the original goal.
+- Entry is an existing-world connected junction with a `switch` interaction requiring `['core-clear']`, setting leg2.entryFlag, and revealing actual connecting surfaces using `requires:entryFlag`. Place quest giver near first goal or its return route, never overlapping its use prompt. Label directions/readable objective. Both legs coexist in one world, not separate scene loading.
+- Add a new `kind:'quest'` interactable: `flag:leg2.completeFlag`, `requires:[entryFlag,...pickupIds]`. Root engine sets flag and emits questcomplete; does not clear first completion. `doneFlag` may select doneLines independently from original completion. Quest completion must produce a tangible geometry shortcut or local outcome, usually return surfaces requiring completeFlag. An exit portal at the far end is fine, but also provide a verified continuous physical return path to original terrain.
+- Second leg should meaningfully extend geography (roughly 25-40m travel minimum), use the local rule in a new combination, have a checkpoint, two local quest objects and authored rationale. Preserve all provisional choices. Read current sim before sizing jumps. Node input-route checks permitted for owned world modules; no browser, test suite, Git or other workspaces.
+- `districts:[{id,name,description,x,z,radius,color}]` marks leg 1 and leg 2 on the HUD. These are atmosphere/wayfinding metadata, not invisible interactions.
+- Props may use optional `motif` instead of type to request richer renderer art: `papyrus`, `sarcophagus`, `waterwheel`, `coil`, `crane`, `gear`, `fork`, `cake`, `citrus`, `telescope`, `orrery`, `comet`. Fields x,y,z,color,scale(default1),ry are used. Keep motifs beyond walkable space. Ordinary primitive props still work.
+- Render must treat `quest` rings distinctly, react to own completion flag, and show the second-leg pickups even before unlocked as visibly locked. World bounds/backdrops may grow. No browser rendering claims.
+
+The original contract below remains the base unless this extension supersedes it.
+
 Local independent candidate. No canon decisions. Only this subtree and unique docs/HANDOFF_ATLAS69.md may change. Do not edit existing runtime, preview, package, or global docs. No em dashes in authored files. No browser access; the gate is denied. Root owns integration, simulation, UI, packaging and evidence.
 
 ## World module
