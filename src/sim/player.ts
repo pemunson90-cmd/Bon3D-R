@@ -21,10 +21,13 @@ export type Form = 'torso' | 'upright';
 export const TUNE = {
   gravity: 22,
   torsoSpeed: 6.5, uprightSpeed: 5,
-  groundAccel: 18, groundDecel: 22, airAccel: 8,
+  torsoAccel: 18, torsoDecel: 22, torsoSteer: 32, torsoDrag: 11, torsoBrake: 24,
+  uprightAccel: 34, uprightDecel: 42, uprightSteer: 42, uprightDrag: 34, uprightBrake: 48,
+  airAccel: 8,
   torsoJump: 6, uprightJump: 8, airJump: 7.5,
   coyote: 0.10, buffer: 0.12,
   chargeTime: 0.7, chargeMin: 7.5, chargeMax: 11.5,
+  thrustDuration: 0.28, thrustCooldown: 0.5,
   glideFall: 1.5, glideSpeed: 6, glideTime: 3,
   torsoR: 0.5, uprightR: 0.4, headUp: 1.0,
   walkNy: 0.67,                  // cos(48°)
@@ -47,6 +50,7 @@ export class Player {
   health = 4; maxHealth = 4;
   caps = new Set<string>(['roll', 'bounce']);
   rollPhase = 0;            // radians of visual rolling, driven by distance travelled
+  private rollOnLanding = false;
   airTime = 0;
   frozen = false;
   heartCd = 0;
@@ -59,6 +63,7 @@ export class Player {
     this.frozen = false; this.invuln = 0; this.knockT = 0; this.charging = false; this.charge = 0; this.boostT = 0;
     this.thrustT = 0; this.thrustCd = 0; this.thrustHit.clear(); this.gliding = false; this.glideT = 0; this.inUpdraft = false;
     this.airJumps = 0; this.coyote = 0; this.jumpBuf = 0; this.heartCd = 0; this.hurtFlash = 0; this.landSquash = 0; this.airTime = 0;
+    this.rollOnLanding = false;
     this.vel.x = this.vel.y = this.vel.z = 0;
   }
 
@@ -73,6 +78,7 @@ export class Player {
     if (yaw !== undefined) this.yaw = yaw;
     this.grounded = false; this.charging = false; this.charge = 0; this.boostT = 0;
     this.gliding = false; this.glideT = 0; this.airJumps = 0; this.knockT = 0; this.thrustT = 0;
+    this.rollOnLanding = false;
   }
 
   /** Change body configuration. Returns false (and changes nothing) if there is no room to stand. */
@@ -84,9 +90,11 @@ export class Player {
       if (!force && sphereBlocked(cols, this.pos.x, ny + TUNE.headUp + 0.05, this.pos.z, TUNE.uprightR - 0.06)) return false;
       this.form = 'upright'; this.r = TUNE.uprightR; this.pos.y = ny;
       this.charging = false; this.charge = 0; this.boostT = 0;
+      this.rollOnLanding = false;
     } else {
       this.form = 'torso'; this.r = TUNE.torsoR; this.pos.y = bottom + TUNE.torsoR;
       this.gliding = false;
+      this.rollOnLanding = !this.grounded && this.airTime > 0;
     }
     return true;
   }
@@ -97,9 +105,11 @@ export class Player {
     if (l < 1e-4) { dx = -Math.sin(this.yaw); dz = -Math.cos(this.yaw); } else { dx /= l; dz /= l; }
     this.vel.x = dx * power; this.vel.z = dz * power; this.vel.y = 5;
     this.grounded = false; this.knockT = 0.3; this.charging = false; this.charge = 0; this.boostT = 0; this.gliding = false;
+    this.rollOnLanding = false;
   }
 
-  step(dt: number, inp: SimInput, cols: Collider[], emit: (id: string) => void) {
+  step(dt: number, inp: SimInput, cols: Collider[], emit: (id: string) => void,
+    aim?: (manualYaw: number) => number | undefined) {
     const T = TUNE;
     this.prev.x = this.pos.x; this.prev.y = this.pos.y; this.prev.z = this.pos.z;
     const upright = this.form === 'upright';
@@ -118,12 +128,14 @@ export class Player {
     let im = hyp(ix, iz);
     if (im > 1) { ix /= im; iz /= im; im = 1; }
     if (this.knockT > 0 || this.frozen) { ix = 0; iz = 0; im = 0; }
-    const dirx = im > 0.05 ? ix / im : 0, dirz = im > 0.05 ? iz / im : 0;
+    // The touch and gamepad inputs have already applied their own dead zones.
+    const moving = im > 1e-5;
+    const dirx = moving ? ix / im : 0, dirz = moving ? iz / im : 0;
     const v = this.vel;
     const sp = hyp(v.x, v.z);
     const maxSp = upright ? T.uprightSpeed : T.torsoSpeed;
 
-    if (im > 0.15) this.yaw = angleApproach(this.yaw, yawOf(ix, iz), (this.charging ? 14 : upright ? 12 : 9) * dt);
+    if (moving) this.yaw = angleApproach(this.yaw, yawOf(ix, iz), (this.charging ? 14 : upright ? 16 : 9) * dt);
 
     // ── rev / brake ──
     const braking = inp.charge && this.grounded && this.knockT <= 0 && !this.frozen;
@@ -145,23 +157,31 @@ export class Player {
 
     // ── horizontal control ──
     if (this.grounded) {
-      if (braking) {
-        const ns = Math.max(0, sp - 24 * dt);
-        if (sp > 1e-5) { v.x *= ns / sp; v.z *= ns / sp; }
-      } else if (im > 0.05) {
-        let cap = maxSp * im;
-        if (sp > maxSp) cap = Math.max(maxSp, sp - (this.boostT > 0 ? 1.5 : upright ? 14 : 4) * dt);
-        const tx = dirx * cap, tz = dirz * cap;
-        const along = v.x * dirx + v.z * dirz;
-        const a = (along < 0 ? T.groundDecel : T.groundAccel) * dt;
-        const ddx = tx - v.x, ddz = tz - v.z;
-        const dl = hyp(ddx, ddz);
-        if (dl <= a) { v.x = tx; v.z = tz; } else { v.x += ddx / dl * a; v.z += ddz / dl * a; }
+      const speed = hyp(v.x, v.z);
+      if (braking || !moving) {
+        const drag = braking ? (upright ? T.uprightBrake : T.torsoBrake)
+          : upright ? T.uprightDrag : this.boostT > 0 ? 1.5 : T.torsoDrag;
+        if (speed > 1e-5) {
+          const carry = Math.max(0, speed - drag * dt) / speed;
+          v.x *= carry; v.z *= carry;
+        }
       } else {
-        // letting go of the stick slows a torso within about two metres; a rev launch keeps rolling
-        const fr = (upright ? T.groundDecel : this.boostT > 0 ? 1.5 : 11) * dt;
-        const ns = Math.max(0, sp - fr);
-        if (sp > 1e-5) { v.x *= ns / sp; v.z *= ns / sp; }
+        // A rev keeps its carry after release. Less stick asks to slow a regular roll down.
+        const overspeedDrag = this.boostT > 0 ? 1.5 : upright ? 14 : 4;
+        const excess = Math.max(0, speed - maxSp - overspeedDrag * dt);
+        const target = excess > 0 && this.boostT > 0 ? maxSp + excess : maxSp * im + excess * im * im;
+        const along = v.x * dirx + v.z * dirz;
+        const across = v.x * dirz - v.z * dirx;
+        const speedRate = along < 0 || along > target
+          ? (upright ? T.uprightDecel : T.torsoDecel)
+          : (upright ? T.uprightAccel : T.torsoAccel);
+        const forward = approach(along, target, speedRate * dt);
+        const lateral = approach(across, 0, (upright ? T.uprightSteer : T.torsoSteer) * dt);
+        // Simultaneous acceleration and turning must never add speed above the current roll or stick target.
+        const next = hyp(forward, lateral);
+        const carry = next > 0 ? Math.min(1, Math.max(speed, target) / next) : 1;
+        v.x = (dirx * forward + dirz * lateral) * carry;
+        v.z = (dirz * forward - dirx * lateral) * carry;
       }
       // rolling torsos pick up speed on slopes
       if (!upright && this.gny < 0.999 && !braking) {
@@ -188,6 +208,7 @@ export class Player {
         emit('jump');
       } else if (this.caps.has('airjump') && this.airJumps < 1) {
         v.y = T.airJump; this.airJumps++; this.jumpBuf = 0; this.gliding = false; jumped = true;
+        this.rollOnLanding = false;
         emit('flap');
       }
     }
@@ -195,7 +216,9 @@ export class Player {
 
     // ── thrust ──
     if (inp.attack && this.caps.has('thrust') && this.thrustCd <= 0 && this.knockT <= 0 && !this.frozen) {
-      this.thrustT = 0.28; this.thrustCd = 0.5; this.thrustHit.clear();
+      const aimed = aim?.(this.yaw);
+      if (aimed !== undefined) this.yaw = aimed;
+      this.thrustT = T.thrustDuration; this.thrustCd = T.thrustCooldown; this.thrustHit.clear();
       const s = Math.max(sp, this.grounded ? (upright ? 7 : 8) : sp + 1.5);
       v.x = Math.sin(this.yaw) * s; v.z = Math.cos(this.yaw) * s;
       emit('thrust');
@@ -261,10 +284,21 @@ export class Player {
     }
     if (ground) {
       if (!wasGrounded) {
-        if (fallSpeed > 5 && this.airTime > 0.15) { emit('land'); this.landSquash = 1; }
+        if (fallSpeed > 5 && this.airTime > 0.15) {
+          if (this.rollOnLanding && !inp.charge && im >= 0.5) {
+            // A moving jump can land in a roll. Use the post-collision direction and cap at normal roll speed.
+            const speed = hyp(v.x, v.z);
+            if (speed > 2 && speed < T.torsoSpeed && v.x * dirx + v.z * dirz > speed * 0.75) {
+              const carry = Math.min(T.torsoSpeed, speed + fallSpeed * 0.2) / speed;
+              v.x *= carry; v.z *= carry;
+            }
+          }
+          emit('land'); this.landSquash = 1;
+        }
         this.airJumps = 0; this.glideT = 0;
         if (this.gliding) { this.gliding = false; emit('glide_end'); }
       }
+      this.rollOnLanding = false;
       this.grounded = true; this.gnx = gnx; this.gny = gny; this.gnz = gnz;
       this.airTime = 0;
     } else {

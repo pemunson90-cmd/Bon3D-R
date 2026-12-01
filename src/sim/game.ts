@@ -2,14 +2,17 @@
 // No rendering or browser APIs in here, so the whole thing can be stepped headless in tests.
 import { Collider, Contact, sphereVs, sphereBlocked, surfaceBelow } from './colliders';
 import { V3, v3, hyp, dist3, clamp, approach, rng, yawOf, angleApproach } from './math';
-import { Player, SimInput, emptyInput, Form } from './player';
+import { Player, SimInput, emptyInput, Form, TUNE } from './player';
+import { AimTarget, assistedThrustYaw, clearThrustPath } from './combat';
+import type { ActivityDef, DoorDef } from './expansion-types';
 import {
-  Level, buildLevel, KILL_Y, zoneAt, CollectibleDef, GateDef, BlockDef, EnemyDef, OVERLOOK, YARD, BELFRY, HOLLOW, ZONE_NAMES,
+  Level, buildLevel, KILL_Y, zoneAt, CollectibleDef, GateDef, BlockDef, CheckpointDef, EnemyDef, OVERLOOK, YARD, BELFRY, HOLLOW, ZONE_NAMES,
 } from './level';
 import { Boss, BossHost, Francis, Bat, Lilith } from './bosses';
 import { RailSeg, railPos, STATIONS } from './rail';
 import { KV, MemoryKV, SaveData, SCHEMA, loadSave, writeSave, clearSave, LoadStatus } from './save';
 import { BONES, SKILLS, DIALOGUE, LORE, TUTORIALS, Line, SkillDef } from '../data/defs';
+import { defaultLegacyJank, LEGACY_JANK, legacyJankEnabled } from '../data/legacy-jank';
 
 export type Mode = 'play' | 'dialogue' | 'card' | 'cutscene' | 'rail' | 'choice' | 'complete';
 export interface SimEvent { t: string; id?: string; x?: number; y?: number; z?: number; a?: number; text?: string; who?: string }
@@ -29,6 +32,11 @@ export interface Cart {
 
 const _c: Contact = { nx: 0, ny: 0, nz: 0, depth: 0 };
 const FRAG_TOTAL_NOTE = 'fragments';
+const CHECKPOINT_REACH = 2.5;
+const CHECKPOINT_SHELTER = 2.6;
+const CHECKPOINT_FLOOR_TOLERANCE = 0.7;
+const RESPAWN_GRACE = 1.5;
+const LANDING_MARGIN = 0.08;
 
 export class Game implements BossHost {
   level: Level;
@@ -66,6 +74,9 @@ export class Game implements BossHost {
   prompt: { label: string; kind: string } | null = null;
   deadT = 0;
   textSpeed = 48;
+  aimAssist = true;
+  legacyJank = defaultLegacyJank();
+  activity: { id: string; stage: number; elapsed: number } | null = null;
   hintCool = 0;
   hazardHot: Record<string, boolean> = {};
   crusherOff: Record<string, number> = {};
@@ -104,6 +115,7 @@ export class Game implements BossHost {
     this.dialogue = null; this.card = null; this.choice = null; this.cutscene = null;
     this.deadT = 0; this.cart.riding = false; this.cart.at = 'stationA'; this.parkCart();
     this.player.resetTransient(); this.fleeT = 0;
+    this.activity = null;
     this.events.length = 0;
   }
 
@@ -139,14 +151,15 @@ export class Game implements BossHost {
     this.bones.add('ribcage'); this.bones.add('pelvis');
     this.resetRuntime();
     const p = this.player;
-    p.maxHealth = d.maxHealth; p.health = p.maxHealth;
+    p.maxHealth = d.maxHealth;
     this.repairDerived();
+    p.health = p.maxHealth;
     this.recomputeCaps();
     this.refreshWorld(true);
-    p.form = 'torso'; p.r = 0.5;
+    p.form = 'torso'; p.r = TUNE.torsoR;
     this.placeAtCheckpoint();
     if (d.form === 'upright' && this.bones.has('legs')) p.setForm('upright', this.cols);
-    p.invuln = 1.5;   // the same grace a respawn gives
+    p.invuln = RESPAWN_GRACE;
     this.mode = 'play';
     this.zone = zoneAt(p.pos, 'arena'); this.bannerZone = '';
     return true;
@@ -288,20 +301,36 @@ export class Game implements BossHost {
     this.sfx('death'); this.fx('scatter', this.player.pos.x, this.player.pos.y, this.player.pos.z);
   }
   private placeAtCheckpoint() {
-    const cp = this.level.checkpoints.find(c => c.id === this.checkpointId) ?? this.level.checkpoints.find(c => c.id === 'cp_spawn')!;
+    let cp = this.level.checkpoints.find(c => c.id === this.checkpointId);
+    if (cp?.needFlag && !this.flags.has(cp.needFlag)) {
+      const fallback = cp.id === 'cp_threshold' && this.defeated.has('bat') ? 'cp_lilith' : 'cp_town';
+      cp = this.level.checkpoints.find(c => c.id === fallback);
+    }
+    const floor = cp ? this.checkpointLanding(cp.pos) : null;
     const p = this.player;
-    p.teleport(cp.pos.x, cp.pos.y + p.r + 0.08, cp.pos.z, cp.yaw);
+    if (cp && floor !== null) {
+      this.checkpointId = cp.id;
+      p.teleport(cp.pos.x, floor + p.r + LANDING_MARGIN, cp.pos.z, cp.yaw);
+      this.excludeCheckpointEnemies(cp);
+      return;
+    }
+    this.checkpointId = 'cp_spawn';
+    const { spawn, spawnYaw } = this.level;
+    p.teleport(spawn.x, spawn.y, spawn.z, spawnYaw);
   }
   respawn() {
     const p = this.player;
-    this.deadT = 0; p.frozen = false;
-    p.health = p.maxHealth; p.invuln = 1.5;
+    this.activity = null;
+    this.deadT = 0;
     const wantUpright = p.form === 'upright';
-    p.form = 'torso'; p.r = 0.5;
+    p.resetTransient();
+    p.health = p.maxHealth; p.invuln = RESPAWN_GRACE;
+    p.form = 'torso'; p.r = TUNE.torsoR;
+    for (const b of this.bossList) if (b.active) b.reset();
+    this.updateGates(99);
+    for (const e of this.enemies) { e.alive = true; this.resetEnemy(e); }
     this.placeAtCheckpoint();
     if (wantUpright) p.setForm('upright', this.cols);
-    for (const b of this.bossList) if (b.active) b.reset();
-    for (const e of this.enemies) { e.alive = true; e.pos = { ...e.def.home }; e.state = 'idle'; e.t = 1; }
     this.drops.length = 0;
     this.cart.riding = false;
     this.mode = 'play';
@@ -432,7 +461,7 @@ export class Game implements BossHost {
       else { this.sfx('deny'); this.hint('No room to stand up here.'); }
     }
     const before = p.health;
-    p.step(dt, inp, this.cols, id => this.onPlayerSfx(id));
+    p.step(dt, inp, this.cols, id => this.onPlayerSfx(id), yaw => this.aimThrust(yaw));
     void before;
 
     if (inp.ability && p.caps.has('heart') && p.heartCd <= 0) this.doHeart();
@@ -441,13 +470,14 @@ export class Game implements BossHost {
     this.hitChecks();
     this.updatePads();
     this.updateHazards();
+    this.updateCheckpoints();
     this.updateEnemies(dt);
     for (const b of this.bossList) { b.update(dt, this); this.bossBody(b); }
     this.checkFled(dt);
     this.updatePickups(dt);
-    this.updateCheckpoints();
     this.updateTriggers();
     this.updateInteract(inp);
+    this.updateActivity(dt);
 
     if (p.pos.y < KILL_Y) { this.sfx('fall'); this.respawn(); this.toast('Mind the gap.'); }
     const z = zoneAt(p.pos, this.zone);
@@ -537,6 +567,21 @@ export class Game implements BossHost {
   }
 
   // ───────────────────────── attacks landing on things ─────────────────────────
+  private thrustOrigin(): V3 {
+    const p = this.player;
+    return v3(p.pos.x, p.pos.y + (p.form === 'upright' ? 0.5 : 0.1), p.pos.z);
+  }
+
+  private aimThrust(yaw: number): number | undefined {
+    if (!this.aimAssist) return;
+    const targets: AimTarget[] = [];
+    for (const e of this.enemies) if (e.alive && this.enemyActive(e)) targets.push({ pos: v3(e.pos.x, e.pos.y + 0.4, e.pos.z) });
+    for (const b of this.bossList) if (b.active && b.vulnerable && !(b as any).hidden) targets.push({ pos: v3(b.pos.x, b.pos.y + (b.id === 'bat' ? 0 : 1.1), b.pos.z) });
+    for (const c of this.level.crates) if (!this.broken.has(c.id)) targets.push({ pos: c.col.c, colliderId: c.col.id });
+    for (const g of this.level.gongs) if (!this.flags.has(g.flag)) targets.push({ pos: g.pos });
+    return assistedThrustYaw(this.thrustOrigin(), yaw, targets, this.cols);
+  }
+
   private hitChecks() {
     const p = this.player;
     const fx = Math.sin(p.yaw), fz = Math.cos(p.yaw);
@@ -549,6 +594,7 @@ export class Game implements BossHost {
     }
     const tx = p.pos.x + fx * 1.15, ty = p.pos.y + (p.form === 'upright' ? 0.5 : 0.1), tz = p.pos.z + fz * 1.15;
     const tR = 1.0;
+    const origin = this.thrustOrigin();
     const sp = p.speedH() || 1;
     const vx = p.vel.x / sp, vz = p.vel.z / sp;
 
@@ -557,19 +603,19 @@ export class Game implements BossHost {
       const allowThrust = thrust;
       const allowRam = ram && cr.kind !== 'bramble';
       let hit = false;
-      if (allowThrust && sphereVs(cr.col, tx, ty, tz, tR, _c)) hit = true;
+      if (allowThrust && sphereVs(cr.col, tx, ty, tz, tR, _c) && clearThrustPath(this.cols, origin, cr.col.c, cr.col.id)) hit = true;
       if (!hit && allowRam && sphereVs(cr.col, p.pos.x + vx * 0.3, p.pos.y, p.pos.z + vz * 0.3, p.r + 0.3, _c)) hit = true;
       if (hit) this.breakCrate(cr.id);
       else if (ram && cr.kind === 'bramble' && sphereVs(cr.col, p.pos.x + vx * 0.3, p.pos.y, p.pos.z + vz * 0.3, p.r + 0.2, _c)) this.hint('Brambles shrug off rolling. Something pointy, perhaps.');
     }
     for (const g of this.level.gongs) {
       if (this.flags.has(g.flag)) continue;
-      if ((thrust && Math.hypot(tx - g.pos.x, ty - g.pos.y, tz - g.pos.z) < tR + 0.7) || dist3(p.pos, g.pos) < p.r + 0.9) this.ringGong(g.id);
+      if ((thrust && Math.hypot(tx - g.pos.x, ty - g.pos.y, tz - g.pos.z) < tR + 0.7 && clearThrustPath(this.cols, origin, g.pos)) || dist3(p.pos, g.pos) < p.r + 0.9) this.ringGong(g.id);
     }
     for (const e of this.enemies) {
       if (!e.alive || !this.enemyActive(e)) continue;
       const ey = e.pos.y + 0.4;
-      const hit = (thrust && Math.hypot(tx - e.pos.x, ty - ey, tz - e.pos.z) < tR + 0.6)
+      const hit = (thrust && Math.hypot(tx - e.pos.x, ty - ey, tz - e.pos.z) < tR + 0.6 && clearThrustPath(this.cols, origin, v3(e.pos.x, ey, e.pos.z)))
         || (ram && Math.hypot(p.pos.x - e.pos.x, p.pos.y - ey, p.pos.z - e.pos.z) < p.r + 0.75);
       if (hit) this.killEnemy(e);
     }
@@ -581,14 +627,14 @@ export class Game implements BossHost {
       const by = b.pos.y + (b.id === 'bat' ? 0 : 1.1);
       const key = b.id;
       let hit = false;
-      if (thrust && !p.thrustHit.has(key) && Math.hypot(tx - b.pos.x, (ty - by) * 0.6, tz - b.pos.z) < tR + b.hitR) hit = true;
+      if (thrust && !p.thrustHit.has(key) && Math.hypot(tx - b.pos.x, (ty - by) * 0.6, tz - b.pos.z) < tR + b.hitR && clearThrustPath(this.cols, origin, v3(b.pos.x, by, b.pos.z))) hit = true;
       if (!hit && ram && Math.hypot(p.pos.x - b.pos.x, (p.pos.y - by) * 0.6, p.pos.z - b.pos.z) < p.r + b.hitR + 0.15) hit = true;
       if (hit) {
         p.thrustHit.add(key);
         const res = b.takeHit(this);
         // bounce off either way; a clean hit also grants a moment of safety
         p.knock(b.pos.x, b.pos.z, 5.5); p.vel.y = 4.5; p.knockT = 0.18; p.boostT = 0;
-        if (res === 'hit') { p.invuln = Math.max(p.invuln, 0.8); this.emit({ t: 'rumble', a: 0.5 }); }
+        if (res === 'hit') { p.invuln = Math.max(p.invuln, 0.8); this.emit({ t: 'rumble', a: 0.5 }); this.emit({ t: 'pokehit' }); }
       }
     }
   }
@@ -615,6 +661,7 @@ export class Game implements BossHost {
 
   private killEnemy(e: EnemyState) {
     e.alive = false;
+    this.emit({ t: 'pokehit' }); this.emit({ t: 'rumble', a: 0.2 });
     this.sfx('enemy_die', e.pos.x, e.pos.y, e.pos.z); this.fx('debris', e.pos.x, e.pos.y + 0.4, e.pos.z);
     if (this.player.health < this.player.maxHealth) this.drops.push({ pos: v3(e.pos.x, e.pos.y + 0.7, e.pos.z), life: 12, pull: false });
   }
@@ -713,19 +760,40 @@ export class Game implements BossHost {
 
   // ───────────────────────── enemies ─────────────────────────
   enemyActive(e: EnemyState): boolean { return !e.def.needFlag || this.flags.has(e.def.needFlag); }
+
+  private resetEnemy(e: EnemyState) {
+    e.pos = { ...e.def.home };
+    e.prev = { ...e.pos };
+    e.state = 'idle'; e.t = 1; e.vx = 0; e.vz = 0; e.hop = 0; e.yaw = 0;
+  }
+
+  private insideCheckpointShelter(cp: CheckpointDef, x: number, y: number, z: number): boolean {
+    return hyp(x - cp.pos.x, z - cp.pos.z) < CHECKPOINT_SHELTER && Math.abs(y - cp.pos.y) < 1.25;
+  }
+
+  private excludeCheckpointEnemies(cp: CheckpointDef) {
+    for (const e of this.enemies) {
+      if (e.alive && this.insideCheckpointShelter(cp, e.pos.x, e.pos.y, e.pos.z)) this.resetEnemy(e);
+    }
+  }
+
   /** A pest may stand here: nothing solid in the way and floor underfoot (they used to walk and lunge through walls, and off edges). */
   private pestCanBe(e: EnemyState, x: number, z: number): boolean {
+    const cp = this.level.checkpoints.find(c => c.id === this.checkpointId);
+    if (cp && this.insideCheckpointShelter(cp, x, e.pos.y, z)) return false;
     if (sphereBlocked(this.cols, x, e.pos.y + 0.5, z, 0.32)) return false;
     const gy = surfaceBelow(this.cols, x, e.pos.y + 0.4, z, 1.2);
     return gy !== null && Math.abs(gy - e.pos.y) < 0.35;
   }
   private updateEnemies(dt: number) {
     const p = this.player;
-    // the active checkpoint is a safe spot: pests do not start on someone standing at it (a loaded game or a retry begins there)
     const cp = this.level.checkpoints.find(c => c.id === this.checkpointId);
-    const safe = !!cp && hyp(p.pos.x - cp.pos.x, p.pos.z - cp.pos.z) < 2.6 && Math.abs(p.pos.y - cp.pos.y) < 2.5;
+    const safe = !!cp && this.insideCheckpointShelter(cp, p.pos.x, p.pos.y - p.r, p.pos.z);
     for (const e of this.enemies) {
       if (!e.alive || !this.enemyActive(e)) continue;
+      if (safe && (e.state === 'tele' || e.state === 'lunge')) {
+        e.state = 'recover'; e.t = 1.1; e.vx = 0; e.vz = 0;
+      }
       const dx = p.pos.x - e.pos.x, dz = p.pos.z - e.pos.z, d = hyp(dx, dz);
       const near = d < 5.5 && Math.abs(p.pos.y - e.pos.y) < 2.2 && !safe;
       e.hop += dt * (e.state === 'idle' ? 6 : 12);
@@ -831,18 +899,51 @@ export class Game implements BossHost {
     if (id === 'sword') this.tut('tut_thrust');
   }
 
-  private updateCheckpoints() {
-    if (this.activeBoss()) return;
-    const p = this.player;
-    for (const cp of this.level.checkpoints) {
-      if (cp.id === this.checkpointId) continue;
-      if (hyp(p.pos.x - cp.pos.x, p.pos.z - cp.pos.z) < 1.9 && Math.abs(p.pos.y - cp.pos.y) < 2.2) this.activateCheckpoint(cp.id, true);
+  private checkpointLanding(pos: V3): number | null {
+    const floor = surfaceBelow(this.cols, pos.x, pos.y, pos.z, 0.2);
+    if (floor === null || Math.abs(floor - pos.y) > 0.2) return null;
+    const { torsoR, uprightR, headUp } = TUNE;
+    for (const [dx, dz] of [[torsoR, 0], [-torsoR, 0], [0, torsoR], [0, -torsoR]]) {
+      const edge = surfaceBelow(this.cols, pos.x + dx, floor, pos.z + dz, 0.2);
+      if (edge === null || Math.abs(edge - floor) > 0.2) return null;
     }
+    if (sphereBlocked(this.cols, pos.x, floor + torsoR + LANDING_MARGIN, pos.z, torsoR)) return null;
+    if (sphereBlocked(this.cols, pos.x, floor + uprightR + headUp + LANDING_MARGIN, pos.z, uprightR)) return null;
+    const height = headUp + 2 * uprightR + LANDING_MARGIN;
+    for (const h of this.level.hazards) {
+      const reachX = h.half.x + (h.axis === 'x' ? h.amp ?? 0 : 0) + torsoR;
+      const reachZ = h.half.z + (h.axis === 'z' ? h.amp ?? 0 : 0) + torsoR;
+      if (Math.abs(pos.x - h.pos.x) <= reachX && Math.abs(pos.z - h.pos.z) <= reachZ
+        && floor + height >= h.pos.y - h.half.y && floor <= h.pos.y + h.half.y) return null;
+    }
+    return floor;
+  }
+
+  private updateCheckpoints() {
+    const p = this.player;
+    if (!p.grounded || this.deadT > 0 || this.activeBoss()) return;
+    let nearest: CheckpointDef | undefined;
+    let nearestDistance = CHECKPOINT_REACH;
+    for (const cp of this.level.checkpoints) {
+      const distance = hyp(p.pos.x - cp.pos.x, p.pos.z - cp.pos.z);
+      if (distance >= CHECKPOINT_REACH || Math.abs(p.pos.y - p.r - cp.pos.y) > CHECKPOINT_FLOOR_TOLERANCE) continue;
+      if (cp.needFlag && !this.flags.has(cp.needFlag)) continue;
+      const floor = this.checkpointLanding(cp.pos);
+      if (floor === null || !this.clearLine(p.pos, v3(cp.pos.x, floor + p.r + LANDING_MARGIN, cp.pos.z), p.r * 0.75)) continue;
+      // Keep the active post while both are in reach. Leaving its area makes the next post eligible.
+      if (cp.id === this.checkpointId) return;
+      if (distance < nearestDistance) {
+        nearest = cp;
+        nearestDistance = distance;
+      }
+    }
+    if (nearest) this.activateCheckpoint(nearest.id, true);
   }
   activateCheckpoint(id: string, announce: boolean) {
     const cp = this.level.checkpoints.find(c => c.id === id);
     if (!cp) return;
     this.checkpointId = id;
+    this.excludeCheckpointEnemies(cp);
     this.player.health = this.player.maxHealth;
     const ok = this.save();
     if (announce) {
@@ -894,7 +995,72 @@ export class Game implements BossHost {
   }
 
   // ───────────────────────── interact ─────────────────────────
-  private npcLines(id: string): string {
+  localFavors(): number { return this.level.activities.filter(a => this.flags.has(a.flag)).length; }
+
+  private startActivity(def: ActivityDef) {
+    if (def.needCapability && !this.player.caps.has(def.needCapability)) {
+      this.hint(def.needCapability === 'glide' ? 'That high route is waiting for the Bone Wing.' : 'Try again after remembering the right move.');
+      this.sfx('deny'); return;
+    }
+    this.activity = { id: def.id, stage: 1, elapsed: 0 };
+    this.sfx('ui_ok'); this.toast(def.description);
+  }
+
+  private updateActivity(dt: number) {
+    const run = this.activity;
+    if (!run || this.deadT > 0) return;
+    const def = this.level.activities.find(a => a.id === run.id)!;
+    run.elapsed += dt;
+    if ((def.seconds && run.elapsed > def.seconds) || this.activeBoss() || zoneAt(this.player.pos, this.zone) !== def.zone) {
+      this.activity = null; this.toast('Practice paused. Start at the first marker whenever you like.'); return;
+    }
+    const target = def.stages[run.stage], p = this.player;
+    const feet = p.pos.y - p.r;
+    if (!target || Math.hypot(p.pos.x - target.pos.x, p.pos.z - target.pos.z) > target.radius
+      || Math.abs(feet - target.pos.y) > 1.15 || (target.form && target.form !== p.form)
+        || (target.capability && !p.caps.has(target.capability)) || (target.gliding && !p.gliding) || (target.grounded && !p.grounded)
+      || !this.clearLine(p.pos, v3(target.pos.x, target.pos.y + p.r, target.pos.z), 0.1)) return;
+    this.fx('ring', target.pos.x, target.pos.y + 0.5, target.pos.z); this.sfx('frag');
+    run.stage++;
+    if (run.stage < def.stages.length) return;
+    this.activity = null;
+    const fresh = !this.flags.has(def.flag);
+    this.flags.add(def.flag); p.health = p.maxHealth;
+    this.sfx('funny'); this.emit({ t: 'rumble', a: 0.3 });
+    this.toast(fresh ? `${def.name}: ${def.reward}` : `${def.name}: clear again. Ribs restored.`);
+    if (fresh && this.localFavors() === 3) this.toast('Three local favors! Your guest badge can bring you back to Dead End from the pause menu.');
+    this.save();
+  }
+
+  private travelDoor(door: DoorDef): boolean {
+    if (door.needFlag && !this.flags.has(door.needFlag)) { this.hint(door.hint ?? 'Open this shortcut from the other side.'); this.sfx('deny'); return false; }
+    if (this.checkpointLanding(door.to) === null) { this.hint('The landing is blocked. Try again once it is clear.'); this.sfx('deny'); return false; }
+    const p = this.player, wasStanding = p.form === 'upright';
+    this.activity = null; this.prompt = null; p.resetTransient(); p.form = 'torso'; p.r = TUNE.torsoR;
+    this.checkpointId = door.checkpoint;
+    p.teleport(door.to.x, door.to.y + p.r + LANDING_MARGIN, door.to.z, door.yaw);
+    if (wasStanding) p.setForm('upright', this.cols);
+    p.invuln = RESPAWN_GRACE;
+    this.activateCheckpoint(door.checkpoint, false);
+    this.zone = zoneAt(p.pos, this.zone); this.bannerZone = this.zone;
+    this.sfx('gate_open'); this.emit({ t: 'transition', text: ZONE_NAMES[this.zone] });
+    return true;
+  }
+
+  returnToTown(): boolean {
+    if (this.localFavors() < 3 || this.activeBoss() || this.mode !== 'play' || this.deadT > 0) return false;
+    const cp = this.level.checkpoints.find(c => c.id === 'cp_town')!;
+    return this.travelDoor({ id: 'guest_badge', label: '', at: this.player.pos, to: cp.pos, yaw: cp.yaw, checkpoint: cp.id });
+  }
+
+  private npcLines(id: string): Line[] {
+    const lines = DIALOGUE[this.npcDialogueId(id)];
+    const extra = LEGACY_JANK.filter(effect => effect.npcId === id && legacyJankEnabled(this.legacyJank, effect.id))
+      .map(effect => effect.line);
+    return extra.length ? [...lines, ...extra] : lines;
+  }
+
+  private npcDialogueId(id: string): string {
     switch (id) {
       case 'custodian':
         if (!this.tutorials.has('met_custodian')) { this.tutorials.add('met_custodian'); return 'custodian_first'; }
@@ -919,6 +1085,13 @@ export class Game implements BossHost {
       const d = Math.hypot(p.pos.x - pos.x, (p.pos.y - pos.y - 0.5) * 0.5, p.pos.z - pos.z);
       if (d < range && d < best) { best = d; act = fn; label = l; kind = k; }
     };
+    for (const door of this.level.doors) {
+      if (Math.abs(p.pos.y - p.r - door.at.y) < 1.2) consider(door.at, 1.9, door.label, 'door', () => this.travelDoor(door));
+    }
+    for (const activity of this.level.activities) {
+      const start = activity.stages[0];
+      if (Math.abs(p.pos.y - p.r - start.pos.y) < 1.2) consider(start.pos, 1.8, `${this.flags.has(activity.flag) ? 'Replay' : 'Try'} ${activity.name}`, 'practice', () => this.startActivity(activity));
+    }
     for (const n of this.level.npcs) consider(n.pos, 2.6, `Talk to ${n.name}`, 'talk', () => this.say(this.npcLines(n.id)));
     for (const s of this.level.signs) consider(s.pos, 2.1, 'Read', 'read', () => this.say(s.text.map(t => ({ who: s.title, text: t }))));
     for (const l of this.level.levers) {
@@ -960,6 +1133,7 @@ export class Game implements BossHost {
     const st = STATIONS[to];
     this.cart.at = to; this.parkCart();
     this.player.teleport(st.platform.x, st.platform.y + 0.2, st.platform.z);
+    this.player.invuln = RESPAWN_GRACE;
     this.activateCheckpoint(st.checkpoint, false);
     this.sfx('whistle'); this.toast(`Quick travel: ${st.name}.`);
     this.emit({ t: 'respawn' });
@@ -1111,8 +1285,10 @@ export class Game implements BossHost {
           if (p.health <= 0) {
             // cart failure: back to the departure station, no harm done
             const from = c.from; c.riding = false; c.at = from; this.parkCart();
-            p.health = p.maxHealth; const st = STATIONS[from];
+            const st = STATIONS[from];
             p.teleport(st.platform.x, st.platform.y + 0.2, st.platform.z);
+            p.invuln = RESPAWN_GRACE;
+            this.activateCheckpoint(st.checkpoint, false);
             this.mode = 'play'; this.toast('Derailed. The cart rolls you back to the station.'); this.emit({ t: 'respawn' });
             return;
           }
@@ -1128,9 +1304,10 @@ export class Game implements BossHost {
     c.riding = false; c.at = stationId; this.parkCart();
     this.stations.add(stationId);
     this.player.teleport(st.platform.x, st.platform.y + 0.2, st.platform.z);
+    this.player.invuln = RESPAWN_GRACE;
     this.mode = 'play';
     this.activateCheckpoint(st.checkpoint, false);
-    this.sfx('arrive'); this.toast(`${st.name}. Mind the gap. Saved.`);
+    this.sfx('arrive'); this.toast(`${st.name}. Mind the gap.${this.saveFailed ? '' : ' Saved.'}`);
     this.emit({ t: 'arrive', id: stationId });
   }
 }

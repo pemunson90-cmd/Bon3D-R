@@ -1,6 +1,7 @@
 # Bon3D/R: design baseline of the built slice
 
-Condensed from [`docs/Bon3D-R_PDD_v0.3.md`](docs/Bon3D-R_PDD_v0.3.md). This describes what the slice
+Current implementation: **v0.2B preview 1**, 2026-12-01, governed by the amendment in
+[`docs/Bon3D-R_PDD_v0.4.md`](docs/Bon3D-R_PDD_v0.4.md) and its preserved v0.3 baseline. This describes what the slice
 actually contains. Labels follow the PDD: **P** = Pat's binding decisions, **D** = defaults taken
 during the build (all logged in [`DECISIONS.md`](DECISIONS.md) and reversible).
 
@@ -11,6 +12,27 @@ Francis, the Franken Line with a fork, Belfry Works, Nose Fur Alpha 2, the Bone 
 return shortcut, Lilith, her reward, a physically opened world gate and a slice-complete state, then
 free exploration. Platform: HTML + three.js 0.187.0 with a WebGPU backend, WebGL2 fallback (P13, P24).
 All content generated in code (P13).
+
+The preview integrates v0.2A refinements and a bounded v0.2B expansion. It is packaged locally,
+with 139 passing headless tests and no current browser or owner acceptance. The public deployment
+was not changed. Evidence and remaining acceptance are in `QA_REPORT.md`.
+
+## Dead End expansion
+
+| Place or activity | Availability | Result |
+|---|---|---|
+| Stiff Upper Lip interior: A Short Shift | Torso, before Francis | Timed service-hatch stock count; alley loading hatch shortcut |
+| The Longest Attic: High Shelf Inventory | Legs; room and normal exit accessible earlier | Shelf jumps and catwalk; parcel chute shortcut |
+| Last Orders Green: Rib Rally | Torso, before Francis | Low circuit around the Bone Dial landmark; lift to the crest |
+| Last Orders Green: Last Flight | Bone Wing, standing | Double jump, glide rings and a landing on an isolated perch; return draft |
+| Guest badge | Any three of the four favors | Pause-menu return to Dead End outside fights, rail rides and death |
+
+Two interior rooms, eight explicit travel links, four activities and four new checkpoints are
+authored. The commons has a lower rolling circuit and a hillside climb with a separate descent.
+Rings show the current and next target, the HUD states the required action, and the log records
+permanent rewards. Completed activities can be replayed and restore ribs; they add no duplicate
+collectible count. Death, Continue and doorway travel clear an unfinished run. Existing save schema
+1 stores the new completion flags and checkpoint IDs without changing old collectible IDs.
 
 ## Flow
 
@@ -43,13 +65,25 @@ No skull, no arms. He does not speak (P19). Ownership and remembered skills pers
 down; using a skill needs the right shape. Standing up is refused where there is no headroom.
 
 Tuning in use (`src/sim/player.ts`, `TUNE`): gravity 22; torso roll 6.5 m/s, standing walk 5 m/s;
-ground accel 18, decel 22, air accel 8; torso bounce 6 m/s (0.82 m), standing jump 8 m/s (1.45 m),
+torso accel/decel/steer/drag/brake 18/22/32/11/24; standing 34/42/42/34/48; air accel 8;
+torso bounce 6 m/s (0.82 m), standing jump 8 m/s (1.45 m),
 extra jump 7.5 m/s; coyote 0.10 s, jump buffer 0.12 s; rev 0.7 s wind-up, 7.5 to 11.5 m/s launch; glide
 1.5 m/s fall, 6 m/s forward, 3 s; walkable slope 48°; camera distance 5 m (3 to 7).
+
+A moving standing jump can chain into Fall to Pieces and a landing roll, capped at the normal
+6.5 m/s torso speed without ram damage. Poke lasts 0.28 s with a 0.5 s cooldown. Optional aim help
+considers visible valid targets within 3.5 m and a 35-degree cone, correcting yaw at most 12 degrees
+once at attack start. It respects walls and boss vulnerability.
 
 Health: four Spare Ribs (five with the cellar upgrade), one lost per hit, one second of
 invulnerability. Zero ribs or a fall returns to the last checkpoint at full health with everything
 permanent kept and the current encounter reset.
+
+Checkpoint activation uses a 2.5 m grounded radius, feet-height and traversable-path checks. The
+active post remains selected in overlaps, excludes attacking pests from its 2.6 m shelter and gives
+1.5 s grace on recovery. All thirteen original checkpoint IDs remain. Station landings and the
+World's Edge post were moved within their existing areas; old saves at a gated post without its
+prerequisite recover at an earlier safe post.
 
 ## Encounters
 
@@ -87,6 +121,17 @@ to the speaker. The hero has no head, so he talks by rattling. Nose Fur Alpha 2 
 drawn as Nosferatu: bald dome, tall ears, two front fangs, high collar, and visible nose fur.
 
 Music and effects are synthesised in the browser; each speaker has their own dialogue blip.
+
+The level-angle camera uses swept near-plane clearance against both collision and opaque decorative
+architecture, tests dialogue views of both participants and fades the close hero gradually. The
+overhead option remains. The cart's wheel gauge, rider pose and rail joints were aligned. Interiors
+have separate fog and ambient palettes; their geometry and activity markers are constructed once.
+They reuse the existing town and hollow music; no new music composition is claimed.
+
+Legacy Jank is off by default with separately saved close-up hero pop and loose cart wheel options.
+Both are bounded cosmetic approximations with actual source provenance in `src/data/legacy-jank.ts`.
+The Custodian and Gourdon comment when their corresponding effect is enabled. Reset to modern
+turns the effects off without changing other settings or progress.
 
 ## Continuity
 

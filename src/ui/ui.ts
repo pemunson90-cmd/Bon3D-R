@@ -4,8 +4,11 @@ import { Input, Action, ACTIONS, ACTION_NAMES, DEFAULT_BINDINGS, prettyKey, UiPr
 import { AudioSys } from '../audio/audio';
 import { Settings } from './settings';
 import { BONES, SKILLS, LORE } from '../data/defs';
+import { defaultLegacyJank, LEGACY_JANK } from '../data/legacy-jank';
 import { GfxInfo } from '../render/renderer';
 import { drawPortrait } from './portraits';
+import { TUNE } from '../sim/player';
+import { BUILD_ID } from '../build';
 
 export interface App {
   settings: Settings;
@@ -34,6 +37,9 @@ const pct = (v: number) => Math.round(v * 100) + '%';
 export class UI {
   root: HTMLElement;
   private shape!: HTMLElement; private shapeKey = '';
+  private poke: HTMLElement;
+  private pokeHitT = 0;
+  private activityHud: HTMLElement;
   private hud: HTMLElement; private ribs: HTMLElement; private frag: HTMLElement; private funny: HTMLElement; private wing: HTMLElement; private wingBar: HTMLElement;
   private tr: HTMLElement; private boss: HTMLElement; private zone: HTMLElement; private toasts: HTMLElement; private prompt: HTMLElement; private fork: HTMLElement;
   private caption: HTMLElement; private skip: HTMLElement; private fade: HTMLElement; private flashEl: HTMLElement;
@@ -52,6 +58,8 @@ export class UI {
     const tl = mk('hud-tl', this.hud);
     this.ribs = mk('ribs', tl); this.frag = mk('counter', tl); this.funny = mk('counter gold', tl); this.shape = mk('shape hide', tl); this.wing = mk('wing hide', tl);
     this.wing.innerHTML = '<span>WING</span><div class="bar"><i></i></div><span class="pip"></span>'; this.wingBar = this.wing.querySelector('i')!;
+    this.poke = mk('poke-meter hide', tl);
+    this.activityHud = mk('activity-hud hide', this.hud);
     this.tr = mk('hud-tr', this.hud);
     this.boss = mk('boss hide', this.hud); this.zone = mk('zone title-font', this.hud);
     this.prompt = mk('prompt hide', this.hud); this.fork = mk('fork hide', this.hud);
@@ -82,6 +90,11 @@ export class UI {
   setHudVisible(v: boolean) { this.hud.classList.toggle('hide', !v); }
   setFade(on: boolean) { this.fade.style.opacity = on ? '1' : '0'; }
   flash() { this.flashEl.style.transition = 'none'; this.flashEl.style.opacity = '0.85'; requestAnimationFrame(() => { this.flashEl.style.transition = 'opacity .5s'; this.flashEl.style.opacity = '0'; }); }
+  pokeHit() { this.pokeHitT = 0.28; }
+  travelFade() {
+    this.fade.style.transition = 'none'; this.fade.style.opacity = '1';
+    requestAnimationFrame(() => requestAnimationFrame(() => { this.fade.style.transition = 'opacity .35s'; this.fade.style.opacity = '0'; }));
+  }
   setCaption(text: string) { if (text) { this.caption.textContent = text; this.caption.classList.add('on'); } else this.caption.classList.remove('on'); }
   /** `corner`: tuck it into the top-right corner (in play, where the bottom edge belongs to dialogue and cards). */
   setNotice(text: string, onClick?: () => void, corner = false) {
@@ -117,6 +130,21 @@ export class UI {
     this.rotate.classList.toggle('hide', !(this.input.device === 'touch' && window.innerHeight > window.innerWidth * 1.15 && inGame));
     if (!inGame) { this.dlg.classList.add('hide'); this.card.classList.add('hide'); this.skip.classList.add('hide'); return; }
     const p = g.player;
+    const ready = Math.max(0, Math.min(1, 1 - p.thrustCd / TUNE.thrustCooldown));
+    this.input.setAttackReady(ready);
+    this.poke.classList.toggle('hide', !g.bones.has('sword') || g.mode !== 'play');
+    this.poke.style.setProperty('--poke-ready', String(ready));
+    this.poke.classList.toggle('cooling', ready < 1);
+    this.pokeHitT = Math.max(0, this.pokeHitT - dt);
+    this.poke.classList.toggle('hit', this.pokeHitT > 0);
+    this.poke.textContent = this.pokeHitT > 0 ? 'HIT!' : ready >= 1 ? `${this.input.label('attack')} POKE READY` : `POKE ${Math.max(0, p.thrustCd).toFixed(1)}s`;
+    const run = g.activity, trial = run && g.level.activities.find(a => a.id === run.id);
+    this.activityHud.classList.toggle('hide', !trial || g.mode !== 'play');
+    if (run && trial) {
+      const next = trial.stages[run.stage];
+      const how = next?.grounded ? 'LAND inside the ring' : next?.gliding ? 'GLIDE through the ring' : next?.form === 'torso' ? 'ROLL through the ring' : next?.form === 'upright' ? 'STAND and reach the ring' : 'Reach the next ring';
+      this.activityHud.textContent = `${trial.name} | ${run.stage - 1}/${trial.stages.length - 1} | ${how}${trial.seconds ? ` | ${Math.max(0, Math.ceil(trial.seconds - run.elapsed))}s` : ''}`;
+    }
     // ribs
     const key = p.health + '/' + p.maxHealth;
     if (key !== this.lastRibs) {
@@ -327,6 +355,8 @@ export class UI {
       { kind: 'btn', label: 'Restart from checkpoint', act: () => this.confirm('Back to the checkpoint?', 'You keep every bone, memory and collectible. You only lose your position.', 'Restart from checkpoint', () => a.restartCheckpoint()) },
     ];
     if (g.sliceComplete) items.splice(2, 0, { kind: 'btn', label: 'Opening act results', act: () => { this.closeAll(); g.showComplete(); } });
+    if (g.activity) items.push({ kind: 'btn', label: 'Stop optional activity', act: () => { g.activity = null; a.resume(); } });
+    if (g.localFavors() >= 3 && !g.activeBoss() && g.mode === 'play' && g.deadT <= 0) items.push({ kind: 'btn', label: 'Guest badge: return to Dead End', act: () => { if (g.returnToTown()) a.resume(); } });
     items.push({ kind: 'btn', label: 'Quit to title', act: () => this.confirm('Quit to title?', 'Progress is saved at checkpoints and pickups.', 'Quit to title', () => a.quitToTitle()) });
     this.push({ title: 'Paused', items, focus: 1, back: () => a.resume() });
   }
@@ -339,17 +369,38 @@ export class UI {
     const x = (v: number) => v.toFixed(1) + 'x';
     this.push({
       title: 'Options', focus: 0, back: () => this.pop(), items: [
+        { kind: 'text', label: '', html: `<small>${BUILD_ID}</small>` },
         sl('Music', 'music', 0, 1, 0.1), sl('Sound effects', 'sfx', 0, 1, 0.1), sl('Dialogue blips', 'voice', 0, 1, 0.1),
         sl('Camera sensitivity', 'sens', 0.3, 2.5, 0.1, x), tg('Invert camera Y', 'invertY'), tg('Invert camera X', 'invertX'), tg('Camera follows movement', 'autoCam'), tg('Overhead camera when cornered', 'overheadCam'),
         sl('Camera distance', 'camDist', 3, 7, 0.5, v => v.toFixed(1) + ' m'), sl('Text speed', 'textSpeed', 0.5, 3, 0.25, x), sl('Screen shake', 'shake', 0, 1, 0.25),
-        tg('Controller rumble', 'rumble'), sl('Touch control size', 'touchScale', 0.7, 1.5, 0.1, x),
+        tg('Rumble / touch haptics', 'rumble'), tg('Gentle Poke aim help', 'aimAssist'), sl('Touch control size', 'touchScale', 0.7, 1.5, 0.1, x),
         sl('Render scale', 'renderScale', 0.5, 1, 0.1), tg('Retro pixel mode', 'retro'), tg('Show frame rate', 'showFps'),
+        { kind: 'btn', label: 'Legacy Jank', act: () => this.showLegacyJank() },
         ...(this.app.canFullscreen() ? [{ kind: 'toggle' as const, label: 'Fullscreen', get: () => this.app.isFullscreen(), set: () => { this.app.toggleFullscreen(); setTimeout(() => { if (this.menuOpen) this.render(); }, 350); } }] : []),
         { kind: 'text', label: '', html: `<b>Renderer:</b> ${esc(g.backend)} &middot; three.js r${esc(g.three)}<br><small>Adapter: ${esc(g.adapter)}${g.note ? '<br>' + esc(g.note) : ''}</small>` },
         { kind: 'btn', label: g.forcedWebGL ? 'Use WebGPU again (reloads)' : 'Test WebGL2 fallback (reloads)', act: () => this.app.reloadWith(!g.forcedWebGL) },
         { kind: 'btn', label: 'Back', act: () => this.pop() },
       ],
     });
+  }
+
+  private showLegacyJank() {
+    const s = this.app.settings, apply = () => this.app.applySettings();
+    const items: Item[] = [
+      { kind: 'text', label: 'Bring back old visual quirks. Turning Legacy Jank off remembers your choices for next time.' },
+      { kind: 'toggle', label: 'Use Legacy Jank', get: () => s.legacyJank.enabled, set: v => { s.legacyJank.enabled = v; apply(); } },
+    ];
+    for (const { id, label, description } of LEGACY_JANK) {
+      items.push(
+        { kind: 'toggle', label, get: () => s.legacyJank.effects[id], set: v => { s.legacyJank.effects[id] = v; apply(); } },
+        { kind: 'text', label: description },
+      );
+    }
+    items.push(
+      { kind: 'btn', label: 'Reset to modern', act: () => { s.legacyJank = defaultLegacyJank(); apply(); this.render(); } },
+      { kind: 'btn', label: 'Back', act: () => this.pop() },
+    );
+    this.push({ title: 'Legacy Jank', items, focus: 1, back: () => this.pop() });
   }
 
   showControls() {
@@ -405,6 +456,8 @@ export class UI {
     h += [...g.skills].map(id => SKILLS[id]).filter(Boolean).map(s => `<div class="e"><b>${esc(s.name)}</b><span class="tag ${eff.has(s.id) ? '' : 'off'}">${eff.has(s.id) ? 'usable now' : 'needs the other shape'}</span><br>${this.fmt(esc(s.how))}<small>${esc(s.history)}</small></div>`).join('') || '<div class="e">Nothing yet. The gut is working on it.</div>';
     h += `<h3>MEMORABILIA (what the world remembers)</h3>`;
     h += [...g.lore].map(id => LORE[id]).filter(Boolean).map(l => `<div class="e"><b>${esc(l.title)}</b><br>${esc(l.text)}</div>`).join('') || '<div class="e">Nothing found yet.</div>';
+    h += `<h3>DEAD END FAVORS (${g.localFavors()} / ${g.level.activities.length})</h3><div class="e">Help around town for shortcut keys. Three favors earn a guest badge that returns you to Dead End from the pause menu. All optional.</div>`;
+    h += g.level.activities.map(a => `<div class="e"><b>${esc(a.name)}</b><span class="tag ${g.flags.has(a.flag) ? '' : 'off'}">${g.flags.has(a.flag) ? 'done' : 'open'}</span><br>${esc(g.flags.has(a.flag) ? a.reward : a.description)}</div>`).join('');
     h += `<h3>COLLECTED</h3><div class="e">Bone fragments ${st.fragments} / ${st.fragmentsTotal} &middot; Funny Bones ${st.funny} / ${st.funnyTotal} &middot; Friends won back ${st.bosses} / 3</div></div>`;
     this.push({ title: 'Bones & Memories', wide: true, top: true, focus: 1, back: () => this.pop(), items: [{ kind: 'text', label: '', html: h }, { kind: 'btn', label: 'Back', act: () => this.pop() }] });
   }

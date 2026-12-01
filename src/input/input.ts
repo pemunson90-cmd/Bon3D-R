@@ -48,6 +48,7 @@ export class Input {
   private padMove = { x: 0, y: 0 }; private padLook = { x: 0, y: 0 };
   private touchMove = { x: 0, y: 0, id: -1, ox: 0, oy: 0 }; private touchLook = { id: -1, x: 0, y: 0, dx: 0, dy: 0 };
   private touchHeld: Record<string, boolean> = {};
+  private touchPointers = new Map<string, Set<number>>();
   private canvas: HTMLElement;
   touchRoot: HTMLElement;
   private stickBase!: HTMLElement; private stickKnob!: HTMLElement;
@@ -112,7 +113,7 @@ export class Input {
 
   releaseAll() {
     this.navHold = true;
-    this.keys.clear(); this.held = {}; this.touchHeld = {};
+    this.keys.clear(); this.held = {}; this.touchHeld = {}; this.touchPointers.clear();
     this.touchMove.id = -1; this.touchMove.x = this.touchMove.y = 0; this.touchLook.id = -1;
     this.moveX = this.moveY = 0; this.mouseDX = this.mouseDY = 0;
     this.stickBase.style.opacity = '0';
@@ -210,7 +211,9 @@ export class Input {
   }
 
   rumble(strength: number, ms = 160) {
-    if (!this.rumbleOn || this.device !== 'pad' || this.padIndex < 0) return;
+    if (!this.rumbleOn) return;
+    if (this.device === 'touch') { try { navigator.vibrate?.(Math.min(45, ms * strength)); } catch { /* unsupported */ } return; }
+    if (this.device !== 'pad' || this.padIndex < 0) return;
     const gp = navigator.getGamepads?.()[this.padIndex] as any;
     try { gp?.vibrationActuator?.playEffect?.('dual-rumble', { duration: ms, strongMagnitude: Math.min(1, strength), weakMagnitude: Math.min(1, strength * 0.7) }); } catch { /* unsupported */ }
   }
@@ -257,6 +260,7 @@ export class Input {
     });
     const endMove = (e: PointerEvent) => { if (e.pointerId !== this.touchMove.id) return; this.touchMove.id = -1; this.touchMove.x = this.touchMove.y = 0; this.stickBase.style.opacity = '0'; };
     moveZone.addEventListener('pointerup', endMove); moveZone.addEventListener('pointercancel', endMove);
+    moveZone.addEventListener('lostpointercapture', endMove);
     lookZone.addEventListener('pointerdown', e => {
       if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
       this.setDevice('touch'); e.preventDefault();
@@ -270,6 +274,7 @@ export class Input {
     });
     const endLook = (e: PointerEvent) => { if (e.pointerId === this.touchLook.id) this.touchLook.id = -1; };
     lookZone.addEventListener('pointerup', endLook); lookZone.addEventListener('pointercancel', endLook);
+    lookZone.addEventListener('lostpointercapture', endLook);
 
     const button = (a: string, cls: string, text: string, toggle = false) => {
       const b = el('t-btn ' + cls, `<span>${text}</span>`); this.btns[a] = b;
@@ -277,10 +282,17 @@ export class Input {
         e.preventDefault(); e.stopPropagation(); this.setDevice('touch');
         try { b.setPointerCapture(e.pointerId); } catch { /* ignore */ }
         if (toggle) { this.lockToggle = !this.lockToggle; b.classList.toggle('down', this.lockToggle); return; }
+        const pointers = this.touchPointers.get(a) ?? new Set<number>();
+        pointers.add(e.pointerId); this.touchPointers.set(a, pointers);
         this.touchHeld[a] = true; this.pressed.add(a); b.classList.add('down');
         if (a === 'pause') this.ui.pause = true;
       });
-      const up = (e: PointerEvent) => { e.preventDefault(); if (toggle) return; this.touchHeld[a] = false; b.classList.remove('down'); };
+      const up = (e: PointerEvent) => {
+        e.preventDefault(); if (toggle) return;
+        const pointers = this.touchPointers.get(a);
+        if (!pointers?.delete(e.pointerId) || pointers.size) return;
+        this.touchHeld[a] = false; b.classList.remove('down');
+      };
       b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('lostpointercapture', up as any);
       b.addEventListener('contextmenu', e => e.preventDefault());
     };
@@ -294,8 +306,19 @@ export class Input {
 
   /** Show only the touch buttons that currently do something. */
   setTouchVisible(v: Partial<Record<string, boolean>>, labels: Partial<Record<string, string>> = {}) {
-    for (const k in v) { const b = this.btns[k]; if (b) b.style.display = v[k] ? '' : 'none'; }
+    for (const k in v) {
+      const b = this.btns[k];
+      if (b) b.style.display = v[k] ? '' : 'none';
+      if (!v[k]) { this.touchPointers.delete(k); this.touchHeld[k] = false; }
+    }
     for (const k in labels) { const el = this.btns[k]?.firstElementChild; if (el && el.textContent !== labels[k]) el.textContent = labels[k]!; }
     this.btns.lock?.classList.toggle('down', this.lockToggle);
+  }
+
+  setAttackReady(fraction: number) {
+    const button = this.btns.attack;
+    button.style.setProperty('--poke-ready', String(fraction));
+    button.classList.toggle('cooling', fraction < 1);
+    button.setAttribute('aria-label', fraction >= 1 ? 'Poke ready' : 'Poke recovering');
   }
 }

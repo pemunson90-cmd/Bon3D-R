@@ -3,6 +3,9 @@
 import { Collider, makeBox, makeCyl } from './colliders';
 import { V3, v3 } from './math';
 import { buildRail, railPos, RailGraph } from './rail';
+import type { ActivityDef, DoorDef } from './expansion-types';
+import { appendInteriors } from './interiors';
+import { appendCommons } from './commons';
 
 export type CollectType = 'fragment' | 'funny' | 'memo' | 'rib' | 'bone' | 'upgrade';
 export interface CollectibleDef {
@@ -20,7 +23,7 @@ export interface LeverDef { id: string; pos: V3; flag: string; yaw: number }
 export interface BlockDef { id: string; col: Collider; home: V3; min: V3; max: V3; caged: boolean }
 export interface PadDef { id: string; pos: V3; r: number; power: number }
 export interface UpdraftDef { id: string; pos: V3; r: number; height: number }
-export interface CheckpointDef { id: string; pos: V3; yaw: number; name: string }
+export interface CheckpointDef { id: string; pos: V3; yaw: number; name: string; needFlag?: string }
 export interface LatchDef { id: string; pos: V3; flag: string; group: string }
 export interface SignDef { id: string; pos: V3; yaw: number; title: string; text: string[] }
 export interface NpcDef { id: string; kind: string; pos: V3; yaw: number; name: string }
@@ -33,6 +36,7 @@ export interface PropDef { type: string; x: number; y: number; z: number; yaw: n
 export interface RailHopDef { id: string; seg: string; s: number; pos: V3; yaw: number }
 
 export interface Level {
+  doors: DoorDef[]; activities: ActivityDef[];
   colliders: Collider[];
   props: PropDef[];
   collectibles: CollectibleDef[];
@@ -50,8 +54,10 @@ export const YARD = v3(38, 0, 32);
 export const BELFRY = v3(-30, 20, -50);
 export const HOLLOW = v3(-60, 8, 0);
 export const OVERLOOK = v3(-86, 8, 0);
+const HOLLOW_PORCH = { x0: -56.6, z0: -13.4, x1: -51.4, z1: -8, y: 8 };
 
 export const ZONE_NAMES: Record<string, string> = {
+  pub: 'The Stiff Upper Lip', attic: 'The Longest Attic', commons: 'Last Orders Green',
   arena: 'The Big Finish',
   causeway: 'Sore Loser\'s Causeway',
   town: 'Dead End',
@@ -65,9 +71,13 @@ export const ZONE_NAMES: Record<string, string> = {
 };
 
 export function zoneAt(p: V3, prev: string): string {
+  if (p.x > 320 && p.z > 310) return p.x < 380 ? 'pub' : 'attic';
+  if (p.x > -2 && p.x < 34 && p.z > 17 && p.z < 48 && p.y < 12) return 'commons';
   const d = (c: V3) => Math.hypot(p.x - c.x, p.z - c.z);
   if (p.x < -68.5 && p.y > 4) return 'threshold';
   if (d(HOLLOW) < 11.5 && p.y > 5) return 'hollow';
+  const porch = HOLLOW_PORCH;
+  if (p.x >= porch.x0 && p.x <= porch.x1 && p.z >= porch.z0 && p.z <= porch.z1 && p.y >= porch.y && p.y < porch.y + 2.5) return 'hollow';
   if (d(BELFRY) < 10.6 && p.y > 18.5) return 'belfry';
   if (p.x < -35 && p.z < -8 && p.y > 9) return 'terraces';
   if (p.y > 12 && p.x > -36 && p.z < -30) return 'works';
@@ -186,8 +196,8 @@ export function buildLevel(): Level {
     signs.push({ id, pos: v3(x, y, z), yaw, title, text });
     B.prop('sign', x, y, z, yaw, 1, { text: title });
   };
-  const checkpoint = (id: string, x: number, y: number, z: number, yaw: number, name: string) => {
-    checkpoints.push({ id, pos: v3(x, y, z), yaw, name });
+  const checkpoint = (id: string, x: number, y: number, z: number, yaw: number, name: string, needFlag?: string) => {
+    checkpoints.push({ id, pos: v3(x, y, z), yaw, name, needFlag });
   };
   const block = (id: string, x: number, y: number, z: number, min: V3, max: V3, caged = false) => {
     const col = makeBox(id, x, y + 0.6, z, 0.6, 0.6, 0.6, 'block');
@@ -359,11 +369,13 @@ export function buildLevel(): Level {
   sign('sign_stationA', 55.2, 0.5, 3.9, -Math.PI / 2, 'Franken Line',
     ['"FRANKEN LINE — Dead End Station. Next stop: Belfry Works."',
       '"Service suspended until the proprietor stops sulking. — F."']);
-  checkpoint('cp_stationA', 56, 0.5, -3.2, Math.PI / 2, 'Dead End Station');
+  checkpoint('cp_stationA', 56.8, 0.5, -0.9, Math.PI / 2, 'Dead End Station', 'rail_unlocked');
 
   // road south + crate nook
   B.floor(34, 15, 42, 22.6, 0, 6, 'dirt').slab = 1.2;
-  B.box(34.2, 0.6, 18.6, 0.2, 0.6, 3.8, 'brick').noCam = true; B.box(41.8, 0.6, 18.6, 0.2, 0.6, 3.8, 'brick').noCam = true;
+  B.box(34.2, 0.6, 16.25, 0.2, 0.6, 1.45, 'brick').noCam = true;
+  B.box(34.2, 0.6, 22.0, 0.2, 0.6, 0.4, 'brick').noCam = true;
+  B.box(41.8, 0.6, 18.6, 0.2, 0.6, 3.8, 'brick').noCam = true;
   crate('crate_road1', 40.6, 0, 16.3, 0.6, 'crate'); crate('crate_road2', 40.6, 0, 17.6, 0.6, 'crate');
   item('memo_lunchbox', 'memo', 40.6, 0.7, 17.6, 'town', true, { inCrate: 'crate_road2', ref: 'lore_lunchbox' });
   frag(40.6, 0.7, 16.3, 'town', { inCrate: 'crate_road1' });
@@ -417,7 +429,7 @@ export function buildLevel(): Level {
   sign('sign_stationB', 21.4, 14, -46.6, 0, 'Franken Line',
     ['"FRANKEN LINE — Belfry Works. Mind Nose Fur Alpha 2. He is doing his best."',
       '"Low pipe ahead: tall customers must fold. Step ahead: short customers must unfold."']);
-  checkpoint('cp_stationB', 15, 14, -46.6, Math.PI / 2, 'Belfry Works Station');
+  checkpoint('cp_stationB', 17, 14, -46.2, Math.PI / 2, 'Belfry Works Station');
   enemies.push({ id: 'rat_1', kind: 'rat', home: v3(11, 14, -57), roam: 3 });
   enemies.push({ id: 'rat_2', kind: 'rat', home: v3(12.5, 14, -44.5), roam: 2.5 });
   frag(12, 14.7, -52); frag(9, 14.7, -50);
@@ -537,7 +549,7 @@ export function buildLevel(): Level {
   latches.push({ id: 'latch_gate_r', pos: v3(-69.4, 10.6, 2.6), flag: 'latch_gate_r', group: 'latch_gate' });
   B.box(-69.5, 9.6, -2.6, 0.45, 1.6, 0.45, 'gothic').noCam = true; B.box(-69.5, 9.6, 2.6, 0.45, 1.6, 0.45, 'gothic').noCam = true;
   // porch (segment 20: angle 300° -> (-55.2, -8.3))
-  B.floor(-56.6, -13.4, -51.4, -8.0, 8, 1.2, 'hollow');
+  B.floor(HOLLOW_PORCH.x0, HOLLOW_PORCH.z0, HOLLOW_PORCH.x1, HOLLOW_PORCH.z1, HOLLOW_PORCH.y, 1.2, 'hollow');
   B.box(-54, 2, -11.4, 0.6, 5.4, 0.6, 'gothic').noCam = true;
   checkpoint('cp_lilith', -54, 8, -11.2, 2.7, 'The Old Flame');
   // east ramp down to the arena's west gate, with a lever on the low connector
@@ -570,10 +582,10 @@ export function buildLevel(): Level {
   block('block_world', -71.2, 8, -3.9, v3(-77.6, 8, -3.9), v3(-71.2, 8, -3.9), true);
   gate('gate_world', -79, 8, -1, 0, 6.2, 3.2, { plate: 'plate_world' }, 'portcullis');
   B.box(-79, 9.6, -4.6, 0.35, 1.6, 0.5, 'gothic'); B.box(-79, 9.6, 2.6, 0.35, 1.6, 0.5, 'gothic');
-  enemies.push({ id: 'biter_3', kind: 'biter', home: v3(-73, 8, 0.6), roam: 2.2, needFlag: 'latch_gate' });
+  enemies.push({ id: 'biter_3', kind: 'biter', home: v3(-74, 8, -0.8), roam: 2.2, needFlag: 'latch_gate' });
   enemies.push({ id: 'biter_4', kind: 'biter', home: v3(-76, 8, -0.6), roam: 2.2, needFlag: 'latch_gate' });
   enemies.push({ id: 'biter_5', kind: 'biter', home: v3(-74.5, 8, 1.6), roam: 2.2, needFlag: 'latch_gate' });
-  checkpoint('cp_threshold', -71.4, 8, 1.4, -Math.PI / 2, 'World\'s Edge');
+  checkpoint('cp_threshold', -71, 8, 0.6, -Math.PI / 2, 'World\'s Edge', 'latch_gate');
   sign('sign_world', -71.6, 8, -1.6, Math.PI / 2, 'Heart lock',
     ['"WORLD GATE. Weight on the button opens it. The weight is in the cage. The cage is not for you."',
       '"If only something could tug at it from a distance. — L."']);
@@ -603,8 +615,12 @@ export function buildLevel(): Level {
     c.hidden = true; c.noCam = true; B.cols.push(c);
   }
   for (const c of collectibles) if (!c.zone) c.zone = zoneAt(c.pos, 'works');
-  return {
+  const level: Level = {
     colliders: B.cols, props: B.props, collectibles, crates, plates, gates, gongs, levers, blocks, pads, updrafts,
     checkpoints, latches, signs, npcs, hazards, enemies, railHops, rail, spawn: v3(0, 0.6, 13), spawnYaw: Math.PI,
+    doors: [], activities: [],
   };
+  appendInteriors(level);
+  appendCommons(level);
+  return level;
 }

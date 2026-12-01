@@ -8,10 +8,21 @@ import { C } from './props';
 import { Game } from '../sim/game';
 import { Francis, Bat, Lilith, Boss } from '../sim/bosses';
 import { lerp, clamp, smooth, wrapAngle } from '../sim/math';
+import { TUNE } from '../sim/player';
 
 export interface Mats { vc: THREE.Material; vc2: THREE.Material; glow: THREE.Material }
 /** Who is talking right now, and whether their mouth is open this instant. */
 export interface Speech { who: string; open: boolean }
+
+export const RAIL_HALF_GAUGE = 0.48;
+export const RAIL_HEIGHT = 0.12;
+export const CART_RIDER_HEIGHT = 1 - RAIL_HEIGHT / 2;
+
+export function playerCameraOpacity(distance: number, upright: boolean, legacyPop = false): number {
+  const opacity = smooth(upright ? (distance - 0.55) / 1.25 : (distance - 0.42) / 1.16);
+  // The old cutoff made the hero disappear completely. A sudden dim keeps their outline readable.
+  return legacyPop && distance < 1.15 ? Math.min(opacity, 0.32) : opacity;
+}
 
 const mk = (parts: THREE.BufferGeometry[], mat: THREE.Material): THREE.Mesh => new THREE.Mesh(merge(parts), mat);
 const grp = (...kids: THREE.Object3D[]): THREE.Group => { const g = new THREE.Group(); for (const k of kids) g.add(k); return g; };
@@ -85,8 +96,13 @@ export class PlayerView {
   wings: { root: THREE.Group; fore: THREE.Group; side: number }[] = [];
   visRoll = 0; lastRoll = 0; walk = 0; flapT = 0; lastAir = 0; rb = 0; heading = 0; glideK = 0; standK = 0; lastForm = '';
   assembleT = 0; idleT = 0; showK = 0;
+  private fadeMaterials: THREE.Material[];
 
   constructor(m: Mats) {
+    // The hero owns the materials whose opacity changes. Other characters and the cart stay opaque.
+    m = { vc: m.vc.clone(), vc2: m.vc2.clone(), glow: m.glow.clone() };
+    this.fadeMaterials = Object.values(m);
+    for (const mat of this.fadeMaterials) mat.alphaHash = true;
     this.ribs = mk(ribcage(), m.vc);
     this.kiss = mk([at(sph(0.06, 0xf03a58, 0xa01a34, 7, 5), -0.036, 0.1, 0.33, 0, 0, 0.3, 1.3, 0.62, 0.4), at(sph(0.06, 0xf03a58, 0xa01a34, 7, 5), 0.036, 0.1, 0.33, 0, 0, -0.3, 1.3, 0.62, 0.4),
       at(sph(0.05, 0xd02a48, 0x90162c, 7, 5), 0, 0.075, 0.33, 0, 0, 0, 1.5, 0.55, 0.4)], m.glow);
@@ -126,17 +142,25 @@ export class PlayerView {
     this.root.add(this.torso, this.pelvis);
   }
 
+  fadeNearCamera(distance: number, upright: boolean, legacyPop = false) {
+    const opacity = playerCameraOpacity(distance, upright, legacyPop);
+    for (const mat of this.fadeMaterials) mat.opacity = opacity;
+    if (opacity === 0) this.root.visible = false;
+  }
+
   update(g: Game, dt: number, alpha: number, time: number, sp0: Speech | null = null) {
     const p = g.player;
     const has = (id: string) => g.bones.has(id);
     between(this.root, p.prev, p.pos, alpha);
-    this.heading = dampAngle(this.heading, p.yaw, 18, dt);
-    this.root.rotation.y = this.heading;
+    const upright = p.form === 'upright';
+    const sp = p.speedH(), riding = g.cart.riding;
+    const rolling = !upright && !p.charging && p.thrustT <= 0 && sp > 0.65;
+    this.heading = dampAngle(this.heading, rolling ? Math.atan2(p.vel.x, p.vel.z) : p.yaw, 18, dt);
+    this.root.rotation.set(0, this.heading, 0, 'YXZ');
     const blink = p.invuln > 0 && g.mode === 'play' && Math.floor(time * 18) % 2 === 0;
     this.root.visible = g.deadT <= 0 && !blink;
-    const upright = p.form === 'upright';
-    const sp = p.speedH();
-    const thrust = p.thrustT > 0 ? Math.sin((1 - p.thrustT / 0.28) * Math.PI) : 0;
+    const thrust = p.thrustT > 0 && !riding ? Math.sin((1 - p.thrustT / TUNE.thrustDuration) * Math.PI) : 0;
+    this.sword.rotation.x = riding ? -1.1 : -0.16;
     if (p.form !== this.lastForm) { this.assembleT = this.lastForm ? 0.3 : 0; this.lastForm = p.form; }
     if (this.assembleT > 0) this.assembleT -= dt;
     const pop = this.assembleT > 0 ? 1 + Math.sin(this.assembleT / 0.3 * Math.PI) * 0.25 : 1;
@@ -175,7 +199,7 @@ export class PlayerView {
     }
 
     if (upright) {
-      const air = !p.grounded;
+      const air = !p.grounded && !riding;
       this.walk += sp * dt * 3.4;
       const stride = clamp(sp / 5, 0, 1);
       const bob = p.grounded ? Math.abs(Math.sin(this.walk)) * 0.05 * stride : 0;
@@ -788,17 +812,22 @@ export class EnemyView {
 }
 
 // ───────────────────────── Mine cart, villain ─────────────────────────
-export function cartModel(m: Mats): THREE.Group {
+export function cartModel(m: Mats): { cart: THREE.Group; wheels: THREE.Mesh } {
   const ir = 0x565a68, cu = C.copper;
-  const g = new THREE.Group();
+  const cart = new THREE.Group();
   const parts = [at(box(1.5, 0.12, 2.1, ir), 0, 0.42, 0), at(box(0.1, 0.7, 2.1, cu, 0x7a4a26), -0.74, 0.8, 0), at(box(0.1, 0.7, 2.1, cu, 0x7a4a26), 0.74, 0.8, 0),
     at(box(1.5, 0.7, 0.1, cu, 0x7a4a26), 0, 0.8, 1.04), at(box(1.5, 0.7, 0.1, cu, 0x7a4a26), 0, 0.8, -1.04),
     // open-topped tub: a rim of four strips, not a lid
     at(box(0.14, 0.1, 2.3, ir), -0.76, 1.18, 0), at(box(0.14, 0.1, 2.3, ir), 0.76, 1.18, 0), at(box(1.66, 0.1, 0.14, ir), 0, 1.18, 1.08), at(box(1.66, 0.1, 0.14, ir), 0, 1.18, -1.08),
     at(cyl(0.05, 0.05, 0.4, 5, ir), 0, 1.3, 1.15), at(cyl(0.07, 0.07, 0.3, 6, 0x9aa0a8), -0.82, 0.86, 0.6, 0, 0, Math.PI / 2), at(cyl(0.07, 0.07, 0.3, 6, 0x9aa0a8), 0.82, 0.86, 0.6, 0, 0, Math.PI / 2)];
-  for (const [x, z] of [[-0.7, 0.7], [0.7, 0.7], [-0.7, -0.7], [0.7, -0.7]]) parts.push(at(cyl(0.3, 0.3, 0.12, 10, 0x3a3d46), x, 0.3, z, 0, 0, Math.PI / 2), at(cyl(0.1, 0.1, 0.14, 6, 0x9aa0a8), x, 0.3, z, 0, 0, Math.PI / 2));
-  g.add(mk(parts, m.vc), mk([at(box(0.2, 0.24, 0.2, 0xffe0a0, 0xf2a03a), 0, 1.62, 1.15)], m.glow));
-  return g;
+  const wheelParts: THREE.BufferGeometry[] = [];
+  for (const z of [-0.7, 0.7]) {
+    wheelParts.push(at(cyl(0.06, 0.06, 1.14, 6, ir), 0, 0.3, z, 0, 0, Math.PI / 2));
+    for (const x of [-RAIL_HALF_GAUGE, RAIL_HALF_GAUGE]) wheelParts.push(at(cyl(0.3, 0.3, 0.12, 10, 0x3a3d46), x, 0.3, z, 0, 0, Math.PI / 2), at(cyl(0.1, 0.1, 0.14, 6, 0x9aa0a8), x, 0.3, z, 0, 0, Math.PI / 2));
+  }
+  const wheels = mk(wheelParts, m.vc);
+  cart.add(mk(parts, m.vc), mk([at(box(0.2, 0.24, 0.2, 0xffe0a0, 0xf2a03a), 0, 1.62, 1.15)], m.glow), wheels);
+  return { cart, wheels };
 }
 
 export function villainModel(m: Mats): THREE.Group {

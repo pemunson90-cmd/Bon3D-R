@@ -19,6 +19,8 @@ const PROBES: Probe[] = [
   { x: -46, y: 16, z: -28, R: 22, sky: [0.54, 0.46, 0.72], ground: [0.26, 0.20, 0.30], moon: 0.78 }, // terraces
   { x: -60, y: 8, z: 0, R: 26, sky: [0.74, 0.44, 0.48], ground: [0.36, 0.18, 0.22], moon: 0.46 },    // The Old Flame: wine and amber
   { x: -82, y: 8, z: 0, R: 20, sky: [0.70, 0.46, 0.56], ground: [0.32, 0.18, 0.26], moon: 0.60 },    // World's Edge
+  { x: 350, y: 1, z: 347, R: 25, sky: [0.63, 0.44, 0.31], ground: [0.30, 0.21, 0.15], moon: 0 },     // Stiff Upper Lip
+  { x: 410, y: 3, z: 347, R: 25, sky: [0.40, 0.52, 0.67], ground: [0.23, 0.26, 0.36], moon: 0 },     // Residence attic
 ];
 
 const norm = (v: number[]) => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };

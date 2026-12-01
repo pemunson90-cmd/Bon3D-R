@@ -1,8 +1,9 @@
 // Third-person orbit camera with collision pull-in, boss lock-on, rail chase and scripted shots (PDD §4.4).
 import * as THREE from 'three/webgpu';
 import { Game } from '../sim/game';
-import { sphereBlocked } from '../sim/colliders';
 import { wrapAngle, clamp, smooth, lerp } from '../sim/math';
+import type { V3 } from '../sim/math';
+import { cameraBlocked, cameraObstacles, clearBoom, clearTo } from './camera-obstacles';
 
 /** `overhead`: the optional style that swings up over a cornered hero. Off (the default), the camera keeps the angle the player chose and only comes closer, as most third-person games do. */
 export interface CamOpts { sens: number; invertY: boolean; invertX: boolean; auto: boolean; lock: boolean; shakeScale: number; dist: number; overhead?: boolean }
@@ -21,14 +22,16 @@ export class CameraRig {
   cam = new THREE.PerspectiveCamera(62, 16 / 9, 0.15, 900);
   yaw = Math.PI; pitch = 0.36; distCur = 5;
   target = new THREE.Vector3(0, 1, 13);
-  private shake = 0; private sinceLook = 9; private look = new THREE.Vector3();
+  private shake = 0; private sinceLook = 9;
   private blend = 1; private fromP = new THREE.Vector3(); private fromL = new THREE.Vector3(); private lastMode = '';
   private curL = new THREE.Vector3();
   private lift = 0;   // extra pitch while something solid is right behind the hero
   private fwd = 0;    // how far in front of the hero the boom pivots while they are pressed against it
   private cardYaw = 0;   // which side the bone-card shot is taken from
+  private dialogueShot: { speaker: object; position: THREE.Vector3; look: THREE.Vector3; clear: boolean } | null = null;
 
   setAspect(a: number) {
+    if (this.cam.aspect !== a) this.dialogueShot = null;
     this.cam.aspect = a;
     this.cam.fov = a < 1.25 ? clamp(62 * Math.pow(1.25 / a, 0.62), 62, 96) : 62;
     this.cam.updateProjectionMatrix();
@@ -45,10 +48,16 @@ export class CameraRig {
     this.lastMode = 'title';
   }
 
+  private clearance(): number {
+    const t = Math.tan(this.cam.fov * Math.PI / 360);
+    return Math.max(0.3, this.cam.near * Math.sqrt(1 + t * t * (1 + this.cam.aspect ** 2)) + 0.025);
+  }
+
   /** For the bone-card shot: the side of the hero with the clearest view (not inside a boss, a wall or a fence). */
   private pickCardYaw(g: Game, x: number, y: number, z: number, yaw0: number): number {
     let best = yaw0, bestScore = -1;
     const h0 = g.player.form === 'upright' ? 0.5 : -0.1;
+    const obstacles = cameraObstacles(g.level, g.cols, { x, y, z }, 5, true);
     for (const off of [0, 0.7, -0.7, 1.4, -1.4, 2.2, -2.2, Math.PI]) {
       let free = 3.4;
       for (const sway of [-0.3, 0, 0.3]) {
@@ -58,8 +67,8 @@ export class CameraRig {
           const px = x + sx * d, py = y + h0 + (1.1 - h0) * (d / 3.4), pz = z + cz * d;
           // everything solid counts here, including props the orbit camera is allowed to pass through:
           // for this shot anything between the lens and the hero spoils it (the bone's own pedestal, for one)
-          let hit = sphereBlocked(g.cols, px, py, pz, 0.3, false);
-          if (!hit) for (const b of g.bossList) if (!(b as any).hidden && Math.abs(py - b.pos.y - 1.2) < 3 && Math.hypot(px - b.pos.x, pz - b.pos.z) < b.bodyR + 0.7) hit = true;
+          let hit = cameraBlocked(obstacles, px, py, pz, 0.3);
+          if (!hit) for (const b of g.bossList) if (!('hidden' in b && b.hidden) && Math.abs(py - b.pos.y - 1.2) < 3 && Math.hypot(px - b.pos.x, pz - b.pos.z) < b.bodyR + 0.7) hit = true;
           if (hit) { free = d; break; }
         }
       }
@@ -69,21 +78,80 @@ export class CameraRig {
     return best;
   }
 
+  private pickDialogueShot(g: Game, hero: V3, face: V3, speaker: object) {
+    const obstacles = cameraObstacles(g.level, g.cols, hero, 22, true);
+    const mid = new THREE.Vector3(lerp(hero.x, face.x, 0.52), lerp(hero.y, face.y, 0.52) - 0.35, lerp(hero.z, face.z, 0.52));
+    const dx = face.x - hero.x, dz = face.z - hero.z, span = Math.hypot(dx, dz);
+    const base = span > 0.4 ? Math.atan2(dx, dz) : this.yaw;
+    const distance = clamp(4.15 + span * 0.39, 4.15, 8.5);
+    const clearance = this.clearance();
+    const tanV = Math.tan(this.cam.fov * Math.PI / 360), tanH = tanV * this.cam.aspect;
+    let bestScore = -Infinity;
+    let position = new THREE.Vector3(), look = mid;
+    let clear = false;
+    for (const off of [0.45, -0.45, 0, 0.85, -0.85, 1.2, -1.2, 1.65, -1.65, 2.2, -2.2, Math.PI]) {
+      const a = base + off;
+      for (const pitch of [0.22, 0.43, 0.62]) {
+        const d = distance * Math.cos(pitch);
+        const p = new THREE.Vector3(mid.x - Math.sin(a) * d, mid.y + Math.sin(pitch) * distance, mid.z - Math.cos(a) * d);
+        if (cameraBlocked(obstacles, p.x, p.y, p.z, clearance)) continue;
+        const forward = mid.clone().sub(p).normalize(), right = new THREE.Vector3(forward.z, 0, -forward.x).normalize();
+        const up = forward.clone().cross(right);
+        const framed = (point: V3) => {
+          const diff = new THREE.Vector3(point.x - p.x, point.y - p.y, point.z - p.z);
+          const depth = diff.dot(forward), height = diff.dot(up);
+          return depth > 0 && Math.abs(diff.dot(right)) < 0.75 * depth * tanH && height < 0.82 * depth * tanV && height > -0.60 * depth * tanV;
+        };
+        const speakerVisible = framed(face) && clearTo(obstacles, p, face, 0.14) === 1;
+        const heroVisible = framed(hero) && clearTo(obstacles, p, hero, 0.12) === 1;
+        const score = (speakerVisible ? 8 : 0) + (heroVisible ? 6 : 0) - Math.abs(Math.abs(off) - 0.45) * 0.3
+          - pitch * 0.4 - this.cam.position.distanceTo(p) * 0.025;
+        if (score > bestScore) { bestScore = score; position = p; clear = speakerVisible; }
+      }
+    }
+    // Tight rooms can fit a close-up even when the two-shot is obstructed.
+    if (!clear) {
+      for (const off of [0, 0.5, -0.5, 1.1, -1.1, 1.7, -1.7, Math.PI]) {
+        const a = base + off, p = new THREE.Vector3(face.x - Math.sin(a) * 3.2, face.y + 0.65, face.z - Math.cos(a) * 3.2);
+        if (cameraBlocked(obstacles, p.x, p.y, p.z, clearance) || clearTo(obstacles, p, face, 0.14) < 1) continue;
+        position = p;
+        look = new THREE.Vector3(face.x, face.y - 0.3, face.z);
+        clear = true;
+        break;
+      }
+    }
+    return { speaker, position, look, clear };
+  }
+
   /** `alpha` is how far the display is between the last two simulation steps (the hero is drawn there too). */
   update(g: Game, lookX: number, lookY: number, dt: number, o: CamOpts, time: number, recenter: boolean, alpha = 1) {
     const p = g.player, cam = this.cam;
-    const mode = g.mode === 'cutscene' ? 'cut' : g.mode === 'card' ? 'card' : g.mode === 'rail' ? 'rail' : 'orbit';
+    const dialogue = g.mode === 'dialogue' ? g.dialogue : null;
+    let speaker = null;
+    if (dialogue) for (let i = dialogue.i; i >= 0 && !speaker; i--) {
+      const who = dialogue.lines[i]?.who;
+      speaker = g.bossList.find(b => b.name === who && !('hidden' in b && b.hidden)) ?? g.level.npcs.find(n => n.name === who) ?? null;
+    }
+    if (!speaker) this.dialogueShot = null;
+    const mode = g.mode === 'cutscene' ? 'cut' : g.mode === 'card' ? 'card' : g.mode === 'rail' ? 'rail' : speaker ? 'dialogue' : 'orbit';
     // the hero where they are drawn: between the last two steps (a teleport is not interpolated)
     const ia = Math.hypot(p.pos.x - p.prev.x, p.pos.y - p.prev.y, p.pos.z - p.prev.z) > 2.5 ? 1 : alpha;
     const hx = lerp(p.prev.x, p.pos.x, ia), hy = lerp(p.prev.y, p.pos.y, ia), hz = lerp(p.prev.z, p.pos.z, ia);
+    const hero = new THREE.Vector3(hx, hy + (p.form === 'upright' ? 1.15 : 0.55), hz);
+    const subject = hero.clone();
+    const clearance = this.clearance();
+    const boss = g.activeBoss();
+    const outsideArena = boss ? (x: number, z: number) => Math.hypot(x - boss.center.x, z - boss.center.z) > boss.arenaR : undefined;
     if (mode === 'card' && this.lastMode !== 'card') this.cardYaw = this.pickCardYaw(g, p.pos.x, p.pos.y, p.pos.z, p.yaw);
     if (mode !== this.lastMode) {
       // ease between camera modes instead of cutting
-      this.fromP.copy(cam.position); this.fromL.copy(this.curL); this.blend = this.lastMode === 'title' || this.lastMode === '' ? 1 : 0;
+      this.fromP.copy(cam.position); this.fromL.copy(this.curL);
+      this.blend = this.lastMode === 'title' || this.lastMode === '' || cam.position.distanceTo(hero) > 14 ? 1 : 0;
       if (this.lastMode === 'rail' || this.lastMode === 'cut') { this.yaw = p.yaw; this.pitch = 0.36; }
       this.lastMode = mode;
     }
     const wantP = new THREE.Vector3(), wantL = new THREE.Vector3();
+    const obstacles = mode === 'cut' || mode === 'rail' ? [] : cameraObstacles(g.level, g.cols, hero, 17, mode !== 'orbit');
 
     if (mode === 'cut' && g.cutscene) {
       const t = g.cutscene.t;
@@ -98,32 +166,38 @@ export class CameraRig {
       const a = this.cardYaw + Math.sin(time * 0.6) * 0.3;
       wantL.set(hx, hy + (p.form === 'upright' ? 0.2 : -0.5), hz);
       wantP.set(hx + Math.sin(a) * 3.4, hy + 1.1, hz + Math.cos(a) * 3.4);
+      subject.set(hx, hy + (p.form === 'upright' ? 0.5 : -0.1), hz);
     } else if (mode === 'rail') {
       const c = g.cart;
       this.yaw += wrapAngle(c.yaw - this.yaw) * Math.min(1, dt * 3.2);
       this.pitch += (0.3 - this.pitch) * Math.min(1, dt * 3);
       const ca = Math.hypot(c.pos.x - c.prev.x, c.pos.z - c.prev.z) > 2.5 ? 1 : alpha;
       const cx = lerp(c.prev.x, c.pos.x, ca), cyy = lerp(c.prev.y, c.pos.y, ca), cz = lerp(c.prev.z, c.pos.z, ca);
+      subject.set(cx, cyy + 1.3 + lerp(c.prevHop, c.hopY, ca), cz);
       const lx = cx + Math.sin(c.yaw) * 4, lz = cz + Math.cos(c.yaw) * 4;
-      this.target.lerp(new THREE.Vector3(lx, cyy + 1.5, lz), Math.min(1, dt * 8));
+      if (this.target.distanceTo(subject) > 10) this.target.set(lx, cyy + 1.5, lz);
+      else this.target.lerp(new THREE.Vector3(lx, cyy + 1.5, lz), Math.min(1, dt * 8));
       const d = 9.5;
       wantL.copy(this.target);
       wantP.set(this.target.x - Math.sin(this.yaw) * d * Math.cos(this.pitch), this.target.y + d * Math.sin(this.pitch), this.target.z - Math.cos(this.yaw) * d * Math.cos(this.pitch));
+    } else if (speaker) {
+      const face = { x: speaker.pos.x, y: speaker.pos.y + ('bodyR' in speaker ? Math.max(1.65, speaker.bodyR * 1.9) : 1.4), z: speaker.pos.z };
+      if (!this.dialogueShot || this.dialogueShot.speaker !== speaker) {
+        this.dialogueShot = this.pickDialogueShot(g, hero, face, speaker);
+      }
+      if (this.dialogueShot.clear) {
+        wantP.copy(this.dialogueShot.position); wantL.copy(this.dialogueShot.look);
+        subject.copy(face);
+      } else {
+        wantP.copy(cam.position); wantL.copy(face);
+      }
     } else {
       const inMenu = g.mode !== 'play';
       const sx = (o.invertX ? -1 : 1) * lookX, sy = (o.invertY ? -1 : 1) * lookY;
       if (!inMenu && (Math.abs(sx) > 1e-4 || Math.abs(sy) > 1e-4)) { this.yaw = wrapAngle(this.yaw - sx * o.sens); this.pitch = clamp(this.pitch + sy * o.sens, -0.4, 1.3); this.sinceLook = 0; }
       else this.sinceLook += dt;
       if (recenter) { this.yaw = p.yaw; this.pitch = 0.36; this.sinceLook = 9; }
-      const boss = g.activeBoss();
-      // conversations: turn to put whoever is speaking in view (control is off while text is up)
-      const line = g.mode === 'dialogue' && g.dialogue ? g.dialogue.lines[g.dialogue.i] : null;
-      const speaker = line ? (g.bossList.find(b => b.name === line.who) ?? g.level.npcs.find(n => n.name === line.who) ?? null) : null;
-      if (speaker && Math.hypot(speaker.pos.x - p.pos.x, speaker.pos.z - p.pos.z) > 0.8) {
-        const want = Math.atan2(speaker.pos.x - p.pos.x, speaker.pos.z - p.pos.z);
-        this.yaw += wrapAngle(want - this.yaw) * Math.min(1, dt * 2.2);
-        this.pitch += (0.3 - this.pitch) * Math.min(1, dt * 2);
-      } else if (o.lock && boss && !(boss as any).hidden) {
+      if (o.lock && boss && !('hidden' in boss && boss.hidden)) {
         const want = Math.atan2(boss.pos.x - p.pos.x, boss.pos.z - p.pos.z);
         this.yaw += wrapAngle(want - this.yaw) * Math.min(1, dt * 6);
         const dy = boss.pos.y - p.pos.y, dh = Math.hypot(boss.pos.x - p.pos.x, boss.pos.z - p.pos.z);
@@ -134,26 +208,19 @@ export class CameraRig {
         if (Math.abs(d) < 2.5) this.yaw = wrapAngle(this.yaw + Math.sin(d) * dt * 1.15);
         if (this.sinceLook > 3) this.pitch += (0.36 - this.pitch) * Math.min(1, dt * 0.6);
       }
-      const ty = hy + (p.form === 'upright' ? 1.15 : 0.55);
-      const k = Math.min(1, dt * 14);
-      this.target.x += (hx - this.target.x) * k; this.target.z += (hz - this.target.z) * k;
-      this.target.y += (ty - this.target.y) * Math.min(1, dt * 9);
+      if (this.target.distanceTo(hero) > 2.5) this.target.copy(hero);
+      else {
+        const k = Math.min(1, dt * 14);
+        this.target.x += (hx - this.target.x) * k; this.target.z += (hz - this.target.z) * k;
+        this.target.y += (hero.y - this.target.y) * Math.min(1, dt * 9);
+        if (clearTo(obstacles, hero, this.target, 0.1) < 1) this.target.copy(hero);
+      }
       // how far the boom can reach at a given pitch before geometry is in the way, from a pivot `fw` metres in front of the hero
       const sy0 = Math.sin(this.yaw), cy0 = Math.cos(this.yaw);
       const reach = (fw: number, pitch: number): number => {
-        const c = Math.cos(pitch), s = Math.sin(pitch), px = this.target.x + sy0 * fw, pz = this.target.z + cy0 * fw;
-        const hit = (d: number): boolean => {
-          const x = px - sy0 * c * d, z = pz - cy0 * c * d;
-          // in a boss fight the camera also stays inside the arena ring, where nothing decorative can get in front of it
-          return (!!boss && Math.hypot(x - boss.center.x, z - boss.center.z) > boss.arenaR) || sphereBlocked(g.cols, x, this.target.y + s * d, z, 0.3, true);
-        };
-        for (let d = 0.5; d <= o.dist + 0.01; d += 0.25) if (hit(d)) {
-          // home in on where it is blocked, so the boom shortens smoothly as a wall approaches instead of in quarter-metre steps
-          let lo = d - 0.25, hi = d;
-          for (let i = 0; i < 3; i++) { const m = (lo + hi) / 2; if (hit(m)) hi = m; else lo = m; }
-          return Math.max(0.9, lo - 0.08);
-        }
-        return o.dist;
+        const c = Math.cos(pitch), s = Math.sin(pitch);
+        const pivot = { x: this.target.x + sy0 * fw, y: this.target.y, z: this.target.z + cy0 * fw };
+        return clearBoom(obstacles, pivot, -sy0 * c, s, -cy0 * c, o.dist, clearance, outsideArena);
       };
       // backed against a wall: rather than sitting inside the hero, swing the boom up and look down over them
       const swing = (fw: number): [number, number] => {
@@ -173,7 +240,7 @@ export class CameraRig {
       if (best < 2.4) {
         const want = 0.7 * clamp((2.4 - best) / 1.1, 0, 1);
         for (let f = 0.1; f <= 0.701; f += 0.1) {
-          if (sphereBlocked(g.cols, this.target.x + sy0 * f, this.target.y, this.target.z + cy0 * f, 0.3, true)) break;
+          if (cameraBlocked(obstacles, this.target.x + sy0 * f, this.target.y, this.target.z + cy0 * f, clearance)) break;
           wantFwd = Math.min(want, f);
         }
       }
@@ -201,21 +268,36 @@ export class CameraRig {
         if (th > 0.2 && th < a - 1e-3) ahead = H / Math.tan(th) - bF;
       }
       wantL.set(this.target.x + sy0 * ahead, this.target.y, this.target.z + cy0 * ahead);
+      if (wantP.distanceToSquared(wantL) < 0.01) wantL.set(wantP.x - dx, wantP.y - dy, wantP.z - dz);
     }
 
     if (this.blend < 1) {
       this.blend = Math.min(1, this.blend + dt * 1.8);
       const k = smooth(this.blend);
-      wantP.lerpVectors(this.fromP, wantP, k); wantL.lerpVectors(this.fromL, wantL, k);
+      // A straight blend between two clear dialogue shots may pass through a pillar.
+      const blended = new THREE.Vector3().lerpVectors(this.fromP, wantP, k);
+      if (mode !== 'dialogue' || clearTo(obstacles, subject, blended, clearance) === 1) {
+        wantP.copy(blended); wantL.lerpVectors(this.fromL, wantL, k);
+      } else this.blend = 1;
     }
     this.curL.copy(wantL);
     if (this.shake > 0) {
       this.shake = Math.max(0, this.shake - dt * 2.4);
-      const s = this.shake * this.shake * 0.35 * o.shakeScale;
+      const s = mode === 'dialogue' ? 0 : this.shake * this.shake * 0.35 * o.shakeScale;
       wantP.x += (Math.random() - 0.5) * s; wantP.y += (Math.random() - 0.5) * s; wantP.z += (Math.random() - 0.5) * s;
     }
+    if (mode !== 'cut' && mode !== 'dialogue') {
+      const cols = mode === 'rail' ? cameraObstacles(g.level, g.cols, subject, 17) : obstacles;
+      const stayInside = mode === 'orbit' && !outsideArena?.(hero.x, hero.z) ? outsideArena : undefined;
+      if (mode === 'orbit' && boss && outsideArena?.(wantP.x, wantP.z)) {
+        const vx = wantP.x - boss.center.x, vz = wantP.z - boss.center.z;
+        const r = (boss.arenaR - 0.025) / Math.hypot(vx, vz);
+        wantP.x = boss.center.x + vx * r; wantP.z = boss.center.z + vz * r;
+      }
+      wantP.lerpVectors(subject, wantP, clearTo(cols, subject, wantP, clearance, stayInside));
+    }
+    if (wantP.distanceToSquared(wantL) < 0.0001) wantL.set(wantP.x + Math.sin(this.yaw), wantP.y - 0.13, wantP.z + Math.cos(this.yaw));
     cam.position.copy(wantP);
     cam.lookAt(wantL);
-    void this.look;
   }
 }

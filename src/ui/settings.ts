@@ -1,17 +1,20 @@
 import { Bindings, DEFAULT_BINDINGS, ACTIONS } from '../input/input';
 import { KV } from '../sim/save';
+import { defaultLegacyJank, LEGACY_JANK, type LegacyJankSettings } from '../data/legacy-jank';
 
 export interface Settings {
   music: number; sfx: number; voice: number;
   sens: number; invertY: boolean; invertX: boolean; autoCam: boolean; camDist: number;
   textSpeed: number; shake: number; renderScale: number; retro: boolean; rumble: boolean; touchScale: number;
-  showFps: boolean; overheadCam: boolean;
+  showFps: boolean; overheadCam: boolean; aimAssist: boolean;
+  legacyJank: LegacyJankSettings;
   bindings: Bindings;
 }
 export const SETTINGS_KEY = 'bon3dr.settings.v1';
 export const defaultSettings = (): Settings => ({
   music: 0.7, sfx: 0.8, voice: 0.8, sens: 1, invertY: false, invertX: false, autoCam: true, camDist: 5,
-  textSpeed: 1, shake: 1, renderScale: 1, retro: false, rumble: true, touchScale: 1, showFps: false, overheadCam: false,
+  textSpeed: 1, shake: 1, renderScale: 1, retro: false, rumble: true, touchScale: 1, showFps: false, overheadCam: false, aimAssist: true,
+  legacyJank: defaultLegacyJank(),
   bindings: JSON.parse(JSON.stringify(DEFAULT_BINDINGS)),
 });
 
@@ -22,11 +25,15 @@ export function loadSettings(kv: KV): Settings {
     if (raw) {
       const d = JSON.parse(raw);
       for (const k of Object.keys(s) as (keyof Settings)[]) {
-        if (k === 'bindings') continue;
+        if (k === 'bindings' || k === 'legacyJank') continue;
         if (typeof d[k] === typeof s[k]) (s as any)[k] = d[k];
       }
       if (d.bindings && typeof d.bindings === 'object') {
         for (const a of ACTIONS) if (Array.isArray(d.bindings[a]) && d.bindings[a].every((x: unknown) => typeof x === 'string') && d.bindings[a].length) s.bindings[a] = d.bindings[a];
+      }
+      if (d.legacyJank && typeof d.legacyJank === 'object') {
+        s.legacyJank.enabled = d.legacyJank.enabled === true;
+        for (const { id } of LEGACY_JANK) s.legacyJank.effects[id] = d.legacyJank.effects?.[id] === true;
       }
       // saved defaults from before Ctrl was dropped as a second shape key (Ctrl + W closes the tab)
       if (s.bindings.form.length === 2 && s.bindings.form[0] === 'KeyC' && s.bindings.form[1] === 'ControlLeft') s.bindings.form = ['KeyC'];

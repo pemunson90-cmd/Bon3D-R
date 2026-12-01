@@ -4,6 +4,7 @@ import { box, cyl, sph, cone, torus, plane, at, merge, shade } from './geo';
 import { Batcher } from './batch';
 import { textTexture } from './textures';
 import { PropDef } from '../sim/level';
+import { architectureBoxes } from './architecture';
 
 export const C = {
   bone: 0xe9e2c8, wood: 0x6b4a2a, dwood: 0x3d2a18, iron: 0x3a3d46, stone: 0x8a8c82, dstone: 0x55574f,
@@ -54,6 +55,8 @@ function gearGeo(r: number, color: number): THREE.BufferGeometry {
 export function buildProp(ctx: PropCtx, p: PropDef) {
   const { b } = ctx;
   const add = (parts: THREE.BufferGeometry[], mat = 'vc') => b.add(mat, merge(parts), p.x, p.y, p.z, p.yaw, p.s);
+  const architecture = () => architectureBoxes(p.type).map(part =>
+    at(box(part.w, part.h, part.d, part.color, part.shade), part.x, part.y, part.z, part.pitch, part.yaw));
   const fwd = (d: number, side = 0) => [p.x + Math.sin(p.yaw) * d + Math.cos(p.yaw) * side, p.z + Math.cos(p.yaw) * d - Math.sin(p.yaw) * side];
   switch (p.type) {
     case 'sign': {
@@ -192,10 +195,9 @@ export function buildProp(ctx: PropCtx, p: PropDef) {
       add([at(box(0.7, 0.9, 0.18, C.stone, C.dstone), 0, 0.45, 0, 0.06, 0, 0.05), at(cyl(0.35, 0.35, 0.18, 8, C.stone), 0, 0.9, 0, Math.PI / 2 + 0.06, 0, 0.05), at(box(0.9, 0.1, 0.4, C.dstone), 0, 0.05, 0)]);
       break;
     case 'stationroof': {
-      const parts: THREE.BufferGeometry[] = [];
+      const parts = architecture();
       for (const [x, z] of [[-2.4, -1.4], [2.4, -1.4], [-2.4, 1.4], [2.4, 1.4]]) parts.push(at(cyl(0.09, 0.09, 3.0, 6, C.iron), x, 1.5, z));
-      parts.push(at(box(5.6, 0.16, 3.6, 0x4a3550), 0, 3.05, 0), at(box(5.9, 0.2, 0.3, C.copper), 0, 3.2, 1.8), at(box(5.9, 0.2, 0.3, C.copper), 0, 3.2, -1.8));
-      parts.push(at(cyl(0.03, 0.03, 0.5, 4, C.iron), -1.3, 2.75, 0), at(cyl(0.03, 0.03, 0.5, 4, C.iron), 1.3, 2.75, 0), at(box(3.2, 0.6, 0.1, C.dwood), 0, 2.3, 0));
+      parts.push(at(cyl(0.03, 0.03, 0.5, 4, C.iron), 0, 2.75, -1.3), at(cyl(0.03, 0.03, 0.5, 4, C.iron), 0, 2.75, 1.3));
       add(parts);
       textBoard(ctx, p.text ?? '', p.x, p.y + 2.3, p.z, p.yaw + Math.PI / 2, 3.0, 0.46, { tw: 384, th: 60, bg: '#1f2a24', fg: '#f1e2b8', border: '#d9a441' });
       ctx.glows.push({ x: p.x, y: p.y + 2.8, z: p.z, color: 0xffb060, size: 3, flicker: 0.15 });
@@ -237,12 +239,7 @@ export function buildProp(ctx: PropCtx, p: PropDef) {
       ctx.emitters.push({ x: p.x, y: p.y + 9.5 * p.s, z: p.z, kind: 'smoke', rate: 2.2, acc: 0 });
       break;
     case 'belfryarch': {
-      const parts: THREE.BufferGeometry[] = [];
-      for (const deg of [30, 150, 210, 330]) {
-        const a = deg * Math.PI / 180, x = Math.cos(a) * 10.5, z = Math.sin(a) * 10.5;
-        parts.push(at(box(0.7, 9, 0.7, 0x4b4868, 0x2c2a44), x, 4.5, z, 0, -a));
-        parts.push(at(box(0.5, 0.5, 11.4, 0x4b4868, 0x2c2a44), x * 0.5, 10.4, z * 0.5, 0.32, Math.atan2(-x, -z)));
-      }
+      const parts = architecture();
       // the big bell at the top
       parts.push(at(cyl(0.6, 1.5, 1.9, 10, C.copper, 0x7a4a26), 0, 10.6, 0), at(torus(1.5, 0.14, C.copper, Math.PI * 2, 4, 12), 0, 9.65, 0, Math.PI / 2), at(sph(0.3, C.iron), 0, 9.3, 0));
       add(parts);
@@ -250,7 +247,7 @@ export function buildProp(ctx: PropCtx, p: PropDef) {
     }
     case 'arch': {
       const g = 0x55374a, d = 0x2f1d29;
-      add([at(box(0.5, 3.6, 0.5, g, d), -1.5, 1.8, 0), at(box(0.5, 3.6, 0.5, g, d), 1.5, 1.8, 0),
+      add([...architecture(),
         at(box(0.42, 2.2, 0.42, g, d), -0.72, 4.2, 0, 0, 0, -0.82), at(box(0.42, 2.2, 0.42, g, d), 0.72, 4.2, 0, 0, 0, 0.82),
         at(cone(0.2, 0.7, 4, C.gold), 0, 5.2, 0)]);
       b.add('glow', at(sph(0.2, 0xffd27a, 0xf2a03a, 6, 4), 0, 3.5, 0), p.x, p.y, p.z, p.yaw, 1);

@@ -1,5 +1,83 @@
 # Bon3D/R: QA report
 
+## Current local preview, 2026-12-01
+
+| Item | Current evidence |
+|---|---|
+| Identity | `v0.2B preview 1`, dated 2026-12-01; package `0.2.0-preview.1` |
+| Source | Working changes over `28221a29f24beb0fadc31a29c8286bee94a17c3d`, branch `codex/bon3d-expanded-world-20261201`; Git writes blocked, no new commit claimed |
+| Standalone | `build/Bon3D-R.html`, 1,192,815 bytes; SHA256 `FACBEFB58F446B87CE926690851A225BF0877ED9BA18AD10968640BD5F0A7076` |
+| Earlier A milestone | `build/Bon3D-R-v0.2A.html`; SHA256 `78AEC3ACCD293A694931E305D245FD723829BBAAE57F7CA5D991EEFBC8DE1318`; source snapshot in `build/checkpoints/` |
+| Toolchain | Local Node 24.14.1, npm 11.11.0; existing pinned dependencies recovered locally |
+| Type check | Passed: [output](docs/qa/v02b-typecheck-output.txt) |
+| Production and single-file build | Passed, 46 modules; [output](docs/qa/v02b-build-output.txt) |
+| Final integration | **14 test files, 139 tests passed**; [output](docs/qa/v02b-final-test-output.txt) |
+| Replay preparation | Fresh `tapes/route.json` and `tapes/hundred.json` recorded during the final test run; not yet replayed in the app |
+| Public deployment | Unchanged in this session; current remote deployment identity was not reverified |
+
+The source is created and integrated, and a local artifact is built. The original campaign and new
+optional routes are playable in scripted simulation. Current browser presentation and real-time
+playability are not observed, owner acceptance is pending, and the preview is not deployed.
+
+### Scoped Coherence Pass and evidence
+
+- **Camera and geometry:** exact-baseline diagnostics reproduced four camera defects in seven
+  cases: a near-plane corner overlap, station roof, tower wall and Lilith dialogue obstruction.
+  All seven now pass with shared decorative obstruction bounds. Cart gauge/rider alignment and
+  continuous rail slices are implemented; no current screenshots establish their appearance.
+- **Checkpoints:** all thirteen old IDs remain; four new interior/commons posts are added. Grounded
+  2.5 m activation checks floor height, line of travel and safe landing in both forms. Overlap sticks
+  to the active post. Pests are excluded before their update on first arrival; death/load/rail
+  recovery resets transient state and grants 1.5 s grace. Actual overlap was causeway/town, not the
+  roughly 23 m Belfry pair. Station A moved to `(56.8,0.5,-0.9)`, Station B to `(17,14,-46.2)`,
+  World's Edge to `(-71,8,0.6)`, and its nearby pest to `(-74,8,-0.8)`.
+- **Old saves:** pre-latch World's Edge resumes safely at The Old Flame after Bat or Dead End before
+  him. A locked Station A save also falls back to town. Valid gated posts retain their IDs. The Old
+  Flame porch now has the correct zone and music request on Continue. A blocked guest-badge landing
+  returns failure without moving the player or checkpoint.
+- **Movement and attack:** current tests cover form-specific reversal/steering/braking, a moving
+  jump/collapse landing roll, bounded target correction, obstruction and boss vulnerability. Input
+  checks include simultaneous move/look/attack and pointer cancellation. HUD, trail, touch hit area
+  and optional haptics are wired to the actual attack; their look and physical feedback are unobserved.
+- **Legacy Jank:** migration defaults off, master and individual settings persist, reset preserves
+  other settings, matching NPC lines are conditional, and simulation/save state stays unchanged.
+- **New routes:** tests use declared town progression fixtures, then ordinary controls to enter and
+  leave rooms, complete the stock count and shelf climb, circle the commons, climb/descend the ridge,
+  and double-jump/glide/land on the isolated perch. Shortcuts lock and persist correctly. New tests
+  also check death/Continue during activities, wrong form/floor/blocked stage paths, guest-badge
+  restrictions, and repeated visits without duplicate level data. These fixtures do not claim a fresh
+  human run from the title.
+- **Rendering integration:** activity geometry is constructed once; a headless Three scene probe
+  exercised eight doors and four routes across 180 updates without growing its 90-object marker
+  tree. This checks scene state only, not GPU rendering. Interior fog/ambient treatment and existing
+  music selection are integrated. No new soundtrack was composed or listened to.
+- **Existing game:** full ordinary-input critical route and 100% route passed, preserving three
+  friendships, 40 fragments, 3 Funny Bones, 2 memorabilia and the cellar upgrade. The crusher test
+  driver now observes the withdrawing stroke and exits the hazard fully; its no-damage assertion and
+  the game hazard were preserved. Lilith's double-wave challenge remains.
+
+The first integrated B run had 137 passes and two legacy-save failures. Their reproductions and
+corrections led to the final 139-pass run above. The earlier output is retained in
+`docs/qa/v02b-test-output.txt`; the focused 13-pass checkpoint/state result is retained in
+`docs/qa/v02b-checkpoint-output.txt`. No tests are attached to hooks.
+
+### Unverified and remaining
+
+Automatic browser approval rejected `http://127.0.0.1:5178/`, reporting declined origin permission.
+No alternative browser/control path was used to bypass it. That prevented testing through Pat's
+browser entry point, including the packed HTML. No current WebGPU or WebGL2 replay, screenshot,
+touch-layout observation, real-time FPS, listening, Fold7 or physical Xbox test is claimed. Existing
+public-game/mobile testimony and historical screenshots below do not establish this preview's quality.
+
+The built preview can be served locally at `http://127.0.0.1:5178/build/Bon3D-R.html` using the dev
+server. Direct `file://` loading and storage are untested. Phone preview delivery still needs an
+authorized private serving route; no public deployment was made. Next acceptance work is the camera
+repro views, original campaign on both renderers, the four activities, simultaneous physical touch,
+cart boarding, audio and performance. Parked-cart walk-through and branch-turnout seams remain known
+visual/collision polish concerns; no removal of their existing behavior is claimed.
+
+## Historical QA below: earlier revisions only
+
 Date: 1 December 2026. This report replaces the one for build `f9178a8` (still in git history at
 commit `9367b39`; its screenshots are kept in [`docs/qa/screens/build-f9178a8/`](docs/qa/screens/build-f9178a8/)).
 

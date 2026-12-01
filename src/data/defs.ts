@@ -44,7 +44,7 @@ export const SKILLS: Record<string, SkillDef> = {
   collapse: {
     id: 'collapse', name: 'Fall to Pieces', requiredCapabilityIds: ['stand'], forms: ['torso'], actionId: 'form',
     tooltip: 'Drop the legs and roll: faster, lower, and able to Rev. Your bones wait for you.',
-    how: 'Press {form} again to collapse into a rolling torso.',
+    how: 'Press {form} to collapse. Try it mid-jump and keep moving forward to land in a faster roll.',
     history: 'Your everything remembers: falling apart on purpose is a technique. On accident it is a Tuesday.',
   },
   wing: {

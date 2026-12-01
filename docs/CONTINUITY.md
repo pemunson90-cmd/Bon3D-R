@@ -34,3 +34,16 @@ Working aliases for the earlier games are *Boned* and *Boned II*. Only "BONED II
 - The hero's name. He has none and cannot speak without his skull (P19).
 - Where the arms are.
 - What lies past World's Edge, beyond a silhouette of towers with lit windows.
+
+## Authored in v0.2B preview 1
+
+These lines and places are integrated into the local preview. Their browser presentation has not
+yet been observed in this session. They add local color, not a new predecessor plot.
+
+| ID | What the preview says or shows | Where |
+|---|---|---|
+| C15 | Barb needs a stock count; temporary staff roll through the service hatch while regular staff use the door. Completing the count opens the loading hatch to the alley. | Stiff Upper Lip shift card and A Short Shift |
+| C16 | The residence owner keeps lists on different shelves and regards stairs as an admission of defeat. A completed inventory opens the parcel chute. | The Longest Attic signs and High Shelf Inventory |
+| C17 | Last Orders Green contains the Bone Dial, a low rolling circuit and a hillside crest facing a separate perch. Rib Rally and Last Flight earn routes back through the area. | Commons signs, activities and travel prompts |
+| C18 | Three local favors earn a guest badge that returns the hero to Dead End. | Favor completion toast, Bones & Memories, Pause |
+| C19 | With the corresponding Legacy Jank option enabled, the Custodian jokes that half the hero's ribs clock out near a wall; Gourdon says the cart wheels used to run beside the track and they charged extra for the scenery. | Optional setting-dependent NPC lines; no new historical quest is asserted |

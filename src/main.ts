@@ -1,7 +1,7 @@
 // Entry point: boots the renderer, wires input/audio/UI to the simulation and runs the frame loop.
 import './ui/style.css';
 import { Game, SimEvent } from './sim/game';
-import { emptyInput, SimInput } from './sim/player';
+import { emptyInput, SimInput, TUNE } from './sim/player';
 import { KV, MemoryKV } from './sim/save';
 import { createGfx, Gfx } from './render/renderer';
 import { WorldView } from './render/world';
@@ -80,6 +80,8 @@ async function boot() {
       gfx.setScale(settings.renderScale, settings.retro);
       touchRoot.style.setProperty('--ts', String(settings.touchScale)); uiRoot.style.setProperty('--ts', String(settings.touchScale));
       game.textSpeed = 48 * settings.textSpeed;
+      game.aimAssist = settings.aimAssist;
+      game.legacyJank = settings.legacyJank;
       saveSettings(kv, settings);
       resize();
     },
@@ -98,7 +100,11 @@ async function boot() {
   };
   const ui = new UI(uiRoot, input, audio, app);
 
-  function resize() { const { w, h } = gfx.resize(); cam.setAspect(w / h); }
+  function resize() {
+    const { w, h } = gfx.resize(); cam.setAspect(w / h);
+    const touchSize = Math.min(settings.touchScale, Math.max(0.7, (window.innerWidth - 28) / 316), Math.max(0.7, (window.innerHeight - 95) / 302));
+    touchRoot.style.setProperty('--ts', String(touchSize)); uiRoot.style.setProperty('--ts', String(touchSize));
+  }
   window.addEventListener('resize', resize);
   window.addEventListener('orientationchange', () => setTimeout(resize, 120));
   window.visualViewport?.addEventListener('resize', resize);
@@ -143,8 +149,12 @@ async function boot() {
       case 'shake': cam.addShake(e.a ?? 0.4); break;
       case 'rumble': input.rumble(e.a ?? 0.4); break;
       case 'acquire': ui.flash(); break;
+      case 'pokehit': ui.pokeHit(); break;
       case 'complete': ui.showComplete(game); break;
       case 'respawn': cam.snapBehind(game.player.yaw); break;
+      case 'transition':
+        input.releaseAll(); input.clearPresses(); cam.snapBehind(game.player.yaw);
+        ui.travelFade(); if (e.text) ui.showZone(e.text); break;
       case 'cutscene_end': ui.setCaption(''); ui.setHudVisible(true); world.villain.visible = false; cam.snapBehind(game.player.yaw); break;
       case 'bossstart': ui.toast(`${game.activeBoss()?.name ?? 'Boss'} wants a word.`, 'bark', 2.4); break;
     }
@@ -182,7 +192,9 @@ async function boot() {
     if (game.mode === 'rail') return 'rail';
     if (game.mode === 'complete') return 'reunion';
     switch (game.zone) {
-      case 'town': case 'yard': return 'town';
+      case 'town': case 'yard': case 'pub': return 'town';
+      case 'commons': return 'arena';
+      case 'attic': return 'hollow';
       case 'works': case 'belfry': case 'terraces': return 'works';
       case 'hollow': case 'threshold': return game.defeated.has('lilith') ? 'reunion' : 'hollow';
       case 'rail': return 'rail';
@@ -239,6 +251,11 @@ async function boot() {
     if (freeCam) { cam.cam.position.set(freeCam[0], freeCam[1], freeCam[2]); cam.cam.lookAt(freeCam[3], freeCam[4], freeCam[5]); }
     const alpha = inGame && !ui.menuOpen && !external ? Math.min(1, acc / STEP) : 1;
     world.update(game, ui.menuOpen && inGame ? 0 : dt, alpha, time, cam.cam, !inGame);
+    // A short line of sparks follows the real hit direction, independent of frame rate.
+    if (inGame && !ui.menuOpen && game.player.thrustT > 0 && Math.floor(time * 45) !== Math.floor((time - dt) * 45)) {
+      const p = game.player, reach = 0.7 + 1.1 * (1 - p.thrustT / TUNE.thrustDuration);
+      world.fx.spawn({ shape: 'star', x: p.pos.x + Math.sin(p.yaw) * reach, y: p.pos.y + (p.form === 'upright' ? 0.5 : 0.1), z: p.pos.z + Math.cos(p.yaw) * reach, life: 0.13, size: 0.32, size2: 0.02, color: 0xffe6a0 });
+    }
     if (!inGame) { world.player.root.visible = false; world.cart.visible = false; world.villain.visible = false; }
     ui.update(game, dt, inGame);
 

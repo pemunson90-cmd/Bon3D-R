@@ -8,15 +8,17 @@ import { Game } from '../src/sim/game';
 import { MemoryKV } from '../src/sim/save';
 import { emptyInput, SimInput } from '../src/sim/player';
 import { CameraRig, CamOpts } from '../src/render/camera';
-import { HOLLOW } from '../src/sim/level';
+import { BELFRY, HOLLOW } from '../src/sim/level';
+import { cameraBlocked, cameraObstacles, clearTo } from '../src/render/camera-obstacles';
+import { playerCameraOpacity } from '../src/render/characters';
 
 const DT = 1 / 60;
 const OPTS: CamOpts = { sens: 1, invertY: false, invertX: false, auto: true, lock: false, shakeScale: 0, dist: 5, overhead: true };
+const LEVEL: CamOpts = { ...OPTS, overhead: false };
 const run = (g: Game, sec: number, inp: Partial<SimInput> = {}) => { for (let i = 0; i < Math.round(sec * 60); i++) { g.step(DT, { ...emptyInput(), ...inp }); g.events.length = 0; } };
 function fresh(): Game { const g = new Game(new MemoryKV()); g.newGame(); run(g, 1); run(g, DT, { skip: true }); run(g, 0.5); return g; }
 
-/** world.ts hides the hero when the camera is closer than this to the middle of their body. */
-const HIDE = 1.15;
+const CLOSE = 1.15;
 function bodyDist(g: Game, cam: CameraRig): number {
   const p = g.player, c = cam.cam.position;
   return Math.hypot(c.x - p.pos.x, c.y - (p.pos.y + (p.form === 'upright' ? 1.0 : 0.3)), c.z - p.pos.z);
@@ -43,24 +45,71 @@ function watch(g: Game, cam: CameraRig, sec: number, inp: Partial<SimInput>) {
   return { closest, lowestFeet, highestHead, biggestJump };
 }
 /** Aim the camera from `yaw` and let it settle where the hero stands. */
-function settle(g: Game, cam: CameraRig, yaw: number, pitch = 0.36) {
+function settle(g: Game, cam: CameraRig, yaw: number, pitch = 0.36, opts = OPTS) {
   cam.yaw = yaw; cam.pitch = pitch;
-  for (let i = 0; i < 120; i++) cam.update(g, 0, 0, 1 / 30, OPTS, 0, false);
+  for (let i = 0; i < 120; i++) cam.update(g, 0, 0, 1 / 30, opts, 0, false);
 }
 
 describe('camera in the default level style', () => {
-  it('backed against a wall it keeps the angle it was given and only comes closer; near enough that the hero is hidden, not filling the screen', () => {
+  it('keeps its pitch and stays in front of the wall while the hero fades at close range', () => {
     const g = fresh(), cam = new CameraRig(); cam.setAspect(16 / 9);
-    const LEVEL: CamOpts = { ...OPTS, overhead: false };
     const a = 1.05, ux = Math.sin(a), uz = Math.cos(a);
     g.player.teleport(ux * 13.5, g.player.pos.y, uz * 13.5); run(g, 0.3);
-    cam.yaw = Math.atan2(-ux, -uz); cam.pitch = 0.36;
-    run(g, 3, { mx: ux, mz: uz });                                   // into the wall behind the lens
-    for (let i = 0; i < 120; i++) cam.update(g, 0, 0, 1 / 30, LEVEL, 0, false);
+    run(g, 3, { mx: ux, mz: uz });
+    settle(g, cam, Math.atan2(-ux, -uz), 0.36, LEVEL);
     const p = g.player, c = cam.cam.position;
     const angle = Math.atan2(c.y - (p.pos.y + 0.55), Math.hypot(c.x - p.pos.x, c.z - p.pos.z));
-    expect(angle).toBeCloseTo(0.36, 1);                              // no swing upwards
-    expect(bodyDist(g, cam)).toBeLessThan(HIDE); expect(bodyDist(g, cam)).toBeGreaterThan(0.6);
+    expect(angle).toBeCloseTo(0.36, 1);
+    expect(cameraBlocked(cameraObstacles(g.level, g.cols, p.pos, 7), c.x, c.y, c.z, cam.cam.near)).toBe(false);
+    expect(playerCameraOpacity(bodyDist(g, cam), false)).toBeLessThan(0.5);
+    expect(playerCameraOpacity(CLOSE - 0.01, false)).toBeGreaterThan(0.3);
+    expect(playerCameraOpacity(CLOSE + 0.01, false) - playerCameraOpacity(CLOSE - 0.01, false)).toBeLessThan(0.05);
+    expect(playerCameraOpacity(2, false)).toBe(1);
+  });
+
+  it('keeps the lens under both station roofs during steep orbit', () => {
+    const g = fresh();
+    for (const roof of g.level.props.filter(p => p.type === 'stationroof')) {
+      const cam = new CameraRig();
+      g.player.teleport(roof.x + 0.15, roof.y + 0.55, roof.z + 0.15);
+      settle(g, cam, roof.yaw - Math.PI / 2, 0.88, LEVEL);
+      const lens = cam.cam.position;
+      expect(lens.y).toBeLessThan(roof.y + 2.97 - cam.cam.near);
+      expect(bodyDist(g, cam)).toBeGreaterThan(1.2);
+      expect(Math.abs(screenY(cam, g.player.pos.x, g.player.pos.y + 0.55, g.player.pos.z))).toBeLessThan(0.25);
+    }
+  });
+
+  it('keeps the lens outside the opaque Belfry tower shell', () => {
+    const g = fresh(), cam = new CameraRig();
+    g.player.teleport(BELFRY.x + 9, 14.6, BELFRY.z);
+    settle(g, cam, Math.PI / 2, 0.36, LEVEL);
+    expect(cam.cam.position.x).toBeGreaterThan(BELFRY.x + 7 + cam.cam.near);
+    expect(cam.cam.position.x).toBeLessThan(g.player.pos.x);
+  });
+
+  it('opens a clear Lilith dialogue shot by the entrance pillars in a narrow viewport', () => {
+    const g = fresh(), cam = new CameraRig();
+    cam.setAspect(9 / 16);
+    const pillar = cameraObstacles(g.level, g.cols, HOLLOW, 15).filter(c => c.id.startsWith('camera_prop') && c.c.z < -7)
+      .sort((a, b) => b.c.x - a.c.x)[1];
+    const l = g.bosses.lilith.pos;
+    const face = new THREE.Vector3(l.x, l.y + 1.65, l.z);
+    const start = new THREE.Vector3(pillar.c.x, l.y + 0.49, pillar.c.z).lerp(new THREE.Vector3(l.x, l.y + 0.49, l.z), 0.2);
+    g.player.teleport(start.x, start.y, start.z);
+    settle(g, cam, Math.atan2(face.x - start.x, face.z - start.z), 0.30, LEVEL);
+    g.say('lilith_intro');
+    for (let i = 0; i < 90; i++) cam.update(g, 0, 0, DT, LEVEL, i * DT, false);
+    const drawnHero = start.clone().add(new THREE.Vector3(0, 0.55, 0));
+    const obstacles = cameraObstacles(g.level, g.cols, drawnHero, 16, true);
+    expect(clearTo(obstacles, cam.cam.position, face, 0.14)).toBe(1);
+    expect(clearTo(obstacles, cam.cam.position, drawnHero, 0.12)).toBe(1);
+    cam.cam.updateMatrixWorld(true);
+    for (const point of [face.clone().project(cam.cam), drawnHero.project(cam.cam)]) {
+      expect(Math.abs(point.x)).toBeLessThan(0.9);
+      expect(Math.abs(point.y)).toBeLessThan(0.85);
+      expect(Math.abs(point.z)).toBeLessThan(1);
+    }
   });
 });
 
@@ -72,11 +121,11 @@ describe('camera in the optional overhead style, with a wall right behind the he
     settle(g, cam, Math.atan2(-ux, -uz));                            // looking at the middle of the arena: the wall is behind the lens
     const w = watch(g, cam, 3, { mx: ux, mz: uz });                  // towards the camera, into the wall, and keep pushing
     expect(Math.hypot(g.player.pos.x, g.player.pos.z)).toBeGreaterThan(17);   // really against it
-    expect(w.closest).toBeGreaterThan(HIDE);
+    expect(w.closest).toBeGreaterThan(CLOSE);
     expect(w.lowestFeet).toBeGreaterThan(-1); expect(w.highestHead).toBeLessThan(1);
     expect(w.biggestJump).toBeLessThan(0.2);                         // and it gets there without lurching
     const back = watch(g, cam, 2, { mx: -ux, mz: -uz });             // walking away again
-    expect(back.closest).toBeGreaterThan(HIDE); expect(back.lowestFeet).toBeGreaterThan(-1);
+    expect(back.closest).toBeGreaterThan(CLOSE); expect(back.lowestFeet).toBeGreaterThan(-1);
   });
 
   it('standing at the very edge of a boss arena mid-fight is the same, and the camera stays inside the ring (state set directly)', () => {
@@ -93,7 +142,7 @@ describe('camera in the optional overhead style, with a wall right behind the he
     const w = watch(g, cam, 2.5, { mx: ux, mz: uz });                // back out to the balustrade and lean on it
     expect(g.activeBoss()?.id).toBe('lilith');
     expect(Math.hypot(g.player.pos.x - HOLLOW.x, g.player.pos.z - HOLLOW.z)).toBeGreaterThan(8.5);
-    expect(w.closest).toBeGreaterThan(HIDE);
+    expect(w.closest).toBeGreaterThan(CLOSE);
     expect(w.lowestFeet).toBeGreaterThan(-1); expect(w.highestHead).toBeLessThan(1);
     const c = cam.cam.position;
     expect(Math.hypot(c.x - HOLLOW.x, c.z - HOLLOW.z)).toBeLessThanOrEqual(l.arenaR + 0.01);

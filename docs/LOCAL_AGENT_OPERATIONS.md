@@ -1,4 +1,33 @@
 # Local agent operations and hook candidates
+
+## Actual local inspection, 2026-12-01
+
+- The isolated clone contains one registered worktree on `codex/bon3d-expanded-world-20261201`,
+  initially clean at prepared commit `28221a2`. No other checkout was changed.
+- `.git/hooks` contains sample hooks only. `git config --show-origin --get core.hooksPath` returned
+  no configured path. No project hooks, automatic tests or persistent services were added.
+- Existing Development Flight Recorder is under `Documents/DevFlightRecorder`. Its configured
+  discovery root already includes `Documents/Codex Homebase C` with depth 3, covering this checkout.
+  The local health request was denied by socket permissions and scheduled-task inspection was
+  denied by CIM access. Coverage is configured; actual running capture was not verified.
+- Existing Codex configuration has a `notify` command using the installed application's
+  `codex-computer-use.exe` with `turn-ended`. It was reused as configured. Notification delivery
+  cannot be claimed from configuration alone. No duplicate notifier was installed or sent.
+- Git fetch was denied when opening `.git/FETCH_HEAD`; the requested prepared commit was already
+  present. Git recovery is delegated to Dot in `DOT_GIT_HANDOFF.md`, with named paths and only the
+  implementation branch authorized. This session did not bypass the read-only Git boundary.
+- Network dependency installation was unavailable. The existing Bon3D-R dependency directory was
+  copied locally from the other checkout after confirming identical lockfile SHA256
+  `815DFA846F0082CFB8365E58BC5D14F5E4FA35269056CC565B24819DFEB5C141` at launch. That checkout was
+  read only. Package version subsequently changed locally; dependency versions did not change.
+
+Useful additions remain the read-only session identity check and a repository-scoped branch guard
+described below. Neither is needed to finish this preview, and this session was not authorized to
+change global hooks, services or recorder settings. The active checkpoint and explicit Dot commands
+provide the immediate recovery record. No Claude process was launched.
+
+Historical proposal follows unchanged.
+
 2026-12-01. Proposal for Astra to inspect and implement locally where safe; no PC access or hook installation from Marlow. Do not delay playable work for optional infrastructure.
 
 ## Existing infrastructure first

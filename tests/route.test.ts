@@ -22,9 +22,19 @@ function crossSteam(b: Bot, id: string, toX: number, z: number) {
   b.brake();
 }
 function crossCrusher(b: Bot, id: string, toX: number, z: number) {
-  let n = 0;
-  while (!((b.g.crusherOff[id] ?? 0) < -0.9) && n++ < 600) b.step();
-  b.go(toX, z, { timeout: 5 });
+  b.brake();
+  let prev = b.g.crusherOff[id];
+  for (let n = 0; n < 600; n++) {
+    b.step();
+    const offset = b.g.crusherOff[id];
+    // Take the full opening as the crusher withdraws from the crossing line.
+    if (prev >= -0.9 && offset < -0.9) {
+      b.go(toX, z, { timeout: 5, tol: 0.3 });
+      return;
+    }
+    prev = offset;
+  }
+  throw new Error(`No opening at ${id}; bot at ${b.where()}`);
 }
 
 describe('full route', () => {

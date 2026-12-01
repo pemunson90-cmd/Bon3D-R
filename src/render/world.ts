@@ -10,8 +10,10 @@ import { moonTexture } from './textures';
 import { buildProp, textBoard, PropCtx, Glow, Spinner, Emitter, C } from './props';
 import { buildSkirts, dressWorld, scatterFoliage, hangVines, moodLights } from './scenery';
 import { Effects, Glows, Shadows } from './effects';
-import { PlayerView, FrancisView, BatView, LilithView, EnemyView, Mats, Speech, npcModel, cartModel, villainModel, vulnerableStars, bossTop } from './characters';
+import { ActivityView } from './activities';
+import { PlayerView, FrancisView, BatView, LilithView, EnemyView, Mats, Speech, npcModel, cartModel, villainModel, vulnerableStars, bossTop, RAIL_HALF_GAUGE, RAIL_HEIGHT, CART_RIDER_HEIGHT } from './characters';
 import { Game, SimEvent } from '../sim/game';
+import { legacyJankEnabled } from '../data/legacy-jank';
 import { surfaceBelow } from '../sim/colliders';
 import { railPos } from '../sim/rail';
 import { GateDef, PropDef, YARD, BELFRY, HOLLOW } from '../sim/level';
@@ -21,6 +23,9 @@ interface Zone { fog: number; tint: number; near: number; far: number }
 const ZONES: Record<string, Zone> = {
   arena: { fog: 0x1b2a38, tint: 0xb4cfe6, near: 40, far: 200 },
   town: { fog: 0x2c2238, tint: 0xe6c0c8, near: 38, far: 190 },
+  commons: { fog: 0x343729, tint: 0xe2d2a1, near: 33, far: 180 },
+  pub: { fog: 0x312221, tint: 0xffc582, near: 8, far: 40 },
+  attic: { fog: 0x222936, tint: 0xaac8e6, near: 8, far: 40 },
   yard: { fog: 0x1f3030, tint: 0xb4e4d4, near: 38, far: 190 },
   rail: { fog: 0x1e2446, tint: 0xbcc6f4, near: 46, far: 220 },
   works: { fog: 0x262046, tint: 0xc6baf4, near: 40, far: 200 },
@@ -43,12 +48,16 @@ export class WorldView {
   stars: THREE.Group;
   villain: THREE.Group;
   cart: THREE.Group;
+  private cartWheels: THREE.Mesh;
+  private readonly activities: ActivityView;
+  private readonly farScenery = new THREE.Group();
   hemi: THREE.HemisphereLight; sun: THREE.DirectionalLight; key: THREE.PointLight;
   sky: THREE.Mesh; moon: THREE.Mesh; mist: THREE.Mesh[] = []; clouds: THREE.Mesh;
   stats = { bakeMs: 0, verts: 0, bakes: 0, foliage: 0, lights: 0 };
   private statMats = new Map<string, THREE.Material>();
   private dynMats = new Map<string, THREE.Material>();
   private fogC = new THREE.Color(0x1b2a38); private tintC = new THREE.Color(0xb4cfe6); private near = 40; private far = 200;
+  private readonly colorScratch = new THREE.Color();
   private probe = { sky: [0.5, 0.6, 0.7], ground: [0.2, 0.3, 0.25], sun: [0.5, 0.6, 0.7], key: { x: 0, y: 0, z: 0, r: 0, g: 0, b: 0, k: 0 } };
   private pSky = new THREE.Color(0.5, 0.6, 0.7); private pGround = new THREE.Color(0.2, 0.3, 0.25); private pSun = new THREE.Color(0.5, 0.6, 0.7);
   private spinners: Spinner[] = []; private emitters: Emitter[] = [];
@@ -80,6 +89,8 @@ export class WorldView {
     const glow = new THREE.MeshBasicMaterial({ vertexColors: true });
     this.mats = { vc, vc2, glow };
     const L = game.level, S = this.scene;
+    this.activities = new ActivityView(game);
+    S.add(this.activities.group, this.farScenery);
     const t0 = performance.now();
 
     // lights for characters and moving objects only (the world itself is baked and unlit)
@@ -88,6 +99,7 @@ export class WorldView {
     this.key = new THREE.PointLight(0xffaa55, 0, 0, 0);
     S.add(this.hemi, this.sun, this.key);
     S.fog = new THREE.Fog(0x1b2a38, 40, 200);
+    S.background = this.fogC;
 
     // sky: painted panorama, moon, drifting cloud deck, and a sea of mist under the islands
     this.sky = new THREE.Mesh(new THREE.SphereGeometry(420, 32, 16), new THREE.MeshBasicMaterial({ map: skyTexture(), side: THREE.BackSide, fog: false, depthWrite: false }));
@@ -235,7 +247,8 @@ export class WorldView {
     S.add(this.francis.root, this.bat.root, this.lilith.root);
     this.stars = vulnerableStars(this.mats); this.stars.visible = false; S.add(this.stars);
     this.villain = villainModel(this.mats); this.villain.visible = false; S.add(this.villain);
-    this.cart = cartModel(this.mats); S.add(this.cart);
+    const { cart, wheels } = cartModel(this.mats);
+    this.cart = cart; this.cartWheels = wheels; S.add(this.cart);
 
     // boss telegraph helpers
     for (let i = 0; i < 6; i++) {
@@ -348,16 +361,38 @@ export class WorldView {
 
   private buildRail(b: Batcher, game: Game, ctx: PropCtx) {
     const rail = game.level.rail, p0 = { x: 0, y: 0, z: 0 }, p1 = { x: 0, y: 0, z: 0 };
+    const t0 = v3(), t1 = v3();
     for (const seg of Object.values(rail.segs)) {
+      // The cart's axle spacing extends beyond a station's stopping point.
+      const start = rail.nodes[seg.from].station ? -0.85 : 0;
+      const end = seg.length + (rail.nodes[seg.to].station ? 0.85 : 0);
+      const sample = (s: number, p: typeof p0, t: typeof t0) => {
+        const at = Math.min(seg.length, Math.max(0, s));
+        railPos(seg, at, p, t);
+        p.x += (s - at) * t.x; p.y += (s - at) * t.y; p.z += (s - at) * t.z;
+      };
       const stepLen = 0.7; let sleeper = 0;
-      for (let s = 0; s < seg.length; s += stepLen) {
-        railPos(seg, s, p0); railPos(seg, Math.min(seg.length, s + stepLen), p1);
+      for (let s = start; s < end; s += stepLen) {
+        sample(s, p0, t0); sample(Math.min(end, s + stepLen), p1, t1);
         const dx = p1.x - p0.x, dy = p1.y - p0.y, dz = p1.z - p0.z, lh = Math.hypot(dx, dz), len = Math.hypot(lh, dy);
         if (len < 0.01) continue;
         const yaw = Math.atan2(dx, dz), pitch = -Math.atan2(dy, lh);
-        const g = merge([at(box(0.09, 0.12, len + 0.03, 0xa8aebc, 0x565a68), -0.48, 0, 0), at(box(0.09, 0.12, len + 0.03, 0xa8aebc, 0x565a68), 0.48, 0, 0)]);
-        at(g, 0, 0, 0, pitch, 0, 0);
-        b.add('vc', g, (p0.x + p1.x) / 2, (p0.y + p1.y) / 2, (p0.z + p1.z) / 2, yaw, 1);
+        // Adjacent slices share the same cross section. The old overlapping boxes put two top
+        // faces on the same plane along straight runs, and left seams on sharper bends.
+        const a = Math.hypot(t0.x, t0.z) || 1, d = Math.hypot(t1.x, t1.z) || 1;
+        const rails = [-RAIL_HALF_GAUGE, RAIL_HALF_GAUGE].map(side => {
+          const piece = box(0.09, RAIL_HEIGHT, 1, 0xa8aebc, 0x565a68);
+          const pos = piece.getAttribute('position');
+          for (let i = 0; i < pos.count; i++) {
+            const end = pos.getZ(i) > 0;
+            const offset = side + pos.getX(i), height = pos.getY(i);
+            const p = end ? p1 : p0, t = end ? t1 : t0, h = end ? d : a;
+            pos.setXYZ(i, (p.x - p0.x) + t.z / h * offset, (p.y - p0.y) + height, (p.z - p0.z) - t.x / h * offset);
+          }
+          piece.computeVertexNormals();
+          return piece;
+        });
+        b.add('vc', merge(rails), p0.x, p0.y, p0.z, 0, 1);
         if (sleeper++ % 2 === 0) b.add('vc', at(box(1.5, 0.1, 0.24, 0x6b4a2a, 0x3d2a18), 0, -0.1, 0, pitch, 0, 0), p0.x, p0.y, p0.z, yaw, 1);
       }
     }
@@ -388,10 +423,10 @@ export class WorldView {
     tower(-250, 10, 16, 70); tower(-262, 40, 12, 50); tower(-240, -24, 12, 56); tower(-270, -10, 20, 40); tower(-255, 70, 9, 36);
     parts.push(at(new THREE.BoxGeometry(30, 28, 110), -258, -6, 20));
     for (const [x, z, r] of [[-300, 150, 80], [-320, -140, 100], [-230, -230, 70], [-210, 230, 60]]) parts.push(at(new THREE.ConeGeometry(r, r * 1.1, 5), x, r * 0.55 - 25, z));
-    const m = new THREE.Mesh(merge(parts), sil); m.frustumCulled = false; this.scene.add(m);
+    const m = new THREE.Mesh(merge(parts), sil); m.frustumCulled = false; this.farScenery.add(m);
     const win: THREE.BufferGeometry[] = [];
     for (let i = 0; i < 16; i++) win.push(at(box(1.6, 2.4, 1.6, 0xffc04a, 0xffc04a), -241.5 + (i % 2) * 0.1, 4 + (i * 7.3) % 40, -20 + ((i * 13.7) % 80)));
-    const wm = new THREE.Mesh(merge(win), new THREE.MeshBasicMaterial({ vertexColors: true, fog: false })); wm.frustumCulled = false; this.scene.add(wm);
+    const wm = new THREE.Mesh(merge(win), new THREE.MeshBasicMaterial({ vertexColors: true, fog: false })); wm.frustumCulled = false; this.farScenery.add(wm);
   }
 
   handleEvent(e: SimEvent) {
@@ -403,13 +438,15 @@ export class WorldView {
   private atmosphere(game: Game, dt: number, time: number, cam: THREE.Camera, title: boolean) {
     // the title screen flies round the arena, so it takes the arena's air whatever zone the saved game is in
     const z = title ? ZONES.arena : (ZONES[game.zone] ?? ZONES.arena), k = 1 - Math.exp(-1.6 * dt);
-    const tmp = new THREE.Color();
+    const tmp = this.colorScratch;
     this.fogC.lerp(tmp.setHex(z.fog), k); this.tintC.lerp(tmp.setHex(z.tint), k);
     this.near += (z.near - this.near) * k; this.far += (z.far - this.far) * k;
     const fog = this.scene.fog as THREE.Fog; fog.color.copy(this.fogC); fog.near = this.near; fog.far = this.far;
+    const exterior = title || (game.zone !== 'pub' && game.zone !== 'attic');
+    this.sky.visible = this.moon.visible = this.clouds.visible = this.farScenery.visible = exterior;
     (this.sky.material as THREE.MeshBasicMaterial).color.copy(this.tintC);
     // the sea of mist: the floor matches the fog, the drifting layers catch a little moonlight
-    this.mist.forEach((m, i) => { const c = (m.material as THREE.MeshBasicMaterial).color; c.copy(this.fogC); if (i > 0) c.lerp(this.tintC, 0.3 + i * 0.08); });
+    this.mist.forEach((m, i) => { m.visible = exterior; const c = (m.material as THREE.MeshBasicMaterial).color; c.copy(this.fogC); if (i > 0) c.lerp(this.tintC, 0.3 + i * 0.08); });
     (this.clouds.material as THREE.MeshBasicMaterial).color.copy(this.tintC).multiplyScalar(0.55);
     this.sky.position.copy(cam.position); this.sky.rotation.y = time * 0.002;
     this.moon.position.set(cam.position.x + MOON_DIR[0] * 380, cam.position.y + MOON_DIR[1] * 380, cam.position.z + MOON_DIR[2] * 380); this.moon.lookAt(cam.position);
@@ -435,8 +472,11 @@ export class WorldView {
   update(game: Game, dt: number, alpha: number, time: number, cam: THREE.Camera, title = false) {
     const L = game.level, p = game.player, fx = this.fx;
     this.atmosphere(game, dt, time, cam, title);
+    this.activities.group.visible = !title;
+    if (!title) this.activities.update(game, time);
     for (const s of this.spinners) (s.obj.rotation as unknown as Record<string, number>)[s.axis] += s.speed * dt;
     for (const em of this.emitters) {
+      if ((em.x - cam.position.x) ** 2 + (em.z - cam.position.z) ** 2 > 250 ** 2) continue;
       em.acc += dt * em.rate;
       while (em.acc > 1) {
         em.acc -= 1;
@@ -526,9 +566,24 @@ export class WorldView {
     }
 
     // characters
+    const c = game.cart;
+    const ca = Math.hypot(c.pos.x - c.prev.x, c.pos.z - c.prev.z) > 2.5 ? 1 : alpha;
+    this.cart.position.set(lerp(c.prev.x, c.pos.x, ca), lerp(c.prev.y, c.pos.y, ca) + RAIL_HEIGHT / 2 + lerp(c.prevHop, c.hopY, ca), lerp(c.prev.z, c.pos.z, ca));
+    this.cart.rotation.set(-Math.asin(Math.max(-1, Math.min(1, c.tan.y * c.dir))), c.yaw, 0, 'YXZ');
+    this.cart.visible = game.flags.has('rail_unlocked') || c.riding;
+    const looseWheels = c.riding && c.hopY <= 0 && legacyJankEnabled(game.legacyJank, 'looseCartWheels');
+    const wobble = looseWheels ? Math.sin(game.time * 7) : 0;
+    this.cartWheels.rotation.z = wobble * 0.055;
+    this.cartWheels.position.y = looseWheels ? -0.04 + wobble * 0.02 : 0;
+    this.cartWheels.scale.x = looseWheels ? 1.16 : 1;
     this.player.update(game, dt, alpha, time, speech);
-    // cornered against a wall the camera can end up inside the hero: hide them rather than fill the screen with ribs
-    { const r = this.player.root.position, hy = r.y + (p.form === 'upright' ? 1.0 : 0.3); if (Math.hypot(cam.position.x - r.x, cam.position.y - hy, cam.position.z - r.z) < 1.15) this.player.root.visible = false; }
+    const r = this.player.root.position, upright = p.form === 'upright';
+    if (c.riding) {
+      r.copy(this.cart.position).add(this._p.set(0, CART_RIDER_HEIGHT, 0).applyEuler(this.cart.rotation));
+      this.player.root.rotation.copy(this.cart.rotation);
+    }
+    const cameraDistance = Math.hypot(cam.position.x - r.x, cam.position.y - r.y - (upright ? 1 : 0.3), cam.position.z - r.z);
+    this.player.fadeNearCamera(cameraDistance, upright, legacyJankEnabled(game.legacyJank, 'closeHeroPop'));
     const B = game.bosses;
     if (title) this.player.root.visible = false;
     this.francis.update(B.francis, dt, time, speech, alpha); this.bat.update(B.bat, dt, time, speech, alpha); this.lilith.update(B.lilith, dt, time, speech, alpha);
@@ -565,11 +620,6 @@ export class WorldView {
     if ((B.bat.state === 'stall' || B.bat.state === 'overheat') && tick) fx.spawn({ shape: 'puff', x: B.bat.pos.x + fx.rand(0.6), y: B.bat.pos.y + 0.6, z: B.bat.pos.z + fx.rand(0.6), vy: 1.6, life: 0.7, size: 0.4, size2: 1.2, color: B.bat.state === 'overheat' ? 0xffa060 : 0x8a88a8 });
 
     // cart
-    const c = game.cart;
-    const ca = Math.hypot(c.pos.x - c.prev.x, c.pos.z - c.prev.z) > 2.5 ? 1 : alpha;
-    this.cart.position.set(lerp(c.prev.x, c.pos.x, ca), lerp(c.prev.y, c.pos.y, ca) - 0.3 + lerp(c.prevHop, c.hopY, ca), lerp(c.prev.z, c.pos.z, ca));
-    this.cart.rotation.set(-Math.asin(Math.max(-1, Math.min(1, c.tan.y * c.dir))), c.yaw, 0, 'YXZ');
-    this.cart.visible = game.flags.has('rail_unlocked') || c.riding;
     if (c.riding && tick && c.hopY <= 0) fx.spawn({ shape: 'soft', x: c.pos.x + fx.rand(0.5), y: c.pos.y - 0.2, z: c.pos.z + fx.rand(0.5), vy: 1 + this.r() * 2, vx: fx.rand(2), vz: fx.rand(2), life: 0.3, size: 0.3, size2: 0.05, color: 0xffb04a, grav: 8 });
 
     // player trails

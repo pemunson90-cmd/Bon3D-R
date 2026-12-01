@@ -117,3 +117,27 @@ describe('touch layout', () => {
     expect(t.show.attack).toBe(false); expect(t.show.ability).toBe(false); expect(t.show.form).toBe(false); expect(t.show.lock).toBe(false);
   });
 });
+
+describe('simultaneous touch gestures', () => {
+  it('keeps movement and camera active while poking, and releases only the matching pointer', () => {
+    const input = boot();
+    const root = input.touchRoot as unknown as FakeEl;
+    const move = root.children.find(x => x.className === 't-zone t-move')!;
+    const look = root.children.find(x => x.className === 't-zone t-look')!;
+    const poke = root.children.find(x => x.className.includes('b-attack'))!;
+    move.fire('pointerdown', { pointerType: 'touch', pointerId: 1, clientX: 50, clientY: 300 });
+    move.fire('pointermove', { pointerId: 1, clientX: 90, clientY: 280 });
+    look.fire('pointerdown', { pointerType: 'touch', pointerId: 2, clientX: 450, clientY: 180 });
+    look.fire('pointermove', { pointerId: 2, clientX: 465, clientY: 180 });
+    poke.fire('pointerdown', { pointerType: 'touch', pointerId: 3 });
+    input.poll(1 / 60, 1);
+    const action = input.sim(0, 1);
+    expect(action.attack).toBe(true); expect(action.mx).not.toBe(0); expect(input.lookX).toBeGreaterThan(0);
+    poke.fire('pointerup', { pointerId: 2 });
+    expect(input.isHeld('attack')).toBe(true);
+    poke.fire('lostpointercapture', { pointerId: 3 });
+    expect(input.isHeld('attack')).toBe(false);
+    move.fire('lostpointercapture', { pointerId: 1 }); input.poll(1 / 60, 1);
+    expect(input.moveX).toBe(0);
+  });
+});
