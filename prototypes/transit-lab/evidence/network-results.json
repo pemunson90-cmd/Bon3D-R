@@ -1,0 +1,756 @@
+{
+  "scope": "synthetic transit network verification",
+  "generatedBy": "verify-network.mjs",
+  "tests": [
+    {
+      "name": "default start and route discovery",
+      "ok": true,
+      "details": {
+        "start": "dead",
+        "discovered": [
+          "H"
+        ],
+        "initialMessage": "No known route until the board is read"
+      }
+    },
+    {
+      "name": "platform signs match the selected route",
+      "ok": true,
+      "details": {
+        "sign": {
+          "line": "H",
+          "from": "dead",
+          "next": "necro",
+          "terminal": "wood"
+        },
+        "observedArrival": "necro"
+      }
+    },
+    {
+      "name": "transfer, same-line continuation, and invalid actions",
+      "ok": true,
+      "details": {
+        "transfers": 1,
+        "history": [
+          {
+            "from": "dead",
+            "to": "necro",
+            "line": "H"
+          },
+          {
+            "from": "necro",
+            "to": "wood",
+            "line": "H"
+          },
+          {
+            "from": "wood",
+            "to": "necro",
+            "line": "H"
+          },
+          {
+            "from": "necro",
+            "to": "scare",
+            "line": "C"
+          }
+        ],
+        "rejected": 5
+      }
+    },
+    {
+      "name": "wrong-service recovery retains destination and stamps",
+      "ok": true,
+      "details": {
+        "at": "scare",
+        "target": "wood",
+        "visited": [
+          "Dead End",
+          "Necropolis",
+          "Scareground"
+        ],
+        "recoveredPath": [
+          "necro",
+          "wood"
+        ]
+      }
+    },
+    {
+      "name": "overshoot recovery retains target and accumulated stamps",
+      "ok": true,
+      "details": {
+        "at": "sea",
+        "target": "scare",
+        "visited": [
+          "Dead End",
+          "Necropolis",
+          "Dead Sea Resort"
+        ],
+        "recoveredPath": [
+          "scare"
+        ]
+      }
+    },
+    {
+      "name": "shortcut stays locked until both ends are visited and the local board is read",
+      "ok": true,
+      "details": {
+        "openedAt": "scare",
+        "visited": [
+          "wood",
+          "scare"
+        ],
+        "inspectedAt": true
+      }
+    },
+    {
+      "name": "complete the seven-dispatch loop with ordinary station actions",
+      "ok": true,
+      "details": {
+        "completed": [
+          "roots",
+          "midway",
+          "canopy",
+          "sky",
+          "kitchen",
+          "sand",
+          "home"
+        ],
+        "visited": [
+          "Dead End",
+          "Mourning Wood",
+          "Necropolis",
+          "Scareground",
+          "Bone Chilling Heights",
+          "The Great Beyond",
+          "The Industrial Reanimation",
+          "Bone Appétit",
+          "Dead Sea Resort",
+          "De Nile"
+        ],
+        "servicesRidden": [
+          "H",
+          "C",
+          "K1",
+          "A",
+          "F"
+        ],
+        "trips": 21,
+        "transfers": 7
+      }
+    },
+    {
+      "name": "all atlas destinations are reachable and each shortcut reduces legs in both directions",
+      "ok": true,
+      "details": {
+        "reachable": [
+          "Dead End",
+          "Necropolis",
+          "Mourning Wood",
+          "Scareground",
+          "Dead Sea Resort",
+          "De Nile",
+          "The Industrial Reanimation",
+          "Bone Appétit",
+          "Bone Chilling Heights",
+          "The Great Beyond"
+        ],
+        "shortcuts": [
+          {
+            "line": "K1",
+            "from": "Mourning Wood",
+            "to": "Scareground",
+            "beforeForward": 2,
+            "afterForward": 1,
+            "beforeReverse": 2,
+            "afterReverse": 1
+          },
+          {
+            "line": "K2",
+            "from": "De Nile",
+            "to": "Bone Appétit",
+            "beforeForward": 5,
+            "afterForward": 1,
+            "beforeReverse": 5,
+            "afterReverse": 1
+          },
+          {
+            "line": "K3",
+            "from": "The Industrial Reanimation",
+            "to": "Bone Chilling Heights",
+            "beforeForward": 2,
+            "afterForward": 1,
+            "beforeReverse": 2,
+            "afterReverse": 1
+          }
+        ]
+      }
+    }
+  ],
+  "itineraries": {
+    "wrongServiceRecovery": [
+      {
+        "from": "necro",
+        "to": "scare",
+        "line": "C"
+      }
+    ],
+    "overshootRecovery": [
+      {
+        "from": "necro",
+        "to": "scare",
+        "line": "C"
+      },
+      {
+        "from": "scare",
+        "to": "sea",
+        "line": "C"
+      }
+    ],
+    "wood": {
+      "planned": [
+        {
+          "from": "scare",
+          "to": "wood",
+          "line": "K1"
+        }
+      ],
+      "actualHistory": [
+        {
+          "from": "scare",
+          "to": "wood",
+          "line": "K1"
+        }
+      ]
+    },
+    "scare": {
+      "planned": [
+        {
+          "from": "necro",
+          "to": "scare",
+          "line": "C"
+        }
+      ],
+      "actualHistory": [
+        {
+          "from": "wood",
+          "to": "necro",
+          "line": "H"
+        },
+        {
+          "from": "necro",
+          "to": "scare",
+          "line": "C"
+        }
+      ]
+    },
+    "beyond": {
+      "planned": [
+        {
+          "from": "wood",
+          "to": "necro",
+          "line": "H"
+        },
+        {
+          "from": "necro",
+          "to": "heights",
+          "line": "A"
+        },
+        {
+          "from": "heights",
+          "to": "beyond",
+          "line": "A"
+        }
+      ],
+      "actualHistory": [
+        {
+          "from": "wood",
+          "to": "necro",
+          "line": "H"
+        },
+        {
+          "from": "necro",
+          "to": "heights",
+          "line": "A"
+        },
+        {
+          "from": "heights",
+          "to": "beyond",
+          "line": "A"
+        }
+      ]
+    },
+    "appetit": {
+      "planned": [
+        {
+          "from": "beyond",
+          "to": "heights",
+          "line": "A"
+        },
+        {
+          "from": "heights",
+          "to": "necro",
+          "line": "A"
+        },
+        {
+          "from": "necro",
+          "to": "industry",
+          "line": "F"
+        },
+        {
+          "from": "industry",
+          "to": "appetit",
+          "line": "F"
+        }
+      ],
+      "actualHistory": [
+        {
+          "from": "beyond",
+          "to": "heights",
+          "line": "A"
+        },
+        {
+          "from": "heights",
+          "to": "necro",
+          "line": "A"
+        },
+        {
+          "from": "necro",
+          "to": "industry",
+          "line": "F"
+        },
+        {
+          "from": "industry",
+          "to": "appetit",
+          "line": "F"
+        }
+      ]
+    },
+    "nile": {
+      "planned": [
+        {
+          "from": "appetit",
+          "to": "industry",
+          "line": "F"
+        },
+        {
+          "from": "industry",
+          "to": "necro",
+          "line": "F"
+        },
+        {
+          "from": "necro",
+          "to": "scare",
+          "line": "C"
+        },
+        {
+          "from": "scare",
+          "to": "sea",
+          "line": "C"
+        },
+        {
+          "from": "sea",
+          "to": "nile",
+          "line": "C"
+        }
+      ],
+      "actualHistory": [
+        {
+          "from": "appetit",
+          "to": "industry",
+          "line": "F"
+        },
+        {
+          "from": "industry",
+          "to": "necro",
+          "line": "F"
+        },
+        {
+          "from": "necro",
+          "to": "scare",
+          "line": "C"
+        },
+        {
+          "from": "scare",
+          "to": "sea",
+          "line": "C"
+        },
+        {
+          "from": "sea",
+          "to": "nile",
+          "line": "C"
+        }
+      ]
+    },
+    "dead": {
+      "planned": [
+        {
+          "from": "nile",
+          "to": "sea",
+          "line": "C"
+        },
+        {
+          "from": "sea",
+          "to": "scare",
+          "line": "C"
+        },
+        {
+          "from": "scare",
+          "to": "necro",
+          "line": "C"
+        },
+        {
+          "from": "necro",
+          "to": "dead",
+          "line": "H"
+        }
+      ],
+      "actualHistory": [
+        {
+          "from": "nile",
+          "to": "sea",
+          "line": "C"
+        },
+        {
+          "from": "sea",
+          "to": "scare",
+          "line": "C"
+        },
+        {
+          "from": "scare",
+          "to": "necro",
+          "line": "C"
+        },
+        {
+          "from": "necro",
+          "to": "dead",
+          "line": "H"
+        }
+      ]
+    },
+    "dispatchLoop": {
+      "missions": [
+        {
+          "mission": "roots",
+          "route": [
+            {
+              "from": "dead",
+              "to": "necro",
+              "line": "H"
+            },
+            {
+              "from": "necro",
+              "to": "wood",
+              "line": "H"
+            }
+          ]
+        },
+        {
+          "mission": "midway",
+          "route": [
+            {
+              "from": "necro",
+              "to": "scare",
+              "line": "C"
+            }
+          ]
+        },
+        {
+          "mission": "canopy",
+          "route": [
+            {
+              "from": "scare",
+              "to": "wood",
+              "line": "K1"
+            }
+          ]
+        },
+        {
+          "mission": "sky",
+          "route": [
+            {
+              "from": "wood",
+              "to": "necro",
+              "line": "H"
+            },
+            {
+              "from": "necro",
+              "to": "heights",
+              "line": "A"
+            },
+            {
+              "from": "heights",
+              "to": "beyond",
+              "line": "A"
+            }
+          ]
+        },
+        {
+          "mission": "kitchen",
+          "route": [
+            {
+              "from": "beyond",
+              "to": "heights",
+              "line": "A"
+            },
+            {
+              "from": "heights",
+              "to": "necro",
+              "line": "A"
+            },
+            {
+              "from": "necro",
+              "to": "industry",
+              "line": "F"
+            },
+            {
+              "from": "industry",
+              "to": "appetit",
+              "line": "F"
+            }
+          ]
+        },
+        {
+          "mission": "sand",
+          "route": [
+            {
+              "from": "appetit",
+              "to": "industry",
+              "line": "F"
+            },
+            {
+              "from": "industry",
+              "to": "necro",
+              "line": "F"
+            },
+            {
+              "from": "necro",
+              "to": "scare",
+              "line": "C"
+            },
+            {
+              "from": "scare",
+              "to": "sea",
+              "line": "C"
+            },
+            {
+              "from": "sea",
+              "to": "nile",
+              "line": "C"
+            }
+          ]
+        },
+        {
+          "mission": "home",
+          "route": [
+            {
+              "from": "nile",
+              "to": "sea",
+              "line": "C"
+            },
+            {
+              "from": "sea",
+              "to": "scare",
+              "line": "C"
+            },
+            {
+              "from": "scare",
+              "to": "necro",
+              "line": "C"
+            },
+            {
+              "from": "necro",
+              "to": "dead",
+              "line": "H"
+            }
+          ]
+        }
+      ],
+      "actualHistory": [
+        {
+          "from": "dead",
+          "to": "necro",
+          "line": "H"
+        },
+        {
+          "from": "necro",
+          "to": "wood",
+          "line": "H"
+        },
+        {
+          "from": "wood",
+          "to": "necro",
+          "line": "H"
+        },
+        {
+          "from": "necro",
+          "to": "scare",
+          "line": "C"
+        },
+        {
+          "from": "scare",
+          "to": "wood",
+          "line": "K1"
+        },
+        {
+          "from": "wood",
+          "to": "necro",
+          "line": "H"
+        },
+        {
+          "from": "necro",
+          "to": "heights",
+          "line": "A"
+        },
+        {
+          "from": "heights",
+          "to": "beyond",
+          "line": "A"
+        },
+        {
+          "from": "beyond",
+          "to": "heights",
+          "line": "A"
+        },
+        {
+          "from": "heights",
+          "to": "necro",
+          "line": "A"
+        },
+        {
+          "from": "necro",
+          "to": "industry",
+          "line": "F"
+        },
+        {
+          "from": "industry",
+          "to": "appetit",
+          "line": "F"
+        },
+        {
+          "from": "appetit",
+          "to": "industry",
+          "line": "F"
+        },
+        {
+          "from": "industry",
+          "to": "necro",
+          "line": "F"
+        },
+        {
+          "from": "necro",
+          "to": "scare",
+          "line": "C"
+        },
+        {
+          "from": "scare",
+          "to": "sea",
+          "line": "C"
+        },
+        {
+          "from": "sea",
+          "to": "nile",
+          "line": "C"
+        },
+        {
+          "from": "nile",
+          "to": "sea",
+          "line": "C"
+        },
+        {
+          "from": "sea",
+          "to": "scare",
+          "line": "C"
+        },
+        {
+          "from": "scare",
+          "to": "necro",
+          "line": "C"
+        },
+        {
+          "from": "necro",
+          "to": "dead",
+          "line": "H"
+        }
+      ]
+    },
+    "K1_forward": [
+      {
+        "from": "wood",
+        "to": "scare",
+        "line": "K1"
+      }
+    ],
+    "K1_reverse": [
+      {
+        "from": "scare",
+        "to": "wood",
+        "line": "K1"
+      }
+    ],
+    "K2_forward": [
+      {
+        "from": "nile",
+        "to": "appetit",
+        "line": "K2"
+      }
+    ],
+    "K2_reverse": [
+      {
+        "from": "appetit",
+        "to": "nile",
+        "line": "K2"
+      }
+    ],
+    "K3_forward": [
+      {
+        "from": "industry",
+        "to": "heights",
+        "line": "K3"
+      }
+    ],
+    "K3_reverse": [
+      {
+        "from": "heights",
+        "to": "industry",
+        "line": "K3"
+      }
+    ]
+  },
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "results": [
+      {
+        "name": "default start and route discovery",
+        "ok": true
+      },
+      {
+        "name": "platform signs match the selected route",
+        "ok": true
+      },
+      {
+        "name": "transfer, same-line continuation, and invalid actions",
+        "ok": true
+      },
+      {
+        "name": "wrong-service recovery retains destination and stamps",
+        "ok": true
+      },
+      {
+        "name": "overshoot recovery retains target and accumulated stamps",
+        "ok": true
+      },
+      {
+        "name": "shortcut stays locked until both ends are visited and the local board is read",
+        "ok": true
+      },
+      {
+        "name": "complete the seven-dispatch loop with ordinary station actions",
+        "ok": true
+      },
+      {
+        "name": "all atlas destinations are reachable and each shortcut reduces legs in both directions",
+        "ok": true
+      }
+    ]
+  }
+}

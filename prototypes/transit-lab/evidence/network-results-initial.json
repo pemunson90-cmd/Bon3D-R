@@ -1,0 +1,146 @@
+{
+  "scope": "synthetic transit network verification",
+  "generatedBy": "verify-network.mjs",
+  "tests": [
+    {
+      "name": "default start and route discovery",
+      "ok": true,
+      "details": {
+        "start": "dead",
+        "discovered": [
+          "H"
+        ],
+        "initialMessage": "No known route until the board is read"
+      }
+    },
+    {
+      "name": "platform signs match the selected route",
+      "ok": true,
+      "details": {
+        "sign": {
+          "line": "H",
+          "from": "dead",
+          "next": "necro",
+          "terminal": "wood"
+        },
+        "observedArrival": "necro"
+      }
+    },
+    {
+      "name": "transfer, same-line continuation, and invalid actions",
+      "ok": false,
+      "error": "select rejected: Alight before choosing a platform.\n\nfalse !== true\n"
+    },
+    {
+      "name": "wrong-service recovery retains destination and stamps",
+      "ok": true,
+      "details": {
+        "at": "scare",
+        "target": "wood",
+        "visited": [
+          "Dead End",
+          "Necropolis",
+          "Scareground"
+        ],
+        "recoveredPath": [
+          "necro",
+          "wood"
+        ]
+      }
+    },
+    {
+      "name": "overshoot recovery retains target and accumulated stamps",
+      "ok": true,
+      "details": {
+        "at": "sea",
+        "target": "scare",
+        "visited": [
+          "Dead End",
+          "Necropolis",
+          "Dead Sea Resort"
+        ],
+        "recoveredPath": [
+          "scare"
+        ]
+      }
+    },
+    {
+      "name": "shortcut stays locked until both ends are visited and the local board is read",
+      "ok": false,
+      "error": "select rejected: Alight before choosing a platform.\n\nfalse !== true\n"
+    },
+    {
+      "name": "complete the seven-dispatch loop with ordinary station actions",
+      "ok": false,
+      "error": "select rejected: Alight before choosing a platform.\n\nfalse !== true\n"
+    },
+    {
+      "name": "all atlas destinations are reachable and each shortcut reduces legs in both directions",
+      "ok": false,
+      "error": "select rejected: Alight before choosing a platform.\n\nfalse !== true\n"
+    }
+  ],
+  "itineraries": {
+    "wrongServiceRecovery": [
+      {
+        "from": "necro",
+        "to": "scare",
+        "line": "C"
+      }
+    ],
+    "overshootRecovery": [
+      {
+        "from": "necro",
+        "to": "scare",
+        "line": "C"
+      },
+      {
+        "from": "scare",
+        "to": "sea",
+        "line": "C"
+      }
+    ]
+  },
+  "summary": {
+    "passed": 4,
+    "failed": 4,
+    "results": [
+      {
+        "name": "default start and route discovery",
+        "ok": true
+      },
+      {
+        "name": "platform signs match the selected route",
+        "ok": true
+      },
+      {
+        "name": "transfer, same-line continuation, and invalid actions",
+        "ok": false,
+        "error": "select rejected: Alight before choosing a platform.\n\nfalse !== true\n"
+      },
+      {
+        "name": "wrong-service recovery retains destination and stamps",
+        "ok": true
+      },
+      {
+        "name": "overshoot recovery retains target and accumulated stamps",
+        "ok": true
+      },
+      {
+        "name": "shortcut stays locked until both ends are visited and the local board is read",
+        "ok": false,
+        "error": "select rejected: Alight before choosing a platform.\n\nfalse !== true\n"
+      },
+      {
+        "name": "complete the seven-dispatch loop with ordinary station actions",
+        "ok": false,
+        "error": "select rejected: Alight before choosing a platform.\n\nfalse !== true\n"
+      },
+      {
+        "name": "all atlas destinations are reachable and each shortcut reduces legs in both directions",
+        "ok": false,
+        "error": "select rejected: Alight before choosing a platform.\n\nfalse !== true\n"
+      }
+    ]
+  }
+}

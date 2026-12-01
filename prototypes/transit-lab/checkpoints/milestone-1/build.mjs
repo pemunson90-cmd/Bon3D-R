@@ -1,0 +1,17 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {dirname,join} from 'node:path';
+import {createHash} from 'node:crypto';
+import vm from 'node:vm';
+const root=dirname(fileURLToPath(import.meta.url));
+const source=await Promise.all(['atlas.mjs','network.mjs','ui.mjs'].map(p=>readFile(join(root,'src',p),'utf8')));
+const code='(()=>{\n'+source.map(s=>s.replace(/^import .*?;\r?\n/gm,'').replace(/^export /gm,'')).join('\n')+'\n})();';
+new vm.Script(code);
+const css=await readFile(join(root,'src/style.css'),'utf8');
+const shell=await readFile(join(root,'src/shell.html'),'utf8');
+const html=shell.replace('/*STYLE*/',css).replace('/*SCRIPT*/',()=>code);
+await mkdir(join(root,'build'),{recursive:true});
+await writeFile(join(root,'build/Franken-Line.html'),html);
+const hash=createHash('sha256').update(html).digest('hex');
+await writeFile(join(root,'build/SHA256SUMS.txt'),hash+'  Franken-Line.html\n');
+console.log('Built offline Franken-Line.html ('+Buffer.byteLength(html)+' bytes), SHA256 '+hash);

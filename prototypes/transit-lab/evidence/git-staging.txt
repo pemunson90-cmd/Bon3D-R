@@ -1,0 +1,1 @@
+fatal: Unable to create 'C:/Users/Archi/Documents/Codex Homebase C/Bon3D-R-astra-world-20261201/.git/worktrees/Bon3D-R-astra-transit-lab-20261201/index.lock': Permission denied

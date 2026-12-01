@@ -1,0 +1,420 @@
+{
+  "scope": "Packaged HTML through a minimal synthetic DOM adapter. No browser, pixels, layout, real input device, or audio verification.",
+  "artifactSha256": "38de3eec7a93831d44d63ead2d1da993e2c0583fce209adbe60ce4bfbea5b58b",
+  "checks": [
+    {
+      "name": "offline bundle boots with truthful initial guidance",
+      "ok": true
+    },
+    {
+      "name": "board and same-service continuation match next-stop signs",
+      "ok": true
+    },
+    {
+      "name": "discovery, hub transfer and actual shortcut return work through controls",
+      "ok": true
+    },
+    {
+      "name": "wrong departure is warned before boarding and can be recovered by riding back",
+      "ok": true
+    },
+    {
+      "name": "missing a requested stop retains the target and supplies a signed return",
+      "ok": true
+    },
+    {
+      "name": "passport, keyboard destination action and explicit local export agree with journeys",
+      "ok": true
+    },
+    {
+      "name": "session reset requires an explicit confirmation and cancel preserves stamps",
+      "ok": true
+    }
+  ],
+  "actions": [
+    {
+      "type": "inspect",
+      "id": ""
+    },
+    {
+      "type": "select",
+      "id": "H-0"
+    },
+    {
+      "type": "board",
+      "id": ""
+    },
+    {
+      "type": "arrive",
+      "id": ""
+    },
+    {
+      "type": "continue",
+      "id": ""
+    },
+    {
+      "type": "arrive",
+      "id": ""
+    },
+    {
+      "type": "alight",
+      "id": ""
+    },
+    {
+      "type": "inspect",
+      "id": ""
+    },
+    {
+      "type": "select",
+      "id": "H-1"
+    },
+    {
+      "type": "board",
+      "id": ""
+    },
+    {
+      "type": "arrive",
+      "id": ""
+    },
+    {
+      "type": "alight",
+      "id": ""
+    },
+    {
+      "type": "inspect",
+      "id": ""
+    },
+    {
+      "type": "select",
+      "id": "C-0"
+    },
+    {
+      "type": "board",
+      "id": ""
+    },
+    {
+      "type": "arrive",
+      "id": ""
+    },
+    {
+      "type": "alight",
+      "id": ""
+    },
+    {
+      "type": "inspect",
+      "id": ""
+    },
+    {
+      "type": "open",
+      "id": "K1"
+    },
+    {
+      "type": "select",
+      "id": "K1-0"
+    },
+    {
+      "type": "board",
+      "id": ""
+    },
+    {
+      "type": "arrive",
+      "id": ""
+    },
+    {
+      "type": "alight",
+      "id": ""
+    },
+    {
+      "type": "select",
+      "id": "H-1"
+    },
+    {
+      "type": "board",
+      "id": ""
+    },
+    {
+      "type": "arrive",
+      "id": ""
+    },
+    {
+      "type": "alight",
+      "id": ""
+    },
+    {
+      "type": "target",
+      "id": "beyond"
+    },
+    {
+      "type": "select",
+      "id": "F-0"
+    },
+    {
+      "type": "board",
+      "id": ""
+    },
+    {
+      "type": "arrive",
+      "id": ""
+    },
+    {
+      "type": "alight",
+      "id": ""
+    },
+    {
+      "type": "recover",
+      "id": ""
+    },
+    {
+      "type": "select",
+      "id": "F-0"
+    },
+    {
+      "type": "board",
+      "id": ""
+    },
+    {
+      "type": "arrive",
+      "id": ""
+    },
+    {
+      "type": "alight",
+      "id": ""
+    },
+    {
+      "type": "select",
+      "id": "A-0"
+    },
+    {
+      "type": "board",
+      "id": ""
+    },
+    {
+      "type": "arrive",
+      "id": ""
+    },
+    {
+      "type": "continue",
+      "id": ""
+    },
+    {
+      "type": "arrive",
+      "id": ""
+    },
+    {
+      "type": "alight",
+      "id": ""
+    },
+    {
+      "type": "target",
+      "id": "necro"
+    },
+    {
+      "type": "select",
+      "id": "A-1"
+    },
+    {
+      "type": "board",
+      "id": ""
+    },
+    {
+      "type": "arrive",
+      "id": ""
+    },
+    {
+      "type": "continue",
+      "id": ""
+    },
+    {
+      "type": "arrive",
+      "id": ""
+    },
+    {
+      "type": "alight",
+      "id": ""
+    },
+    {
+      "type": "target",
+      "id": "scare"
+    },
+    {
+      "type": "select",
+      "id": "C-0"
+    },
+    {
+      "type": "board",
+      "id": ""
+    },
+    {
+      "type": "arrive",
+      "id": ""
+    },
+    {
+      "type": "continue",
+      "id": ""
+    },
+    {
+      "type": "arrive",
+      "id": ""
+    },
+    {
+      "type": "alight",
+      "id": ""
+    },
+    {
+      "type": "recover",
+      "id": ""
+    },
+    {
+      "type": "select",
+      "id": "C-1"
+    },
+    {
+      "type": "board",
+      "id": ""
+    },
+    {
+      "type": "arrive",
+      "id": ""
+    },
+    {
+      "type": "alight",
+      "id": ""
+    },
+    {
+      "type": "view",
+      "id": "passport"
+    },
+    {
+      "type": "view",
+      "id": "network"
+    },
+    {
+      "type": "export",
+      "id": ""
+    },
+    {
+      "type": "reset",
+      "id": ""
+    },
+    {
+      "type": "cancel-reset",
+      "id": ""
+    },
+    {
+      "type": "reset",
+      "id": ""
+    },
+    {
+      "type": "confirm-reset",
+      "id": ""
+    }
+  ],
+  "exportedRecord": {
+    "build": "transit-lab 0.2.0",
+    "scope": "Standalone lab session. Not a game save.",
+    "at": "scare",
+    "target": "sea",
+    "visited": [
+      "dead",
+      "wood",
+      "necro",
+      "scare",
+      "industry",
+      "beyond",
+      "sea"
+    ],
+    "known": [
+      "H",
+      "K1",
+      "C",
+      "F",
+      "A"
+    ],
+    "opened": [
+      "K1"
+    ],
+    "completed": [
+      "roots",
+      "midway",
+      "canopy",
+      "sky"
+    ],
+    "history": [
+      {
+        "from": "dead",
+        "to": "necro",
+        "line": "H"
+      },
+      {
+        "from": "necro",
+        "to": "wood",
+        "line": "H"
+      },
+      {
+        "from": "wood",
+        "to": "necro",
+        "line": "H"
+      },
+      {
+        "from": "necro",
+        "to": "scare",
+        "line": "C"
+      },
+      {
+        "from": "scare",
+        "to": "wood",
+        "line": "K1"
+      },
+      {
+        "from": "wood",
+        "to": "necro",
+        "line": "H"
+      },
+      {
+        "from": "necro",
+        "to": "industry",
+        "line": "F"
+      },
+      {
+        "from": "industry",
+        "to": "necro",
+        "line": "F"
+      },
+      {
+        "from": "necro",
+        "to": "heights",
+        "line": "A"
+      },
+      {
+        "from": "heights",
+        "to": "beyond",
+        "line": "A"
+      },
+      {
+        "from": "beyond",
+        "to": "heights",
+        "line": "A"
+      },
+      {
+        "from": "heights",
+        "to": "necro",
+        "line": "A"
+      },
+      {
+        "from": "necro",
+        "to": "scare",
+        "line": "C"
+      },
+      {
+        "from": "scare",
+        "to": "sea",
+        "line": "C"
+      },
+      {
+        "from": "sea",
+        "to": "scare",
+        "line": "C"
+      }
+    ]
+  }
+}
