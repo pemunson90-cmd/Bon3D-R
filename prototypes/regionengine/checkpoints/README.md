@@ -1,5 +1,17 @@
 # Local milestone recovery
 
+Expanded follow-up checkpoints, all created without overwriting an existing checkpoint:
+
+- `v01-before-scale-20261201/`: complete working v0.1 source and HTML saved before expansion.
+- `v02-expanded-m2-20261201/`: first integrated twelve-region/queue-viewport source and build.
+- `v02-final-m3-20261201/`: final expanded source, HTML, artifact manifest and SHA256SUMS.txt.
+
+Use each named directory's checksum manifest. The older root `SHA256SUMS.txt` records the
+historical v0.1 delivery; its mutable `build/RegionEngine.html` path now refers to the new build.
+The preserved v0.1 copy has its original hash in `v01-before-scale-20261201/`.
+
+Earlier history follows.
+
 - `RegionEngine-m1.html`: first generated offline package, SHA recorded below. Retained unchanged.
   Later syntax verification discovered replacement-token corruption. It is unusable and superseded.
 - `regionengine-m1-source.zip`: first local source checkpoint, captured after the packer correction

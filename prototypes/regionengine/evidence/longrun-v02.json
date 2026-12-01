@@ -1,0 +1,4229 @@
+{
+  "status": "passed",
+  "build": "regionengine 0.2.0 expanded / 2026-12-01",
+  "command": "node --experimental-transform-types --expose-gc prototypes/regionengine/scripts/measure-longrun.ts",
+  "comparison": "Fresh isolated Node processes run the same ordinary-input survey on the same expanded candidate content.",
+  "limits": [
+    "No browser, GPU, audio or physical input device was initialized.",
+    "Geometry bytes are real owned CPU attribute buffers, not GPU memory or total heap.",
+    "Memory snapshots include Node, Three, the fixed measurement buffers and the harness. They are GC-backed observations, not a proof of zero browser heap retention.",
+    "Latency quantiles are instrumented local CPU wall times. Driver, hashing, periodic GC and report construction occur outside the measured step interval; spontaneous GC may occur inside.",
+    "Each policy runs once in a fresh process. Startup/JIT and scene lifetime tradeoffs remain visible; this is not a statistically stable FPS benchmark.",
+    "The current game runtime is unchanged and is not this baseline."
+  ],
+  "eager": {
+    "policy": "eager",
+    "cycles": 6,
+    "frames": 233468,
+    "simulatedMinutes": 64.85222222222222,
+    "regions": 12,
+    "pickups": 30,
+    "tasks": 12,
+    "inputSequenceHash": "8f2c8294dbbfde5714e837c3f2ff3f5727ea07806c18638e9a2ce327369a0c12",
+    "stateSequenceHash": "eb5e15df5a372f7fb325f5572214f34c06b85f187b19884e3647ba09046b3f99",
+    "stateWindows": [
+      {
+        "throughTick": 900,
+        "hash": "c5edb5a9ddcc0feea6de87b6de43125ecd0baacc77a5485a21fddc05f7f2c450"
+      },
+      {
+        "throughTick": 1800,
+        "hash": "ff00d08018d7172309caececab85a80797b5c7857fc9ef98c0f88b9e013270e1"
+      },
+      {
+        "throughTick": 2700,
+        "hash": "dd7bf51c927156ff571622480635e34d8983359e5eceab57e172c283e04d48b6"
+      },
+      {
+        "throughTick": 3600,
+        "hash": "66a0956e5008a49c5e2a05a8f7d185b05086ea248ff2a01a9757db57b8820497"
+      },
+      {
+        "throughTick": 4500,
+        "hash": "0b117646a565d4520563c9ffe8c1f4e103932d1529da599bd8128b5a42c1d522"
+      },
+      {
+        "throughTick": 5400,
+        "hash": "3fa0d441982fc015126f90bdbf7bf4e2d58e49fb5dde248a5b34b5b5fa9cb0da"
+      },
+      {
+        "throughTick": 6300,
+        "hash": "3417b868f8e2b1e1e9cef58aa6fe53ae96de7f13509daf933a4d94a933628995"
+      },
+      {
+        "throughTick": 7200,
+        "hash": "a0aadc02206d9d66f201182f8eff8ba62c3c3fd1fc47ee6842284441b620d761"
+      },
+      {
+        "throughTick": 8100,
+        "hash": "a8818e9b16d1cd47f01810b2b820955617413ccaf53b4eeee63e55fc6d1703b0"
+      },
+      {
+        "throughTick": 9000,
+        "hash": "3da7c549b87dbc3208cd738b21193fdc7452ccd712065ccbcf7dc30b01ca67c2"
+      },
+      {
+        "throughTick": 9900,
+        "hash": "55399974376b428c96e75c27004f1f70bd3309b627ddcf63461618fe8a844e39"
+      },
+      {
+        "throughTick": 10800,
+        "hash": "c236dd892c8ddce652c0320d86bcddba7201b8e70a736de013a47071e6f19749"
+      },
+      {
+        "throughTick": 11700,
+        "hash": "53aa3c5e7f3a9d97f8e78d6f7850eeae48a2fcf8136636fd939db0b002355165"
+      },
+      {
+        "throughTick": 12600,
+        "hash": "6f03451db9793456d826732514b48ebc60f1298171844a38001689e4890b5f52"
+      },
+      {
+        "throughTick": 13500,
+        "hash": "2a6c07aa75f5c50e35e8b844092677177a8f3b9d2a24daec4fdf2401356056d1"
+      },
+      {
+        "throughTick": 14400,
+        "hash": "3078e7457574e2b4d6e537453a1cee5fc73edba9f4d4b79b8b5c017742640f73"
+      },
+      {
+        "throughTick": 15300,
+        "hash": "fdfedbd51c0881dfce33e2893f6fac82991760805de23d1fb3eb6f4fe80b3420"
+      },
+      {
+        "throughTick": 16200,
+        "hash": "0a21a97c351416b9e9196b388ae21645b45379cb20029326716c41f1ad504dc2"
+      },
+      {
+        "throughTick": 17100,
+        "hash": "8ea1dd81548c84e496cb9698f7cf970c4ba5663ffca9856a54ca235747fe6bdb"
+      },
+      {
+        "throughTick": 18000,
+        "hash": "8de1a38c06fceaf0944d49b582bc101af1516a0cd6d09c1dd49a622435620194"
+      },
+      {
+        "throughTick": 18900,
+        "hash": "f1a0e6f7563ff76131d66399a45afbdc2c3f2c1dcad028d9efca665ba828705e"
+      },
+      {
+        "throughTick": 19800,
+        "hash": "7a04f1b240ac34722c0078ecc7b1b561be57a42389493007e700d72345e2edd2"
+      },
+      {
+        "throughTick": 20700,
+        "hash": "015ed87887cb63fffa7c4b554daf6f2cddc0e3851490fa568104536325df43bf"
+      },
+      {
+        "throughTick": 21600,
+        "hash": "3230dde5b7f6ea59c68123f449193071b5b339157a479f39fff052bd44eec3c8"
+      },
+      {
+        "throughTick": 22500,
+        "hash": "8594e1438bc45ecd4733e4a5ea875933e551d177747b9abfc6f464dfaf7816af"
+      },
+      {
+        "throughTick": 23400,
+        "hash": "3eee4726fce33eb89c1a485dcc603dbd558854d2dc25916060b08aa9b8031494"
+      },
+      {
+        "throughTick": 24300,
+        "hash": "76d11e3b639e209b84c366f8b7f66cdd799276304372b479ac3ba61440f0e5d0"
+      },
+      {
+        "throughTick": 25200,
+        "hash": "9d839ace6071deee30967ecd6df95506a147048c74b2fa1b3160a429bd8b0d04"
+      },
+      {
+        "throughTick": 26100,
+        "hash": "1f2f14f1b513c787a4b4302f08fc14565dc6e4ae32afe0cb855b6385e44fb708"
+      },
+      {
+        "throughTick": 27000,
+        "hash": "7ab03182f81a7cdf1c2789837946ecaa83c369e4e46f4397102c0f00e451eea8"
+      },
+      {
+        "throughTick": 27900,
+        "hash": "7c7f14eda19ac0f527360ce012ab6cedd0aa78e9c4fb729a9b7d85ec966b8d67"
+      },
+      {
+        "throughTick": 28800,
+        "hash": "336782852f205a27054e89b293009245f1e1e7fca5b5e0c6b90b5f3ec35552b9"
+      },
+      {
+        "throughTick": 29700,
+        "hash": "6c43873d9cd7bcd4c5df6ee627dbe8b27f4c62f45347ecebbabccab36a4746df"
+      },
+      {
+        "throughTick": 30600,
+        "hash": "eb50125222ed5ddefcee5a64b097cc70b0b898c1731444f7083e458d39eb40e3"
+      },
+      {
+        "throughTick": 31500,
+        "hash": "aed8d42aadfbf17398dae077041007bddf1c1006b66f3fe1d99f616f0e7250f7"
+      },
+      {
+        "throughTick": 32400,
+        "hash": "5a4508e8b7b062006a30ebd00a54144b4b2b05eed035ee6f14010794df020579"
+      },
+      {
+        "throughTick": 33300,
+        "hash": "2eb0549546a7af6526080ba27104c110683303931c75915f741b4398876ecfcd"
+      },
+      {
+        "throughTick": 34200,
+        "hash": "f14e51b1e1d042edc55946af47719b7ac5f5b037ba6319b47fd9a3b970ac678f"
+      },
+      {
+        "throughTick": 35100,
+        "hash": "382a20194d04c7cf550f5ef33b1c8c6343d6e4b3352e9d4cfe8c3b67d21d0aee"
+      },
+      {
+        "throughTick": 36000,
+        "hash": "4c1b33c6c3a329eaa33fcbbffd322f866003bbc6c741b30c5de2ca24ebc3153d"
+      },
+      {
+        "throughTick": 36900,
+        "hash": "ece4d94514ca790c4b360681c03cc11446e6e8e6ac8ae62011f1f4d6c2e4fd0b"
+      },
+      {
+        "throughTick": 37800,
+        "hash": "f30e28d7d5b6dcebc6702fb823935615b40ac3f9ef86547fa2b0a1b1eeccd74e"
+      },
+      {
+        "throughTick": 38700,
+        "hash": "d6c13456fd43c4d17614c06f57064130e68c7537216e40db53083de126da8894"
+      },
+      {
+        "throughTick": 39600,
+        "hash": "96e60f0b650e5052232d887cf16cff499857185f906ef83d56e3fd975c892a50"
+      },
+      {
+        "throughTick": 40500,
+        "hash": "905e993b4b8401b52c278e019e684a6b094f778357e06bcd45437419c8fd21c4"
+      },
+      {
+        "throughTick": 41400,
+        "hash": "121f7e88fb4f9159962515e1e3e400252dbe91a745391aaf96e272080a1b8b38"
+      },
+      {
+        "throughTick": 42300,
+        "hash": "1d857f2a84c5a3a1a16d276194ee955979aa109c95af415ad0bfa553014fed14"
+      },
+      {
+        "throughTick": 43200,
+        "hash": "9f8690252d956ae543f50175797deaed794e4ecd158aaf260c00509dbf8f7dba"
+      },
+      {
+        "throughTick": 44100,
+        "hash": "4d2aab96a2f2ed68885caf7b12f87d344b52652bbca67e270f8b290d97325bb7"
+      },
+      {
+        "throughTick": 45000,
+        "hash": "5438bf13457ed729670861b8f8b55fd48d197d608c471b247b8568cafdb0b2da"
+      },
+      {
+        "throughTick": 45900,
+        "hash": "c875f8bf187e51a85223974ad725d341e297014a40476de2a41273cf1c4bff16"
+      },
+      {
+        "throughTick": 46800,
+        "hash": "c697fe1a60fc195ae73fd8f66322fb1073a84a20b321c5b36668b9ea247be465"
+      },
+      {
+        "throughTick": 47700,
+        "hash": "72733b921aacca01c3b4372082a31c73694fb4812b5b06e2addb6692e00d2fb3"
+      },
+      {
+        "throughTick": 48600,
+        "hash": "e051a5ab95b4978ba1f6a496a0ce565f0fbff6b4a0721f452b4f8b5c931dcdf5"
+      },
+      {
+        "throughTick": 49500,
+        "hash": "cb26407bbbf4f52060f2070d8c18c6da4c6043b072672025363eb4fc2cd7ab2e"
+      },
+      {
+        "throughTick": 50400,
+        "hash": "06c719a92878511a0f194d5aa549b33aeb38009d5d4f39e15c2d712a56b47540"
+      },
+      {
+        "throughTick": 51300,
+        "hash": "1dd2f72eb820459276a341ad4f1d5d962b0de169e644e915f2b236f9682ae000"
+      },
+      {
+        "throughTick": 52200,
+        "hash": "a7f484a44f299afc91c1729c261b98329f24073713f6fdf99858eb8e4cb261fc"
+      },
+      {
+        "throughTick": 53100,
+        "hash": "d923576eae378baa17db49040ec2f233ead8ead1592861e6c13fe314ac6c4a13"
+      },
+      {
+        "throughTick": 54000,
+        "hash": "0afc625a0b9c1def3ea759e02de44a04e604de86352b932e5a4b46bed5fb9737"
+      },
+      {
+        "throughTick": 54900,
+        "hash": "237cac33dcc5e2ef5fa26a6b7576dd4c502bee241a607b7814112bfc5b8bb43f"
+      },
+      {
+        "throughTick": 55800,
+        "hash": "1ed8454573d7c60cbf5f306b1c112cb52d5577b7f6108d1658580db331ad89d4"
+      },
+      {
+        "throughTick": 56700,
+        "hash": "ec94fb243932257712332ba5f27a2434b8b7e90a589c63e57ab482fe6706bd52"
+      },
+      {
+        "throughTick": 57600,
+        "hash": "745c304c53ae2be600033921205119b3938ce0fee5c9438108d581b7d8cb2902"
+      },
+      {
+        "throughTick": 58500,
+        "hash": "7f54a0fc81b3f7a4b10d10aebb2527d9c8e04f9ca850d0cdd77e04b925642b6b"
+      },
+      {
+        "throughTick": 59400,
+        "hash": "fbe4c2c788d2bd19fe2b6bdd2c44b49abf4489d98b56c39644365e84486ae8ca"
+      },
+      {
+        "throughTick": 60300,
+        "hash": "ccf012d58fecbd0f461fd73d7ef4a394af381a9be0a30faf41ec464125f858ca"
+      },
+      {
+        "throughTick": 61200,
+        "hash": "2014cb7006bcb94eddc61ed14f829b55173bb2ee2d4e19b0bf85bf82f73a1a63"
+      },
+      {
+        "throughTick": 62100,
+        "hash": "06b545cac6b788ce25a884a3af9e955f85bd4c3617a1e9e2ca798f8b3fb00788"
+      },
+      {
+        "throughTick": 63000,
+        "hash": "ae3587272255eb147ef7edafa539625546a75c9663776b075445efd19e6131d3"
+      },
+      {
+        "throughTick": 63900,
+        "hash": "4cbcdb2838b4b400658abde030472deb868cb4540159a1ed5dac6936591642e2"
+      },
+      {
+        "throughTick": 64800,
+        "hash": "620795109830d5cf26d2fe2576acd9049ad6ff0b9a9bd2acf74aae3915f27303"
+      },
+      {
+        "throughTick": 65700,
+        "hash": "46f2b21081c596cab7729eddf50e7715aef05365da938489a9392ac1638c143f"
+      },
+      {
+        "throughTick": 66600,
+        "hash": "dd1148a69d27ef063c875107075c552e61e53a3499777fa9127f4953075ee3a0"
+      },
+      {
+        "throughTick": 67500,
+        "hash": "f4a36a2d0d802404ad7586ea0784b9758d7e6bd81de6df6730f58c47511a7641"
+      },
+      {
+        "throughTick": 68400,
+        "hash": "ac36fb6c1be99ea8e35e70f0f15509415392ac21a90e9d65284320c62ab3dcb8"
+      },
+      {
+        "throughTick": 69300,
+        "hash": "0ac0dd5e90e808b94a0b134693f0292c59e356082015c11f9c4e6584db7a7364"
+      },
+      {
+        "throughTick": 70200,
+        "hash": "d16b327ed4010471cec764151a98a0f7ded62c11c42b79c041355ef562b43113"
+      },
+      {
+        "throughTick": 71100,
+        "hash": "eedb8931196ed4644cff96797506251e94fa691c2432efed9f33d6ee876bbe5c"
+      },
+      {
+        "throughTick": 72000,
+        "hash": "a14f36a2c7b541b69062b6311cf2a4de169b00cce49a4bcbbe6ffd62a0aae49a"
+      },
+      {
+        "throughTick": 72900,
+        "hash": "6bca84e28786b6a38da835148d85b22d28eab130d9a02843d152d4e50849b519"
+      },
+      {
+        "throughTick": 73800,
+        "hash": "d368aa88788d248f417cad4089c8e4bb8e1d4b75478eedfd0476e35c6b74c9c8"
+      },
+      {
+        "throughTick": 74700,
+        "hash": "0594f5307a5d76af270b7710946fe207c3de5d6b780f4ad100cd4c519496ab44"
+      },
+      {
+        "throughTick": 75600,
+        "hash": "ecf10b2221ea650138bc8bd6f76ce7f1974f0b3bac39ae6d97f0017cfe33dbe2"
+      },
+      {
+        "throughTick": 76500,
+        "hash": "fce73db7d759d1de03c85c9ddc2a11ecd6d79b6beb41cf520210b5dced3e1213"
+      },
+      {
+        "throughTick": 77400,
+        "hash": "d560f8366ba0fec15aa52423876d027a852a9b8ede057e2c62ce547ed9df1f08"
+      },
+      {
+        "throughTick": 78300,
+        "hash": "8bd44059c3b638c79600515aaa6c6e01a09a07a1a86f204ac6f042386f1f4e16"
+      },
+      {
+        "throughTick": 79200,
+        "hash": "7c158900e33c3a929939de2782268857557eba11d9f938beaa89954942d47ac5"
+      },
+      {
+        "throughTick": 80100,
+        "hash": "e50e28ae4049f7cd0e1d3d610843618720a176137d2c071897264ea7cb050a77"
+      },
+      {
+        "throughTick": 81000,
+        "hash": "73afbe7e7238792dbc2fd2591b09fd48b297925507fb0acb96aa8b5a511e8bb3"
+      },
+      {
+        "throughTick": 81900,
+        "hash": "74b6648df3c0427c4419bf28edba0680f87aa7c0c342f930114e98e1f7018fa5"
+      },
+      {
+        "throughTick": 82800,
+        "hash": "88e2daa753ada0cf39fffba9c46aff53fc4477943f2beff6c487ccb6f5aa4410"
+      },
+      {
+        "throughTick": 83700,
+        "hash": "35b349b1324b0eac328a5fc877e239802bb989f99246c5f4dab614042f7c54db"
+      },
+      {
+        "throughTick": 84600,
+        "hash": "12079d85f46ed1624006485ec4f24571f1b612cb8536ca6d7405349b8eee840c"
+      },
+      {
+        "throughTick": 85500,
+        "hash": "d53709006a9b7fd0f1112d32892e37bc16ca57af02606242a9907ba0dfa1a59d"
+      },
+      {
+        "throughTick": 86400,
+        "hash": "0ecd9c3bfec79e2717ab372dc5d357abec9196dcb117da664aac0a25a7a5f503"
+      },
+      {
+        "throughTick": 87300,
+        "hash": "280e8141fe173a1af530e769a06f70279d9bb1e9846ac865492fb1d652519fc3"
+      },
+      {
+        "throughTick": 88200,
+        "hash": "22d685c6c7c97cc0b08447c2ec68b808326f6dea6f71796eed671d4754a76a79"
+      },
+      {
+        "throughTick": 89100,
+        "hash": "9473fce2254b292240f758e356e72ac73d05fab3bbe5120f17108c52ae7f09a5"
+      },
+      {
+        "throughTick": 90000,
+        "hash": "d3d1c5ccb7b968d5275e80187f24cb241abf17d05fdaa04955c90d5a19540d7b"
+      },
+      {
+        "throughTick": 90900,
+        "hash": "ad4ec3cc846d9b9bc8ff2bddd9d26a2849153291a53d13f10e9633846afe9d04"
+      },
+      {
+        "throughTick": 91800,
+        "hash": "77a010a778d2bdbdc19c0f002e12936e3ad6587a165258836111c1ed5fcde71e"
+      },
+      {
+        "throughTick": 92700,
+        "hash": "dff0c24937d8163f5d6c60e23982e72bfa6e9916cfe20c096e60b5cf4c64afd9"
+      },
+      {
+        "throughTick": 93600,
+        "hash": "92e12404921109ecdb27d551ae8e1b636a08d090f8058441b6b8dd0f8806c158"
+      },
+      {
+        "throughTick": 94500,
+        "hash": "62030e9f20552792fc7f8a0d6a13511a214649398c78d7fd7abe96af2c6f1971"
+      },
+      {
+        "throughTick": 95400,
+        "hash": "a2d55016109233ae3cee02f26528e8b6947de66b8ccba8529498084314dabc09"
+      },
+      {
+        "throughTick": 96300,
+        "hash": "2c4568ba3abfa39c31f28a94fb4d5192633421641f770bb97805703b6c040dd4"
+      },
+      {
+        "throughTick": 97200,
+        "hash": "914a1a06080f60b6259901e9948b765004b7f4944334b5e803f1f6563cca4eec"
+      },
+      {
+        "throughTick": 98100,
+        "hash": "6718d81f93b587d1acc83c2f7b0fde13b36461e1580613d70ecd139114ef75e9"
+      },
+      {
+        "throughTick": 99000,
+        "hash": "7ce54a96d9f94adbf10cb347628db072ecdda94445d09395657fc3d8c4536ae9"
+      },
+      {
+        "throughTick": 99900,
+        "hash": "9a29dec26033e46ac0187c70ddff5cbf99b784dc4ef55a0f059787fac33c8cc0"
+      },
+      {
+        "throughTick": 100800,
+        "hash": "587ebdb73efeb66a1e3051e45259e894aec2dd480303745f51ed5f714af561c3"
+      },
+      {
+        "throughTick": 101700,
+        "hash": "953a22fd01457283a004652a1c30ed9bafd78f8a9c8ed4afccb438805829371d"
+      },
+      {
+        "throughTick": 102600,
+        "hash": "8763d9b7c504436ece52629aee40087117e13ac7db8faecc101d5c4094d38092"
+      },
+      {
+        "throughTick": 103500,
+        "hash": "a8cdb2beee939595a3c13e7de1b65f88ff3b5475da7e10a7b44ff56f3d94335c"
+      },
+      {
+        "throughTick": 104400,
+        "hash": "e507d5da59bfc9ff86c2b7f7ca3ed8137861b8c03ef8ee13208df1b36e6e7674"
+      },
+      {
+        "throughTick": 105300,
+        "hash": "9e9ed8b43d7076e38075d98bc5cb35b19a6816dabff7f316f2b44cba8c9d4eb8"
+      },
+      {
+        "throughTick": 106200,
+        "hash": "dcf9199ec8192cbaf37bd548dfd2f0986de63336bfa7fbe9d9e907474573e71f"
+      },
+      {
+        "throughTick": 107100,
+        "hash": "c7b0ca6be0b45122842cef702eb8d1d461e2977ee9c1880dc3951c9cbe8cb4b2"
+      },
+      {
+        "throughTick": 108000,
+        "hash": "668d59bf6fb0e5df3f419df8da29cb2180bd2d2b61f934185f7e55a47a44727b"
+      },
+      {
+        "throughTick": 108900,
+        "hash": "a9ef410ef926c44d13c3466f02d32a87ca4a615c73ac2dc8604b49c2f7b71d3c"
+      },
+      {
+        "throughTick": 109800,
+        "hash": "b128d2385992219b1acce16f204d3eb3f45f96b61e342e5be64ae9117d072923"
+      },
+      {
+        "throughTick": 110700,
+        "hash": "5532784b0ab44ee05436b7d84e0b063b416cbe983667c9d07aa098a22762f42d"
+      },
+      {
+        "throughTick": 111600,
+        "hash": "0da415af5916f31cf5041839115854dcf33f878a5f4e9b5029182187360f970e"
+      },
+      {
+        "throughTick": 112500,
+        "hash": "bda9fc48f3dc310c02f3090974c41e139c0b279aced39da146158e82314ab486"
+      },
+      {
+        "throughTick": 113400,
+        "hash": "ae12a10895445f977591e9973cd709347d86acef1067639a8023a8cf711ffff8"
+      },
+      {
+        "throughTick": 114300,
+        "hash": "492464a71738480e2be15d8666c1675c8e7604cbc209a19972f47e43c186aaf4"
+      },
+      {
+        "throughTick": 115200,
+        "hash": "c8aa88686de1559de931d89c77035dd19d602a2569ffb4c0f2f4c347ae273faf"
+      },
+      {
+        "throughTick": 116100,
+        "hash": "0eb54c074fe3de8a17be5c0071a33d6eba0428e2c0a63345f281f25da0692841"
+      },
+      {
+        "throughTick": 117000,
+        "hash": "16e0f3776095c591f5e05ab8b4e15b45382395758055d3105bb8f801796f1f7d"
+      },
+      {
+        "throughTick": 117900,
+        "hash": "f2cb9bdec2a796b973abc57994e7cf3cc1b4fbe8f2afeb8a3921fdb15f8bfbb0"
+      },
+      {
+        "throughTick": 118800,
+        "hash": "ad70585091c73dbed0e7549fe5ca5596467e34f267dcd3699d3cc89030db726d"
+      },
+      {
+        "throughTick": 119700,
+        "hash": "66bee9d5574c138263f322b5bc249b55fd8385e8c8f5c1018b7708fd7e72fb8f"
+      },
+      {
+        "throughTick": 120600,
+        "hash": "402c25c3fe9155e9cfbaf4f1d8dfbebc6041853fbdc45eec943ca68db085935c"
+      },
+      {
+        "throughTick": 121500,
+        "hash": "11f036bd9e7411340f00190b5ba9d257f6dcdf8c4a2af4f97b69800ac7b39590"
+      },
+      {
+        "throughTick": 122400,
+        "hash": "87d33735a1a921892a9f5ed49a61b58a5b85018c6676f015b680c61b7eb9ad12"
+      },
+      {
+        "throughTick": 123300,
+        "hash": "08da5b8215b12ca87c898354e761d90ab2437c8e581127616e5e37cc0915ef4a"
+      },
+      {
+        "throughTick": 124200,
+        "hash": "ddb3908bc5e647ad0b17e8cd4c888d68f3d49f96a309b0bd0dded9ee92719d7f"
+      },
+      {
+        "throughTick": 125100,
+        "hash": "d60d9ad6f1b4f5d251e02a8612c7bbace59793fe9c5126aabbd67dc15984dbe1"
+      },
+      {
+        "throughTick": 126000,
+        "hash": "52ecf545e5b4604fc1be19715ae1edd3cb8c680dc2d5e42c4cb085bec3100789"
+      },
+      {
+        "throughTick": 126900,
+        "hash": "a8c4ad3dbf4ba10d95c6d175a33672bff86cc7d9892afdea9c929e393fcd11c9"
+      },
+      {
+        "throughTick": 127800,
+        "hash": "128c6a1584543281cc0fe5b31d3841e607cc3bcd37b448cd2440c8e21378856f"
+      },
+      {
+        "throughTick": 128700,
+        "hash": "26c30b9b267b477b88fe92cc51cab948280dfc8831e406884f7d77a84f1ffc4f"
+      },
+      {
+        "throughTick": 129600,
+        "hash": "64be9ae2e46d92a0d559e02640550063e432fb70c1f98f63549592be6e5e380c"
+      },
+      {
+        "throughTick": 130500,
+        "hash": "9470cc585d89f567b12e7f7e462bee5d1cbd091287170d5385f91011c3437e5e"
+      },
+      {
+        "throughTick": 131400,
+        "hash": "ff2a80b15b76e8fdf62b4291db5bfb3780b93a164808b9983103c654c4a715f7"
+      },
+      {
+        "throughTick": 132300,
+        "hash": "8cabe878b1a3c71ac29a5666abc5ce43a7c038573aaba6713f4130c4dbb7c913"
+      },
+      {
+        "throughTick": 133200,
+        "hash": "fc7c209a875ebe796dc2aa8f64387c9a56c89495e523fa7bdec819a5fa3e6022"
+      },
+      {
+        "throughTick": 134100,
+        "hash": "46526ee1a4bc9f6e66026e9900312a6d26862ca59259c4e95e2bd839e877bc56"
+      },
+      {
+        "throughTick": 135000,
+        "hash": "890b9773defa981c968bab50999a9b9bea064c7dc851071017f8659c5a3c72d4"
+      },
+      {
+        "throughTick": 135900,
+        "hash": "680551cbfe1f55a1f2d2a86176fb9e24b59a0bd9935dd06b77bdffc4cd9b53b5"
+      },
+      {
+        "throughTick": 136800,
+        "hash": "b6dc2bf50222b7e56bc8c676651494a85519bda2092583d195d94f463c027fdf"
+      },
+      {
+        "throughTick": 137700,
+        "hash": "35b465be1787ac7949fb50fff3a2001490530d51e2ffe36fedd52b1a857d6e4a"
+      },
+      {
+        "throughTick": 138600,
+        "hash": "00e1e43d1343779244628923ba93c469fa1fe89b3e0b41153580da4f055b5701"
+      },
+      {
+        "throughTick": 139500,
+        "hash": "e2383bfc29ec07b4834eac57ee20a6aa0e6add95db8972be158fddc0b981151f"
+      },
+      {
+        "throughTick": 140400,
+        "hash": "9ad319216aa20702207f579706494be4522b047ff8bc181d71d5d832e157ba6a"
+      },
+      {
+        "throughTick": 141300,
+        "hash": "1d67f77ce90bcf08a5a59641e4e99f0ae5f15858b8ccaa31685ed8d51ec7af4b"
+      },
+      {
+        "throughTick": 142200,
+        "hash": "ceb4f95a61f68dfded9538e715076631a273cbe95447d1423ebbc888da9c1133"
+      },
+      {
+        "throughTick": 143100,
+        "hash": "fd2bf549752fc472b44624e51fa3d8e951ee8c916169db2cb57ef9b78b36f84b"
+      },
+      {
+        "throughTick": 144000,
+        "hash": "8a9de2e253bfe2db14a51c53b8d6c851ea46ae8d2f90ebd966943f4e7473965d"
+      },
+      {
+        "throughTick": 144900,
+        "hash": "4d235f66a784e086328de203031e80414acbea3c37f896c7df6ed91154c70ac3"
+      },
+      {
+        "throughTick": 145800,
+        "hash": "e91a38b7649ed00be70020705f04bb1c472a94bc16e539ed6f5a72e9b3247eb5"
+      },
+      {
+        "throughTick": 146700,
+        "hash": "be058912c48a6990ca303b6ca2be61fda2b4390ec3181d48f2c51243fcf18381"
+      },
+      {
+        "throughTick": 147600,
+        "hash": "6777a1cc0da57b2d91a2056645e97f6a628119f186febcb70870afb1c4b0f079"
+      },
+      {
+        "throughTick": 148500,
+        "hash": "992d83e1045c86d2711dfebb3d93d9037eb1d3ea985845edd0ad8d94bbc16a5d"
+      },
+      {
+        "throughTick": 149400,
+        "hash": "191c9d01175d9ed0eae20337bf2d5edced5f5729e36a1a3001778a41109b2e2b"
+      },
+      {
+        "throughTick": 150300,
+        "hash": "0c99361cb4406bce7536f6205d8a84e5c41df2c1616ec3b2bc0d1001f23570fe"
+      },
+      {
+        "throughTick": 151200,
+        "hash": "3dc463048d37f8d957ebe966c93a82bfe4c27225022d5f7c2347e8a398a5293c"
+      },
+      {
+        "throughTick": 152100,
+        "hash": "481f6ab720c726d2ad2cdb48a6ea0ff2d210be88e1f440d51bf63578c532ad15"
+      },
+      {
+        "throughTick": 153000,
+        "hash": "73a2f220162365c2f2725834cce72384c309034f027616c7f9b1363211ae8a9f"
+      },
+      {
+        "throughTick": 153900,
+        "hash": "099c2072230731652a09eb2ab1efb7f8914c0acb16b942775bf1db77d5afec52"
+      },
+      {
+        "throughTick": 154800,
+        "hash": "49f834bb4d0e46766e0354b5995bd421e531a8754d5de0e9caebc3371a95dd60"
+      },
+      {
+        "throughTick": 155700,
+        "hash": "d1ddcac22549f8cf8865400566bb12d266820730ef4154780a2a63ac6819e13b"
+      },
+      {
+        "throughTick": 156600,
+        "hash": "89db3f216f284086d26fdb23de95b0a568f788cc32563a61242e156e2afd1c94"
+      },
+      {
+        "throughTick": 157500,
+        "hash": "e7a84b129bbc40a690e6c05bf8ab289dbb51bf559b9381e6713b5240a513e5a8"
+      },
+      {
+        "throughTick": 158400,
+        "hash": "97443c29c3bdda5cbb3b94866eada40e5fbaec83e1099a7e86c346e2a45382b0"
+      },
+      {
+        "throughTick": 159300,
+        "hash": "76b726f57285358fb32dbd5a2b765977f596701ae298821972619fd310c79706"
+      },
+      {
+        "throughTick": 160200,
+        "hash": "fb98f0bd771d21e83b0048c501a383881c584e82543084db46fc82fbf8c4a305"
+      },
+      {
+        "throughTick": 161100,
+        "hash": "4a4855dd33c6dbaa18514e3b4c57cc7c8ebd0f6542f6617f9b89c67f92db50c0"
+      },
+      {
+        "throughTick": 162000,
+        "hash": "57a15701908b5bf5d0e476495f534f556468ebf8b95e54eb8398c8e74fd7411b"
+      },
+      {
+        "throughTick": 162900,
+        "hash": "a756a63231762fb09004b5ae0b5679e6aa16fc7c38824c509e7168a1d7044ac0"
+      },
+      {
+        "throughTick": 163800,
+        "hash": "3bcbded811cb296391872f5175220689590c9f2f097fb8b45d33c27a804215f7"
+      },
+      {
+        "throughTick": 164700,
+        "hash": "baecdcaf16e96ef730f513ceb114970eff8b59a587c692ceae82dffa3de57245"
+      },
+      {
+        "throughTick": 165600,
+        "hash": "5356adaf59692c621df59dcbf97e4a70e0577aedba124f746c98fb476dfa47e6"
+      },
+      {
+        "throughTick": 166500,
+        "hash": "fc2cb5ee70c73b61c9b98ad66de8344c4c324a5caf726340d5f29d94271c625b"
+      },
+      {
+        "throughTick": 167400,
+        "hash": "a5f4be693052501bafa401af1e7b83922ace69fdd5ce0a45dcbd3c359d80bdac"
+      },
+      {
+        "throughTick": 168300,
+        "hash": "aaa97fdbcd2c08b9dda8fc5071538fcf813196e84440ce1c1c90a66f9bf01183"
+      },
+      {
+        "throughTick": 169200,
+        "hash": "c1f98113980fbfcb1349e8a41e92ce7dc6adcae937c43fc1c6fd93a88f3c88ce"
+      },
+      {
+        "throughTick": 170100,
+        "hash": "29f37abdf1a7d01cf39169ba766428c616654f83503508925ea8adaac3395420"
+      },
+      {
+        "throughTick": 171000,
+        "hash": "a08d9000946cc393fbd953d7ed5d21fcecf48d19b46feb3ed6ca69be7182c9d9"
+      },
+      {
+        "throughTick": 171900,
+        "hash": "3dc5bae1a971c323cd2f750a1cb3b34abc406059f46451ebfe5f6f947c511bc2"
+      },
+      {
+        "throughTick": 172800,
+        "hash": "7c77d432d88e743402996ea2786dc603d2b7ef317b8b3a18e03163222b285393"
+      },
+      {
+        "throughTick": 173700,
+        "hash": "0e0d56891f03f8d00d5cd358eefc0e63d84cf02ec105709c330041f610cc7725"
+      },
+      {
+        "throughTick": 174600,
+        "hash": "72bdcf73f2e898f6246ebee2399d5677d0ba535937b7d7198281a18510392cfc"
+      },
+      {
+        "throughTick": 175500,
+        "hash": "ff587d93f397e3ad3757b8bea8bc354f37cf324122848d27f2c7bf874932d50e"
+      },
+      {
+        "throughTick": 176400,
+        "hash": "163534d48bdad9d9aeb548436f4d4715a416a5d696b71dbe3f6710914e8b95f4"
+      },
+      {
+        "throughTick": 177300,
+        "hash": "e5a488e146dcf51b1cd477da5513af72f444c7148e20ea0530ea3c870e220dc2"
+      },
+      {
+        "throughTick": 178200,
+        "hash": "83d17ab389bc19089ce13678ad572648f6d9dd1d1af8189b00b7f9dc8d022ea1"
+      },
+      {
+        "throughTick": 179100,
+        "hash": "65fa870b336abd7859eb4e110ab1eb98e461796b20d78c3548e833a71c6cba73"
+      },
+      {
+        "throughTick": 180000,
+        "hash": "36dae3f64c3e47f6bbf7c52b7f4b3c9d3b79af7502fe59210535865529cffd9d"
+      },
+      {
+        "throughTick": 180900,
+        "hash": "561b538df386d2bec4240a582219219dd5d59469df92298beeb50d87f1c67b68"
+      },
+      {
+        "throughTick": 181800,
+        "hash": "ca3b738f0e4134b798e58946a321f4fb4a43830201a790df5b6a4b1d22e46568"
+      },
+      {
+        "throughTick": 182700,
+        "hash": "8a4b92df79ef33a27d5023952298a3e40a2219ccf704b3ebcdb6993a71ea0dff"
+      },
+      {
+        "throughTick": 183600,
+        "hash": "1784dbd4ad1c7942b2ea68c187ca8f5b4a221500b25ed83e370398b95ded9e1b"
+      },
+      {
+        "throughTick": 184500,
+        "hash": "5eabef8999841852459196b730f5fa867ff040d8f55ce7c8f1481e4efccfaa6f"
+      },
+      {
+        "throughTick": 185400,
+        "hash": "b72f38860cb089112addbb04c7942d6647343b2cbcd2d74e5598a4e0a2f54cef"
+      },
+      {
+        "throughTick": 186300,
+        "hash": "206ca131b206c8717eeff1e01adfe11596fd51cb3373b9d3180bddcda0a918aa"
+      },
+      {
+        "throughTick": 187200,
+        "hash": "5e31f72cc8d97a6f52efbc97aae5f5972ec41fec9edb66f66f79db23159023fa"
+      },
+      {
+        "throughTick": 188100,
+        "hash": "ee9673c401463531dd3bd6ebd73165d3a87084adf1f8b5dbae91022ec4d01d58"
+      },
+      {
+        "throughTick": 189000,
+        "hash": "395d461bbe94991cc7ad95acdee0502976db88cbfc961654fe22b3c56015b0e1"
+      },
+      {
+        "throughTick": 189900,
+        "hash": "b0796068ae0bf52897498d03524e3b9bf8c8033ff0c3cbecc8054fc2a567d796"
+      },
+      {
+        "throughTick": 190800,
+        "hash": "1d31b7eee35fe268ea04de624ebfd43aac857ccbd1589c0749503b329b012399"
+      },
+      {
+        "throughTick": 191700,
+        "hash": "0a599bd221c7b1e7e4d33961007b4add24ea8f16f52098dbdd0a75b887d942a5"
+      },
+      {
+        "throughTick": 192600,
+        "hash": "8200d69a9b1084eedb4926b58ee10a9b4a6c13ca2c853386297baa59a187265c"
+      },
+      {
+        "throughTick": 193500,
+        "hash": "a9bc744907986b3f94dc7b3bcd2d44bf467b71b626f5ee17f1f220f59ee9e984"
+      },
+      {
+        "throughTick": 194400,
+        "hash": "3648e030077bb1a6369b0ae33be4efe1de0ecb0bfd82b1a4d35fea6f52aa515f"
+      },
+      {
+        "throughTick": 195300,
+        "hash": "4df3190b31dae35a320068fc06a01e86c6762b0fe086c4709e00bb0a67fbc0c4"
+      },
+      {
+        "throughTick": 196200,
+        "hash": "95247e0ba6a32e669b031157a47a33896a348f013f4a48ed408675015da29e47"
+      },
+      {
+        "throughTick": 197100,
+        "hash": "3657338e51284d706a91f69391bb1368ac768df55bc3e94b26098507581f38d0"
+      },
+      {
+        "throughTick": 198000,
+        "hash": "7d623511af67d0c2e16c231c27522ed8b74a438d8b0eff24377460a55cfd9bd8"
+      },
+      {
+        "throughTick": 198900,
+        "hash": "cc8d4d0147874dcd6a9f9e991c7a0f1396583813a4252f4d5bed2908870a17f2"
+      },
+      {
+        "throughTick": 199800,
+        "hash": "a4041ea32b1d8dc0423d80b42350902a9632c7fd9db286f1295cc9c0b8ce241f"
+      },
+      {
+        "throughTick": 200700,
+        "hash": "d9fc842c1882bba9d8912a258e3dc303dd3502b4fb39ce9c2458a5bb76b86e38"
+      },
+      {
+        "throughTick": 201600,
+        "hash": "ff1e0267fe8a8e5e2fe3288f67c77b83f4c835714994bab439bab1eb6e5cd32e"
+      },
+      {
+        "throughTick": 202500,
+        "hash": "b32fafd2b4aa90948e73c716ebf9777478f821362dd15c4c606ccb6e617d6d22"
+      },
+      {
+        "throughTick": 203400,
+        "hash": "5170a6319c45859928468be56c0697e35fda9b8c056b14dbe1d9d1f82a5b6534"
+      },
+      {
+        "throughTick": 204300,
+        "hash": "36e83794e417c412cf7922f3fda1830f912f89e3d20b7a28e482a8e4adbe7db2"
+      },
+      {
+        "throughTick": 205200,
+        "hash": "2b1d7e9049e5dc0c80ab54df24e17636db4455ef566556085925dde1324d607a"
+      },
+      {
+        "throughTick": 206100,
+        "hash": "0d95987e91d909a9f4ef33c1ba62af9a17e791ea066dc72b4dfe7706bcbdaffe"
+      },
+      {
+        "throughTick": 207000,
+        "hash": "53437b5ce573d864b3ea4d9d8c1de2cebaa3b56961e45278c2b8905e7f8317e9"
+      },
+      {
+        "throughTick": 207900,
+        "hash": "b4adf2d8c25a4bbfca03c4e8ec54a7a8fb94398a68109bbbcc0727c50cf3d0eb"
+      },
+      {
+        "throughTick": 208800,
+        "hash": "50ee6548767610012fc02aabc7857fde62cf6d1ff6f9574585bd3e84426d1f1a"
+      },
+      {
+        "throughTick": 209700,
+        "hash": "bf930d407cba73358861d398fdeecfde75b241040b915f64c1daff411d6e4ac9"
+      },
+      {
+        "throughTick": 210600,
+        "hash": "186639673225c74ce25f7da4518a2f1c16ec965c479a14547beec35885c4d3f3"
+      },
+      {
+        "throughTick": 211500,
+        "hash": "3af0d34bb71f5d003c3dfdab449ccd28bee93d39628a57aef0fed19a47779099"
+      },
+      {
+        "throughTick": 212400,
+        "hash": "3decd6e19996af6ac3caa41df9eadaeb9454eff2cfa0df8bc93063f5ce466a1b"
+      },
+      {
+        "throughTick": 213300,
+        "hash": "e5268c3e10e09ed1d3ebadcadc7820e2472ac9a48c4712e15bfd189e3fc9641d"
+      },
+      {
+        "throughTick": 214200,
+        "hash": "308a5aae99cac99cb00ca6c3e4e669db8aea31c17b3a08895190a09c780852c5"
+      },
+      {
+        "throughTick": 215100,
+        "hash": "b58829bacef3411e20afa2f0a7f3a2989b7f960d0597d088461e7409dc708738"
+      },
+      {
+        "throughTick": 216000,
+        "hash": "13cb7deb4e94d63a2a899a5aa399a9594afc9d792693a23ceaf6b956c9477dde"
+      },
+      {
+        "throughTick": 216900,
+        "hash": "d8bf5cd2df51aba6f77c87be9799e93cdbb3ea6da166b57a4c15c5580a069388"
+      },
+      {
+        "throughTick": 217800,
+        "hash": "759f1babe1bd0942447ec045e2eb685e89b8424b81483c40f930fc782c0d53ee"
+      },
+      {
+        "throughTick": 218700,
+        "hash": "d7ff1a31d14f19800afc8466ef481debb5225f924713608e98d197d41ec04090"
+      },
+      {
+        "throughTick": 219600,
+        "hash": "1d2ca1135d25b87215c8829a202fc64bacb791d07b467536c6b8a1c4416d2f01"
+      },
+      {
+        "throughTick": 220500,
+        "hash": "ec3e016fc225c8f0afa7b20766cc879f10e7d0d50dc6c2687721fcc03e01c736"
+      },
+      {
+        "throughTick": 221400,
+        "hash": "32cbe80d5df2f752181f327d9da5f2f71414a2fc3fda206a8d144b424bc0ed08"
+      },
+      {
+        "throughTick": 222300,
+        "hash": "1af5f709cdf92873bc3b271b92344dc7a0fcfb4f48e63ac8ace7babbb221ca90"
+      },
+      {
+        "throughTick": 223200,
+        "hash": "1e4b07fc7bd473db34b58e3eb8b338ec4b8fbca2f9aa30954b6a78e460720f3a"
+      },
+      {
+        "throughTick": 224100,
+        "hash": "12e34acbd6af2cd3b057ac59f6980290ca509960eb691ed44fb1eff460254f5d"
+      },
+      {
+        "throughTick": 225000,
+        "hash": "189d0ce4ed092c195851ed9664259f18ca83c998a821789ee316536a7f98c070"
+      },
+      {
+        "throughTick": 225900,
+        "hash": "ad191a334e9d2b033e1f711e2c776cb81bd913b4d72db1d9c52956bfc95925a7"
+      },
+      {
+        "throughTick": 226800,
+        "hash": "96c8d018ca641af048c28566b3758e339de6271b09596b3f137803e100d70d88"
+      },
+      {
+        "throughTick": 227700,
+        "hash": "838a151347cacc3a91bcf977e8f5bbed5adbcfdd02cbec155574db1ade03d9e9"
+      },
+      {
+        "throughTick": 228600,
+        "hash": "8d62948c5982d0e5716886533684eecf631235d6bc29d22520eb1f08bedfc9f0"
+      },
+      {
+        "throughTick": 229500,
+        "hash": "18a00d1f50e041a71ea0c1edf2d9b0f40e6e42a148546c7d3e0cabe9dff69fa1"
+      },
+      {
+        "throughTick": 230400,
+        "hash": "1769b477f3ae2b76997e31c8b22889dd77e2b8b4e9e3f8ca6ffac72c3677f892"
+      },
+      {
+        "throughTick": 231300,
+        "hash": "0c6db3b8564d6af630d56970c143c696dcc1fb46134afae79e76cb524254bd3f"
+      },
+      {
+        "throughTick": 232200,
+        "hash": "91a4b943f04ccabdc7c1912e2c92ca521471ca21c07499cb637fa22e7ab589ea"
+      },
+      {
+        "throughTick": 233100,
+        "hash": "a18f446696eeb0fa50df4c6331f85be2c03b6d2150a7262928c1cada03abef19"
+      },
+      {
+        "throughTick": 233468,
+        "hash": "2145022641a72b8bc87206a88682140805086eab53689f5610549823f48494bd"
+      }
+    ],
+    "finalSnapshotHash": "183ffee288500cf17be56bdffccb90853d6c54641c6957d50316191fb96d883c",
+    "finalSnapshot": {
+      "schemaVersion": 3,
+      "regionId": "dead-end",
+      "position": {
+        "x": 0,
+        "z": 0
+      },
+      "form": "upright",
+      "collectedIds": [
+        "archive:seal",
+        "archive:stamp",
+        "beyond:permit",
+        "beyond:seal",
+        "beyond:stamp",
+        "canopy:seal",
+        "canopy:stamp",
+        "coast:seal",
+        "coast:stamp",
+        "de-nile:permit",
+        "de-nile:seal",
+        "de-nile:stamp",
+        "dead-end:seal",
+        "dead-end:stamp",
+        "heights:permit",
+        "heights:seal",
+        "heights:stamp",
+        "industry:permit",
+        "industry:seal",
+        "industry:stamp",
+        "kitchen:permit",
+        "kitchen:seal",
+        "kitchen:stamp",
+        "mourning-wood:seal",
+        "mourning-wood:stamp",
+        "necropolis:seal",
+        "necropolis:stamp",
+        "scareground:permit",
+        "scareground:seal",
+        "scareground:stamp"
+      ],
+      "visitedRegions": [
+        "archive",
+        "beyond",
+        "canopy",
+        "coast",
+        "de-nile",
+        "dead-end",
+        "heights",
+        "industry",
+        "kitchen",
+        "mourning-wood",
+        "necropolis",
+        "scareground"
+      ],
+      "flags": [
+        "route:archive-nile",
+        "route:beyond-canopy",
+        "route:canopy-beyond",
+        "route:city-forest",
+        "route:coast-midway",
+        "route:forest-city",
+        "route:industry-forest",
+        "route:midway-coast",
+        "route:nile-archive",
+        "route:pantry-town",
+        "route:ridge-lift",
+        "route:town-pantry",
+        "task:archive:service:stage:1",
+        "task:archive:service:stage:2",
+        "task:archive:service:stage:3",
+        "task:beyond:service:stage:1",
+        "task:beyond:service:stage:2",
+        "task:beyond:service:stage:3",
+        "task:canopy:service:stage:1",
+        "task:canopy:service:stage:2",
+        "task:canopy:service:stage:3",
+        "task:coast:service:stage:1",
+        "task:coast:service:stage:2",
+        "task:coast:service:stage:3",
+        "task:de-nile:service:stage:1",
+        "task:de-nile:service:stage:2",
+        "task:de-nile:service:stage:3",
+        "task:dead-end:service:stage:1",
+        "task:dead-end:service:stage:2",
+        "task:dead-end:service:stage:3",
+        "task:heights:service:stage:1",
+        "task:heights:service:stage:2",
+        "task:heights:service:stage:3",
+        "task:industry:service:stage:1",
+        "task:industry:service:stage:2",
+        "task:industry:service:stage:3",
+        "task:kitchen:service:stage:1",
+        "task:kitchen:service:stage:2",
+        "task:kitchen:service:stage:3",
+        "task:mourning-wood:service:stage:1",
+        "task:mourning-wood:service:stage:2",
+        "task:mourning-wood:service:stage:3",
+        "task:necropolis:service:stage:1",
+        "task:necropolis:service:stage:2",
+        "task:necropolis:service:stage:3",
+        "task:scareground:service:stage:1",
+        "task:scareground:service:stage:2",
+        "task:scareground:service:stage:3"
+      ],
+      "elapsedTicks": 233468
+    },
+    "startupMs": 2176.8839,
+    "workloadWallMs": 37888.7729,
+    "shutdownMs": 11.68630000000121,
+    "stepLatency": {
+      "count": 233468,
+      "p50Ms": 0.004700000001321314,
+      "p95Ms": 0.008200000000215368,
+      "p99Ms": 0.028500000000349246,
+      "maxMs": 131.9351000000006,
+      "totalMs": 3373.0838999997104
+    },
+    "buildStepLatency": {
+      "count": 0,
+      "p50Ms": 0,
+      "p95Ms": 0,
+      "p99Ms": 0,
+      "maxMs": 0,
+      "totalMs": 0
+    },
+    "sceneBuildLatency": {
+      "count": 508,
+      "p50Ms": 0.4867999999996755,
+      "p95Ms": 4.381600000000162,
+      "p99Ms": 71.02909999999974,
+      "maxMs": 111.19889999999987,
+      "totalMs": 1534.1370000000024
+    },
+    "sceneDisposalLatency": {
+      "count": 508,
+      "p50Ms": 0.01660000000265427,
+      "p95Ms": 0.037599999996018596,
+      "p99Ms": 0.06130000000121072,
+      "maxMs": 0.3712999999988824,
+      "totalMs": 10.567100000014761
+    },
+    "stats": {
+      "builds": 508,
+      "disposals": 0,
+      "peakResidents": 508,
+      "peakBytes": 2938272,
+      "bytes": 2938272,
+      "maxBuildsPerTick": 0,
+      "transitions": 114,
+      "cancellations": 0,
+      "droppedEvents": 0,
+      "blockedMoves": 0,
+      "peakQueue": 0,
+      "droppedJobs": 0,
+      "maxWaitTicks": 0,
+      "totalWaitTicks": 0,
+      "failedBuilds": 0,
+      "timeouts": 0,
+      "reconciliations": 2448,
+      "taskStages": 36
+    },
+    "startupResources": {
+      "chunks": 508,
+      "activeChunks": 25,
+      "geometries": 2498,
+      "materials": 2072,
+      "meshes": 13186,
+      "geometryBytes": 5915968,
+      "createdGeometries": 2498,
+      "disposedGeometries": 0,
+      "createdMaterials": 2072,
+      "disposedMaterials": 0,
+      "createdMeshes": 13186,
+      "disposedMeshes": 0
+    },
+    "peakResources": {
+      "chunks": 508,
+      "geometries": 2498,
+      "materials": 2072,
+      "meshes": 13186,
+      "geometryBytes": 5915968,
+      "activeChunks": 81
+    },
+    "finalResources": {
+      "chunks": 508,
+      "activeChunks": 25,
+      "geometries": 2498,
+      "materials": 2072,
+      "meshes": 13186,
+      "geometryBytes": 5915968,
+      "createdGeometries": 2498,
+      "disposedGeometries": 0,
+      "createdMaterials": 2072,
+      "disposedMaterials": 0,
+      "createdMeshes": 13186,
+      "disposedMeshes": 0
+    },
+    "released": {
+      "chunks": 0,
+      "activeChunks": 0,
+      "geometries": 0,
+      "materials": 0,
+      "meshes": 0,
+      "geometryBytes": 0,
+      "createdGeometries": 2498,
+      "disposedGeometries": 2498,
+      "createdMaterials": 2072,
+      "disposedMaterials": 2072,
+      "createdMeshes": 13186,
+      "disposedMeshes": 13186
+    },
+    "processMemory": {
+      "gcAvailable": true,
+      "beforeStartup": {
+        "rss": 96083968,
+        "heapTotal": 23949312,
+        "heapUsed": 13944488,
+        "external": 22087785,
+        "arrayBuffers": 4830455
+      },
+      "afterStartup": {
+        "rss": 206090240,
+        "heapTotal": 188313600,
+        "heapUsed": 51310888,
+        "external": 28003757,
+        "arrayBuffers": 10746423
+      },
+      "beforeShutdown": {
+        "rss": 281710592,
+        "heapTotal": 187789312,
+        "heapUsed": 51875608,
+        "external": 28040206,
+        "arrayBuffers": 10746423
+      },
+      "afterShutdown": {
+        "rss": 281915392,
+        "heapTotal": 169701376,
+        "heapUsed": 15418656,
+        "external": 28033660,
+        "arrayBuffers": 10492383
+      },
+      "windows": [
+        {
+          "tick": 9000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 49,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 262168576,
+            "heapTotal": 187265024,
+            "heapUsed": 51612072,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.0059000000001105946,
+            "p95Ms": 0.014700000000630098,
+            "p99Ms": 0.040899999999965075,
+            "maxMs": 50.20119999999952,
+            "totalMs": 220.03239999999641
+          }
+        },
+        {
+          "tick": 18000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 49,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 264220672,
+            "heapTotal": 187789312,
+            "heapUsed": 51758048,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.0039999999999054126,
+            "p95Ms": 0.006900000000314321,
+            "p99Ms": 0.027700000000550062,
+            "maxMs": 23.67619999999988,
+            "totalMs": 77.99889999999141
+          }
+        },
+        {
+          "tick": 27000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 49,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 275824640,
+            "heapTotal": 187527168,
+            "heapUsed": 51768776,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004700000000411819,
+            "p95Ms": 0.0078000000003157766,
+            "p99Ms": 0.028000000000247383,
+            "maxMs": 42.03940000000057,
+            "totalMs": 100.94859999997334
+          }
+        },
+        {
+          "tick": 36000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 49,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 276766720,
+            "heapTotal": 187789312,
+            "heapUsed": 51779032,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004300000000512227,
+            "p95Ms": 0.007700000000113505,
+            "p99Ms": 0.030600000000049477,
+            "maxMs": 24.1261999999997,
+            "totalMs": 92.33999999997741
+          }
+        },
+        {
+          "tick": 45000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 81,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 278253568,
+            "heapTotal": 188051456,
+            "heapUsed": 51781624,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004399999999805004,
+            "p95Ms": 0.008299999999508145,
+            "p99Ms": 0.029199999999946158,
+            "maxMs": 19.277099999999336,
+            "totalMs": 75.17149999988033
+          }
+        },
+        {
+          "tick": 54000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 49,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 279973888,
+            "heapTotal": 187789312,
+            "heapUsed": 51721232,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004999999999199645,
+            "p95Ms": 0.008700000000317232,
+            "p99Ms": 0.030600000000049477,
+            "maxMs": 40.74409999999989,
+            "totalMs": 138.0271000000903
+          }
+        },
+        {
+          "tick": 63000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 49,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 280170496,
+            "heapTotal": 188051456,
+            "heapUsed": 51786952,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004800000000614091,
+            "p95Ms": 0.008200000000215368,
+            "p99Ms": 0.02959999999984575,
+            "maxMs": 78.28330000000096,
+            "totalMs": 142.2570999999407
+          }
+        },
+        {
+          "tick": 72000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 49,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 280244224,
+            "heapTotal": 187789312,
+            "heapUsed": 51788344,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004899999999906868,
+            "p95Ms": 0.008399999998800922,
+            "p99Ms": 0.029699999999138527,
+            "maxMs": 131.9351000000006,
+            "totalMs": 443.0550000000094
+          }
+        },
+        {
+          "tick": 81000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 81,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 280309760,
+            "heapTotal": 188051456,
+            "heapUsed": 51790392,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004600000000209548,
+            "p95Ms": 0.007199999998192652,
+            "p99Ms": 0.02659999999923457,
+            "maxMs": 87.6861000000008,
+            "totalMs": 142.28169999998136
+          }
+        },
+        {
+          "tick": 90000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 49,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 280375296,
+            "heapTotal": 187789312,
+            "heapUsed": 51819664,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004700000001321314,
+            "p95Ms": 0.007400000002235174,
+            "p99Ms": 0.027000000001862645,
+            "maxMs": 71.08899999999994,
+            "totalMs": 197.32550000003903
+          }
+        },
+        {
+          "tick": 99000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 49,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 280543232,
+            "heapTotal": 188313600,
+            "heapUsed": 51821040,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004600000000209548,
+            "p95Ms": 0.007399999998597195,
+            "p99Ms": 0.02740000000267173,
+            "maxMs": 43.824500000002445,
+            "totalMs": 99.32559999981095
+          }
+        },
+        {
+          "tick": 108000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 49,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 280690688,
+            "heapTotal": 188051456,
+            "heapUsed": 51822896,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004899999999906868,
+            "p95Ms": 0.008600000001024455,
+            "p99Ms": 0.030399999999644933,
+            "maxMs": 2.7173000000002503,
+            "totalMs": 67.40009999982067
+          }
+        },
+        {
+          "tick": 117000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 81,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 280756224,
+            "heapTotal": 188051456,
+            "heapUsed": 51824648,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004499999999097781,
+            "p95Ms": 0.006900000000314321,
+            "p99Ms": 0.022199999999429565,
+            "maxMs": 61.070299999999406,
+            "totalMs": 175.87819999994827
+          }
+        },
+        {
+          "tick": 126000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 49,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 280817664,
+            "heapTotal": 188051456,
+            "heapUsed": 51826352,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004600000000209548,
+            "p95Ms": 0.0075000000033469405,
+            "p99Ms": 0.02660000000105356,
+            "maxMs": 38.46480000000156,
+            "totalMs": 94.94629999999961
+          }
+        },
+        {
+          "tick": 135000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 25,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 281030656,
+            "heapTotal": 187789312,
+            "heapUsed": 51828488,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004600000000209548,
+            "p95Ms": 0.00789999999688007,
+            "p99Ms": 0.028200000000651926,
+            "maxMs": 44.74600000000282,
+            "totalMs": 195.67109999999957
+          }
+        },
+        {
+          "tick": 144000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 49,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 281096192,
+            "heapTotal": 188051456,
+            "heapUsed": 51830440,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004799999998795101,
+            "p95Ms": 0.008300000001327135,
+            "p99Ms": 0.031199999997625127,
+            "maxMs": 52.03889999999956,
+            "totalMs": 189.33309999978883
+          }
+        },
+        {
+          "tick": 153000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 25,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 281227264,
+            "heapTotal": 187789312,
+            "heapUsed": 51831432,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004700000001321314,
+            "p95Ms": 0.008000000001629815,
+            "p99Ms": 0.02779999999984284,
+            "maxMs": 77.52070000000094,
+            "totalMs": 197.4506999999976
+          }
+        },
+        {
+          "tick": 162000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 49,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 281292800,
+            "heapTotal": 188051456,
+            "heapUsed": 51834536,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004600000000209548,
+            "p95Ms": 0.007800000003044261,
+            "p99Ms": 0.026399999998830026,
+            "maxMs": 84.60610000000088,
+            "totalMs": 206.61959999987084
+          }
+        },
+        {
+          "tick": 171000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 25,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 279805952,
+            "heapTotal": 188051456,
+            "heapUsed": 51835896,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004999999997380655,
+            "p95Ms": 0.009000000001833541,
+            "p99Ms": 0.03359999999884167,
+            "maxMs": 45.37449999999808,
+            "totalMs": 108.87440000013521
+          }
+        },
+        {
+          "tick": 180000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 49,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 280186880,
+            "heapTotal": 187789312,
+            "heapUsed": 51838696,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.005000000004656613,
+            "p95Ms": 0.008099999999103602,
+            "p99Ms": 0.028900000001158332,
+            "maxMs": 1.5472999999983585,
+            "totalMs": 58.75829999980124
+          }
+        },
+        {
+          "tick": 189000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 25,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 280371200,
+            "heapTotal": 188313600,
+            "heapUsed": 51840168,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004699999997683335,
+            "p95Ms": 0.007400000002235174,
+            "p99Ms": 0.026799999999639113,
+            "maxMs": 4.453300000001036,
+            "totalMs": 61.062900000513764
+          }
+        },
+        {
+          "tick": 198000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 25,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 281288704,
+            "heapTotal": 188051456,
+            "heapUsed": 51838992,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.0044999999954598024,
+            "p95Ms": 0.006900000000314321,
+            "p99Ms": 0.024800000006507616,
+            "maxMs": 0.9928999999974621,
+            "totalMs": 54.59520000003977
+          }
+        },
+        {
+          "tick": 207000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 49,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 281354240,
+            "heapTotal": 188313600,
+            "heapUsed": 51842848,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.00480000000243308,
+            "p95Ms": 0.007599999997182749,
+            "p99Ms": 0.026700000002165325,
+            "maxMs": 0.7638000000006286,
+            "totalMs": 53.434099999933096
+          }
+        },
+        {
+          "tick": 216000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 49,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 281432064,
+            "heapTotal": 188051456,
+            "heapUsed": 51857552,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.00480000000243308,
+            "p95Ms": 0.007799999999406282,
+            "p99Ms": 0.027399999999033753,
+            "maxMs": 2.0524999999979627,
+            "totalMs": 62.216200000249955
+          }
+        },
+        {
+          "tick": 225000,
+          "resources": {
+            "chunks": 508,
+            "activeChunks": 25,
+            "geometries": 2498,
+            "materials": 2072,
+            "meshes": 13186,
+            "geometryBytes": 5915968,
+            "createdGeometries": 2498,
+            "disposedGeometries": 0,
+            "createdMaterials": 2072,
+            "disposedMaterials": 0,
+            "createdMeshes": 13186,
+            "disposedMeshes": 0
+          },
+          "memory": {
+            "rss": 281620480,
+            "heapTotal": 188313600,
+            "heapUsed": 51858592,
+            "external": 28003757,
+            "arrayBuffers": 10746423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004799999995157123,
+            "p95Ms": 0.008300000001327135,
+            "p99Ms": 0.0268999999971129,
+            "maxMs": 1.9271000000007916,
+            "totalMs": 63.212399999836634
+          }
+        }
+      ],
+      "afterScopeExit": {
+        "rss": 274812928,
+        "heapTotal": 151875584,
+        "heapUsed": 15124440,
+        "external": 22117692,
+        "arrayBuffers": 30455
+      }
+    }
+  },
+  "streamed": {
+    "policy": "streamed",
+    "cycles": 6,
+    "frames": 233468,
+    "simulatedMinutes": 64.85222222222222,
+    "regions": 12,
+    "pickups": 30,
+    "tasks": 12,
+    "inputSequenceHash": "8f2c8294dbbfde5714e837c3f2ff3f5727ea07806c18638e9a2ce327369a0c12",
+    "stateSequenceHash": "eb5e15df5a372f7fb325f5572214f34c06b85f187b19884e3647ba09046b3f99",
+    "stateWindows": [
+      {
+        "throughTick": 900,
+        "hash": "c5edb5a9ddcc0feea6de87b6de43125ecd0baacc77a5485a21fddc05f7f2c450"
+      },
+      {
+        "throughTick": 1800,
+        "hash": "ff00d08018d7172309caececab85a80797b5c7857fc9ef98c0f88b9e013270e1"
+      },
+      {
+        "throughTick": 2700,
+        "hash": "dd7bf51c927156ff571622480635e34d8983359e5eceab57e172c283e04d48b6"
+      },
+      {
+        "throughTick": 3600,
+        "hash": "66a0956e5008a49c5e2a05a8f7d185b05086ea248ff2a01a9757db57b8820497"
+      },
+      {
+        "throughTick": 4500,
+        "hash": "0b117646a565d4520563c9ffe8c1f4e103932d1529da599bd8128b5a42c1d522"
+      },
+      {
+        "throughTick": 5400,
+        "hash": "3fa0d441982fc015126f90bdbf7bf4e2d58e49fb5dde248a5b34b5b5fa9cb0da"
+      },
+      {
+        "throughTick": 6300,
+        "hash": "3417b868f8e2b1e1e9cef58aa6fe53ae96de7f13509daf933a4d94a933628995"
+      },
+      {
+        "throughTick": 7200,
+        "hash": "a0aadc02206d9d66f201182f8eff8ba62c3c3fd1fc47ee6842284441b620d761"
+      },
+      {
+        "throughTick": 8100,
+        "hash": "a8818e9b16d1cd47f01810b2b820955617413ccaf53b4eeee63e55fc6d1703b0"
+      },
+      {
+        "throughTick": 9000,
+        "hash": "3da7c549b87dbc3208cd738b21193fdc7452ccd712065ccbcf7dc30b01ca67c2"
+      },
+      {
+        "throughTick": 9900,
+        "hash": "55399974376b428c96e75c27004f1f70bd3309b627ddcf63461618fe8a844e39"
+      },
+      {
+        "throughTick": 10800,
+        "hash": "c236dd892c8ddce652c0320d86bcddba7201b8e70a736de013a47071e6f19749"
+      },
+      {
+        "throughTick": 11700,
+        "hash": "53aa3c5e7f3a9d97f8e78d6f7850eeae48a2fcf8136636fd939db0b002355165"
+      },
+      {
+        "throughTick": 12600,
+        "hash": "6f03451db9793456d826732514b48ebc60f1298171844a38001689e4890b5f52"
+      },
+      {
+        "throughTick": 13500,
+        "hash": "2a6c07aa75f5c50e35e8b844092677177a8f3b9d2a24daec4fdf2401356056d1"
+      },
+      {
+        "throughTick": 14400,
+        "hash": "3078e7457574e2b4d6e537453a1cee5fc73edba9f4d4b79b8b5c017742640f73"
+      },
+      {
+        "throughTick": 15300,
+        "hash": "fdfedbd51c0881dfce33e2893f6fac82991760805de23d1fb3eb6f4fe80b3420"
+      },
+      {
+        "throughTick": 16200,
+        "hash": "0a21a97c351416b9e9196b388ae21645b45379cb20029326716c41f1ad504dc2"
+      },
+      {
+        "throughTick": 17100,
+        "hash": "8ea1dd81548c84e496cb9698f7cf970c4ba5663ffca9856a54ca235747fe6bdb"
+      },
+      {
+        "throughTick": 18000,
+        "hash": "8de1a38c06fceaf0944d49b582bc101af1516a0cd6d09c1dd49a622435620194"
+      },
+      {
+        "throughTick": 18900,
+        "hash": "f1a0e6f7563ff76131d66399a45afbdc2c3f2c1dcad028d9efca665ba828705e"
+      },
+      {
+        "throughTick": 19800,
+        "hash": "7a04f1b240ac34722c0078ecc7b1b561be57a42389493007e700d72345e2edd2"
+      },
+      {
+        "throughTick": 20700,
+        "hash": "015ed87887cb63fffa7c4b554daf6f2cddc0e3851490fa568104536325df43bf"
+      },
+      {
+        "throughTick": 21600,
+        "hash": "3230dde5b7f6ea59c68123f449193071b5b339157a479f39fff052bd44eec3c8"
+      },
+      {
+        "throughTick": 22500,
+        "hash": "8594e1438bc45ecd4733e4a5ea875933e551d177747b9abfc6f464dfaf7816af"
+      },
+      {
+        "throughTick": 23400,
+        "hash": "3eee4726fce33eb89c1a485dcc603dbd558854d2dc25916060b08aa9b8031494"
+      },
+      {
+        "throughTick": 24300,
+        "hash": "76d11e3b639e209b84c366f8b7f66cdd799276304372b479ac3ba61440f0e5d0"
+      },
+      {
+        "throughTick": 25200,
+        "hash": "9d839ace6071deee30967ecd6df95506a147048c74b2fa1b3160a429bd8b0d04"
+      },
+      {
+        "throughTick": 26100,
+        "hash": "1f2f14f1b513c787a4b4302f08fc14565dc6e4ae32afe0cb855b6385e44fb708"
+      },
+      {
+        "throughTick": 27000,
+        "hash": "7ab03182f81a7cdf1c2789837946ecaa83c369e4e46f4397102c0f00e451eea8"
+      },
+      {
+        "throughTick": 27900,
+        "hash": "7c7f14eda19ac0f527360ce012ab6cedd0aa78e9c4fb729a9b7d85ec966b8d67"
+      },
+      {
+        "throughTick": 28800,
+        "hash": "336782852f205a27054e89b293009245f1e1e7fca5b5e0c6b90b5f3ec35552b9"
+      },
+      {
+        "throughTick": 29700,
+        "hash": "6c43873d9cd7bcd4c5df6ee627dbe8b27f4c62f45347ecebbabccab36a4746df"
+      },
+      {
+        "throughTick": 30600,
+        "hash": "eb50125222ed5ddefcee5a64b097cc70b0b898c1731444f7083e458d39eb40e3"
+      },
+      {
+        "throughTick": 31500,
+        "hash": "aed8d42aadfbf17398dae077041007bddf1c1006b66f3fe1d99f616f0e7250f7"
+      },
+      {
+        "throughTick": 32400,
+        "hash": "5a4508e8b7b062006a30ebd00a54144b4b2b05eed035ee6f14010794df020579"
+      },
+      {
+        "throughTick": 33300,
+        "hash": "2eb0549546a7af6526080ba27104c110683303931c75915f741b4398876ecfcd"
+      },
+      {
+        "throughTick": 34200,
+        "hash": "f14e51b1e1d042edc55946af47719b7ac5f5b037ba6319b47fd9a3b970ac678f"
+      },
+      {
+        "throughTick": 35100,
+        "hash": "382a20194d04c7cf550f5ef33b1c8c6343d6e4b3352e9d4cfe8c3b67d21d0aee"
+      },
+      {
+        "throughTick": 36000,
+        "hash": "4c1b33c6c3a329eaa33fcbbffd322f866003bbc6c741b30c5de2ca24ebc3153d"
+      },
+      {
+        "throughTick": 36900,
+        "hash": "ece4d94514ca790c4b360681c03cc11446e6e8e6ac8ae62011f1f4d6c2e4fd0b"
+      },
+      {
+        "throughTick": 37800,
+        "hash": "f30e28d7d5b6dcebc6702fb823935615b40ac3f9ef86547fa2b0a1b1eeccd74e"
+      },
+      {
+        "throughTick": 38700,
+        "hash": "d6c13456fd43c4d17614c06f57064130e68c7537216e40db53083de126da8894"
+      },
+      {
+        "throughTick": 39600,
+        "hash": "96e60f0b650e5052232d887cf16cff499857185f906ef83d56e3fd975c892a50"
+      },
+      {
+        "throughTick": 40500,
+        "hash": "905e993b4b8401b52c278e019e684a6b094f778357e06bcd45437419c8fd21c4"
+      },
+      {
+        "throughTick": 41400,
+        "hash": "121f7e88fb4f9159962515e1e3e400252dbe91a745391aaf96e272080a1b8b38"
+      },
+      {
+        "throughTick": 42300,
+        "hash": "1d857f2a84c5a3a1a16d276194ee955979aa109c95af415ad0bfa553014fed14"
+      },
+      {
+        "throughTick": 43200,
+        "hash": "9f8690252d956ae543f50175797deaed794e4ecd158aaf260c00509dbf8f7dba"
+      },
+      {
+        "throughTick": 44100,
+        "hash": "4d2aab96a2f2ed68885caf7b12f87d344b52652bbca67e270f8b290d97325bb7"
+      },
+      {
+        "throughTick": 45000,
+        "hash": "5438bf13457ed729670861b8f8b55fd48d197d608c471b247b8568cafdb0b2da"
+      },
+      {
+        "throughTick": 45900,
+        "hash": "c875f8bf187e51a85223974ad725d341e297014a40476de2a41273cf1c4bff16"
+      },
+      {
+        "throughTick": 46800,
+        "hash": "c697fe1a60fc195ae73fd8f66322fb1073a84a20b321c5b36668b9ea247be465"
+      },
+      {
+        "throughTick": 47700,
+        "hash": "72733b921aacca01c3b4372082a31c73694fb4812b5b06e2addb6692e00d2fb3"
+      },
+      {
+        "throughTick": 48600,
+        "hash": "e051a5ab95b4978ba1f6a496a0ce565f0fbff6b4a0721f452b4f8b5c931dcdf5"
+      },
+      {
+        "throughTick": 49500,
+        "hash": "cb26407bbbf4f52060f2070d8c18c6da4c6043b072672025363eb4fc2cd7ab2e"
+      },
+      {
+        "throughTick": 50400,
+        "hash": "06c719a92878511a0f194d5aa549b33aeb38009d5d4f39e15c2d712a56b47540"
+      },
+      {
+        "throughTick": 51300,
+        "hash": "1dd2f72eb820459276a341ad4f1d5d962b0de169e644e915f2b236f9682ae000"
+      },
+      {
+        "throughTick": 52200,
+        "hash": "a7f484a44f299afc91c1729c261b98329f24073713f6fdf99858eb8e4cb261fc"
+      },
+      {
+        "throughTick": 53100,
+        "hash": "d923576eae378baa17db49040ec2f233ead8ead1592861e6c13fe314ac6c4a13"
+      },
+      {
+        "throughTick": 54000,
+        "hash": "0afc625a0b9c1def3ea759e02de44a04e604de86352b932e5a4b46bed5fb9737"
+      },
+      {
+        "throughTick": 54900,
+        "hash": "237cac33dcc5e2ef5fa26a6b7576dd4c502bee241a607b7814112bfc5b8bb43f"
+      },
+      {
+        "throughTick": 55800,
+        "hash": "1ed8454573d7c60cbf5f306b1c112cb52d5577b7f6108d1658580db331ad89d4"
+      },
+      {
+        "throughTick": 56700,
+        "hash": "ec94fb243932257712332ba5f27a2434b8b7e90a589c63e57ab482fe6706bd52"
+      },
+      {
+        "throughTick": 57600,
+        "hash": "745c304c53ae2be600033921205119b3938ce0fee5c9438108d581b7d8cb2902"
+      },
+      {
+        "throughTick": 58500,
+        "hash": "7f54a0fc81b3f7a4b10d10aebb2527d9c8e04f9ca850d0cdd77e04b925642b6b"
+      },
+      {
+        "throughTick": 59400,
+        "hash": "fbe4c2c788d2bd19fe2b6bdd2c44b49abf4489d98b56c39644365e84486ae8ca"
+      },
+      {
+        "throughTick": 60300,
+        "hash": "ccf012d58fecbd0f461fd73d7ef4a394af381a9be0a30faf41ec464125f858ca"
+      },
+      {
+        "throughTick": 61200,
+        "hash": "2014cb7006bcb94eddc61ed14f829b55173bb2ee2d4e19b0bf85bf82f73a1a63"
+      },
+      {
+        "throughTick": 62100,
+        "hash": "06b545cac6b788ce25a884a3af9e955f85bd4c3617a1e9e2ca798f8b3fb00788"
+      },
+      {
+        "throughTick": 63000,
+        "hash": "ae3587272255eb147ef7edafa539625546a75c9663776b075445efd19e6131d3"
+      },
+      {
+        "throughTick": 63900,
+        "hash": "4cbcdb2838b4b400658abde030472deb868cb4540159a1ed5dac6936591642e2"
+      },
+      {
+        "throughTick": 64800,
+        "hash": "620795109830d5cf26d2fe2576acd9049ad6ff0b9a9bd2acf74aae3915f27303"
+      },
+      {
+        "throughTick": 65700,
+        "hash": "46f2b21081c596cab7729eddf50e7715aef05365da938489a9392ac1638c143f"
+      },
+      {
+        "throughTick": 66600,
+        "hash": "dd1148a69d27ef063c875107075c552e61e53a3499777fa9127f4953075ee3a0"
+      },
+      {
+        "throughTick": 67500,
+        "hash": "f4a36a2d0d802404ad7586ea0784b9758d7e6bd81de6df6730f58c47511a7641"
+      },
+      {
+        "throughTick": 68400,
+        "hash": "ac36fb6c1be99ea8e35e70f0f15509415392ac21a90e9d65284320c62ab3dcb8"
+      },
+      {
+        "throughTick": 69300,
+        "hash": "0ac0dd5e90e808b94a0b134693f0292c59e356082015c11f9c4e6584db7a7364"
+      },
+      {
+        "throughTick": 70200,
+        "hash": "d16b327ed4010471cec764151a98a0f7ded62c11c42b79c041355ef562b43113"
+      },
+      {
+        "throughTick": 71100,
+        "hash": "eedb8931196ed4644cff96797506251e94fa691c2432efed9f33d6ee876bbe5c"
+      },
+      {
+        "throughTick": 72000,
+        "hash": "a14f36a2c7b541b69062b6311cf2a4de169b00cce49a4bcbbe6ffd62a0aae49a"
+      },
+      {
+        "throughTick": 72900,
+        "hash": "6bca84e28786b6a38da835148d85b22d28eab130d9a02843d152d4e50849b519"
+      },
+      {
+        "throughTick": 73800,
+        "hash": "d368aa88788d248f417cad4089c8e4bb8e1d4b75478eedfd0476e35c6b74c9c8"
+      },
+      {
+        "throughTick": 74700,
+        "hash": "0594f5307a5d76af270b7710946fe207c3de5d6b780f4ad100cd4c519496ab44"
+      },
+      {
+        "throughTick": 75600,
+        "hash": "ecf10b2221ea650138bc8bd6f76ce7f1974f0b3bac39ae6d97f0017cfe33dbe2"
+      },
+      {
+        "throughTick": 76500,
+        "hash": "fce73db7d759d1de03c85c9ddc2a11ecd6d79b6beb41cf520210b5dced3e1213"
+      },
+      {
+        "throughTick": 77400,
+        "hash": "d560f8366ba0fec15aa52423876d027a852a9b8ede057e2c62ce547ed9df1f08"
+      },
+      {
+        "throughTick": 78300,
+        "hash": "8bd44059c3b638c79600515aaa6c6e01a09a07a1a86f204ac6f042386f1f4e16"
+      },
+      {
+        "throughTick": 79200,
+        "hash": "7c158900e33c3a929939de2782268857557eba11d9f938beaa89954942d47ac5"
+      },
+      {
+        "throughTick": 80100,
+        "hash": "e50e28ae4049f7cd0e1d3d610843618720a176137d2c071897264ea7cb050a77"
+      },
+      {
+        "throughTick": 81000,
+        "hash": "73afbe7e7238792dbc2fd2591b09fd48b297925507fb0acb96aa8b5a511e8bb3"
+      },
+      {
+        "throughTick": 81900,
+        "hash": "74b6648df3c0427c4419bf28edba0680f87aa7c0c342f930114e98e1f7018fa5"
+      },
+      {
+        "throughTick": 82800,
+        "hash": "88e2daa753ada0cf39fffba9c46aff53fc4477943f2beff6c487ccb6f5aa4410"
+      },
+      {
+        "throughTick": 83700,
+        "hash": "35b349b1324b0eac328a5fc877e239802bb989f99246c5f4dab614042f7c54db"
+      },
+      {
+        "throughTick": 84600,
+        "hash": "12079d85f46ed1624006485ec4f24571f1b612cb8536ca6d7405349b8eee840c"
+      },
+      {
+        "throughTick": 85500,
+        "hash": "d53709006a9b7fd0f1112d32892e37bc16ca57af02606242a9907ba0dfa1a59d"
+      },
+      {
+        "throughTick": 86400,
+        "hash": "0ecd9c3bfec79e2717ab372dc5d357abec9196dcb117da664aac0a25a7a5f503"
+      },
+      {
+        "throughTick": 87300,
+        "hash": "280e8141fe173a1af530e769a06f70279d9bb1e9846ac865492fb1d652519fc3"
+      },
+      {
+        "throughTick": 88200,
+        "hash": "22d685c6c7c97cc0b08447c2ec68b808326f6dea6f71796eed671d4754a76a79"
+      },
+      {
+        "throughTick": 89100,
+        "hash": "9473fce2254b292240f758e356e72ac73d05fab3bbe5120f17108c52ae7f09a5"
+      },
+      {
+        "throughTick": 90000,
+        "hash": "d3d1c5ccb7b968d5275e80187f24cb241abf17d05fdaa04955c90d5a19540d7b"
+      },
+      {
+        "throughTick": 90900,
+        "hash": "ad4ec3cc846d9b9bc8ff2bddd9d26a2849153291a53d13f10e9633846afe9d04"
+      },
+      {
+        "throughTick": 91800,
+        "hash": "77a010a778d2bdbdc19c0f002e12936e3ad6587a165258836111c1ed5fcde71e"
+      },
+      {
+        "throughTick": 92700,
+        "hash": "dff0c24937d8163f5d6c60e23982e72bfa6e9916cfe20c096e60b5cf4c64afd9"
+      },
+      {
+        "throughTick": 93600,
+        "hash": "92e12404921109ecdb27d551ae8e1b636a08d090f8058441b6b8dd0f8806c158"
+      },
+      {
+        "throughTick": 94500,
+        "hash": "62030e9f20552792fc7f8a0d6a13511a214649398c78d7fd7abe96af2c6f1971"
+      },
+      {
+        "throughTick": 95400,
+        "hash": "a2d55016109233ae3cee02f26528e8b6947de66b8ccba8529498084314dabc09"
+      },
+      {
+        "throughTick": 96300,
+        "hash": "2c4568ba3abfa39c31f28a94fb4d5192633421641f770bb97805703b6c040dd4"
+      },
+      {
+        "throughTick": 97200,
+        "hash": "914a1a06080f60b6259901e9948b765004b7f4944334b5e803f1f6563cca4eec"
+      },
+      {
+        "throughTick": 98100,
+        "hash": "6718d81f93b587d1acc83c2f7b0fde13b36461e1580613d70ecd139114ef75e9"
+      },
+      {
+        "throughTick": 99000,
+        "hash": "7ce54a96d9f94adbf10cb347628db072ecdda94445d09395657fc3d8c4536ae9"
+      },
+      {
+        "throughTick": 99900,
+        "hash": "9a29dec26033e46ac0187c70ddff5cbf99b784dc4ef55a0f059787fac33c8cc0"
+      },
+      {
+        "throughTick": 100800,
+        "hash": "587ebdb73efeb66a1e3051e45259e894aec2dd480303745f51ed5f714af561c3"
+      },
+      {
+        "throughTick": 101700,
+        "hash": "953a22fd01457283a004652a1c30ed9bafd78f8a9c8ed4afccb438805829371d"
+      },
+      {
+        "throughTick": 102600,
+        "hash": "8763d9b7c504436ece52629aee40087117e13ac7db8faecc101d5c4094d38092"
+      },
+      {
+        "throughTick": 103500,
+        "hash": "a8cdb2beee939595a3c13e7de1b65f88ff3b5475da7e10a7b44ff56f3d94335c"
+      },
+      {
+        "throughTick": 104400,
+        "hash": "e507d5da59bfc9ff86c2b7f7ca3ed8137861b8c03ef8ee13208df1b36e6e7674"
+      },
+      {
+        "throughTick": 105300,
+        "hash": "9e9ed8b43d7076e38075d98bc5cb35b19a6816dabff7f316f2b44cba8c9d4eb8"
+      },
+      {
+        "throughTick": 106200,
+        "hash": "dcf9199ec8192cbaf37bd548dfd2f0986de63336bfa7fbe9d9e907474573e71f"
+      },
+      {
+        "throughTick": 107100,
+        "hash": "c7b0ca6be0b45122842cef702eb8d1d461e2977ee9c1880dc3951c9cbe8cb4b2"
+      },
+      {
+        "throughTick": 108000,
+        "hash": "668d59bf6fb0e5df3f419df8da29cb2180bd2d2b61f934185f7e55a47a44727b"
+      },
+      {
+        "throughTick": 108900,
+        "hash": "a9ef410ef926c44d13c3466f02d32a87ca4a615c73ac2dc8604b49c2f7b71d3c"
+      },
+      {
+        "throughTick": 109800,
+        "hash": "b128d2385992219b1acce16f204d3eb3f45f96b61e342e5be64ae9117d072923"
+      },
+      {
+        "throughTick": 110700,
+        "hash": "5532784b0ab44ee05436b7d84e0b063b416cbe983667c9d07aa098a22762f42d"
+      },
+      {
+        "throughTick": 111600,
+        "hash": "0da415af5916f31cf5041839115854dcf33f878a5f4e9b5029182187360f970e"
+      },
+      {
+        "throughTick": 112500,
+        "hash": "bda9fc48f3dc310c02f3090974c41e139c0b279aced39da146158e82314ab486"
+      },
+      {
+        "throughTick": 113400,
+        "hash": "ae12a10895445f977591e9973cd709347d86acef1067639a8023a8cf711ffff8"
+      },
+      {
+        "throughTick": 114300,
+        "hash": "492464a71738480e2be15d8666c1675c8e7604cbc209a19972f47e43c186aaf4"
+      },
+      {
+        "throughTick": 115200,
+        "hash": "c8aa88686de1559de931d89c77035dd19d602a2569ffb4c0f2f4c347ae273faf"
+      },
+      {
+        "throughTick": 116100,
+        "hash": "0eb54c074fe3de8a17be5c0071a33d6eba0428e2c0a63345f281f25da0692841"
+      },
+      {
+        "throughTick": 117000,
+        "hash": "16e0f3776095c591f5e05ab8b4e15b45382395758055d3105bb8f801796f1f7d"
+      },
+      {
+        "throughTick": 117900,
+        "hash": "f2cb9bdec2a796b973abc57994e7cf3cc1b4fbe8f2afeb8a3921fdb15f8bfbb0"
+      },
+      {
+        "throughTick": 118800,
+        "hash": "ad70585091c73dbed0e7549fe5ca5596467e34f267dcd3699d3cc89030db726d"
+      },
+      {
+        "throughTick": 119700,
+        "hash": "66bee9d5574c138263f322b5bc249b55fd8385e8c8f5c1018b7708fd7e72fb8f"
+      },
+      {
+        "throughTick": 120600,
+        "hash": "402c25c3fe9155e9cfbaf4f1d8dfbebc6041853fbdc45eec943ca68db085935c"
+      },
+      {
+        "throughTick": 121500,
+        "hash": "11f036bd9e7411340f00190b5ba9d257f6dcdf8c4a2af4f97b69800ac7b39590"
+      },
+      {
+        "throughTick": 122400,
+        "hash": "87d33735a1a921892a9f5ed49a61b58a5b85018c6676f015b680c61b7eb9ad12"
+      },
+      {
+        "throughTick": 123300,
+        "hash": "08da5b8215b12ca87c898354e761d90ab2437c8e581127616e5e37cc0915ef4a"
+      },
+      {
+        "throughTick": 124200,
+        "hash": "ddb3908bc5e647ad0b17e8cd4c888d68f3d49f96a309b0bd0dded9ee92719d7f"
+      },
+      {
+        "throughTick": 125100,
+        "hash": "d60d9ad6f1b4f5d251e02a8612c7bbace59793fe9c5126aabbd67dc15984dbe1"
+      },
+      {
+        "throughTick": 126000,
+        "hash": "52ecf545e5b4604fc1be19715ae1edd3cb8c680dc2d5e42c4cb085bec3100789"
+      },
+      {
+        "throughTick": 126900,
+        "hash": "a8c4ad3dbf4ba10d95c6d175a33672bff86cc7d9892afdea9c929e393fcd11c9"
+      },
+      {
+        "throughTick": 127800,
+        "hash": "128c6a1584543281cc0fe5b31d3841e607cc3bcd37b448cd2440c8e21378856f"
+      },
+      {
+        "throughTick": 128700,
+        "hash": "26c30b9b267b477b88fe92cc51cab948280dfc8831e406884f7d77a84f1ffc4f"
+      },
+      {
+        "throughTick": 129600,
+        "hash": "64be9ae2e46d92a0d559e02640550063e432fb70c1f98f63549592be6e5e380c"
+      },
+      {
+        "throughTick": 130500,
+        "hash": "9470cc585d89f567b12e7f7e462bee5d1cbd091287170d5385f91011c3437e5e"
+      },
+      {
+        "throughTick": 131400,
+        "hash": "ff2a80b15b76e8fdf62b4291db5bfb3780b93a164808b9983103c654c4a715f7"
+      },
+      {
+        "throughTick": 132300,
+        "hash": "8cabe878b1a3c71ac29a5666abc5ce43a7c038573aaba6713f4130c4dbb7c913"
+      },
+      {
+        "throughTick": 133200,
+        "hash": "fc7c209a875ebe796dc2aa8f64387c9a56c89495e523fa7bdec819a5fa3e6022"
+      },
+      {
+        "throughTick": 134100,
+        "hash": "46526ee1a4bc9f6e66026e9900312a6d26862ca59259c4e95e2bd839e877bc56"
+      },
+      {
+        "throughTick": 135000,
+        "hash": "890b9773defa981c968bab50999a9b9bea064c7dc851071017f8659c5a3c72d4"
+      },
+      {
+        "throughTick": 135900,
+        "hash": "680551cbfe1f55a1f2d2a86176fb9e24b59a0bd9935dd06b77bdffc4cd9b53b5"
+      },
+      {
+        "throughTick": 136800,
+        "hash": "b6dc2bf50222b7e56bc8c676651494a85519bda2092583d195d94f463c027fdf"
+      },
+      {
+        "throughTick": 137700,
+        "hash": "35b465be1787ac7949fb50fff3a2001490530d51e2ffe36fedd52b1a857d6e4a"
+      },
+      {
+        "throughTick": 138600,
+        "hash": "00e1e43d1343779244628923ba93c469fa1fe89b3e0b41153580da4f055b5701"
+      },
+      {
+        "throughTick": 139500,
+        "hash": "e2383bfc29ec07b4834eac57ee20a6aa0e6add95db8972be158fddc0b981151f"
+      },
+      {
+        "throughTick": 140400,
+        "hash": "9ad319216aa20702207f579706494be4522b047ff8bc181d71d5d832e157ba6a"
+      },
+      {
+        "throughTick": 141300,
+        "hash": "1d67f77ce90bcf08a5a59641e4e99f0ae5f15858b8ccaa31685ed8d51ec7af4b"
+      },
+      {
+        "throughTick": 142200,
+        "hash": "ceb4f95a61f68dfded9538e715076631a273cbe95447d1423ebbc888da9c1133"
+      },
+      {
+        "throughTick": 143100,
+        "hash": "fd2bf549752fc472b44624e51fa3d8e951ee8c916169db2cb57ef9b78b36f84b"
+      },
+      {
+        "throughTick": 144000,
+        "hash": "8a9de2e253bfe2db14a51c53b8d6c851ea46ae8d2f90ebd966943f4e7473965d"
+      },
+      {
+        "throughTick": 144900,
+        "hash": "4d235f66a784e086328de203031e80414acbea3c37f896c7df6ed91154c70ac3"
+      },
+      {
+        "throughTick": 145800,
+        "hash": "e91a38b7649ed00be70020705f04bb1c472a94bc16e539ed6f5a72e9b3247eb5"
+      },
+      {
+        "throughTick": 146700,
+        "hash": "be058912c48a6990ca303b6ca2be61fda2b4390ec3181d48f2c51243fcf18381"
+      },
+      {
+        "throughTick": 147600,
+        "hash": "6777a1cc0da57b2d91a2056645e97f6a628119f186febcb70870afb1c4b0f079"
+      },
+      {
+        "throughTick": 148500,
+        "hash": "992d83e1045c86d2711dfebb3d93d9037eb1d3ea985845edd0ad8d94bbc16a5d"
+      },
+      {
+        "throughTick": 149400,
+        "hash": "191c9d01175d9ed0eae20337bf2d5edced5f5729e36a1a3001778a41109b2e2b"
+      },
+      {
+        "throughTick": 150300,
+        "hash": "0c99361cb4406bce7536f6205d8a84e5c41df2c1616ec3b2bc0d1001f23570fe"
+      },
+      {
+        "throughTick": 151200,
+        "hash": "3dc463048d37f8d957ebe966c93a82bfe4c27225022d5f7c2347e8a398a5293c"
+      },
+      {
+        "throughTick": 152100,
+        "hash": "481f6ab720c726d2ad2cdb48a6ea0ff2d210be88e1f440d51bf63578c532ad15"
+      },
+      {
+        "throughTick": 153000,
+        "hash": "73a2f220162365c2f2725834cce72384c309034f027616c7f9b1363211ae8a9f"
+      },
+      {
+        "throughTick": 153900,
+        "hash": "099c2072230731652a09eb2ab1efb7f8914c0acb16b942775bf1db77d5afec52"
+      },
+      {
+        "throughTick": 154800,
+        "hash": "49f834bb4d0e46766e0354b5995bd421e531a8754d5de0e9caebc3371a95dd60"
+      },
+      {
+        "throughTick": 155700,
+        "hash": "d1ddcac22549f8cf8865400566bb12d266820730ef4154780a2a63ac6819e13b"
+      },
+      {
+        "throughTick": 156600,
+        "hash": "89db3f216f284086d26fdb23de95b0a568f788cc32563a61242e156e2afd1c94"
+      },
+      {
+        "throughTick": 157500,
+        "hash": "e7a84b129bbc40a690e6c05bf8ab289dbb51bf559b9381e6713b5240a513e5a8"
+      },
+      {
+        "throughTick": 158400,
+        "hash": "97443c29c3bdda5cbb3b94866eada40e5fbaec83e1099a7e86c346e2a45382b0"
+      },
+      {
+        "throughTick": 159300,
+        "hash": "76b726f57285358fb32dbd5a2b765977f596701ae298821972619fd310c79706"
+      },
+      {
+        "throughTick": 160200,
+        "hash": "fb98f0bd771d21e83b0048c501a383881c584e82543084db46fc82fbf8c4a305"
+      },
+      {
+        "throughTick": 161100,
+        "hash": "4a4855dd33c6dbaa18514e3b4c57cc7c8ebd0f6542f6617f9b89c67f92db50c0"
+      },
+      {
+        "throughTick": 162000,
+        "hash": "57a15701908b5bf5d0e476495f534f556468ebf8b95e54eb8398c8e74fd7411b"
+      },
+      {
+        "throughTick": 162900,
+        "hash": "a756a63231762fb09004b5ae0b5679e6aa16fc7c38824c509e7168a1d7044ac0"
+      },
+      {
+        "throughTick": 163800,
+        "hash": "3bcbded811cb296391872f5175220689590c9f2f097fb8b45d33c27a804215f7"
+      },
+      {
+        "throughTick": 164700,
+        "hash": "baecdcaf16e96ef730f513ceb114970eff8b59a587c692ceae82dffa3de57245"
+      },
+      {
+        "throughTick": 165600,
+        "hash": "5356adaf59692c621df59dcbf97e4a70e0577aedba124f746c98fb476dfa47e6"
+      },
+      {
+        "throughTick": 166500,
+        "hash": "fc2cb5ee70c73b61c9b98ad66de8344c4c324a5caf726340d5f29d94271c625b"
+      },
+      {
+        "throughTick": 167400,
+        "hash": "a5f4be693052501bafa401af1e7b83922ace69fdd5ce0a45dcbd3c359d80bdac"
+      },
+      {
+        "throughTick": 168300,
+        "hash": "aaa97fdbcd2c08b9dda8fc5071538fcf813196e84440ce1c1c90a66f9bf01183"
+      },
+      {
+        "throughTick": 169200,
+        "hash": "c1f98113980fbfcb1349e8a41e92ce7dc6adcae937c43fc1c6fd93a88f3c88ce"
+      },
+      {
+        "throughTick": 170100,
+        "hash": "29f37abdf1a7d01cf39169ba766428c616654f83503508925ea8adaac3395420"
+      },
+      {
+        "throughTick": 171000,
+        "hash": "a08d9000946cc393fbd953d7ed5d21fcecf48d19b46feb3ed6ca69be7182c9d9"
+      },
+      {
+        "throughTick": 171900,
+        "hash": "3dc5bae1a971c323cd2f750a1cb3b34abc406059f46451ebfe5f6f947c511bc2"
+      },
+      {
+        "throughTick": 172800,
+        "hash": "7c77d432d88e743402996ea2786dc603d2b7ef317b8b3a18e03163222b285393"
+      },
+      {
+        "throughTick": 173700,
+        "hash": "0e0d56891f03f8d00d5cd358eefc0e63d84cf02ec105709c330041f610cc7725"
+      },
+      {
+        "throughTick": 174600,
+        "hash": "72bdcf73f2e898f6246ebee2399d5677d0ba535937b7d7198281a18510392cfc"
+      },
+      {
+        "throughTick": 175500,
+        "hash": "ff587d93f397e3ad3757b8bea8bc354f37cf324122848d27f2c7bf874932d50e"
+      },
+      {
+        "throughTick": 176400,
+        "hash": "163534d48bdad9d9aeb548436f4d4715a416a5d696b71dbe3f6710914e8b95f4"
+      },
+      {
+        "throughTick": 177300,
+        "hash": "e5a488e146dcf51b1cd477da5513af72f444c7148e20ea0530ea3c870e220dc2"
+      },
+      {
+        "throughTick": 178200,
+        "hash": "83d17ab389bc19089ce13678ad572648f6d9dd1d1af8189b00b7f9dc8d022ea1"
+      },
+      {
+        "throughTick": 179100,
+        "hash": "65fa870b336abd7859eb4e110ab1eb98e461796b20d78c3548e833a71c6cba73"
+      },
+      {
+        "throughTick": 180000,
+        "hash": "36dae3f64c3e47f6bbf7c52b7f4b3c9d3b79af7502fe59210535865529cffd9d"
+      },
+      {
+        "throughTick": 180900,
+        "hash": "561b538df386d2bec4240a582219219dd5d59469df92298beeb50d87f1c67b68"
+      },
+      {
+        "throughTick": 181800,
+        "hash": "ca3b738f0e4134b798e58946a321f4fb4a43830201a790df5b6a4b1d22e46568"
+      },
+      {
+        "throughTick": 182700,
+        "hash": "8a4b92df79ef33a27d5023952298a3e40a2219ccf704b3ebcdb6993a71ea0dff"
+      },
+      {
+        "throughTick": 183600,
+        "hash": "1784dbd4ad1c7942b2ea68c187ca8f5b4a221500b25ed83e370398b95ded9e1b"
+      },
+      {
+        "throughTick": 184500,
+        "hash": "5eabef8999841852459196b730f5fa867ff040d8f55ce7c8f1481e4efccfaa6f"
+      },
+      {
+        "throughTick": 185400,
+        "hash": "b72f38860cb089112addbb04c7942d6647343b2cbcd2d74e5598a4e0a2f54cef"
+      },
+      {
+        "throughTick": 186300,
+        "hash": "206ca131b206c8717eeff1e01adfe11596fd51cb3373b9d3180bddcda0a918aa"
+      },
+      {
+        "throughTick": 187200,
+        "hash": "5e31f72cc8d97a6f52efbc97aae5f5972ec41fec9edb66f66f79db23159023fa"
+      },
+      {
+        "throughTick": 188100,
+        "hash": "ee9673c401463531dd3bd6ebd73165d3a87084adf1f8b5dbae91022ec4d01d58"
+      },
+      {
+        "throughTick": 189000,
+        "hash": "395d461bbe94991cc7ad95acdee0502976db88cbfc961654fe22b3c56015b0e1"
+      },
+      {
+        "throughTick": 189900,
+        "hash": "b0796068ae0bf52897498d03524e3b9bf8c8033ff0c3cbecc8054fc2a567d796"
+      },
+      {
+        "throughTick": 190800,
+        "hash": "1d31b7eee35fe268ea04de624ebfd43aac857ccbd1589c0749503b329b012399"
+      },
+      {
+        "throughTick": 191700,
+        "hash": "0a599bd221c7b1e7e4d33961007b4add24ea8f16f52098dbdd0a75b887d942a5"
+      },
+      {
+        "throughTick": 192600,
+        "hash": "8200d69a9b1084eedb4926b58ee10a9b4a6c13ca2c853386297baa59a187265c"
+      },
+      {
+        "throughTick": 193500,
+        "hash": "a9bc744907986b3f94dc7b3bcd2d44bf467b71b626f5ee17f1f220f59ee9e984"
+      },
+      {
+        "throughTick": 194400,
+        "hash": "3648e030077bb1a6369b0ae33be4efe1de0ecb0bfd82b1a4d35fea6f52aa515f"
+      },
+      {
+        "throughTick": 195300,
+        "hash": "4df3190b31dae35a320068fc06a01e86c6762b0fe086c4709e00bb0a67fbc0c4"
+      },
+      {
+        "throughTick": 196200,
+        "hash": "95247e0ba6a32e669b031157a47a33896a348f013f4a48ed408675015da29e47"
+      },
+      {
+        "throughTick": 197100,
+        "hash": "3657338e51284d706a91f69391bb1368ac768df55bc3e94b26098507581f38d0"
+      },
+      {
+        "throughTick": 198000,
+        "hash": "7d623511af67d0c2e16c231c27522ed8b74a438d8b0eff24377460a55cfd9bd8"
+      },
+      {
+        "throughTick": 198900,
+        "hash": "cc8d4d0147874dcd6a9f9e991c7a0f1396583813a4252f4d5bed2908870a17f2"
+      },
+      {
+        "throughTick": 199800,
+        "hash": "a4041ea32b1d8dc0423d80b42350902a9632c7fd9db286f1295cc9c0b8ce241f"
+      },
+      {
+        "throughTick": 200700,
+        "hash": "d9fc842c1882bba9d8912a258e3dc303dd3502b4fb39ce9c2458a5bb76b86e38"
+      },
+      {
+        "throughTick": 201600,
+        "hash": "ff1e0267fe8a8e5e2fe3288f67c77b83f4c835714994bab439bab1eb6e5cd32e"
+      },
+      {
+        "throughTick": 202500,
+        "hash": "b32fafd2b4aa90948e73c716ebf9777478f821362dd15c4c606ccb6e617d6d22"
+      },
+      {
+        "throughTick": 203400,
+        "hash": "5170a6319c45859928468be56c0697e35fda9b8c056b14dbe1d9d1f82a5b6534"
+      },
+      {
+        "throughTick": 204300,
+        "hash": "36e83794e417c412cf7922f3fda1830f912f89e3d20b7a28e482a8e4adbe7db2"
+      },
+      {
+        "throughTick": 205200,
+        "hash": "2b1d7e9049e5dc0c80ab54df24e17636db4455ef566556085925dde1324d607a"
+      },
+      {
+        "throughTick": 206100,
+        "hash": "0d95987e91d909a9f4ef33c1ba62af9a17e791ea066dc72b4dfe7706bcbdaffe"
+      },
+      {
+        "throughTick": 207000,
+        "hash": "53437b5ce573d864b3ea4d9d8c1de2cebaa3b56961e45278c2b8905e7f8317e9"
+      },
+      {
+        "throughTick": 207900,
+        "hash": "b4adf2d8c25a4bbfca03c4e8ec54a7a8fb94398a68109bbbcc0727c50cf3d0eb"
+      },
+      {
+        "throughTick": 208800,
+        "hash": "50ee6548767610012fc02aabc7857fde62cf6d1ff6f9574585bd3e84426d1f1a"
+      },
+      {
+        "throughTick": 209700,
+        "hash": "bf930d407cba73358861d398fdeecfde75b241040b915f64c1daff411d6e4ac9"
+      },
+      {
+        "throughTick": 210600,
+        "hash": "186639673225c74ce25f7da4518a2f1c16ec965c479a14547beec35885c4d3f3"
+      },
+      {
+        "throughTick": 211500,
+        "hash": "3af0d34bb71f5d003c3dfdab449ccd28bee93d39628a57aef0fed19a47779099"
+      },
+      {
+        "throughTick": 212400,
+        "hash": "3decd6e19996af6ac3caa41df9eadaeb9454eff2cfa0df8bc93063f5ce466a1b"
+      },
+      {
+        "throughTick": 213300,
+        "hash": "e5268c3e10e09ed1d3ebadcadc7820e2472ac9a48c4712e15bfd189e3fc9641d"
+      },
+      {
+        "throughTick": 214200,
+        "hash": "308a5aae99cac99cb00ca6c3e4e669db8aea31c17b3a08895190a09c780852c5"
+      },
+      {
+        "throughTick": 215100,
+        "hash": "b58829bacef3411e20afa2f0a7f3a2989b7f960d0597d088461e7409dc708738"
+      },
+      {
+        "throughTick": 216000,
+        "hash": "13cb7deb4e94d63a2a899a5aa399a9594afc9d792693a23ceaf6b956c9477dde"
+      },
+      {
+        "throughTick": 216900,
+        "hash": "d8bf5cd2df51aba6f77c87be9799e93cdbb3ea6da166b57a4c15c5580a069388"
+      },
+      {
+        "throughTick": 217800,
+        "hash": "759f1babe1bd0942447ec045e2eb685e89b8424b81483c40f930fc782c0d53ee"
+      },
+      {
+        "throughTick": 218700,
+        "hash": "d7ff1a31d14f19800afc8466ef481debb5225f924713608e98d197d41ec04090"
+      },
+      {
+        "throughTick": 219600,
+        "hash": "1d2ca1135d25b87215c8829a202fc64bacb791d07b467536c6b8a1c4416d2f01"
+      },
+      {
+        "throughTick": 220500,
+        "hash": "ec3e016fc225c8f0afa7b20766cc879f10e7d0d50dc6c2687721fcc03e01c736"
+      },
+      {
+        "throughTick": 221400,
+        "hash": "32cbe80d5df2f752181f327d9da5f2f71414a2fc3fda206a8d144b424bc0ed08"
+      },
+      {
+        "throughTick": 222300,
+        "hash": "1af5f709cdf92873bc3b271b92344dc7a0fcfb4f48e63ac8ace7babbb221ca90"
+      },
+      {
+        "throughTick": 223200,
+        "hash": "1e4b07fc7bd473db34b58e3eb8b338ec4b8fbca2f9aa30954b6a78e460720f3a"
+      },
+      {
+        "throughTick": 224100,
+        "hash": "12e34acbd6af2cd3b057ac59f6980290ca509960eb691ed44fb1eff460254f5d"
+      },
+      {
+        "throughTick": 225000,
+        "hash": "189d0ce4ed092c195851ed9664259f18ca83c998a821789ee316536a7f98c070"
+      },
+      {
+        "throughTick": 225900,
+        "hash": "ad191a334e9d2b033e1f711e2c776cb81bd913b4d72db1d9c52956bfc95925a7"
+      },
+      {
+        "throughTick": 226800,
+        "hash": "96c8d018ca641af048c28566b3758e339de6271b09596b3f137803e100d70d88"
+      },
+      {
+        "throughTick": 227700,
+        "hash": "838a151347cacc3a91bcf977e8f5bbed5adbcfdd02cbec155574db1ade03d9e9"
+      },
+      {
+        "throughTick": 228600,
+        "hash": "8d62948c5982d0e5716886533684eecf631235d6bc29d22520eb1f08bedfc9f0"
+      },
+      {
+        "throughTick": 229500,
+        "hash": "18a00d1f50e041a71ea0c1edf2d9b0f40e6e42a148546c7d3e0cabe9dff69fa1"
+      },
+      {
+        "throughTick": 230400,
+        "hash": "1769b477f3ae2b76997e31c8b22889dd77e2b8b4e9e3f8ca6ffac72c3677f892"
+      },
+      {
+        "throughTick": 231300,
+        "hash": "0c6db3b8564d6af630d56970c143c696dcc1fb46134afae79e76cb524254bd3f"
+      },
+      {
+        "throughTick": 232200,
+        "hash": "91a4b943f04ccabdc7c1912e2c92ca521471ca21c07499cb637fa22e7ab589ea"
+      },
+      {
+        "throughTick": 233100,
+        "hash": "a18f446696eeb0fa50df4c6331f85be2c03b6d2150a7262928c1cada03abef19"
+      },
+      {
+        "throughTick": 233468,
+        "hash": "2145022641a72b8bc87206a88682140805086eab53689f5610549823f48494bd"
+      }
+    ],
+    "finalSnapshotHash": "183ffee288500cf17be56bdffccb90853d6c54641c6957d50316191fb96d883c",
+    "finalSnapshot": {
+      "schemaVersion": 3,
+      "regionId": "dead-end",
+      "position": {
+        "x": 0,
+        "z": 0
+      },
+      "form": "upright",
+      "collectedIds": [
+        "archive:seal",
+        "archive:stamp",
+        "beyond:permit",
+        "beyond:seal",
+        "beyond:stamp",
+        "canopy:seal",
+        "canopy:stamp",
+        "coast:seal",
+        "coast:stamp",
+        "de-nile:permit",
+        "de-nile:seal",
+        "de-nile:stamp",
+        "dead-end:seal",
+        "dead-end:stamp",
+        "heights:permit",
+        "heights:seal",
+        "heights:stamp",
+        "industry:permit",
+        "industry:seal",
+        "industry:stamp",
+        "kitchen:permit",
+        "kitchen:seal",
+        "kitchen:stamp",
+        "mourning-wood:seal",
+        "mourning-wood:stamp",
+        "necropolis:seal",
+        "necropolis:stamp",
+        "scareground:permit",
+        "scareground:seal",
+        "scareground:stamp"
+      ],
+      "visitedRegions": [
+        "archive",
+        "beyond",
+        "canopy",
+        "coast",
+        "de-nile",
+        "dead-end",
+        "heights",
+        "industry",
+        "kitchen",
+        "mourning-wood",
+        "necropolis",
+        "scareground"
+      ],
+      "flags": [
+        "route:archive-nile",
+        "route:beyond-canopy",
+        "route:canopy-beyond",
+        "route:city-forest",
+        "route:coast-midway",
+        "route:forest-city",
+        "route:industry-forest",
+        "route:midway-coast",
+        "route:nile-archive",
+        "route:pantry-town",
+        "route:ridge-lift",
+        "route:town-pantry",
+        "task:archive:service:stage:1",
+        "task:archive:service:stage:2",
+        "task:archive:service:stage:3",
+        "task:beyond:service:stage:1",
+        "task:beyond:service:stage:2",
+        "task:beyond:service:stage:3",
+        "task:canopy:service:stage:1",
+        "task:canopy:service:stage:2",
+        "task:canopy:service:stage:3",
+        "task:coast:service:stage:1",
+        "task:coast:service:stage:2",
+        "task:coast:service:stage:3",
+        "task:de-nile:service:stage:1",
+        "task:de-nile:service:stage:2",
+        "task:de-nile:service:stage:3",
+        "task:dead-end:service:stage:1",
+        "task:dead-end:service:stage:2",
+        "task:dead-end:service:stage:3",
+        "task:heights:service:stage:1",
+        "task:heights:service:stage:2",
+        "task:heights:service:stage:3",
+        "task:industry:service:stage:1",
+        "task:industry:service:stage:2",
+        "task:industry:service:stage:3",
+        "task:kitchen:service:stage:1",
+        "task:kitchen:service:stage:2",
+        "task:kitchen:service:stage:3",
+        "task:mourning-wood:service:stage:1",
+        "task:mourning-wood:service:stage:2",
+        "task:mourning-wood:service:stage:3",
+        "task:necropolis:service:stage:1",
+        "task:necropolis:service:stage:2",
+        "task:necropolis:service:stage:3",
+        "task:scareground:service:stage:1",
+        "task:scareground:service:stage:2",
+        "task:scareground:service:stage:3"
+      ],
+      "elapsedTicks": 233468
+    },
+    "startupMs": 23.849300000000085,
+    "workloadWallMs": 41293.0851,
+    "shutdownMs": 0.5208999999958905,
+    "stepLatency": {
+      "count": 233468,
+      "p50Ms": 0.004499999999097781,
+      "p95Ms": 0.009500000000116415,
+      "p99Ms": 1.1236000000026252,
+      "maxMs": 156.47099999999955,
+      "totalMs": 16303.84520000125
+    },
+    "buildStepLatency": {
+      "count": 4291,
+      "p50Ms": 1.159299999999348,
+      "p95Ms": 4.802900000000591,
+      "p99Ms": 61.40819999999985,
+      "maxMs": 156.47099999999955,
+      "totalMs": 13308.66170000006
+    },
+    "sceneBuildLatency": {
+      "count": 6681,
+      "p50Ms": 0.43469999999979336,
+      "p95Ms": 1.4218000000000757,
+      "p99Ms": 39.11819999999716,
+      "maxMs": 152.2572,
+      "totalMs": 9264.301600000013
+    },
+    "sceneDisposalLatency": {
+      "count": 6681,
+      "p50Ms": 0.018499999998311978,
+      "p95Ms": 0.04599999999481952,
+      "p99Ms": 0.12110000000029686,
+      "maxMs": 99.9411,
+      "totalMs": 302.0581999998358
+    },
+    "stats": {
+      "builds": 6681,
+      "disposals": 6672,
+      "peakResidents": 10,
+      "peakBytes": 57840,
+      "bytes": 52056,
+      "maxBuildsPerTick": 2,
+      "transitions": 114,
+      "cancellations": 0,
+      "droppedEvents": 0,
+      "blockedMoves": 0,
+      "peakQueue": 8,
+      "droppedJobs": 6,
+      "maxWaitTicks": 4,
+      "totalWaitTicks": 4205,
+      "failedBuilds": 0,
+      "timeouts": 0,
+      "reconciliations": 2448,
+      "taskStages": 36
+    },
+    "startupResources": {
+      "chunks": 1,
+      "activeChunks": 1,
+      "geometries": 3,
+      "materials": 2,
+      "meshes": 8,
+      "geometryBytes": 7392,
+      "createdGeometries": 3,
+      "disposedGeometries": 0,
+      "createdMaterials": 2,
+      "disposedMaterials": 0,
+      "createdMeshes": 8,
+      "disposedMeshes": 0
+    },
+    "peakResources": {
+      "chunks": 10,
+      "geometries": 63,
+      "materials": 57,
+      "meshes": 478,
+      "geometryBytes": 145576,
+      "activeChunks": 9
+    },
+    "finalResources": {
+      "chunks": 9,
+      "activeChunks": 9,
+      "geometries": 46,
+      "materials": 32,
+      "meshes": 165,
+      "geometryBytes": 107040,
+      "createdGeometries": 33137,
+      "disposedGeometries": 33091,
+      "createdMaterials": 29123,
+      "disposedMaterials": 29091,
+      "createdMeshes": 165811,
+      "disposedMeshes": 165646
+    },
+    "released": {
+      "chunks": 0,
+      "activeChunks": 0,
+      "geometries": 0,
+      "materials": 0,
+      "meshes": 0,
+      "geometryBytes": 0,
+      "createdGeometries": 33137,
+      "disposedGeometries": 33137,
+      "createdMaterials": 29123,
+      "disposedMaterials": 29123,
+      "createdMeshes": 165811,
+      "disposedMeshes": 165811
+    },
+    "processMemory": {
+      "gcAvailable": true,
+      "beforeStartup": {
+        "rss": 97001472,
+        "heapTotal": 23687168,
+        "heapUsed": 13944424,
+        "external": 22087785,
+        "arrayBuffers": 4830455
+      },
+      "afterStartup": {
+        "rss": 97746944,
+        "heapTotal": 24211456,
+        "heapUsed": 14166288,
+        "external": 22095181,
+        "arrayBuffers": 4837847
+      },
+      "beforeShutdown": {
+        "rss": 240562176,
+        "heapTotal": 152924160,
+        "heapUsed": 16299536,
+        "external": 23775142,
+        "arrayBuffers": 6136465
+      },
+      "afterShutdown": {
+        "rss": 239538176,
+        "heapTotal": 152924160,
+        "heapUsed": 15648840,
+        "external": 22224732,
+        "arrayBuffers": 4830455
+      },
+      "windows": [
+        {
+          "tick": 9000,
+          "resources": {
+            "chunks": 9,
+            "activeChunks": 9,
+            "geometries": 45,
+            "materials": 36,
+            "meshes": 225,
+            "geometryBytes": 110952,
+            "createdGeometries": 1114,
+            "disposedGeometries": 1069,
+            "createdMaterials": 1063,
+            "disposedMaterials": 1027,
+            "createdMeshes": 7494,
+            "disposedMeshes": 7269
+          },
+          "memory": {
+            "rss": 134942720,
+            "heapTotal": 53047296,
+            "heapUsed": 15762272,
+            "external": 23211349,
+            "arrayBuffers": 5506679
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.005499999999756255,
+            "p95Ms": 0.011599999999816646,
+            "p99Ms": 1.4026000000003478,
+            "maxMs": 46.008400000000165,
+            "totalMs": 776.5901000000126
+          }
+        },
+        {
+          "tick": 18000,
+          "resources": {
+            "chunks": 9,
+            "activeChunks": 9,
+            "geometries": 48,
+            "materials": 38,
+            "meshes": 148,
+            "geometryBytes": 113976,
+            "createdGeometries": 2421,
+            "disposedGeometries": 2373,
+            "createdMaterials": 2125,
+            "disposedMaterials": 2087,
+            "createdMeshes": 13211,
+            "disposedMeshes": 13063
+          },
+          "memory": {
+            "rss": 136372224,
+            "heapTotal": 52260864,
+            "heapUsed": 15802376,
+            "external": 23350101,
+            "arrayBuffers": 5715799
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004100000000107684,
+            "p95Ms": 0.007799999999861029,
+            "p99Ms": 1.2613999999998668,
+            "maxMs": 152.0281,
+            "totalMs": 937.4937999999679
+          }
+        },
+        {
+          "tick": 27000,
+          "resources": {
+            "chunks": 9,
+            "activeChunks": 9,
+            "geometries": 58,
+            "materials": 43,
+            "meshes": 135,
+            "geometryBytes": 130760,
+            "createdGeometries": 3840,
+            "disposedGeometries": 3782,
+            "createdMaterials": 3299,
+            "disposedMaterials": 3256,
+            "createdMeshes": 18559,
+            "disposedMeshes": 18424
+          },
+          "memory": {
+            "rss": 135819264,
+            "heapTotal": 52260864,
+            "heapUsed": 15865432,
+            "external": 23417301,
+            "arrayBuffers": 5932007
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004800000000614091,
+            "p95Ms": 0.009699999999611464,
+            "p99Ms": 1.205500000000029,
+            "maxMs": 99.89460000000054,
+            "totalMs": 854.5828000000329
+          }
+        },
+        {
+          "tick": 36000,
+          "resources": {
+            "chunks": 4,
+            "activeChunks": 4,
+            "geometries": 13,
+            "materials": 17,
+            "meshes": 213,
+            "geometryBytes": 29888,
+            "createdGeometries": 4958,
+            "disposedGeometries": 4945,
+            "createdMaterials": 4246,
+            "disposedMaterials": 4229,
+            "createdMeshes": 24785,
+            "disposedMeshes": 24572
+          },
+          "memory": {
+            "rss": 168779776,
+            "heapTotal": 85553152,
+            "heapUsed": 15911984,
+            "external": 23083029,
+            "arrayBuffers": 5592151
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004299999999602733,
+            "p95Ms": 0.01040000000011787,
+            "p99Ms": 1.180699999999888,
+            "maxMs": 100.34850000000006,
+            "totalMs": 937.6126000000577
+          }
+        },
+        {
+          "tick": 45000,
+          "resources": {
+            "chunks": 9,
+            "activeChunks": 9,
+            "geometries": 56,
+            "materials": 38,
+            "meshes": 154,
+            "geometryBytes": 130960,
+            "createdGeometries": 6011,
+            "disposedGeometries": 5955,
+            "createdMaterials": 5346,
+            "disposedMaterials": 5308,
+            "createdMeshes": 30963,
+            "disposedMeshes": 30809
+          },
+          "memory": {
+            "rss": 169635840,
+            "heapTotal": 85815296,
+            "heapUsed": 15917080,
+            "external": 23058397,
+            "arrayBuffers": 5260155
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.0039999999999054126,
+            "p95Ms": 0.008499999999912689,
+            "p99Ms": 0.8663999999989755,
+            "maxMs": 156.47099999999955,
+            "totalMs": 831.4328999999689
+          }
+        },
+        {
+          "tick": 54000,
+          "resources": {
+            "chunks": 9,
+            "activeChunks": 9,
+            "geometries": 51,
+            "materials": 39,
+            "meshes": 174,
+            "geometryBytes": 117472,
+            "createdGeometries": 7331,
+            "disposedGeometries": 7280,
+            "createdMaterials": 6486,
+            "disposedMaterials": 6447,
+            "createdMeshes": 38030,
+            "disposedMeshes": 37856
+          },
+          "memory": {
+            "rss": 169537536,
+            "heapTotal": 85815296,
+            "heapUsed": 15928592,
+            "external": 23607685,
+            "arrayBuffers": 6098247
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004499999999097781,
+            "p95Ms": 0.009400000000823638,
+            "p99Ms": 1.165899999999965,
+            "maxMs": 95.71190000000024,
+            "totalMs": 646.8290000000779
+          }
+        },
+        {
+          "tick": 63000,
+          "resources": {
+            "chunks": 9,
+            "activeChunks": 9,
+            "geometries": 48,
+            "materials": 44,
+            "meshes": 202,
+            "geometryBytes": 115816,
+            "createdGeometries": 8748,
+            "disposedGeometries": 8700,
+            "createdMaterials": 7704,
+            "disposedMaterials": 7660,
+            "createdMeshes": 44740,
+            "disposedMeshes": 44538
+          },
+          "memory": {
+            "rss": 170143744,
+            "heapTotal": 85815296,
+            "heapUsed": 15990320,
+            "external": 23658901,
+            "arrayBuffers": 6096919
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004600000000209548,
+            "p95Ms": 0.010600000001431908,
+            "p99Ms": 1.2087000000010448,
+            "maxMs": 48.488100000000486,
+            "totalMs": 495.7621999999137
+          }
+        },
+        {
+          "tick": 72000,
+          "resources": {
+            "chunks": 9,
+            "activeChunks": 9,
+            "geometries": 48,
+            "materials": 35,
+            "meshes": 169,
+            "geometryBytes": 110384,
+            "createdGeometries": 10178,
+            "disposedGeometries": 10130,
+            "createdMaterials": 8761,
+            "disposedMaterials": 8726,
+            "createdMeshes": 49462,
+            "disposedMeshes": 49293
+          },
+          "memory": {
+            "rss": 169783296,
+            "heapTotal": 85815296,
+            "heapUsed": 16031560,
+            "external": 23330765,
+            "arrayBuffers": 5760399
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004600000000209548,
+            "p95Ms": 0.009300000001530861,
+            "p99Ms": 1.0744999999988067,
+            "maxMs": 153.39159999999902,
+            "totalMs": 608.0924000000396
+          }
+        },
+        {
+          "tick": 81000,
+          "resources": {
+            "chunks": 9,
+            "activeChunks": 9,
+            "geometries": 57,
+            "materials": 42,
+            "meshes": 140,
+            "geometryBytes": 135608,
+            "createdGeometries": 11111,
+            "disposedGeometries": 11054,
+            "createdMaterials": 9871,
+            "disposedMaterials": 9829,
+            "createdMeshes": 56925,
+            "disposedMeshes": 56785
+          },
+          "memory": {
+            "rss": 169521152,
+            "heapTotal": 85815296,
+            "heapUsed": 15971616,
+            "external": 23221757,
+            "arrayBuffers": 5964423
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004400000001623994,
+            "p95Ms": 0.009500000000116415,
+            "p99Ms": 0.9729999999999563,
+            "maxMs": 30.169799999999668,
+            "totalMs": 330.0761000000439
+          }
+        },
+        {
+          "tick": 90000,
+          "resources": {
+            "chunks": 9,
+            "activeChunks": 9,
+            "geometries": 51,
+            "materials": 42,
+            "meshes": 177,
+            "geometryBytes": 117472,
+            "createdGeometries": 12476,
+            "disposedGeometries": 12425,
+            "createdMaterials": 11020,
+            "disposedMaterials": 10978,
+            "createdMeshes": 63938,
+            "disposedMeshes": 63761
+          },
+          "memory": {
+            "rss": 170291200,
+            "heapTotal": 85815296,
+            "heapUsed": 16062744,
+            "external": 23510765,
+            "arrayBuffers": 6253431
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004399999999805004,
+            "p95Ms": 0.009000000000014552,
+            "p99Ms": 1.1533999999992375,
+            "maxMs": 22.267299999999523,
+            "totalMs": 290.61400000014874
+          }
+        },
+        {
+          "tick": 99000,
+          "resources": {
+            "chunks": 9,
+            "activeChunks": 9,
+            "geometries": 48,
+            "materials": 44,
+            "meshes": 224,
+            "geometryBytes": 115888,
+            "createdGeometries": 13863,
+            "disposedGeometries": 13815,
+            "createdMaterials": 12205,
+            "disposedMaterials": 12161,
+            "createdMeshes": 70497,
+            "disposedMeshes": 70273
+          },
+          "memory": {
+            "rss": 205672448,
+            "heapTotal": 152399872,
+            "heapUsed": 16151608,
+            "external": 23517949,
+            "arrayBuffers": 5638103
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004199999999400461,
+            "p95Ms": 0.010000000000218279,
+            "p99Ms": 1.137800000000425,
+            "maxMs": 23.428499999999985,
+            "totalMs": 296.1686999998583
+          }
+        },
+        {
+          "tick": 108000,
+          "resources": {
+            "chunks": 9,
+            "activeChunks": 9,
+            "geometries": 46,
+            "materials": 28,
+            "meshes": 211,
+            "geometryBytes": 107760,
+            "createdGeometries": 15348,
+            "disposedGeometries": 15302,
+            "createdMaterials": 13335,
+            "disposedMaterials": 13307,
+            "createdMeshes": 75525,
+            "disposedMeshes": 75314
+          },
+          "memory": {
+            "rss": 238878720,
+            "heapTotal": 152662016,
+            "heapUsed": 16145080,
+            "external": 23902349,
+            "arrayBuffers": 6295719
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004600000000209548,
+            "p95Ms": 0.011200000000826549,
+            "p99Ms": 1.1869999999980791,
+            "maxMs": 18.84649999999965,
+            "totalMs": 372.2039000002369
+          }
+        },
+        {
+          "tick": 117000,
+          "resources": {
+            "chunks": 9,
+            "activeChunks": 9,
+            "geometries": 59,
+            "materials": 44,
+            "meshes": 133,
+            "geometryBytes": 138336,
+            "createdGeometries": 16250,
+            "disposedGeometries": 16191,
+            "createdMaterials": 14421,
+            "disposedMaterials": 14377,
+            "createdMeshes": 82994,
+            "disposedMeshes": 82861
+          },
+          "memory": {
+            "rss": 239071232,
+            "heapTotal": 152924160,
+            "heapUsed": 16030104,
+            "external": 23380317,
+            "arrayBuffers": 5781503
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004300000000512227,
+            "p95Ms": 0.008499999999912689,
+            "p99Ms": 0.7308000000011816,
+            "maxMs": 5.785700000000361,
+            "totalMs": 211.35839999995733
+          }
+        },
+        {
+          "tick": 126000,
+          "resources": {
+            "chunks": 6,
+            "activeChunks": 6,
+            "geometries": 18,
+            "materials": 24,
+            "meshes": 287,
+            "geometryBytes": 43680,
+            "createdGeometries": 17628,
+            "disposedGeometries": 17610,
+            "createdMaterials": 15523,
+            "disposedMaterials": 15499,
+            "createdMeshes": 89333,
+            "disposedMeshes": 89046
+          },
+          "memory": {
+            "rss": 239456256,
+            "heapTotal": 153186304,
+            "heapUsed": 16258904,
+            "external": 23592365,
+            "arrayBuffers": 5921639
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004199999999400461,
+            "p95Ms": 0.009000000001833541,
+            "p99Ms": 1.1386999999995169,
+            "maxMs": 60.66430000000037,
+            "totalMs": 323.17589999992924
+          }
+        },
+        {
+          "tick": 135000,
+          "resources": {
+            "chunks": 9,
+            "activeChunks": 9,
+            "geometries": 57,
+            "materials": 39,
+            "meshes": 146,
+            "geometryBytes": 131256,
+            "createdGeometries": 18937,
+            "disposedGeometries": 18880,
+            "createdMaterials": 16644,
+            "disposedMaterials": 16605,
+            "createdMeshes": 95699,
+            "disposedMeshes": 95553
+          },
+          "memory": {
+            "rss": 239407104,
+            "heapTotal": 153186304,
+            "heapUsed": 16089216,
+            "external": 23895861,
+            "arrayBuffers": 6213911
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004600000000209548,
+            "p95Ms": 0.008799999999610009,
+            "p99Ms": 1.2348000000019965,
+            "maxMs": 112.95869999999923,
+            "totalMs": 1086.4339000002074
+          }
+        },
+        {
+          "tick": 144000,
+          "resources": {
+            "chunks": 9,
+            "activeChunks": 9,
+            "geometries": 47,
+            "materials": 36,
+            "meshes": 158,
+            "geometryBytes": 109584,
+            "createdGeometries": 20483,
+            "disposedGeometries": 20436,
+            "createdMaterials": 17889,
+            "disposedMaterials": 17853,
+            "createdMeshes": 101436,
+            "disposedMeshes": 101278
+          },
+          "memory": {
+            "rss": 240291840,
+            "heapTotal": 153448448,
+            "heapUsed": 16106768,
+            "external": 24115645,
+            "arrayBuffers": 6524791
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004699999997683335,
+            "p95Ms": 0.009599999997590203,
+            "p99Ms": 1.1801999999988766,
+            "maxMs": 134.0857999999971,
+            "totalMs": 658.1611999999914
+          }
+        },
+        {
+          "tick": 153000,
+          "resources": {
+            "chunks": 9,
+            "activeChunks": 9,
+            "geometries": 33,
+            "materials": 53,
+            "meshes": 209,
+            "geometryBytes": 80728,
+            "createdGeometries": 21412,
+            "disposedGeometries": 21379,
+            "createdMaterials": 18922,
+            "disposedMaterials": 18869,
+            "createdMeshes": 108754,
+            "disposedMeshes": 108545
+          },
+          "memory": {
+            "rss": 239611904,
+            "heapTotal": 152924160,
+            "heapUsed": 16214056,
+            "external": 23301317,
+            "arrayBuffers": 5659695
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004400000001623994,
+            "p95Ms": 0.009000000001833541,
+            "p99Ms": 0.8002000000014959,
+            "maxMs": 78.98499999999694,
+            "totalMs": 435.3882999999805
+          }
+        },
+        {
+          "tick": 162000,
+          "resources": {
+            "chunks": 6,
+            "activeChunks": 6,
+            "geometries": 18,
+            "materials": 24,
+            "meshes": 318,
+            "geometryBytes": 43680,
+            "createdGeometries": 22826,
+            "disposedGeometries": 22808,
+            "createdMaterials": 20049,
+            "disposedMaterials": 20025,
+            "createdMeshes": 114629,
+            "disposedMeshes": 114311
+          },
+          "memory": {
+            "rss": 238272512,
+            "heapTotal": 152924160,
+            "heapUsed": 16409160,
+            "external": 23697141,
+            "arrayBuffers": 4874135
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004300000000512227,
+            "p95Ms": 0.008399999998800922,
+            "p99Ms": 1.1105999999999767,
+            "maxMs": 105.77520000000004,
+            "totalMs": 812.8020999997425
+          }
+        },
+        {
+          "tick": 171000,
+          "resources": {
+            "chunks": 9,
+            "activeChunks": 9,
+            "geometries": 59,
+            "materials": 41,
+            "meshes": 146,
+            "geometryBytes": 132832,
+            "createdGeometries": 24099,
+            "disposedGeometries": 24040,
+            "createdMaterials": 21212,
+            "disposedMaterials": 21171,
+            "createdMeshes": 121857,
+            "disposedMeshes": 121711
+          },
+          "memory": {
+            "rss": 240336896,
+            "heapTotal": 153186304,
+            "heapUsed": 16169336,
+            "external": 23943965,
+            "arrayBuffers": 6307783
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004600000000209548,
+            "p95Ms": 0.010999999998603016,
+            "p99Ms": 1.0987999999997555,
+            "maxMs": 111.40269999999873,
+            "totalMs": 793.8474000000315
+          }
+        },
+        {
+          "tick": 180000,
+          "resources": {
+            "chunks": 9,
+            "activeChunks": 9,
+            "geometries": 58,
+            "materials": 44,
+            "meshes": 137,
+            "geometryBytes": 130800,
+            "createdGeometries": 25582,
+            "disposedGeometries": 25524,
+            "createdMaterials": 22408,
+            "disposedMaterials": 22364,
+            "createdMeshes": 127248,
+            "disposedMeshes": 127111
+          },
+          "memory": {
+            "rss": 240123904,
+            "heapTotal": 152924160,
+            "heapUsed": 16148120,
+            "external": 24025349,
+            "arrayBuffers": 6457783
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004700000001321314,
+            "p95Ms": 0.01029999999809661,
+            "p99Ms": 1.184399999998277,
+            "maxMs": 106.07979999999952,
+            "totalMs": 589.0945999998185
+          }
+        },
+        {
+          "tick": 189000,
+          "resources": {
+            "chunks": 9,
+            "activeChunks": 9,
+            "geometries": 32,
+            "materials": 51,
+            "meshes": 223,
+            "geometryBytes": 78840,
+            "createdGeometries": 26631,
+            "disposedGeometries": 26599,
+            "createdMaterials": 23464,
+            "disposedMaterials": 23413,
+            "createdMeshes": 134633,
+            "disposedMeshes": 134410
+          },
+          "memory": {
+            "rss": 239841280,
+            "heapTotal": 152924160,
+            "heapUsed": 16287312,
+            "external": 23435373,
+            "arrayBuffers": 5805239
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.0044999999954598024,
+            "p95Ms": 0.009400000002642628,
+            "p99Ms": 0.9929000000047381,
+            "maxMs": 74.09949999999662,
+            "totalMs": 503.06530000011844
+          }
+        },
+        {
+          "tick": 198000,
+          "resources": {
+            "chunks": 9,
+            "activeChunks": 9,
+            "geometries": 44,
+            "materials": 28,
+            "meshes": 167,
+            "geometryBytes": 104384,
+            "createdGeometries": 27989,
+            "disposedGeometries": 27945,
+            "createdMaterials": 24560,
+            "disposedMaterials": 24532,
+            "createdMeshes": 139843,
+            "disposedMeshes": 139676
+          },
+          "memory": {
+            "rss": 240631808,
+            "heapTotal": 152924160,
+            "heapUsed": 16189056,
+            "external": 23735805,
+            "arrayBuffers": 6139639
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004100000005564652,
+            "p95Ms": 0.008200000003853347,
+            "p99Ms": 0.9988999999986845,
+            "maxMs": 141.46169999999984,
+            "totalMs": 592.8025000000926
+          }
+        },
+        {
+          "tick": 207000,
+          "resources": {
+            "chunks": 9,
+            "activeChunks": 9,
+            "geometries": 48,
+            "materials": 37,
+            "meshes": 196,
+            "geometryBytes": 110736,
+            "createdGeometries": 29155,
+            "disposedGeometries": 29107,
+            "createdMaterials": 25700,
+            "disposedMaterials": 25663,
+            "createdMeshes": 147683,
+            "disposedMeshes": 147487
+          },
+          "memory": {
+            "rss": 240361472,
+            "heapTotal": 152924160,
+            "heapUsed": 16250072,
+            "external": 23801293,
+            "arrayBuffers": 6172891
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004600000000209548,
+            "p95Ms": 0.009299999997892883,
+            "p99Ms": 1.147900000003574,
+            "maxMs": 74.8640000000014,
+            "totalMs": 794.3616000006659
+          }
+        },
+        {
+          "tick": 216000,
+          "resources": {
+            "chunks": 9,
+            "activeChunks": 9,
+            "geometries": 58,
+            "materials": 43,
+            "meshes": 135,
+            "geometryBytes": 130760,
+            "createdGeometries": 30726,
+            "disposedGeometries": 30668,
+            "createdMaterials": 26960,
+            "disposedMaterials": 26917,
+            "createdMeshes": 153357,
+            "disposedMeshes": 153222
+          },
+          "memory": {
+            "rss": 241033216,
+            "heapTotal": 152924160,
+            "heapUsed": 16177192,
+            "external": 24176885,
+            "arrayBuffers": 6919551
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004600000000209548,
+            "p95Ms": 0.00960000000486616,
+            "p99Ms": 1.1958000000013271,
+            "maxMs": 147.07459999999992,
+            "totalMs": 614.520300000404
+          }
+        },
+        {
+          "tick": 225000,
+          "resources": {
+            "chunks": 9,
+            "activeChunks": 9,
+            "geometries": 33,
+            "materials": 53,
+            "meshes": 209,
+            "geometryBytes": 80728,
+            "createdGeometries": 31840,
+            "disposedGeometries": 31807,
+            "createdMaterials": 27990,
+            "disposedMaterials": 27937,
+            "createdMeshes": 160377,
+            "disposedMeshes": 160168
+          },
+          "memory": {
+            "rss": 240328704,
+            "heapTotal": 152924160,
+            "heapUsed": 16272576,
+            "external": 23428925,
+            "arrayBuffers": 5764999
+          },
+          "stepLatency": {
+            "count": 9000,
+            "p50Ms": 0.004399999997986015,
+            "p95Ms": 0.00900000000547152,
+            "p99Ms": 1.174700000003213,
+            "maxMs": 104.88670000000275,
+            "totalMs": 802.6062000000529
+          }
+        }
+      ],
+      "afterScopeExit": {
+        "rss": 238485504,
+        "heapTotal": 151351296,
+        "heapUsed": 15194608,
+        "external": 22117692,
+        "arrayBuffers": 30455
+      }
+    }
+  },
+  "reduction": {
+    "peakChunks": 498,
+    "peakGeometryBytes": 5770392,
+    "peakGeometryPercent": 97.53926998929
+  }
+}

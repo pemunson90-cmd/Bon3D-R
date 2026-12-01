@@ -1,0 +1,19 @@
+{
+  "suite": "regionengine expanded save continuity",
+  "status": "passed",
+  "command": "node --experimental-strip-types prototypes/regionengine/scripts/verify-save.ts",
+  "passed": 11,
+  "cases": [
+    "Candidate v1/v2 aliases retain progression and resume coordinates",
+    "Existing game payload round-trips verbatim and its storage key is untouched",
+    "Canonical v3 save survives write/load without changing progress",
+    "Damaged primary recovers backup and remains quarantined",
+    "Future primary and backup versions refuse replacement",
+    "Unknown regions and unsafe coordinates fall back without losing durable IDs",
+    "Malformed lists, counters and oversized input are refused",
+    "Full quarantine prevents loss of damaged primary",
+    "Denied read/write storage and primary quota failure remain explicit",
+    "All twelve regions round-trip expanded coordinates and durable task stages under v3",
+    "Pre-expansion v3 remains valid with old seal IDs and unknown future durable IDs"
+  ]
+}

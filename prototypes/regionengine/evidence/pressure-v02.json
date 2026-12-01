@@ -1,0 +1,580 @@
+{
+  "status": "passed",
+  "build": "regionengine 0.2.0 expanded / 2026-12-01",
+  "command": "node --experimental-transform-types prototypes/regionengine/scripts/verify-pressure.ts",
+  "passed": 9,
+  "cases": [
+    {
+      "name": "Constrained service prioritizes landing and preserves a safe source save",
+      "result": "passed",
+      "details": {
+        "waitingQueue": [
+          {
+            "key": "necropolis/1/1",
+            "region": "necropolis",
+            "cx": 1,
+            "cz": 1,
+            "priority": 0,
+            "ageTicks": 25
+          },
+          {
+            "key": "dead-end/-1/0",
+            "region": "dead-end",
+            "cx": -1,
+            "cz": 0,
+            "priority": 2,
+            "ageTicks": 25
+          },
+          {
+            "key": "dead-end/0/-1",
+            "region": "dead-end",
+            "cx": 0,
+            "cz": -1,
+            "priority": 2,
+            "ageTicks": 25
+          },
+          {
+            "key": "dead-end/0/1",
+            "region": "dead-end",
+            "cx": 0,
+            "cz": 1,
+            "priority": 2,
+            "ageTicks": 25
+          },
+          {
+            "key": "dead-end/1/0",
+            "region": "dead-end",
+            "cx": 1,
+            "cz": 0,
+            "priority": 2,
+            "ageTicks": 25
+          },
+          {
+            "key": "dead-end/-1/-1",
+            "region": "dead-end",
+            "cx": -1,
+            "cz": -1,
+            "priority": 2,
+            "ageTicks": 25
+          },
+          {
+            "key": "dead-end/-1/1",
+            "region": "dead-end",
+            "cx": -1,
+            "cz": 1,
+            "priority": 2,
+            "ageTicks": 25
+          },
+          {
+            "key": "dead-end/1/-1",
+            "region": "dead-end",
+            "cx": 1,
+            "cz": -1,
+            "priority": 2,
+            "ageTicks": 25
+          },
+          {
+            "key": "dead-end/1/1",
+            "region": "dead-end",
+            "cx": 1,
+            "cz": 1,
+            "priority": 2,
+            "ageTicks": 25
+          }
+        ],
+        "stats": {
+          "builds": 2,
+          "disposals": 1,
+          "peakResidents": 2,
+          "peakBytes": 11568,
+          "bytes": 5784,
+          "maxBuildsPerTick": 1,
+          "transitions": 1,
+          "cancellations": 0,
+          "droppedEvents": 0,
+          "blockedMoves": 0,
+          "peakQueue": 9,
+          "droppedJobs": 8,
+          "maxWaitTicks": 30,
+          "totalWaitTicks": 30,
+          "failedBuilds": 0,
+          "timeouts": 0,
+          "reconciliations": 3,
+          "taskStages": 0
+        },
+        "before": {
+          "chunks": 1,
+          "activeChunks": 1,
+          "geometries": 4,
+          "materials": 4,
+          "meshes": 54,
+          "geometryBytes": 8048,
+          "createdGeometries": 7,
+          "disposedGeometries": 3,
+          "createdMaterials": 6,
+          "disposedMaterials": 2,
+          "createdMeshes": 62,
+          "disposedMeshes": 8
+        },
+        "after": {
+          "chunks": 0,
+          "activeChunks": 0,
+          "geometries": 0,
+          "materials": 0,
+          "meshes": 0,
+          "geometryBytes": 0,
+          "createdGeometries": 7,
+          "disposedGeometries": 7,
+          "createdMaterials": 6,
+          "disposedMaterials": 6,
+          "createdMeshes": 62,
+          "disposedMeshes": 62
+        }
+      }
+    },
+    {
+      "name": "Stalled destination times out without moving or losing source progression",
+      "result": "passed",
+      "details": {
+        "stats": {
+          "builds": 18,
+          "disposals": 9,
+          "peakResidents": 10,
+          "peakBytes": 57840,
+          "bytes": 52056,
+          "maxBuildsPerTick": 2,
+          "transitions": 1,
+          "cancellations": 1,
+          "droppedEvents": 0,
+          "blockedMoves": 0,
+          "peakQueue": 8,
+          "droppedJobs": 1,
+          "maxWaitTicks": 599,
+          "totalWaitTicks": 41,
+          "failedBuilds": 0,
+          "timeouts": 1,
+          "reconciliations": 5,
+          "taskStages": 0
+        },
+        "before": {
+          "chunks": 9,
+          "activeChunks": 9,
+          "geometries": 30,
+          "materials": 47,
+          "meshes": 240,
+          "geometryBytes": 71408,
+          "createdGeometries": 76,
+          "disposedGeometries": 46,
+          "createdMaterials": 79,
+          "disposedMaterials": 32,
+          "createdMeshes": 405,
+          "disposedMeshes": 165
+        },
+        "after": {
+          "chunks": 0,
+          "activeChunks": 0,
+          "geometries": 0,
+          "materials": 0,
+          "meshes": 0,
+          "geometryBytes": 0,
+          "createdGeometries": 76,
+          "disposedGeometries": 76,
+          "createdMaterials": 79,
+          "disposedMaterials": 79,
+          "createdMeshes": 405,
+          "disposedMeshes": 405
+        }
+      }
+    },
+    {
+      "name": "One hundred superseded destinations coalesce into bounded latest demand",
+      "result": "passed",
+      "details": {
+        "superseded": 99,
+        "stats": {
+          "builds": 18,
+          "disposals": 9,
+          "peakResidents": 10,
+          "peakBytes": 57840,
+          "bytes": 52056,
+          "maxBuildsPerTick": 2,
+          "transitions": 1,
+          "cancellations": 99,
+          "droppedEvents": 0,
+          "blockedMoves": 0,
+          "peakQueue": 8,
+          "droppedJobs": 99,
+          "maxWaitTicks": 4,
+          "totalWaitTicks": 42,
+          "failedBuilds": 0,
+          "timeouts": 0,
+          "reconciliations": 102,
+          "taskStages": 0
+        },
+        "before": {
+          "chunks": 9,
+          "activeChunks": 9,
+          "geometries": 33,
+          "materials": 47,
+          "meshes": 376,
+          "geometryBytes": 74608,
+          "createdGeometries": 79,
+          "disposedGeometries": 46,
+          "createdMaterials": 79,
+          "disposedMaterials": 32,
+          "createdMeshes": 541,
+          "disposedMeshes": 165
+        },
+        "after": {
+          "chunks": 0,
+          "activeChunks": 0,
+          "geometries": 0,
+          "materials": 0,
+          "meshes": 0,
+          "geometryBytes": 0,
+          "createdGeometries": 79,
+          "disposedGeometries": 79,
+          "createdMaterials": 79,
+          "disposedMaterials": 79,
+          "createdMeshes": 541,
+          "disposedMeshes": 541
+        }
+      }
+    },
+    {
+      "name": "Absent terrain blocks movement safely, then recovers when service resumes",
+      "result": "passed",
+      "details": {
+        "blockedAt": 11.924999999999988,
+        "stats": {
+          "builds": 10,
+          "disposals": 1,
+          "peakResidents": 9,
+          "peakBytes": 52056,
+          "bytes": 52056,
+          "maxBuildsPerTick": 1,
+          "transitions": 0,
+          "cancellations": 0,
+          "droppedEvents": 0,
+          "blockedMoves": 210,
+          "peakQueue": 8,
+          "droppedJobs": 2,
+          "maxWaitTicks": 276,
+          "totalWaitTicks": 1635,
+          "failedBuilds": 0,
+          "timeouts": 0,
+          "reconciliations": 2,
+          "taskStages": 0
+        },
+        "before": {
+          "chunks": 9,
+          "activeChunks": 9,
+          "geometries": 46,
+          "materials": 32,
+          "meshes": 175,
+          "geometryBytes": 107040,
+          "createdGeometries": 51,
+          "disposedGeometries": 5,
+          "createdMaterials": 35,
+          "disposedMaterials": 3,
+          "createdMeshes": 191,
+          "disposedMeshes": 16
+        },
+        "after": {
+          "chunks": 0,
+          "activeChunks": 0,
+          "geometries": 0,
+          "materials": 0,
+          "meshes": 0,
+          "geometryBytes": 0,
+          "createdGeometries": 51,
+          "disposedGeometries": 51,
+          "createdMaterials": 35,
+          "disposedMaterials": 35,
+          "createdMeshes": 191,
+          "disposedMeshes": 191
+        }
+      }
+    },
+    {
+      "name": "Paused pending travel does not age; disposal cannot leave late work",
+      "result": "passed",
+      "details": {
+        "stats": {
+          "builds": 10,
+          "disposals": 0,
+          "peakResidents": 10,
+          "peakBytes": 57840,
+          "bytes": 57840,
+          "maxBuildsPerTick": 2,
+          "transitions": 0,
+          "cancellations": 0,
+          "droppedEvents": 0,
+          "blockedMoves": 0,
+          "peakQueue": 8,
+          "droppedJobs": 0,
+          "maxWaitTicks": 4,
+          "totalWaitTicks": 21,
+          "failedBuilds": 0,
+          "timeouts": 0,
+          "reconciliations": 2,
+          "taskStages": 0
+        },
+        "before": {
+          "chunks": 10,
+          "activeChunks": 9,
+          "geometries": 51,
+          "materials": 36,
+          "meshes": 173,
+          "geometryBytes": 117008,
+          "createdGeometries": 51,
+          "disposedGeometries": 0,
+          "createdMaterials": 36,
+          "disposedMaterials": 0,
+          "createdMeshes": 173,
+          "disposedMeshes": 0
+        },
+        "after": {
+          "chunks": 0,
+          "activeChunks": 0,
+          "geometries": 0,
+          "materials": 0,
+          "meshes": 0,
+          "geometryBytes": 0,
+          "createdGeometries": 51,
+          "disposedGeometries": 51,
+          "createdMaterials": 36,
+          "disposedMaterials": 36,
+          "createdMeshes": 173,
+          "disposedMeshes": 173
+        }
+      }
+    },
+    {
+      "name": "Injected destination failure releases partial work and permits retry",
+      "result": "passed",
+      "details": {
+        "stats": {
+          "builds": 14,
+          "disposals": 9,
+          "peakResidents": 10,
+          "peakBytes": 57840,
+          "bytes": 28920,
+          "maxBuildsPerTick": 2,
+          "transitions": 1,
+          "cancellations": 1,
+          "droppedEvents": 0,
+          "blockedMoves": 0,
+          "peakQueue": 8,
+          "droppedJobs": 0,
+          "maxWaitTicks": 4,
+          "totalWaitTicks": 27,
+          "failedBuilds": 1,
+          "timeouts": 0,
+          "reconciliations": 6,
+          "taskStages": 0
+        },
+        "before": {
+          "chunks": 5,
+          "activeChunks": 5,
+          "geometries": 21,
+          "materials": 31,
+          "meshes": 171,
+          "geometryBytes": 47400,
+          "createdGeometries": 67,
+          "disposedGeometries": 46,
+          "createdMaterials": 63,
+          "disposedMaterials": 32,
+          "createdMeshes": 336,
+          "disposedMeshes": 165
+        },
+        "after": {
+          "chunks": 0,
+          "activeChunks": 0,
+          "geometries": 0,
+          "materials": 0,
+          "meshes": 0,
+          "geometryBytes": 0,
+          "createdGeometries": 67,
+          "disposedGeometries": 67,
+          "createdMaterials": 63,
+          "disposedMaterials": 63,
+          "createdMeshes": 336,
+          "disposedMeshes": 336
+        }
+      }
+    },
+    {
+      "name": "Completed activity unlocks a same-region far-arrival portal through ordinary controls",
+      "result": "passed",
+      "details": {
+        "region": "heights",
+        "portal": "heights:ridge-lift",
+        "arrival": {
+          "x": -56,
+          "z": -32
+        },
+        "stats": {
+          "builds": 54,
+          "disposals": 51,
+          "peakResidents": 10,
+          "peakBytes": 57840,
+          "bytes": 17352,
+          "maxBuildsPerTick": 2,
+          "transitions": 1,
+          "cancellations": 0,
+          "droppedEvents": 0,
+          "blockedMoves": 0,
+          "peakQueue": 8,
+          "droppedJobs": 0,
+          "maxWaitTicks": 4,
+          "totalWaitTicks": 37,
+          "failedBuilds": 0,
+          "timeouts": 0,
+          "reconciliations": 17,
+          "taskStages": 3
+        },
+        "before": {
+          "chunks": 3,
+          "activeChunks": 3,
+          "geometries": 19,
+          "materials": 13,
+          "meshes": 54,
+          "geometryBytes": 43512,
+          "createdGeometries": 338,
+          "disposedGeometries": 319,
+          "createdMaterials": 244,
+          "disposedMaterials": 231,
+          "createdMeshes": 900,
+          "disposedMeshes": 846
+        },
+        "after": {
+          "chunks": 0,
+          "activeChunks": 0,
+          "geometries": 0,
+          "materials": 0,
+          "meshes": 0,
+          "geometryBytes": 0,
+          "createdGeometries": 338,
+          "disposedGeometries": 338,
+          "createdMaterials": 244,
+          "disposedMaterials": 244,
+          "createdMeshes": 900,
+          "disposedMeshes": 900
+        }
+      }
+    },
+    {
+      "name": "Cancel a prepared destination retains source and clears pending destination ownership",
+      "result": "passed",
+      "details": {
+        "stats": {
+          "builds": 10,
+          "disposals": 1,
+          "peakResidents": 10,
+          "peakBytes": 57840,
+          "bytes": 52056,
+          "maxBuildsPerTick": 2,
+          "transitions": 0,
+          "cancellations": 1,
+          "droppedEvents": 0,
+          "blockedMoves": 0,
+          "peakQueue": 8,
+          "droppedJobs": 0,
+          "maxWaitTicks": 4,
+          "totalWaitTicks": 21,
+          "failedBuilds": 0,
+          "timeouts": 0,
+          "reconciliations": 3,
+          "taskStages": 0
+        },
+        "before": {
+          "chunks": 9,
+          "activeChunks": 9,
+          "geometries": 46,
+          "materials": 32,
+          "meshes": 165,
+          "geometryBytes": 107040,
+          "createdGeometries": 52,
+          "disposedGeometries": 6,
+          "createdMaterials": 36,
+          "disposedMaterials": 4,
+          "createdMeshes": 183,
+          "disposedMeshes": 18
+        },
+        "after": {
+          "chunks": 0,
+          "activeChunks": 0,
+          "geometries": 0,
+          "materials": 0,
+          "meshes": 0,
+          "geometryBytes": 0,
+          "createdGeometries": 52,
+          "disposedGeometries": 52,
+          "createdMaterials": 36,
+          "disposedMaterials": 36,
+          "createdMeshes": 183,
+          "disposedMeshes": 183
+        }
+      }
+    },
+    {
+      "name": "Invalid requests and profiles cannot replace a valid pending request",
+      "result": "passed",
+      "details": {
+        "stats": {
+          "builds": 14,
+          "disposals": 9,
+          "peakResidents": 10,
+          "peakBytes": 57840,
+          "bytes": 28920,
+          "maxBuildsPerTick": 2,
+          "transitions": 1,
+          "cancellations": 0,
+          "droppedEvents": 0,
+          "blockedMoves": 0,
+          "peakQueue": 9,
+          "droppedJobs": 0,
+          "maxWaitTicks": 5,
+          "totalWaitTicks": 31,
+          "failedBuilds": 0,
+          "timeouts": 0,
+          "reconciliations": 3,
+          "taskStages": 0
+        },
+        "before": {
+          "chunks": 5,
+          "activeChunks": 5,
+          "geometries": 20,
+          "materials": 31,
+          "meshes": 171,
+          "geometryBytes": 44720,
+          "createdGeometries": 66,
+          "disposedGeometries": 46,
+          "createdMaterials": 63,
+          "disposedMaterials": 32,
+          "createdMeshes": 336,
+          "disposedMeshes": 165
+        },
+        "after": {
+          "chunks": 0,
+          "activeChunks": 0,
+          "geometries": 0,
+          "materials": 0,
+          "meshes": 0,
+          "geometryBytes": 0,
+          "createdGeometries": 66,
+          "disposedGeometries": 66,
+          "createdMaterials": 63,
+          "disposedMaterials": 63,
+          "createdMeshes": 336,
+          "disposedMeshes": 336
+        }
+      }
+    }
+  ],
+  "limits": [
+    "CPU scene ownership and ordinary-input simulation only.",
+    "No browser, rendered output, GPU memory, device or real-time input acceptance."
+  ]
+}

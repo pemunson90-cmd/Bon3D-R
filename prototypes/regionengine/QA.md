@@ -1,4 +1,7 @@
-# Candidate evidence and limits
+# Historical v0.1 candidate evidence and limits
+
+This report records the prior six-region build. Current expanded evidence is in `QA_v02.md`.
+The prior source, scripts and working artifact are preserved in the named v0.1 checkpoint.
 
 The candidate is implemented and packaged offline. Scripted ordinary-control traversal reaches
 all six regions and twelve seals. The current game remains unchanged. No browser session was

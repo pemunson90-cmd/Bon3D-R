@@ -1,6 +1,8 @@
 // Bounded save-continuity verification, run explicitly with Node 24.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { REGIONS } from '../src/regions.ts';
+import { CHUNK_SIZE } from '../src/contracts.ts';
 import {
   BACKUP_KEY, CORRUPT_KEY, MAX_SAVE_BYTES, SAVE_KEY,
   MemoryKV, freshSave, loadSave, migrateSave, writeSave,
@@ -128,4 +130,25 @@ verify('Denied read/write storage and primary quota failure remain explicit', ()
   assert.deepEqual(loadSave(kv).data, freshSave());
 });
 
-console.log(JSON.stringify({ suite: 'regionengine save continuity', passed: cases.length, cases }, null, 2));
+verify('All twelve regions round-trip expanded coordinates and durable task stages under v3', () => {
+  for (const region of REGIONS) {
+    const edge = region.radius * CHUNK_SIZE + CHUNK_SIZE / 2 - 3;
+    const data = { ...freshSave(), regionId: region.id, position: { x: edge, z: -edge },
+      visitedRegions: REGIONS.map(item => item.id), collectedIds: region.pickups.map(item => item.id),
+      flags: [`task:${region.task!.id}:stage:1`, `task:${region.task!.id}:stage:2`, region.task!.rewardFlag] };
+    const kv = new MemoryKV(); assert.equal(writeSave(kv, data).ok, true);
+    assert.deepEqual(loadSave(kv).data, data);
+    const unsafe = migrateSave({ ...data, position: { x: edge + 10, z: 0 } });
+    assert.deepEqual(unsafe.data?.position, region.spawn); assert.deepEqual(unsafe.data?.flags, data.flags);
+  }
+});
+verify('Pre-expansion v3 remains valid with old seal IDs and unknown future durable IDs', () => {
+  const old = { ...freshSave(), regionId: 'canopy', position: { x: 42, z: -22 }, visitedRegions: ['dead-end', 'canopy'],
+    collectedIds: ['dead-end:stamp', 'canopy:seal', 'unknown:preserve'], flags: ['old-flag:preserve'] };
+  assert.deepEqual(migrateSave(old).data, old);
+  assert.equal(SAVE_KEY, 'bon3dr.regionengine.candidate.v3');
+});
+const result = { suite: 'regionengine expanded save continuity', status: 'passed', command: 'node --experimental-strip-types prototypes/regionengine/scripts/verify-save.ts', passed: cases.length, cases };
+const evidence = new URL('../evidence/', import.meta.url); mkdirSync(evidence, { recursive: true });
+writeFileSync(new URL('save-v02.json', evidence), JSON.stringify(result, null, 2) + '\n');
+console.log(JSON.stringify(result, null, 2));

@@ -1,0 +1,1 @@
+Candidate v0.2 typecheck passed.

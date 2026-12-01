@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import type { ChunkAdapter, ChunkData, DisposableChunk, PlayerState, Prop, RegionDef } from './contracts.ts';
+import type { ChunkAdapter, ChunkData, DisposableChunk, PlayerState, Point, Prop, RegionDef } from './contracts.ts';
 import { heightAt } from './regions.ts';
 
 export interface ResourceMetrics {
@@ -145,6 +145,7 @@ class SceneAdapter implements ChunkAdapter {
     const { x, z, scale: s } = prop;
     const y = heightAt(region, x, z);
     const color = prop.color ?? region.accent;
+    if (x === region.landmark.x && z === region.landmark.z && this.addLandmark(scope, region, x, y, z)) return;
     switch (prop.kind) {
       case 'tree': {
         const trunk = scope.mesh(scope.geometry('trunk', () => new THREE.CylinderGeometry(.3, .55, 4, 6)), scope.material(0x695044));
@@ -176,6 +177,50 @@ class SceneAdapter implements ChunkAdapter {
         rock.position.set(x, y + .45 * s, z); rock.scale.set(1.3 * s, .8 * s, s); rock.rotation.y = x + z; break;
       }
     }
+  }
+  private addLandmark(scope: Scope, region: RegionDef, x: number, y: number, z: number): boolean {
+    const accent = region.accent;
+    if (region.id === 'scareground') {
+      scope.box(0x54486a, x - 2, y + 3.5, z, .5, 7, .5); scope.box(0x54486a, x + 2, y + 3.5, z, .5, 7, .5);
+      const rim = scope.mesh(scope.geometry('fair-wheel', () => new THREE.TorusGeometry(4, .18, 5, 24)), scope.material(accent));
+      rim.position.set(x, y + 6, z);
+      for (let i = 0; i < 8; i++) {
+        const angle = i * Math.PI / 4;
+        const spoke = scope.box(0xd7ba7f, x + Math.cos(angle) * 2, y + 6 + Math.sin(angle) * 2, z, 4, .13, .13);
+        spoke.rotation.z = angle;
+        scope.box(i % 2 ? 0x64bcb5 : 0xbd668b, x + Math.cos(angle) * 4, y + 6 + Math.sin(angle) * 4, z, .8, .65, .7);
+      }
+    } else if (region.id === 'heights') {
+      const crystal = scope.mesh(scope.geometry('ice-spire', () => new THREE.OctahedronGeometry(2.2)), scope.material(0xc4edf2));
+      crystal.position.set(x, y + 5.5, z); crystal.scale.set(.65, 2.5, .65);
+      scope.box(0x8dabb7, x, y + .3, z, 1.8, .6, 1.8);
+    } else if (region.id === 'de-nile') {
+      for (let layer = 0; layer < 4; layer++) {
+        const side = 6.2 - layer * 1.4;
+        scope.box(layer % 2 ? 0xc39b62 : 0xe2bd79, x, y + .8 + layer * 1.6, z, side, 1.6, side);
+      }
+    } else if (region.id === 'industry') {
+      for (let i = -1; i <= 1; i++) {
+        const stack = scope.mesh(scope.geometry('chimney', () => new THREE.CylinderGeometry(.55, .8, 7, 8)), scope.material(0x607573));
+        stack.position.set(x + i * 1.9, y + 3.5, z);
+        const rim = scope.mesh(scope.geometry('stack-rim', () => new THREE.TorusGeometry(.7, .18, 5, 10)), scope.material(accent));
+        rim.rotation.x = Math.PI / 2; rim.position.set(x + i * 1.9, y + 7, z);
+      }
+      scope.box(0x3d4f5e, x, y + .5, z, 5.8, 1, 2);
+    } else if (region.id === 'kitchen') {
+      const pot = scope.mesh(scope.geometry('stock-pot', () => new THREE.SphereGeometry(2.2, 12, 6, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2)), scope.material(0x4e6570));
+      pot.position.set(x, y + 2.6, z);
+      const rim = scope.mesh(scope.geometry('pot-rim', () => new THREE.TorusGeometry(2.2, .18, 6, 16)), scope.material(0xc7c4ad));
+      rim.rotation.x = Math.PI / 2; rim.position.set(x, y + 2.6, z);
+      scope.box(accent, x, y + .2, z, 2, .4, 2);
+    } else if (region.id === 'beyond') {
+      scope.box(0x77698e, x, y + 3, z, .5, 6, .5);
+      for (let i = 0; i < 3; i++) {
+        const orbit = scope.mesh(scope.geometry('orbit-ring', () => new THREE.TorusGeometry(3.6, .12, 5, 24)), scope.material(i % 2 ? 0xd2bde9 : accent));
+        orbit.position.set(x, y + 7, z); orbit.rotation.set(i * Math.PI / 3, Math.PI / 5, i * Math.PI / 4);
+      }
+    } else return false;
+    return true;
   }
   animate(collected: ReadonlySet<string>, seconds: number): void {
     for (const chunk of this.chunks.values()) {
@@ -213,11 +258,17 @@ export class WorldView implements ChunkAdapter {
   private torso = new THREE.Group();
   private legs = new THREE.Group();
   private shadow: THREE.Mesh | null;
+  private taskBeacon: THREE.Mesh | null = null;
+  private taskTarget: (Point & { form?: 'torso' | 'upright' }) | null = null;
   private yaw = 0;
   private pitch = .42;
   private roll = 0;
   private previous = new THREE.Vector3();
   private target = new THREE.Vector3();
+  private desiredTarget = new THREE.Vector3();
+  private direction = new THREE.Vector3();
+  private obstacles: THREE.Object3D[] = [];
+  private intersections: THREE.Intersection[] = [];
   private cameraDistance = 12;
   private region?: RegionDef;
   private hasPosition = false;
@@ -231,6 +282,8 @@ export class WorldView implements ChunkAdapter {
     this.scene = this.adapter.scene;
     this.backend = (renderer.backend as unknown as { isWebGPUBackend?: boolean }).isWebGPUBackend ? 'WebGPU' : 'WebGL2';
     this.shadow = this.makeHero();
+    this.taskBeacon = this.heroScope.mesh(this.heroScope.geometry('activity-ring', () => new THREE.TorusGeometry(1.5, .12, 5, 24)), this.heroScope.material(0x68edda, false, .85), this.scene);
+    this.taskBeacon.rotation.x = Math.PI / 2; this.taskBeacon.visible = false; this.taskBeacon.userData.cameraIgnore = true;
     this.onContextLost = event => { event.preventDefault(); this.onLost?.('WebGL context lost. Reload the candidate to restore graphics.'); };
     canvas.addEventListener('webglcontextlost', this.onContextLost);
     const existingLost = renderer.onDeviceLost.bind(renderer);
@@ -254,6 +307,7 @@ export class WorldView implements ChunkAdapter {
     this.scene.fog = new THREE.Fog(region.sky, 18, 48);
     this.hasPosition = false; this.cameraDistance = 12;
   }
+  setTask(target: (Point & { form?: 'torso' | 'upright' }) | null): void { this.taskTarget = target ? { ...target } : null; }
   orbit(deltaYaw: number, deltaPitch: number): void {
     this.yaw += deltaYaw; this.pitch = THREE.MathUtils.clamp(this.pitch + deltaPitch, .16, 1.05);
   }
@@ -284,6 +338,15 @@ export class WorldView implements ChunkAdapter {
     if (this.dead) return;
     this.adapter.animate(collected, seconds);
     const floor = this.region ? heightAt(this.region, player.x, player.z) : 0;
+    if (this.taskBeacon) {
+      this.taskBeacon.visible = !!this.taskTarget;
+      if (this.taskTarget && this.region) {
+        const point = this.taskTarget;
+        this.taskBeacon.position.set(point.x, heightAt(this.region, point.x, point.z) + .17, point.z);
+        this.taskBeacon.scale.setScalar(1 + Math.sin(seconds * 3) * .07);
+        (this.taskBeacon.material as THREE.MeshBasicMaterial).color.setHex(point.form === 'torso' ? 0xffba64 : 0x68edda);
+      }
+    }
     const distanceMoved = this.hasPosition ? Math.hypot(player.x - this.previous.x, player.z - this.previous.z) : 0;
     this.previous.set(player.x, player.y, player.z);
     this.roll += Math.min(distanceMoved, 1) * 1.9;
@@ -299,14 +362,15 @@ export class WorldView implements ChunkAdapter {
     this.shadow!.position.set(player.x, floor + .055, player.z);
     const altitude = Math.max(0, player.y - floor);
     this.shadow!.scale.setScalar(Math.max(.35, 1 - altitude * .09));
-    const desiredTarget = new THREE.Vector3(player.x, player.y + 1, player.z);
+    const desiredTarget = this.desiredTarget.set(player.x, player.y + 1, player.z);
     if (!this.hasPosition) { this.target.copy(desiredTarget); this.hasPosition = true; }
     else this.target.lerp(desiredTarget, 1 - Math.exp(-Math.max(0, dt) * 12));
-    const direction = new THREE.Vector3(Math.sin(this.yaw) * Math.cos(this.pitch), Math.sin(this.pitch), Math.cos(this.yaw) * Math.cos(this.pitch));
+    const direction = this.direction.set(Math.sin(this.yaw) * Math.cos(this.pitch), Math.sin(this.pitch), Math.cos(this.yaw) * Math.cos(this.pitch));
     this.ray.set(this.target, direction); this.ray.near = .5; this.ray.far = 12;
     this.scene.updateMatrixWorld(true);
-    const obstacles = [...this.adapter.chunks.values()].filter(chunk => chunk.active).map(chunk => chunk.scope.group);
-    const hit = this.ray.intersectObjects(obstacles, true).find(hit => !hit.object.userData.cameraIgnore);
+    this.obstacles.length = 0; this.intersections.length = 0;
+    for (const chunk of this.adapter.chunks.values()) if (chunk.active) this.obstacles.push(chunk.scope.group);
+    const hit = this.ray.intersectObjects(this.obstacles, true, this.intersections).find(hit => !hit.object.userData.cameraIgnore);
     const distance = hit ? Math.max(1.5, hit.distance - .4) : 12;
     this.cameraDistance = distance < this.cameraDistance ? distance : THREE.MathUtils.lerp(this.cameraDistance, distance, 1 - Math.exp(-Math.max(0, dt) * 6));
     this.camera.position.copy(this.target).addScaledVector(direction, this.cameraDistance);
@@ -329,6 +393,8 @@ export class WorldView implements ChunkAdapter {
     if (this.dead) return; this.dead = true;
     this.canvas.removeEventListener('webglcontextlost', this.onContextLost);
     this.shadow?.removeFromParent(); this.shadow = null;
+    this.taskBeacon?.removeFromParent(); this.taskBeacon = null; this.taskTarget = null;
+    this.obstacles.length = 0; this.intersections.length = 0;
     this.heroScope.dispose(); this.torso.clear(); this.legs.clear(); this.adapter.dispose();
     this.renderer.dispose(); this.scene.clear();
   }

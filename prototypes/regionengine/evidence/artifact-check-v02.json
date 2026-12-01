@@ -1,0 +1,106 @@
+{
+  "status": "passed",
+  "bytes": 899292,
+  "sha256": "294f11e2b65395059bd5a0f49b46064e33a82773067e09125c89b1939861a8df",
+  "inlineJavaScriptBytes": 884729,
+  "staticModuleDependencies": [],
+  "expectedElementIds": [
+    "allocation",
+    "backend",
+    "cancel",
+    "debug-cancel",
+    "debug-close",
+    "debug-export-report",
+    "debug-fail",
+    "debug-history",
+    "debug-journal",
+    "debug-open",
+    "debug-open-bench",
+    "debug-panel",
+    "debug-profile",
+    "debug-queue",
+    "debug-regions",
+    "debug-reset-timings",
+    "debug-summary",
+    "debug-timings",
+    "debug-tour",
+    "debug-tour-status",
+    "debug-transition",
+    "description",
+    "destinations",
+    "export",
+    "import",
+    "map",
+    "metrics",
+    "pause",
+    "policy",
+    "prompt",
+    "recenter",
+    "region",
+    "reload-mode",
+    "renderer-mode",
+    "resident",
+    "resume",
+    "save",
+    "save-status",
+    "seals",
+    "sound",
+    "streaming-profile",
+    "subtitle",
+    "task-card",
+    "task-description",
+    "task-progress",
+    "task-title",
+    "toast",
+    "tour",
+    "tour-status",
+    "veil",
+    "veil-text",
+    "veil-title",
+    "visited",
+    "world"
+  ],
+  "htmlElementIds": 59,
+  "checks": [
+    {
+      "label": "Artifact identity matches the build manifest",
+      "passed": true
+    },
+    {
+      "label": "Exactly one inline module and no external script tags",
+      "passed": true
+    },
+    {
+      "label": "Inline JavaScript parses without static or dynamic imports",
+      "passed": true
+    },
+    {
+      "label": "Inline JavaScript equals dist bytes with only closing-tag escaping",
+      "passed": true
+    },
+    {
+      "label": "Stylesheets are inlined byte-for-byte",
+      "passed": true
+    },
+    {
+      "label": "No local or external asset references remain in HTML or CSS",
+      "passed": true
+    },
+    {
+      "label": "Every literal app element lookup resolves to one source and output ID",
+      "passed": true
+    }
+  ],
+  "milestone": {
+    "file": "checkpoints/RegionEngine-m1.html",
+    "bytes": 863428,
+    "sha256": "aa3631d6f2462cf9159df28ec9af482f8bd84d7f82c83cea225d392fd5af989c",
+    "status": "syntax-failed",
+    "error": "SyntaxError: missing ) after argument list",
+    "note": "Historical milestone retained unchanged. It is not a usable standalone artifact. The earlier string replacement packer could expand JavaScript dollar replacement tokens."
+  },
+  "limitations": [
+    "No browser code was executed",
+    "No GPU rendering, interaction, device, or audio acceptance"
+  ]
+}

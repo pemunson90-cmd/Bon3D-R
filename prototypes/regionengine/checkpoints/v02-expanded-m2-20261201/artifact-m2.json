@@ -1,0 +1,23 @@
+{
+  "file": "build/RegionEngine.html",
+  "bytes": 897854,
+  "sha256": "de9b115c937769e80fd4e0c94021b8df535c72bbe1110537329298a13ba24802",
+  "builtAt": "2026-12-01T22:19:22.270Z",
+  "sourceDigest": "2b3fb85b4f5da3b006ac5028bf85932643e2336abdc8aac7d9910872d380f9dd",
+  "sources": {
+    "LICENSE.three.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+    "index.html": "eb80fde51d1b88a909b6434c77b8c319b99f70270ae9eeadbea7abf2ccff5865",
+    "scripts/build.mjs": "887f1a80bb4f791ad0bc1dd8aca51d6ba4cdc817126704d034e7995b761793b7",
+    "src/contracts.ts": "2d72640ca4ca90ad8e82430a56609194b0ac14cc4974b1c2ad356b89f3fb122f",
+    "src/debug.ts": "b52aac2097975b96e24ccfb97ac8aafae85687f54a3f0c08ef5d7a3f17160235",
+    "src/engine.ts": "c41f595d90a1a42bfd9cee35f43cb988276b2ac6f3745e32011429ab9068b038",
+    "src/main.ts": "f0f07b58a2792ebe2357f810028e530ef28f4a3488cbdf5a9040a1817682b6ff",
+    "src/regions.ts": "56cd007891f7b9b34f2a41fa2cec2c59a251a5187c93d1fe37ab48e191398394",
+    "src/save.ts": "a73997c12800fe4944727582b105de40a33ed9a57313b541fc22cd35c93a127a",
+    "src/style.css": "2d30d1b9040cfe5f785cde88e05282dc4f88742a22670cdb024c2811a302f9b7",
+    "src/survey.ts": "ed102af1ad9b3f9664b9f62709644c068a06c46011336a78a867048391f9f8e6",
+    "src/view.ts": "cbc06060361c60fbb3a2868bf3c0cfd57c396e806333c9f290e205070f74de90",
+    "tsconfig.json": "a106e96a15e9560f61ca154d36012aab031ec293293005c8a715b9e994018f01",
+    "vite.config.mjs": "4ce9afaee8744ad40dcd3fd797b26769229167e836fbc448ee847acc116e0b51"
+  }
+}

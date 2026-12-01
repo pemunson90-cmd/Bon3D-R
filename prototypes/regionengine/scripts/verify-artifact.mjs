@@ -95,6 +95,7 @@ const result = {
   limitations: ['No browser code was executed', 'No GPU rendering, interaction, device, or audio acceptance'],
 };
 await mkdir(new URL('evidence/', root), { recursive: true });
-await writeFile(new URL('evidence/artifact-check.json', root), JSON.stringify(result, null, 2) + '\n');
+const reportName = process.argv.includes('--expanded') ? 'evidence/artifact-check-v02.json' : 'evidence/artifact-check.json';
+await writeFile(new URL(reportName, root), JSON.stringify(result, null, 2) + '\n');
 console.log(JSON.stringify(result, null, 2));
 if (errors.length) process.exitCode = 1;

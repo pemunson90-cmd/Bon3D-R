@@ -1,4 +1,6 @@
 // Isolated candidate persistence. Existing game keys are never read or written here.
+import { REGIONS } from './regions.ts';
+import { CHUNK_SIZE } from './contracts.ts';
 export const SAVE_KEY = 'bon3dr.regionengine.candidate.v3';
 export const BACKUP_KEY = `${SAVE_KEY}.backup`;
 export const CORRUPT_KEY = `${SAVE_KEY}.quarantine`;
@@ -24,7 +26,7 @@ export interface CandidateSave {
   legacy?: unknown;
 }
 export interface SaveResult { data: CandidateSave | null; status: string; notes: string[] }
-const REGION_IDS = new Set(['dead-end', 'necropolis', 'mourning-wood', 'archive', 'coast', 'canopy']);
+const REGION_IDS = new Set(REGIONS.map(region => region.id));
 const REGION_ALIASES: Record<string, string> = { deadend: 'dead-end', city: 'necropolis', wood: 'mourning-wood', forest: 'mourning-wood', stacks: 'archive', sea: 'coast', treetop: 'canopy' };
 const MAX_IDS = 4096;
 const MAX_ID_LENGTH = 128;
@@ -95,7 +97,7 @@ export function migrateSave(input: unknown): SaveResult {
     regionId = 'dead-end';
     notes.push('Unknown region resumed at the safe Dead End spawn.');
   }
-  const bound = regionId === 'archive' ? 34 : 58;
+  const bound = REGIONS.find(region => region.id === regionId)!.radius * CHUNK_SIZE + CHUNK_SIZE / 2 - 2;
   if (knownRegion && record(sourcePosition) && finite(sourcePosition.x) && finite(sourcePosition.z)
       && Math.abs(sourcePosition.x) <= bound && Math.abs(sourcePosition.z) <= bound) {
     position = { x: sourcePosition.x, z: sourcePosition.z };

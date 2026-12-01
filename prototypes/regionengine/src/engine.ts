@@ -4,10 +4,14 @@ import { freshSave, type CandidateSave } from './save.ts';
 
 export type Policy = 'streamed' | 'eager';
 interface Resident { data: ChunkData; handle: DisposableChunk }
-interface Request { region: RegionDef; cx: number; cz: number; key: string }
+interface Request { region: RegionDef; cx: number; cz: number; key: string; priority: number; requestedTick: number }
 export interface Transition { id: number; target: string; arrival: Point; age: number; label: string }
 export const RESIDENT_LIMIT = 10;
 export const BUILDS_PER_TICK = 2;
+export const TIMEOUT_TICKS = 600;
+export interface StreamingProfile { buildsPerTick: number; serviceInterval: number }
+export interface TaskStatus { id: string; title: string; instruction: string; stage: number; total: number; target: (Point & { form?: 'torso' | 'upright' }) | null; complete: boolean; rewardFlag: string }
+interface QueueSample { tick: number; queued: number; residents: number; built: number; waitTicks: number }
 const noAdapter: ChunkAdapter = { create: () => ({ dispose() {}, setActive() {} }) };
 const clamp = (n: number, a: number, b: number) => Math.max(a, Math.min(b, n));
 export const idleControls = (): Controls => ({ x: 0, z: 0, jump: false, interact: false, form: false, sprint: false });
@@ -30,7 +34,15 @@ export class RegionEngine {
   private queue: Request[] = [];
   private events: string[] = [];
   private legacy: unknown;
-  readonly stats = { builds: 0, disposals: 0, peakResidents: 0, peakBytes: 0, bytes: 0, maxBuildsPerTick: 0, transitions: 0, cancellations: 0, droppedEvents: 0, blockedMoves: 0 };
+  private demandStamp = '';
+  private profile: StreamingProfile = { buildsPerTick: BUILDS_PER_TICK, serviceInterval: 1 };
+  private failDestination = false;
+  private retryAt = 0;
+  private history: QueueSample[] = [];
+  private historyCursor = 0;
+  private journal: { tick: number; text: string }[] = [];
+  readonly stats = { builds: 0, disposals: 0, peakResidents: 0, peakBytes: 0, bytes: 0, maxBuildsPerTick: 0, transitions: 0, cancellations: 0, droppedEvents: 0, blockedMoves: 0,
+    peakQueue: 0, droppedJobs: 0, maxWaitTicks: 0, totalWaitTicks: 0, failedBuilds: 0, timeouts: 0, reconciliations: 0, taskStages: 0 };
 
   constructor(readonly adapter: ChunkAdapter = noAdapter, readonly policy: Policy = 'streamed', save: CandidateSave = freshSave()) {
     this.region = regionById(save.regionId);
@@ -48,9 +60,12 @@ export class RegionEngine {
       this.reconcile();
     } catch (e) { this.dispose(); throw e; }
   }
-  private request(region: RegionDef, cx: number, cz: number): Request { return { region, cx, cz, key: chunkKey(region.id, cx, cz) }; }
+  private request(region: RegionDef, cx: number, cz: number, priority = 2): Request { return { region, cx, cz, key: chunkKey(region.id, cx, cz), priority, requestedTick: this.ticks }; }
   private load(req: Request) {
     if (this.resident.has(req.key)) return;
+    if (this.failDestination && this.transition && req.region.id === this.transition.target && req.priority === 0) {
+      this.failDestination = false; throw new Error('Injected destination construction failure');
+    }
     const data = buildChunk(req.region, req.cx, req.cz);
     const handle = this.adapter.create(data, req.region);
     try { handle.setActive(req.region.id === this.region.id); }
@@ -59,6 +74,8 @@ export class RegionEngine {
     this.stats.builds++; this.stats.bytes += data.bytes;
     this.stats.peakResidents = Math.max(this.stats.peakResidents, this.resident.size);
     this.stats.peakBytes = Math.max(this.stats.peakBytes, this.stats.bytes);
+    const waited = this.ticks - req.requestedTick;
+    this.stats.totalWaitTicks += waited; this.stats.maxWaitTicks = Math.max(this.stats.maxWaitTicks, waited);
   }
   private unload(key: string) {
     const r = this.resident.get(key); if (!r) return;
@@ -68,26 +85,79 @@ export class RegionEngine {
     const out: Request[] = [];
     if (this.transition) {
       const c = chunkCoords(this.transition.arrival.x, this.transition.arrival.z);
-      out.push(this.request(regionById(this.transition.target), c.cx, c.cz));
+      out.push(this.request(regionById(this.transition.target), c.cx, c.cz, 0));
     }
     const c = chunkCoords(this.player.x, this.player.z);
     const nearby: Request[] = [];
     for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) {
       const cx = c.cx + dx, cz = c.cz + dz;
-      if (Math.abs(cx) <= this.region.radius && Math.abs(cz) <= this.region.radius) nearby.push(this.request(this.region, cx, cz));
+      if (Math.abs(cx) <= this.region.radius && Math.abs(cz) <= this.region.radius) nearby.push(this.request(this.region, cx, cz, dx === 0 && dz === 0 ? 1 : 2));
     }
     nearby.sort((a, b) => Math.hypot(a.cx - c.cx, a.cz - c.cz) - Math.hypot(b.cx - c.cx, b.cz - c.cz) || a.key.localeCompare(b.key));
     return [...out, ...nearby];
   }
-  private reconcile() {
+  private reconcile(force = false) {
+    const center = chunkCoords(this.player.x, this.player.z);
+    const stamp = `${this.region.id}/${center.cx}/${center.cz}/${this.transition?.id ?? 0}`;
+    if (!force && stamp === this.demandStamp) return;
+    this.demandStamp = stamp; this.stats.reconciliations++;
     const desired = this.desired();
     if (this.policy === 'streamed') {
       const keys = new Set(desired.map(r => r.key));
       for (const key of this.resident.keys()) if (!keys.has(key)) this.unload(key);
     }
-    this.queue = desired.filter(r => !this.resident.has(r.key));
+    const previous = new Map(this.queue.map(r => [r.key, r]));
+    const unique = new Map<string, Request>();
+    for (const request of desired) {
+      if (this.resident.has(request.key) || unique.has(request.key)) continue;
+      const old = previous.get(request.key); if (old) request.requestedTick = old.requestedTick;
+      unique.set(request.key, request);
+    }
+    for (const key of previous.keys()) if (!unique.has(key) && !this.resident.has(key)) this.stats.droppedJobs++;
+    this.queue = [...unique.values()]; this.stats.peakQueue = Math.max(this.stats.peakQueue, this.queue.length);
   }
-  private event(s: string) { if (this.events.length === 64) { this.events.shift(); this.stats.droppedEvents++; } this.events.push(s); }
+  private event(s: string) {
+    if (this.events.length === 64) { this.events.shift(); this.stats.droppedEvents++; } this.events.push(s);
+    if (this.journal.length === 64) this.journal.shift(); this.journal.push({ tick: this.ticks, text: s });
+  }
+  configureStreaming(profile: StreamingProfile) {
+    if (!Number.isInteger(profile.buildsPerTick) || profile.buildsPerTick < 0 || profile.buildsPerTick > BUILDS_PER_TICK
+      || !Number.isInteger(profile.serviceInterval) || profile.serviceInterval < 1 || profile.serviceInterval > 60) throw new Error('Invalid bounded streaming profile');
+    this.profile = { ...profile }; this.event(`Queue service: ${profile.buildsPerTick} builds every ${profile.serviceInterval} ticks`);
+  }
+  failNextDestination() { this.failDestination = true; this.event('One destination build failure armed; already resident destinations need no build.'); }
+  debugSnapshot() {
+    const history = this.history.length < 180 ? [...this.history] : [...this.history.slice(this.historyCursor), ...this.history.slice(0, this.historyCursor)];
+    return { tick: this.ticks, region: this.region.id, profile: { ...this.profile },
+      queue: this.queue.map(r => ({ key: r.key, region: r.region.id, cx: r.cx, cz: r.cz, priority: r.priority, ageTicks: this.ticks - r.requestedTick })),
+      residents: [...this.resident.values()].map(r => ({ key: r.data.key, region: r.data.region, cx: r.data.cx, cz: r.data.cz })),
+      transition: this.transition ? { ...this.transition, arrival: { ...this.transition.arrival } } : null,
+      history, journal: [...this.journal], stats: { ...this.stats } };
+  }
+  private sample(built: number) {
+    const waitTicks = this.queue.reduce((max, r) => Math.max(max, this.ticks - r.requestedTick), 0);
+    this.stats.maxWaitTicks = Math.max(this.stats.maxWaitTicks, waitTicks);
+    this.history[this.historyCursor] = { tick: this.ticks, queued: this.queue.length, residents: this.resident.size, built, waitTicks };
+    this.historyCursor = (this.historyCursor + 1) % 180;
+  }
+  taskStatus(): TaskStatus | null {
+    const task = this.region.task; if (!task) return null;
+    const complete = this.flags.has(task.rewardFlag);
+    let stage = 0;
+    while (stage < task.stages.length && this.flags.has(`task:${task.id}:stage:${stage + 1}`)) stage++;
+    return { id: task.id, title: task.title, instruction: task.instruction, stage, total: task.stages.length,
+      target: complete || stage >= task.stages.length ? null : task.stages[stage], complete, rewardFlag: task.rewardFlag };
+  }
+  private updateTask() {
+    const task = this.taskStatus(), p = this.player;
+    if (!task || task.complete) return;
+    const target = task.target;
+    if (target && p.grounded && Math.hypot(p.x - target.x, p.z - target.z) < 1.8 && (!target.form || p.form === target.form)) {
+      this.flags.add(`task:${task.id}:stage:${task.stage + 1}`); this.stats.taskStages++;
+      this.event(`${task.title}: ${task.stage + 1}/${task.total}`);
+    }
+    if (!this.taskStatus()?.target) { this.flags.add(task.rewardFlag); this.event('Route unlocked: ' + task.title); }
+  }
   drainEvents(): string[] { return this.events.splice(0); }
   get queued() { return this.queue.length; }
   get activeChunks() { return [...this.resident.values()].filter(r => r.data.region === this.region.id).length; }
@@ -101,7 +171,7 @@ export class RegionEngine {
     if (Math.abs(arrival.x) > bound || Math.abs(arrival.z) > bound) return false;
     if (this.transition) this.stats.cancellations++;
     this.transition = { id: ++this.serial, target, arrival: { ...arrival }, age: 0, label };
-    this.error = ''; this.reconcile(); this.event('Preparing ' + r.name); return true;
+    this.error = ''; this.retryAt = 0; this.reconcile(); this.event('Preparing ' + r.name); return true;
   }
   cancelTransition() {
     if (!this.transition) return;
@@ -119,16 +189,19 @@ export class RegionEngine {
     if (this.disposed || this.paused) return;
     this.ticks++; this.reconcile();
     let built = 0;
-    while (this.queue.length && built < BUILDS_PER_TICK) {
+    while (this.queue.length && built < this.profile.buildsPerTick && this.ticks % this.profile.serviceInterval === 0 && this.ticks >= this.retryAt) {
       if (this.policy === 'streamed' && this.resident.size >= RESIDENT_LIMIT) break;
       try { this.load(this.queue.shift()!); built++; }
-      catch (e) { this.error = String(e); this.event('Chunk construction failed; retained current region.'); this.cancelTransition(); break; }
+      catch (e) { this.error = String(e); this.stats.failedBuilds++; this.retryAt = this.ticks + 30;
+        this.event('Chunk construction failed; retained current region.'); this.cancelTransition(); this.reconcile(true); break; }
     }
     this.stats.maxBuildsPerTick = Math.max(this.stats.maxBuildsPerTick, built);
     if (this.transition) {
       this.transition.age++;
       const c = chunkCoords(this.transition.arrival.x, this.transition.arrival.z);
       if (this.transition.age >= 6 && this.resident.has(chunkKey(this.transition.target, c.cx, c.cz))) this.commitTransition();
+      else if (this.transition.age >= TIMEOUT_TICKS) { this.stats.timeouts++; this.error = 'Destination preparation timed out; source retained.'; this.cancelTransition(); }
+      this.sample(built);
       return;
     }
     const p = this.player;
@@ -145,16 +218,21 @@ export class RegionEngine {
     const floor = heightAt(this.region, p.x, p.z);
     if (p.y <= floor || (p.grounded && p.y < floor + .6)) { p.y = floor; p.vy = 0; p.grounded = true; }
     else p.grounded = false;
+    this.updateTask();
     for (const pickup of this.region.pickups) {
       if (!this.collected.has(pickup.id) && Math.hypot(p.x - pickup.x, p.z - pickup.z) < 1.5 && Math.abs(p.y - heightAt(this.region, pickup.x, pickup.z)) < 2.5) {
         this.collected.add(pickup.id); this.event('Survey seal: ' + pickup.label);
       }
     }
-    const portal = this.nearestPortal(); this.prompt = portal ? portal.label : '';
+    const portal = this.nearestPortal();
+    const locked = portal?.requires && !this.flags.has(portal.requires);
+    const needed = locked ? REGIONS.find(r => r.task?.rewardFlag === portal.requires)?.task?.title ?? portal.requires : '';
+    this.prompt = portal ? portal.label + (locked ? ` (Complete ${needed})` : '') : '';
     if (input.interact && portal) {
-      if (portal.requires && !this.flags.has(portal.requires)) this.event('Needs ' + portal.requires);
+      if (locked) this.event('Complete ' + needed + ' to unlock this route.');
       else this.requestTransition(portal.target, portal.arrival, portal.label);
     }
+    this.sample(built);
   }
   snapshot(): CandidateSave {
     // A pending travel always saves the safe source location, never an uncommitted destination.
@@ -164,7 +242,7 @@ export class RegionEngine {
   }
   dispose() {
     if (this.disposed) return;
-    this.disposed = true; this.transition = null; this.queue.length = 0; this.events.length = 0;
+    this.disposed = true; this.transition = null; this.queue.length = 0; this.events.length = 0; this.history.length = 0; this.journal.length = 0;
     for (const key of this.resident.keys()) this.unload(key);
   }
 }
