@@ -1,0 +1,3849 @@
+{
+  "status": "PASS",
+  "scope": "Conversation-earned relationship gates and NPC remarks in the actual Runner selector.",
+  "isolation": "Ordinary scenes were removed only for rotation probes after restoring the played notebook. This checks bark selection independently of pending scene priority; it is not observed UI or player behavior.",
+  "bankSha256": "52ad5e048c89f84deb1e59eb236560360b7079279f10920def3cd4a7f014b20d",
+  "engineSha256": "51c6f353a42aabf601758592e86b401136a5613c607ebd94ba46e713b5a5ba60",
+  "witnessSha256": {
+    "outcomes": "13cb779f14ce421f5eb28dc98a5b82ae9bc019ebdb23c62b0d719083d6c8f786",
+    "branches": "e649b51d0454f19f879326c98ab60689a27f57ab3e7be291a33fe37b1ebad27d"
+  },
+  "quests": 21,
+  "outcomeAcknowledgements": 42,
+  "extensionBarks": 84,
+  "pathsReplayed": 132,
+  "selectorCalls": 999,
+  "rotations": 183,
+  "pairedLaterChoices": 66,
+  "choiceExamples": [
+    {
+      "quest": "magnetcoat",
+      "scene": "magnetcoat_return",
+      "node": "in",
+      "choice": "[Settle beside the fitting curtain]",
+      "requires": [
+        {
+          "path": "flags.magnetcoat_fittings",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "magnetcoat_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.magnetcoat_fittings": true
+        }
+      },
+      "unavailable": {
+        "witness": "magnetcoat_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.magnetcoat_fittings": false
+        }
+      }
+    },
+    {
+      "quest": "magnetcoat",
+      "scene": "magnetcoat_return",
+      "node": "in",
+      "choice": "[Move under the covered-walk sign]",
+      "requires": [
+        {
+          "path": "flags.magnetcoat_fittings",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "magnetcoat_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.magnetcoat_fittings": false
+        }
+      },
+      "unavailable": {
+        "witness": "magnetcoat_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.magnetcoat_fittings": true
+        }
+      }
+    },
+    {
+      "quest": "magnetcoat",
+      "scene": "magnetcoat_return",
+      "node": "one",
+      "choice": "[Settle beside the fitting curtain]",
+      "requires": [
+        {
+          "path": "flags.magnetcoat_fittings",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "magnetcoat_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.magnetcoat_fittings": true
+        }
+      },
+      "unavailable": {
+        "witness": "magnetcoat_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.magnetcoat_fittings": false
+        }
+      }
+    },
+    {
+      "quest": "magnetcoat",
+      "scene": "magnetcoat_return",
+      "node": "one",
+      "choice": "[Move under the covered-walk sign]",
+      "requires": [
+        {
+          "path": "flags.magnetcoat_fittings",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "magnetcoat_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.magnetcoat_fittings": false
+        }
+      },
+      "unavailable": {
+        "witness": "magnetcoat_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.magnetcoat_fittings": true
+        }
+      }
+    },
+    {
+      "quest": "washsilk",
+      "scene": "washsilk_return",
+      "node": "in",
+      "choice": "[Brace the chalk tray by the class bench]",
+      "requires": [
+        {
+          "path": "flags.washsilk_teacher",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "washsilk_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.washsilk_teacher": true
+        }
+      },
+      "unavailable": {
+        "witness": "washsilk_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.washsilk_teacher": false
+        }
+      }
+    },
+    {
+      "quest": "washsilk",
+      "scene": "washsilk_return",
+      "node": "in",
+      "choice": "[Settle beside the front-row ticket]",
+      "requires": [
+        {
+          "path": "flags.washsilk_teacher",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "washsilk_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.washsilk_teacher": false
+        }
+      },
+      "unavailable": {
+        "witness": "washsilk_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.washsilk_teacher": true
+        }
+      }
+    },
+    {
+      "quest": "washsilk",
+      "scene": "washsilk_return",
+      "node": "one",
+      "choice": "[Brace the chalk tray by the class bench]",
+      "requires": [
+        {
+          "path": "flags.washsilk_teacher",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "washsilk_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.washsilk_teacher": true
+        }
+      },
+      "unavailable": {
+        "witness": "washsilk_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.washsilk_teacher": false
+        }
+      }
+    },
+    {
+      "quest": "washsilk",
+      "scene": "washsilk_return",
+      "node": "one",
+      "choice": "[Settle beside the front-row ticket]",
+      "requires": [
+        {
+          "path": "flags.washsilk_teacher",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "washsilk_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.washsilk_teacher": false
+        }
+      },
+      "unavailable": {
+        "witness": "washsilk_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.washsilk_teacher": true
+        }
+      }
+    },
+    {
+      "quest": "heelprint",
+      "scene": "heelprint_return",
+      "node": "in",
+      "choice": "[Rest by the open family drawer]",
+      "requires": [
+        {
+          "path": "flags.heelprint_family",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "heelprint_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.heelprint_family": true
+        }
+      },
+      "unavailable": {
+        "witness": "heelprint_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.heelprint_family": false
+        }
+      }
+    },
+    {
+      "quest": "heelprint",
+      "scene": "heelprint_return",
+      "node": "in",
+      "choice": "[Press a rib to the cold casting]",
+      "requires": [
+        {
+          "path": "flags.heelprint_family",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "heelprint_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.heelprint_family": false
+        }
+      },
+      "unavailable": {
+        "witness": "heelprint_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.heelprint_family": true
+        }
+      }
+    },
+    {
+      "quest": "heelprint",
+      "scene": "heelprint_return",
+      "node": "one",
+      "choice": "[Rest by the open family drawer]",
+      "requires": [
+        {
+          "path": "flags.heelprint_family",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "heelprint_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.heelprint_family": true
+        }
+      },
+      "unavailable": {
+        "witness": "heelprint_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.heelprint_family": false
+        }
+      }
+    },
+    {
+      "quest": "heelprint",
+      "scene": "heelprint_return",
+      "node": "one",
+      "choice": "[Press a rib to the cold casting]",
+      "requires": [
+        {
+          "path": "flags.heelprint_family",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "heelprint_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.heelprint_family": false
+        }
+      },
+      "unavailable": {
+        "witness": "heelprint_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.heelprint_family": true
+        }
+      }
+    },
+    {
+      "quest": "silvercup",
+      "scene": "silvercup_return",
+      "node": "in",
+      "choice": "[Settle beside the smallest swimming hat]",
+      "requires": [
+        {
+          "path": "flags.silvercup_home",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "silvercup_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.silvercup_home": true
+        }
+      },
+      "unavailable": {
+        "witness": "silvercup_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.silvercup_home": false
+        }
+      }
+    },
+    {
+      "quest": "silvercup",
+      "scene": "silvercup_return",
+      "node": "in",
+      "choice": "[Turn toward the double nameplate]",
+      "requires": [
+        {
+          "path": "flags.silvercup_home",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "silvercup_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.silvercup_home": false
+        }
+      },
+      "unavailable": {
+        "witness": "silvercup_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.silvercup_home": true
+        }
+      }
+    },
+    {
+      "quest": "silvercup",
+      "scene": "silvercup_return",
+      "node": "one",
+      "choice": "[Settle beside the smallest swimming hat]",
+      "requires": [
+        {
+          "path": "flags.silvercup_home",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "silvercup_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.silvercup_home": true
+        }
+      },
+      "unavailable": {
+        "witness": "silvercup_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.silvercup_home": false
+        }
+      }
+    },
+    {
+      "quest": "silvercup",
+      "scene": "silvercup_return",
+      "node": "one",
+      "choice": "[Turn toward the double nameplate]",
+      "requires": [
+        {
+          "path": "flags.silvercup_home",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "silvercup_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.silvercup_home": false
+        }
+      },
+      "unavailable": {
+        "witness": "silvercup_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.silvercup_home": true
+        }
+      }
+    },
+    {
+      "quest": "bakersmorning",
+      "scene": "bakersmorning_return",
+      "node": "in",
+      "choice": "[Settle by the second key hook]",
+      "requires": [
+        {
+          "path": "flags.bakersmorning_cover",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "bakersmorning_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.bakersmorning_cover": true
+        }
+      },
+      "unavailable": {
+        "witness": "bakersmorning_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.bakersmorning_cover": false
+        }
+      }
+    },
+    {
+      "quest": "bakersmorning",
+      "scene": "bakersmorning_return",
+      "node": "in",
+      "choice": "[Lean against the painted concert sign]",
+      "requires": [
+        {
+          "path": "flags.bakersmorning_cover",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "bakersmorning_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.bakersmorning_cover": false
+        }
+      },
+      "unavailable": {
+        "witness": "bakersmorning_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.bakersmorning_cover": true
+        }
+      }
+    },
+    {
+      "quest": "bakersmorning",
+      "scene": "bakersmorning_return",
+      "node": "one",
+      "choice": "[Settle by the second key hook]",
+      "requires": [
+        {
+          "path": "flags.bakersmorning_cover",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "bakersmorning_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.bakersmorning_cover": true
+        }
+      },
+      "unavailable": {
+        "witness": "bakersmorning_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.bakersmorning_cover": false
+        }
+      }
+    },
+    {
+      "quest": "bakersmorning",
+      "scene": "bakersmorning_return",
+      "node": "one",
+      "choice": "[Lean against the painted concert sign]",
+      "requires": [
+        {
+          "path": "flags.bakersmorning_cover",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "bakersmorning_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.bakersmorning_cover": false
+        }
+      },
+      "unavailable": {
+        "witness": "bakersmorning_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.bakersmorning_cover": true
+        }
+      }
+    },
+    {
+      "quest": "fenssupper",
+      "scene": "fenssupper_return",
+      "node": "in",
+      "choice": "[Settle at the new place on the crew bench]",
+      "requires": [
+        {
+          "path": "flags.fenssupper_table",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "fenssupper_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.fenssupper_table": true
+        }
+      },
+      "unavailable": {
+        "witness": "fenssupper_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.fenssupper_table": false
+        }
+      }
+    },
+    {
+      "quest": "fenssupper",
+      "scene": "fenssupper_return",
+      "node": "in",
+      "choice": "[Wait by the little breakfast bowls]",
+      "requires": [
+        {
+          "path": "flags.fenssupper_table",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "fenssupper_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.fenssupper_table": false
+        }
+      },
+      "unavailable": {
+        "witness": "fenssupper_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.fenssupper_table": true
+        }
+      }
+    },
+    {
+      "quest": "fenssupper",
+      "scene": "fenssupper_return",
+      "node": "one",
+      "choice": "[Settle at the new place on the crew bench]",
+      "requires": [
+        {
+          "path": "flags.fenssupper_table",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "fenssupper_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.fenssupper_table": true
+        }
+      },
+      "unavailable": {
+        "witness": "fenssupper_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.fenssupper_table": false
+        }
+      }
+    },
+    {
+      "quest": "fenssupper",
+      "scene": "fenssupper_return",
+      "node": "one",
+      "choice": "[Wait by the little breakfast bowls]",
+      "requires": [
+        {
+          "path": "flags.fenssupper_table",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "fenssupper_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.fenssupper_table": false
+        }
+      },
+      "unavailable": {
+        "witness": "fenssupper_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.fenssupper_table": true
+        }
+      }
+    },
+    {
+      "quest": "lightfare",
+      "scene": "lightfare_return",
+      "node": "in",
+      "choice": "[Rest under the fine new cord]",
+      "requires": [
+        {
+          "path": "flags.lightfare_cord",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "lightfare_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.lightfare_cord": true
+        }
+      },
+      "unavailable": {
+        "witness": "lightfare_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.lightfare_cord": false
+        }
+      }
+    },
+    {
+      "quest": "lightfare",
+      "scene": "lightfare_return",
+      "node": "in",
+      "choice": "[Tilt toward the cap waiting for the next caller]",
+      "requires": [
+        {
+          "path": "flags.lightfare_cord",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "lightfare_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.lightfare_cord": false
+        }
+      },
+      "unavailable": {
+        "witness": "lightfare_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.lightfare_cord": true
+        }
+      }
+    },
+    {
+      "quest": "lightfare",
+      "scene": "lightfare_return",
+      "node": "one",
+      "choice": "[Rest under the fine new cord]",
+      "requires": [
+        {
+          "path": "flags.lightfare_cord",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "lightfare_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.lightfare_cord": true
+        }
+      },
+      "unavailable": {
+        "witness": "lightfare_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.lightfare_cord": false
+        }
+      }
+    },
+    {
+      "quest": "lightfare",
+      "scene": "lightfare_return",
+      "node": "one",
+      "choice": "[Tilt toward the cap waiting for the next caller]",
+      "requires": [
+        {
+          "path": "flags.lightfare_cord",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "lightfare_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.lightfare_cord": false
+        }
+      },
+      "unavailable": {
+        "witness": "lightfare_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.lightfare_cord": true
+        }
+      }
+    },
+    {
+      "quest": "cometnight",
+      "scene": "cometnight_return",
+      "node": "in",
+      "choice": "[Lean into the light along the lowest step]",
+      "requires": [
+        {
+          "path": "flags.cometnight_shade",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "cometnight_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.cometnight_shade": true
+        }
+      },
+      "unavailable": {
+        "witness": "cometnight_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.cometnight_shade": false
+        }
+      }
+    },
+    {
+      "quest": "cometnight",
+      "scene": "cometnight_return",
+      "node": "in",
+      "choice": "[Rest by the painted tile-room invitation]",
+      "requires": [
+        {
+          "path": "flags.cometnight_shade",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "cometnight_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.cometnight_shade": false
+        }
+      },
+      "unavailable": {
+        "witness": "cometnight_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.cometnight_shade": true
+        }
+      }
+    },
+    {
+      "quest": "cometnight",
+      "scene": "cometnight_return",
+      "node": "one",
+      "choice": "[Lean into the light along the lowest step]",
+      "requires": [
+        {
+          "path": "flags.cometnight_shade",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "cometnight_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.cometnight_shade": true
+        }
+      },
+      "unavailable": {
+        "witness": "cometnight_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.cometnight_shade": false
+        }
+      }
+    },
+    {
+      "quest": "cometnight",
+      "scene": "cometnight_return",
+      "node": "one",
+      "choice": "[Rest by the painted tile-room invitation]",
+      "requires": [
+        {
+          "path": "flags.cometnight_shade",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "cometnight_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.cometnight_shade": false
+        }
+      },
+      "unavailable": {
+        "witness": "cometnight_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.cometnight_shade": true
+        }
+      }
+    },
+    {
+      "quest": "moonholiday",
+      "scene": "moonholiday_return",
+      "node": "in",
+      "choice": "[Settle beside the chart with the blue pair]",
+      "requires": [
+        {
+          "path": "flags.moonholiday_stars",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "moonholiday_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.moonholiday_stars": true
+        }
+      },
+      "unavailable": {
+        "witness": "moonholiday_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.moonholiday_stars": false
+        }
+      }
+    },
+    {
+      "quest": "moonholiday",
+      "scene": "moonholiday_return",
+      "node": "in",
+      "choice": "[Lean against the teacher's moon disc]",
+      "requires": [
+        {
+          "path": "flags.moonholiday_stars",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "moonholiday_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.moonholiday_stars": false
+        }
+      },
+      "unavailable": {
+        "witness": "moonholiday_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.moonholiday_stars": true
+        }
+      }
+    },
+    {
+      "quest": "moonholiday",
+      "scene": "moonholiday_return",
+      "node": "one",
+      "choice": "[Settle beside the chart with the blue pair]",
+      "requires": [
+        {
+          "path": "flags.moonholiday_stars",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "moonholiday_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.moonholiday_stars": true
+        }
+      },
+      "unavailable": {
+        "witness": "moonholiday_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.moonholiday_stars": false
+        }
+      }
+    },
+    {
+      "quest": "moonholiday",
+      "scene": "moonholiday_return",
+      "node": "one",
+      "choice": "[Lean against the teacher's moon disc]",
+      "requires": [
+        {
+          "path": "flags.moonholiday_stars",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "moonholiday_second",
+        "stepNumber": 3,
+        "facts": {
+          "flags.moonholiday_stars": false
+        }
+      },
+      "unavailable": {
+        "witness": "moonholiday_first",
+        "stepNumber": 3,
+        "facts": {
+          "flags.moonholiday_stars": true
+        }
+      }
+    },
+    {
+      "quest": "mw_bough",
+      "scene": "mw_bough_home",
+      "node": "in",
+      "choice": "[Lean into the lower rail mark.]",
+      "requires": [
+        {
+          "path": "flags.mw_bough_a",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "mw_bough_out_a",
+        "stepNumber": 3,
+        "facts": {
+          "flags.mw_bough_a": true
+        }
+      },
+      "unavailable": {
+        "witness": "mw_bough_home:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.mw_bough_a": false
+        }
+      }
+    },
+    {
+      "quest": "mw_bough",
+      "scene": "mw_bough_home",
+      "node": "in",
+      "choice": "[Settle where the listening seat would go.]",
+      "requires": [
+        {
+          "path": "flags.mw_bough_b",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "mw_bough_home:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.mw_bough_b": true
+        }
+      },
+      "unavailable": {
+        "witness": "mw_bough_out_a",
+        "stepNumber": 3,
+        "facts": {
+          "flags.mw_bough_b": false
+        }
+      }
+    },
+    {
+      "quest": "mw_nose",
+      "scene": "mw_nose_home",
+      "node": "in",
+      "choice": "[Set the sample dishes out for the morning panel.]",
+      "requires": [
+        {
+          "path": "flags.mw_nose_a",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "mw_nose_out_a",
+        "stepNumber": 3,
+        "facts": {
+          "flags.mw_nose_a": true
+        }
+      },
+      "unavailable": {
+        "witness": "mw_nose_home:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.mw_nose_a": false
+        }
+      }
+    },
+    {
+      "quest": "mw_nose",
+      "scene": "mw_nose_home",
+      "node": "in",
+      "choice": "[Rest a rib against the notches on Maud's pegboard.]",
+      "requires": [
+        {
+          "path": "flags.mw_nose_b",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "mw_nose_home:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.mw_nose_b": true
+        }
+      },
+      "unavailable": {
+        "witness": "mw_nose_out_a",
+        "stepNumber": 3,
+        "facts": {
+          "flags.mw_nose_b": false
+        }
+      }
+    },
+    {
+      "quest": "nc_shift",
+      "scene": "nc_shift_home",
+      "node": "in",
+      "choice": "[Rock beside the club's blue-rimmed clock.]",
+      "requires": [
+        {
+          "path": "flags.nc_shift_a",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "nc_shift_out_a",
+        "stepNumber": 3,
+        "facts": {
+          "flags.nc_shift_a": true
+        }
+      },
+      "unavailable": {
+        "witness": "nc_shift_home:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.nc_shift_a": false
+        }
+      }
+    },
+    {
+      "quest": "nc_shift",
+      "scene": "nc_shift_home",
+      "node": "in",
+      "choice": "[Rock alongside the little record trolley.]",
+      "requires": [
+        {
+          "path": "flags.nc_shift_b",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "nc_shift_home:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.nc_shift_b": true
+        }
+      },
+      "unavailable": {
+        "witness": "nc_shift_out_a",
+        "stepNumber": 3,
+        "facts": {
+          "flags.nc_shift_b": false
+        }
+      }
+    },
+    {
+      "quest": "nc_tape",
+      "scene": "nc_tape_home",
+      "node": "in",
+      "choice": "[Settle at the imaginary curtain by the coat rack.]",
+      "requires": [
+        {
+          "path": "flags.nc_tape_a",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "nc_tape_out_a",
+        "stepNumber": 3,
+        "facts": {
+          "flags.nc_tape_a": true
+        }
+      },
+      "unavailable": {
+        "witness": "nc_tape_home:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.nc_tape_a": false
+        }
+      }
+    },
+    {
+      "quest": "nc_tape",
+      "scene": "nc_tape_home",
+      "node": "in",
+      "choice": "[Move inside the felt-lined fitting room.]",
+      "requires": [
+        {
+          "path": "flags.nc_tape_b",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "nc_tape_home:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.nc_tape_b": true
+        }
+      },
+      "unavailable": {
+        "witness": "nc_tape_out_a",
+        "stepNumber": 3,
+        "facts": {
+          "flags.nc_tape_b": false
+        }
+      }
+    },
+    {
+      "quest": "sg_knock",
+      "scene": "sg_knock_home",
+      "node": "in",
+      "choice": "[Knock the washstand twice with a rib.]",
+      "requires": [
+        {
+          "path": "flags.sg_knock_a",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "sg_knock_out_a",
+        "stepNumber": 3,
+        "facts": {
+          "flags.sg_knock_a": true
+        }
+      },
+      "unavailable": {
+        "witness": "sg_knock_home:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.sg_knock_a": false
+        }
+      }
+    },
+    {
+      "quest": "sg_knock",
+      "scene": "sg_knock_home",
+      "node": "in",
+      "choice": "[Give the hanging canvas a burst of thunder.]",
+      "requires": [
+        {
+          "path": "flags.sg_knock_b",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "sg_knock_home:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.sg_knock_b": true
+        }
+      },
+      "unavailable": {
+        "witness": "sg_knock_out_a",
+        "stepNumber": 3,
+        "facts": {
+          "flags.sg_knock_b": false
+        }
+      }
+    },
+    {
+      "quest": "sg_duck",
+      "scene": "sg_duck_home",
+      "node": "in",
+      "choice": "[Settle at the low opening in the prize curtain.]",
+      "requires": [
+        {
+          "path": "flags.sg_duck_a",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "sg_duck_out_a",
+        "stepNumber": 3,
+        "facts": {
+          "flags.sg_duck_a": true
+        }
+      },
+      "unavailable": {
+        "witness": "sg_duck_home:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.sg_duck_a": false
+        }
+      }
+    },
+    {
+      "quest": "sg_duck",
+      "scene": "sg_duck_home",
+      "node": "in",
+      "choice": "[Tap the captain's cue in front of Velvet.]",
+      "requires": [
+        {
+          "path": "flags.sg_duck_b",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "sg_duck_home:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.sg_duck_b": true
+        }
+      },
+      "unavailable": {
+        "witness": "sg_duck_out_a",
+        "stepNumber": 3,
+        "facts": {
+          "flags.sg_duck_b": false
+        }
+      }
+    },
+    {
+      "quest": "magnetcoat",
+      "scene": "magnetcoat_return",
+      "node": "two",
+      "choice": "[Settle beside the fitting curtain]",
+      "requires": [
+        {
+          "path": "flags.magnetcoat_fittings",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "magnetcoat_return:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.magnetcoat_fittings": true
+        }
+      },
+      "unavailable": {
+        "witness": "magnetcoat_return:two:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.magnetcoat_fittings": false
+        }
+      }
+    },
+    {
+      "quest": "magnetcoat",
+      "scene": "magnetcoat_return",
+      "node": "two",
+      "choice": "[Move under the covered-walk sign]",
+      "requires": [
+        {
+          "path": "flags.magnetcoat_fittings",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "magnetcoat_return:two:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.magnetcoat_fittings": false
+        }
+      },
+      "unavailable": {
+        "witness": "magnetcoat_return:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.magnetcoat_fittings": true
+        }
+      }
+    },
+    {
+      "quest": "washsilk",
+      "scene": "washsilk_return",
+      "node": "two",
+      "choice": "[Brace the chalk tray by the class bench]",
+      "requires": [
+        {
+          "path": "flags.washsilk_teacher",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "washsilk_return:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.washsilk_teacher": true
+        }
+      },
+      "unavailable": {
+        "witness": "washsilk_return:two:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.washsilk_teacher": false
+        }
+      }
+    },
+    {
+      "quest": "washsilk",
+      "scene": "washsilk_return",
+      "node": "two",
+      "choice": "[Settle beside the front-row ticket]",
+      "requires": [
+        {
+          "path": "flags.washsilk_teacher",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "washsilk_return:two:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.washsilk_teacher": false
+        }
+      },
+      "unavailable": {
+        "witness": "washsilk_return:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.washsilk_teacher": true
+        }
+      }
+    },
+    {
+      "quest": "heelprint",
+      "scene": "heelprint_return",
+      "node": "two",
+      "choice": "[Rest by the open family drawer]",
+      "requires": [
+        {
+          "path": "flags.heelprint_family",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "heelprint_return:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.heelprint_family": true
+        }
+      },
+      "unavailable": {
+        "witness": "heelprint_return:two:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.heelprint_family": false
+        }
+      }
+    },
+    {
+      "quest": "heelprint",
+      "scene": "heelprint_return",
+      "node": "two",
+      "choice": "[Press a rib to the cold casting]",
+      "requires": [
+        {
+          "path": "flags.heelprint_family",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "heelprint_return:two:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.heelprint_family": false
+        }
+      },
+      "unavailable": {
+        "witness": "heelprint_return:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.heelprint_family": true
+        }
+      }
+    },
+    {
+      "quest": "silvercup",
+      "scene": "silvercup_return",
+      "node": "two",
+      "choice": "[Settle beside the smallest swimming hat]",
+      "requires": [
+        {
+          "path": "flags.silvercup_home",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "silvercup_return:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.silvercup_home": true
+        }
+      },
+      "unavailable": {
+        "witness": "silvercup_return:two:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.silvercup_home": false
+        }
+      }
+    },
+    {
+      "quest": "silvercup",
+      "scene": "silvercup_return",
+      "node": "two",
+      "choice": "[Turn toward the double nameplate]",
+      "requires": [
+        {
+          "path": "flags.silvercup_home",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "silvercup_return:two:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.silvercup_home": false
+        }
+      },
+      "unavailable": {
+        "witness": "silvercup_return:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.silvercup_home": true
+        }
+      }
+    },
+    {
+      "quest": "bakersmorning",
+      "scene": "bakersmorning_return",
+      "node": "two",
+      "choice": "[Settle by the second key hook]",
+      "requires": [
+        {
+          "path": "flags.bakersmorning_cover",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "bakersmorning_return:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.bakersmorning_cover": true
+        }
+      },
+      "unavailable": {
+        "witness": "bakersmorning_return:two:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.bakersmorning_cover": false
+        }
+      }
+    },
+    {
+      "quest": "bakersmorning",
+      "scene": "bakersmorning_return",
+      "node": "two",
+      "choice": "[Lean against the painted concert sign]",
+      "requires": [
+        {
+          "path": "flags.bakersmorning_cover",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "bakersmorning_return:two:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.bakersmorning_cover": false
+        }
+      },
+      "unavailable": {
+        "witness": "bakersmorning_return:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.bakersmorning_cover": true
+        }
+      }
+    },
+    {
+      "quest": "fenssupper",
+      "scene": "fenssupper_return",
+      "node": "two",
+      "choice": "[Settle at the new place on the crew bench]",
+      "requires": [
+        {
+          "path": "flags.fenssupper_table",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "fenssupper_return:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.fenssupper_table": true
+        }
+      },
+      "unavailable": {
+        "witness": "fenssupper_return:two:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.fenssupper_table": false
+        }
+      }
+    },
+    {
+      "quest": "fenssupper",
+      "scene": "fenssupper_return",
+      "node": "two",
+      "choice": "[Wait by the little breakfast bowls]",
+      "requires": [
+        {
+          "path": "flags.fenssupper_table",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "fenssupper_return:two:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.fenssupper_table": false
+        }
+      },
+      "unavailable": {
+        "witness": "fenssupper_return:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.fenssupper_table": true
+        }
+      }
+    },
+    {
+      "quest": "lightfare",
+      "scene": "lightfare_return",
+      "node": "two",
+      "choice": "[Rest under the fine new cord]",
+      "requires": [
+        {
+          "path": "flags.lightfare_cord",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "lightfare_return:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.lightfare_cord": true
+        }
+      },
+      "unavailable": {
+        "witness": "lightfare_return:two:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.lightfare_cord": false
+        }
+      }
+    },
+    {
+      "quest": "lightfare",
+      "scene": "lightfare_return",
+      "node": "two",
+      "choice": "[Tilt toward the cap waiting for the next caller]",
+      "requires": [
+        {
+          "path": "flags.lightfare_cord",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "lightfare_return:two:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.lightfare_cord": false
+        }
+      },
+      "unavailable": {
+        "witness": "lightfare_return:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.lightfare_cord": true
+        }
+      }
+    },
+    {
+      "quest": "cometnight",
+      "scene": "cometnight_return",
+      "node": "two",
+      "choice": "[Lean into the light along the lowest step]",
+      "requires": [
+        {
+          "path": "flags.cometnight_shade",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "cometnight_return:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.cometnight_shade": true
+        }
+      },
+      "unavailable": {
+        "witness": "cometnight_return:two:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.cometnight_shade": false
+        }
+      }
+    },
+    {
+      "quest": "cometnight",
+      "scene": "cometnight_return",
+      "node": "two",
+      "choice": "[Rest by the painted tile-room invitation]",
+      "requires": [
+        {
+          "path": "flags.cometnight_shade",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "cometnight_return:two:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.cometnight_shade": false
+        }
+      },
+      "unavailable": {
+        "witness": "cometnight_return:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.cometnight_shade": true
+        }
+      }
+    },
+    {
+      "quest": "moonholiday",
+      "scene": "moonholiday_return",
+      "node": "two",
+      "choice": "[Settle beside the chart with the blue pair]",
+      "requires": [
+        {
+          "path": "flags.moonholiday_stars",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "available": {
+        "witness": "moonholiday_return:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.moonholiday_stars": true
+        }
+      },
+      "unavailable": {
+        "witness": "moonholiday_return:two:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.moonholiday_stars": false
+        }
+      }
+    },
+    {
+      "quest": "moonholiday",
+      "scene": "moonholiday_return",
+      "node": "two",
+      "choice": "[Lean against the teacher's moon disc]",
+      "requires": [
+        {
+          "path": "flags.moonholiday_stars",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "available": {
+        "witness": "moonholiday_return:two:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.moonholiday_stars": false
+        }
+      },
+      "unavailable": {
+        "witness": "moonholiday_return:in:1",
+        "stepNumber": 3,
+        "facts": {
+          "flags.moonholiday_stars": true
+        }
+      }
+    }
+  ],
+  "consequences": [
+    {
+      "quest": "pelican-moult",
+      "outcomes": [
+        {
+          "outcome": "pelican-moult-a",
+          "otherOutcome": "pelican-moult-b",
+          "npc": "sea-percy",
+          "acknowledgement": "pelican-moult-bark-0-0",
+          "line": "Porter’s latch is up. The kettle is just beyond reach from the doorway, which is how I persuade guests to stay.",
+          "relationshipFacts": [
+            {
+              "path": "flags.pelican-moult_bond_a",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        },
+        {
+          "outcome": "pelican-moult-b",
+          "otherOutcome": "pelican-moult-a",
+          "npc": "sea-percy",
+          "acknowledgement": "pelican-moult-bark-0-1",
+          "line": "I do a luggage shift on moulting nights. A person looks quite dignified carrying one egg once they’ve had enough practice.",
+          "relationshipFacts": [
+            {
+              "path": "flags.pelican-moult_bond_b",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "quest": "undertow-ball",
+      "outcomes": [
+        {
+          "outcome": "undertow-ball-a",
+          "otherOutcome": "undertow-ball-b",
+          "npc": "sea-percy",
+          "acknowledgement": "undertow-ball-bark-1-0",
+          "line": "Gert’s signed ball is back on the peg. Young eel got to mark the patch. It is a very accomplished cross.",
+          "relationshipFacts": [
+            {
+              "path": "flags.undertow-ball_bond_a",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        },
+        {
+          "outcome": "undertow-ball-b",
+          "otherOutcome": "undertow-ball-a",
+          "npc": "sea-percy",
+          "acknowledgement": "undertow-ball-bark-1-1",
+          "line": "Your places at Wednesday practice are here. You don’t have to bring your own seaweed. We are lavishly provided for.",
+          "relationshipFacts": [
+            {
+              "path": "flags.undertow-ball_bond_b",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "quest": "hollow-champion",
+      "outcomes": [
+        {
+          "outcome": "hollow-champion-a",
+          "otherOutcome": "hollow-champion-b",
+          "npc": "peak-nose",
+          "acknowledgement": "hollow-champion-bark-0-0",
+          "line": "Designer present. You may inspect the course equipment with the children. Spare my feelings exactly as much as they do.",
+          "relationshipFacts": [
+            {
+              "path": "flags.hollow-champion_bond_a",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        },
+        {
+          "outcome": "hollow-champion-b",
+          "otherOutcome": "hollow-champion-a",
+          "npc": "peak-nose",
+          "acknowledgement": "hollow-champion-bark-0-1",
+          "line": "Relay roster includes steadying. Excellent news for competitors whose chief athletic advantage is staying put.",
+          "relationshipFacts": [
+            {
+              "path": "flags.hollow-champion_bond_b",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "quest": "cold-dance",
+      "outcomes": [
+        {
+          "outcome": "cold-dance-a",
+          "otherOutcome": "cold-dance-b",
+          "npc": "peak-aggie",
+          "acknowledgement": "cold-dance-bark-1-0",
+          "line": "Little supper dances are Brindle’s affair. I supply the wool and sit at the back criticising absolutely nobody’s elbows.",
+          "relationshipFacts": [
+            {
+              "path": "flags.cold-dance_bond_a",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        },
+        {
+          "outcome": "cold-dance-b",
+          "otherOutcome": "cold-dance-a",
+          "npc": "peak-aggie",
+          "acknowledgement": "cold-dance-bark-1-1",
+          "line": "I’ll chalk the first curve. You can call the turn with that little rock of yours. Goes down a treat with beginners.",
+          "relationshipFacts": [
+            {
+              "path": "flags.cold-dance_bond_b",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "quest": "borrowed-flood",
+      "outcomes": [
+        {
+          "outcome": "borrowed-flood-a",
+          "otherOutcome": "borrowed-flood-b",
+          "npc": "nile-esh",
+          "acknowledgement": "borrowed-flood-bark-0-0",
+          "line": "Room for you on the dawn turn. Work first, arguments over who gets the misshapen dates immediately afterwards.",
+          "relationshipFacts": [
+            {
+              "path": "flags.borrowed-flood_bond_a",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        },
+        {
+          "outcome": "borrowed-flood-b",
+          "otherOutcome": "borrowed-flood-a",
+          "npc": "nile-esh",
+          "acknowledgement": "borrowed-flood-bark-0-1",
+          "line": "Palms at the hatch have more visitors than I do. It’s the cool shelf. Must see about getting myself one.",
+          "relationshipFacts": [
+            {
+              "path": "flags.borrowed-flood_bond_b",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "quest": "long-crocodile",
+      "outcomes": [
+        {
+          "outcome": "long-crocodile-a",
+          "otherOutcome": "long-crocodile-b",
+          "npc": "nile-nim",
+          "acknowledgement": "long-crocodile-bark-0-0",
+          "line": "Rehearsal is on the bank. Come by the rear hoop. I’m learning to follow the second tap promptly.",
+          "relationshipFacts": [
+            {
+              "path": "flags.long-crocodile_bond_a",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        },
+        {
+          "outcome": "long-crocodile-b",
+          "otherOutcome": "long-crocodile-a",
+          "npc": "nile-nim",
+          "acknowledgement": "long-crocodile-bark-0-1",
+          "line": "Rill wants her usual chair whenever the long crocodile passes. It is customary for the tail to bring her something with sugar on.",
+          "relationshipFacts": [
+            {
+              "path": "flags.long-crocodile_bond_b",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "quest": "magnetcoat",
+      "outcomes": [
+        {
+          "outcome": "magnetcoat_first",
+          "otherOutcome": "magnetcoat_second",
+          "npc": "industrial-francis",
+          "acknowledgement": "magnetcoat_0_0",
+          "line": "Mavis's curtain stays closed. If the foreman wants to talk to someone in there he can wait and admire my hinges.",
+          "relationshipFacts": [
+            {
+              "path": "flags.magnetcoat_fittings",
+              "here": true,
+              "elsewhere": false
+            },
+            {
+              "path": "flags.magnetcoat_walk",
+              "here": false,
+              "elsewhere": true
+            }
+          ]
+        },
+        {
+          "outcome": "magnetcoat_second",
+          "otherOutcome": "magnetcoat_first",
+          "npc": "industrial-francis",
+          "acknowledgement": "magnetcoat_0_1",
+          "line": "Good coat for the walk today. By the third drain you'll be so warm you'll want it open.",
+          "relationshipFacts": [
+            {
+              "path": "flags.magnetcoat_fittings",
+              "here": false,
+              "elsewhere": true
+            },
+            {
+              "path": "flags.magnetcoat_walk",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "quest": "washsilk",
+      "outcomes": [
+        {
+          "outcome": "washsilk_first",
+          "otherOutcome": "washsilk_second",
+          "npc": "industrial-mavis",
+          "acknowledgement": "washsilk_0_0",
+          "line": "Class starts at six and ends at seven. Dennis the sample stitch has his own little hook.",
+          "relationshipFacts": [
+            {
+              "path": "flags.washsilk_teacher",
+              "here": true,
+              "elsewhere": false
+            },
+            {
+              "path": "flags.washsilk_aprons",
+              "here": false,
+              "elsewhere": true
+            }
+          ]
+        },
+        {
+          "outcome": "washsilk_second",
+          "otherOutcome": "washsilk_first",
+          "npc": "industrial-mavis",
+          "acknowledgement": "washsilk_0_1",
+          "line": "When Verne says come and see the show, I believe he means come and see the show.",
+          "relationshipFacts": [
+            {
+              "path": "flags.washsilk_teacher",
+              "here": false,
+              "elsewhere": true
+            },
+            {
+              "path": "flags.washsilk_aprons",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "quest": "heelprint",
+      "outcomes": [
+        {
+          "outcome": "heelprint_first",
+          "otherOutcome": "heelprint_second",
+          "npc": "industrial-francis",
+          "acknowledgement": "heelprint_1_0",
+          "line": "If something comes in with the scrap and I admire the work, I ask whose hands it came out of.",
+          "relationshipFacts": [
+            {
+              "path": "flags.heelprint_family",
+              "here": true,
+              "elsewhere": false
+            },
+            {
+              "path": "flags.heelprint_name",
+              "here": false,
+              "elsewhere": true
+            }
+          ]
+        },
+        {
+          "outcome": "heelprint_second",
+          "otherOutcome": "heelprint_first",
+          "npc": "industrial-francis",
+          "acknowledgement": "heelprint_1_1",
+          "line": "The old fellow's good company at a pour. Knows exactly which bit I hope he won't notice.",
+          "relationshipFacts": [
+            {
+              "path": "flags.heelprint_family",
+              "here": false,
+              "elsewhere": true
+            },
+            {
+              "path": "flags.heelprint_name",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "quest": "silvercup",
+      "outcomes": [
+        {
+          "outcome": "silvercup_first",
+          "otherOutcome": "silvercup_second",
+          "npc": "appetit-mina",
+          "acknowledgement": "silvercup_0_0",
+          "line": "I've been invited to give the swimming prizes. I practice the names with a mouthful of marbles. Pool echo.",
+          "relationshipFacts": [
+            {
+              "path": "flags.silvercup_home",
+              "here": true,
+              "elsewhere": false
+            },
+            {
+              "path": "flags.silvercup_loan",
+              "here": false,
+              "elsewhere": true
+            }
+          ]
+        },
+        {
+          "outcome": "silvercup_second",
+          "otherOutcome": "silvercup_first",
+          "npc": "appetit-mina",
+          "acknowledgement": "silvercup_0_1",
+          "line": "When the cup goes swimming for the season I sign the plate and carry the towels. Sal does the talking.",
+          "relationshipFacts": [
+            {
+              "path": "flags.silvercup_home",
+              "here": false,
+              "elsewhere": true
+            },
+            {
+              "path": "flags.silvercup_loan",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "quest": "bakersmorning",
+      "outcomes": [
+        {
+          "outcome": "bakersmorning_first",
+          "otherOutcome": "bakersmorning_second",
+          "npc": "appetit-mina",
+          "acknowledgement": "bakersmorning_1_0",
+          "line": "Orris takes my judging watch when I'm at a wedding. I've left instructions concerning the battleships.",
+          "relationshipFacts": [
+            {
+              "path": "flags.bakersmorning_cover",
+              "here": true,
+              "elsewhere": false
+            },
+            {
+              "path": "flags.bakersmorning_shutter",
+              "here": false,
+              "elsewhere": true
+            }
+          ]
+        },
+        {
+          "outcome": "bakersmorning_second",
+          "otherOutcome": "bakersmorning_first",
+          "npc": "appetit-mina",
+          "acknowledgement": "bakersmorning_1_1",
+          "line": "Hot cloud rolls for the days the bakery shuts. We can eat breakfast and let a father go out, it turns out.",
+          "relationshipFacts": [
+            {
+              "path": "flags.bakersmorning_cover",
+              "here": false,
+              "elsewhere": true
+            },
+            {
+              "path": "flags.bakersmorning_shutter",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "quest": "fenssupper",
+      "outcomes": [
+        {
+          "outcome": "fenssupper_first",
+          "otherOutcome": "fenssupper_second",
+          "npc": "appetit-sal",
+          "acknowledgement": "fenssupper_0_0",
+          "line": "There's another apron on the crew peg. I reckon the kid will give us hell at cards when she gets comfortable.",
+          "relationshipFacts": [
+            {
+              "path": "flags.fenssupper_table",
+              "here": true,
+              "elsewhere": false
+            },
+            {
+              "path": "flags.fenssupper_morning",
+              "here": false,
+              "elsewhere": true
+            }
+          ]
+        },
+        {
+          "outcome": "fenssupper_second",
+          "otherOutcome": "fenssupper_first",
+          "npc": "appetit-sal",
+          "acknowledgement": "fenssupper_0_1",
+          "line": "Quiet kitchen, two bowls. I can make space for that even with a roomful calling for seconds.",
+          "relationshipFacts": [
+            {
+              "path": "flags.fenssupper_table",
+              "here": false,
+              "elsewhere": true
+            },
+            {
+              "path": "flags.fenssupper_morning",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "quest": "lightfare",
+      "outcomes": [
+        {
+          "outcome": "lightfare_first",
+          "otherOutcome": "lightfare_second",
+          "npc": "beyond-iona",
+          "acknowledgement": "lightfare_0_0",
+          "line": "The little cord at the dock is for anybody who wants it. A passenger's business starts and ends at the bell.",
+          "relationshipFacts": [
+            {
+              "path": "flags.lightfare_cord",
+              "here": true,
+              "elsewhere": false
+            },
+            {
+              "path": "flags.lightfare_call",
+              "here": false,
+              "elsewhere": true
+            }
+          ]
+        },
+        {
+          "outcome": "lightfare_second",
+          "otherOutcome": "lightfare_first",
+          "npc": "beyond-iona",
+          "acknowledgement": "lightfare_0_1",
+          "line": "The caller collects a proper wage here. Don't any of you try to pay that girl in commemorative teaspoons.",
+          "relationshipFacts": [
+            {
+              "path": "flags.lightfare_cord",
+              "here": false,
+              "elsewhere": true
+            },
+            {
+              "path": "flags.lightfare_call",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "quest": "cometnight",
+      "outcomes": [
+        {
+          "outcome": "cometnight_first",
+          "otherOutcome": "cometnight_second",
+          "npc": "beyond-iona",
+          "acknowledgement": "cometnight_1_0",
+          "line": "Those low lamps show the white of every step. First arrivals can take their time and see where to put a foot.",
+          "relationshipFacts": [
+            {
+              "path": "flags.cometnight_shade",
+              "here": true,
+              "elsewhere": false
+            },
+            {
+              "path": "flags.cometnight_observatory",
+              "here": false,
+              "elsewhere": true
+            }
+          ]
+        },
+        {
+          "outcome": "cometnight_second",
+          "otherOutcome": "cometnight_first",
+          "npc": "beyond-iona",
+          "acknowledgement": "cometnight_1_1",
+          "line": "Bell Court keeps the sky-room key. If a visiting astronomer mislays a scarf he can write to the scarf.",
+          "relationshipFacts": [
+            {
+              "path": "flags.cometnight_shade",
+              "here": false,
+              "elsewhere": true
+            },
+            {
+              "path": "flags.cometnight_observatory",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "quest": "moonholiday",
+      "outcomes": [
+        {
+          "outcome": "moonholiday_first",
+          "otherOutcome": "moonholiday_second",
+          "npc": "beyond-dot",
+          "acknowledgement": "moonholiday_0_0",
+          "line": "Going somewhere? Lovely. I might go somewhere too. The pilots can look up those blue stars and wish us both a nice trip.",
+          "relationshipFacts": [
+            {
+              "path": "flags.moonholiday_stars",
+              "here": true,
+              "elsewhere": false
+            },
+            {
+              "path": "flags.moonholiday_teacher",
+              "here": false,
+              "elsewhere": true
+            }
+          ]
+        },
+        {
+          "outcome": "moonholiday_second",
+          "otherOutcome": "moonholiday_first",
+          "npc": "beyond-dot",
+          "acknowledgement": "moonholiday_0_1",
+          "line": "My pilot class includes a very short section on things that are the moon's own business.",
+          "relationshipFacts": [
+            {
+              "path": "flags.moonholiday_stars",
+              "here": false,
+              "elsewhere": true
+            },
+            {
+              "path": "flags.moonholiday_teacher",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "quest": "mw_bough",
+      "outcomes": [
+        {
+          "outcome": "mw_bough_out_a",
+          "otherOutcome": "mw_bough_out_b",
+          "npc": "maud-withe",
+          "acknowledgement": "mw_bough_b00",
+          "line": "I reserve the low rail for children and adults who can demonstrate a persuasive shortage of knees. You're crew. That counts.",
+          "relationshipFacts": [
+            {
+              "path": "flags.mw_bough_rel_a",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        },
+        {
+          "outcome": "mw_bough_out_b",
+          "otherOutcome": "mw_bough_out_a",
+          "npc": "maud-withe",
+          "acknowledgement": "mw_bough_b01",
+          "line": "The shady end is yours when you want it. Kiln's tuning a blackbird today and the whole seat tickles.",
+          "relationshipFacts": [
+            {
+              "path": "flags.mw_bough_rel_b",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "quest": "mw_nose",
+      "outcomes": [
+        {
+          "outcome": "mw_nose_out_a",
+          "otherOutcome": "mw_nose_out_b",
+          "npc": "maud-withe",
+          "acknowledgement": "mw_nose_b10",
+          "line": "Pip's sniffers can tell plain soap at ten paces. I reserve the eleventh pace for my washing.",
+          "relationshipFacts": [
+            {
+              "path": "flags.mw_nose_rel_a",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        },
+        {
+          "outcome": "mw_nose_out_b",
+          "otherOutcome": "mw_nose_out_a",
+          "npc": "maud-withe",
+          "acknowledgement": "mw_nose_b11",
+          "line": "Our notched soap bins work with a wrapper on. Pip likes figuring it out without telling the whole street what time her nose got up.",
+          "relationshipFacts": [
+            {
+              "path": "flags.mw_nose_rel_b",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "quest": "nc_shift",
+      "outcomes": [
+        {
+          "outcome": "nc_shift_out_a",
+          "otherOutcome": "nc_shift_out_b",
+          "npc": "lilith",
+          "acknowledgement": "nc_shift_b00",
+          "line": "Seven past is the postal set. Come in, regular. You can hang your imaginary coat on the real hook with the blue clock over it.",
+          "relationshipFacts": [
+            {
+              "path": "flags.nc_shift_rel_a",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        },
+        {
+          "outcome": "nc_shift_out_b",
+          "otherOutcome": "nc_shift_out_a",
+          "npc": "lilith",
+          "acknowledgement": "nc_shift_b01",
+          "line": "The trolley has a squeaky wheel. It's in tune with the second track and I'd swear Ned filed it that way on purpose.",
+          "relationshipFacts": [
+            {
+              "path": "flags.nc_shift_rel_b",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "quest": "nc_tape",
+      "outcomes": [
+        {
+          "outcome": "nc_tape_out_a",
+          "otherOutcome": "nc_tape_out_b",
+          "npc": "lilith",
+          "acknowledgement": "nc_tape_b10",
+          "line": "Mags is on my bill, in type you can read from the street. That same woman can get twenty waist sizes on a cuff button.",
+          "relationshipFacts": [
+            {
+              "path": "flags.nc_tape_rel_a",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        },
+        {
+          "outcome": "nc_tape_out_b",
+          "otherOutcome": "nc_tape_out_a",
+          "npc": "lilith",
+          "acknowledgement": "nc_tape_b11",
+          "line": "I keep Mags's little C visible in the booth. A signature's a signature, even when you're the only one in the room who can read it.",
+          "relationshipFacts": [
+            {
+              "path": "flags.nc_tape_rel_b",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "quest": "sg_knock",
+      "outcomes": [
+        {
+          "outcome": "sg_knock_out_a",
+          "otherOutcome": "sg_knock_out_b",
+          "npc": "jean-day",
+          "acknowledgement": "sg_knock_b00",
+          "line": "One knock at my door gets an explanation. Two gets the note. If there's three it's generally the landlord and I keep very still.",
+          "relationshipFacts": [
+            {
+              "path": "flags.sg_knock_rel_a",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        },
+        {
+          "outcome": "sg_knock_out_b",
+          "otherOutcome": "sg_knock_out_a",
+          "npc": "jean-day",
+          "acknowledgement": "sg_knock_b01",
+          "line": "Thunder side's yours if you want a go. Funny how much more frightening a noise is when you know there might be a friend making it.",
+          "relationshipFacts": [
+            {
+              "path": "flags.sg_knock_rel_b",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "quest": "sg_duck",
+      "outcomes": [
+        {
+          "outcome": "sg_duck_out_a",
+          "otherOutcome": "sg_duck_out_b",
+          "npc": "jean-day",
+          "acknowledgement": "sg_duck_b10",
+          "line": "I'm guarding the prize curtain from aunties this evening. You can stretch out beside it. They generally see a determined pair of ribs and reconsider.",
+          "relationshipFacts": [
+            {
+              "path": "flags.sg_duck_rel_a",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        },
+        {
+          "outcome": "sg_duck_out_b",
+          "otherOutcome": "sg_duck_out_a",
+          "npc": "jean-day",
+          "acknowledgement": "sg_duck_b11",
+          "line": "If you draw the black duck after my tea break you'll get the waddle at full strength. I don't do the difficult bit on an empty stomach.",
+          "relationshipFacts": [
+            {
+              "path": "flags.sg_duck_rel_b",
+              "here": true,
+              "elsewhere": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "barks": [
+    {
+      "quest": "pelican-moult",
+      "npc": "sea-percy",
+      "bark": "pelican-moult-bark-0-0",
+      "before": {
+        "witness": "pelican-moult-a",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "pelican-moult-a",
+        "stepsCompleted": 3,
+        "outcome": "pelican-moult-a"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "pelican-moult",
+      "npc": "sea-percy",
+      "bark": "pelican-moult-bark-0-1",
+      "before": {
+        "witness": "pelican-moult-b",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "pelican-moult-b",
+        "stepsCompleted": 3,
+        "outcome": "pelican-moult-b"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "undertow-ball",
+      "npc": "sea-percy",
+      "bark": "undertow-ball-bark-1-0",
+      "before": {
+        "witness": "undertow-ball-a",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "undertow-ball-a",
+        "stepsCompleted": 3,
+        "outcome": "undertow-ball-a"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "undertow-ball",
+      "npc": "sea-percy",
+      "bark": "undertow-ball-bark-1-1",
+      "before": {
+        "witness": "undertow-ball-b",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "undertow-ball-b",
+        "stepsCompleted": 3,
+        "outcome": "undertow-ball-b"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "pelican-moult",
+      "npc": "sea-paraffin",
+      "bark": "pelican-moult-bark-1-0",
+      "before": {
+        "witness": "pelican-moult-a",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "pelican-moult-a",
+        "stepsCompleted": 3,
+        "outcome": "pelican-moult-a"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "pelican-moult",
+      "npc": "sea-paraffin",
+      "bark": "pelican-moult-bark-1-1",
+      "before": {
+        "witness": "pelican-moult-b",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "pelican-moult-b",
+        "stepsCompleted": 3,
+        "outcome": "pelican-moult-b"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "undertow-ball",
+      "npc": "sea-cutty",
+      "bark": "undertow-ball-bark-0-0",
+      "before": {
+        "witness": "undertow-ball-a",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "undertow-ball-a",
+        "stepsCompleted": 3,
+        "outcome": "undertow-ball-a"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "undertow-ball",
+      "npc": "sea-cutty",
+      "bark": "undertow-ball-bark-0-1",
+      "before": {
+        "witness": "undertow-ball-b",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "undertow-ball-b",
+        "stepsCompleted": 3,
+        "outcome": "undertow-ball-b"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "hollow-champion",
+      "npc": "peak-nose",
+      "bark": "hollow-champion-bark-0-0",
+      "before": {
+        "witness": "hollow-champion-a",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "hollow-champion-a",
+        "stepsCompleted": 3,
+        "outcome": "hollow-champion-a"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "hollow-champion",
+      "npc": "peak-nose",
+      "bark": "hollow-champion-bark-0-1",
+      "before": {
+        "witness": "hollow-champion-b",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "hollow-champion-b",
+        "stepsCompleted": 3,
+        "outcome": "hollow-champion-b"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "hollow-champion",
+      "npc": "peak-aggie",
+      "bark": "hollow-champion-bark-1-0",
+      "before": {
+        "witness": "hollow-champion-a",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "hollow-champion-a",
+        "stepsCompleted": 3,
+        "outcome": "hollow-champion-a"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "hollow-champion",
+      "npc": "peak-aggie",
+      "bark": "hollow-champion-bark-1-1",
+      "before": {
+        "witness": "hollow-champion-b",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "hollow-champion-b",
+        "stepsCompleted": 3,
+        "outcome": "hollow-champion-b"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "cold-dance",
+      "npc": "peak-aggie",
+      "bark": "cold-dance-bark-1-0",
+      "before": {
+        "witness": "cold-dance-a",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "cold-dance-a",
+        "stepsCompleted": 3,
+        "outcome": "cold-dance-a"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "cold-dance",
+      "npc": "peak-aggie",
+      "bark": "cold-dance-bark-1-1",
+      "before": {
+        "witness": "cold-dance-b",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "cold-dance-b",
+        "stepsCompleted": 3,
+        "outcome": "cold-dance-b"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "cold-dance",
+      "npc": "peak-brindle",
+      "bark": "cold-dance-bark-0-0",
+      "before": {
+        "witness": "cold-dance-a",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "cold-dance-a",
+        "stepsCompleted": 3,
+        "outcome": "cold-dance-a"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "cold-dance",
+      "npc": "peak-brindle",
+      "bark": "cold-dance-bark-0-1",
+      "before": {
+        "witness": "cold-dance-b",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "cold-dance-b",
+        "stepsCompleted": 3,
+        "outcome": "cold-dance-b"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "borrowed-flood",
+      "npc": "nile-esh",
+      "bark": "borrowed-flood-bark-0-0",
+      "before": {
+        "witness": "borrowed-flood-a",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "borrowed-flood-a",
+        "stepsCompleted": 3,
+        "outcome": "borrowed-flood-a"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "borrowed-flood",
+      "npc": "nile-esh",
+      "bark": "borrowed-flood-bark-0-1",
+      "before": {
+        "witness": "borrowed-flood-b",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "borrowed-flood-b",
+        "stepsCompleted": 3,
+        "outcome": "borrowed-flood-b"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "borrowed-flood",
+      "npc": "nile-nim",
+      "bark": "borrowed-flood-bark-1-0",
+      "before": {
+        "witness": "borrowed-flood-a",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "borrowed-flood-a",
+        "stepsCompleted": 3,
+        "outcome": "borrowed-flood-a"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "borrowed-flood",
+      "npc": "nile-nim",
+      "bark": "borrowed-flood-bark-1-1",
+      "before": {
+        "witness": "borrowed-flood-b",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "borrowed-flood-b",
+        "stepsCompleted": 3,
+        "outcome": "borrowed-flood-b"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "long-crocodile",
+      "npc": "nile-nim",
+      "bark": "long-crocodile-bark-0-0",
+      "before": {
+        "witness": "long-crocodile-a",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "long-crocodile-a",
+        "stepsCompleted": 3,
+        "outcome": "long-crocodile-a"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "long-crocodile",
+      "npc": "nile-nim",
+      "bark": "long-crocodile-bark-0-1",
+      "before": {
+        "witness": "long-crocodile-b",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "long-crocodile-b",
+        "stepsCompleted": 3,
+        "outcome": "long-crocodile-b"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "long-crocodile",
+      "npc": "nile-doctor",
+      "bark": "long-crocodile-bark-1-0",
+      "before": {
+        "witness": "long-crocodile-a",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "long-crocodile-a",
+        "stepsCompleted": 3,
+        "outcome": "long-crocodile-a"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "long-crocodile",
+      "npc": "nile-doctor",
+      "bark": "long-crocodile-bark-1-1",
+      "before": {
+        "witness": "long-crocodile-b",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "long-crocodile-b",
+        "stepsCompleted": 3,
+        "outcome": "long-crocodile-b"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "magnetcoat",
+      "npc": "industrial-francis",
+      "bark": "magnetcoat_0_0",
+      "before": {
+        "witness": "magnetcoat_first",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "magnetcoat_first",
+        "stepsCompleted": 3,
+        "outcome": "magnetcoat_first"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "magnetcoat",
+      "npc": "industrial-francis",
+      "bark": "magnetcoat_0_1",
+      "before": {
+        "witness": "magnetcoat_second",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "magnetcoat_second",
+        "stepsCompleted": 3,
+        "outcome": "magnetcoat_second"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "heelprint",
+      "npc": "industrial-francis",
+      "bark": "heelprint_1_0",
+      "before": {
+        "witness": "heelprint_first",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "heelprint_first",
+        "stepsCompleted": 3,
+        "outcome": "heelprint_first"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "heelprint",
+      "npc": "industrial-francis",
+      "bark": "heelprint_1_1",
+      "before": {
+        "witness": "heelprint_second",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "heelprint_second",
+        "stepsCompleted": 3,
+        "outcome": "heelprint_second"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "magnetcoat",
+      "npc": "industrial-mavis",
+      "bark": "magnetcoat_1_0",
+      "before": {
+        "witness": "magnetcoat_first",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "magnetcoat_first",
+        "stepsCompleted": 3,
+        "outcome": "magnetcoat_first"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "magnetcoat",
+      "npc": "industrial-mavis",
+      "bark": "magnetcoat_1_1",
+      "before": {
+        "witness": "magnetcoat_second",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "magnetcoat_second",
+        "stepsCompleted": 3,
+        "outcome": "magnetcoat_second"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "washsilk",
+      "npc": "industrial-mavis",
+      "bark": "washsilk_0_0",
+      "before": {
+        "witness": "washsilk_first",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "washsilk_first",
+        "stepsCompleted": 3,
+        "outcome": "washsilk_first"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "washsilk",
+      "npc": "industrial-mavis",
+      "bark": "washsilk_0_1",
+      "before": {
+        "witness": "washsilk_second",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "washsilk_second",
+        "stepsCompleted": 3,
+        "outcome": "washsilk_second"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "washsilk",
+      "npc": "industrial-verne",
+      "bark": "washsilk_1_0",
+      "before": {
+        "witness": "washsilk_first",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "washsilk_first",
+        "stepsCompleted": 3,
+        "outcome": "washsilk_first"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "washsilk",
+      "npc": "industrial-verne",
+      "bark": "washsilk_1_1",
+      "before": {
+        "witness": "washsilk_second",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "washsilk_second",
+        "stepsCompleted": 3,
+        "outcome": "washsilk_second"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "heelprint",
+      "npc": "industrial-verne",
+      "bark": "heelprint_0_0",
+      "before": {
+        "witness": "heelprint_first",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "heelprint_first",
+        "stepsCompleted": 3,
+        "outcome": "heelprint_first"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "heelprint",
+      "npc": "industrial-verne",
+      "bark": "heelprint_0_1",
+      "before": {
+        "witness": "heelprint_second",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "heelprint_second",
+        "stepsCompleted": 3,
+        "outcome": "heelprint_second"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "silvercup",
+      "npc": "appetit-mina",
+      "bark": "silvercup_0_0",
+      "before": {
+        "witness": "silvercup_first",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "silvercup_first",
+        "stepsCompleted": 3,
+        "outcome": "silvercup_first"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "silvercup",
+      "npc": "appetit-mina",
+      "bark": "silvercup_0_1",
+      "before": {
+        "witness": "silvercup_second",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "silvercup_second",
+        "stepsCompleted": 3,
+        "outcome": "silvercup_second"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "bakersmorning",
+      "npc": "appetit-mina",
+      "bark": "bakersmorning_1_0",
+      "before": {
+        "witness": "bakersmorning_first",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "bakersmorning_first",
+        "stepsCompleted": 3,
+        "outcome": "bakersmorning_first"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "bakersmorning",
+      "npc": "appetit-mina",
+      "bark": "bakersmorning_1_1",
+      "before": {
+        "witness": "bakersmorning_second",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "bakersmorning_second",
+        "stepsCompleted": 3,
+        "outcome": "bakersmorning_second"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "silvercup",
+      "npc": "appetit-sal",
+      "bark": "silvercup_1_0",
+      "before": {
+        "witness": "silvercup_first",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "silvercup_first",
+        "stepsCompleted": 3,
+        "outcome": "silvercup_first"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "silvercup",
+      "npc": "appetit-sal",
+      "bark": "silvercup_1_1",
+      "before": {
+        "witness": "silvercup_second",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "silvercup_second",
+        "stepsCompleted": 3,
+        "outcome": "silvercup_second"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "fenssupper",
+      "npc": "appetit-sal",
+      "bark": "fenssupper_0_0",
+      "before": {
+        "witness": "fenssupper_first",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "fenssupper_first",
+        "stepsCompleted": 3,
+        "outcome": "fenssupper_first"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "fenssupper",
+      "npc": "appetit-sal",
+      "bark": "fenssupper_0_1",
+      "before": {
+        "witness": "fenssupper_second",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "fenssupper_second",
+        "stepsCompleted": 3,
+        "outcome": "fenssupper_second"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "bakersmorning",
+      "npc": "appetit-orris",
+      "bark": "bakersmorning_0_0",
+      "before": {
+        "witness": "bakersmorning_first",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "bakersmorning_first",
+        "stepsCompleted": 3,
+        "outcome": "bakersmorning_first"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "bakersmorning",
+      "npc": "appetit-orris",
+      "bark": "bakersmorning_0_1",
+      "before": {
+        "witness": "bakersmorning_second",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "bakersmorning_second",
+        "stepsCompleted": 3,
+        "outcome": "bakersmorning_second"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "fenssupper",
+      "npc": "appetit-orris",
+      "bark": "fenssupper_1_0",
+      "before": {
+        "witness": "fenssupper_first",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "fenssupper_first",
+        "stepsCompleted": 3,
+        "outcome": "fenssupper_first"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "fenssupper",
+      "npc": "appetit-orris",
+      "bark": "fenssupper_1_1",
+      "before": {
+        "witness": "fenssupper_second",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "fenssupper_second",
+        "stepsCompleted": 3,
+        "outcome": "fenssupper_second"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "lightfare",
+      "npc": "beyond-iona",
+      "bark": "lightfare_0_0",
+      "before": {
+        "witness": "lightfare_first",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "lightfare_first",
+        "stepsCompleted": 3,
+        "outcome": "lightfare_first"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "lightfare",
+      "npc": "beyond-iona",
+      "bark": "lightfare_0_1",
+      "before": {
+        "witness": "lightfare_second",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "lightfare_second",
+        "stepsCompleted": 3,
+        "outcome": "lightfare_second"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "cometnight",
+      "npc": "beyond-iona",
+      "bark": "cometnight_1_0",
+      "before": {
+        "witness": "cometnight_first",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "cometnight_first",
+        "stepsCompleted": 3,
+        "outcome": "cometnight_first"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "cometnight",
+      "npc": "beyond-iona",
+      "bark": "cometnight_1_1",
+      "before": {
+        "witness": "cometnight_second",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "cometnight_second",
+        "stepsCompleted": 3,
+        "outcome": "cometnight_second"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "lightfare",
+      "npc": "beyond-dot",
+      "bark": "lightfare_1_0",
+      "before": {
+        "witness": "lightfare_first",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "lightfare_first",
+        "stepsCompleted": 3,
+        "outcome": "lightfare_first"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "lightfare",
+      "npc": "beyond-dot",
+      "bark": "lightfare_1_1",
+      "before": {
+        "witness": "lightfare_second",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "lightfare_second",
+        "stepsCompleted": 3,
+        "outcome": "lightfare_second"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "moonholiday",
+      "npc": "beyond-dot",
+      "bark": "moonholiday_0_0",
+      "before": {
+        "witness": "moonholiday_first",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "moonholiday_first",
+        "stepsCompleted": 3,
+        "outcome": "moonholiday_first"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "moonholiday",
+      "npc": "beyond-dot",
+      "bark": "moonholiday_0_1",
+      "before": {
+        "witness": "moonholiday_second",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "moonholiday_second",
+        "stepsCompleted": 3,
+        "outcome": "moonholiday_second"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "cometnight",
+      "npc": "beyond-anwen",
+      "bark": "cometnight_0_0",
+      "before": {
+        "witness": "cometnight_first",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "cometnight_first",
+        "stepsCompleted": 3,
+        "outcome": "cometnight_first"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "cometnight",
+      "npc": "beyond-anwen",
+      "bark": "cometnight_0_1",
+      "before": {
+        "witness": "cometnight_second",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "cometnight_second",
+        "stepsCompleted": 3,
+        "outcome": "cometnight_second"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "moonholiday",
+      "npc": "beyond-anwen",
+      "bark": "moonholiday_1_0",
+      "before": {
+        "witness": "moonholiday_first",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "moonholiday_first",
+        "stepsCompleted": 3,
+        "outcome": "moonholiday_first"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "moonholiday",
+      "npc": "beyond-anwen",
+      "bark": "moonholiday_1_1",
+      "before": {
+        "witness": "moonholiday_second",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "moonholiday_second",
+        "stepsCompleted": 3,
+        "outcome": "moonholiday_second"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "mw_bough",
+      "npc": "maud-withe",
+      "bark": "mw_bough_b00",
+      "before": {
+        "witness": "mw_bough_out_a",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "mw_bough_out_a",
+        "stepsCompleted": 3,
+        "outcome": "mw_bough_out_a"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "mw_bough",
+      "npc": "maud-withe",
+      "bark": "mw_bough_b01",
+      "before": {
+        "witness": "mw_bough_out_a",
+        "stepsCompleted": 0
+      },
+      "after": {
+        "witness": "mw_bough_out_b",
+        "stepsCompleted": 3,
+        "outcome": "mw_bough_out_b"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "mw_nose",
+      "npc": "maud-withe",
+      "bark": "mw_nose_b10",
+      "before": {
+        "witness": "mw_nose_out_a",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "mw_nose_out_a",
+        "stepsCompleted": 3,
+        "outcome": "mw_nose_out_a"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "mw_nose",
+      "npc": "maud-withe",
+      "bark": "mw_nose_b11",
+      "before": {
+        "witness": "mw_nose_out_a",
+        "stepsCompleted": 0
+      },
+      "after": {
+        "witness": "mw_nose_out_b",
+        "stepsCompleted": 3,
+        "outcome": "mw_nose_out_b"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "mw_bough",
+      "npc": "kiln-tick",
+      "bark": "mw_bough_b10",
+      "before": {
+        "witness": "mw_bough_out_a",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "mw_bough_out_a",
+        "stepsCompleted": 3,
+        "outcome": "mw_bough_out_a"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "mw_bough",
+      "npc": "kiln-tick",
+      "bark": "mw_bough_b11",
+      "before": {
+        "witness": "mw_bough_out_a",
+        "stepsCompleted": 0
+      },
+      "after": {
+        "witness": "mw_bough_out_b",
+        "stepsCompleted": 3,
+        "outcome": "mw_bough_out_b"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "mw_nose",
+      "npc": "pip-veil",
+      "bark": "mw_nose_b00",
+      "before": {
+        "witness": "mw_nose_out_a",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "mw_nose_out_a",
+        "stepsCompleted": 3,
+        "outcome": "mw_nose_out_a"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "mw_nose",
+      "npc": "pip-veil",
+      "bark": "mw_nose_b01",
+      "before": {
+        "witness": "mw_nose_out_a",
+        "stepsCompleted": 0
+      },
+      "after": {
+        "witness": "mw_nose_out_b",
+        "stepsCompleted": 3,
+        "outcome": "mw_nose_out_b"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "nc_shift",
+      "npc": "lilith",
+      "bark": "nc_shift_b00",
+      "before": {
+        "witness": "nc_shift_out_a",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "nc_shift_out_a",
+        "stepsCompleted": 3,
+        "outcome": "nc_shift_out_a"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "nc_shift",
+      "npc": "lilith",
+      "bark": "nc_shift_b01",
+      "before": {
+        "witness": "nc_shift_out_a",
+        "stepsCompleted": 0
+      },
+      "after": {
+        "witness": "nc_shift_out_b",
+        "stepsCompleted": 3,
+        "outcome": "nc_shift_out_b"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "nc_tape",
+      "npc": "lilith",
+      "bark": "nc_tape_b10",
+      "before": {
+        "witness": "nc_tape_out_a",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "nc_tape_out_a",
+        "stepsCompleted": 3,
+        "outcome": "nc_tape_out_a"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "nc_tape",
+      "npc": "lilith",
+      "bark": "nc_tape_b11",
+      "before": {
+        "witness": "nc_tape_out_a",
+        "stepsCompleted": 0
+      },
+      "after": {
+        "witness": "nc_tape_out_b",
+        "stepsCompleted": 3,
+        "outcome": "nc_tape_out_b"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "nc_shift",
+      "npc": "una-rue",
+      "bark": "nc_shift_b10",
+      "before": {
+        "witness": "nc_shift_out_a",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "nc_shift_out_a",
+        "stepsCompleted": 3,
+        "outcome": "nc_shift_out_a"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "nc_shift",
+      "npc": "una-rue",
+      "bark": "nc_shift_b11",
+      "before": {
+        "witness": "nc_shift_out_a",
+        "stepsCompleted": 0
+      },
+      "after": {
+        "witness": "nc_shift_out_b",
+        "stepsCompleted": 3,
+        "outcome": "nc_shift_out_b"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "nc_tape",
+      "npc": "mags-cotter",
+      "bark": "nc_tape_b00",
+      "before": {
+        "witness": "nc_tape_out_a",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "nc_tape_out_a",
+        "stepsCompleted": 3,
+        "outcome": "nc_tape_out_a"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "nc_tape",
+      "npc": "mags-cotter",
+      "bark": "nc_tape_b01",
+      "before": {
+        "witness": "nc_tape_out_a",
+        "stepsCompleted": 0
+      },
+      "after": {
+        "witness": "nc_tape_out_b",
+        "stepsCompleted": 3,
+        "outcome": "nc_tape_out_b"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "sg_knock",
+      "npc": "jean-day",
+      "bark": "sg_knock_b00",
+      "before": {
+        "witness": "sg_knock_out_a",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "sg_knock_out_a",
+        "stepsCompleted": 3,
+        "outcome": "sg_knock_out_a"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "sg_knock",
+      "npc": "jean-day",
+      "bark": "sg_knock_b01",
+      "before": {
+        "witness": "sg_knock_out_a",
+        "stepsCompleted": 0
+      },
+      "after": {
+        "witness": "sg_knock_out_b",
+        "stepsCompleted": 3,
+        "outcome": "sg_knock_out_b"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "sg_duck",
+      "npc": "jean-day",
+      "bark": "sg_duck_b10",
+      "before": {
+        "witness": "sg_duck_out_a",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "sg_duck_out_a",
+        "stepsCompleted": 3,
+        "outcome": "sg_duck_out_a"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "sg_duck",
+      "npc": "jean-day",
+      "bark": "sg_duck_b11",
+      "before": {
+        "witness": "sg_duck_out_a",
+        "stepsCompleted": 0
+      },
+      "after": {
+        "witness": "sg_duck_out_b",
+        "stepsCompleted": 3,
+        "outcome": "sg_duck_out_b"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "sg_knock",
+      "npc": "ferrule",
+      "bark": "sg_knock_b10",
+      "before": {
+        "witness": "sg_knock_out_a",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "sg_knock_out_a",
+        "stepsCompleted": 3,
+        "outcome": "sg_knock_out_a"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "sg_knock",
+      "npc": "ferrule",
+      "bark": "sg_knock_b11",
+      "before": {
+        "witness": "sg_knock_out_a",
+        "stepsCompleted": 0
+      },
+      "after": {
+        "witness": "sg_knock_out_b",
+        "stepsCompleted": 3,
+        "outcome": "sg_knock_out_b"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "sg_duck",
+      "npc": "velvet-pike",
+      "bark": "sg_duck_b00",
+      "before": {
+        "witness": "sg_duck_out_a",
+        "stepsCompleted": 2
+      },
+      "after": {
+        "witness": "sg_duck_out_a",
+        "stepsCompleted": 3,
+        "outcome": "sg_duck_out_a"
+      },
+      "hearingInRotation": 1
+    },
+    {
+      "quest": "sg_duck",
+      "npc": "velvet-pike",
+      "bark": "sg_duck_b01",
+      "before": {
+        "witness": "sg_duck_out_a",
+        "stepsCompleted": 0
+      },
+      "after": {
+        "witness": "sg_duck_out_b",
+        "stepsCompleted": 3,
+        "outcome": "sg_duck_out_b"
+      },
+      "hearingInRotation": 1
+    }
+  ]
+}

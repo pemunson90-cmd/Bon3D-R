@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "scope": "Finite condition enumeration plus actual runner branch witnesses; no browser or renderer",
+  "npcs": 28,
+  "scenes": 56,
+  "nodes": 298,
+  "choices": 337,
+  "barks": 115,
+  "dialogueWords": 12536,
+  "eligibleSceneConfigurations": 22912,
+  "terminalStates": 47104,
+  "edgeWitnesses": 337,
+  "jankScenes": 6,
+  "checks": [
+    "All nine regions have residents",
+    "All declared nodes and choices reachable",
+    "Every eligible condition state can finish",
+    "Actual runner commits and restores each branch witness",
+    "Abort and mid-exchange export roll back pending facts",
+    "Editorial rereads preserve persistent facts",
+    "Repeated barks avoid immediate repeats across reload",
+    "Jank requires master and effect",
+    "Invalid import is atomic"
+  ],
+  "warnings": []
+}

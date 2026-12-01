@@ -15,7 +15,8 @@ repeat-safe barks. Optional state-aware barks must not claim rewards or first me
 
 Scene: `id`, `npc`, `title`, `intent`, `priority` (100 intro, 80 quest, 60 follow-up,
 120 for optional jank), `when` (array), `entry` (node ID), `nodes` (object keyed by node ID).
-All scenes are once per notebook run, consumed on reaching an end node, not on opening.
+Ordinary scenes are once per notebook run, consumed on reaching an end node, not on opening.
+Quest offers may declare `repeatable: true` and must retire through their state conditions.
 Each node: `text`, optional `speaker` (literal NPC name or `Stage`), optional `end:true`,
 otherwise `choices` array. Each choice: `text`, `to`, optional `when`, optional `effects`.
 Provide at least two meaningful choices at the entry; use 4-8 nodes per scene with concise
@@ -26,7 +27,8 @@ Condition: `{ "path":"wing", "op":"eq", "value":true }`. Supported paths:
 `jank.enabled`, `jank.closeHeroPop`, `jank.looseCartWheels`, `flags.YOUR_FLAG_ID`.
 Use only `eq` or `ne` initially. Conditions in an array are AND. Missing flags read false.
 Effect: `{ "path":"flags.YOUR_FLAG_ID", "value":true }` (set only).
-Every used flag must be declared by that NPC. Flags are notebook-local boolean facts,
+Ordinary favor flags are declared by their NPC. The additive quest format declares shared flags
+once per quest; see [EXPANSION-CONTRACT.md](EXPANSION-CONTRACT.md). Flags are notebook-local boolean facts,
 inspectable and editable in the preview. Never award actual game collectibles or abilities.
 
 Regions: mourning-wood, necropolis, scareground, dead-sea, heights, de-nile,
@@ -45,5 +47,5 @@ level, quest, reward or mechanic that this dialogue preview does not implement.
 
 Root builds offline HTML by embedding JSON, engine, CSS and UI without external dependencies.
 Runtime choices evaluate current state; settings cannot change during a conversation.
-One-shot scenes select by priority then ID among eligible unread scenes; barks rotate without
+Scenes select by priority then ID among eligible unread scenes and repeatable quest offers; barks rotate without
 immediate repetition. Abort keeps authored scenes unread. Explicit rereading is separate.

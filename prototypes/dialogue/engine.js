@@ -1,7 +1,7 @@
 /* Independent draft dialogue runner. No game runtime imports or save access. */
 (() => {
   'use strict';
-  const VERSION = 'dialogue-fieldbook-0.3.0';
+  const VERSION = 'dialogue-fieldbook-0.4.0';
   const initial = () => ({ form: 'torso', wing: false, heart: false, companion: 'none', jank: { enabled: false, closeHeroPop: false, looseCartWheels: false }, flags: {} });
   const copy = value => JSON.parse(JSON.stringify(value));
   const get = (state, path) => path.split('.').reduce((v, key) => v?.[key], state) ?? false;
@@ -13,6 +13,14 @@
     if (keys.length === 1) state[path] = value;
     else state[keys[0]][keys[1]] = value;
   };
+  const allFlags = bank => [...bank.npcs.flatMap(n => n.flags), ...(bank.quests || []).flatMap(q => q.flags)];
+  const questView = (quest, state) => {
+    const outcomes = quest.outcomes.filter(o => matches(state, o.when));
+    const stages = quest.stages.filter(s => matches(state, s.when));
+    if (outcomes.length === 1 && !stages.length) return { status: 'complete', outcome: outcomes[0] };
+    if (!outcomes.length && stages.length === 1) return { status: 'active', stage: stages[0] };
+    return { status: 'conflict' };
+  };
   class Runner {
     constructor(bank) {
       this.bank = bank; this.state = initial(); this.seen = []; this.barkHistory = {};
@@ -20,14 +28,22 @@
     }
     event(type, data = {}) { this.transcript.push({ sequence: ++this.sequence, type, ...copy(data) }); if (this.transcript.length > 1200) this.transcript.shift(); }
     candidates(npcId) { return this.bank.scenes.filter(s => s.npc === npcId).sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id)); }
-    eligible(npcId) { return this.candidates(npcId).filter(s => !this.seen.includes(s.id) && matches(this.state, s.when)); }
+    eligible(npcId) { return this.candidates(npcId).filter(s => (!this.seen.includes(s.id) || s.repeatable) && matches(this.state, s.when)); }
+    quest(id) { return (this.bank.quests || []).find(q => q.id === id); }
+    resetQuest(id) {
+      if (this.active) return false;
+      const quest = this.quest(id); if (!quest) return false;
+      for (const flag of quest.flags) delete this.state.flags[flag.id];
+      this.seen = this.seen.filter(sceneId => !this.bank.scenes.some(s => s.id === sceneId && s.quest === id));
+      this.event('quest-reset', { id }); return true;
+    }
     talk(npcId) {
       if (this.active) return false;
       const scene = this.eligible(npcId)[0];
       if (scene) return this.start(scene.id);
       const npc = this.bank.npcs.find(n => n.id === npcId);
       if (!npc) return false;
-      const all = npc.barks.filter(b => matches(this.state, b.when));
+      const all = npc.barks.filter(b => matches(this.state, b.when)).sort((a,b) => (b.when?.length || 0) - (a.when?.length || 0));
       let history = this.barkHistory[npcId] || [];
       let choices = all.filter(b => !history.includes(b.id));
       if (!choices.length) { choices = all.filter(b => b.id !== history.at(-1)); history = history.slice(-1); }
@@ -81,11 +97,11 @@
       return { version: VERSION, state: copy(this.active ? this.active.snapshot : this.state), seen: [...this.seen], barkHistory: copy(this.barkHistory), transcript: copy(this.transcript), sequence: this.sequence };
     }
     restore(data) {
-      if (!data || data.version !== VERSION || !data.state || typeof data.state !== 'object') throw new Error('This is not a compatible Fieldbook notebook.');
+      if (!data || ![VERSION, 'dialogue-fieldbook-0.3.0'].includes(data.version) || !data.state || typeof data.state !== 'object') throw new Error('This is not a compatible Fieldbook notebook.');
       const s = data.state;
       if (!['torso','standing'].includes(s.form) || !['none','francis','nose','lilith'].includes(s.companion) || typeof s.wing !== 'boolean' || typeof s.heart !== 'boolean') throw new Error('Invalid body or companion conditions.');
       if (!s.jank || ['enabled','closeHeroPop','looseCartWheels'].some(k => typeof s.jank[k] !== 'boolean')) throw new Error('Invalid Legacy Jank conditions.');
-      const flags = new Set(this.bank.npcs.flatMap(n => n.flags.map(f => f.id)));
+      const flags = new Set(allFlags(this.bank).map(f => f.id));
       if (!s.flags || Object.entries(s.flags).some(([k,v]) => !flags.has(k) || typeof v !== 'boolean')) throw new Error('Unknown notebook facts.');
       if (!Array.isArray(data.seen) || data.seen.some(id => !this.bank.scenes.some(s => s.id === id))) throw new Error('Unknown scene in notebook.');
       const history = {};
@@ -94,7 +110,7 @@
         if (!Array.isArray(ids) || ids.length > n.barks.length + 1 || ids.some(id => !n.barks.some(b => b.id === id))) throw new Error('Invalid bark history.');
         history[n.id] = ids;
       }
-      const eventTypes = ['start', 'bark', 'line', 'choice', 'finish', 'abort', 'conditions'];
+      const eventTypes = ['start', 'bark', 'line', 'choice', 'finish', 'abort', 'conditions', 'quest-reset'];
       const invalidEvent = e => !e || !eventTypes.includes(e.type)
         || ['text', 'speaker', 'scene', 'node', 'npc', 'id'].some(k => e[k] !== undefined && typeof e[k] !== 'string')
         || (e.effects !== undefined && (!Array.isArray(e.effects) || e.effects.some(f => !f || typeof f.path !== 'string' || !flags.has(f.path.replace(/^flags\./, '')) || !f.path.startsWith('flags.') || typeof f.value !== 'boolean')));
@@ -103,5 +119,5 @@
       this.sequence = Number.isSafeInteger(data.sequence) && data.sequence >= 0 ? data.sequence : this.transcript.length; this.active = null;
     }
   }
-  globalThis.DialogueCore = { VERSION, initial, matches, explain, get, set, Runner };
+  globalThis.DialogueCore = { VERSION, initial, matches, explain, get, set, allFlags, questView, Runner };
 })();

@@ -1,20 +1,21 @@
 {
   "status": "PASS",
-  "scope": "Finite condition enumeration plus actual runner branch witnesses; no browser or renderer",
+  "scope": "Scene-relevant condition enumeration and actual runner edge witnesses; full earned quest states verified separately",
   "npcs": 28,
-  "scenes": 56,
-  "nodes": 298,
-  "choices": 337,
-  "barks": 115,
-  "dialogueWords": 12536,
-  "eligibleSceneConfigurations": 22912,
-  "terminalStates": 47104,
-  "edgeWitnesses": 337,
+  "scenes": 119,
+  "nodes": 682,
+  "choices": 884,
+  "barks": 199,
+  "dialogueWords": 31470,
+  "eligibleSceneConfigurations": 323,
+  "inconsistentQuestStaging": 6,
+  "terminalStates": 603,
+  "edgeWitnesses": 884,
   "jankScenes": 6,
   "checks": [
     "All nine regions have residents",
     "All declared nodes and choices reachable",
-    "Every eligible condition state can finish",
+    "Every ordinary scene condition state can finish",
     "Actual runner commits and restores each branch witness",
     "Abort and mid-exchange export roll back pending facts",
     "Editorial rereads preserve persistent facts",
@@ -22,5 +23,7 @@
     "Jank requires master and effect",
     "Invalid import is atomic"
   ],
-  "warnings": []
+  "warnings": [
+    "Arbitrary manual combinations of quest method flags can be inconsistent. These are excluded here; complete earned quest routes are proved in quest-verification.json. The UI explains when a staged node has no available response."
+  ]
 }

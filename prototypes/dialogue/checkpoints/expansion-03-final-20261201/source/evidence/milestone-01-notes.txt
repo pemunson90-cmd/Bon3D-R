@@ -1,0 +1,5 @@
+Milestone 1: first offline fieldbook artifact, before all atlas writing arrived.
+13 residents, 26 exchanges, 52 barks. Engine and UI syntax checked with local Node.
+Artifact: milestone-01-fieldbook.html
+SHA256: 65acc27e37f543e76ee2bda873a1f578251a1313a38bcabfb6140d6e30608157
+No browser was opened. This is a recovery artifact, not rendered acceptance evidence.

@@ -1,0 +1,15 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: pelican-moult-return:wait: no available response
+    at file:///C:/Users/Archi/Documents/Codex%20Homebase%20C/Bon3D-R-astra-dialogue-20261201/prototypes/dialogue/verify.mjs:56:14 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.14.1

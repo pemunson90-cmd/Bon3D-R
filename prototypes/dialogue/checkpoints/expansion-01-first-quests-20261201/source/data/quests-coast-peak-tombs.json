@@ -1,0 +1,1286 @@
+{
+  "npcs": [],
+  "scenes": [
+    {
+      "id": "pelican-moult-offer",
+      "quest": "pelican-moult",
+      "npc": "sea-percy",
+      "title": "The occupied umbrella stand",
+      "intent": "Hear what Percy needs before he can leave the umbrella stand.",
+      "priority": 90,
+      "when": [
+        {
+          "path": "flags.pelican-moult_taken",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.pelican-moult_settled",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "repeatable": true,
+      "entry": "open",
+      "nodes": {
+        "open": {
+          "text": "Please don’t put an umbrella in here. Yes, it’s a handsome mahogany stand. It is also occupied all the way down. I’m between shells at present and have had quite enough of being mistaken for a pink umbrella handle.",
+          "choices": [
+            {
+              "text": "[Settle between the stand and the foyer windows.]",
+              "to": "window"
+            },
+            {
+              "text": "[Nudge the empty whelk shell by the tiles.]",
+              "to": "shell"
+            },
+            {
+              "text": "[Back away from the stand.]",
+              "to": "later"
+            }
+          ]
+        },
+        "window": {
+          "text": "The bridal party has hired the foyer until low tide. The last time I moulted in front of a wedding I made it into the album. Page nine. “The Unfortunate Canapé.” I would prefer a little say in the matter this year.",
+          "choices": [
+            {
+              "text": "[Brace the stand while Percy tests the opening.]",
+              "to": "terms"
+            },
+            {
+              "text": "[Leave the stand in peace.]",
+              "to": "later"
+            }
+          ]
+        },
+        "shell": {
+          "text": "Mine, yes. Broad through the shoulders, two good turns in it, and if a person sneezes next door you don’t hear their teeth hit the glass. Between it and me are twelve yards of polished tile.",
+          "choices": [
+            {
+              "text": "[Tilt towards the lamp operator outside.]",
+              "to": "terms"
+            }
+          ]
+        },
+        "terms": {
+          "text": "Paraffin knows where the old sun curtains went. A private passage would do. So would a bit of company, provided I get to choose it. Please do impress upon her that I am crossing a floor, not unveiling a sculpture.",
+          "choices": [
+            {
+              "text": "[Bump the skirting board beside Paraffin’s lamp cord.]",
+              "to": "take",
+              "effects": [
+                {
+                  "path": "flags.pelican-moult_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Ease back to the foyer door.]",
+              "to": "later"
+            }
+          ]
+        },
+        "take": {
+          "text": "Much obliged. I shall stay exactly here, exercising the extraordinary authority of night porter to declare the Hotel Pelican temporarily full up with umbrellas.",
+          "end": true
+        },
+        "later": {
+          "text": "Quite all right. If you come by later and the stand has wandered six inches, that was a perfectly ordinary mahogany twitch.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "pelican-moult-work",
+      "quest": "pelican-moult",
+      "npc": "sea-paraffin",
+      "title": "Something between the windows",
+      "intent": "Ask Paraffin to arrange and rehearse cover across the foyer.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.pelican-moult_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.pelican-moult_worked",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.pelican-moult_settled",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "open",
+      "nodes": {
+        "open": {
+          "text": "Percy in the brolly stand again? I’ve got canvas from the old artificial sunrise. And I’ve got three people wanting to take his luggage shift while he’s tender. He gets prickly about kindness when he’s the only one receiving any.",
+          "choices": [
+            {
+              "text": "[Press the low edge of the folded canvas to the floor.]",
+              "to": "canvas"
+            },
+            {
+              "text": "[Nudge the row of little luggage trolleys together.]",
+              "to": "train"
+            },
+            {
+              "text": "[Stand inside the hanging curtain to check its height.]",
+              "to": "tall",
+              "when": [
+                {
+                  "path": "form",
+                  "op": "eq",
+                  "value": "standing"
+                }
+              ]
+            },
+            {
+              "text": "[Lean towards Francis and the crooked trolley wheel.]",
+              "to": "axle",
+              "when": [
+                {
+                  "path": "companion",
+                  "op": "eq",
+                  "value": "francis"
+                }
+              ]
+            }
+          ]
+        },
+        "canvas": {
+          "text": "A skirt from the umbrella stand to the new shell. I can fasten the high end. Brace the bottom, would you? There’s enough light underneath to see his way, never enough for the wedding photographer.",
+          "choices": [
+            {
+              "text": "[Pin the hem with a shoulder while Paraffin fastens it.]",
+              "to": "blackout",
+              "effects": [
+                {
+                  "path": "flags.pelican-moult_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_first",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_second",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Let the canvas settle and turn towards the trolleys.]",
+              "to": "train"
+            }
+          ]
+        },
+        "train": {
+          "text": "No sheet over him. Baggage crew gathers with towels round their shoulders. Each carries one ludicrous parcel. He can leave the stand whenever he likes and just be the smallest daft thing crossing that lobby.",
+          "choices": [
+            {
+              "text": "[Bump the first trolley onto its felt runner.]",
+              "to": "parade",
+              "effects": [
+                {
+                  "path": "flags.pelican-moult_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_second",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_first",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Back into the folds of canvas.]",
+              "to": "canvas"
+            }
+          ]
+        },
+        "tall": {
+          "text": "Good. I could see your top rib till you took the slack out there. A tall guest at the window could have seen too. There’s a brass hook right where I want it.",
+          "choices": [
+            {
+              "text": "[Lean into the slack while Paraffin fixes the hook.]",
+              "to": "blackout",
+              "effects": [
+                {
+                  "path": "flags.pelican-moult_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_first",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_second",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "axle": {
+          "text": "Francis has found the washer. Look at him trying to put it back without waking the fellow asleep on the trunk. That’s the sort of porter we could use.",
+          "choices": [
+            {
+              "text": "[Brace the cart for Francis and the first porter.]",
+              "to": "parade",
+              "effects": [
+                {
+                  "path": "flags.pelican-moult_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_second",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_first",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "blackout": {
+          "text": "Walked it the length of the hem myself. Twelve yards of shade. Take that news to Percy and give him the whole night to decide when to use it.",
+          "end": true
+        },
+        "parade": {
+          "text": "We have a route. There goes the first suitcase, containing exactly one hardboiled egg. Best tell Percy before we run out of things too ridiculous to deserve attention.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "pelican-moult-return",
+      "quest": "pelican-moult",
+      "npc": "sea-percy",
+      "title": "Last across the tiles",
+      "intent": "Return to Percy and help him reach the new shell.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.pelican-moult_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.pelican-moult_worked",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.pelican-moult_settled",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "open",
+      "nodes": {
+        "open": {
+          "text": "I have got as far as putting one leg on the tile. Remarkable how long a person can appear to be on the point of doing something while doing this little of it.",
+          "choices": [
+            {
+              "text": "[Wait by the stand until a second leg appears.]",
+              "to": "wait"
+            },
+            {
+              "text": "[Rest in the shadow of the low canvas.]",
+              "to": "hem",
+              "when": [
+                {
+                  "path": "flags.pelican-moult_first",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Match the slow sway of the baggage crew.]",
+              "to": "crew",
+              "when": [
+                {
+                  "path": "flags.pelican-moult_second",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "wait": {
+          "text": "You know, alone with the mirror I quite like this colour. It’s a rather fine prawn pink. We shall discuss whether that is a compliment at some other time. I believe I am ready.",
+          "choices": [
+            {
+              "text": "[Settle beside the private passage.]",
+              "to": "hem",
+              "when": [
+                {
+                  "path": "flags.pelican-moult_first",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Move into the gap between two trolleys.]",
+              "to": "crew",
+              "when": [
+                {
+                  "path": "flags.pelican-moult_second",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "hem": {
+          "text": "See the ripple in the middle? That’s me. I’d ask you to hold the door at the far end, but I think what I should really like is to do the last inch myself.",
+          "choices": [
+            {
+              "text": "[Brace the hem and leave the last inch clear.]",
+              "to": "private",
+              "effects": [
+                {
+                  "path": "flags.pelican-moult_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_bond_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_bond_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Ease away from the doorway and wait for the latch.]",
+              "to": "private",
+              "effects": [
+                {
+                  "path": "flags.pelican-moult_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_bond_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_bond_b",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "crew": {
+          "text": "Paraffin has balanced a tea cosy on her head. It has ear holes and neither of them fits. I have found the particular person I should like to walk beside.",
+          "choices": [
+            {
+              "text": "[Make room alongside Paraffin.]",
+              "to": "shift",
+              "effects": [
+                {
+                  "path": "flags.pelican-moult_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_bond_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_bond_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Hold the rear of the procession steady.]",
+              "to": "shift",
+              "effects": [
+                {
+                  "path": "flags.pelican-moult_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_bond_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_bond_a",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "private": {
+          "text": "There. A shell with room to turn round in. I have left the porter’s door on the latch for you. One knock when you want company, none at all when you want to sit. I do know the difference now.",
+          "end": true
+        },
+        "shift": {
+          "text": "New shell fits. Paraffin has volunteered to carry bags on moulting nights. She wants you in the crew too. Next time somebody else can be soft and I’ll carry the egg. They’re worth looking foolish for, some people.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "undertow-ball-offer",
+      "quest": "undertow-ball",
+      "npc": "sea-cutty",
+      "title": "A hole in the winning goal",
+      "intent": "Find out what Cutty did to the Undertow Eleven’s ball.",
+      "priority": 90,
+      "when": [
+        {
+          "path": "flags.undertow-ball_taken",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.undertow-ball_settled",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "repeatable": true,
+      "entry": "open",
+      "nodes": {
+        "open": {
+          "text": "Have you ever tried to photograph the winning goal from inside a football? Spare me the technical objections. They have all arrived quite forcibly, including one from the man whose name was written round the valve.",
+          "choices": [
+            {
+              "text": "[Lean against the collapsed leather.]",
+              "to": "leather"
+            },
+            {
+              "text": "[Turn towards the lumpy cork float on the camera.]",
+              "to": "float"
+            },
+            {
+              "text": "[Ease away from the goal mouth.]",
+              "to": "later"
+            }
+          ]
+        },
+        "leather": {
+          "text": "Eleven names in bootblack and one little cross for an eel who can’t write. I thought the seam would stretch round my lens. Next thing the captain is standing there with two halves and I have a lovely picture of her knee.",
+          "choices": [
+            {
+              "text": "[Brace the leather against Cutty’s gearbag.]",
+              "to": "bargain"
+            }
+          ]
+        },
+        "float": {
+          "text": "My camera float is round enough. No good for football unless the goal is on the surface and nobody minds spending all afternoon waiting for the ball to come down.",
+          "choices": [
+            {
+              "text": "[Nudge the float towards the leather.]",
+              "to": "bargain"
+            }
+          ]
+        },
+        "bargain": {
+          "text": "Percy was their kit man before he took the hotel on. He’ll tell you whether the leather can be saved or the float made fit to play. Either way it comes out of my pocket. No photograph is worth giving eleven kids a Sunday without football.",
+          "choices": [
+            {
+              "text": "[Press the halves together in the open gearbag.]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.undertow-ball_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Leave the bag open for another day.]",
+              "to": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text": "Thank you. I’m going to try saying “I split your ball” until the words “in pursuit of a quite magnificent picture” stop coming out after it.",
+          "end": true
+        },
+        "later": {
+          "text": "I’ll wait by the touchline. I deserve the seaweed the goalie is presently stuffing into my shoes.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "undertow-ball-work",
+      "quest": "undertow-ball",
+      "npc": "sea-percy",
+      "title": "A ball that comes back down",
+      "intent": "Work with Percy to repair the team ball or balance a replacement.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.undertow-ball_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.undertow-ball_worked",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.undertow-ball_settled",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "open",
+      "nodes": {
+        "open": {
+          "text": "Sunday league? I can smell that leather from here. We used to stuff the old ones with bath sponges. Bounce like a wet onion, but it makes every goal a considerable personal achievement.",
+          "choices": [
+            {
+              "text": "[Pin the two signed halves together on the bench.]",
+              "to": "seam"
+            },
+            {
+              "text": "[Set the camera float rocking in the test bucket.]",
+              "to": "bucket"
+            },
+            {
+              "text": "[Draw the loose sinkers towards the float with Heart On.]",
+              "to": "heart",
+              "when": [
+                {
+                  "path": "heart",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "seam": {
+          "text": "Good hide. My shell-polish bag would make a patch. The big stitch will go right across the captain’s name, but I’ve seen where she kicks and she’ll wear it in pretty quick herself.",
+          "choices": [
+            {
+              "text": "[Hold the leather taut while Percy draws the seam.]",
+              "to": "patched",
+              "effects": [
+                {
+                  "path": "flags.undertow-ball_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_first",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_second",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Let the seam rest and test the float.]",
+              "to": "bucket"
+            }
+          ]
+        },
+        "bucket": {
+          "text": "If I weight that cork with just enough lead it’ll stay down without becoming a lump of misery. You be my goalpost. If it rises past your collar we want another little weight.",
+          "choices": [
+            {
+              "text": "[Brace beside the bucket while Percy tries three sinkers.]",
+              "to": "balanced",
+              "effects": [
+                {
+                  "path": "flags.undertow-ball_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_second",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_first",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Tilt towards the signed leather.]",
+              "to": "seam"
+            }
+          ]
+        },
+        "heart": {
+          "text": "Splendid. All the sinkers in reach at once and only my brass house number stuck to your chest. Return that one, please. Otherwise somebody will check into you by mistake.",
+          "choices": [
+            {
+              "text": "[Lean beside the cork while Percy fits the weights.]",
+              "to": "balanced",
+              "effects": [
+                {
+                  "path": "flags.undertow-ball_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_second",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_first",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "patched": {
+          "text": "There’s the ball. One tatty signature now reads “Gert, Capta.” Everybody calls her that anyway. Tell Cutty the seam belongs in any portrait of this lot.",
+          "end": true
+        },
+        "balanced": {
+          "text": "Down it goes, up it comes, right back into the reach of the smallest player. Cutty may have to learn to carry a camera without a float. It’s character building for us all.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "undertow-ball-return",
+      "quest": "undertow-ball",
+      "npc": "sea-cutty",
+      "title": "The photograph they keep",
+      "intent": "Give the team a ball and settle who gets the victory print.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.undertow-ball_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.undertow-ball_worked",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.undertow-ball_settled",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "open",
+      "nodes": {
+        "open": {
+          "text": "I told them. Short version. They made me repeat it so the eel could hear. Now the captain wants to know what goes into the team photograph and what goes into the match.",
+          "choices": [
+            {
+              "text": "[Wait beside the empty spot in the front row.]",
+              "to": "line"
+            },
+            {
+              "text": "[Roll the patched ball towards the middle of the group.]",
+              "to": "original",
+              "when": [
+                {
+                  "path": "flags.undertow-ball_first",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Bump the weighted float towards the centre mark.]",
+              "to": "sub",
+              "when": [
+                {
+                  "path": "flags.undertow-ball_second",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "line": {
+          "text": "The little one at the end keeps scooting over for me. The little one is the goalie whose seaweed is still in my left shoe. That seems a fairly broad hint.",
+          "choices": [
+            {
+              "text": "[Brace the signed ball in front of the captain.]",
+              "to": "original",
+              "when": [
+                {
+                  "path": "flags.undertow-ball_first",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Settle on the spare players’ side of the mark.]",
+              "to": "sub",
+              "when": [
+                {
+                  "path": "flags.undertow-ball_second",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "original": {
+          "text": "You want the scar facing the lens? So do they. Stupid of me. I was about to turn the damn thing to its good side. That great cross stitch is how the next lot know it was theirs.",
+          "choices": [
+            {
+              "text": "[Hold the stitched side to the lens for the players.]",
+              "to": "print",
+              "effects": [
+                {
+                  "path": "flags.undertow-ball_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_bond_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_bond_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Ease aside so the team positions its own ball.]",
+              "to": "print",
+              "effects": [
+                {
+                  "path": "flags.undertow-ball_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_bond_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_bond_b",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "sub": {
+          "text": "The float plays a treat and the captain’s keeping it. Percy says we may play with him on Wednesdays if we promise to practise passing before we start taking glamorous overhead photographs.",
+          "choices": [
+            {
+              "text": "[Bump the ball back to the goalie for practice.]",
+              "to": "bench",
+              "effects": [
+                {
+                  "path": "flags.undertow-ball_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_bond_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_bond_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Settle beside the spare shirts on Percy’s bench.]",
+              "to": "bench",
+              "effects": [
+                {
+                  "path": "flags.undertow-ball_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_bond_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_bond_a",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "print": {
+          "text": "That print belongs on the wall where they change. Next time they pick the angle. First time I’ve photographed a winning side and had the captain congratulate me for keeping my lens out of her tackle.",
+          "end": true
+        },
+        "bench": {
+          "text": "There are two spare shirts on that bench and your name is on one of them. The other has a picture of a camera with a line through it. Fair. I wonder if anybody has a spare pair of shoes.",
+          "end": true
+        }
+      }
+    }
+  ],
+  "quests": [
+    {
+      "id": "pelican-moult",
+      "region": "dead-sea",
+      "title": "The night porter sheds",
+      "summary": "Percy has outgrown his shell. Arrange a private crossing of the hotel foyer with Paraffin before the ebb.",
+      "npcs": [
+        "sea-percy",
+        "sea-paraffin"
+      ],
+      "flags": [
+        {
+          "id": "pelican-moult_taken",
+          "label": "Porter cover agreed",
+          "description": "Percy asked the visitor to arrange cover for his moult.",
+          "kind": "quest",
+          "owner": "sea-percy"
+        },
+        {
+          "id": "pelican-moult_worked",
+          "label": "A crossing prepared",
+          "description": "Paraffin tested a route through the foyer.",
+          "kind": "quest",
+          "owner": "sea-paraffin"
+        },
+        {
+          "id": "pelican-moult_first",
+          "label": "Dark passage",
+          "description": "A curtain makes a private passage for a single crab.",
+          "kind": "quest",
+          "owner": "sea-paraffin"
+        },
+        {
+          "id": "pelican-moult_second",
+          "label": "Porters in procession",
+          "description": "A luggage parade lets Percy choose his own company.",
+          "kind": "quest",
+          "owner": "sea-paraffin"
+        },
+        {
+          "id": "pelican-moult_settled",
+          "label": "New shell occupied",
+          "description": "Percy reached the new shell on his own terms.",
+          "kind": "quest",
+          "owner": "sea-percy"
+        },
+        {
+          "id": "pelican-moult_bond_a",
+          "label": "Percy leaves the latch off",
+          "description": "Percy trusts the visitor with quiet access when the porter’s door is shut.",
+          "kind": "relationship",
+          "owner": "sea-percy"
+        },
+        {
+          "id": "pelican-moult_bond_b",
+          "label": "Paraffin shares the watch",
+          "description": "Paraffin welcomes the visitor on the baggage crew and takes a regular turn carrying for others.",
+          "kind": "relationship",
+          "owner": "sea-paraffin"
+        }
+      ],
+      "stages": [
+        {
+          "id": "pelican-moult-offer",
+          "title": "The occupied umbrella stand",
+          "description": "Hear what Percy needs before he can leave the umbrella stand.",
+          "when": [
+            {
+              "path": "flags.pelican-moult_taken",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.pelican-moult_settled",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "pelican-moult-offer"
+          ]
+        },
+        {
+          "id": "pelican-moult-work",
+          "title": "Something between the windows",
+          "description": "Ask Paraffin to arrange and rehearse cover across the foyer.",
+          "when": [
+            {
+              "path": "flags.pelican-moult_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.pelican-moult_worked",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.pelican-moult_settled",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "pelican-moult-work"
+          ]
+        },
+        {
+          "id": "pelican-moult-return",
+          "title": "Last across the tiles",
+          "description": "Return to Percy and help him reach the new shell.",
+          "when": [
+            {
+              "path": "flags.pelican-moult_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.pelican-moult_worked",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.pelican-moult_settled",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "pelican-moult-return"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "pelican-moult-a",
+          "title": "Quiet at the porter’s door",
+          "text": "Percy made the crossing under canvas and leaves his porter’s door on the latch for a visitor who knows when to knock.",
+          "when": [
+            {
+              "path": "flags.pelican-moult_settled",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.pelican-moult_bond_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "pelican-moult-b",
+          "title": "Welcome on the baggage shift",
+          "text": "Percy crossed among friends. Paraffin took a regular baggage shift and asks the visitor to keep a place in the line.",
+          "when": [
+            {
+              "path": "flags.pelican-moult_settled",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.pelican-moult_bond_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "undertow-ball",
+      "region": "dead-sea",
+      "title": "The Undertow Eleven",
+      "summary": "Cutty split the team ball getting a photograph. Help make things right before the tide turns the pitch.",
+      "npcs": [
+        "sea-cutty",
+        "sea-percy"
+      ],
+      "flags": [
+        {
+          "id": "undertow-ball_taken",
+          "label": "Restitution promised",
+          "description": "Cutty agreed to make the Undertow Eleven whole.",
+          "kind": "quest",
+          "owner": "sea-cutty"
+        },
+        {
+          "id": "undertow-ball_worked",
+          "label": "A ball prepared",
+          "description": "Percy helped find something the team could actually play with.",
+          "kind": "quest",
+          "owner": "sea-percy"
+        },
+        {
+          "id": "undertow-ball_first",
+          "label": "Old ball patched",
+          "description": "The team ball keeps its signatures and acquires a substantial leather patch.",
+          "kind": "quest",
+          "owner": "sea-percy"
+        },
+        {
+          "id": "undertow-ball_second",
+          "label": "Float put into play",
+          "description": "Cutty’s cork camera float becomes the team’s replacement ball.",
+          "kind": "quest",
+          "owner": "sea-percy"
+        },
+        {
+          "id": "undertow-ball_settled",
+          "label": "Team accepted the settlement",
+          "description": "The team received the ball and a say in its picture.",
+          "kind": "quest",
+          "owner": "sea-cutty"
+        },
+        {
+          "id": "undertow-ball_bond_a",
+          "label": "Cutty keeps the old ball in frame",
+          "description": "Cutty trusts the visitor to choose a truthful picture and asks before touching team equipment.",
+          "kind": "relationship",
+          "owner": "sea-cutty"
+        },
+        {
+          "id": "undertow-ball_bond_b",
+          "label": "Percy saves a place on the bench",
+          "description": "Percy invites the photographer and the visitor to join spare-player practice.",
+          "kind": "relationship",
+          "owner": "sea-percy"
+        }
+      ],
+      "stages": [
+        {
+          "id": "undertow-ball-offer",
+          "title": "A hole in the winning goal",
+          "description": "Find out what Cutty did to the Undertow Eleven’s ball.",
+          "when": [
+            {
+              "path": "flags.undertow-ball_taken",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.undertow-ball_settled",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "undertow-ball-offer"
+          ]
+        },
+        {
+          "id": "undertow-ball-work",
+          "title": "A ball that comes back down",
+          "description": "Work with Percy to repair the team ball or balance a replacement.",
+          "when": [
+            {
+              "path": "flags.undertow-ball_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.undertow-ball_worked",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.undertow-ball_settled",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "undertow-ball-work"
+          ]
+        },
+        {
+          "id": "undertow-ball-return",
+          "title": "The photograph they keep",
+          "description": "Give the team a ball and settle who gets the victory print.",
+          "when": [
+            {
+              "path": "flags.undertow-ball_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.undertow-ball_worked",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.undertow-ball_settled",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "undertow-ball-return"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "undertow-ball-a",
+          "title": "A scar in the team photograph",
+          "text": "The team kept its signed ball. Cutty printed its patch for the clubhouse and gives the players a say in future pictures.",
+          "when": [
+            {
+              "path": "flags.undertow-ball_settled",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.undertow-ball_bond_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "undertow-ball-b",
+          "title": "Two substitutes on the bench",
+          "text": "The team took the converted float. Percy invites Cutty and the visitor to Wednesday practice, including the boring drills.",
+          "when": [
+            {
+              "path": "flags.undertow-ball_settled",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.undertow-ball_bond_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "npcExtensions": [
+    {
+      "id": "sea-percy",
+      "barks": [
+        {
+          "id": "pelican-moult-bark-0-0",
+          "text": "Porter’s latch is up. The kettle is just beyond reach from the doorway, which is how I persuade guests to stay.",
+          "when": [
+            {
+              "path": "flags.pelican-moult_bond_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "pelican-moult-bark-0-1",
+          "text": "I do a luggage shift on moulting nights. A person looks quite dignified carrying one egg once they’ve had enough practice.",
+          "when": [
+            {
+              "path": "flags.pelican-moult_bond_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "undertow-ball-bark-1-0",
+          "text": "Gert’s signed ball is back on the peg. Young eel got to mark the patch. It is a very accomplished cross.",
+          "when": [
+            {
+              "path": "flags.undertow-ball_bond_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "undertow-ball-bark-1-1",
+          "text": "Your places at Wednesday practice are here. You don’t have to bring your own seaweed. We are lavishly provided for.",
+          "when": [
+            {
+              "path": "flags.undertow-ball_bond_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sea-paraffin",
+      "barks": [
+        {
+          "id": "pelican-moult-bark-1-0",
+          "text": "Canvas is folded where Percy likes it. I’ve learnt to knock before adjusting his light.",
+          "when": [
+            {
+              "path": "flags.pelican-moult_bond_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "pelican-moult-bark-1-1",
+          "text": "Your place is with us porters. First rule is everybody gets carried in a pinch. Second rule concerns the egg.",
+          "when": [
+            {
+              "path": "flags.pelican-moult_bond_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sea-cutty",
+      "barks": [
+        {
+          "id": "undertow-ball-bark-0-0",
+          "text": "The players choose how their ball sits in the frame. They’ll correct my lighting next, and probably have a point.",
+          "when": [
+            {
+              "path": "flags.undertow-ball_bond_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "undertow-ball-bark-0-1",
+          "text": "Percy says Wednesdays are for passing. Apparently you have to pass the ball even when the light is absolutely perfect.",
+          "when": [
+            {
+              "path": "flags.undertow-ball_bond_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

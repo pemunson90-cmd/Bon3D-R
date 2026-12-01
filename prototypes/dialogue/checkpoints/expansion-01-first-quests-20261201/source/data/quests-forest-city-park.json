@@ -1,0 +1,1226 @@
+{
+  "npcs": [],
+  "scenes": [
+    {
+      "id": "mw_bough_offer",
+      "quest": "mw_bough",
+      "npc": "maud-withe",
+      "title": "Maud's loose elbow",
+      "intent": "Decide whether to find a use for Maud's fallen branch.",
+      "priority": 90,
+      "repeatable": true,
+      "when": [
+        {
+          "path": "flags.mw_bough_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.mw_bough_taken",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Here's my left elbow, dear. Came down in the wind. I've had three offers for firewood and one gentleman who wanted to varnish it and put it above his bed. I'd rather have a use for the little groove.",
+          "choices": [
+            {
+              "text": "[Fit a rib into the smooth groove.]",
+              "to": "groove"
+            },
+            {
+              "text": "[Brace against the split end.]",
+              "to": "split"
+            }
+          ]
+        },
+        "groove": {
+          "text": "That's where the ferry children put their thumbs when they climbed my bank. I didn't know I could miss being climbed. Kiln can tell you whether it'll take a bolt, or whether the middle's gone hollow.",
+          "choices": [
+            {
+              "text": "[Tip the sound end toward Kiln's rounds.]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.mw_bough_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Stay with Maud a little longer.]",
+              "to": "later"
+            }
+          ]
+        },
+        "split": {
+          "text": "Quite clean. Wind had the decency to do the job while I was asleep. Now my elbow's lying in the grass and all the fellows with saws have opinions about what a lady ought to do with it.",
+          "choices": [
+            {
+              "text": "[Rock once beside Kiln's white assessment mark.]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.mw_bough_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Settle on the warm side of her trunk.]",
+              "to": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text": "Thank you. Take him the loose sliver tucked under your ribs. Tell him... well, he can tell a good deal from a sliver. And I trust him to ask before he cuts anything.",
+          "end": true
+        },
+        "later": {
+          "text": "You're right to take a minute. I spent a hundred and seventeen years growing the thing. It can lie about a bit without anybody declaring it a waste.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "mw_bough_work",
+      "quest": "mw_bough",
+      "npc": "kiln-tick",
+      "title": "A length of good wood",
+      "intent": "Work with Kiln to try a low ferry rail or a seat that carries sound.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.mw_bough_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.mw_bough_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.mw_bough_ready",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "I know that grain. Maud held up the ferry queue with this once when a whole bank of mud slid away. I've got a low rail chalked out here and a listening bench chalked on the other side. Two decent cuts. Enough wood for one.",
+          "choices": [
+            {
+              "text": "[Lean on the rail marks at passenger height.]",
+              "to": "rail"
+            },
+            {
+              "text": "[Rest against the hollow and feel for an echo.]",
+              "to": "bench"
+            },
+            {
+              "text": "[Stand over the chalk line at the height of a ferry adult.]",
+              "to": "tall",
+              "when": [
+                {
+                  "path": "form",
+                  "op": "eq",
+                  "value": "standing"
+                }
+              ]
+            }
+          ]
+        },
+        "rail": {
+          "text": "That's the height. Adults have the rope up top. The little ones have been hanging off a succession of increasingly irritated coat-tails. A low rail gives them a proper bit of shore of their own.",
+          "choices": [
+            {
+              "text": "[Hold the narrow sample steady against the post.]",
+              "to": "railEnd",
+              "effects": [
+                {
+                  "path": "flags.mw_bough_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_bough_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_bough_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Shift over to the hollow section.]",
+              "to": "bench"
+            }
+          ]
+        },
+        "bench": {
+          "text": "Tap one end and feel the other. The wood carries it. There's a whole row of old mill hands who can't hear the evening birds over the ringing in their ears anymore. They could sit their bones down and get the song through there.",
+          "choices": [
+            {
+              "text": "[Rock with the vibration at the far end.]",
+              "to": "benchEnd",
+              "effects": [
+                {
+                  "path": "flags.mw_bough_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_bough_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_bough_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Ease the straight sample toward the ferry marks.]",
+              "to": "rail"
+            }
+          ]
+        },
+        "tall": {
+          "text": "See where the little groove comes? Below your knees. If we mount it at adult height the very people who made the mark won't be able to touch it. Glad somebody brought a tall bit of leg to this discussion.",
+          "choices": [
+            {
+              "text": "[Set the sample against the lower mark.]",
+              "to": "railEnd",
+              "effects": [
+                {
+                  "path": "flags.mw_bough_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_bough_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_bough_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Settle near the hollow instead.]",
+              "to": "bench"
+            }
+          ]
+        },
+        "railEnd": {
+          "text": "I'll bring my auger. I'll fit it low and I'll throw in a bit of oil for the winter. Let Maud have the final say. I don't take a commission for guessing what a tree wants.",
+          "end": true
+        },
+        "benchEnd": {
+          "text": "I'll bore the ends by ear when she says the word. Come round when I'm tuning it. You're one of the few listeners I know with the good sense to bring a whole sounding box.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "mw_bough_home",
+      "quest": "mw_bough",
+      "npc": "maud-withe",
+      "title": "A second life for the groove",
+      "intent": "Return to Maud and choose the bough's lasting use.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.mw_bough_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.mw_bough_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.mw_bough_ready",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Kiln left me both chalk drawings and a bill for one cup of tea. He's circled the one he thinks will work best. Before I sign away my elbow, have a minute with me and that little groove.",
+          "choices": [
+            {
+              "text": "[Lean into the lower rail mark.]",
+              "to": "rail",
+              "when": [
+                {
+                  "path": "flags.mw_bough_a",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Settle where the listening seat would go.]",
+              "to": "bench",
+              "when": [
+                {
+                  "path": "flags.mw_bough_b",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Rest against the groove between the two drawings.]",
+              "to": "both"
+            }
+          ]
+        },
+        "both": {
+          "text": "My first thought was to keep the little thumbprints under glass. But they're only there because the children got to put their thumbs wherever they liked. I think I can bear letting people wear some new marks on me.",
+          "choices": [
+            {
+              "text": "[Move to the child-height ferry post.]",
+              "to": "rail"
+            },
+            {
+              "text": "[Move to the hollow beside the mill path.]",
+              "to": "bench"
+            }
+          ]
+        },
+        "rail": {
+          "text": "A handrail, then. I'll tell the boatwoman to bring the little ones up first for a change, instead of asking them to wait underneath the elbows of everybody who happens to own a hat.",
+          "choices": [
+            {
+              "text": "[Press the drawing flat against the ferry post.]",
+              "to": "ra",
+              "effects": [
+                {
+                  "path": "flags.mw_bough_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_bough_rel_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_bough_rel_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Return to the groove before settling it.]",
+              "to": "both"
+            }
+          ]
+        },
+        "bench": {
+          "text": "A listening bench. I'll put it near enough to the working roots that I can tell who's sitting with me. At my age it's a rare pleasure to offer somebody a seat without having to grow one first.",
+          "choices": [
+            {
+              "text": "[Hold the seat drawing against the hollow wood.]",
+              "to": "be",
+              "effects": [
+                {
+                  "path": "flags.mw_bough_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_bough_rel_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_bough_rel_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Return to the groove before settling it.]",
+              "to": "both"
+            }
+          ]
+        },
+        "ra": {
+          "text": "Done. Ferry crew has two new members, my elbow and you. You can mind the first crossing with me. Anybody tries to hurry the little ones, they answer to the lady with the rest of the tree.",
+          "end": true
+        },
+        "be": {
+          "text": "There. When I feel the birds through that little bit of myself I'll know you've a chance to hear them too. Come sit on the shady end. We needn't talk. I'm exceptionally qualified for my half of that bargain.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "mw_nose_offer",
+      "quest": "mw_nose",
+      "npc": "pip-veil",
+      "title": "Nothing before eleven",
+      "intent": "Hear what Pip needs during mornings without a sense of smell.",
+      "priority": 90,
+      "repeatable": true,
+      "when": [
+        {
+          "path": "flags.mw_nose_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.mw_nose_taken",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "I've just sold a pie-scented soap as unscented. Lady came back smelling of steak and trailed by eight devoted terriers. I did refund her. I did also ask which cut of steak. It was professionally important.",
+          "choices": [
+            {
+              "text": "[Settle beside the two soap dishes.]",
+              "to": "dishes"
+            },
+            {
+              "text": "[Wait by the window until Pip finishes counting.]",
+              "to": "count"
+            }
+          ]
+        },
+        "dishes": {
+          "text": "My nose doesn't wake up till eleven these days. All my other bits are up at six. Same two soaps to sell every morning, one for the hunting lodge, one for people who prefer to go unaccompanied by hounds.",
+          "choices": [
+            {
+              "text": "[Lean toward Maud's laundry basket.]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.mw_nose_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Give the counter back to Pip.]",
+              "to": "later"
+            }
+          ]
+        },
+        "count": {
+          "text": "Eight dogs on Monday, twelve on Wednesday. By Friday I could send a single customer out wearing sausages and send for the census. Maud runs an entire wash without ever looking at a label. I'd like to know how she manages.",
+          "choices": [
+            {
+              "text": "[Bump the sample tin into Maud's washing basket.]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.mw_nose_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Let the tin settle back by the scales.]",
+              "to": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text": "Ask her about the plain wash. No medicines involved, thank goodness. If you come back accompanied by twelve hungry dogs I'll know she chose the other tin.",
+          "end": true
+        },
+        "later": {
+          "text": "Fair enough. Back on the shelf with these until lunch. A closed shop for one morning does considerably less damage than a personal scent called Gravy.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "mw_nose_work",
+      "quest": "mw_nose",
+      "npc": "maud-withe",
+      "title": "The washerwoman's alphabet",
+      "intent": "Try Maud's two ways of identifying the morning soap.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.mw_nose_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.mw_nose_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.mw_nose_ready",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Plain soap? Everybody here has a nose except the laundry churn, and I'm beginning to have my suspicions about that. You can borrow our noses, dear, or you can borrow my pegboard. Try them both.",
+          "choices": [
+            {
+              "text": "[Push a closed sample dish onto the public washboard.]",
+              "to": "panel"
+            },
+            {
+              "text": "[Brush a rib across the notched wooden pegs.]",
+              "to": "pegs"
+            },
+            {
+              "text": "[Draw the heart-marked metal peg to the sample dish.]",
+              "to": "metal",
+              "when": [
+                {
+                  "path": "heart",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "panel": {
+          "text": "One at a time, behind a clean cloth. The mill hands have strong opinions about smells. Ask them if they like a soap and we'll be here till winter. Ask which one smells of a beefsteak and they're all little scholars.",
+          "choices": [
+            {
+              "text": "[Set a second dish beside the first for a blind sniff.]",
+              "to": "pa",
+              "effects": [
+                {
+                  "path": "flags.mw_nose_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_nose_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_nose_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Try the wooden notches instead.]",
+              "to": "pegs"
+            }
+          ]
+        },
+        "pegs": {
+          "text": "One notch for plain, two for scented. Manufacturer crimps the blocks differently underneath, where nobody thinks to feel. We can mark the bins by touch before the wrappers come off. Keep Pip's business between Pip and her soap.",
+          "choices": [
+            {
+              "text": "[Match the single crimp to the single notch.]",
+              "to": "pe",
+              "effects": [
+                {
+                  "path": "flags.mw_nose_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_nose_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_nose_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Slide a dish over to the sniffing cloth.]",
+              "to": "panel"
+            }
+          ]
+        },
+        "metal": {
+          "text": "There's the single notch without you even touching it. You can do wonderful things with a heart. Don't lend that trick to the laundry. Last time the pegs got attracted to each other my drawers went halfway to town.",
+          "choices": [
+            {
+              "text": "[Nest the single-crimp sample against the peg.]",
+              "to": "pe",
+              "effects": [
+                {
+                  "path": "flags.mw_nose_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_nose_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_nose_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Push a sample onto the washboard.]",
+              "to": "panel"
+            }
+          ]
+        },
+        "pa": {
+          "text": "Bring Pip before the wash starts. She can bring you too. We have room for another witness and you won't try to turn it into a discussion about your uncle's unusually sensitive spaniel.",
+          "end": true
+        },
+        "pe": {
+          "text": "Here's the spare board. Pip can keep it year round, even if she gets her mornings back. If she asks what she owes me, tell her to stop sending me soap wrapped in pictures of clean washing. Makes the customers fussy.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "mw_nose_home",
+      "quest": "mw_nose",
+      "npc": "pip-veil",
+      "title": "In the shop window",
+      "intent": "Agree on a morning routine that Pip will actually use.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.mw_nose_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.mw_nose_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.mw_nose_ready",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "I'm ready. I've told the terriers to disperse. They have chosen to interpret this as a special kind of sit. What would a morning in this shop look like if I could stop meeting it with my nose first?",
+          "choices": [
+            {
+              "text": "[Set the sample dishes out for the morning panel.]",
+              "to": "panel",
+              "when": [
+                {
+                  "path": "flags.mw_nose_a",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Rest a rib against the notches on Maud's pegboard.]",
+              "to": "pegs",
+              "when": [
+                {
+                  "path": "flags.mw_nose_b",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Slide between the wash basket and the quiet back counter.]",
+              "to": "both"
+            }
+          ]
+        },
+        "both": {
+          "text": "I like an audience. I also like having two square feet of shop where nobody knows anything about me except that I keep very good string. Quite a relief to find either arrangement would leave me with most of myself.",
+          "choices": [
+            {
+              "text": "[Push both dishes toward the window.]",
+              "to": "panel"
+            },
+            {
+              "text": "[Move beside the single-notched bin.]",
+              "to": "pegs"
+            }
+          ]
+        },
+        "panel": {
+          "text": "Let's have them. Their names go on my window. If I'm getting the credit for every strange smell in this shop, the people who actually know what's in the soap deserve the credit for the ordinary one.",
+          "choices": [
+            {
+              "text": "[Hold the list against the window for Pip.]",
+              "to": "pa",
+              "effects": [
+                {
+                  "path": "flags.mw_nose_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_nose_rel_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_nose_rel_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Ease the list back to the counter.]",
+              "to": "both"
+            }
+          ]
+        },
+        "pegs": {
+          "text": "I'd like my quiet mornings. Feel along the bin with me. You can do that over a wrapper and it won't bruise anybody's pride. I can ask a friend to check when I'm tired without closing the entire shop.",
+          "choices": [
+            {
+              "text": "[Settle against the second crimp while Pip checks the first.]",
+              "to": "pe",
+              "effects": [
+                {
+                  "path": "flags.mw_nose_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_nose_rel_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_nose_rel_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Ease back to the two dishes.]",
+              "to": "both"
+            }
+          ]
+        },
+        "pa": {
+          "text": "Pip Veil and the Morning Noses. Looks like a very unsuccessful band. First chair by the window is yours. You can tell me which one was plain by waiting until exactly nothing happens.",
+          "end": true
+        },
+        "pe": {
+          "text": "Right. You and I can sort plain soap in pitch darkness at six in the morning. I can't imagine a less glamorous superpower. I can't quite tell you what a weight it's taken off my cap.",
+          "end": true
+        }
+      }
+    }
+  ],
+  "quests": [
+    {
+      "id": "mw_bough",
+      "region": "mourning-wood",
+      "title": "Something to do with an elbow",
+      "summary": "Maud's fallen bough has a thumb-worn groove. Help her and Kiln choose which hands will wear it next.",
+      "npcs": [
+        "maud-withe",
+        "kiln-tick"
+      ],
+      "flags": [
+        {
+          "id": "mw_bough_taken",
+          "label": "Brief accepted",
+          "description": "The resident has entrusted the visitor with this request.",
+          "kind": "quest",
+          "owner": "maud-withe"
+        },
+        {
+          "id": "mw_bough_ready",
+          "label": "Arrangement made",
+          "description": "The other resident has worked out an arrangement with the visitor.",
+          "kind": "quest",
+          "owner": "maud-withe"
+        },
+        {
+          "id": "mw_bough_done",
+          "label": "Terms acknowledged",
+          "description": "The initiating resident has heard the result and acknowledged the agreement.",
+          "kind": "quest",
+          "owner": "maud-withe"
+        },
+        {
+          "id": "mw_bough_a",
+          "label": "Kiln will fit the rail",
+          "description": "Kiln trusts the visitor to help the smallest ferry passengers get a grip on the bank.",
+          "kind": "relationship",
+          "owner": "kiln-tick"
+        },
+        {
+          "id": "mw_bough_b",
+          "label": "Kiln will tune the seat",
+          "description": "Kiln will welcome the visitor to the listening bench where working birds test a note.",
+          "kind": "relationship",
+          "owner": "kiln-tick"
+        },
+        {
+          "id": "mw_bough_rel_a",
+          "label": "A place on the ferry crew",
+          "description": "Maud takes responsibility for the handrail and invites the visitor to help her welcome the little ferry riders.",
+          "kind": "relationship",
+          "owner": "maud-withe"
+        },
+        {
+          "id": "mw_bough_rel_b",
+          "label": "Somewhere to be quiet",
+          "description": "Maud keeps the listening seat in common use and offers the visitor her quiet company there.",
+          "kind": "relationship",
+          "owner": "maud-withe"
+        }
+      ],
+      "stages": [
+        {
+          "id": "mw_bough_offer",
+          "title": "Maud's loose elbow",
+          "description": "Decide whether to find a use for Maud's fallen branch.",
+          "when": [
+            {
+              "path": "flags.mw_bough_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.mw_bough_taken",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "mw_bough_offer"
+          ]
+        },
+        {
+          "id": "mw_bough_work",
+          "title": "A length of good wood",
+          "description": "Work with Kiln to try a low ferry rail or a seat that carries sound.",
+          "when": [
+            {
+              "path": "flags.mw_bough_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.mw_bough_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_bough_ready",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "mw_bough_work"
+          ]
+        },
+        {
+          "id": "mw_bough_home",
+          "title": "A second life for the groove",
+          "description": "Return to Maud and choose the bough's lasting use.",
+          "when": [
+            {
+              "path": "flags.mw_bough_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.mw_bough_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_bough_ready",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "scenes": [
+            "mw_bough_home"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "mw_bough_out_a",
+          "title": "A place on the ferry crew",
+          "text": "Maud takes responsibility for the handrail and invites the visitor to help her welcome the little ferry riders.",
+          "when": [
+            {
+              "path": "flags.mw_bough_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_bough_rel_a",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_bough_rel_b",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "mw_bough_out_b",
+          "title": "Somewhere to be quiet",
+          "text": "Maud keeps the listening seat in common use and offers the visitor her quiet company there.",
+          "when": [
+            {
+              "path": "flags.mw_bough_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_bough_rel_b",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_bough_rel_a",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mw_nose",
+      "region": "mourning-wood",
+      "title": "Pip's morning nose",
+      "summary": "Pip's sense of smell keeps late hours. Help the chemist arrange another way to sort the shop's plain soap.",
+      "npcs": [
+        "pip-veil",
+        "maud-withe"
+      ],
+      "flags": [
+        {
+          "id": "mw_nose_taken",
+          "label": "Brief accepted",
+          "description": "The resident has entrusted the visitor with this request.",
+          "kind": "quest",
+          "owner": "pip-veil"
+        },
+        {
+          "id": "mw_nose_ready",
+          "label": "Arrangement made",
+          "description": "The other resident has worked out an arrangement with the visitor.",
+          "kind": "quest",
+          "owner": "pip-veil"
+        },
+        {
+          "id": "mw_nose_done",
+          "label": "Terms acknowledged",
+          "description": "The initiating resident has heard the result and acknowledged the agreement.",
+          "kind": "quest",
+          "owner": "pip-veil"
+        },
+        {
+          "id": "mw_nose_a",
+          "label": "Maud lends her washboard",
+          "description": "Maud trusts the visitor to bring blind samples to a public morning sniff at her washboard.",
+          "kind": "relationship",
+          "owner": "maud-withe"
+        },
+        {
+          "id": "mw_nose_b",
+          "label": "Maud shares her peg code",
+          "description": "Maud trusts the visitor with her tactile system for sorting the shop's unscented laundry stock.",
+          "kind": "relationship",
+          "owner": "maud-withe"
+        },
+        {
+          "id": "mw_nose_rel_a",
+          "label": "A seat at the sniff",
+          "description": "Pip names the washday panel as co-authors of the morning soap list and saves a place for the visitor.",
+          "kind": "relationship",
+          "owner": "pip-veil"
+        },
+        {
+          "id": "mw_nose_rel_b",
+          "label": "The chemist's second reader",
+          "description": "Pip entrusts the visitor with the tactile soap check and keeps a private morning work routine.",
+          "kind": "relationship",
+          "owner": "pip-veil"
+        }
+      ],
+      "stages": [
+        {
+          "id": "mw_nose_offer",
+          "title": "Nothing before eleven",
+          "description": "Hear what Pip needs during mornings without a sense of smell.",
+          "when": [
+            {
+              "path": "flags.mw_nose_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.mw_nose_taken",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "mw_nose_offer"
+          ]
+        },
+        {
+          "id": "mw_nose_work",
+          "title": "The washerwoman's alphabet",
+          "description": "Try Maud's two ways of identifying the morning soap.",
+          "when": [
+            {
+              "path": "flags.mw_nose_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.mw_nose_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_nose_ready",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "mw_nose_work"
+          ]
+        },
+        {
+          "id": "mw_nose_home",
+          "title": "In the shop window",
+          "description": "Agree on a morning routine that Pip will actually use.",
+          "when": [
+            {
+              "path": "flags.mw_nose_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.mw_nose_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_nose_ready",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "scenes": [
+            "mw_nose_home"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "mw_nose_out_a",
+          "title": "A seat at the sniff",
+          "text": "Pip names the washday panel as co-authors of the morning soap list and saves a place for the visitor.",
+          "when": [
+            {
+              "path": "flags.mw_nose_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_nose_rel_a",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_nose_rel_b",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "mw_nose_out_b",
+          "title": "The chemist's second reader",
+          "text": "Pip entrusts the visitor with the tactile soap check and keeps a private morning work routine.",
+          "when": [
+            {
+              "path": "flags.mw_nose_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_nose_rel_b",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_nose_rel_a",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "npcExtensions": [
+    {
+      "id": "maud-withe",
+      "barks": [
+        {
+          "id": "mw_bough_b00",
+          "text": "I reserve the low rail for children and adults who can demonstrate a persuasive shortage of knees. You're crew. That counts.",
+          "when": [
+            {
+              "path": "flags.mw_bough_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_bough_rel_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "mw_bough_b01",
+          "text": "The shady end is yours when you want it. Kiln's tuning a blackbird today and the whole seat tickles.",
+          "when": [
+            {
+              "path": "flags.mw_bough_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_bough_rel_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "mw_nose_b10",
+          "text": "Pip's sniffers can tell plain soap at ten paces. I reserve the eleventh pace for my washing.",
+          "when": [
+            {
+              "path": "flags.mw_nose_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_nose_rel_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "mw_nose_b11",
+          "text": "Our notched soap bins work with a wrapper on. Pip likes figuring it out without telling the whole street what time her nose got up.",
+          "when": [
+            {
+              "path": "flags.mw_nose_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_nose_rel_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kiln-tick",
+      "barks": [
+        {
+          "id": "mw_bough_b10",
+          "text": "Maud's rail gets shinier every week. You can see who's getting taller by where the shine stops.",
+          "when": [
+            {
+              "path": "flags.mw_bough_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_bough_rel_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "mw_bough_b11",
+          "text": "There's a beetle with bass ambitions living under our listening bench. I told it you'd be an understanding audience.",
+          "when": [
+            {
+              "path": "flags.mw_bough_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_bough_rel_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pip-veil",
+      "barks": [
+        {
+          "id": "mw_nose_b00",
+          "text": "Morning Noses set out the good cups. There's a place by the window for the member who does the exceptionally difficult job of keeping quiet.",
+          "when": [
+            {
+              "path": "flags.mw_nose_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_nose_rel_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "mw_nose_b01",
+          "text": "Second reader! There's a spare notch board under the counter for you. Lovely quiet morning for a pair of people not selling anybody a steak.",
+          "when": [
+            {
+              "path": "flags.mw_nose_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_nose_rel_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

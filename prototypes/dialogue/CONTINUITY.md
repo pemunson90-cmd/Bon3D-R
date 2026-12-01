@@ -29,3 +29,9 @@ The jokes are hidden unless both the master and individual effect are on.
 Promotion path: Pat reviews a scene and its state branches, chooses which details to accept,
 then a separately authorized runtime integration records only the resulting on-screen continuity.
 This candidate makes no such promotion.
+
+The v0.4 expansion adds negotiated obligations and relationship consequences involving these
+draft residents. Their decisions about privacy, credit, restitution, work, performance and shared
+spaces belong only to the local notebook. Distinct outcomes are alternatives, not simultaneous
+history. Resetting a quest for comparison does not assert that a person has forgotten an event in
+the campaign. All original scenes and barks are preserved; nothing is promoted to the root ledger.

@@ -1,0 +1,3702 @@
+{
+  "npcs": [],
+  "scenes": [
+    {
+      "id": "mw_bough_offer",
+      "quest": "mw_bough",
+      "npc": "maud-withe",
+      "title": "Maud's loose elbow",
+      "intent": "Decide whether to find a use for Maud's fallen branch.",
+      "priority": 90,
+      "repeatable": true,
+      "when": [
+        {
+          "path": "flags.mw_bough_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.mw_bough_taken",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Here's my left elbow, dear. Came down in the wind. I've had three offers for firewood and one gentleman who wanted to varnish it and put it above his bed. I'd rather have a use for the little groove.",
+          "choices": [
+            {
+              "text": "[Fit a rib into the smooth groove.]",
+              "to": "groove"
+            },
+            {
+              "text": "[Brace against the split end.]",
+              "to": "split"
+            }
+          ]
+        },
+        "groove": {
+          "text": "That's where the ferry children put their thumbs when they climbed my bank. I didn't know I could miss being climbed. Kiln can tell you whether it'll take a bolt, or whether the middle's gone hollow.",
+          "choices": [
+            {
+              "text": "[Tip the sound end toward Kiln's rounds.]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.mw_bough_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Stay with Maud a little longer.]",
+              "to": "later"
+            }
+          ]
+        },
+        "split": {
+          "text": "Quite clean. Wind had the decency to do the job while I was asleep. Now my elbow's lying in the grass and all the fellows with saws have opinions about what a lady ought to do with it.",
+          "choices": [
+            {
+              "text": "[Rock once beside Kiln's white assessment mark.]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.mw_bough_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Settle on the warm side of her trunk.]",
+              "to": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text": "Thank you. Hold still while I tuck a loose sliver between those ribs. Tell him... well, he can tell a good deal from a sliver. And I trust him to ask before he cuts anything.",
+          "end": true
+        },
+        "later": {
+          "text": "You're right to take a minute. I spent a hundred and seventeen years growing the thing. It can lie about a bit without anybody declaring it a waste.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "mw_bough_work",
+      "quest": "mw_bough",
+      "npc": "kiln-tick",
+      "title": "A length of good wood",
+      "intent": "Work with Kiln to try a low ferry rail or a seat that carries sound.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.mw_bough_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.mw_bough_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.mw_bough_ready",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "I know that grain. Maud held up the ferry queue with this once when a whole bank of mud slid away. I've got a low rail chalked out here and a listening bench chalked on the other side. Two decent cuts. Enough wood for one.",
+          "choices": [
+            {
+              "text": "[Lean on the rail marks at passenger height.]",
+              "to": "rail"
+            },
+            {
+              "text": "[Rest against the hollow and feel for an echo.]",
+              "to": "bench"
+            },
+            {
+              "text": "[Stand over the chalk line at the height of a ferry adult.]",
+              "to": "tall",
+              "when": [
+                {
+                  "path": "form",
+                  "op": "eq",
+                  "value": "standing"
+                }
+              ]
+            }
+          ]
+        },
+        "rail": {
+          "text": "That's the height. Adults have the rope up top. The little ones have been hanging off a succession of increasingly irritated coat-tails. A low rail gives them a proper bit of shore of their own.",
+          "choices": [
+            {
+              "text": "[Hold the narrow sample steady against the post.]",
+              "to": "railEnd",
+              "effects": [
+                {
+                  "path": "flags.mw_bough_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_bough_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_bough_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Shift over to the hollow section.]",
+              "to": "bench"
+            }
+          ]
+        },
+        "bench": {
+          "text": "Tap one end and feel the other. The wood carries it. There's a whole row of old mill hands who can't hear the evening birds over the ringing in their ears anymore. They could sit their bones down and get the song through there.",
+          "choices": [
+            {
+              "text": "[Rock with the vibration at the far end.]",
+              "to": "benchEnd",
+              "effects": [
+                {
+                  "path": "flags.mw_bough_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_bough_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_bough_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Ease the straight sample toward the ferry marks.]",
+              "to": "rail"
+            }
+          ]
+        },
+        "tall": {
+          "text": "See where the little groove comes? Below your knees. If we mount it at adult height the very people who made the mark won't be able to touch it. Glad somebody brought a tall bit of leg to this discussion.",
+          "choices": [
+            {
+              "text": "[Set the sample against the lower mark.]",
+              "to": "railEnd",
+              "effects": [
+                {
+                  "path": "flags.mw_bough_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_bough_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_bough_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Settle near the hollow instead.]",
+              "to": "bench"
+            }
+          ]
+        },
+        "railEnd": {
+          "text": "I'll bring my auger. I'll fit it low and I'll throw in a bit of oil for the winter. Let Maud have the final say. I don't take a commission for guessing what a tree wants.",
+          "end": true
+        },
+        "benchEnd": {
+          "text": "I'll bore the ends by ear when she says the word. Come round when I'm tuning it. You're one of the few listeners I know with the good sense to bring a whole sounding box.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "mw_bough_home",
+      "quest": "mw_bough",
+      "npc": "maud-withe",
+      "title": "A second life for the groove",
+      "intent": "Return to Maud and choose the bough's lasting use.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.mw_bough_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.mw_bough_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.mw_bough_ready",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Kiln left me both chalk drawings and a bill for one cup of tea. He's circled the one he thinks will work best. Before I sign away my elbow, have a minute with me and that little groove.",
+          "choices": [
+            {
+              "text": "[Lean into the lower rail mark.]",
+              "to": "rail",
+              "when": [
+                {
+                  "path": "flags.mw_bough_a",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Settle where the listening seat would go.]",
+              "to": "bench",
+              "when": [
+                {
+                  "path": "flags.mw_bough_b",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Rest against the groove between the two drawings.]",
+              "to": "both"
+            }
+          ]
+        },
+        "both": {
+          "text": "My first thought was to keep the little thumbprints under glass. But they're only there because the children got to put their thumbs wherever they liked. I think I can bear letting people wear some new marks on me.",
+          "choices": [
+            {
+              "text": "[Move to the child-height ferry post.]",
+              "to": "rail"
+            },
+            {
+              "text": "[Move to the hollow beside the mill path.]",
+              "to": "bench"
+            }
+          ]
+        },
+        "rail": {
+          "text": "A handrail, then. I'll tell the boatwoman to bring the little ones up first for a change, instead of asking them to wait underneath the elbows of everybody who happens to own a hat.",
+          "choices": [
+            {
+              "text": "[Press the drawing flat against the ferry post.]",
+              "to": "ra",
+              "effects": [
+                {
+                  "path": "flags.mw_bough_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_bough_rel_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_bough_rel_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Return to the groove before settling it.]",
+              "to": "both"
+            }
+          ]
+        },
+        "bench": {
+          "text": "A listening bench. I'll put it near enough to the working roots that I can tell who's sitting with me. At my age it's a rare pleasure to offer somebody a seat without having to grow one first.",
+          "choices": [
+            {
+              "text": "[Hold the seat drawing against the hollow wood.]",
+              "to": "be",
+              "effects": [
+                {
+                  "path": "flags.mw_bough_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_bough_rel_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_bough_rel_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Return to the groove before settling it.]",
+              "to": "both"
+            }
+          ]
+        },
+        "ra": {
+          "text": "Done. Ferry crew has two new members, my elbow and you. You can mind the first crossing with me. Anybody tries to hurry the little ones, they answer to the lady with the rest of the tree.",
+          "end": true
+        },
+        "be": {
+          "text": "There. When I feel the birds through that little bit of myself I'll know you've a chance to hear them too. Come sit on the shady end. We needn't talk. I'm exceptionally qualified for my half of that bargain.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "mw_nose_offer",
+      "quest": "mw_nose",
+      "npc": "pip-veil",
+      "title": "Nothing before eleven",
+      "intent": "Hear what Pip needs during mornings without a sense of smell.",
+      "priority": 90,
+      "repeatable": true,
+      "when": [
+        {
+          "path": "flags.mw_nose_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.mw_nose_taken",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "I've just sold a pie-scented soap as unscented. Lady came back smelling of steak and trailed by eight devoted terriers. I did refund her. I did also ask which cut of steak. It was professionally important.",
+          "choices": [
+            {
+              "text": "[Settle beside the two soap dishes.]",
+              "to": "dishes"
+            },
+            {
+              "text": "[Wait by the window until Pip finishes counting.]",
+              "to": "count"
+            }
+          ]
+        },
+        "dishes": {
+          "text": "My nose doesn't wake up till eleven these days. All my other bits are up at six. Same two soaps to sell every morning, one for the hunting lodge, one for people who prefer to go unaccompanied by hounds.",
+          "choices": [
+            {
+              "text": "[Lean toward Maud's laundry basket.]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.mw_nose_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Give the counter back to Pip.]",
+              "to": "later"
+            }
+          ]
+        },
+        "count": {
+          "text": "Eight dogs on Monday, twelve on Wednesday. By Friday I could send a single customer out wearing sausages and send for the census. Maud runs an entire wash without ever looking at a label. I'd like to know how she manages.",
+          "choices": [
+            {
+              "text": "[Bump the sample tin into Maud's washing basket.]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.mw_nose_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Let the tin settle back by the scales.]",
+              "to": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text": "Ask her about the plain wash. No medicines involved, thank goodness. If you come back accompanied by twelve hungry dogs I'll know she chose the other tin.",
+          "end": true
+        },
+        "later": {
+          "text": "Fair enough. Back on the shelf with these until lunch. A closed shop for one morning does considerably less damage than a personal scent called Gravy.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "mw_nose_work",
+      "quest": "mw_nose",
+      "npc": "maud-withe",
+      "title": "The washerwoman's alphabet",
+      "intent": "Try Maud's two ways of identifying the morning soap.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.mw_nose_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.mw_nose_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.mw_nose_ready",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Plain soap? Everybody here has a nose except the laundry churn, and I'm beginning to have my suspicions about that. You can borrow our noses, dear, or you can borrow my pegboard. Try them both.",
+          "choices": [
+            {
+              "text": "[Push a closed sample dish onto the public washboard.]",
+              "to": "panel"
+            },
+            {
+              "text": "[Brush a rib across the notched wooden pegs.]",
+              "to": "pegs"
+            },
+            {
+              "text": "[Draw the heart-marked metal peg to the sample dish.]",
+              "to": "metal",
+              "when": [
+                {
+                  "path": "heart",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "panel": {
+          "text": "One at a time, behind a clean cloth. The mill hands have strong opinions about smells. Ask them if they like a soap and we'll be here till winter. Ask which one smells of a beefsteak and they're all little scholars.",
+          "choices": [
+            {
+              "text": "[Set a second dish beside the first for a blind sniff.]",
+              "to": "pa",
+              "effects": [
+                {
+                  "path": "flags.mw_nose_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_nose_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_nose_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Try the wooden notches instead.]",
+              "to": "pegs"
+            }
+          ]
+        },
+        "pegs": {
+          "text": "One notch for plain, two for scented. Manufacturer crimps the blocks differently underneath, where nobody thinks to feel. We can mark the bins by touch before the wrappers come off. Keep Pip's business between Pip and her soap.",
+          "choices": [
+            {
+              "text": "[Match the single crimp to the single notch.]",
+              "to": "pe",
+              "effects": [
+                {
+                  "path": "flags.mw_nose_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_nose_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_nose_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Slide a dish over to the sniffing cloth.]",
+              "to": "panel"
+            }
+          ]
+        },
+        "metal": {
+          "text": "There's the single notch without you even touching it. You can do wonderful things with a heart. Don't lend that trick to the laundry. Last time the pegs got attracted to each other my drawers went halfway to town.",
+          "choices": [
+            {
+              "text": "[Nest the single-crimp sample against the peg.]",
+              "to": "pe",
+              "effects": [
+                {
+                  "path": "flags.mw_nose_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_nose_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_nose_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Push a sample onto the washboard.]",
+              "to": "panel"
+            }
+          ]
+        },
+        "pa": {
+          "text": "Bring Pip before the wash starts. Here's the little sample board in case she prefers her privacy. There's room for you too. We need one witness who won't turn this into a discussion about an unusually sensitive spaniel.",
+          "end": true
+        },
+        "pe": {
+          "text": "Here's the spare board. Pip can keep it year round, even if she gets her mornings back. If she asks what she owes me, tell her to stop sending me soap wrapped in pictures of clean washing. Makes the customers fussy.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "mw_nose_home",
+      "quest": "mw_nose",
+      "npc": "pip-veil",
+      "title": "In the shop window",
+      "intent": "Agree on a morning routine that Pip will actually use.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.mw_nose_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.mw_nose_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.mw_nose_ready",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "I'm ready. I've told the terriers to disperse. They have chosen to interpret this as a special kind of sit. What would a morning in this shop look like if I could stop meeting it with my nose first?",
+          "choices": [
+            {
+              "text": "[Set the sample dishes out for the morning panel.]",
+              "to": "panel",
+              "when": [
+                {
+                  "path": "flags.mw_nose_a",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Rest a rib against the notches on Maud's pegboard.]",
+              "to": "pegs",
+              "when": [
+                {
+                  "path": "flags.mw_nose_b",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Slide between the wash basket and the quiet back counter.]",
+              "to": "both"
+            }
+          ]
+        },
+        "both": {
+          "text": "I like an audience. I also like having two square feet of shop where nobody knows anything about me except that I keep very good string. Quite a relief to find either arrangement would leave me with most of myself.",
+          "choices": [
+            {
+              "text": "[Push both dishes toward the window.]",
+              "to": "panel"
+            },
+            {
+              "text": "[Move beside the single-notched bin.]",
+              "to": "pegs"
+            }
+          ]
+        },
+        "panel": {
+          "text": "Let's have them. Their names go on my window. If I'm getting the credit for every strange smell in this shop, the people who actually know what's in the soap deserve the credit for the ordinary one.",
+          "choices": [
+            {
+              "text": "[Hold the list against the window for Pip.]",
+              "to": "pa",
+              "effects": [
+                {
+                  "path": "flags.mw_nose_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_nose_rel_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_nose_rel_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Ease the list back to the counter.]",
+              "to": "both"
+            }
+          ]
+        },
+        "pegs": {
+          "text": "I'd like my quiet mornings. Feel along the bin with me. You can do that over a wrapper and it won't bruise anybody's pride. I can ask a friend to check when I'm tired without closing the entire shop.",
+          "choices": [
+            {
+              "text": "[Settle against the second crimp while Pip checks the first.]",
+              "to": "pe",
+              "effects": [
+                {
+                  "path": "flags.mw_nose_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_nose_rel_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.mw_nose_rel_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Ease back to the two dishes.]",
+              "to": "both"
+            }
+          ]
+        },
+        "pa": {
+          "text": "Pip Veil and the Morning Noses. Looks like a very unsuccessful band. First chair by the window is yours. You can tell me which one was plain by waiting until exactly nothing happens.",
+          "end": true
+        },
+        "pe": {
+          "text": "Right. You and I can sort plain soap in pitch darkness at six in the morning. I can't imagine a less glamorous superpower. I can't quite tell you what a weight it's taken off my cap.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "nc_shift_offer",
+      "quest": "nc_shift",
+      "npc": "lilith",
+      "title": "Last record, first customer",
+      "intent": "Listen to a request from a woman with exactly seven minutes to dance.",
+      "priority": 90,
+      "repeatable": true,
+      "when": [
+        {
+          "path": "flags.nc_shift_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.nc_shift_taken",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "See that wet square on the floor? Night sorter got here at seven past closing, stood there till her coat stopped dripping and walked all the way back. I could wring a whole dance out of what she left behind.",
+          "choices": [
+            {
+              "text": "[Rock once in the wet square.]",
+              "to": "square"
+            },
+            {
+              "text": "[Settle beside the last record on its sleeve.]",
+              "to": "record"
+            }
+          ]
+        },
+        "square": {
+          "text": "There. That's about the size of a person dancing alone. She comes off at seven past. Her mates are still at the sorting hatch. Neither end of my closing time meets the middle of anybody's evening.",
+          "choices": [
+            {
+              "text": "[Nudge the empty record sleeve toward the postbag.]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.nc_shift_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Stay in the square a moment longer.]",
+              "to": "later"
+            }
+          ]
+        },
+        "record": {
+          "text": "I've had their request for a month. Five postal workers all put the same tune on five separate slips and signed 'no particular preference'. You'd think the bastards were asking for an organ.",
+          "choices": [
+            {
+              "text": "[Hold the slips flat against the canvas mailbag.]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.nc_shift_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Let Lilith put the record away.]",
+              "to": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text": "Go see Una. Find me a clean five minutes among the sacks. I can lend her the room or she can lend me a corner. I want to hear what she'd pick before I go making the grand gesture in the wrong building.",
+          "end": true
+        },
+        "later": {
+          "text": "No deadlines, darling. I've already got everybody else's on little slips of paper. I'll keep the floor dry till they get here.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "nc_shift_work",
+      "quest": "nc_shift",
+      "npc": "una-rue",
+      "title": "Five sorting stools",
+      "intent": "Help Una find a break the late-shift sorters can actually take.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.nc_shift_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.nc_shift_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.nc_shift_ready",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "A dance break? I do like that the proposal comes in a record sleeve. Most proposals here arrive in a sack you could strangle yourself getting off the scales. Come round by my stools. There are two ways to make room.",
+          "choices": [
+            {
+              "text": "[Rest by the high stool at the outgoing hatch.]",
+              "to": "hatch"
+            },
+            {
+              "text": "[Make a slow circuit of the empty sorting mat.]",
+              "to": "mat"
+            },
+            {
+              "text": "[Keep pace with Francis beside the parcel trolley.]",
+              "to": "francis",
+              "when": [
+                {
+                  "path": "companion",
+                  "op": "eq",
+                  "value": "francis"
+                }
+              ]
+            }
+          ]
+        },
+        "hatch": {
+          "text": "Five sorters, one quiet hatch. If I sort the twos in with the fours for five minutes, we can cover each other in pairs. I know the matron of the early shift would like to dance without being able to see her own stool.",
+          "choices": [
+            {
+              "text": "[Touch the two paired stools in turn.]",
+              "to": "ha",
+              "effects": [
+                {
+                  "path": "flags.nc_shift_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.nc_shift_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.nc_shift_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Try out the clear bit of sorting floor.]",
+              "to": "mat"
+            }
+          ]
+        },
+        "mat": {
+          "text": "There's always a clean square between the canvas sacks. Poor Ned won't leave an unfinished pile even for his birthday. Bring the music in here and Ned can dance all around the thing he's so determined to finish.",
+          "choices": [
+            {
+              "text": "[Rock around the standing sack without brushing it.]",
+              "to": "ma",
+              "effects": [
+                {
+                  "path": "flags.nc_shift_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.nc_shift_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.nc_shift_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Rest against the outgoing hatch instead.]",
+              "to": "hatch"
+            }
+          ]
+        },
+        "francis": {
+          "text": "Yes, that trolley belongs to the station, Francis. It has made seventy-three trips round our office without a ticket. We could load a little record player on it and return it considerably improved.",
+          "choices": [
+            {
+              "text": "[Brace the record sleeve on the trolley shelf.]",
+              "to": "ma",
+              "effects": [
+                {
+                  "path": "flags.nc_shift_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.nc_shift_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.nc_shift_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Bump the pair of stools at the hatch.]",
+              "to": "ha",
+              "effects": [
+                {
+                  "path": "flags.nc_shift_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.nc_shift_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.nc_shift_b",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "ha": {
+          "text": "I'll take the first hatch myself and get my dance in the second pair. Give Lilith the round clock with the blue rim. It runs two minutes fast, which makes it the best clock in Necropolis to receive a last-minute invitation by.",
+          "end": true
+        },
+        "ma": {
+          "text": "Bring the tune just before the sacks go out. We won't close the hatch. Anyone who wants a partner can put out one hand and anyone who wants to sort can carry straight on doing it. That's quite a good rule for a place of employment.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "nc_shift_home",
+      "quest": "nc_shift",
+      "npc": "lilith",
+      "title": "Last dance on the premises",
+      "intent": "Return to Lilith to choose where the last tune will play.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.nc_shift_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.nc_shift_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.nc_shift_ready",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "I love a proposal you can tap your pelvis to. Una's sent the shift timings and a doodle of Ned guarding a parcel with his entire life. We've got my door and their door. Try the groove with me once before we pick.",
+          "choices": [
+            {
+              "text": "[Rock beside the club's blue-rimmed clock.]",
+              "to": "club",
+              "when": [
+                {
+                  "path": "flags.nc_shift_a",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Rock alongside the little record trolley.]",
+              "to": "post",
+              "when": [
+                {
+                  "path": "flags.nc_shift_b",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Settle at the seam between the two floor tiles.]",
+              "to": "seam"
+            }
+          ]
+        },
+        "seam": {
+          "text": "There's a doorstep between finishing your shift and getting to be a person again. Some people want to cross it. Some could do with us coming to fetch them. Una says either arrangement gets her a dance if I stick to the actual hour.",
+          "choices": [
+            {
+              "text": "[Tap the beat toward the club door.]",
+              "to": "club"
+            },
+            {
+              "text": "[Travel the length of the trolley in time.]",
+              "to": "post"
+            }
+          ]
+        },
+        "club": {
+          "text": "I'll play exactly one set after closing, the whole joint just for them. They can come in smelling of sealing wax and go out smelling of smoke and absolutely terrible decisions. You want in on opening that door?",
+          "choices": [
+            {
+              "text": "[Brace the club door against its catch.]",
+              "to": "cl",
+              "effects": [
+                {
+                  "path": "flags.nc_shift_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.nc_shift_rel_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.nc_shift_rel_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Move back to the seam for a second thought.]",
+              "to": "seam"
+            }
+          ]
+        },
+        "post": {
+          "text": "We'll go round to theirs. Take a little turntable, put the first record on in the lift, let the doors open right on the beat. Nobody's ever made a grand entrance on a parcel trolley with me. Fancy being a first?",
+          "choices": [
+            {
+              "text": "[Settle against the trolley's flat bass box.]",
+              "to": "po",
+              "effects": [
+                {
+                  "path": "flags.nc_shift_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.nc_shift_rel_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.nc_shift_rel_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Move back to the seam for a second thought.]",
+              "to": "seam"
+            }
+          ]
+        },
+        "cl": {
+          "text": "I'll put you down as a regular, under R for Rolls In Whenever. That's the night crew's door now. Come seven past, we start with the tune those five absolutely ordinary liars expressed no preference about.",
+          "end": true
+        },
+        "po": {
+          "text": "Good. Trolley crew gets first pick of the B-side. I'll do a set tonight for five damp people round a pile of letters and feel like the most extravagantly booked woman in town.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "nc_tape_offer",
+      "quest": "nc_tape",
+      "npc": "mags-cotter",
+      "title": "Heel and measure",
+      "intent": "Hear the piece Mags has made on the fitting-room floor.",
+      "priority": 90,
+      "repeatable": true,
+      "when": [
+        {
+          "path": "flags.nc_tape_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.nc_tape_taken",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Keep still, dear. Clack, whirr, clack. That's what happens if I dismiss a pair of wooden heels and let my tape measure spring back on the third beat. Forty years I've been doing that in a fitting room and yesterday somebody applauded.",
+          "choices": [
+            {
+              "text": "[Rock back on the third beat.]",
+              "to": "beat"
+            },
+            {
+              "text": "[Rest beside the shoes when the tape falls quiet.]",
+              "to": "shoes"
+            }
+          ]
+        },
+        "beat": {
+          "text": "Oh, you heard the bit that goes up! I thought I was just feeling that in my elbows. Lilith employs musicians. I want her to hear me before she knows it's the woman who lets out all her staff's waistcoats.",
+          "choices": [
+            {
+              "text": "[Settle against the little sample cylinder marked Three.]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.nc_tape_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Ease away before Mags starts recording.]",
+              "to": "later"
+            }
+          ]
+        },
+        "shoes": {
+          "text": "Those were my first fitting shoes. You can hear everybody who ever wore them in where the heels are shaved flat. I'd like to find out what that sounds like further away than this counter.",
+          "choices": [
+            {
+              "text": "[Hold the sample cylinder steady while Mags winds it.]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.nc_tape_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Stay beside the shoes for one more bar.]",
+              "to": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text": "Right. Play her the cylinder and watch the floor, not her face. People can smile through the Direst Opera in Nine Acts but their feet are generally quite honest. You can report back by wiggling whatever suits.",
+          "end": true
+        },
+        "later": {
+          "text": "We'll keep it between us for another afternoon. Mind, if the trousers start swinging by themselves I can't guarantee a private performance.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "nc_tape_work",
+      "quest": "nc_tape",
+      "npc": "lilith",
+      "title": "A booth with the blinds drawn",
+      "intent": "Rehearse a live entrance or a private recording session with Lilith.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.nc_tape_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.nc_tape_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.nc_tape_ready",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Whoever made that understands the exact amount of time a room will wait for the third clack. Come to the curtain. I can give her four minutes alone on my stage or record a whole side in the booth with the blinds shut.",
+          "choices": [
+            {
+              "text": "[Hold at the curtain through the missing beat.]",
+              "to": "stage"
+            },
+            {
+              "text": "[Lean against the padded wall of the recording booth.]",
+              "to": "booth"
+            },
+            {
+              "text": "[Glide from the loading ledge into the gap in the beat.]",
+              "to": "glide",
+              "when": [
+                {
+                  "path": "wing",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "stage": {
+          "text": "There. A little risk in waiting with a roomful of strangers. I pay for the slot whether anybody cheers or not. I'll take the next act myself so she can get off the stage when she wants.",
+          "choices": [
+            {
+              "text": "[Rock forward as the fourth bar starts.]",
+              "to": "st",
+              "effects": [
+                {
+                  "path": "flags.nc_tape_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.nc_tape_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.nc_tape_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Ease behind the booth curtain for a quieter listen.]",
+              "to": "booth"
+            }
+          ]
+        },
+        "booth": {
+          "text": "Listen to the end of the tape going slack on the felt. A room would swallow that. A record can keep it. She brings the shoes, I pay for the side and nobody prints a name she hasn't chosen.",
+          "choices": [
+            {
+              "text": "[Hold against the felt until the sound dies out.]",
+              "to": "bo",
+              "effects": [
+                {
+                  "path": "flags.nc_tape_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.nc_tape_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.nc_tape_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Return to the edge of the live curtain.]",
+              "to": "stage"
+            }
+          ]
+        },
+        "glide": {
+          "text": "Very pretty, darling. You came down right where that third beat ought to be. I could light the gap and let a heel do that in silhouette. Or I could leave it in the dark and see whose feet find it.",
+          "choices": [
+            {
+              "text": "[Settle inside the pool of stage light.]",
+              "to": "st",
+              "effects": [
+                {
+                  "path": "flags.nc_tape_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.nc_tape_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.nc_tape_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Rock into the sound-damped booth.]",
+              "to": "booth"
+            }
+          ]
+        },
+        "st": {
+          "text": "Tell Mags she can try the lights on before she tries them on in public. Yes, of course I know it's Mags. I get a bill every quarter with the same syncopation written into the late fees.",
+          "end": true
+        },
+        "bo": {
+          "text": "I'll keep the morning free. She can put 'anonymous' in the credits and still put her proper name on my cheque. I may run a nightclub but I do know which bits of a woman belong to the audience.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "nc_tape_home",
+      "quest": "nc_tape",
+      "npc": "mags-cotter",
+      "title": "How to sign a song",
+      "intent": "Help Mags choose the kind of audience she wants for her tune.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.nc_tape_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.nc_tape_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.nc_tape_ready",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Lilith sent a booking slip and a blank record label. Lovely paper in both, and I remember when that woman couldn't buy a stamp without getting glitter on the change. Show me where you stood when she tried my tune.",
+          "choices": [
+            {
+              "text": "[Settle at the imaginary curtain by the coat rack.]",
+              "to": "stage",
+              "when": [
+                {
+                  "path": "flags.nc_tape_a",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Move inside the felt-lined fitting room.]",
+              "to": "disc",
+              "when": [
+                {
+                  "path": "flags.nc_tape_b",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Tap the three beats out on the tailor's floor.]",
+              "to": "tune"
+            }
+          ]
+        },
+        "tune": {
+          "text": "The really mortifying possibility is that somebody might like it very much. I can handle a perfectly ordinary bad review. I've got an entire drawer of coats people wouldn't collect. Well. Shall I meet them or send the tune to meet them?",
+          "choices": [
+            {
+              "text": "[Move into the light from the shop window.]",
+              "to": "stage"
+            },
+            {
+              "text": "[Brace the blank label on the counter.]",
+              "to": "disc"
+            }
+          ]
+        },
+        "stage": {
+          "text": "Then I want my name on the bill. Mags Cotter. No 'surprisingly', no 'our very own', none of that. If you can stand where I can feel your first beat, I can do the next three minutes and fifty-nine seconds from there.",
+          "choices": [
+            {
+              "text": "[Give the counter a clean count-in.]",
+              "to": "st",
+              "effects": [
+                {
+                  "path": "flags.nc_tape_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.nc_tape_rel_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.nc_tape_rel_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Ease the booking slip back beside the label.]",
+              "to": "tune"
+            }
+          ]
+        },
+        "disc": {
+          "text": "On the label I'll use the little stitched C I put in my coats. Anyone who knows it can smile into their beer. Everyone else can hear a good tune. Would you sit by me for the first playback?",
+          "choices": [
+            {
+              "text": "[Nestle against the felt beside Mags's stool.]",
+              "to": "di",
+              "effects": [
+                {
+                  "path": "flags.nc_tape_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.nc_tape_rel_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.nc_tape_rel_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Set the label back beside the booking slip.]",
+              "to": "tune"
+            }
+          ]
+        },
+        "st": {
+          "text": "That's my name on a stage bill. Look at the space it takes. All my labels have gone inside collars where I've had to stitch six letters to the inch. Good heavens, even the M's got its elbows out.",
+          "end": true
+        },
+        "di": {
+          "text": "Signed. If the cut's worth keeping I'll put a copy in the window beside the wedding gloves. Come in when it's quiet, dear. I find I want to hear the sound of the two of us trying not to giggle over the first note.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "sg_knock_offer",
+      "quest": "sg_knock",
+      "npc": "jean-day",
+      "title": "The way in backwards",
+      "intent": "Hear why crowds are using Jean's staff door.",
+      "priority": 90,
+      "repeatable": true,
+      "when": [
+        {
+          "path": "flags.sg_knock_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.sg_knock_taken",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Four ghosts in the staff passage this afternoon. Thought they wanted a peek at me changing. Turns out they wanted to see me get the sheet over my head before they decided whether to come in. Fair enough, but I'd like my trousers back on first.",
+          "choices": [
+            {
+              "text": "[Rattle the catch on the public door.]",
+              "to": "door"
+            },
+            {
+              "text": "[Settle where the draught lifts the bottom of the sheet.]",
+              "to": "sheet"
+            }
+          ]
+        },
+        "door": {
+          "text": "Front door just says ENTER IF YOU DARE. All that tells you is some chap with a paintbrush felt brave on a Tuesday. There ought to be a way to find out what you're in for and still get a bit of a fright.",
+          "choices": [
+            {
+              "text": "[Bump the painted notice toward Ferrule's office.]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.sg_knock_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Ease back to the public side.]",
+              "to": "later"
+            }
+          ]
+        },
+        "sheet": {
+          "text": "See my shoes? Not half as scary if you can see my shoes. One girl asked if she could tell me when to come out. Another wanted to do my thunder from behind the sheet. I like both those girls.",
+          "choices": [
+            {
+              "text": "[Hold the sheet up while Jean marks the two suggestions.]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.sg_knock_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Let the sheet drop for now.]",
+              "to": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text": "Take those suggestions to Ferrule. Tell him my one condition is a staff door with a hook on the inside. That bit of my performance is strictly for the undersides of my own eyelids.",
+          "end": true
+        },
+        "later": {
+          "text": "We'll put a hatstand against the staff door for now. If you hear a crash, it's either somebody trying to get in or my only decent raincoat trying to get out.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "sg_knock_work",
+      "quest": "sg_knock",
+      "npc": "ferrule",
+      "title": "Testing the other half",
+      "intent": "Try Ferrule's knock signal or a booth that lets a visitor scare back.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.sg_knock_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.sg_knock_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.sg_knock_ready",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Jean wants a better offer than a painted dare. I can let a customer call the scare from the outside. Or I can give them a turn on the noisy side of my spare booth. Come and frighten a circular gentleman with extraordinarily good hearing.",
+          "choices": [
+            {
+              "text": "[Knock the brass plate and hold still.]",
+              "to": "knock"
+            },
+            {
+              "text": "[Press against the loose thunder flap.]",
+              "to": "flap"
+            },
+            {
+              "text": "[Step between the two floor marks at booth height.]",
+              "to": "feet",
+              "when": [
+                {
+                  "path": "form",
+                  "op": "eq",
+                  "value": "standing"
+                }
+              ]
+            }
+          ]
+        },
+        "knock": {
+          "text": "One knock means tell me what happens. Two means go ahead. None at all means I can stand here all afternoon and grow some patience. A child could learn that from the other side of the door without spending the price of admission.",
+          "choices": [
+            {
+              "text": "[Give the plate two distinct little beats.]",
+              "to": "kn",
+              "effects": [
+                {
+                  "path": "flags.sg_knock_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.sg_knock_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.sg_knock_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Move round to the back of the thunder flap.]",
+              "to": "flap"
+            }
+          ]
+        },
+        "flap": {
+          "text": "Oho! Felt that in the circumference. This side of the flap comes out in Jean's booth. A customer can make my roof thunder and Jean can give a decent jump without either party coming closer than the price on the door.",
+          "choices": [
+            {
+              "text": "[Lift the flap with a rib and let it fall.]",
+              "to": "fl",
+              "effects": [
+                {
+                  "path": "flags.sg_knock_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.sg_knock_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.sg_knock_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Come back around to the brass plate.]",
+              "to": "knock"
+            }
+          ]
+        },
+        "feet": {
+          "text": "See the distance between those marks? Same as the two sides of the booth. You can make a considerable amount of drama without asking a stranger to stand on your toes. I say that as a fellow who's supplied an alarming number of other people's hoop skirts.",
+          "choices": [
+            {
+              "text": "[Settle at the public door and knock twice.]",
+              "to": "kn",
+              "effects": [
+                {
+                  "path": "flags.sg_knock_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.sg_knock_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.sg_knock_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Shift against the flap from the second mark.]",
+              "to": "fl",
+              "effects": [
+                {
+                  "path": "flags.sg_knock_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.sg_knock_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.sg_knock_a",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "kn": {
+          "text": "I'll lend the brass and paint the code low. No charge if they stop at the first knock. You may tell them the boss tested this and gave a splendid cry on two. Do leave out the part where I did mine a beat early.",
+          "end": true
+        },
+        "fl": {
+          "text": "Jean gets a bolt on her staff door. This booth gets two scarves for guest performers and a notice saying whose hands are making the thunder today. I can fit your ribs on the notice if you sign sideways.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "sg_knock_home",
+      "quest": "sg_knock",
+      "npc": "jean-day",
+      "title": "This side of the sheet",
+      "intent": "Choose the terms Jean will set for the next performance.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.sg_knock_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.sg_knock_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.sg_knock_ready",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "I've got a bolt on the dressing-room door. Worth the entire meeting just to be able to do my zip up at my own pace. Ferrule says he's measuring a brass plate and a spare booth. Which experiment did you like from the customer side?",
+          "choices": [
+            {
+              "text": "[Knock the washstand twice with a rib.]",
+              "to": "knock",
+              "when": [
+                {
+                  "path": "flags.sg_knock_a",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Give the hanging canvas a burst of thunder.]",
+              "to": "flap",
+              "when": [
+                {
+                  "path": "flags.sg_knock_b",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Rock on the sill between the staff and public side.]",
+              "to": "both"
+            }
+          ]
+        },
+        "both": {
+          "text": "I got into this job because some people like to be surprised. Took me a while to realise you can ask somebody how they'd like surprising and still make the hairs go up. Let's try it on my side before I put a sign up.",
+          "choices": [
+            {
+              "text": "[Knock once and wait for Jean to explain.]",
+              "to": "knock"
+            },
+            {
+              "text": "[Shift behind the spare bit of canvas.]",
+              "to": "flap"
+            }
+          ]
+        },
+        "knock": {
+          "text": "Hello in there. There's a living woman under a sheet, and on your second knock she's going to come out sideways singing one very high note. No wonder my mum hoped I'd be a surveyor. Want the note?",
+          "choices": [
+            {
+              "text": "[Give the brass its second knock.]",
+              "to": "ke",
+              "effects": [
+                {
+                  "path": "flags.sg_knock_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.sg_knock_rel_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.sg_knock_rel_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Slide back to the sill.]",
+              "to": "both"
+            }
+          ]
+        },
+        "flap": {
+          "text": "My turn to be brave, then. You make the noise, I'll come out and I'll give it an honest jump. If I scream you get your name on the little board under mine. If I laugh, you still get top marks for comedy.",
+          "choices": [
+            {
+              "text": "[Snap the slack canvas with a flick of the ribs.]",
+              "to": "fe",
+              "effects": [
+                {
+                  "path": "flags.sg_knock_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.sg_knock_rel_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.sg_knock_rel_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Slide back to the sill.]",
+              "to": "both"
+            }
+          ]
+        },
+        "ke": {
+          "text": "Eeeee! Oof. Hit the note and a roof rafter. There's our act. I'll put the plate where a person rolling up alone can reach it. If you ever fancy showing the first-timers how, I'd trust you with their first knock.",
+          "end": true
+        },
+        "fe": {
+          "text": "Christ, I jumped. That really was me. Half a fright apiece, then. Scarves are for anybody who wants one. You'll always have the run of the thunder side. You've got a decent sense of when to let a person put their trousers on.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "sg_duck_offer",
+      "quest": "sg_duck",
+      "npc": "velvet-pike",
+      "title": "Bad luck in black enamel",
+      "intent": "Find out why players avoid Velvet's black duck.",
+      "priority": 90,
+      "repeatable": true,
+      "when": [
+        {
+          "path": "flags.sg_duck_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.sg_duck_taken",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Somebody's tied a little black scarf around every duck but the black one. Someone four feet tall, going by the altitude of the knots. I'd have sacked a dresser who drew that much attention to my leading lady. In this case I think I ought to take the note.",
+          "choices": [
+            {
+              "text": "[Settle beside the unscarved black duck.]",
+              "to": "duck"
+            },
+            {
+              "text": "[Brush against the lowest black knot.]",
+              "to": "knot"
+            }
+          ]
+        },
+        "duck": {
+          "text": "Black duck means no prize. I always let them pick a little something from my personal drawer instead and I make the crowd give them a hand. One boy left his prize lying at my feet and never once turned round for it.",
+          "choices": [
+            {
+              "text": "[Nudge the little prize toward Jean's side of the midway.]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.sg_duck_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Rest by the duck until Velvet puts it away.]",
+              "to": "later"
+            }
+          ]
+        },
+        "knot": {
+          "text": "Someone's tried to make the black duck look like all the others. That looks like a petition to me. Jean was a customer before she took up frightening people at the gate. I'd like her opinion before I tear down someone else's fine costume work.",
+          "choices": [
+            {
+              "text": "[Lean against the sample tray while Velvet adds a scarf.]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.sg_duck_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Wait by the knot while the duck drifts past.]",
+              "to": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text": "There's a black duck and a plain prize ticket on that tray. Jean can try being the person who draws it, instead of me trying to imagine a smaller and much less magnificently dressed version of myself.",
+          "end": true
+        },
+        "later": {
+          "text": "I'll let the black one rest backstage until then. She'll have the rest of the evening to read her reviews, or do what most sensible actresses do with them and line her drawer.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "sg_duck_work",
+      "quest": "sg_duck",
+      "npc": "jean-day",
+      "title": "The winner behind the curtain",
+      "intent": "Help Jean try two revisions from the customer's side of the pond.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.sg_duck_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.sg_duck_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.sg_duck_ready",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "I was the little girl at a raffle who got told to give the doll a lovely big smile. Didn't want the doll. Didn't remotely want the audience. Velvet's trying to be kind. You can be kind from several yards away if you arrange the furniture right.",
+          "choices": [
+            {
+              "text": "[Move behind the prize tray's little curtain.]",
+              "to": "curtain"
+            },
+            {
+              "text": "[Rock the black duck into the front of the line.]",
+              "to": "captain"
+            },
+            {
+              "text": "[Roll beneath the tray where the crowd can't see the prize.]",
+              "to": "low",
+              "when": [
+                {
+                  "path": "form",
+                  "op": "eq",
+                  "value": "torso"
+                }
+              ]
+            }
+          ]
+        },
+        "curtain": {
+          "text": "Black ticket buys a choice behind the curtain. Have the same prizes as everybody else, swap for another go, or go home empty if you'd rather. Velvet knows. Nobody else has any business knowing.",
+          "choices": [
+            {
+              "text": "[Set the plain ticket against the inside of the curtain.]",
+              "to": "ce",
+              "effects": [
+                {
+                  "path": "flags.sg_duck_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.sg_duck_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.sg_duck_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Roll the foremost duck's prow against the tray rim.]",
+              "to": "captain"
+            }
+          ]
+        },
+        "captain": {
+          "text": "Or make it a genuinely different win. Black duck's the captain. Its player picks who waddles, who quacks and when the lot of us fall over. Put me down to waddle. I've been working on something very low and rather distinguished.",
+          "choices": [
+            {
+              "text": "[Tap the cue for Jean's dignified waddle.]",
+              "to": "ca",
+              "effects": [
+                {
+                  "path": "flags.sg_duck_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.sg_duck_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.sg_duck_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Settle behind the prize curtain instead.]",
+              "to": "curtain"
+            }
+          ]
+        },
+        "low": {
+          "text": "From down there every single adult appears to consist of an elbow and an opinion. We could make a low opening in the prize curtain. Or put the captain's cue on the ground so a small person can start a very large duck parade.",
+          "choices": [
+            {
+              "text": "[Bump the plain ticket through the low opening.]",
+              "to": "ce",
+              "effects": [
+                {
+                  "path": "flags.sg_duck_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.sg_duck_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.sg_duck_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Tap the parade cue against the floor.]",
+              "to": "ca",
+              "effects": [
+                {
+                  "path": "flags.sg_duck_ready",
+                  "value": true
+                },
+                {
+                  "path": "flags.sg_duck_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.sg_duck_a",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "ce": {
+          "text": "I'll stand at the outside and keep everybody's auntie from poking her head through. Tell Velvet she can have that curtain out of my complaints booth. It's never made a soul happier in its present line of work.",
+          "end": true
+        },
+        "ca": {
+          "text": "Well, I waddled. Did you know ducks have to keep an absolutely straight face while they do that? Take Velvet the cue. Make sure the kid can choose a quiet prize instead if they don't fancy directing the big finish.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "sg_duck_home",
+      "quest": "sg_duck",
+      "npc": "velvet-pike",
+      "title": "Call for the captain",
+      "intent": "Return to Velvet and give the duck a part worth drawing.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.sg_duck_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.sg_duck_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.sg_duck_ready",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "A curtain and a captain's cue. Jean sent both, with what I take to be a drawing of her proposed waddle. Could also be a very anxious sweet potato. Here's my black duck. Try the new ending on me.",
+          "choices": [
+            {
+              "text": "[Settle at the low opening in the prize curtain.]",
+              "to": "prize",
+              "when": [
+                {
+                  "path": "flags.sg_duck_a",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Tap the captain's cue in front of Velvet.]",
+              "to": "act",
+              "when": [
+                {
+                  "path": "flags.sg_duck_b",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Wait for the black duck to come round without applauding.]",
+              "to": "wait"
+            }
+          ]
+        },
+        "wait": {
+          "text": "That's what the poor boy had needed before he dropped my prize. A moment without me telling him what sort of a nice experience he was having. Well. He can have a private choice, or a quite different way to win with the right to bow out.",
+          "choices": [
+            {
+              "text": "[Press the ticket through the private opening.]",
+              "to": "prize"
+            },
+            {
+              "text": "[Angle the captain's cue toward the waiting cast.]",
+              "to": "act"
+            }
+          ]
+        },
+        "prize": {
+          "text": "Any prize off the shelf, one more go or home to your tea. No speech in front of the crowd. I can run the pond that way and keep every last duck looking so desirable that even the white ones will start getting conceited.",
+          "choices": [
+            {
+              "text": "[Settle against the curtain to keep it closed.]",
+              "to": "pe",
+              "effects": [
+                {
+                  "path": "flags.sg_duck_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.sg_duck_rel_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.sg_duck_rel_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Ease away and let the duck come round again.]",
+              "to": "wait"
+            }
+          ]
+        },
+        "act": {
+          "text": "Black duck takes the chair! The winner can direct the company or send us straight to the final bow and choose a quiet prize. I was a professional diver. I assure you I can execute a perfectly convincing fall off a stage four inches high.",
+          "choices": [
+            {
+              "text": "[Give the company one dignified count-in.]",
+              "to": "ae",
+              "effects": [
+                {
+                  "path": "flags.sg_duck_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.sg_duck_rel_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.sg_duck_rel_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Ease away and let the duck come round again.]",
+              "to": "wait"
+            }
+          ]
+        },
+        "pe": {
+          "text": "You have charge of the curtain whenever you feel like an evening here. If you see a little person in a black scarf, let them know their costume note was received and taken extremely seriously by the management.",
+          "end": true
+        },
+        "ae": {
+          "text": "Down we all go. That is the first fall of my career where the audience got to decide if it happened at all. There's a place for you in the duck company. I can offer you a scarf and exceptionally good billing for a nonspeaking part.",
+          "end": true
+        }
+      }
+    }
+  ],
+  "quests": [
+    {
+      "id": "mw_bough",
+      "region": "mourning-wood",
+      "title": "Something to do with an elbow",
+      "summary": "Maud's fallen bough has a thumb-worn groove. Help her and Kiln choose which hands will wear it next.",
+      "npcs": [
+        "maud-withe",
+        "kiln-tick"
+      ],
+      "flags": [
+        {
+          "id": "mw_bough_taken",
+          "label": "Brief accepted",
+          "description": "The resident has entrusted the visitor with this request.",
+          "kind": "quest",
+          "owner": "maud-withe"
+        },
+        {
+          "id": "mw_bough_ready",
+          "label": "Arrangement made",
+          "description": "The other resident has worked out an arrangement with the visitor.",
+          "kind": "quest",
+          "owner": "maud-withe"
+        },
+        {
+          "id": "mw_bough_done",
+          "label": "Terms acknowledged",
+          "description": "The initiating resident has heard the result and acknowledged the agreement.",
+          "kind": "quest",
+          "owner": "maud-withe"
+        },
+        {
+          "id": "mw_bough_a",
+          "label": "Kiln offers his auger",
+          "description": "Kiln trusts the visitor to help the smallest ferry passengers get a grip on the bank.",
+          "kind": "relationship",
+          "owner": "kiln-tick"
+        },
+        {
+          "id": "mw_bough_b",
+          "label": "Kiln offers an evening tuning",
+          "description": "Kiln trusts the visitor's ear and offers to show how he tunes a listening bench.",
+          "kind": "relationship",
+          "owner": "kiln-tick"
+        },
+        {
+          "id": "mw_bough_rel_a",
+          "label": "A place on the ferry crew",
+          "description": "Maud takes responsibility for the handrail and invites the visitor to help her welcome the little ferry riders.",
+          "kind": "relationship",
+          "owner": "maud-withe"
+        },
+        {
+          "id": "mw_bough_rel_b",
+          "label": "Somewhere to be quiet",
+          "description": "Maud keeps the listening seat in common use and offers the visitor her quiet company there.",
+          "kind": "relationship",
+          "owner": "maud-withe"
+        }
+      ],
+      "stages": [
+        {
+          "id": "mw_bough_offer",
+          "title": "Maud's loose elbow",
+          "description": "Decide whether to find a use for Maud's fallen branch.",
+          "when": [
+            {
+              "path": "flags.mw_bough_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.mw_bough_taken",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "mw_bough_offer"
+          ]
+        },
+        {
+          "id": "mw_bough_work",
+          "title": "A length of good wood",
+          "description": "Work with Kiln to try a low ferry rail or a seat that carries sound.",
+          "when": [
+            {
+              "path": "flags.mw_bough_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.mw_bough_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_bough_ready",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "mw_bough_work"
+          ]
+        },
+        {
+          "id": "mw_bough_home",
+          "title": "A second life for the groove",
+          "description": "Return to Maud and choose the bough's lasting use.",
+          "when": [
+            {
+              "path": "flags.mw_bough_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.mw_bough_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_bough_ready",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "scenes": [
+            "mw_bough_home"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "mw_bough_out_a",
+          "title": "A place on the ferry crew",
+          "text": "Maud takes responsibility for the handrail and invites the visitor to help her welcome the little ferry riders.",
+          "when": [
+            {
+              "path": "flags.mw_bough_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_bough_rel_a",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_bough_rel_b",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "mw_bough_out_b",
+          "title": "Somewhere to be quiet",
+          "text": "Maud keeps the listening seat in common use and offers the visitor her quiet company there.",
+          "when": [
+            {
+              "path": "flags.mw_bough_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_bough_rel_b",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_bough_rel_a",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mw_nose",
+      "region": "mourning-wood",
+      "title": "Pip's morning nose",
+      "summary": "Pip's sense of smell keeps late hours. Help the chemist arrange another way to sort the shop's plain soap.",
+      "npcs": [
+        "pip-veil",
+        "maud-withe"
+      ],
+      "flags": [
+        {
+          "id": "mw_nose_taken",
+          "label": "Brief accepted",
+          "description": "The resident has entrusted the visitor with this request.",
+          "kind": "quest",
+          "owner": "pip-veil"
+        },
+        {
+          "id": "mw_nose_ready",
+          "label": "Arrangement made",
+          "description": "The other resident has worked out an arrangement with the visitor.",
+          "kind": "quest",
+          "owner": "pip-veil"
+        },
+        {
+          "id": "mw_nose_done",
+          "label": "Terms acknowledged",
+          "description": "The initiating resident has heard the result and acknowledged the agreement.",
+          "kind": "quest",
+          "owner": "pip-veil"
+        },
+        {
+          "id": "mw_nose_a",
+          "label": "Maud lends her washboard",
+          "description": "Maud trusts the visitor to bring blind samples to a public morning sniff at her washboard.",
+          "kind": "relationship",
+          "owner": "maud-withe"
+        },
+        {
+          "id": "mw_nose_b",
+          "label": "Maud shares her peg code",
+          "description": "Maud trusts the visitor with her tactile system for sorting the shop's unscented laundry stock.",
+          "kind": "relationship",
+          "owner": "maud-withe"
+        },
+        {
+          "id": "mw_nose_rel_a",
+          "label": "A seat at the sniff",
+          "description": "Pip names the washday panel as co-authors of the morning soap list and saves a place for the visitor.",
+          "kind": "relationship",
+          "owner": "pip-veil"
+        },
+        {
+          "id": "mw_nose_rel_b",
+          "label": "The chemist's second reader",
+          "description": "Pip entrusts the visitor with the tactile soap check and keeps a private morning work routine.",
+          "kind": "relationship",
+          "owner": "pip-veil"
+        }
+      ],
+      "stages": [
+        {
+          "id": "mw_nose_offer",
+          "title": "Nothing before eleven",
+          "description": "Hear what Pip needs during mornings without a sense of smell.",
+          "when": [
+            {
+              "path": "flags.mw_nose_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.mw_nose_taken",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "mw_nose_offer"
+          ]
+        },
+        {
+          "id": "mw_nose_work",
+          "title": "The washerwoman's alphabet",
+          "description": "Try Maud's two ways of identifying the morning soap.",
+          "when": [
+            {
+              "path": "flags.mw_nose_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.mw_nose_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_nose_ready",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "mw_nose_work"
+          ]
+        },
+        {
+          "id": "mw_nose_home",
+          "title": "In the shop window",
+          "description": "Agree on a morning routine that Pip will actually use.",
+          "when": [
+            {
+              "path": "flags.mw_nose_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.mw_nose_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_nose_ready",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "scenes": [
+            "mw_nose_home"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "mw_nose_out_a",
+          "title": "A seat at the sniff",
+          "text": "Pip names the washday panel as co-authors of the morning soap list and saves a place for the visitor.",
+          "when": [
+            {
+              "path": "flags.mw_nose_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_nose_rel_a",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_nose_rel_b",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "mw_nose_out_b",
+          "title": "The chemist's second reader",
+          "text": "Pip entrusts the visitor with the tactile soap check and keeps a private morning work routine.",
+          "when": [
+            {
+              "path": "flags.mw_nose_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_nose_rel_b",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_nose_rel_a",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nc_shift",
+      "region": "necropolis",
+      "title": "Seven past closing",
+      "summary": "The club's last dance never catches the night sorters. Help Lilith and Una find a last dance their shifts can share.",
+      "npcs": [
+        "lilith",
+        "una-rue"
+      ],
+      "flags": [
+        {
+          "id": "nc_shift_taken",
+          "label": "Brief accepted",
+          "description": "The resident has entrusted the visitor with this request.",
+          "kind": "quest",
+          "owner": "lilith"
+        },
+        {
+          "id": "nc_shift_ready",
+          "label": "Arrangement made",
+          "description": "The other resident has worked out an arrangement with the visitor.",
+          "kind": "quest",
+          "owner": "lilith"
+        },
+        {
+          "id": "nc_shift_done",
+          "label": "Terms acknowledged",
+          "description": "The initiating resident has heard the result and acknowledged the agreement.",
+          "kind": "quest",
+          "owner": "lilith"
+        },
+        {
+          "id": "nc_shift_a",
+          "label": "Una will cover the hatch",
+          "description": "Una trusts the visitor to show her how the hatch crew can trade places for a club break.",
+          "kind": "relationship",
+          "owner": "una-rue"
+        },
+        {
+          "id": "nc_shift_b",
+          "label": "Una offers the sorting floor",
+          "description": "Una has invited the visitor to bring a little of the club to the mailroom between sacks.",
+          "kind": "relationship",
+          "owner": "una-rue"
+        },
+        {
+          "id": "nc_shift_rel_a",
+          "label": "The seven-past regular",
+          "description": "Lilith holds a short set after closing for the night sorters and treats the visitor as one of the regulars.",
+          "kind": "relationship",
+          "owner": "lilith"
+        },
+        {
+          "id": "nc_shift_rel_b",
+          "label": "Lilith takes the round",
+          "description": "Lilith brings a portable set to the night crew and invites the visitor to help her choose the tune.",
+          "kind": "relationship",
+          "owner": "lilith"
+        }
+      ],
+      "stages": [
+        {
+          "id": "nc_shift_offer",
+          "title": "Last record, first customer",
+          "description": "Listen to a request from a woman with exactly seven minutes to dance.",
+          "when": [
+            {
+              "path": "flags.nc_shift_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.nc_shift_taken",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "nc_shift_offer"
+          ]
+        },
+        {
+          "id": "nc_shift_work",
+          "title": "Five sorting stools",
+          "description": "Help Una find a break the late-shift sorters can actually take.",
+          "when": [
+            {
+              "path": "flags.nc_shift_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.nc_shift_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.nc_shift_ready",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "nc_shift_work"
+          ]
+        },
+        {
+          "id": "nc_shift_home",
+          "title": "Last dance on the premises",
+          "description": "Return to Lilith to choose where the last tune will play.",
+          "when": [
+            {
+              "path": "flags.nc_shift_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.nc_shift_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.nc_shift_ready",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "scenes": [
+            "nc_shift_home"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "nc_shift_out_a",
+          "title": "The seven-past regular",
+          "text": "Lilith holds a short set after closing for the night sorters and treats the visitor as one of the regulars.",
+          "when": [
+            {
+              "path": "flags.nc_shift_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.nc_shift_rel_a",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.nc_shift_rel_b",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "nc_shift_out_b",
+          "title": "Lilith takes the round",
+          "text": "Lilith brings a portable set to the night crew and invites the visitor to help her choose the tune.",
+          "when": [
+            {
+              "path": "flags.nc_shift_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.nc_shift_rel_b",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.nc_shift_rel_a",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nc_tape",
+      "region": "necropolis",
+      "title": "An inch of applause",
+      "summary": "Mags has written a dance with a tape measure and two wooden heels. Find a way for Lilith to book the act on Mags's terms.",
+      "npcs": [
+        "mags-cotter",
+        "lilith"
+      ],
+      "flags": [
+        {
+          "id": "nc_tape_taken",
+          "label": "Brief accepted",
+          "description": "The resident has entrusted the visitor with this request.",
+          "kind": "quest",
+          "owner": "mags-cotter"
+        },
+        {
+          "id": "nc_tape_ready",
+          "label": "Arrangement made",
+          "description": "The other resident has worked out an arrangement with the visitor.",
+          "kind": "quest",
+          "owner": "mags-cotter"
+        },
+        {
+          "id": "nc_tape_done",
+          "label": "Terms acknowledged",
+          "description": "The initiating resident has heard the result and acknowledged the agreement.",
+          "kind": "quest",
+          "owner": "mags-cotter"
+        },
+        {
+          "id": "nc_tape_a",
+          "label": "Lilith offers the curtain",
+          "description": "Lilith trusts the visitor to stand at the curtain and give Mags a clear opening.",
+          "kind": "relationship",
+          "owner": "lilith"
+        },
+        {
+          "id": "nc_tape_b",
+          "label": "Lilith offers studio time",
+          "description": "Lilith will work with the visitor on a paid recording whose composer controls the credit.",
+          "kind": "relationship",
+          "owner": "lilith"
+        },
+        {
+          "id": "nc_tape_rel_a",
+          "label": "The tailor takes a bow",
+          "description": "Mags takes her own named opening slot and trusts the visitor with the first count-in.",
+          "kind": "relationship",
+          "owner": "mags-cotter"
+        },
+        {
+          "id": "nc_tape_rel_b",
+          "label": "A seam you can hear",
+          "description": "Mags licenses the heel rhythm under her shop mark and asks the visitor to help her listen to the finished cut.",
+          "kind": "relationship",
+          "owner": "mags-cotter"
+        }
+      ],
+      "stages": [
+        {
+          "id": "nc_tape_offer",
+          "title": "Heel and measure",
+          "description": "Hear the piece Mags has made on the fitting-room floor.",
+          "when": [
+            {
+              "path": "flags.nc_tape_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.nc_tape_taken",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "nc_tape_offer"
+          ]
+        },
+        {
+          "id": "nc_tape_work",
+          "title": "A booth with the blinds drawn",
+          "description": "Rehearse a live entrance or a private recording session with Lilith.",
+          "when": [
+            {
+              "path": "flags.nc_tape_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.nc_tape_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.nc_tape_ready",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "nc_tape_work"
+          ]
+        },
+        {
+          "id": "nc_tape_home",
+          "title": "How to sign a song",
+          "description": "Help Mags choose the kind of audience she wants for her tune.",
+          "when": [
+            {
+              "path": "flags.nc_tape_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.nc_tape_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.nc_tape_ready",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "scenes": [
+            "nc_tape_home"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "nc_tape_out_a",
+          "title": "The tailor takes a bow",
+          "text": "Mags takes her own named opening slot and trusts the visitor with the first count-in.",
+          "when": [
+            {
+              "path": "flags.nc_tape_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.nc_tape_rel_a",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.nc_tape_rel_b",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "nc_tape_out_b",
+          "title": "A seam you can hear",
+          "text": "Mags licenses the heel rhythm under her shop mark and asks the visitor to help her listen to the finished cut.",
+          "when": [
+            {
+              "path": "flags.nc_tape_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.nc_tape_rel_b",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.nc_tape_rel_a",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sg_knock",
+      "region": "scareground",
+      "title": "Scare me when I'm ready",
+      "summary": "Visitors keep sneaking through the staff door to watch Jean get ready. Design a scare they can take part in.",
+      "npcs": [
+        "jean-day",
+        "ferrule"
+      ],
+      "flags": [
+        {
+          "id": "sg_knock_taken",
+          "label": "Brief accepted",
+          "description": "The resident has entrusted the visitor with this request.",
+          "kind": "quest",
+          "owner": "jean-day"
+        },
+        {
+          "id": "sg_knock_ready",
+          "label": "Arrangement made",
+          "description": "The other resident has worked out an arrangement with the visitor.",
+          "kind": "quest",
+          "owner": "jean-day"
+        },
+        {
+          "id": "sg_knock_done",
+          "label": "Terms acknowledged",
+          "description": "The initiating resident has heard the result and acknowledged the agreement.",
+          "kind": "quest",
+          "owner": "jean-day"
+        },
+        {
+          "id": "sg_knock_a",
+          "label": "Ferrule offers the brass knock",
+          "description": "Ferrule trusts the visitor to demonstrate the customer's signal and keep the waiting room honest.",
+          "kind": "relationship",
+          "owner": "ferrule"
+        },
+        {
+          "id": "sg_knock_b",
+          "label": "Ferrule lends his second booth",
+          "description": "Ferrule welcomes the visitor behind the harmless thunder flap for a turn at the other half of the act.",
+          "kind": "relationship",
+          "owner": "ferrule"
+        },
+        {
+          "id": "sg_knock_rel_a",
+          "label": "Jean waits for the knock",
+          "description": "Jean lets each customer begin their own scare and invites the visitor to demonstrate the signal to newcomers.",
+          "kind": "relationship",
+          "owner": "jean-day"
+        },
+        {
+          "id": "sg_knock_rel_b",
+          "label": "Jean gives up half the scare",
+          "description": "Jean shares the scare with her audience, trusts the visitor behind the flap and credits every guest performer.",
+          "kind": "relationship",
+          "owner": "jean-day"
+        }
+      ],
+      "stages": [
+        {
+          "id": "sg_knock_offer",
+          "title": "The way in backwards",
+          "description": "Hear why crowds are using Jean's staff door.",
+          "when": [
+            {
+              "path": "flags.sg_knock_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.sg_knock_taken",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "sg_knock_offer"
+          ]
+        },
+        {
+          "id": "sg_knock_work",
+          "title": "Testing the other half",
+          "description": "Try Ferrule's knock signal or a booth that lets a visitor scare back.",
+          "when": [
+            {
+              "path": "flags.sg_knock_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.sg_knock_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.sg_knock_ready",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "sg_knock_work"
+          ]
+        },
+        {
+          "id": "sg_knock_home",
+          "title": "This side of the sheet",
+          "description": "Choose the terms Jean will set for the next performance.",
+          "when": [
+            {
+              "path": "flags.sg_knock_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.sg_knock_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.sg_knock_ready",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "scenes": [
+            "sg_knock_home"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "sg_knock_out_a",
+          "title": "Jean waits for the knock",
+          "text": "Jean lets each customer begin their own scare and invites the visitor to demonstrate the signal to newcomers.",
+          "when": [
+            {
+              "path": "flags.sg_knock_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.sg_knock_rel_a",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.sg_knock_rel_b",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "sg_knock_out_b",
+          "title": "Jean gives up half the scare",
+          "text": "Jean shares the scare with her audience, trusts the visitor behind the flap and credits every guest performer.",
+          "when": [
+            {
+              "path": "flags.sg_knock_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.sg_knock_rel_b",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.sg_knock_rel_a",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sg_duck",
+      "region": "scareground",
+      "title": "The unlucky duck",
+      "summary": "A kindness at the duck pond has turned into a little public humiliation. Help Velvet and Jean find a better part for the black duck.",
+      "npcs": [
+        "velvet-pike",
+        "jean-day"
+      ],
+      "flags": [
+        {
+          "id": "sg_duck_taken",
+          "label": "Brief accepted",
+          "description": "The resident has entrusted the visitor with this request.",
+          "kind": "quest",
+          "owner": "velvet-pike"
+        },
+        {
+          "id": "sg_duck_ready",
+          "label": "Arrangement made",
+          "description": "The other resident has worked out an arrangement with the visitor.",
+          "kind": "quest",
+          "owner": "velvet-pike"
+        },
+        {
+          "id": "sg_duck_done",
+          "label": "Terms acknowledged",
+          "description": "The initiating resident has heard the result and acknowledged the agreement.",
+          "kind": "quest",
+          "owner": "velvet-pike"
+        },
+        {
+          "id": "sg_duck_a",
+          "label": "Jean vouches for the curtain",
+          "description": "Jean trusts the visitor to give a shy player a private choice at the prize curtain.",
+          "kind": "relationship",
+          "owner": "jean-day"
+        },
+        {
+          "id": "sg_duck_b",
+          "label": "Jean tries the captain's cue",
+          "description": "Jean invites the visitor to join her as a willing performer when a guest directs the pond.",
+          "kind": "relationship",
+          "owner": "jean-day"
+        },
+        {
+          "id": "sg_duck_rel_a",
+          "label": "A private choice of prize",
+          "description": "Velvet trusts the visitor to mind her prize curtain and lets a player choose without an audience.",
+          "kind": "relationship",
+          "owner": "velvet-pike"
+        },
+        {
+          "id": "sg_duck_rel_b",
+          "label": "Captain of the ducks",
+          "description": "Velvet hands direction of the duck finale to the player who draws black and invites the visitor into the cast.",
+          "kind": "relationship",
+          "owner": "velvet-pike"
+        }
+      ],
+      "stages": [
+        {
+          "id": "sg_duck_offer",
+          "title": "Bad luck in black enamel",
+          "description": "Find out why players avoid Velvet's black duck.",
+          "when": [
+            {
+              "path": "flags.sg_duck_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.sg_duck_taken",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "sg_duck_offer"
+          ]
+        },
+        {
+          "id": "sg_duck_work",
+          "title": "The winner behind the curtain",
+          "description": "Help Jean try two revisions from the customer's side of the pond.",
+          "when": [
+            {
+              "path": "flags.sg_duck_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.sg_duck_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.sg_duck_ready",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "sg_duck_work"
+          ]
+        },
+        {
+          "id": "sg_duck_home",
+          "title": "Call for the captain",
+          "description": "Return to Velvet and give the duck a part worth drawing.",
+          "when": [
+            {
+              "path": "flags.sg_duck_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.sg_duck_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.sg_duck_ready",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "scenes": [
+            "sg_duck_home"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "sg_duck_out_a",
+          "title": "A private choice of prize",
+          "text": "Velvet trusts the visitor to mind her prize curtain and lets a player choose without an audience.",
+          "when": [
+            {
+              "path": "flags.sg_duck_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.sg_duck_rel_a",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.sg_duck_rel_b",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "sg_duck_out_b",
+          "title": "Captain of the ducks",
+          "text": "Velvet hands direction of the duck finale to the player who draws black and invites the visitor into the cast.",
+          "when": [
+            {
+              "path": "flags.sg_duck_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.sg_duck_rel_b",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.sg_duck_rel_a",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "npcExtensions": [
+    {
+      "id": "maud-withe",
+      "barks": [
+        {
+          "id": "mw_bough_b00",
+          "text": "I reserve the low rail for children and adults who can demonstrate a persuasive shortage of knees. You're crew. That counts.",
+          "when": [
+            {
+              "path": "flags.mw_bough_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_bough_rel_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "mw_bough_b01",
+          "text": "The shady end is yours when you want it. Kiln's tuning a blackbird today and the whole seat tickles.",
+          "when": [
+            {
+              "path": "flags.mw_bough_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_bough_rel_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "mw_nose_b10",
+          "text": "Pip's sniffers can tell plain soap at ten paces. I reserve the eleventh pace for my washing.",
+          "when": [
+            {
+              "path": "flags.mw_nose_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_nose_rel_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "mw_nose_b11",
+          "text": "Our notched soap bins work with a wrapper on. Pip likes figuring it out without telling the whole street what time her nose got up.",
+          "when": [
+            {
+              "path": "flags.mw_nose_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_nose_rel_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kiln-tick",
+      "barks": [
+        {
+          "id": "mw_bough_b10",
+          "text": "Maud's rail gets shinier every week. You can see who's getting taller by where the shine stops.",
+          "when": [
+            {
+              "path": "flags.mw_bough_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_bough_rel_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "mw_bough_b11",
+          "text": "There's a beetle with bass ambitions living under our listening bench. I told it you'd be an understanding audience.",
+          "when": [
+            {
+              "path": "flags.mw_bough_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_bough_rel_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pip-veil",
+      "barks": [
+        {
+          "id": "mw_nose_b00",
+          "text": "Morning Noses set out the good cups. There's a place by the window for the member who does the exceptionally difficult job of keeping quiet.",
+          "when": [
+            {
+              "path": "flags.mw_nose_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_nose_rel_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "mw_nose_b01",
+          "text": "Second reader! There's a spare notch board under the counter for you. Lovely quiet morning for a pair of people not selling anybody a steak.",
+          "when": [
+            {
+              "path": "flags.mw_nose_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.mw_nose_rel_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lilith",
+      "barks": [
+        {
+          "id": "nc_shift_b00",
+          "text": "Seven past is the postal set. Come in, regular. You can hang your imaginary coat on the real hook with the blue clock over it.",
+          "when": [
+            {
+              "path": "flags.nc_shift_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.nc_shift_rel_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "nc_shift_b01",
+          "text": "The trolley has a squeaky wheel. It's in tune with the second track and I'd swear Ned filed it that way on purpose.",
+          "when": [
+            {
+              "path": "flags.nc_shift_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.nc_shift_rel_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "nc_tape_b10",
+          "text": "Mags is on my bill, in type you can read from the street. That same woman can get twenty waist sizes on a cuff button.",
+          "when": [
+            {
+              "path": "flags.nc_tape_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.nc_tape_rel_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "nc_tape_b11",
+          "text": "I keep Mags's little C visible in the booth. A signature's a signature, even when you're the only one in the room who can read it.",
+          "when": [
+            {
+              "path": "flags.nc_tape_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.nc_tape_rel_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "una-rue",
+      "barks": [
+        {
+          "id": "nc_shift_b10",
+          "text": "Looks like the postal set is full tonight. Full means five in my office. We still make everybody feel like they're on a list.",
+          "when": [
+            {
+              "path": "flags.nc_shift_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.nc_shift_rel_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "nc_shift_b11",
+          "text": "Ned dances a very good square around an unsorted parcel. The portable set has done wonders for his corners.",
+          "when": [
+            {
+              "path": "flags.nc_shift_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.nc_shift_rel_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mags-cotter",
+      "barks": [
+        {
+          "id": "nc_tape_b00",
+          "text": "Counting me in at fittings is still your privilege. Just give me a warning if you're going to do it while there's a pin in my mouth.",
+          "when": [
+            {
+              "path": "flags.nc_tape_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.nc_tape_rel_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "nc_tape_b01",
+          "text": "There's the little C going round on my label. I let the record finish before I admit to anybody that it's mine.",
+          "when": [
+            {
+              "path": "flags.nc_tape_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.nc_tape_rel_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jean-day",
+      "barks": [
+        {
+          "id": "sg_knock_b00",
+          "text": "One knock at my door gets an explanation. Two gets the note. If there's three it's generally the landlord and I keep very still.",
+          "when": [
+            {
+              "path": "flags.sg_knock_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.sg_knock_rel_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "sg_knock_b01",
+          "text": "Thunder side's yours if you want a go. Funny how much more frightening a noise is when you know there might be a friend making it.",
+          "when": [
+            {
+              "path": "flags.sg_knock_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.sg_knock_rel_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "sg_duck_b10",
+          "text": "I'm guarding the prize curtain from aunties this evening. You can stretch out beside it. They generally see a determined pair of ribs and reconsider.",
+          "when": [
+            {
+              "path": "flags.sg_duck_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.sg_duck_rel_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "sg_duck_b11",
+          "text": "If you draw the black duck after my tea break you'll get the waddle at full strength. I don't do the difficult bit on an empty stomach.",
+          "when": [
+            {
+              "path": "flags.sg_duck_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.sg_duck_rel_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferrule",
+      "barks": [
+        {
+          "id": "sg_knock_b10",
+          "text": "People stand there seriously considering that second knock. First time I've seen a queue sell itself by being entirely quiet.",
+          "when": [
+            {
+              "path": "flags.sg_knock_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.sg_knock_rel_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "sg_knock_b11",
+          "text": "The guest performers take the thunder scarf home for washing. I haven't had to launder a bolt of lightning all season.",
+          "when": [
+            {
+              "path": "flags.sg_knock_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.sg_knock_rel_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "velvet-pike",
+      "barks": [
+        {
+          "id": "sg_duck_b00",
+          "text": "My curtain has three prizes behind it and a perfectly good unobstructed way home. You may mind any of the four.",
+          "when": [
+            {
+              "path": "flags.sg_duck_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.sg_duck_rel_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "sg_duck_b01",
+          "text": "First call for the duck company. Anyone unwilling to waddle can take a bow. We are an extremely modern organisation.",
+          "when": [
+            {
+              "path": "flags.sg_duck_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.sg_duck_rel_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

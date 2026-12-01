@@ -1,0 +1,43 @@
+{
+  "kind": "DOM interaction simulation",
+  "artifact": "fieldbook.html",
+  "sha256": "845beb9af8205284383792530b2cc72c447ca84188bc482852b7e6e83d846820",
+  "bytes": 160004,
+  "environment": "Node 24.14.1, vm with explicit DOM/storage/download doubles",
+  "exclusions": "No browser execution, rendering, layout, real disk downloads, native file chooser, touch, controller or device evidence.",
+  "groups": [
+    {
+      "name": "Opening, atlas and resident selection",
+      "status": "passed"
+    },
+    {
+      "name": "Draft branch, input locks, temporary favor and Escape rollback",
+      "status": "passed"
+    },
+    {
+      "name": "Finish a favor and surface the unlocked return exchange",
+      "status": "passed"
+    },
+    {
+      "name": "Quick situations, individual switches, local fact control and editorial reread",
+      "status": "passed"
+    },
+    {
+      "name": "Body-gated action label, disabled key selection and available alternate",
+      "status": "passed"
+    },
+    {
+      "name": "Desk search, staging a gated draft, cross-resident selection and leave button",
+      "status": "passed"
+    },
+    {
+      "name": "Notebook and transcript export through generated download links",
+      "status": "passed"
+    },
+    {
+      "name": "Restore through storage, two-click fresh notebook and file import",
+      "status": "passed"
+    }
+  ],
+  "status": "passed"
+}

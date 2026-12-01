@@ -1,0 +1,4138 @@
+{
+  "npcs": [],
+  "scenes": [
+    {
+      "id": "pelican-moult-offer",
+      "quest": "pelican-moult",
+      "npc": "sea-percy",
+      "title": "The occupied umbrella stand",
+      "intent": "Hear what Percy needs before he can leave the umbrella stand.",
+      "priority": 90,
+      "when": [
+        {
+          "path": "flags.pelican-moult_taken",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.pelican-moult_settled",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "repeatable": true,
+      "entry": "open",
+      "nodes": {
+        "open": {
+          "text": "Please don’t put an umbrella in here. Yes, it’s a handsome mahogany stand. It is also occupied all the way down. I’m between shells at present and have had quite enough of being mistaken for a pink umbrella handle.",
+          "choices": [
+            {
+              "text": "[Settle between the stand and the foyer windows.]",
+              "to": "window"
+            },
+            {
+              "text": "[Nudge the empty whelk shell by the tiles.]",
+              "to": "shell"
+            },
+            {
+              "text": "[Back away from the stand.]",
+              "to": "later"
+            }
+          ]
+        },
+        "window": {
+          "text": "The bridal party has hired the foyer until low tide. The last time I moulted in front of a wedding I made it into the album. Page nine. “The Unfortunate Canapé.” I would prefer a little say in the matter this year.",
+          "choices": [
+            {
+              "text": "[Brace the stand while Percy tests the opening.]",
+              "to": "terms"
+            },
+            {
+              "text": "[Leave the stand in peace.]",
+              "to": "later"
+            }
+          ]
+        },
+        "shell": {
+          "text": "Mine, yes. Broad through the shoulders, two good turns in it, and if a person sneezes next door you don’t hear their teeth hit the glass. Between it and me are twelve yards of polished tile.",
+          "choices": [
+            {
+              "text": "[Tilt towards the lamp operator outside.]",
+              "to": "terms"
+            }
+          ]
+        },
+        "terms": {
+          "text": "Paraffin knows where the old sun curtains went. A private passage would do. So would a bit of company, provided I get to choose it. Please do impress upon her that I am crossing a floor, not unveiling a sculpture.",
+          "choices": [
+            {
+              "text": "[Bump the skirting board beside Paraffin’s lamp cord.]",
+              "to": "take",
+              "effects": [
+                {
+                  "path": "flags.pelican-moult_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Ease back to the foyer door.]",
+              "to": "later"
+            }
+          ]
+        },
+        "take": {
+          "text": "Much obliged. I shall stay exactly here, exercising the extraordinary authority of night porter to declare the Hotel Pelican temporarily full up with umbrellas.",
+          "end": true
+        },
+        "later": {
+          "text": "Quite all right. If you come by later and the stand has wandered six inches, that was a perfectly ordinary mahogany twitch.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "pelican-moult-work",
+      "quest": "pelican-moult",
+      "npc": "sea-paraffin",
+      "title": "Something between the windows",
+      "intent": "Ask Paraffin to arrange and rehearse cover across the foyer.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.pelican-moult_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.pelican-moult_worked",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.pelican-moult_settled",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "open",
+      "nodes": {
+        "open": {
+          "text": "Percy in the brolly stand again? I’ve got canvas from the old artificial sunrise. And I’ve got three people wanting to take his luggage shift while he’s tender. He gets prickly about kindness when he’s the only one receiving any.",
+          "choices": [
+            {
+              "text": "[Press the low edge of the folded canvas to the floor.]",
+              "to": "canvas"
+            },
+            {
+              "text": "[Nudge the row of little luggage trolleys together.]",
+              "to": "train"
+            },
+            {
+              "text": "[Stand inside the hanging curtain to check its height.]",
+              "to": "tall",
+              "when": [
+                {
+                  "path": "form",
+                  "op": "eq",
+                  "value": "standing"
+                }
+              ]
+            },
+            {
+              "text": "[Lean towards Francis and the crooked trolley wheel.]",
+              "to": "axle",
+              "when": [
+                {
+                  "path": "companion",
+                  "op": "eq",
+                  "value": "francis"
+                }
+              ]
+            },
+            {
+              "text": "[Pull the loose brass curtain weights together with Heart On.]",
+              "to": "heart",
+              "when": [
+                {
+                  "path": "heart",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "canvas": {
+          "text": "A skirt from the umbrella stand to the new shell. I can fasten the high end. Brace the bottom, would you? There’s enough light underneath to see his way, never enough for the wedding photographer.",
+          "choices": [
+            {
+              "text": "[Pin the hem with a shoulder while Paraffin fastens it.]",
+              "to": "blackout",
+              "effects": [
+                {
+                  "path": "flags.pelican-moult_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_first",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_second",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Let the canvas settle and turn towards the trolleys.]",
+              "to": "train"
+            }
+          ]
+        },
+        "train": {
+          "text": "No sheet over him. Baggage crew gathers with towels round their shoulders. Each carries one ludicrous parcel. He can leave the stand whenever he likes and just be the smallest daft thing crossing that lobby.",
+          "choices": [
+            {
+              "text": "[Bump the first trolley onto its felt runner.]",
+              "to": "parade",
+              "effects": [
+                {
+                  "path": "flags.pelican-moult_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_second",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_first",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Back into the folds of canvas.]",
+              "to": "canvas"
+            }
+          ]
+        },
+        "tall": {
+          "text": "Good. I could see your top rib till you took the slack out there. A tall guest at the window could have seen too. There’s a brass hook right where I want it.",
+          "choices": [
+            {
+              "text": "[Lean into the slack while Paraffin fixes the hook.]",
+              "to": "blackout",
+              "effects": [
+                {
+                  "path": "flags.pelican-moult_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_first",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_second",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "axle": {
+          "text": "Francis has found the washer. Look at him trying to put it back without waking the fellow asleep on the trunk. That’s the sort of porter we could use.",
+          "choices": [
+            {
+              "text": "[Brace the cart for Francis and the first porter.]",
+              "to": "parade",
+              "effects": [
+                {
+                  "path": "flags.pelican-moult_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_second",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_first",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "blackout": {
+          "text": "Walked it the length of the hem myself. Twelve yards of shade. Take that news to Percy and give him the whole night to decide when to use it.",
+          "end": true
+        },
+        "parade": {
+          "text": "We have a route. There goes the first suitcase, containing exactly one hardboiled egg. Best tell Percy before we run out of things too ridiculous to deserve attention.",
+          "end": true
+        },
+        "heart": {
+          "text": "That’s the lot. I used to chase those weights right under the reception desk. Ease up to the hem and I can slip one in each pocket. A breeze from the front door won’t lift it above his shell.",
+          "choices": [
+            {
+              "text": "[Brace the weighted hem while Paraffin checks the draught.]",
+              "to": "blackout",
+              "effects": [
+                {
+                  "path": "flags.pelican-moult_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_first",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_second",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pelican-moult-return",
+      "quest": "pelican-moult",
+      "npc": "sea-percy",
+      "title": "Last across the tiles",
+      "intent": "Return to Percy and help him reach the new shell.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.pelican-moult_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.pelican-moult_worked",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.pelican-moult_settled",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "open",
+      "nodes": {
+        "open": {
+          "text": "I have got as far as putting one leg on the tile. Remarkable how long a person can appear to be on the point of doing something while doing this little of it.",
+          "choices": [
+            {
+              "text": "[Wait by the stand until a second leg appears.]",
+              "to": "wait"
+            },
+            {
+              "text": "[Rest in the shadow of the low canvas.]",
+              "to": "hem",
+              "when": [
+                {
+                  "path": "flags.pelican-moult_first",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Match the slow sway of the baggage crew.]",
+              "to": "crew",
+              "when": [
+                {
+                  "path": "flags.pelican-moult_second",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "wait": {
+          "text": "You know, alone with the mirror I quite like this colour. It’s a rather fine prawn pink. We shall discuss whether that is a compliment at some other time. I believe I am ready.",
+          "choices": [
+            {
+              "text": "[Settle beside the private passage.]",
+              "to": "hem",
+              "when": [
+                {
+                  "path": "flags.pelican-moult_first",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Move into the gap between two trolleys.]",
+              "to": "crew",
+              "when": [
+                {
+                  "path": "flags.pelican-moult_second",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "hem": {
+          "text": "See the ripple in the middle? That’s me. I’d ask you to hold the door at the far end, but I think what I should really like is to do the last inch myself.",
+          "choices": [
+            {
+              "text": "[Brace the hem and leave the last inch clear.]",
+              "to": "private",
+              "effects": [
+                {
+                  "path": "flags.pelican-moult_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_bond_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_bond_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Ease away from the doorway and wait for the latch.]",
+              "to": "private",
+              "effects": [
+                {
+                  "path": "flags.pelican-moult_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_bond_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_bond_b",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "crew": {
+          "text": "Paraffin has balanced a tea cosy on her head. It has ear holes and neither of them fits. I have found the particular person I should like to walk beside.",
+          "choices": [
+            {
+              "text": "[Make room alongside Paraffin.]",
+              "to": "shift",
+              "effects": [
+                {
+                  "path": "flags.pelican-moult_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_bond_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_bond_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Hold the rear of the procession steady.]",
+              "to": "shift",
+              "effects": [
+                {
+                  "path": "flags.pelican-moult_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_bond_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.pelican-moult_bond_a",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "private": {
+          "text": "There. A shell with room to turn round in. I have left the porter’s door on the latch for you. One knock when you want company, none at all when you want to sit. I do know the difference now.",
+          "end": true
+        },
+        "shift": {
+          "text": "New shell fits. Paraffin has volunteered to carry bags on moulting nights. She wants you in the crew too. Next time somebody else can be soft and I’ll carry the egg. They’re worth looking foolish for, some people.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "undertow-ball-offer",
+      "quest": "undertow-ball",
+      "npc": "sea-cutty",
+      "title": "A hole in the winning goal",
+      "intent": "Find out what Cutty did to the Undertow Eleven’s ball.",
+      "priority": 90,
+      "when": [
+        {
+          "path": "flags.undertow-ball_taken",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.undertow-ball_settled",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "repeatable": true,
+      "entry": "open",
+      "nodes": {
+        "open": {
+          "text": "Have you ever tried to photograph the winning goal from inside a football? Spare me the technical objections. They have all arrived quite forcibly, including one from the man whose name was written round the valve.",
+          "choices": [
+            {
+              "text": "[Lean against the collapsed leather.]",
+              "to": "leather"
+            },
+            {
+              "text": "[Turn towards the lumpy cork float on the camera.]",
+              "to": "float"
+            },
+            {
+              "text": "[Ease away from the goal mouth.]",
+              "to": "later"
+            }
+          ]
+        },
+        "leather": {
+          "text": "Eleven names in bootblack and one little cross for an eel who can’t write. I thought the seam would stretch round my lens. Next thing the captain is standing there with two halves and I have a lovely picture of her knee.",
+          "choices": [
+            {
+              "text": "[Brace the leather against Cutty’s gearbag.]",
+              "to": "bargain"
+            }
+          ]
+        },
+        "float": {
+          "text": "My camera float is round enough. No good for football unless the goal is on the surface and nobody minds spending all afternoon waiting for the ball to come down.",
+          "choices": [
+            {
+              "text": "[Nudge the float towards the leather.]",
+              "to": "bargain"
+            }
+          ]
+        },
+        "bargain": {
+          "text": "Percy was their kit man before he took the hotel on. He’ll tell you whether the leather can be saved or the float made fit to play. Either way it comes out of my pocket. No photograph is worth giving eleven kids a Sunday without football.",
+          "choices": [
+            {
+              "text": "[Press the halves together in the open gearbag.]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.undertow-ball_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Leave the bag open for another day.]",
+              "to": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text": "Thank you. I’m going to try saying “I split your ball” until the words “in pursuit of a quite magnificent picture” stop coming out after it.",
+          "end": true
+        },
+        "later": {
+          "text": "I’ll wait by the touchline. I deserve the seaweed the goalie is presently stuffing into my shoes.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "undertow-ball-work",
+      "quest": "undertow-ball",
+      "npc": "sea-percy",
+      "title": "A ball that comes back down",
+      "intent": "Work with Percy to repair the team ball or balance a replacement.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.undertow-ball_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.undertow-ball_worked",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.undertow-ball_settled",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "open",
+      "nodes": {
+        "open": {
+          "text": "Sunday league? I can smell that leather from here. We used to stuff the old ones with bath sponges. Bounce like a wet onion, but it makes every goal a considerable personal achievement.",
+          "choices": [
+            {
+              "text": "[Pin the two signed halves together on the bench.]",
+              "to": "seam"
+            },
+            {
+              "text": "[Set the camera float rocking in the test bucket.]",
+              "to": "bucket"
+            },
+            {
+              "text": "[Draw the loose sinkers towards the float with Heart On.]",
+              "to": "heart",
+              "when": [
+                {
+                  "path": "heart",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Stand upright by the bucket for the float trial.]",
+              "to": "height",
+              "when": [
+                {
+                  "path": "form",
+                  "op": "eq",
+                  "value": "standing"
+                }
+              ]
+            },
+            {
+              "text": "[Lean beside Nose Fur Alpha 2 and the split seam.]",
+              "to": "sonar",
+              "when": [
+                {
+                  "path": "companion",
+                  "op": "eq",
+                  "value": "nose"
+                }
+              ]
+            }
+          ]
+        },
+        "seam": {
+          "text": "Good hide. My shell-polish bag would make a patch. The big stitch will go right across the captain’s name, but I’ve seen where she kicks and she’ll wear it in pretty quick herself.",
+          "choices": [
+            {
+              "text": "[Hold the leather taut while Percy draws the seam.]",
+              "to": "patched",
+              "effects": [
+                {
+                  "path": "flags.undertow-ball_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_first",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_second",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Let the seam rest and test the float.]",
+              "to": "bucket"
+            }
+          ]
+        },
+        "bucket": {
+          "text": "If I weight that cork with just enough lead it’ll stay down without becoming a lump of misery. You be my goalpost. If it rises past your collar we want another little weight.",
+          "choices": [
+            {
+              "text": "[Brace beside the bucket while Percy tries three sinkers.]",
+              "to": "balanced",
+              "effects": [
+                {
+                  "path": "flags.undertow-ball_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_second",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_first",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Tilt towards the signed leather.]",
+              "to": "seam"
+            }
+          ]
+        },
+        "heart": {
+          "text": "Splendid. All the sinkers in reach at once and only my brass house number stuck to your chest. Return that one, please. Otherwise somebody will check into you by mistake.",
+          "choices": [
+            {
+              "text": "[Lean beside the cork while Percy fits the weights.]",
+              "to": "balanced",
+              "effects": [
+                {
+                  "path": "flags.undertow-ball_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_second",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_first",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "patched": {
+          "text": "There’s the ball. One tatty signature now reads “Gert, Capta.” Everybody calls her that anyway. Tell Cutty the seam belongs in any portrait of this lot.",
+          "end": true
+        },
+        "balanced": {
+          "text": "Down it goes, up it comes, right back into the reach of the smallest player. Cutty may have to learn to carry a camera without a float. It’s character building for us all.",
+          "end": true
+        },
+        "height": {
+          "text": "Hold there like a goalpost. It’s coming up to your waist joint now. One more washer and it’ll settle at a height a flounder can kick. Every player gets a touch on my pitch.",
+          "choices": [
+            {
+              "text": "[Hold the mark while Percy balances the replacement.]",
+              "to": "balanced",
+              "effects": [
+                {
+                  "path": "flags.undertow-ball_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_second",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_first",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "sonar": {
+          "text": "Your bat friend has picked up a funny little buzz inside the other half. Ah, there’s a second rip under the captain’s signature. Good catch. One wider patch and we won’t be asking the team to come back at half time.",
+          "choices": [
+            {
+              "text": "[Keep the second rip open for Percy’s wider patch.]",
+              "to": "patched",
+              "effects": [
+                {
+                  "path": "flags.undertow-ball_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_first",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_second",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "undertow-ball-return",
+      "quest": "undertow-ball",
+      "npc": "sea-cutty",
+      "title": "The photograph they keep",
+      "intent": "Give the team a ball and settle who gets the victory print.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.undertow-ball_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.undertow-ball_worked",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.undertow-ball_settled",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "open",
+      "nodes": {
+        "open": {
+          "text": "I told them. Short version. They made me repeat it so the eel could hear. Now the captain wants to know what goes into the team photograph and what goes into the match.",
+          "choices": [
+            {
+              "text": "[Wait beside the empty spot in the front row.]",
+              "to": "line"
+            },
+            {
+              "text": "[Roll the patched ball towards the middle of the group.]",
+              "to": "original",
+              "when": [
+                {
+                  "path": "flags.undertow-ball_first",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Bump the weighted float towards the centre mark.]",
+              "to": "sub",
+              "when": [
+                {
+                  "path": "flags.undertow-ball_second",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "line": {
+          "text": "The little one at the end keeps scooting over for me. The little one is the goalie whose seaweed is still in my left shoe. That seems a fairly broad hint.",
+          "choices": [
+            {
+              "text": "[Brace the signed ball in front of the captain.]",
+              "to": "original",
+              "when": [
+                {
+                  "path": "flags.undertow-ball_first",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Settle on the spare players’ side of the mark.]",
+              "to": "sub",
+              "when": [
+                {
+                  "path": "flags.undertow-ball_second",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "original": {
+          "text": "You want the scar facing the lens? So do they. Stupid of me. I was about to turn the damn thing to its good side. That great cross stitch is how the next lot know it was theirs.",
+          "choices": [
+            {
+              "text": "[Hold the stitched side to the lens for the players.]",
+              "to": "print",
+              "effects": [
+                {
+                  "path": "flags.undertow-ball_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_bond_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_bond_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Ease aside so the team positions its own ball.]",
+              "to": "print",
+              "effects": [
+                {
+                  "path": "flags.undertow-ball_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_bond_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_bond_b",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "sub": {
+          "text": "The float plays a treat and the captain’s keeping it. Percy says we may play with him on Wednesdays if we promise to practise passing before we start taking glamorous overhead photographs.",
+          "choices": [
+            {
+              "text": "[Bump the ball back to the goalie for practice.]",
+              "to": "bench",
+              "effects": [
+                {
+                  "path": "flags.undertow-ball_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_bond_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_bond_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Settle beside the spare shirts on Percy’s bench.]",
+              "to": "bench",
+              "effects": [
+                {
+                  "path": "flags.undertow-ball_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_bond_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.undertow-ball_bond_a",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "print": {
+          "text": "That print belongs on the wall where they change. Next time they pick the angle. First time I’ve photographed a winning side and had the captain congratulate me for keeping my lens out of her tackle.",
+          "end": true
+        },
+        "bench": {
+          "text": "There are two spare shirts on that bench and your name is on one of them. The other has a picture of a camera with a line through it. Fair. I wonder if anybody has a spare pair of shoes.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "hollow-champion-offer",
+      "quest": "hollow-champion",
+      "npc": "peak-nose",
+      "title": "Finisher contains no skier",
+      "intent": "Hear why Nose Fur Alpha 2 has delayed the downhill results.",
+      "priority": 90,
+      "when": [
+        {
+          "path": "flags.hollow-champion_taken",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.hollow-champion_settled",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "repeatable": true,
+      "entry": "open",
+      "nodes": {
+        "open": {
+          "text": "Official downhill winner presents a problem. Excellent time. Clean turns. Upon inspection, entirely coat. I have awarded a silver cup to something with a wooden hanger for shoulders.",
+          "choices": [
+            {
+              "text": "[Bump gently against the empty sleeves.]",
+              "to": "coat"
+            },
+            {
+              "text": "[Lean towards the names on the timing board.]",
+              "to": "board"
+            },
+            {
+              "text": "[Back away from the finish tent.]",
+              "to": "later"
+            }
+          ]
+        },
+        "coat": {
+          "text": "I considered disqualification. Then six small people went very quiet behind the refreshment stand. Coat did not assemble itself. Whoever made it understood this slope considerably better than the official starter. I am the official starter.",
+          "choices": [
+            {
+              "text": "[Hold the coat steady against the wind.]",
+              "to": "terms"
+            }
+          ]
+        },
+        "board": {
+          "text": "Second finisher is a seven-year-old yeti. Has spent the last minute trying to present the coat with its cup. Objects to being moved up by a technicality. I find myself surrounded by unusually competent children.",
+          "choices": [
+            {
+              "text": "[Tilt towards Aggie’s sewing mark in the hem.]",
+              "to": "terms"
+            }
+          ]
+        },
+        "terms": {
+          "text": "Aggie knows the makers. Ask how they did it and what they wish to enter. I will hold both results. Please make clear that this is an invitation to explain something wonderful. Apparently my normal tone suggests a summons.",
+          "choices": [
+            {
+              "text": "[Rest beside the cup until the announcement pauses.]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.hollow-champion_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Ease back towards the spectator rail.]",
+              "to": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text": "Announcement drafted. “Kindly attend and boast.” Too curt? “Kindly attend and boast at length.” Yes. That is practically hospitality.",
+          "end": true
+        },
+        "later": {
+          "text": "Results may remain provisional. Coat shows no sign of elation or distress. I shall avoid drawing conclusions from this.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "hollow-champion-work",
+      "quest": "hollow-champion",
+      "npc": "peak-aggie",
+      "title": "Inside a champion",
+      "intent": "Reconstruct the coat with Aggie and its young makers.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.hollow-champion_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.hollow-champion_worked",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.hollow-champion_settled",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "open",
+      "nodes": {
+        "open": {
+          "text": "Knew you’d be along. They sewed pockets to catch the side wind, put a wooden spoon in each cuff for steering, and spent three afternoons arguing about the collar. I stitched exactly one button and have been forbidden to claim any further part.",
+          "choices": [
+            {
+              "text": "[Lean into the open wind pockets.]",
+              "to": "wind"
+            },
+            {
+              "text": "[Settle beside the six starting positions scratched in the snow.]",
+              "to": "relay"
+            },
+            {
+              "text": "[Open the Bone Wing beside the empty coat.]",
+              "to": "wing",
+              "when": [
+                {
+                  "path": "wing",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Turn towards Lilith and the makeshift start line.]",
+              "to": "count",
+              "when": [
+                {
+                  "path": "companion",
+                  "op": "eq",
+                  "value": "lilith"
+                }
+              ]
+            },
+            {
+              "text": "[Roll into the low release cradle beneath the coat.]",
+              "to": "torso",
+              "when": [
+                {
+                  "path": "form",
+                  "op": "eq",
+                  "value": "torso"
+                }
+              ]
+            }
+          ]
+        },
+        "wind": {
+          "text": "The littlest maker wants to build another to race against it. Coat against coat. No putting a small child inside a laundry basket and insisting it’s a machine. They tried that clause on me already.",
+          "choices": [
+            {
+              "text": "[Brace the coat while the children demonstrate the wind pockets.]",
+              "to": "demo",
+              "effects": [
+                {
+                  "path": "flags.hollow-champion_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.hollow-champion_first",
+                  "value": true
+                },
+                {
+                  "path": "flags.hollow-champion_second",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Move alongside the team’s six places.]",
+              "to": "relay"
+            }
+          ]
+        },
+        "relay": {
+          "text": "It was six of them who made the run. Two pushed, two held the sleeves, two signalled when to let go. They’d like to do that again without being told that only the last thing across the line counts.",
+          "choices": [
+            {
+              "text": "[Settle at the release place while the children rehearse together.]",
+              "to": "crew",
+              "effects": [
+                {
+                  "path": "flags.hollow-champion_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.hollow-champion_second",
+                  "value": true
+                },
+                {
+                  "path": "flags.hollow-champion_first",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Tilt towards the unattended coat in the wind.]",
+              "to": "wind"
+            }
+          ]
+        },
+        "wing": {
+          "text": "Hold there. Your Wing’s taking the gust a breath before their coat catches it. See how the sleeves fill? They could show an entire stand how the thing works without turning one more child loose on the hill.",
+          "choices": [
+            {
+              "text": "[Keep the Wing open as the makers set their coat square.]",
+              "to": "demo",
+              "effects": [
+                {
+                  "path": "flags.hollow-champion_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.hollow-champion_first",
+                  "value": true
+                },
+                {
+                  "path": "flags.hollow-champion_second",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "count": {
+          "text": "Your companion has the youngsters counting the release like a dance. Six little brutes finally pulling at the same time. I’ve been trying to get them to do that with a bedsheet for years.",
+          "choices": [
+            {
+              "text": "[Bump twice at the release mark for their rehearsal.]",
+              "to": "crew",
+              "effects": [
+                {
+                  "path": "flags.hollow-champion_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.hollow-champion_second",
+                  "value": true
+                },
+                {
+                  "path": "flags.hollow-champion_first",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "demo": {
+          "text": "Wind machines it is. They’ve written all six names inside the collar. Tell the bat that if anybody puts a manufacturer’s label over those names they’ll have me to unpick first.",
+          "end": true
+        },
+        "crew": {
+          "text": "Six names under one time. Good. They’ll need a team name. “Definitely Contains a Skier” appears to be leading, although I expect the spelling will cost them a banner or two.",
+          "end": true
+        },
+        "torso": {
+          "text": "There, now the youngest two can reach the sleeves without anybody lifting them up. Once the spoon steers, you roll aside and the other four count it away. Six makers, six jobs.",
+          "choices": [
+            {
+              "text": "[Brace low until the last maker signals the release.]",
+              "to": "crew",
+              "effects": [
+                {
+                  "path": "flags.hollow-champion_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.hollow-champion_second",
+                  "value": true
+                },
+                {
+                  "path": "flags.hollow-champion_first",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "hollow-champion-return",
+      "quest": "hollow-champion",
+      "npc": "peak-nose",
+      "title": "A proper result",
+      "intent": "Return to the timing tent and give the children a say in the result.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.hollow-champion_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.hollow-champion_worked",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.hollow-champion_settled",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "open",
+      "nodes": {
+        "open": {
+          "text": "Audience assembled. Coat present in an advisory capacity. The young runner who came second has polished the cup with her own sleeve. I would like to finish announcing the results before she wears through to the elbow.",
+          "choices": [
+            {
+              "text": "[Make space for the runner at the timing board.]",
+              "to": "runner"
+            },
+            {
+              "text": "[Turn the coat’s collar towards the judges.]",
+              "to": "machine",
+              "when": [
+                {
+                  "path": "flags.hollow-champion_first",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Move along the six release marks in the snow.]",
+              "to": "team",
+              "when": [
+                {
+                  "path": "flags.hollow-champion_second",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "runner": {
+          "text": "She has asked to present whatever the makers receive. She has also asked for her own downhill time to be recorded to the hundredth. Both requests reasonable. I have checked the hundredth twice.",
+          "choices": [
+            {
+              "text": "[Brace beneath the collar with the six maker names.]",
+              "to": "machine",
+              "when": [
+                {
+                  "path": "flags.hollow-champion_first",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Hold a place for the sixth maker by the board.]",
+              "to": "team",
+              "when": [
+                {
+                  "path": "flags.hollow-champion_second",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "machine": {
+          "text": "Proposed result. First skier, the young yeti. First wind machine, the coat. Exhibition heat to follow, inspection by the six designers. May I include you among those entitled to examine my own equipment?",
+          "choices": [
+            {
+              "text": "[Settle beside the inspectors as the runner presents the cup.]",
+              "to": "dmark",
+              "effects": [
+                {
+                  "path": "flags.hollow-champion_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.hollow-champion_bond_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.hollow-champion_bond_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Angle the sleeve aside so the children can come forward.]",
+              "to": "dmark",
+              "effects": [
+                {
+                  "path": "flags.hollow-champion_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.hollow-champion_bond_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.hollow-champion_bond_b",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "team": {
+          "text": "One downhill time, one relay time. Seven competitors on the rostrum. Eight if we count the coat. Aggie has suggested I count the coat, as somebody has to wear the relay ribbon.",
+          "choices": [
+            {
+              "text": "[Hold the ribbon low while Aggie gathers the crew.]",
+              "to": "cmark",
+              "effects": [
+                {
+                  "path": "flags.hollow-champion_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.hollow-champion_bond_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.hollow-champion_bond_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Make room at the board for all six makers.]",
+              "to": "cmark",
+              "effects": [
+                {
+                  "path": "flags.hollow-champion_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.hollow-champion_bond_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.hollow-champion_bond_a",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "dmark": {
+          "text": "Recorded. I look forward to their inspection. One has already asked why I have two identical altimeters. That is an excellent question for which I had been rather hoping to retain my poor answer.",
+          "end": true
+        },
+        "cmark": {
+          "text": "Aggie has reserved you a crew place. Pulling or steadying or sitting helpfully on the hems. Before today I classified these children by speed. I have amended the board. It took a much wider board.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "cold-dance-offer",
+      "quest": "cold-dance",
+      "npc": "peak-brindle",
+      "title": "Tea for the fiddler",
+      "intent": "Hear why Brindle keeps volunteering to serve through the first dance.",
+      "priority": 90,
+      "when": [
+        {
+          "path": "flags.cold-dance_taken",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.cold-dance_settled",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "repeatable": true,
+      "entry": "open",
+      "nodes": {
+        "open": {
+          "text": "Rua’s coming to the ski hall tonight. Told me she wants a dance. Last time she put her warm palm in mine we had to send for the teapot, and I spent a fortnight being introduced as her attachment.",
+          "choices": [
+            {
+              "text": "[Nudge the folded dance card away from the wet saucers.]",
+              "to": "card"
+            },
+            {
+              "text": "[Settle alongside the spare tea urn.]",
+              "to": "urn"
+            },
+            {
+              "text": "[Back towards the platform.]",
+              "to": "later"
+            }
+          ]
+        },
+        "card": {
+          "text": "She’s written my name on the first waltz. My writing’s on the catering rota, same time. Some coincidence. I keep finding a kettle to wash the moment the fiddler gets up.",
+          "choices": [
+            {
+              "text": "[Brace the dance card upright.]",
+              "to": "terms"
+            }
+          ]
+        },
+        "urn": {
+          "text": "If I work through it I get to say I was indispensable. Rua gets another evening dancing with her brother. Lovely fellow, but he believes the purpose of a waltz is to get the other person to a particular wall.",
+          "choices": [
+            {
+              "text": "[Lean gently away from the urn towards the sewing shop.]",
+              "to": "terms"
+            }
+          ]
+        },
+        "terms": {
+          "text": "Aggie’s seen warm and frozen couples manage. Ask her to try something with you first. I want Rua to be able to turn loose whenever she fancies. And I’d like to spend one evening without anybody pouring Earl Grey over my knuckles.",
+          "choices": [
+            {
+              "text": "[Nudge Brindle’s dance card free of the catering rota.]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.cold-dance_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Leave the card beside the cups for now.]",
+              "to": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text": "Thank you. I’ll get the tea made early. If I start polishing the same pot for a fourth time, send somebody round to steal it.",
+          "end": true
+        },
+        "later": {
+          "text": "Fair enough. There’ll be another tune. Not another Rua, mind. I’m working on remembering which of those matters.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "cold-dance-work",
+      "quest": "cold-dance",
+      "npc": "peak-aggie",
+      "title": "Two ways round a turn",
+      "intent": "Try a ribbon hold or a floor pattern in Aggie’s fitting room.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.cold-dance_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.cold-dance_worked",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.cold-dance_settled",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "open",
+      "nodes": {
+        "open": {
+          "text": "Put this wool over your shoulder a minute. Two ends, no knot. Either dancer can drop their end when they please. Other way is two chalk tracks on the floor. No contact at all and you can still flirt something rotten across a foot of air.",
+          "choices": [
+            {
+              "text": "[Ease a shoulder under the wool.]",
+              "to": "ribbon"
+            },
+            {
+              "text": "[Follow the outside of the chalk curve.]",
+              "to": "floor"
+            },
+            {
+              "text": "[Stand on the paired chalk marks for a turn.]",
+              "to": "feet",
+              "when": [
+                {
+                  "path": "form",
+                  "op": "eq",
+                  "value": "standing"
+                }
+              ]
+            },
+            {
+              "text": "[Settle beside Nose Fur Alpha 2 and the echoing floor.]",
+              "to": "echo",
+              "when": [
+                {
+                  "path": "companion",
+                  "op": "eq",
+                  "value": "nose"
+                }
+              ]
+            },
+            {
+              "text": "[Lift one ribbon end across the Bone Wing.]",
+              "to": "wing",
+              "when": [
+                {
+                  "path": "wing",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "ribbon": {
+          "text": "I pull a shade, you feel the turn coming. You pull back, I follow. Don’t pull at all and we’re just two neighbours holding a very short washing line. Nobody gets to haul anybody else around the room.",
+          "choices": [
+            {
+              "text": "[Lean with the wool, then let it slip free.]",
+              "to": "loosely",
+              "effects": [
+                {
+                  "path": "flags.cold-dance_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.cold-dance_first",
+                  "value": true
+                },
+                {
+                  "path": "flags.cold-dance_second",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Ease away from the wool into a chalk lane.]",
+              "to": "floor"
+            }
+          ]
+        },
+        "floor": {
+          "text": "Each curve has a bit where the dancers pass close and a bit where they get to turn out by themselves. Coming back together is the nice part. Leave room for anticipation. About the width of a tea trolley ought to do it.",
+          "choices": [
+            {
+              "text": "[Rock round the curve to meet Aggie on the next beat.]",
+              "to": "tracks",
+              "effects": [
+                {
+                  "path": "flags.cold-dance_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.cold-dance_second",
+                  "value": true
+                },
+                {
+                  "path": "flags.cold-dance_first",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Turn towards the wool instead.]",
+              "to": "ribbon"
+            }
+          ]
+        },
+        "feet": {
+          "text": "Watch the gap when you turn. Knees take up more room than people think. Two customers the size of laundry cupboards still ought to be able to pass here with their dignity.",
+          "choices": [
+            {
+              "text": "[Shift across the marks while Aggie widens the inside curve.]",
+              "to": "tracks",
+              "effects": [
+                {
+                  "path": "flags.cold-dance_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.cold-dance_second",
+                  "value": true
+                },
+                {
+                  "path": "flags.cold-dance_first",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "echo": {
+          "text": "The bat can hear the floorboards flex. Well, there’s luxury. We can mark the pattern so you’ll feel the turn through the boards even with the fiddler sawing the roof off.",
+          "choices": [
+            {
+              "text": "[Rock on the board Nose indicates.]",
+              "to": "tracks",
+              "effects": [
+                {
+                  "path": "flags.cold-dance_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.cold-dance_second",
+                  "value": true
+                },
+                {
+                  "path": "flags.cold-dance_first",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "loosely": {
+          "text": "Take that back to Brindle on your shoulder. It’s undyed wool. Rua’s forever wearing that lovely red jacket and I’d hate anybody to think I chose a colour that fights.",
+          "end": true
+        },
+        "tracks": {
+          "text": "I’ve drawn the pattern on the stiff back of the dance card. This could work for anybody tired of getting steered about. Show Brindle the little gap where they get to choose to meet again.",
+          "end": true
+        },
+        "wing": {
+          "text": "Look at that long sweep. Rua can turn out the full span of your Wing before she puts any pull on Brindle. Plenty of room for her big ending. She’s always liked a great big ending.",
+          "choices": [
+            {
+              "text": "[Fold the Wing and let the ribbon fall loose.]",
+              "to": "loosely",
+              "effects": [
+                {
+                  "path": "flags.cold-dance_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.cold-dance_first",
+                  "value": true
+                },
+                {
+                  "path": "flags.cold-dance_second",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cold-dance-return",
+      "quest": "cold-dance",
+      "npc": "peak-brindle",
+      "title": "When the fiddle starts",
+      "intent": "Bring the arrangement to Brindle and make room for the partners.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.cold-dance_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.cold-dance_worked",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.cold-dance_settled",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "open",
+      "nodes": {
+        "open": {
+          "text": "Rua’s here. Anybody asks about tea can help themselves for the length of one waltz. I’ve actually said that out loud. How terrifyingly little the business seems to have suffered.",
+          "choices": [
+            {
+              "text": "[Stay by the counter while Brindle steps clear.]",
+              "to": "counter"
+            },
+            {
+              "text": "[Tilt the length of wool towards both dancers.]",
+              "to": "ribbon",
+              "when": [
+                {
+                  "path": "flags.cold-dance_first",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Clear the first bend of the two chalk lanes.]",
+              "to": "lanes",
+              "when": [
+                {
+                  "path": "flags.cold-dance_second",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "counter": {
+          "text": "The fiddler’s giving us time. That sounds like a tuning string but I know the old devil. He’s been playing that A since my second death and it hasn’t needed tuning once.",
+          "choices": [
+            {
+              "text": "[Ease the ribbon between the dancers.]",
+              "to": "ribbon",
+              "when": [
+                {
+                  "path": "flags.cold-dance_first",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Trace the start of the matching curves.]",
+              "to": "lanes",
+              "when": [
+                {
+                  "path": "flags.cold-dance_second",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "ribbon": {
+          "text": "She’s got her end. We can begin. See us turning with the wool all slack? Once you know the other person can let go, you stop hanging on for dear life.",
+          "choices": [
+            {
+              "text": "[Keep the ribbon basket clear for the next pair.]",
+              "to": "sup",
+              "effects": [
+                {
+                  "path": "flags.cold-dance_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.cold-dance_bond_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.cold-dance_bond_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Make room for the partners to turn back together.]",
+              "to": "sup",
+              "effects": [
+                {
+                  "path": "flags.cold-dance_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.cold-dance_bond_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.cold-dance_bond_b",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "lanes": {
+          "text": "Here comes the close bit. Good lord. Can’t remember the last time somebody went to that much trouble to get within six inches of me. Aggie’s chalking more lanes behind us.",
+          "choices": [
+            {
+              "text": "[Rock on the beat for the next pair to join.]",
+              "to": "hall",
+              "effects": [
+                {
+                  "path": "flags.cold-dance_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.cold-dance_bond_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.cold-dance_bond_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Keep the second curve clear until Rua returns.]",
+              "to": "hall",
+              "effects": [
+                {
+                  "path": "flags.cold-dance_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.cold-dance_bond_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.cold-dance_bond_a",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "sup": {
+          "text": "Rua wants another tune. I’ve got a basket of these ribbons now, and a place for you at the supper dances after closing. Come as you are. I’ve discovered it saves a great deal of washing up.",
+          "end": true
+        },
+        "hall": {
+          "text": "Look, we’ve set the room turning without anybody steering anybody. Aggie wants you back on a quiet afternoon to help call the step for beginners. First lesson is learning when the space between you is part of the dance.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "borrowed-flood-offer",
+      "quest": "borrowed-flood",
+      "npc": "nile-esh",
+      "title": "The last green leaf",
+      "intent": "Find out what Esh needs from the adjoining courtyard.",
+      "priority": 90,
+      "when": [
+        {
+          "path": "flags.borrowed-flood_taken",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.borrowed-flood_settled",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "repeatable": true,
+      "entry": "open",
+      "nodes": {
+        "open": {
+          "text": "Hear that little crackle when the breeze goes through? Green leaves should rub, not rattle. These are the first six palms I’ve got to grow from my mother’s pink dates. Water’s down below the garden well already. Another hot afternoon will finish them.",
+          "choices": [
+            {
+              "text": "[Settle beside the six seed trays.]",
+              "to": "trays"
+            },
+            {
+              "text": "[Lean into the cool draught from the courtyard wall.]",
+              "to": "cool"
+            },
+            {
+              "text": "[Ease away from the patch of shade.]",
+              "to": "later"
+            }
+          ]
+        },
+        "trays": {
+          "text": "She’d keep the pink ones for herself. We thought they went funny till we caught her eating them under the quilt. Took me ten summers to get a pit to come up the same colour. I’m allowed to be in a temper about six little leaves.",
+          "choices": [
+            {
+              "text": "[Brace one tray clear of the hot stone.]",
+              "to": "terms"
+            }
+          ]
+        },
+        "cool": {
+          "text": "That’s the registry cooling basin on the other side. People rest their wrists against the glazed sides while they wait. The water comes off clean and warms the floor beautifully, which in this heat is taking the piss a little.",
+          "choices": [
+            {
+              "text": "[Turn towards the basin gate.]",
+              "to": "terms"
+            }
+          ]
+        },
+        "terms": {
+          "text": "Ask Nim about the runoff. I can dig a little runnel or take the babies over there in trays. I won’t empty anybody’s drinking jar into a garden, however fond I am of the fruit. If we borrow a favour, I want to know what work we owe.",
+          "choices": [
+            {
+              "text": "[Bump the empty catch pan towards the gate.]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.borrowed-flood_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Settle back from the pan.]",
+              "to": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text": "Thank you. The pan will tell Nim which water I mean. It’s the one I’ve patched so many times there’s more new copper than pan.",
+          "end": true
+        },
+        "later": {
+          "text": "I’ll hang a bit of cloth over them till the evening. You can make a little trouble wait in the shade. It’s the big trouble that doesn’t fit under anything.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "borrowed-flood-work",
+      "quest": "borrowed-flood",
+      "npc": "nile-nim",
+      "title": "Water on a hot floor",
+      "intent": "Try a clay runnel or bring the little palms to the basin with Nim.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.borrowed-flood_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.borrowed-flood_worked",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.borrowed-flood_settled",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "open",
+      "nodes": {
+        "open": {
+          "text": "The water dripping off that sill is at nobody’s disposal after it crosses this red tile. I painted the tile myself to settle three departments. Unfortunately it crosses there and immediately disappears down a crack.",
+          "choices": [
+            {
+              "text": "[Brace the loose clay gutter under the sill.]",
+              "to": "runnel"
+            },
+            {
+              "text": "[Settle beside the low shelf near the hatch.]",
+              "to": "shelf"
+            },
+            {
+              "text": "[Draw the loose gutter clips close with Heart On.]",
+              "to": "pull",
+              "when": [
+                {
+                  "path": "heart",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Turn towards Francis and the shelf brackets.]",
+              "to": "shelfwork",
+              "when": [
+                {
+                  "path": "companion",
+                  "op": "eq",
+                  "value": "francis"
+                }
+              ]
+            },
+            {
+              "text": "[Stand at the upper shelf while Nim measures the drop.]",
+              "to": "height",
+              "when": [
+                {
+                  "path": "form",
+                  "op": "eq",
+                  "value": "standing"
+                }
+              ]
+            }
+          ]
+        },
+        "runnel": {
+          "text": "A little channel over the crack, then a gentle fall to the garden. I can pour the water while you steady the clay. It’ll need somebody to clear sand from it each dawn. We can’t assign that to whoever happens to queue first.",
+          "choices": [
+            {
+              "text": "[Hold the channel straight through the first pour.]",
+              "to": "running",
+              "effects": [
+                {
+                  "path": "flags.borrowed-flood_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.borrowed-flood_first",
+                  "value": true
+                },
+                {
+                  "path": "flags.borrowed-flood_second",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Ease towards the shelf beside the basin.]",
+              "to": "shelf"
+            }
+          ]
+        },
+        "shelf": {
+          "text": "Or put the young dates here. The people in the queue can cool their wrists, turn a tray, complain about the heat. Perfectly pleasant if we make it an invitation and leave a patch of shelf for those who only want to complain.",
+          "choices": [
+            {
+              "text": "[Brace the shelf while Nim settles the first tray by the drip.]",
+              "to": "potted",
+              "effects": [
+                {
+                  "path": "flags.borrowed-flood_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.borrowed-flood_second",
+                  "value": true
+                },
+                {
+                  "path": "flags.borrowed-flood_first",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Move towards the loose lengths of gutter.]",
+              "to": "runnel"
+            }
+          ]
+        },
+        "pull": {
+          "text": "I’ve spent weeks fishing those out of grout. A small, unexpected benefit of travelling in company with an attractive skeleton. Would you hold them there while I get the gutter seated?",
+          "choices": [
+            {
+              "text": "[Keep the clips near the joint while Nim seats the clay.]",
+              "to": "running",
+              "effects": [
+                {
+                  "path": "flags.borrowed-flood_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.borrowed-flood_first",
+                  "value": true
+                },
+                {
+                  "path": "flags.borrowed-flood_second",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "shelfwork": {
+          "text": "Your friend has found a rather better place for that brace. We can fit the six trays without stealing the best bit of cold stone from a tired wrist. He can put his name on the shelf, if he likes.",
+          "choices": [
+            {
+              "text": "[Lean against the shelf for Francis to square it.]",
+              "to": "potted",
+              "effects": [
+                {
+                  "path": "flags.borrowed-flood_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.borrowed-flood_second",
+                  "value": true
+                },
+                {
+                  "path": "flags.borrowed-flood_first",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "running": {
+          "text": "There it goes. One clean trickle reaching the gate. One less red line for the next registrar to wonder about. Please tell Esh to settle whose turn it is to clear the runnel before the sand comes in.",
+          "end": true
+        },
+        "potted": {
+          "text": "Look at that. A boy who has spent every afternoon resenting this queue has just volunteered to rotate a pot. Tell Esh I will take afternoons if somebody from the garden takes the early turn.",
+          "end": true
+        },
+        "height": {
+          "text": "That high, the drips would run straight down your ribs and leave the tray dry. Thank you. The lower bracket it is. Even our smallest petitioner will be able to turn a seedling round, if invited.",
+          "choices": [
+            {
+              "text": "[Keep the tray level while Nim sets the lower bracket.]",
+              "to": "potted",
+              "effects": [
+                {
+                  "path": "flags.borrowed-flood_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.borrowed-flood_second",
+                  "value": true
+                },
+                {
+                  "path": "flags.borrowed-flood_first",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "borrowed-flood-return",
+      "quest": "borrowed-flood",
+      "npc": "nile-esh",
+      "title": "Whose turn at dawn",
+      "intent": "Return to Esh and settle the work that comes with the water.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.borrowed-flood_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.borrowed-flood_worked",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.borrowed-flood_settled",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "open",
+      "nodes": {
+        "open": {
+          "text": "Look at that first leaf. Straightened up like a customer who has just heard what you charge. Good. I much prefer them uppity. Now we need to settle what the water’s going to cost us when the novelty wears off.",
+          "choices": [
+            {
+              "text": "[Stay in the shade with Esh through the warmest part of the day.]",
+              "to": "cost"
+            },
+            {
+              "text": "[Brace the sand screen beside the clay channel.]",
+              "to": "runnel",
+              "when": [
+                {
+                  "path": "flags.borrowed-flood_first",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Lean towards the trays cooling by the hatch.]",
+              "to": "nursery",
+              "when": [
+                {
+                  "path": "flags.borrowed-flood_second",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "cost": {
+          "text": "Six little trees are easy to feel sorry for. Six years of getting up early is something else. So let’s give the first decent fruit to whoever’s here with sticky ankles doing the actual work.",
+          "choices": [
+            {
+              "text": "[Settle at the morning end of the runnel.]",
+              "to": "runnel",
+              "when": [
+                {
+                  "path": "flags.borrowed-flood_first",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Make space beside the waiting-room shelf.]",
+              "to": "nursery",
+              "when": [
+                {
+                  "path": "flags.borrowed-flood_second",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "runnel": {
+          "text": "I’ll have the dawn turn. Wouldn’t mind you on it with me when you’re about. First bucket we catch goes back across for the folk who clean the courtyard. They’ve been passing water to us all day.",
+          "choices": [
+            {
+              "text": "[Roll the empty bucket gently towards the courtyard workers.]",
+              "to": "dawn",
+              "effects": [
+                {
+                  "path": "flags.borrowed-flood_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.borrowed-flood_bond_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.borrowed-flood_bond_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Hold the sand screen while Esh pours their bucket.]",
+              "to": "dawn",
+              "effects": [
+                {
+                  "path": "flags.borrowed-flood_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.borrowed-flood_bond_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.borrowed-flood_bond_b",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "nursery": {
+          "text": "Nim has afternoons. Garden takes mornings. Whoever grows fond of a particular tree can come to collect a pink date when it bears. At this rate people will start arriving early for the pleasure of waiting.",
+          "choices": [
+            {
+              "text": "[Brace the morning tray while Esh writes its growing date.]",
+              "to": "hatch",
+              "effects": [
+                {
+                  "path": "flags.borrowed-flood_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.borrowed-flood_bond_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.borrowed-flood_bond_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Make room for a waiting visitor beside the young leaves.]",
+              "to": "hatch",
+              "effects": [
+                {
+                  "path": "flags.borrowed-flood_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.borrowed-flood_bond_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.borrowed-flood_bond_a",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "dawn": {
+          "text": "That settles our debt, a bit each day. Come for the dawn turn when you like. If the pink dates take ten more summers you can keep me company through the first nine bloody boring ones.",
+          "end": true
+        },
+        "hatch": {
+          "text": "Nim’s made a nursery out of the worst queue in the district. I’ll bring fresh stock as the trees grow. Help yourself to a seat under them whenever they get tall enough to make one worth having.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "long-crocodile-offer",
+      "quest": "long-crocodile",
+      "npc": "nile-nim",
+      "title": "A vacancy at the rear",
+      "intent": "Hear whom Nim promised to leave out of the river pageant.",
+      "priority": 90,
+      "when": [
+        {
+          "path": "flags.long-crocodile_taken",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.long-crocodile_settled",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "repeatable": true,
+      "entry": "open",
+      "nodes": {
+        "open": {
+          "text": "I promised Aunt Rill that for once in her life she could sit on the bank and actually see the crocodile pass. For thirty years her view of the pageant has been the back of my knees. Now everyone’s busy persuading her to climb inside again.",
+          "choices": [
+            {
+              "text": "[Nudge the empty chair towards the riverbank.]",
+              "to": "chair"
+            },
+            {
+              "text": "[Lean towards the long reed tail against the office.]",
+              "to": "tail"
+            },
+            {
+              "text": "[Give Nim room by the gate.]",
+              "to": "later"
+            }
+          ]
+        },
+        "chair": {
+          "text": "Good spot there. She wants a cup of crushed ice with lime, a boy to shout the rude bits, and to find out whether the crocodile has a convincing walk. I have never had the nerve to ask her what she thought it was doing behind me.",
+          "choices": [
+            {
+              "text": "[Keep the chair clear of the waiting costumes.]",
+              "to": "terms"
+            }
+          ]
+        },
+        "tail": {
+          "text": "The costume bends in the middle. The front gets the teeth and the cheers, the tail does the turn on wet stone. The old songs credit the front, I’m sorry to say. We can change that without persuading her into more unpaid knees.",
+          "choices": [
+            {
+              "text": "[Angle towards Doctor Slip’s prop room.]",
+              "to": "terms"
+            }
+          ]
+        },
+        "terms": {
+          "text": "Slip keeps the reeds over winter. See whether someone new can learn the turn, or whether more of us could carry it in sections. However we do it, Rill gets her seat. If she cheers at the wrong moment it will be her first opportunity.",
+          "choices": [
+            {
+              "text": "[Bump the chair onto its chalked place by the bank.]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.long-crocodile_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Leave the chair and tail beside the gate.]",
+              "to": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text": "Thank you. I’ll fetch the ice while there’s enough of it left to crush. There’s a curious rate of evaporation where that boy sets up his stall.",
+          "end": true
+        },
+        "later": {
+          "text": "I can keep the place. Four thousand years of clerical training has prepared me to defend an empty chair.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "long-crocodile-work",
+      "quest": "long-crocodile",
+      "npc": "nile-doctor",
+      "title": "Bend in the middle",
+      "intent": "Work with Doctor Slip to rehearse the old costume or make it a procession.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.long-crocodile_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.long-crocodile_worked",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.long-crocodile_settled",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "open",
+      "nodes": {
+        "open": {
+          "text": "Behold the district crocodile. The scales are palm leaf, the eyes are jug stoppers, and the ferocious jaws are two laundry paddles with ambitions. Nim wants a second dancer. I want to find out how that extraordinary turn works.",
+          "choices": [
+            {
+              "text": "[Rock under the loose rear hoop.]",
+              "to": "pair"
+            },
+            {
+              "text": "[Nudge the joining pegs between the reed sections.]",
+              "to": "long"
+            },
+            {
+              "text": "[Roll through the gap under the rear paddle.]",
+              "to": "low",
+              "when": [
+                {
+                  "path": "form",
+                  "op": "eq",
+                  "value": "torso"
+                }
+              ]
+            },
+            {
+              "text": "[Settle beside Lilith at the prop-room mirror.]",
+              "to": "mirror",
+              "when": [
+                {
+                  "path": "companion",
+                  "op": "eq",
+                  "value": "lilith"
+                }
+              ]
+            },
+            {
+              "text": "[Draw the loose reed-joint pegs towards your ribs with Heart On.]",
+              "to": "pegs",
+              "when": [
+                {
+                  "path": "heart",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "text": "There are two taps on the rim before the front goes round. I assumed the front dancer gave the signal. You can feel it from back here. Good heavens, the tail chooses the turn. Someone at the front finally gets to follow.",
+          "choices": [
+            {
+              "text": "[Give two shoulder taps from inside the rear hoop.]",
+              "to": "partners",
+              "effects": [
+                {
+                  "path": "flags.long-crocodile_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.long-crocodile_first",
+                  "value": true
+                },
+                {
+                  "path": "flags.long-crocodile_second",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Back out towards the separate sections.]",
+              "to": "long"
+            }
+          ]
+        },
+        "long": {
+          "text": "The old pegged joints come apart cleanly. Each section has a padded shoulder rest. We can let children and grown neighbours carry alternate hoops. With decent timing the creature might stretch half the length of the street.",
+          "choices": [
+            {
+              "text": "[Steady the first freed section while Slip fits the rests.]",
+              "to": "many",
+              "effects": [
+                {
+                  "path": "flags.long-crocodile_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.long-crocodile_second",
+                  "value": true
+                },
+                {
+                  "path": "flags.long-crocodile_first",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Slide underneath the rear hoop.]",
+              "to": "pair"
+            }
+          ]
+        },
+        "low": {
+          "text": "You fit lower in the tail than any dancer did. Ah! That worn patch is where Rill used to bump the signal with a hip. You can send it with a shoulder. Nobody need copy her knees.",
+          "choices": [
+            {
+              "text": "[Bump the worn patch twice for the front dancer.]",
+              "to": "partners",
+              "effects": [
+                {
+                  "path": "flags.long-crocodile_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.long-crocodile_first",
+                  "value": true
+                },
+                {
+                  "path": "flags.long-crocodile_second",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "mirror": {
+          "text": "Your companion has got each section swaying a fraction after the one in front. Seen in the mirror, that is positively indecent for a creature made chiefly of washing equipment. The crowd will love it.",
+          "choices": [
+            {
+              "text": "[Rock with the last section of the travelling sway.]",
+              "to": "many",
+              "effects": [
+                {
+                  "path": "flags.long-crocodile_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.long-crocodile_second",
+                  "value": true
+                },
+                {
+                  "path": "flags.long-crocodile_first",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "partners": {
+          "text": "Success. Pair changes direction at the tail dancer’s signal. I shall correct the museum card. It currently credits me with discovering the pivot, a sentence I would have much preferred to have been true.",
+          "end": true
+        },
+        "many": {
+          "text": "We have a crocodile that scales to fit the number of neighbours at hand. That is a joke I normally charge admission for. Tell Nim the joint pegs are safely bagged for winter and Rill can take her seat.",
+          "end": true
+        },
+        "pegs": {
+          "text": "Nicely out, and every peg still accounted for. The costume comes to pieces without a cut. Quick, spread the sections out before I do something regrettable like labelling them all and calling that a rehearsal.",
+          "choices": [
+            {
+              "text": "[Ease aside as the neighbours spread out with their sections.]",
+              "to": "many",
+              "effects": [
+                {
+                  "path": "flags.long-crocodile_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.long-crocodile_second",
+                  "value": true
+                },
+                {
+                  "path": "flags.long-crocodile_first",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "long-crocodile-return",
+      "quest": "long-crocodile",
+      "npc": "nile-nim",
+      "title": "Here comes the river",
+      "intent": "Return to Nim for the pageant and give the retired dancer her seat.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.long-crocodile_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.long-crocodile_worked",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.long-crocodile_settled",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "open",
+      "nodes": {
+        "open": {
+          "text": "Aunt Rill is in her chair. She has the lime ice, she has the boy, and I distinctly heard her teaching him an additional rude bit. The drummers want to know what sort of animal they are sending down to the river.",
+          "choices": [
+            {
+              "text": "[Keep the bank clear while the drummers take their places.]",
+              "to": "bank"
+            },
+            {
+              "text": "[Ease beside the old rear hoop.]",
+              "to": "pair",
+              "when": [
+                {
+                  "path": "flags.long-crocodile_first",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Make room for the line of separate reed backs.]",
+              "to": "line",
+              "when": [
+                {
+                  "path": "flags.long-crocodile_second",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "bank": {
+          "text": "Rill has asked whether her name will be announced. I told her it would, with anybody else who does the work. She says to pronounce it loudly and to keep that boy ready in case the speeches run long.",
+          "choices": [
+            {
+              "text": "[Give the old rim its two-tap signal.]",
+              "to": "pair",
+              "when": [
+                {
+                  "path": "flags.long-crocodile_first",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Rock in time with the last reed section.]",
+              "to": "line",
+              "when": [
+                {
+                  "path": "flags.long-crocodile_second",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "pair": {
+          "text": "There’s a young undertaker in the tail. I’m in the front. My job is to wait for somebody else to tell me when to turn. Never been so conscious of the number of people who can see my backside.",
+          "choices": [
+            {
+              "text": "[Bump the rehearsal rail twice and leave the turn to the pair.]",
+              "to": "again",
+              "effects": [
+                {
+                  "path": "flags.long-crocodile_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.long-crocodile_bond_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.long-crocodile_bond_b",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Stay by Rill’s chair through the tail dancer’s signal.]",
+              "to": "again",
+              "effects": [
+                {
+                  "path": "flags.long-crocodile_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.long-crocodile_bond_a",
+                  "value": true
+                },
+                {
+                  "path": "flags.long-crocodile_bond_b",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "line": {
+          "text": "There goes the head. There goes the baker, four schoolchildren, both my junior clerks. Rill has just pointed out the tail is still in the market buying a parcel of fried dough. First crocodile to stop for elevenses halfway through itself.",
+          "choices": [
+            {
+              "text": "[Join the passing sway beside Rill’s chair.]",
+              "to": "room",
+              "effects": [
+                {
+                  "path": "flags.long-crocodile_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.long-crocodile_bond_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.long-crocodile_bond_a",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Hold a space for the tail to catch up.]",
+              "to": "room",
+              "effects": [
+                {
+                  "path": "flags.long-crocodile_settled",
+                  "value": true
+                },
+                {
+                  "path": "flags.long-crocodile_bond_b",
+                  "value": true
+                },
+                {
+                  "path": "flags.long-crocodile_bond_a",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "again": {
+          "text": "Rill stood up for that turn. Only to clap. I’d like you at rehearsal next year. You can tell from the rear hoop whether I’m listening, and you have a splendidly economical way of letting me know.",
+          "end": true
+        },
+        "room": {
+          "text": "Slip has put the prop-room key on the public hook. Enormous concession from a person who used to require signed permission to borrow string. You and the neighbours can take the reed backs out for practice, provided the tail brings everyone a bun.",
+          "end": true
+        }
+      }
+    }
+  ],
+  "quests": [
+    {
+      "id": "pelican-moult",
+      "region": "dead-sea",
+      "title": "The night porter sheds",
+      "summary": "Percy has outgrown his shell. Arrange a private crossing of the hotel foyer with Paraffin before the ebb.",
+      "npcs": [
+        "sea-percy",
+        "sea-paraffin"
+      ],
+      "flags": [
+        {
+          "id": "pelican-moult_taken",
+          "label": "Porter cover agreed",
+          "description": "Percy asked the visitor to arrange cover for his moult.",
+          "kind": "quest",
+          "owner": "sea-percy"
+        },
+        {
+          "id": "pelican-moult_worked",
+          "label": "A crossing prepared",
+          "description": "Paraffin tested a route through the foyer.",
+          "kind": "quest",
+          "owner": "sea-paraffin"
+        },
+        {
+          "id": "pelican-moult_first",
+          "label": "Dark passage",
+          "description": "A curtain makes a private passage for a single crab.",
+          "kind": "quest",
+          "owner": "sea-paraffin"
+        },
+        {
+          "id": "pelican-moult_second",
+          "label": "Porters in procession",
+          "description": "A luggage parade lets Percy choose his own company.",
+          "kind": "quest",
+          "owner": "sea-paraffin"
+        },
+        {
+          "id": "pelican-moult_settled",
+          "label": "New shell occupied",
+          "description": "Percy reached the new shell on his own terms.",
+          "kind": "quest",
+          "owner": "sea-percy"
+        },
+        {
+          "id": "pelican-moult_bond_a",
+          "label": "Percy leaves the latch off",
+          "description": "Percy trusts the visitor with quiet access when the porter’s door is shut.",
+          "kind": "relationship",
+          "owner": "sea-percy"
+        },
+        {
+          "id": "pelican-moult_bond_b",
+          "label": "Paraffin shares the watch",
+          "description": "Paraffin welcomes the visitor on the baggage crew and takes a regular turn carrying for others.",
+          "kind": "relationship",
+          "owner": "sea-paraffin"
+        }
+      ],
+      "stages": [
+        {
+          "id": "pelican-moult-offer",
+          "title": "The occupied umbrella stand",
+          "description": "Hear what Percy needs before he can leave the umbrella stand.",
+          "when": [
+            {
+              "path": "flags.pelican-moult_taken",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.pelican-moult_settled",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "pelican-moult-offer"
+          ]
+        },
+        {
+          "id": "pelican-moult-work",
+          "title": "Something between the windows",
+          "description": "Ask Paraffin to arrange and rehearse cover across the foyer.",
+          "when": [
+            {
+              "path": "flags.pelican-moult_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.pelican-moult_worked",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.pelican-moult_settled",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "pelican-moult-work"
+          ]
+        },
+        {
+          "id": "pelican-moult-return",
+          "title": "Last across the tiles",
+          "description": "Return to Percy and help him reach the new shell.",
+          "when": [
+            {
+              "path": "flags.pelican-moult_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.pelican-moult_worked",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.pelican-moult_settled",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "pelican-moult-return"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "pelican-moult-a",
+          "title": "Quiet at the porter’s door",
+          "text": "Percy made the crossing under canvas and leaves his porter’s door on the latch for a visitor who knows when to knock.",
+          "when": [
+            {
+              "path": "flags.pelican-moult_settled",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.pelican-moult_bond_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "pelican-moult-b",
+          "title": "Welcome on the baggage shift",
+          "text": "Percy crossed among friends. Paraffin took a regular baggage shift and asks the visitor to keep a place in the line.",
+          "when": [
+            {
+              "path": "flags.pelican-moult_settled",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.pelican-moult_bond_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "undertow-ball",
+      "region": "dead-sea",
+      "title": "The Undertow Eleven",
+      "summary": "Cutty split the team ball getting a photograph. Help make things right before the tide turns the pitch.",
+      "npcs": [
+        "sea-cutty",
+        "sea-percy"
+      ],
+      "flags": [
+        {
+          "id": "undertow-ball_taken",
+          "label": "Restitution promised",
+          "description": "Cutty agreed to make the Undertow Eleven whole.",
+          "kind": "quest",
+          "owner": "sea-cutty"
+        },
+        {
+          "id": "undertow-ball_worked",
+          "label": "A ball prepared",
+          "description": "Percy helped find something the team could actually play with.",
+          "kind": "quest",
+          "owner": "sea-percy"
+        },
+        {
+          "id": "undertow-ball_first",
+          "label": "Old ball patched",
+          "description": "The team ball keeps its signatures and acquires a substantial leather patch.",
+          "kind": "quest",
+          "owner": "sea-percy"
+        },
+        {
+          "id": "undertow-ball_second",
+          "label": "Float put into play",
+          "description": "Cutty’s cork camera float becomes the team’s replacement ball.",
+          "kind": "quest",
+          "owner": "sea-percy"
+        },
+        {
+          "id": "undertow-ball_settled",
+          "label": "Team accepted the settlement",
+          "description": "The team received the ball and a say in its picture.",
+          "kind": "quest",
+          "owner": "sea-cutty"
+        },
+        {
+          "id": "undertow-ball_bond_a",
+          "label": "Cutty keeps the old ball in frame",
+          "description": "Cutty trusts the visitor to choose a truthful picture and asks before touching team equipment.",
+          "kind": "relationship",
+          "owner": "sea-cutty"
+        },
+        {
+          "id": "undertow-ball_bond_b",
+          "label": "Percy saves a place on the bench",
+          "description": "Percy invites the photographer and the visitor to join spare-player practice.",
+          "kind": "relationship",
+          "owner": "sea-percy"
+        }
+      ],
+      "stages": [
+        {
+          "id": "undertow-ball-offer",
+          "title": "A hole in the winning goal",
+          "description": "Find out what Cutty did to the Undertow Eleven’s ball.",
+          "when": [
+            {
+              "path": "flags.undertow-ball_taken",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.undertow-ball_settled",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "undertow-ball-offer"
+          ]
+        },
+        {
+          "id": "undertow-ball-work",
+          "title": "A ball that comes back down",
+          "description": "Work with Percy to repair the team ball or balance a replacement.",
+          "when": [
+            {
+              "path": "flags.undertow-ball_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.undertow-ball_worked",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.undertow-ball_settled",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "undertow-ball-work"
+          ]
+        },
+        {
+          "id": "undertow-ball-return",
+          "title": "The photograph they keep",
+          "description": "Give the team a ball and settle who gets the victory print.",
+          "when": [
+            {
+              "path": "flags.undertow-ball_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.undertow-ball_worked",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.undertow-ball_settled",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "undertow-ball-return"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "undertow-ball-a",
+          "title": "A scar in the team photograph",
+          "text": "The team kept its signed ball. Cutty printed its patch for the clubhouse and gives the players a say in future pictures.",
+          "when": [
+            {
+              "path": "flags.undertow-ball_settled",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.undertow-ball_bond_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "undertow-ball-b",
+          "title": "Two substitutes on the bench",
+          "text": "The team took the converted float. Percy invites Cutty and the visitor to Wednesday practice, including the boring drills.",
+          "when": [
+            {
+              "path": "flags.undertow-ball_settled",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.undertow-ball_bond_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hollow-champion",
+      "region": "heights",
+      "title": "The coat that won downhill",
+      "summary": "An empty racing coat crossed the finish first. Find the children who launched it and decide what the timing tent owes them.",
+      "npcs": [
+        "peak-nose",
+        "peak-aggie"
+      ],
+      "flags": [
+        {
+          "id": "hollow-champion_taken",
+          "label": "Inquiry accepted",
+          "description": "Nose Fur Alpha 2 agreed to hear from the coat makers before posting results.",
+          "kind": "quest",
+          "owner": "peak-nose"
+        },
+        {
+          "id": "hollow-champion_worked",
+          "label": "Run reconstructed",
+          "description": "Aggie and the visitor established how the empty coat ran.",
+          "kind": "quest",
+          "owner": "peak-aggie"
+        },
+        {
+          "id": "hollow-champion_first",
+          "label": "Wind heat proposed",
+          "description": "The children’s wind-driven coat has its own demonstration heat.",
+          "kind": "quest",
+          "owner": "peak-aggie"
+        },
+        {
+          "id": "hollow-champion_second",
+          "label": "Crew heat proposed",
+          "description": "The coat’s run counts as a team relay with a role for every maker.",
+          "kind": "quest",
+          "owner": "peak-aggie"
+        },
+        {
+          "id": "hollow-champion_settled",
+          "label": "Result posted",
+          "description": "The timing tent and the children agreed on the result.",
+          "kind": "quest",
+          "owner": "peak-nose"
+        },
+        {
+          "id": "hollow-champion_bond_a",
+          "label": "Nose credits the designers",
+          "description": "Nose Fur Alpha 2 invites the visitor and the children to inspect future wind entries as designers.",
+          "kind": "relationship",
+          "owner": "peak-nose"
+        },
+        {
+          "id": "hollow-champion_bond_b",
+          "label": "Aggie keeps room on the relay",
+          "description": "Aggie reserves a place on the mixed crew for anyone who would rather sew, steady or steer than race alone.",
+          "kind": "relationship",
+          "owner": "peak-aggie"
+        }
+      ],
+      "stages": [
+        {
+          "id": "hollow-champion-offer",
+          "title": "Finisher contains no skier",
+          "description": "Hear why Nose Fur Alpha 2 has delayed the downhill results.",
+          "when": [
+            {
+              "path": "flags.hollow-champion_taken",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.hollow-champion_settled",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "hollow-champion-offer"
+          ]
+        },
+        {
+          "id": "hollow-champion-work",
+          "title": "Inside a champion",
+          "description": "Reconstruct the coat with Aggie and its young makers.",
+          "when": [
+            {
+              "path": "flags.hollow-champion_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.hollow-champion_worked",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.hollow-champion_settled",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "hollow-champion-work"
+          ]
+        },
+        {
+          "id": "hollow-champion-return",
+          "title": "A proper result",
+          "description": "Return to the timing tent and give the children a say in the result.",
+          "when": [
+            {
+              "path": "flags.hollow-champion_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.hollow-champion_worked",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.hollow-champion_settled",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "hollow-champion-return"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "hollow-champion-a",
+          "title": "A heat for wind machines",
+          "text": "The coat gets a demonstration heat under its makers’ names. Nose Fur Alpha 2 opens design inspections to the children and their witness.",
+          "when": [
+            {
+              "path": "flags.hollow-champion_settled",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.hollow-champion_bond_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "hollow-champion-b",
+          "title": "A relay with room for makers",
+          "text": "The coat run stands as a team relay. Aggie keeps a crew place for the visitor and publishes the names of everyone who helped.",
+          "when": [
+            {
+              "path": "flags.hollow-champion_settled",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.hollow-champion_bond_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cold-dance",
+      "region": "heights",
+      "title": "Brindle takes the floor",
+      "summary": "Help the rail-halt tea seller dance with a warm partner without either getting stuck. Aggie has two ways to keep time.",
+      "npcs": [
+        "peak-brindle",
+        "peak-aggie"
+      ],
+      "flags": [
+        {
+          "id": "cold-dance_taken",
+          "label": "Dance invitation accepted",
+          "description": "Brindle trusted the visitor to help work out a dance with Rua.",
+          "kind": "quest",
+          "owner": "peak-brindle"
+        },
+        {
+          "id": "cold-dance_worked",
+          "label": "A dance rehearsed",
+          "description": "Aggie tried the dancers’ arrangement with the visitor.",
+          "kind": "quest",
+          "owner": "peak-aggie"
+        },
+        {
+          "id": "cold-dance_first",
+          "label": "Ribbon step",
+          "description": "A loose wool ribbon lets the partners lead and let go.",
+          "kind": "quest",
+          "owner": "peak-aggie"
+        },
+        {
+          "id": "cold-dance_second",
+          "label": "Floor step",
+          "description": "Two marked lanes let the partners dance without touching.",
+          "kind": "quest",
+          "owner": "peak-aggie"
+        },
+        {
+          "id": "cold-dance_settled",
+          "label": "Dance acknowledged",
+          "description": "Brindle and Rua completed the dance in the way they chose.",
+          "kind": "quest",
+          "owner": "peak-brindle"
+        },
+        {
+          "id": "cold-dance_bond_a",
+          "label": "Brindle includes a ribbon for two",
+          "description": "Brindle shares the ribbon basket and welcomes the visitor into the small supper dances.",
+          "kind": "relationship",
+          "owner": "peak-brindle"
+        },
+        {
+          "id": "cold-dance_bond_b",
+          "label": "Aggie invites new dance callers",
+          "description": "Aggie gives the step pattern to the hall and invites the visitor to help anyone learn it at their own pace.",
+          "kind": "relationship",
+          "owner": "peak-aggie"
+        }
+      ],
+      "stages": [
+        {
+          "id": "cold-dance-offer",
+          "title": "Tea for the fiddler",
+          "description": "Hear why Brindle keeps volunteering to serve through the first dance.",
+          "when": [
+            {
+              "path": "flags.cold-dance_taken",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.cold-dance_settled",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "cold-dance-offer"
+          ]
+        },
+        {
+          "id": "cold-dance-work",
+          "title": "Two ways round a turn",
+          "description": "Try a ribbon hold or a floor pattern in Aggie’s fitting room.",
+          "when": [
+            {
+              "path": "flags.cold-dance_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.cold-dance_worked",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.cold-dance_settled",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "cold-dance-work"
+          ]
+        },
+        {
+          "id": "cold-dance-return",
+          "title": "When the fiddle starts",
+          "description": "Bring the arrangement to Brindle and make room for the partners.",
+          "when": [
+            {
+              "path": "flags.cold-dance_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.cold-dance_worked",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.cold-dance_settled",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "cold-dance-return"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "cold-dance-a",
+          "title": "A ribbon at the supper dance",
+          "text": "Brindle and Rua danced with an easy-release ribbon. Brindle keeps the visitor a place at the little after-shift dances.",
+          "when": [
+            {
+              "path": "flags.cold-dance_settled",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.cold-dance_bond_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "cold-dance-b",
+          "title": "A step the whole hall can use",
+          "text": "The dancers shared two lanes without holding on. Aggie welcomes the visitor as a caller and teaches the pattern on quiet afternoons.",
+          "when": [
+            {
+              "path": "flags.cold-dance_settled",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.cold-dance_bond_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "borrowed-flood",
+      "region": "de-nile",
+      "title": "One bucket short of summer",
+      "summary": "Esh’s youngest date palms are drying out. Help Nim and the garden choose how to share the courtyard’s last clean water.",
+      "npcs": [
+        "nile-esh",
+        "nile-nim"
+      ],
+      "flags": [
+        {
+          "id": "borrowed-flood_taken",
+          "label": "Young palms promised water",
+          "description": "Esh trusted the visitor to negotiate a use for the unused cooling water.",
+          "kind": "quest",
+          "owner": "nile-esh"
+        },
+        {
+          "id": "borrowed-flood_worked",
+          "label": "Water brought to roots",
+          "description": "Nim and the visitor arranged for the runoff to reach the young date palms.",
+          "kind": "quest",
+          "owner": "nile-nim"
+        },
+        {
+          "id": "borrowed-flood_first",
+          "label": "A runnel in the floor",
+          "description": "The palms stay in the garden and a clay runnel takes the water to them.",
+          "kind": "quest",
+          "owner": "nile-nim"
+        },
+        {
+          "id": "borrowed-flood_second",
+          "label": "Seedlings at the hatch",
+          "description": "The seedlings share the registrar’s courtyard in trays beside the cooling basin.",
+          "kind": "quest",
+          "owner": "nile-nim"
+        },
+        {
+          "id": "borrowed-flood_settled",
+          "label": "Summer arrangement settled",
+          "description": "The gardeners and the courtyard users agreed on who looks after the planting.",
+          "kind": "quest",
+          "owner": "nile-esh"
+        },
+        {
+          "id": "borrowed-flood_bond_a",
+          "label": "Esh shares the water turn",
+          "description": "Esh trusts the visitor on the dawn watering turn and reserves the first bucket for the courtyard workers.",
+          "kind": "relationship",
+          "owner": "nile-esh"
+        },
+        {
+          "id": "borrowed-flood_bond_b",
+          "label": "Nim keeps a nursery at the hatch",
+          "description": "Nim invites visitors and afternoon petitioners to tend the seedlings and take fruit for the journey.",
+          "kind": "relationship",
+          "owner": "nile-nim"
+        }
+      ],
+      "stages": [
+        {
+          "id": "borrowed-flood-offer",
+          "title": "The last green leaf",
+          "description": "Find out what Esh needs from the adjoining courtyard.",
+          "when": [
+            {
+              "path": "flags.borrowed-flood_taken",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.borrowed-flood_settled",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "borrowed-flood-offer"
+          ]
+        },
+        {
+          "id": "borrowed-flood-work",
+          "title": "Water on a hot floor",
+          "description": "Try a clay runnel or bring the little palms to the basin with Nim.",
+          "when": [
+            {
+              "path": "flags.borrowed-flood_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.borrowed-flood_worked",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.borrowed-flood_settled",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "borrowed-flood-work"
+          ]
+        },
+        {
+          "id": "borrowed-flood-return",
+          "title": "Whose turn at dawn",
+          "description": "Return to Esh and settle the work that comes with the water.",
+          "when": [
+            {
+              "path": "flags.borrowed-flood_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.borrowed-flood_worked",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.borrowed-flood_settled",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "borrowed-flood-return"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "borrowed-flood-a",
+          "title": "A runnel kept in common",
+          "text": "Esh keeps the clay runnel clear and shares the dawn watering turn with the courtyard workers and their witness.",
+          "when": [
+            {
+              "path": "flags.borrowed-flood_settled",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.borrowed-flood_bond_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "borrowed-flood-b",
+          "title": "The waiting-room nursery",
+          "text": "Nim takes the seed trays for the afternoons. Esh brings fresh stock, and anyone at the hatch can help raise a palm.",
+          "when": [
+            {
+              "path": "flags.borrowed-flood_settled",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.borrowed-flood_bond_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "long-crocodile",
+      "region": "de-nile",
+      "title": "The long crocodile",
+      "summary": "Nim has promised the district its old river-pageant crocodile. It takes two to wear it, and one of them has retired.",
+      "npcs": [
+        "nile-nim",
+        "nile-doctor"
+      ],
+      "flags": [
+        {
+          "id": "long-crocodile_taken",
+          "label": "Pageant help promised",
+          "description": "Nim accepted help finding a way to perform without asking the old tail dancer back.",
+          "kind": "quest",
+          "owner": "nile-nim"
+        },
+        {
+          "id": "long-crocodile_worked",
+          "label": "Costume rehearsed",
+          "description": "Doctor Slip and the visitor tested a new way to present the reed crocodile.",
+          "kind": "quest",
+          "owner": "nile-doctor"
+        },
+        {
+          "id": "long-crocodile_first",
+          "label": "A new pair",
+          "description": "The original costume works for a new pair who share the lead.",
+          "kind": "quest",
+          "owner": "nile-doctor"
+        },
+        {
+          "id": "long-crocodile_second",
+          "label": "A whole procession",
+          "description": "Separate reed sections let a procession of neighbours perform the crocodile.",
+          "kind": "quest",
+          "owner": "nile-doctor"
+        },
+        {
+          "id": "long-crocodile_settled",
+          "label": "Performance acknowledged",
+          "description": "The district saw the new performance and the old tail dancer watched as an honoured guest.",
+          "kind": "quest",
+          "owner": "nile-nim"
+        },
+        {
+          "id": "long-crocodile_bond_a",
+          "label": "Nim welcomes a rehearsal partner",
+          "description": "Nim trusts the visitor with the old turn and invites them to rehearse before every pageant.",
+          "kind": "relationship",
+          "owner": "nile-nim"
+        },
+        {
+          "id": "long-crocodile_bond_b",
+          "label": "Doctor Slip opens the prop room",
+          "description": "Doctor Slip puts the sections in community keeping and welcomes the visitor and neighbours into the prop room.",
+          "kind": "relationship",
+          "owner": "nile-doctor"
+        }
+      ],
+      "stages": [
+        {
+          "id": "long-crocodile-offer",
+          "title": "A vacancy at the rear",
+          "description": "Hear whom Nim promised to leave out of the river pageant.",
+          "when": [
+            {
+              "path": "flags.long-crocodile_taken",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.long-crocodile_settled",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "long-crocodile-offer"
+          ]
+        },
+        {
+          "id": "long-crocodile-work",
+          "title": "Bend in the middle",
+          "description": "Work with Doctor Slip to rehearse the old costume or make it a procession.",
+          "when": [
+            {
+              "path": "flags.long-crocodile_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.long-crocodile_worked",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.long-crocodile_settled",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "long-crocodile-work"
+          ]
+        },
+        {
+          "id": "long-crocodile-return",
+          "title": "Here comes the river",
+          "description": "Return to Nim for the pageant and give the retired dancer her seat.",
+          "when": [
+            {
+              "path": "flags.long-crocodile_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.long-crocodile_worked",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.long-crocodile_settled",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "long-crocodile-return"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "long-crocodile-a",
+          "title": "The turn belongs to two",
+          "text": "A fresh pair shares the old turn. Nim invites the visitor to every rehearsal, and the retired tail dancer watches from the bank.",
+          "when": [
+            {
+              "path": "flags.long-crocodile_settled",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.long-crocodile_bond_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "long-crocodile-b",
+          "title": "A crocodile as long as the street",
+          "text": "The neighbours form a many-sectioned animal. Doctor Slip entrusts the prop room to the performers for future pageants.",
+          "when": [
+            {
+              "path": "flags.long-crocodile_settled",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.long-crocodile_bond_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "npcExtensions": [
+    {
+      "id": "sea-percy",
+      "barks": [
+        {
+          "id": "pelican-moult-bark-0-0",
+          "text": "Porter’s latch is up. The kettle is just beyond reach from the doorway, which is how I persuade guests to stay.",
+          "when": [
+            {
+              "path": "flags.pelican-moult_bond_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "pelican-moult-bark-0-1",
+          "text": "I do a luggage shift on moulting nights. A person looks quite dignified carrying one egg once they’ve had enough practice.",
+          "when": [
+            {
+              "path": "flags.pelican-moult_bond_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "undertow-ball-bark-1-0",
+          "text": "Gert’s signed ball is back on the peg. Young eel got to mark the patch. It is a very accomplished cross.",
+          "when": [
+            {
+              "path": "flags.undertow-ball_bond_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "undertow-ball-bark-1-1",
+          "text": "Your places at Wednesday practice are here. You don’t have to bring your own seaweed. We are lavishly provided for.",
+          "when": [
+            {
+              "path": "flags.undertow-ball_bond_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sea-paraffin",
+      "barks": [
+        {
+          "id": "pelican-moult-bark-1-0",
+          "text": "Canvas is folded where Percy likes it. I’ve learnt to knock before adjusting his light.",
+          "when": [
+            {
+              "path": "flags.pelican-moult_bond_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "pelican-moult-bark-1-1",
+          "text": "Your place is with us porters. First rule is everybody gets carried in a pinch. Second rule concerns the egg.",
+          "when": [
+            {
+              "path": "flags.pelican-moult_bond_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sea-cutty",
+      "barks": [
+        {
+          "id": "undertow-ball-bark-0-0",
+          "text": "The players choose how their ball sits in the frame. They’ll correct my lighting next, and probably have a point.",
+          "when": [
+            {
+              "path": "flags.undertow-ball_bond_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "undertow-ball-bark-0-1",
+          "text": "Percy says Wednesdays are for passing. Apparently you have to pass the ball even when the light is absolutely perfect.",
+          "when": [
+            {
+              "path": "flags.undertow-ball_bond_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "peak-nose",
+      "barks": [
+        {
+          "id": "hollow-champion-bark-0-0",
+          "text": "Designer present. You may inspect the course equipment with the children. Spare my feelings exactly as much as they do.",
+          "when": [
+            {
+              "path": "flags.hollow-champion_bond_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "hollow-champion-bark-0-1",
+          "text": "Relay roster includes steadying. Excellent news for competitors whose chief athletic advantage is staying put.",
+          "when": [
+            {
+              "path": "flags.hollow-champion_bond_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "peak-aggie",
+      "barks": [
+        {
+          "id": "hollow-champion-bark-1-0",
+          "text": "Wind heat tomorrow. Once they’ve inspected the bat’s equipment they can inspect my treadle. I’d like to see that run downhill.",
+          "when": [
+            {
+              "path": "flags.hollow-champion_bond_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "hollow-champion-bark-1-1",
+          "text": "Your space on the crew is safe. A steady pair of ribs keeps a racing coat from becoming a curtain.",
+          "when": [
+            {
+              "path": "flags.hollow-champion_bond_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "cold-dance-bark-1-0",
+          "text": "Little supper dances are Brindle’s affair. I supply the wool and sit at the back criticising absolutely nobody’s elbows.",
+          "when": [
+            {
+              "path": "flags.cold-dance_bond_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "cold-dance-bark-1-1",
+          "text": "I’ll chalk the first curve. You can call the turn with that little rock of yours. Goes down a treat with beginners.",
+          "when": [
+            {
+              "path": "flags.cold-dance_bond_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "peak-brindle",
+      "barks": [
+        {
+          "id": "cold-dance-bark-0-0",
+          "text": "Ribbon basket’s by the kettle. Supper dances start when the last cup goes in the rack. You know your way in.",
+          "when": [
+            {
+              "path": "flags.cold-dance_bond_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "cold-dance-bark-0-1",
+          "text": "If you see those chalk tracks through the tea room, that was Rua and me. No furniture casualties yet.",
+          "when": [
+            {
+              "path": "flags.cold-dance_bond_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nile-esh",
+      "barks": [
+        {
+          "id": "borrowed-flood-bark-0-0",
+          "text": "Room for you on the dawn turn. Work first, arguments over who gets the misshapen dates immediately afterwards.",
+          "when": [
+            {
+              "path": "flags.borrowed-flood_bond_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "borrowed-flood-bark-0-1",
+          "text": "Palms at the hatch have more visitors than I do. It’s the cool shelf. Must see about getting myself one.",
+          "when": [
+            {
+              "path": "flags.borrowed-flood_bond_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nile-nim",
+      "barks": [
+        {
+          "id": "borrowed-flood-bark-1-0",
+          "text": "The runnel workers get the first bucket. Nothing in the regulations about reserving water for people who clean, so I wrote it on the bucket.",
+          "when": [
+            {
+              "path": "flags.borrowed-flood_bond_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "borrowed-flood-bark-1-1",
+          "text": "A seat by the nursery is yours whether you’ve brought a petition or just come to see what the latest leaf is up to.",
+          "when": [
+            {
+              "path": "flags.borrowed-flood_bond_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "long-crocodile-bark-0-0",
+          "text": "Rehearsal is on the bank. Come by the rear hoop. I’m learning to follow the second tap promptly.",
+          "when": [
+            {
+              "path": "flags.long-crocodile_bond_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "long-crocodile-bark-0-1",
+          "text": "Rill wants her usual chair whenever the long crocodile passes. It is customary for the tail to bring her something with sugar on.",
+          "when": [
+            {
+              "path": "flags.long-crocodile_bond_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nile-doctor",
+      "barks": [
+        {
+          "id": "long-crocodile-bark-1-0",
+          "text": "The old crocodile turns from the rear. Rill’s name is on my account of it. I put my own beneath, in noticeably smaller letters.",
+          "when": [
+            {
+              "path": "flags.long-crocodile_bond_a",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "long-crocodile-bark-1-1",
+          "text": "The prop room is open to you and the other performers. If the tail buys pastries in costume, do brush the sugar out of the reeds.",
+          "when": [
+            {
+              "path": "flags.long-crocodile_bond_b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

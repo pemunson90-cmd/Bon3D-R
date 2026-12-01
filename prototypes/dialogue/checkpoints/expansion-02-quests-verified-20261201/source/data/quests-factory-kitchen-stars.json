@@ -1,0 +1,5796 @@
+{
+  "npcs": [],
+  "scenes": [
+    {
+      "id": "magnetcoat_offer",
+      "npc": "industrial-francis",
+      "quest": "magnetcoat",
+      "title": "Hats underneath",
+      "intent": "Take the coat problem from Francis to Mavis.",
+      "priority": 90,
+      "when": [
+        {
+          "path": "flags.magnetcoat_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.magnetcoat_taken",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "repeatable": true,
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Recognize that? Bottom six inches of my coat, twenty feet up. The new sorting arch has a taste for steel buttons. I'm not asking thirty people to take their clothes off to come home from work.",
+          "choices": [
+            {
+              "text": "[Lean on the battered coat rack]",
+              "to": "x"
+            },
+            {
+              "text": "[Settle by the old siding map]",
+              "to": "y"
+            },
+            {
+              "text": "[Ease back from the rack]",
+              "to": "no"
+            }
+          ]
+        },
+        "x": {
+          "text": "Management sent a rack for people to hang their things on before they get to the arch. Lovely thing. It's outside, in the rain, and the shift ends in January.",
+          "choices": [
+            {
+              "text": "[Nudge a dripping sleeve toward the cutting room]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.magnetcoat_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Ease back from the rack]",
+              "to": "no"
+            }
+          ]
+        },
+        "y": {
+          "text": "The coal siding has cover all the way round. Longer walk. Mavis knows whose knees can take it and whose clever fasteners are worth keeping.",
+          "choices": [
+            {
+              "text": "[Rest against the corner marked with a spool]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.magnetcoat_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Ease back from the rack]",
+              "to": "no"
+            }
+          ]
+        },
+        "no": {
+          "text": "Fair enough. I'll put the rack in my office. It can keep my bucket dry.",
+          "end": true
+        },
+        "yes": {
+          "text": "Ask Mavis what she'd wear herself. If I make this a uniform question they'll measure everybody round the neck before breakfast.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "magnetcoat_work",
+      "npc": "industrial-mavis",
+      "quest": "magnetcoat",
+      "title": "Try the coat rack",
+      "intent": "Agree on fittings or a sheltered route with Mavis.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.magnetcoat_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.magnetcoat_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.magnetcoat_worked",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Francis sent you? This one's my sister's. She made those clasps out of the spoons from her wedding tea. Plenty of folk would change a clasp. My sister would fight the arch.",
+          "choices": [
+            {
+              "text": "[Brace the block of horn toggles]",
+              "to": "x"
+            },
+            {
+              "text": "[Lean the rack toward the siding map]",
+              "to": "y"
+            },
+            {
+              "text": "[Catch the flying sample clasp with Heart On]",
+              "to": "extra",
+              "when": [
+                {
+                  "path": "heart",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "x": {
+          "text": "Horn stays where you put it. I'll fit them on company time, one person behind my curtain at a time. The foreman can have the bill. He cannot have a list of anyone's measurements.",
+          "choices": [
+            {
+              "text": "[Pin a sample loop beneath the horn toggle]",
+              "to": "a",
+              "effects": [
+                {
+                  "path": "flags.magnetcoat_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.magnetcoat_fittings",
+                  "value": true
+                },
+                {
+                  "path": "flags.magnetcoat_walk",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Return to the two sample coats]",
+              "to": "in"
+            }
+          ]
+        },
+        "y": {
+          "text": "Keep the spoons. Francis opens the covered walk for coat traffic at the bell. I'll lend it my drying line so people can feel their way in the fog. Adds three minutes, all under cover.",
+          "choices": [
+            {
+              "text": "[Brace the line while Mavis knots the sample]",
+              "to": "b",
+              "effects": [
+                {
+                  "path": "flags.magnetcoat_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.magnetcoat_fittings",
+                  "value": false
+                },
+                {
+                  "path": "flags.magnetcoat_walk",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Return to the two sample coats]",
+              "to": "in"
+            }
+          ]
+        },
+        "extra": {
+          "text": "Ah, there it goes. Feel how that pulls? I'll sew a horn one in that loop. Everybody ought to try the difference before anybody asks them to change.",
+          "choices": [
+            {
+              "text": "[Keep the clasp clear for a private fitting]",
+              "to": "a",
+              "effects": [
+                {
+                  "path": "flags.magnetcoat_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.magnetcoat_fittings",
+                  "value": true
+                },
+                {
+                  "path": "flags.magnetcoat_walk",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Return to the two sample coats]",
+              "to": "in"
+            }
+          ]
+        },
+        "a": {
+          "text": "Tell Francis the curtain is part of the price. If anybody needs a second fitting they get a second fitting. I'm fond of surprises, except in trousers.",
+          "end": true
+        },
+        "b": {
+          "text": "My sister will take that walk. Francis can take the first turn with her. If he objects to three minutes he can explain it to a woman wearing six spoons.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "magnetcoat_return",
+      "npc": "industrial-francis",
+      "quest": "magnetcoat",
+      "title": "The walk home",
+      "intent": "Return to Francis for the first dry shift change.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.magnetcoat_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.magnetcoat_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.magnetcoat_worked",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "We got everybody home. Nobody lost a pocket. The foreman asked if I'd call this an improvement to the line. I think it's an improvement to the way he says good evening.",
+          "choices": [
+            {
+              "text": "[Lean against the foreman's bucket]",
+              "to": "one"
+            },
+            {
+              "text": "[Rock the loose button under the bench]",
+              "to": "two"
+            },
+            {
+              "text": "[Settle beside the fitting curtain]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.magnetcoat_fittings",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Move under the covered-walk sign]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.magnetcoat_fittings",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "one": {
+          "text": "Put his hat on the rack. Rained all night. Could hear him revising his opinion of that rack from the other end of the works.",
+          "choices": [
+            {
+              "text": "[Settle beside the fitting curtain]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.magnetcoat_fittings",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Move under the covered-walk sign]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.magnetcoat_fittings",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "two": {
+          "text": "Put that one in my tin. It's from a coat I was hoping would do me another winter. The coat has rather given me notice.",
+          "choices": [
+            {
+              "text": "[Settle beside the fitting curtain]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.magnetcoat_fittings",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Move under the covered-walk sign]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.magnetcoat_fittings",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "a": {
+          "text": "I've signed the fittings as shift time. Mavis sent me my measurements in an envelope addressed to me. First time a tailor's ever trusted the post more than a foreman.",
+          "choices": [
+            {
+              "text": "[Hold the curtain hem while he hangs it]",
+              "to": "endA",
+              "effects": [
+                {
+                  "path": "flags.magnetcoat_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.magnetcoat_fittings",
+                  "value": true
+                },
+                {
+                  "path": "flags.magnetcoat_walk",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "b": {
+          "text": "I walked with her sister. Every spoon has a different dent. Took us nine minutes instead of three on account of the wedding stories. I'd go again.",
+          "choices": [
+            {
+              "text": "[Settle at the starting post with Francis]",
+              "to": "endB",
+              "effects": [
+                {
+                  "path": "flags.magnetcoat_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.magnetcoat_fittings",
+                  "value": false
+                },
+                {
+                  "path": "flags.magnetcoat_walk",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "endA": {
+          "text": "There. Shut from inside. When Mavis wants a hinge or a light she'll come straight to me. No measuring tape gets past here without its owner.",
+          "end": true
+        },
+        "endB": {
+          "text": "You can come any shift you like. There's a good warm patch by the third drain and now I've somebody to show it to.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "washsilk_offer",
+      "npc": "industrial-mavis",
+      "quest": "washsilk",
+      "title": "A poster on the door",
+      "intent": "Hear why Mavis wants her name taken off a poster.",
+      "priority": 90,
+      "when": [
+        {
+          "path": "flags.washsilk_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.washsilk_taken",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "repeatable": true,
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Look at this. 'Costumes by Mavis Welt.' Twelve yards of satin lying where I eat, and I heard about the show from the fishmonger. He asked if I'd sew scales on his bottom.",
+          "choices": [
+            {
+              "text": "[Rest on the satin roll]",
+              "to": "x"
+            },
+            {
+              "text": "[Lean against the printed name]",
+              "to": "y"
+            },
+            {
+              "text": "[Ease away from the door]",
+              "to": "no"
+            }
+          ]
+        },
+        "x": {
+          "text": "It's good satin. That's how they get you. By the time you've decided whether it wants a bias cut you've already done a morning's work on it in your head.",
+          "choices": [
+            {
+              "text": "[Edge a sample toward the washhouse]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.washsilk_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Ease away from the door]",
+              "to": "no"
+            }
+          ]
+        },
+        "y": {
+          "text": "I made Verne one jerkin when he couldn't afford one. It pleased me to do it. I want to keep liking him. Take that bit of paper and you'll save me a very loud walk.",
+          "choices": [
+            {
+              "text": "[Catch the poster under a rib]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.washsilk_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Ease away from the door]",
+              "to": "no"
+            }
+          ]
+        },
+        "no": {
+          "text": "I'll put a saucer over my name for now. One with gravy on it.",
+          "end": true
+        },
+        "yes": {
+          "text": "Find out what he can promise without promising somebody else's Tuesday. I can teach. I can also buy a ticket and sit there in my own perfectly ordinary coat.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "washsilk_work",
+      "npc": "industrial-verne",
+      "quest": "washsilk",
+      "title": "Costume rehearsal",
+      "intent": "Help Verne put on a show he can actually pay for.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.washsilk_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.washsilk_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.washsilk_worked",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Oh. I put her name there because it filled the line so beautifully. I see how little use that information will be to the person with twelve bare backs to cover.",
+          "choices": [
+            {
+              "text": "[Steady the empty class bench]",
+              "to": "x"
+            },
+            {
+              "text": "[Shake a little lint from a work apron]",
+              "to": "y"
+            },
+            {
+              "text": "[Stand on the measuring line so Verne can pin his own hem]",
+              "to": "extra",
+              "when": [
+                {
+                  "path": "form",
+                  "op": "eq",
+                  "value": "standing"
+                }
+              ]
+            }
+          ]
+        },
+        "x": {
+          "text": "There's money for one evening. We could hire her for a class and do the hems ourselves. She'd go home when the dryers stop. I'll finish the trousers with my own ten awful fingers.",
+          "choices": [
+            {
+              "text": "[Push the lesson fee to Mavis's end of the bench]",
+              "to": "a",
+              "effects": [
+                {
+                  "path": "flags.washsilk_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.washsilk_teacher",
+                  "value": true
+                },
+                {
+                  "path": "flags.washsilk_aprons",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Let the apron and the satin hang side by side]",
+              "to": "in"
+            }
+          ]
+        },
+        "y": {
+          "text": "Our aprons. Everybody's got one and the pockets move like a dream. No satin, no teacher. Send Mavis the good seat and a note saying she doesn't owe us a stitch.",
+          "choices": [
+            {
+              "text": "[Spread the apron across the costume stool]",
+              "to": "b",
+              "effects": [
+                {
+                  "path": "flags.washsilk_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.washsilk_teacher",
+                  "value": false
+                },
+                {
+                  "path": "flags.washsilk_aprons",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Let the apron and the satin hang side by side]",
+              "to": "in"
+            }
+          ]
+        },
+        "extra": {
+          "text": "Four minutes and I've pricked myself twice. If Mavis teaches me how to turn one corner cleanly I'll earn her money back in sticking plaster.",
+          "choices": [
+            {
+              "text": "[Keep the cloth level while he sets aside her fee]",
+              "to": "a",
+              "effects": [
+                {
+                  "path": "flags.washsilk_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.washsilk_teacher",
+                  "value": true
+                },
+                {
+                  "path": "flags.washsilk_aprons",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Let the apron and the satin hang side by side]",
+              "to": "in"
+            }
+          ]
+        },
+        "a": {
+          "text": "Paid teaching. I'll tell the fishmonger he can sew his own scales. He's very particular about the light bouncing off his backside.",
+          "end": true
+        },
+        "b": {
+          "text": "That's the show. Twelve different burn marks, twelve different jobs. If anybody turns up in satin they can sell programs till they've worn it out.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "washsilk_return",
+      "npc": "industrial-mavis",
+      "quest": "washsilk",
+      "title": "What the poster says",
+      "intent": "Bring the new arrangement back to Mavis.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.washsilk_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.washsilk_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.washsilk_worked",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "He's changed the poster. I walked to the shop and back twice to see it. Nice to have my name the size I asked for. Or absent altogether, as the case may be.",
+          "choices": [
+            {
+              "text": "[Nestle beside the folded offcut]",
+              "to": "one"
+            },
+            {
+              "text": "[Rock gently against the shop door]",
+              "to": "two"
+            },
+            {
+              "text": "[Brace the chalk tray by the class bench]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.washsilk_teacher",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Settle beside the front-row ticket]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.washsilk_teacher",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "one": {
+          "text": "Satin keeps a crease where someone's pressed it too hard. Steam gets most of it out. You can still find it with a thumbnail.",
+          "choices": [
+            {
+              "text": "[Brace the chalk tray by the class bench]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.washsilk_teacher",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Settle beside the front-row ticket]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.washsilk_teacher",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "two": {
+          "text": "I've taken down the saucer. Little ring of gravy where the poster used to be. People keep asking if I've started serving lunch.",
+          "choices": [
+            {
+              "text": "[Brace the chalk tray by the class bench]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.washsilk_teacher",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Settle beside the front-row ticket]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.washsilk_teacher",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "a": {
+          "text": "One paid lesson. I told them the first stitch would be ugly, so Verne drew a face on his and named it Dennis. The second one was straight.",
+          "choices": [
+            {
+              "text": "[Keep a place for Dennis on the sample rack]",
+              "to": "endA",
+              "effects": [
+                {
+                  "path": "flags.washsilk_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.washsilk_teacher",
+                  "value": true
+                },
+                {
+                  "path": "flags.washsilk_aprons",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "b": {
+          "text": "First time I've watched dancers without counting loose seams. Halfway through I realized the woman on the end was my sister. Never seen her smile with her whole back before.",
+          "choices": [
+            {
+              "text": "[Hold the spare seat for Mavis's coat]",
+              "to": "endB",
+              "effects": [
+                {
+                  "path": "flags.washsilk_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.washsilk_teacher",
+                  "value": false
+                },
+                {
+                  "path": "flags.washsilk_aprons",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "endA": {
+          "text": "That's teaching I can enjoy. He gets to wear the thing he made and I get a Tuesday that ends.",
+          "end": true
+        },
+        "endB": {
+          "text": "Next week I'm bringing Kit. I trust Verne to offer us two chairs and absolutely nothing to take home in a basket.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "heelprint_offer",
+      "npc": "industrial-verne",
+      "quest": "heelprint",
+      "title": "The familiar lozenge",
+      "intent": "Examine the impression that Verne recognizes.",
+      "priority": 90,
+      "when": [
+        {
+          "path": "flags.heelprint_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.heelprint_taken",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "repeatable": true,
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "In the mat by the drain. See those diamonds? My dad cut them into his first knee press with a bent nail. Somebody's been making drain covers out of his old heel pattern.",
+          "choices": [
+            {
+              "text": "[Rock in the diamond print]",
+              "to": "x"
+            },
+            {
+              "text": "[Settle by the folded note]",
+              "to": "y"
+            },
+            {
+              "text": "[Leave the note on Verne's knee]",
+              "to": "no"
+            }
+          ]
+        },
+        "x": {
+          "text": "One's got a nick. Dad leaned into it when I slammed the shop door. I got a fright, he got a better grip on his heel. I'd know it in the dark.",
+          "choices": [
+            {
+              "text": "[Follow the row of diamonds to the casting shed]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.heelprint_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Leave the note on Verne's knee]",
+              "to": "no"
+            }
+          ]
+        },
+        "y": {
+          "text": "He wrote that. 'Bring me my block or give me my name.' Took all morning. Had to go back for the word please. Could you put it to Francis?",
+          "choices": [
+            {
+              "text": "[Secure the note under a rib]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.heelprint_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Leave the note on Verne's knee]",
+              "to": "no"
+            }
+          ]
+        },
+        "no": {
+          "text": "I'll keep it warm. Funny, recognizing somebody you love by something you can stand on.",
+          "end": true
+        },
+        "yes": {
+          "text": "He's happy for strangers to walk on his work. He'd like his bit of say about what it's doing down on the floor.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "heelprint_work",
+      "npc": "industrial-francis",
+      "quest": "heelprint",
+      "title": "Last pour",
+      "intent": "Agree with Francis what to do with a worn pattern.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.heelprint_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.heelprint_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.heelprint_worked",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Oh, hell. Pattern came in with the scrap, and I liked the bite. I've had two winters without a slip on those drains. I never asked who made the thing I was so pleased with.",
+          "choices": [
+            {
+              "text": "[Settle beside the wooden pattern box]",
+              "to": "x"
+            },
+            {
+              "text": "[Nudge the blank maker's tablet]",
+              "to": "y"
+            },
+            {
+              "text": "[Press the high box flap down with the Wing]",
+              "to": "extra",
+              "when": [
+                {
+                  "path": "wing",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "x": {
+          "text": "Last pour is this afternoon. The block can go home with Verne. I'll cut something else for the next street and credit this one in my shop book, where the family can find it.",
+          "choices": [
+            {
+              "text": "[Hold the lid while Francis packs the pattern]",
+              "to": "a",
+              "effects": [
+                {
+                  "path": "flags.heelprint_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.heelprint_family",
+                  "value": true
+                },
+                {
+                  "path": "flags.heelprint_name",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Shift back to the pattern bench]",
+              "to": "in"
+            }
+          ]
+        },
+        "y": {
+          "text": "We can set the maker's name into the next iron. Sharp letters under the rim so the soles don't rub them out. His family can come up here and watch it take.",
+          "choices": [
+            {
+              "text": "[Hold the lettering strip against the rim]",
+              "to": "b",
+              "effects": [
+                {
+                  "path": "flags.heelprint_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.heelprint_family",
+                  "value": false
+                },
+                {
+                  "path": "flags.heelprint_name",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Shift back to the pattern bench]",
+              "to": "in"
+            }
+          ]
+        },
+        "extra": {
+          "text": "Box is a good size for the block. I can fold his note inside the lid too. Might be the first time a municipal mislaid-property claim has gone home in something nicer than it came in.",
+          "choices": [
+            {
+              "text": "[Hold the flap while Francis ties the box]",
+              "to": "a",
+              "effects": [
+                {
+                  "path": "flags.heelprint_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.heelprint_family",
+                  "value": true
+                },
+                {
+                  "path": "flags.heelprint_name",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Shift back to the pattern bench]",
+              "to": "in"
+            }
+          ]
+        },
+        "a": {
+          "text": "One last cast, then home. Tell Verne I'll carry it myself. Scrap comes in by the hundredweight. This bit can go out the front door.",
+          "end": true
+        },
+        "b": {
+          "text": "I have room for him and his chair at the safe end. Verne can do the honors when the iron's cold enough. That's the best part anyway.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "heelprint_return",
+      "npc": "industrial-verne",
+      "quest": "heelprint",
+      "title": "Press the heel",
+      "intent": "Bring Verne the terms for his father’s work.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.heelprint_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.heelprint_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.heelprint_worked",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Dad's put his good shirt on. Kept making little sideways movements with his left heel while I did the buttons. You learn his steps, you can tell when he's pleased.",
+          "choices": [
+            {
+              "text": "[Lean against the work shirt on its hanger]",
+              "to": "one"
+            },
+            {
+              "text": "[Move to the side with the nicked diamond]",
+              "to": "two"
+            },
+            {
+              "text": "[Rest by the open family drawer]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.heelprint_family",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Press a rib to the cold casting]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.heelprint_family",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "one": {
+          "text": "He wore that to a wedding where the band went home early and the mechanics had to play on the chairs. Keeps a pair of spoons in the breast pocket just in case.",
+          "choices": [
+            {
+              "text": "[Rest by the open family drawer]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.heelprint_family",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Press a rib to the cold casting]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.heelprint_family",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "two": {
+          "text": "You can feel the whole pattern with the edge of one foot. My dad cut it like that because he sometimes worked in the half-dark.",
+          "choices": [
+            {
+              "text": "[Rest by the open family drawer]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.heelprint_family",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Press a rib to the cold casting]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.heelprint_family",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "a": {
+          "text": "There it is. Left an oily square on the paper. He's already planning to make Kit a rubber stamp so she can put diamonds on letters to people she likes.",
+          "choices": [
+            {
+              "text": "[Brace the drawer while Verne slips the block inside]",
+              "to": "endA",
+              "effects": [
+                {
+                  "path": "flags.heelprint_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.heelprint_family",
+                  "value": true
+                },
+                {
+                  "path": "flags.heelprint_name",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "b": {
+          "text": "Feel the name under there? Dad did. Ran his thumb along it twice. Then he gave Francis a superb bollocking about the angle of the last letter.",
+          "choices": [
+            {
+              "text": "[Wait beside the fresh print]",
+              "to": "endB",
+              "effects": [
+                {
+                  "path": "flags.heelprint_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.heelprint_family",
+                  "value": false
+                },
+                {
+                  "path": "flags.heelprint_name",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "endA": {
+          "text": "He let Francis stay for tea. That's the part I wouldn't have bet on. Francis got the chair with both good springs.",
+          "end": true
+        },
+        "endB": {
+          "text": "They're down there doing another letter to please him. I can't remember anybody outside the family asking what he wanted to make next.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "silvercup_offer",
+      "npc": "appetit-mina",
+      "quest": "silvercup",
+      "title": "The tooth in the silver",
+      "intent": "Hear how a borrowed cup became a permanent prize.",
+      "priority": 90,
+      "when": [
+        {
+          "path": "flags.silvercup_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.silvercup_taken",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "repeatable": true,
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "The silver cup has two handles, one bite mark, and apparently one owner more than I was led to believe. Sal lent it to our treasurer for a weekend. That was five treasurers ago.",
+          "choices": [
+            {
+              "text": "[Lean into the crooked handle]",
+              "to": "x"
+            },
+            {
+              "text": "[Settle beside the old prize list]",
+              "to": "y"
+            },
+            {
+              "text": "[Leave the cup on its stand]",
+              "to": "no"
+            }
+          ]
+        },
+        "x": {
+          "text": "A child pulled a friend out of the dumpling pool with that handle. We spent quite a lot having it straightened. It seems the bend was the point.",
+          "choices": [
+            {
+              "text": "[Secure the cup against your side]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.silvercup_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Leave the cup on its stand]",
+              "to": "no"
+            }
+          ]
+        },
+        "y": {
+          "text": "The league's name comes off with hot water. I made sure of that before I went near the bathhouse. I've never met a sporting crab who didn't know exactly where the soap was.",
+          "choices": [
+            {
+              "text": "[Nudge the damp label toward Sal's basket]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.silvercup_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Leave the cup on its stand]",
+              "to": "no"
+            }
+          ]
+        },
+        "no": {
+          "text": "I can judge a spoon division while I wait. Not one person can tell me we borrowed the spoons. I brought them from home.",
+          "end": true
+        },
+        "yes": {
+          "text": "Ask Sal for terms. And say the crooked handle belongs facing the crowd, if I've understood the matter at all.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "silvercup_work",
+      "npc": "appetit-sal",
+      "quest": "silvercup",
+      "title": "A trophy in warm water",
+      "intent": "Work out the divers’ terms with Sal.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.silvercup_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.silvercup_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.silvercup_worked",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Our minnows have trained all winter to do one complete dunk without coming up in somebody's lunch. A brave little club deserves more of a cup than the sticky ring it left on a shelf.",
+          "choices": [
+            {
+              "text": "[Roll the cup into the minnows' padded case]",
+              "to": "x"
+            },
+            {
+              "text": "[Turn the base toward the two empty nameplates]",
+              "to": "y"
+            },
+            {
+              "text": "[Raise the presentation towel with the Wing]",
+              "to": "extra",
+              "when": [
+                {
+                  "path": "wing",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "x": {
+          "text": "Ours, year round. It's got their names underneath. I'll invite Mina to put it in the youngest pair of claws herself. Let the kids see who brought it back.",
+          "choices": [
+            {
+              "text": "[Hold the case still while Sal lowers the lid]",
+              "to": "a",
+              "effects": [
+                {
+                  "path": "flags.silvercup_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.silvercup_home",
+                  "value": true
+                },
+                {
+                  "path": "flags.silvercup_loan",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Rock the cup back onto its base]",
+              "to": "in"
+            }
+          ]
+        },
+        "y": {
+          "text": "Summer is jelly. Winter is diving. Two plates, same size. Whoever's holding it brings it to the next lot in person. An off season's a long time to leave a good cheer in a cupboard.",
+          "choices": [
+            {
+              "text": "[Brace the base while Sal fits both plates]",
+              "to": "b",
+              "effects": [
+                {
+                  "path": "flags.silvercup_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.silvercup_home",
+                  "value": false
+                },
+                {
+                  "path": "flags.silvercup_loan",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Rock the cup back onto its base]",
+              "to": "in"
+            }
+          ]
+        },
+        "extra": {
+          "text": "That's how we used to carry it. Warm towel underneath, cup on top, little claws lined up. That sight's got me. I'd like our trophy to spend the winter here and the summer here too.",
+          "choices": [
+            {
+              "text": "[Lower the cup and towel into the swimmers' case]",
+              "to": "a",
+              "effects": [
+                {
+                  "path": "flags.silvercup_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.silvercup_home",
+                  "value": true
+                },
+                {
+                  "path": "flags.silvercup_loan",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Rock the cup back onto its base]",
+              "to": "in"
+            }
+          ]
+        },
+        "a": {
+          "text": "Back in its box. Listen to that fit. My grandfather cut that straw round the handles while his first bath was coming to the boil.",
+          "end": true
+        },
+        "b": {
+          "text": "Now it's got a calendar. We'll come to the jelly final, they'll learn to do a passable splash, and nobody gets to keep the bloody thing by forgetting.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "silvercup_return",
+      "npc": "appetit-mina",
+      "quest": "silvercup",
+      "title": "At the prize table",
+      "intent": "Help Mina honor the new terms in public.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.silvercup_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.silvercup_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.silvercup_worked",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "All the competitors are assembled, including one savoy jelly that's come as a battleship. The young divers have come in their swimming hats. I've been asked to say a few words.",
+          "choices": [
+            {
+              "text": "[Nudge the damp label]",
+              "to": "one"
+            },
+            {
+              "text": "[Settle beside the little diving towels]",
+              "to": "two"
+            },
+            {
+              "text": "[Settle beside the smallest swimming hat]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.silvercup_home",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Turn toward the double nameplate]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.silvercup_home",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "one": {
+          "text": "Came straight off, except for a trace of raspberry. I shall consider it good manners to leave that last bit for the cleaning committee. They have teaspoons.",
+          "choices": [
+            {
+              "text": "[Settle beside the smallest swimming hat]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.silvercup_home",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Turn toward the double nameplate]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.silvercup_home",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "two": {
+          "text": "Somebody stitched each swimmer's initial into a corner. How do people make such tiny letters look like a whole roaring crowd?",
+          "choices": [
+            {
+              "text": "[Settle beside the smallest swimming hat]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.silvercup_home",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Turn toward the double nameplate]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.silvercup_home",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "a": {
+          "text": "Look at her. Four claws on that cup and she's still finding more places to hold it. I'll give her a minute. The battleship can stand at anchor.",
+          "choices": [
+            {
+              "text": "[Stay beside the winner while Mina presents the cup]",
+              "to": "endA",
+              "effects": [
+                {
+                  "path": "flags.silvercup_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.silvercup_home",
+                  "value": true
+                },
+                {
+                  "path": "flags.silvercup_loan",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "b": {
+          "text": "Both names show. Two small children have explained the calendar to me, independently, at full volume. I believe we can dispense with a third reading.",
+          "choices": [
+            {
+              "text": "[Rock in time with the two clubs' cheers]",
+              "to": "endB",
+              "effects": [
+                {
+                  "path": "flags.silvercup_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.silvercup_home",
+                  "value": false
+                },
+                {
+                  "path": "flags.silvercup_loan",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "endA": {
+          "text": "Next league final I'm giving away my best spoon. That's the advantage of giving away something you own. You get to pick a really nice one.",
+          "end": true
+        },
+        "endB": {
+          "text": "Sal and I will do the handover on the pool steps. There's a dry step for judges. I appreciate a colleague who understands the weight of an apron when wet.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "bakersmorning_offer",
+      "npc": "appetit-orris",
+      "quest": "bakersmorning",
+      "title": "The tin of tickets",
+      "intent": "Find out why Orris keeps an unused concert ticket by his oven.",
+      "priority": 90,
+      "when": [
+        {
+          "path": "flags.bakersmorning_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.bakersmorning_taken",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "repeatable": true,
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Three concert tickets in this flour tin. My kid plays pepper mill in the school band. First two I missed and used for scooping salt. This one's tomorrow. I would like it to stay a ticket.",
+          "choices": [
+            {
+              "text": "[Ease the ticket out from under the scoop]",
+              "to": "x"
+            },
+            {
+              "text": "[Lean on the basket by the oven]",
+              "to": "y"
+            },
+            {
+              "text": "[Keep clear of the concert tin]",
+              "to": "no"
+            }
+          ]
+        },
+        "x": {
+          "text": "She's got four bars all by herself. Been practicing into a pillow because the pepper made her sneeze. I heard one bar through the wall and missed the other three laughing.",
+          "choices": [
+            {
+              "text": "[Keep the ticket flat against the side of the tin]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.bakersmorning_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Keep clear of the concert tin]",
+              "to": "no"
+            }
+          ]
+        },
+        "y": {
+          "text": "First and second bell, six loaves each. Whole street's accustomed to warm bread at eight. Mina knows which neighbors would forgive me and which would just stand here hopefully in their slippers.",
+          "choices": [
+            {
+              "text": "[Nudge the empty basket toward the league kitchen]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.bakersmorning_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Keep clear of the concert tin]",
+              "to": "no"
+            }
+          ]
+        },
+        "no": {
+          "text": "I'll put the lid on so the salt stays out. Be a shame if the ushers licked the ticket and sent me home for seasoning.",
+          "end": true
+        },
+        "yes": {
+          "text": "See if Mina's got an idea in which my kid gets to look at the audience and find me there. I am quite prepared to sit through the nutmeg triangle.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "bakersmorning_work",
+      "npc": "appetit-mina",
+      "quest": "bakersmorning",
+      "title": "Bread at bell time",
+      "intent": "Arrange kitchen cover or an honest closing time with Mina.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.bakersmorning_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.bakersmorning_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.bakersmorning_worked",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "A concert at breakfast? Civilized. He could teach me that oven. Or he could close the shop for a morning and I could make breakfast with these two hundred rolls left from yesterday's cloud class.",
+          "choices": [
+            {
+              "text": "[Brace the tile he uses to test the oven]",
+              "to": "x"
+            },
+            {
+              "text": "[Nudge the basket of cloud rolls to the shutter]",
+              "to": "y"
+            },
+            {
+              "text": "[Beat oven time with two planted heels]",
+              "to": "extra",
+              "when": [
+                {
+                  "path": "form",
+                  "op": "eq",
+                  "value": "standing"
+                }
+              ]
+            }
+          ]
+        },
+        "x": {
+          "text": "His oven hums when the stone is hot. He's the only one who ever bothered learning its tune. I'd like to learn it from him. I expect to burn one loaf under supervision.",
+          "choices": [
+            {
+              "text": "[Hold the spare oven key against Mina's apron]",
+              "to": "a",
+              "effects": [
+                {
+                  "path": "flags.bakersmorning_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.bakersmorning_cover",
+                  "value": true
+                },
+                {
+                  "path": "flags.bakersmorning_shutter",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Shift between the oven tile and the rolls]",
+              "to": "in"
+            }
+          ]
+        },
+        "y": {
+          "text": "Hear them crackle? Warm those up and spread butter thin as gossip. We'll feed the street. And he can hang a sign saying CLOSED FOR CONCERT without offering a medical explanation.",
+          "choices": [
+            {
+              "text": "[Settle beneath the shutter while Mina hangs the sign]",
+              "to": "b",
+              "effects": [
+                {
+                  "path": "flags.bakersmorning_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.bakersmorning_cover",
+                  "value": false
+                },
+                {
+                  "path": "flags.bakersmorning_shutter",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Shift between the oven tile and the rolls]",
+              "to": "in"
+            }
+          ]
+        },
+        "extra": {
+          "text": "That hum comes up through the tile. Heels, oven, ears. Oh, I can do this. I'll learn his method today, make the bread while he's away, and enjoy owing myself a favor at his counter.",
+          "choices": [
+            {
+              "text": "[Hold the tile steady until she finds the note]",
+              "to": "a",
+              "effects": [
+                {
+                  "path": "flags.bakersmorning_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.bakersmorning_cover",
+                  "value": true
+                },
+                {
+                  "path": "flags.bakersmorning_shutter",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Shift between the oven tile and the rolls]",
+              "to": "in"
+            }
+          ]
+        },
+        "a": {
+          "text": "I'll take first bell. He can take my judging watch when my sister gets married. My sister plans to do it properly this time and that usually involves a full morning.",
+          "end": true
+        },
+        "b": {
+          "text": "There. I added the time of the pepper solo because the grocer wants to come. If enough of the street turns up in slippers we'll say it's a society.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "bakersmorning_return",
+      "npc": "appetit-orris",
+      "quest": "bakersmorning",
+      "title": "The first number",
+      "intent": "Hear what an ordinary morning off meant to Orris.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.bakersmorning_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.bakersmorning_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.bakersmorning_worked",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "She came out in this cardboard hat with a parsley plume. Saw me three rows back and kept right on playing, like I was a perfectly ordinary thing to find in an audience.",
+          "choices": [
+            {
+              "text": "[Come to rest by the parsley plume]",
+              "to": "one"
+            },
+            {
+              "text": "[Rock to the four pepper beats]",
+              "to": "two"
+            },
+            {
+              "text": "[Settle by the second key hook]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.bakersmorning_cover",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Lean against the painted concert sign]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.bakersmorning_cover",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "one": {
+          "text": "She gave me the hat after. It's got a bald patch where she fiddled the parsley off while they were doing the announcements.",
+          "choices": [
+            {
+              "text": "[Settle by the second key hook]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.bakersmorning_cover",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Lean against the painted concert sign]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.bakersmorning_cover",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "two": {
+          "text": "You've got it. The third beat's late, but on purpose. Her whole face did this very serious thing just before she gave that mill its last turn.",
+          "choices": [
+            {
+              "text": "[Settle by the second key hook]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.bakersmorning_cover",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Lean against the painted concert sign]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.bakersmorning_cover",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "a": {
+          "text": "Mina burned the bottom of exactly one loaf. Sold it to a fellow who likes it that way. She showed me where her judging apron hangs. We'll take turns with things we care about.",
+          "choices": [
+            {
+              "text": "[Steady the second hook while Orris hangs her key]",
+              "to": "endA",
+              "effects": [
+                {
+                  "path": "flags.bakersmorning_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.bakersmorning_cover",
+                  "value": true
+                },
+                {
+                  "path": "flags.bakersmorning_shutter",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "b": {
+          "text": "No angry knocking. Mina brought a whole row of neighbors and a bag of rolls for the band. Next concert I'm closing again. Wrote it on the sign in paint.",
+          "choices": [
+            {
+              "text": "[Prop the sign where the neighbors can read it]",
+              "to": "endB",
+              "effects": [
+                {
+                  "path": "flags.bakersmorning_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.bakersmorning_cover",
+                  "value": false
+                },
+                {
+                  "path": "flags.bakersmorning_shutter",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "endA": {
+          "text": "It's strange to feel wanted somewhere and free to walk away from it for a bit. There's pepper on the ticket now. I'm keeping it.",
+          "end": true
+        },
+        "endB": {
+          "text": "My kid asked if I'd be there next time. I got to say yes without explaining yeast to a seven-year-old. Best thing I've said all week.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "fenssupper_offer",
+      "npc": "appetit-sal",
+      "quest": "fenssupper",
+      "title": "A spoon for Fen",
+      "intent": "Hear which guest Sal is afraid the crew will miss.",
+      "priority": 90,
+      "when": [
+        {
+          "path": "flags.fenssupper_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.fenssupper_taken",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "repeatable": true,
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Fen taught us to dive with a dinner spoon clenched between our teeth. Swallow water, lose your spoon. She died last spring. Tonight we're making her supper and the youngest pupil won't come through that door.",
+          "choices": [
+            {
+              "text": "[Settle near the small clean spoon]",
+              "to": "x"
+            },
+            {
+              "text": "[Lean against the stool by the back stairs]",
+              "to": "y"
+            },
+            {
+              "text": "[Leave the stool by the wall]",
+              "to": "no"
+            }
+          ]
+        },
+        "x": {
+          "text": "She only knew Fen when Fen couldn't get down the steps. They used to fold dough together. She's afraid somebody's going to ask her how deep she ever saw her teacher go.",
+          "choices": [
+            {
+              "text": "[Brace the pupil's spoon against the dough board]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.fenssupper_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Leave the stool by the wall]",
+              "to": "no"
+            }
+          ]
+        },
+        "y": {
+          "text": "There's time before the crew comes in. Orris kept Fen's dough in good nick for years. Maybe he can put a place in this meal where that kid belongs.",
+          "choices": [
+            {
+              "text": "[Ease the stool toward the warm bakery door]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.fenssupper_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Leave the stool by the wall]",
+              "to": "no"
+            }
+          ]
+        },
+        "no": {
+          "text": "We can take our time about this bit. Fen would go to great lengths to be five minutes late for something in her own honor.",
+          "end": true
+        },
+        "yes": {
+          "text": "Tell Orris it's the pupil's evening too. She doesn't have to earn her dinner by providing enough tears for the stock.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "fenssupper_work",
+      "npc": "appetit-orris",
+      "quest": "fenssupper",
+      "title": "Fold a place into the dough",
+      "intent": "Choose a way for the apprentice to share Fen’s supper with Orris.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.fenssupper_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.fenssupper_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.fenssupper_worked",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Fen always made the last dumpling with three corners and stuck an extra one on to trip up anybody who was counting. The kid knows how she did it. Show it to the table or keep the first bowl quiet?",
+          "choices": [
+            {
+              "text": "[Hold the square of dough for its extra fold]",
+              "to": "x"
+            },
+            {
+              "text": "[Warm the little bowl by the stove]",
+              "to": "y"
+            },
+            {
+              "text": "[Angle the board so Lilith can shield the small table]",
+              "to": "extra",
+              "when": [
+                {
+                  "path": "companion",
+                  "op": "eq",
+                  "value": "lilith"
+                }
+              ]
+            }
+          ]
+        },
+        "x": {
+          "text": "She can make the tricky one at the crew table. Nobody asks for a speech. She gets to tell them things by making a dumpling, and they'll have something to ask besides how old she is.",
+          "choices": [
+            {
+              "text": "[Keep the board level while the pupil folds the joke]",
+              "to": "a",
+              "effects": [
+                {
+                  "path": "flags.fenssupper_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.fenssupper_table",
+                  "value": true
+                },
+                {
+                  "path": "flags.fenssupper_morning",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Leave room for either board]",
+              "to": "in"
+            }
+          ]
+        },
+        "y": {
+          "text": "We can do it early. Sal and the kid can eat at this little board, before the pans start ringing. I'll tell the crew the first dumpling went to somebody Fen loved. No names needed.",
+          "choices": [
+            {
+              "text": "[Steady the two small spoons in the quiet corner]",
+              "to": "b",
+              "effects": [
+                {
+                  "path": "flags.fenssupper_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.fenssupper_table",
+                  "value": false
+                },
+                {
+                  "path": "flags.fenssupper_morning",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Leave room for either board]",
+              "to": "in"
+            }
+          ]
+        },
+        "extra": {
+          "text": "She's put her chair in just the right spot. Anybody coming through would have to make a point of it. That kid gets a little patch of kitchen all to herself with Sal.",
+          "choices": [
+            {
+              "text": "[Rest by the closed door until breakfast is served]",
+              "to": "b",
+              "effects": [
+                {
+                  "path": "flags.fenssupper_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.fenssupper_table",
+                  "value": false
+                },
+                {
+                  "path": "flags.fenssupper_morning",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Leave room for either board]",
+              "to": "in"
+            }
+          ]
+        },
+        "a": {
+          "text": "Going out on the big tray. One of the old crew's carrying it level with both hands. That's a fair amount of respect for an apprentice to see coming.",
+          "end": true
+        },
+        "b": {
+          "text": "Two bowls. Kitchen door stays shut until they finish. The whole crew can wait five minutes for their spoons. We'll tell them the dough wanted a rest.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "fenssupper_return",
+      "npc": "appetit-sal",
+      "quest": "fenssupper",
+      "title": "After the bowls",
+      "intent": "Find out what the guests could share.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.fenssupper_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.fenssupper_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.fenssupper_worked",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "We used every bowl. I thought I'd fill mine and let it go cold the way I did last year. I had seconds. Fen's soup can do that to a person even now.",
+          "choices": [
+            {
+              "text": "[Lean against the stack of bowls]",
+              "to": "one"
+            },
+            {
+              "text": "[Rest against Fen's long spoon]",
+              "to": "two"
+            },
+            {
+              "text": "[Settle at the new place on the crew bench]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.fenssupper_table",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Wait by the little breakfast bowls]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.fenssupper_table",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "one": {
+          "text": "Orris washed every one. Claims he never listens at kitchen doors because they all open the wrong way for an eavesdropper with a nose that size.",
+          "choices": [
+            {
+              "text": "[Settle at the new place on the crew bench]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.fenssupper_table",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Wait by the little breakfast bowls]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.fenssupper_table",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "two": {
+          "text": "Had a dent right where her front tooth sat. Everybody in the old crew picked it up tonight. Nobody tried to polish it out.",
+          "choices": [
+            {
+              "text": "[Settle at the new place on the crew bench]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.fenssupper_table",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Wait by the little breakfast bowls]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.fenssupper_table",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "a": {
+          "text": "That apprentice made her four-corner dumpling, and the whole bench went quiet. Then my mate counted the corners three times and said a word minors are forbidden to repeat on league premises.",
+          "choices": [
+            {
+              "text": "[Make room for the apprentice's apron on the peg]",
+              "to": "endA",
+              "effects": [
+                {
+                  "path": "flags.fenssupper_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.fenssupper_table",
+                  "value": true
+                },
+                {
+                  "path": "flags.fenssupper_morning",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "b": {
+          "text": "We ate before the sunlight got into the pans. The kid had Fen's way of tipping a bowl to get the last bit out. We saw each other doing it and laughed. Nobody else needs that story.",
+          "choices": [
+            {
+              "text": "[Settle quietly by Orris's breakfast board]",
+              "to": "endB",
+              "effects": [
+                {
+                  "path": "flags.fenssupper_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.fenssupper_table",
+                  "value": false
+                },
+                {
+                  "path": "flags.fenssupper_morning",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "endA": {
+          "text": "Her peg now. If she comes next week and wants to talk about something besides Fen, I happen to know a remarkable amount about soggy football.",
+          "end": true
+        },
+        "endB": {
+          "text": "We'll do breakfast again when she wants to. Next time I can come as Sal, who needs feeding, and she can come as herself.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "lightfare_offer",
+      "npc": "beyond-iona",
+      "quest": "lightfare",
+      "title": "An empty boat on paper",
+      "intent": "Hear why paying passengers keep missing the ferry.",
+      "priority": 90,
+      "when": [
+        {
+          "path": "flags.lightfare_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.lightfare_taken",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "repeatable": true,
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Here is a ticket. Here is a boat. Here is the space between them, which at half past six contained eleven small moonlets and a grandmother. According to the dock scales it contained a modest breeze.",
+          "choices": [
+            {
+              "text": "[Settle lightly on the old scale pan]",
+              "to": "x"
+            },
+            {
+              "text": "[Lean toward the scratched ferry timetable]",
+              "to": "y"
+            },
+            {
+              "text": "[Leave the ticket in Iona's tray]",
+              "to": "no"
+            }
+          ]
+        },
+        "x": {
+          "text": "The boarding bell goes by weight. When the pan stays up the ferryman thinks the dock is empty. These people travel with half a dozen teaspoons just to be taken seriously.",
+          "choices": [
+            {
+              "text": "[Nudge the spoons into the ticket tray]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.lightfare_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Leave the ticket in Iona's tray]",
+              "to": "no"
+            }
+          ]
+        },
+        "y": {
+          "text": "Dot coaches the moonlets. Her team was on the steps for the away match till everybody's orange froze. She'll know what they're sick of carrying.",
+          "choices": [
+            {
+              "text": "[Ease the rolled timetable against your ribs]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.lightfare_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Leave the ticket in Iona's tray]",
+              "to": "no"
+            }
+          ]
+        },
+        "no": {
+          "text": "It'll keep. The actual ferry goes at six. I would like that to be a useful sentence again.",
+          "end": true
+        },
+        "yes": {
+          "text": "Ask Dot how the small ones want to catch a boat. I have a whole drawer of ideas for making passengers heavier and none for taking them as they come.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "lightfare_work",
+      "npc": "beyond-dot",
+      "quest": "lightfare",
+      "title": "Set the ferry bell",
+      "intent": "Help Dot choose a way for light passengers to announce themselves.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.lightfare_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.lightfare_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.lightfare_worked",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Do you know what it's like to score three goals away and lose a fourth because your center forward is at home polishing his emergency spoon? I want my kids traveling as light as they please.",
+          "choices": [
+            {
+              "text": "[Brush the fine cord hanging beside the pan]",
+              "to": "x"
+            },
+            {
+              "text": "[Settle beside the caller's little round cap]",
+              "to": "y"
+            },
+            {
+              "text": "[Open the Wing under the drifting steps]",
+              "to": "extra",
+              "when": [
+                {
+                  "path": "wing",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "x": {
+          "text": "That cord runs straight to the wheelhouse. Thin enough that our smallest can hook it just going by. You can ring once and get aboard without giving your name or being the day's very little attraction.",
+          "choices": [
+            {
+              "text": "[Pin the soft loop at moonlet height]",
+              "to": "a",
+              "effects": [
+                {
+                  "path": "flags.lightfare_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.lightfare_cord",
+                  "value": true
+                },
+                {
+                  "path": "flags.lightfare_call",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Rock back toward the ferry rail]",
+              "to": "in"
+            }
+          ]
+        },
+        "y": {
+          "text": "The steps drift. The upper six are in the right place at eight but round the back of somebody's garden by nine. Put a paid caller on the flying steps. She goes to the passengers and calls the boat to them.",
+          "choices": [
+            {
+              "text": "[Roll the cap to the front of the pay bench]",
+              "to": "b",
+              "effects": [
+                {
+                  "path": "flags.lightfare_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.lightfare_cord",
+                  "value": false
+                },
+                {
+                  "path": "flags.lightfare_call",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Rock back toward the ferry rail]",
+              "to": "in"
+            }
+          ]
+        },
+        "extra": {
+          "text": "See how far those things drift on a breath? The littlest ones go with them. If we send a caller down to where they've actually landed we can fetch the lot, teaspoons and all.",
+          "choices": [
+            {
+              "text": "[Keep the cap from drifting while Dot takes the first shift]",
+              "to": "b",
+              "effects": [
+                {
+                  "path": "flags.lightfare_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.lightfare_cord",
+                  "value": false
+                },
+                {
+                  "path": "flags.lightfare_call",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Rock back toward the ferry rail]",
+              "to": "in"
+            }
+          ]
+        },
+        "a": {
+          "text": "There's the answering bell. It works if you're made of iron or if a sneeze from your mother moves you to a new postcode.",
+          "end": true
+        },
+        "b": {
+          "text": "I'll do the first turn. Anyone on my team can do the rest who wants the pay. We get the boat, the kids earn ferry fare, and we can find the steps by the sound of the cap bell.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "lightfare_return",
+      "npc": "beyond-iona",
+      "quest": "lightfare",
+      "title": "Last boat to Bell Court",
+      "intent": "Return to Iona after the first moonlet boarding.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.lightfare_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.lightfare_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.lightfare_worked",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Six o'clock. That boat went out with nearly nothing on the scales and a whole orchestra in the seats. They were playing something awful on the spoons. I opened my office window for the second verse.",
+          "choices": [
+            {
+              "text": "[Rest by the empty teaspoon rack]",
+              "to": "one"
+            },
+            {
+              "text": "[Lean on the timetable case]",
+              "to": "two"
+            },
+            {
+              "text": "[Rest under the fine new cord]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.lightfare_cord",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Tilt toward the cap waiting for the next caller]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.lightfare_cord",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "one": {
+          "text": "Used to say EMERGENCY WEIGHTS. I've changed the label to KITCHEN. We had been stirring our tea with a ruler.",
+          "choices": [
+            {
+              "text": "[Rest under the fine new cord]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.lightfare_cord",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Tilt toward the cap waiting for the next caller]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.lightfare_cord",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "two": {
+          "text": "I've written the departure time larger. There's room now the paragraph about minimum passenger weight is gone.",
+          "choices": [
+            {
+              "text": "[Rest under the fine new cord]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.lightfare_cord",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Tilt toward the cap waiting for the next caller]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.lightfare_cord",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "a": {
+          "text": "Grandmother hung back till the others got aboard. She rang it herself. Then she told me she was staying on the dock because she only wanted to see whether she could.",
+          "choices": [
+            {
+              "text": "[Stay to hear her ring for the return journey]",
+              "to": "endA",
+              "effects": [
+                {
+                  "path": "flags.lightfare_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.lightfare_cord",
+                  "value": true
+                },
+                {
+                  "path": "flags.lightfare_call",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "b": {
+          "text": "Dot gave her first pay to a moonlet in exchange for a cup of tea. He tried to give her two biscuits because she's famous. She argued him down to one.",
+          "choices": [
+            {
+              "text": "[Shelter the cap while Iona counts the next wage]",
+              "to": "endB",
+              "effects": [
+                {
+                  "path": "flags.lightfare_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.lightfare_cord",
+                  "value": false
+                },
+                {
+                  "path": "flags.lightfare_call",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "endA": {
+          "text": "She got aboard the next one without anybody calling a steward to help. I shan't put her name in the book. She bought a ticket. That is quite enough information.",
+          "end": true
+        },
+        "endB": {
+          "text": "Boat called at the garden steps as well. A man who hasn't taken the ferry since his knees went floated aboard carrying a marrow for his sister. That's worth a wage.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "cometnight_offer",
+      "npc": "beyond-anwen",
+      "quest": "cometnight",
+      "title": "The comet through a keyhole",
+      "intent": "Find why a sky full of neighbors cannot see the comet.",
+      "priority": 90,
+      "when": [
+        {
+          "path": "flags.cometnight_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.cometnight_taken",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "repeatable": true,
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "You can see the comet through my keyhole. Open the door and it goes away. That's our fine new boundary lamp shining straight up my sleeve. Half the street's in here taking turns at the keyhole.",
+          "choices": [
+            {
+              "text": "[Lean into the blade of light on the floor]",
+              "to": "x"
+            },
+            {
+              "text": "[Settle by the chalk plan of the underside]",
+              "to": "y"
+            },
+            {
+              "text": "[Slip aside for the next stargazer]",
+              "to": "no"
+            }
+          ]
+        },
+        "x": {
+          "text": "The lamp's for people coming across. First arrival, new gravity, pair of shoes that belonged to a life you haven't quite left yet. I won't have them going down the steps in the dark.",
+          "choices": [
+            {
+              "text": "[Catch the cardboard shade against your side]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.cometnight_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Slip aside for the next stargazer]",
+              "to": "no"
+            }
+          ]
+        },
+        "y": {
+          "text": "Below the square there's an old tile room with a water mirror. Turn that mirror and a whole street could watch the sky off the ceiling. Iona's got the key, and neighbors of her own down there.",
+          "choices": [
+            {
+              "text": "[Nudge the plan free of its paint pot]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.cometnight_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Slip aside for the next stargazer]",
+              "to": "no"
+            }
+          ]
+        },
+        "no": {
+          "text": "Mind little Mr. Vale. He's been politely waiting since ten, which is quite a lot of waiting for something made of ice and going like hell.",
+          "end": true
+        },
+        "yes": {
+          "text": "Show Iona what we're trying to see. She's got to get people down twelve steps and through a door they've never opened before. No use making her job harder to make my picture pretty.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "cometnight_work",
+      "npc": "beyond-iona",
+      "quest": "cometnight",
+      "title": "Where the light lands",
+      "intent": "Settle on lit steps or a second observing site with Iona.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.cometnight_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.cometnight_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.cometnight_worked",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "First woman across today had never had feet before. She did the first stair twice because she liked it. I want a light by every tread. What the light does above her hat is somebody else's business.",
+          "choices": [
+            {
+              "text": "[Prop the cardboard hood over the sample lamp]",
+              "to": "x"
+            },
+            {
+              "text": "[Brace the old tile-room key in the painted plan]",
+              "to": "y"
+            },
+            {
+              "text": "[Catch the iron hood with Heart On]",
+              "to": "extra",
+              "when": [
+                {
+                  "path": "heart",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "x": {
+          "text": "Give each step a hood, light the white edge. People see the next footfall. The square gets its dark. The hoods will need cleaning. Anwen knows what soot does on glass better than anybody I've met.",
+          "choices": [
+            {
+              "text": "[Lower the hood until only the tread shines]",
+              "to": "a",
+              "effects": [
+                {
+                  "path": "flags.cometnight_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.cometnight_shade",
+                  "value": true
+                },
+                {
+                  "path": "flags.cometnight_observatory",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Ease back to the foot of the stairs]",
+              "to": "in"
+            }
+          ]
+        },
+        "y": {
+          "text": "Turn the water mirror downstairs. The sky club can have that room permanently if the people who live there keep the key. Last time the observatory visited they had us all out of bed to let a professor fetch his scarf.",
+          "choices": [
+            {
+              "text": "[Hold the plan still for Iona's room stamp]",
+              "to": "b",
+              "effects": [
+                {
+                  "path": "flags.cometnight_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.cometnight_shade",
+                  "value": false
+                },
+                {
+                  "path": "flags.cometnight_observatory",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Ease back to the foot of the stairs]",
+              "to": "in"
+            }
+          ]
+        },
+        "extra": {
+          "text": "Bring it down like that. Lovely. The stair's clear as a plate and I can see the comet even with my reading glasses round my neck. The painter can have the hood pattern free to a good home.",
+          "choices": [
+            {
+              "text": "[Hold the hood until Iona marks the white edge]",
+              "to": "a",
+              "effects": [
+                {
+                  "path": "flags.cometnight_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.cometnight_shade",
+                  "value": true
+                },
+                {
+                  "path": "flags.cometnight_observatory",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Ease back to the foot of the stairs]",
+              "to": "in"
+            }
+          ]
+        },
+        "a": {
+          "text": "Good. I'll light the steps and the painter can keep the hoods clean. The people under them will be aware of neither of us, which is usually a sign of a sound arrangement.",
+          "end": true
+        },
+        "b": {
+          "text": "Residents have the key, the professor knocks, and anybody in bed is entitled to stay there. I'll show our lot how to turn the mirror without getting the moon in their slippers.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "cometnight_return",
+      "npc": "beyond-anwen",
+      "quest": "cometnight",
+      "title": "After the tail",
+      "intent": "Visit Anwen after the comet passes.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.cometnight_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.cometnight_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.cometnight_worked",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "I mixed every sort of white for that tail beforehand. It came through green. Color of the water after you've done the peas. I put the brushes away and sat with everybody else.",
+          "choices": [
+            {
+              "text": "[Nudge the unopened tins of white]",
+              "to": "one"
+            },
+            {
+              "text": "[Rock in the square where the neighbors stood]",
+              "to": "two"
+            },
+            {
+              "text": "[Lean into the light along the lowest step]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.cometnight_shade",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Rest by the painted tile-room invitation]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.cometnight_shade",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "one": {
+          "text": "Some other bit of heaven will come through the color of wet sheets one day. I can afford to let those tins sit.",
+          "choices": [
+            {
+              "text": "[Lean into the light along the lowest step]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.cometnight_shade",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Rest by the painted tile-room invitation]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.cometnight_shade",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "two": {
+          "text": "Nobody clapped. We were just getting ready to when a little boy said he'd like another one and his dad said he'd see what he could do.",
+          "choices": [
+            {
+              "text": "[Lean into the light along the lowest step]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.cometnight_shade",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Rest by the painted tile-room invitation]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.cometnight_shade",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "a": {
+          "text": "Iona brought the soot brush round. We did the hoods this morning with a bucket between us. Heard somebody come over the boundary humming the same tune all the way down. Never missed a tread.",
+          "choices": [
+            {
+              "text": "[Keep the bucket steady while Anwen rinses her brush]",
+              "to": "endA",
+              "effects": [
+                {
+                  "path": "flags.cometnight_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.cometnight_shade",
+                  "value": true
+                },
+                {
+                  "path": "flags.cometnight_observatory",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "b": {
+          "text": "The folk downstairs sent me this. Asked if I'd like to attend the second meeting. I could paint the mirror for them, but they want me to sit in the back and learn the names they've given things.",
+          "choices": [
+            {
+              "text": "[Settle by the empty chair sketched on the card]",
+              "to": "endB",
+              "effects": [
+                {
+                  "path": "flags.cometnight_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.cometnight_shade",
+                  "value": false
+                },
+                {
+                  "path": "flags.cometnight_observatory",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "endA": {
+          "text": "We've made a Sunday job of it. I'll paint, she'll inspect, somebody will put the kettle on. Good way to keep getting each other right.",
+          "end": true
+        },
+        "endB": {
+          "text": "Mrs. Cottle says the green bit is the gooseberry and the tail is what's left of Sunday. I'm going. Been some time since I went to see the sky as anybody's guest.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "moonholiday_offer",
+      "npc": "beyond-dot",
+      "quest": "moonholiday",
+      "title": "An invitation past the goalpost",
+      "intent": "Hear why a moonlet cannot visit her brother without telling the pilots.",
+      "priority": 90,
+      "when": [
+        {
+          "path": "flags.moonholiday_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.moonholiday_taken",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "repeatable": true,
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "My brother's having his first properly dark night. New moon, big occasion. I want to go. Problem is, if I slip off after tea, three pilots will try turning left at an empty bit of sky.",
+          "choices": [
+            {
+              "text": "[Settle beside the chart of Dot's crater]",
+              "to": "x"
+            },
+            {
+              "text": "[Lean against the unlit party lantern]",
+              "to": "y"
+            },
+            {
+              "text": "[Leave the lantern in its box]",
+              "to": "no"
+            }
+          ]
+        },
+        "x": {
+          "text": "There's a nick in my lower rim shaped like a milk jug. It lines you up for the harbor. I posed for that chart once. I did not agree to stand there full time till the stars fall out.",
+          "choices": [
+            {
+              "text": "[Brace the chart against the observatory door]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.moonholiday_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Leave the lantern in its box]",
+              "to": "no"
+            }
+          ]
+        },
+        "y": {
+          "text": "He's painted these lanterns with black jam so nothing shows. There'll be the smell of toast and the sound of a very happy little fellow completely failing to be seen. I'd like to be where I can miss seeing him personally.",
+          "choices": [
+            {
+              "text": "[Shelter the lantern on the way to Anwen]",
+              "to": "yes",
+              "effects": [
+                {
+                  "path": "flags.moonholiday_taken",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Leave the lantern in its box]",
+              "to": "no"
+            }
+          ]
+        },
+        "no": {
+          "text": "I'll keep it wrapped. That jam was made by a man who is very serious about his blackcurrants.",
+          "end": true
+        },
+        "yes": {
+          "text": "Anwen teaches the pilots. Ask her what they'd do if the milk jug wanted to go to a party. I want them coming home safe. I also want to be allowed a brother.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "moonholiday_work",
+      "npc": "beyond-anwen",
+      "quest": "moonholiday",
+      "title": "Navigate an empty patch",
+      "intent": "Help Anwen teach the harbor a different way to find home.",
+      "priority": 110,
+      "when": [
+        {
+          "path": "flags.moonholiday_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.moonholiday_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.moonholiday_worked",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "I drew that chart. No wonder Dot's cross. Imagine having a very accurate picture of your backside pinned up in every wheelhouse and being expected to arrange your social life to match.",
+          "choices": [
+            {
+              "text": "[Tilt the chart to the two blue pinholes]",
+              "to": "x"
+            },
+            {
+              "text": "[Nudge the sliding moon disc along its track]",
+              "to": "y"
+            },
+            {
+              "text": "[Angle the training disc toward Nose Fur Alpha 2]",
+              "to": "extra",
+              "when": [
+                {
+                  "path": "companion",
+                  "op": "eq",
+                  "value": "nose"
+                }
+              ]
+            }
+          ]
+        },
+        "x": {
+          "text": "Two blue stars right beside the harbor. Faint, both fixed. Get those lined up on the harbor post and Dot can go where she likes, whenever she likes. I'll have to take every pilot out after dark to teach them.",
+          "choices": [
+            {
+              "text": "[Steady the chart while Anwen inks the pair]",
+              "to": "a",
+              "effects": [
+                {
+                  "path": "flags.moonholiday_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.moonholiday_stars",
+                  "value": true
+                },
+                {
+                  "path": "flags.moonholiday_teacher",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Rock back from the pilot charts]",
+              "to": "in"
+            }
+          ]
+        },
+        "y": {
+          "text": "Teach them how to read any moving moon. That is cleverer navigation. Dot actually knows it from the moon's side. She could teach a paid class and tell us as much or as little about her movements as she wants.",
+          "choices": [
+            {
+              "text": "[Turn the disc to the blank square for private dates]",
+              "to": "b",
+              "effects": [
+                {
+                  "path": "flags.moonholiday_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.moonholiday_stars",
+                  "value": false
+                },
+                {
+                  "path": "flags.moonholiday_teacher",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Rock back from the pilot charts]",
+              "to": "in"
+            }
+          ]
+        },
+        "extra": {
+          "text": "Your bat's found both blue stars through the paint. That's settled one question. Anything that can see a reasonable distance can make the fixed bearing if I show it where to start.",
+          "choices": [
+            {
+              "text": "[Hold the two holes to the light for Anwen]",
+              "to": "a",
+              "effects": [
+                {
+                  "path": "flags.moonholiday_worked",
+                  "value": true
+                },
+                {
+                  "path": "flags.moonholiday_stars",
+                  "value": true
+                },
+                {
+                  "path": "flags.moonholiday_teacher",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "text": "[Rock back from the pilot charts]",
+              "to": "in"
+            }
+          ]
+        },
+        "a": {
+          "text": "There's my winter evenings spoken for. Reckon the person who put a lady's backside on the map can spend a few cold nights getting it off again.",
+          "end": true
+        },
+        "b": {
+          "text": "Good. Put a proper teacher's fee in the harbor book and leave her brother's address out. She gets to be somebody who knows something, even when she's someplace else.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "moonholiday_return",
+      "npc": "beyond-dot",
+      "quest": "moonholiday",
+      "title": "A moon comes home",
+      "intent": "Hear what Dot brought back from her night away.",
+      "priority": 115,
+      "when": [
+        {
+          "path": "flags.moonholiday_done",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "flags.moonholiday_taken",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "flags.moonholiday_worked",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "I went! His big entrance was somebody putting the lamps out. We all shouted his name and the little fool said nobody here by that name. Twice. I laughed so hard I went into the butter.",
+          "choices": [
+            {
+              "text": "[Settle beside the burnt lantern wick]",
+              "to": "one"
+            },
+            {
+              "text": "[Nudge the butter dish toward the light]",
+              "to": "two"
+            },
+            {
+              "text": "[Settle beside the chart with the blue pair]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.moonholiday_stars",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Lean against the teacher's moon disc]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.moonholiday_stars",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "one": {
+          "text": "He'd lit it once by accident. Said he noticed his mistake because we could all suddenly see how proud he was of his new trousers.",
+          "choices": [
+            {
+              "text": "[Settle beside the chart with the blue pair]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.moonholiday_stars",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Lean against the teacher's moon disc]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.moonholiday_stars",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "two": {
+          "text": "There is a perfect little moon print in there. My mother wrapped it up so she can show relatives. I shall have to learn to live with fame on a much smaller scale.",
+          "choices": [
+            {
+              "text": "[Settle beside the chart with the blue pair]",
+              "to": "a",
+              "when": [
+                {
+                  "path": "flags.moonholiday_stars",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Lean against the teacher's moon disc]",
+              "to": "b",
+              "when": [
+                {
+                  "path": "flags.moonholiday_stars",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "a": {
+          "text": "Pilots came home by the blue stars. Last one brought us the empty butter dish. Said he didn't want to know where I'd been unless I felt like telling him. I did, as it happens.",
+          "choices": [
+            {
+              "text": "[Let Dot rest beside the newly marked chart]",
+              "to": "endA",
+              "effects": [
+                {
+                  "path": "flags.moonholiday_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.moonholiday_stars",
+                  "value": true
+                },
+                {
+                  "path": "flags.moonholiday_teacher",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        "b": {
+          "text": "First harbor class tomorrow. I've put a bit of butter on the model moon. If it slips during the demonstration they can all get used to that sort of thing happening.",
+          "choices": [
+            {
+              "text": "[Brace the model while Dot fits the fee card]",
+              "to": "endB",
+              "effects": [
+                {
+                  "path": "flags.moonholiday_done",
+                  "value": true
+                },
+                {
+                  "path": "flags.moonholiday_stars",
+                  "value": false
+                },
+                {
+                  "path": "flags.moonholiday_teacher",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "endA": {
+          "text": "I spent half the night thinking of other places I could go. Spent the other half exactly where I was, in the dark, with my brother. I want to remember both halves.",
+          "end": true
+        },
+        "endB": {
+          "text": "My brother drew a picture of my first class. Big desk, little moon, black jam all over the pupils. I'll put it up where those pilots can see who taught the teacher.",
+          "end": true
+        }
+      }
+    }
+  ],
+  "quests": [
+    {
+      "id": "magnetcoat",
+      "region": "industrial",
+      "title": "The coats on the ceiling",
+      "summary": "The magnetic sorting arch collects coat fasteners. Francis needs a way to get the night shift home with their pockets attached.",
+      "npcs": [
+        "industrial-francis",
+        "industrial-mavis"
+      ],
+      "flags": [
+        {
+          "id": "magnetcoat_taken",
+          "label": "Offer accepted",
+          "description": "Take the coat problem from Francis to Mavis.",
+          "kind": "quest",
+          "owner": "industrial-francis"
+        },
+        {
+          "id": "magnetcoat_worked",
+          "label": "Arrangement made",
+          "description": "Agree on fittings or a sheltered route with Mavis.",
+          "kind": "quest",
+          "owner": "industrial-mavis"
+        },
+        {
+          "id": "magnetcoat_done",
+          "label": "Return acknowledged",
+          "description": "Return to Francis for the first dry shift change.",
+          "kind": "quest",
+          "owner": "industrial-francis"
+        },
+        {
+          "id": "magnetcoat_fittings",
+          "label": "Private paid fittings",
+          "description": "Mavis trusts Francis to give workers paid, private fittings.",
+          "kind": "relationship",
+          "owner": "industrial-mavis"
+        },
+        {
+          "id": "magnetcoat_walk",
+          "label": "A place on the coat walk",
+          "description": "Francis invites workers to join the sheltered walk in their own coats.",
+          "kind": "relationship",
+          "owner": "industrial-francis"
+        }
+      ],
+      "stages": [
+        {
+          "id": "magnetcoat_offer",
+          "title": "Hats underneath",
+          "description": "Take the coat problem from Francis to Mavis.",
+          "when": [
+            {
+              "path": "flags.magnetcoat_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.magnetcoat_taken",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "magnetcoat_offer"
+          ]
+        },
+        {
+          "id": "magnetcoat_work",
+          "title": "Try the coat rack",
+          "description": "Agree on fittings or a sheltered route with Mavis.",
+          "when": [
+            {
+              "path": "flags.magnetcoat_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.magnetcoat_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.magnetcoat_worked",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "magnetcoat_work"
+          ]
+        },
+        {
+          "id": "magnetcoat_return",
+          "title": "The walk home",
+          "description": "Return to Francis for the first dry shift change.",
+          "when": [
+            {
+              "path": "flags.magnetcoat_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.magnetcoat_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.magnetcoat_worked",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "scenes": [
+            "magnetcoat_return"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "magnetcoat_first",
+          "title": "Own clothes, new closures",
+          "text": "Workers keep their coats and get private fitting time on the clock.",
+          "when": [
+            {
+              "path": "flags.magnetcoat_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.magnetcoat_fittings",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "magnetcoat_second",
+          "title": "The old covered walk",
+          "text": "Francis leads the first walk home. Mavis keeps the original coats intact.",
+          "when": [
+            {
+              "path": "flags.magnetcoat_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.magnetcoat_fittings",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "washsilk",
+      "region": "industrial",
+      "title": "Twelve yards of unpaid satin",
+      "summary": "Verne has advertised a costume parade before arranging the sewing. Mavis wants a say in how she spends her evenings.",
+      "npcs": [
+        "industrial-mavis",
+        "industrial-verne"
+      ],
+      "flags": [
+        {
+          "id": "washsilk_taken",
+          "label": "Offer accepted",
+          "description": "Hear why Mavis wants her name taken off a poster.",
+          "kind": "quest",
+          "owner": "industrial-mavis"
+        },
+        {
+          "id": "washsilk_worked",
+          "label": "Arrangement made",
+          "description": "Help Verne put on a show he can actually pay for.",
+          "kind": "quest",
+          "owner": "industrial-verne"
+        },
+        {
+          "id": "washsilk_done",
+          "label": "Return acknowledged",
+          "description": "Bring the new arrangement back to Mavis.",
+          "kind": "quest",
+          "owner": "industrial-mavis"
+        },
+        {
+          "id": "washsilk_teacher",
+          "label": "Paid to teach",
+          "description": "Mavis accepts a paid teaching evening. Verne’s troupe makes its own costumes.",
+          "kind": "relationship",
+          "owner": "industrial-mavis"
+        },
+        {
+          "id": "washsilk_aprons",
+          "label": "Aprons by invitation",
+          "description": "Verne withdraws the commission and invites Mavis as a guest.",
+          "kind": "relationship",
+          "owner": "industrial-verne"
+        }
+      ],
+      "stages": [
+        {
+          "id": "washsilk_offer",
+          "title": "A poster on the door",
+          "description": "Hear why Mavis wants her name taken off a poster.",
+          "when": [
+            {
+              "path": "flags.washsilk_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.washsilk_taken",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "washsilk_offer"
+          ]
+        },
+        {
+          "id": "washsilk_work",
+          "title": "Costume rehearsal",
+          "description": "Help Verne put on a show he can actually pay for.",
+          "when": [
+            {
+              "path": "flags.washsilk_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.washsilk_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.washsilk_worked",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "washsilk_work"
+          ]
+        },
+        {
+          "id": "washsilk_return",
+          "title": "What the poster says",
+          "description": "Bring the new arrangement back to Mavis.",
+          "when": [
+            {
+              "path": "flags.washsilk_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.washsilk_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.washsilk_worked",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "scenes": [
+            "washsilk_return"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "washsilk_first",
+          "title": "A class on shift hems",
+          "text": "The troupe pays Mavis to teach one evening and takes responsibility for its own hems.",
+          "when": [
+            {
+              "path": "flags.washsilk_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.washsilk_teacher",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "washsilk_second",
+          "title": "A front-row guest",
+          "text": "The troupe performs in its own aprons. Mavis comes to watch with her evening free.",
+          "when": [
+            {
+              "path": "flags.washsilk_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.washsilk_teacher",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heelprint",
+      "region": "industrial",
+      "title": "The sole of a drain cover",
+      "summary": "A pattern cut by Verne’s father has gone into municipal ironwork without a name or a family copy.",
+      "npcs": [
+        "industrial-verne",
+        "industrial-francis"
+      ],
+      "flags": [
+        {
+          "id": "heelprint_taken",
+          "label": "Offer accepted",
+          "description": "Examine the impression that Verne recognizes.",
+          "kind": "quest",
+          "owner": "industrial-verne"
+        },
+        {
+          "id": "heelprint_worked",
+          "label": "Arrangement made",
+          "description": "Agree with Francis what to do with a worn pattern.",
+          "kind": "quest",
+          "owner": "industrial-francis"
+        },
+        {
+          "id": "heelprint_done",
+          "label": "Return acknowledged",
+          "description": "Bring Verne the terms for his father’s work.",
+          "kind": "quest",
+          "owner": "industrial-verne"
+        },
+        {
+          "id": "heelprint_family",
+          "label": "Pattern returned to the family",
+          "description": "Verne trusts Francis to return the heel pattern after its last pour.",
+          "kind": "relationship",
+          "owner": "industrial-verne"
+        },
+        {
+          "id": "heelprint_name",
+          "label": "Maker acknowledged on the street",
+          "description": "Francis credits the maker on the public casting and invites the family to the pour.",
+          "kind": "relationship",
+          "owner": "industrial-francis"
+        }
+      ],
+      "stages": [
+        {
+          "id": "heelprint_offer",
+          "title": "The familiar lozenge",
+          "description": "Examine the impression that Verne recognizes.",
+          "when": [
+            {
+              "path": "flags.heelprint_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.heelprint_taken",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "heelprint_offer"
+          ]
+        },
+        {
+          "id": "heelprint_work",
+          "title": "Last pour",
+          "description": "Agree with Francis what to do with a worn pattern.",
+          "when": [
+            {
+              "path": "flags.heelprint_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.heelprint_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.heelprint_worked",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "heelprint_work"
+          ]
+        },
+        {
+          "id": "heelprint_return",
+          "title": "Press the heel",
+          "description": "Bring Verne the terms for his father’s work.",
+          "when": [
+            {
+              "path": "flags.heelprint_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.heelprint_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.heelprint_worked",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "scenes": [
+            "heelprint_return"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "heelprint_first",
+          "title": "Back in the drawer",
+          "text": "The original pattern goes home. The family decides who sees it.",
+          "when": [
+            {
+              "path": "flags.heelprint_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.heelprint_family",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "heelprint_second",
+          "title": "Under everybody’s feet",
+          "text": "New covers carry the maker’s name. The family shares the first pour with Francis.",
+          "when": [
+            {
+              "path": "flags.heelprint_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.heelprint_family",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "silvercup",
+      "region": "bone-appetit",
+      "title": "Two handles and a bite mark",
+      "summary": "The jelly league’s prize belongs to the divers. Their youngest swimmers are expecting it back.",
+      "npcs": [
+        "appetit-mina",
+        "appetit-sal"
+      ],
+      "flags": [
+        {
+          "id": "silvercup_taken",
+          "label": "Offer accepted",
+          "description": "Hear how a borrowed cup became a permanent prize.",
+          "kind": "quest",
+          "owner": "appetit-mina"
+        },
+        {
+          "id": "silvercup_worked",
+          "label": "Arrangement made",
+          "description": "Work out the divers’ terms with Sal.",
+          "kind": "quest",
+          "owner": "appetit-sal"
+        },
+        {
+          "id": "silvercup_done",
+          "label": "Return acknowledged",
+          "description": "Help Mina honor the new terms in public.",
+          "kind": "quest",
+          "owner": "appetit-mina"
+        },
+        {
+          "id": "silvercup_home",
+          "label": "Swimmers keep their cup",
+          "description": "Sal trusts Mina to return borrowed prizes and asks her to present the cup.",
+          "kind": "relationship",
+          "owner": "appetit-sal"
+        },
+        {
+          "id": "silvercup_loan",
+          "label": "Shared trophy on a schedule",
+          "description": "Mina and Sal lend the cup on written dates with equal billing for both groups.",
+          "kind": "relationship",
+          "owner": "appetit-mina"
+        }
+      ],
+      "stages": [
+        {
+          "id": "silvercup_offer",
+          "title": "The tooth in the silver",
+          "description": "Hear how a borrowed cup became a permanent prize.",
+          "when": [
+            {
+              "path": "flags.silvercup_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.silvercup_taken",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "silvercup_offer"
+          ]
+        },
+        {
+          "id": "silvercup_work",
+          "title": "A trophy in warm water",
+          "description": "Work out the divers’ terms with Sal.",
+          "when": [
+            {
+              "path": "flags.silvercup_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.silvercup_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.silvercup_worked",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "silvercup_work"
+          ]
+        },
+        {
+          "id": "silvercup_return",
+          "title": "At the prize table",
+          "description": "Help Mina honor the new terms in public.",
+          "when": [
+            {
+              "path": "flags.silvercup_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.silvercup_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.silvercup_worked",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "scenes": [
+            "silvercup_return"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "silvercup_first",
+          "title": "The first splash cup",
+          "text": "Young swimmers take their cup home. Mina judges jelly with her own spoons.",
+          "when": [
+            {
+              "path": "flags.silvercup_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.silvercup_home",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "silvercup_second",
+          "title": "Two seasons in silver",
+          "text": "The divers and the league share the trophy on specific dates. Both names appear on the base.",
+          "when": [
+            {
+              "path": "flags.silvercup_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.silvercup_home",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bakersmorning",
+      "region": "bone-appetit",
+      "title": "The morning a baker gets to miss",
+      "summary": "Orris wants to see his daughter play the pepper mill in a school concert during his bread round.",
+      "npcs": [
+        "appetit-orris",
+        "appetit-mina"
+      ],
+      "flags": [
+        {
+          "id": "bakersmorning_taken",
+          "label": "Offer accepted",
+          "description": "Find out why Orris keeps an unused concert ticket by his oven.",
+          "kind": "quest",
+          "owner": "appetit-orris"
+        },
+        {
+          "id": "bakersmorning_worked",
+          "label": "Arrangement made",
+          "description": "Arrange kitchen cover or an honest closing time with Mina.",
+          "kind": "quest",
+          "owner": "appetit-mina"
+        },
+        {
+          "id": "bakersmorning_done",
+          "label": "Return acknowledged",
+          "description": "Hear what an ordinary morning off meant to Orris.",
+          "kind": "quest",
+          "owner": "appetit-orris"
+        },
+        {
+          "id": "bakersmorning_cover",
+          "label": "Mina trusted at the oven",
+          "description": "Orris gives Mina the oven key for cover shifts and promises to return the favor.",
+          "kind": "relationship",
+          "owner": "appetit-orris"
+        },
+        {
+          "id": "bakersmorning_shutter",
+          "label": "The bakery can close",
+          "description": "Mina backs Orris’s closed mornings and distributes her league’s breakfast rolls.",
+          "kind": "relationship",
+          "owner": "appetit-mina"
+        }
+      ],
+      "stages": [
+        {
+          "id": "bakersmorning_offer",
+          "title": "The tin of tickets",
+          "description": "Find out why Orris keeps an unused concert ticket by his oven.",
+          "when": [
+            {
+              "path": "flags.bakersmorning_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.bakersmorning_taken",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "bakersmorning_offer"
+          ]
+        },
+        {
+          "id": "bakersmorning_work",
+          "title": "Bread at bell time",
+          "description": "Arrange kitchen cover or an honest closing time with Mina.",
+          "when": [
+            {
+              "path": "flags.bakersmorning_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.bakersmorning_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.bakersmorning_worked",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "bakersmorning_work"
+          ]
+        },
+        {
+          "id": "bakersmorning_return",
+          "title": "The first number",
+          "description": "Hear what an ordinary morning off meant to Orris.",
+          "when": [
+            {
+              "path": "flags.bakersmorning_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.bakersmorning_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.bakersmorning_worked",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "scenes": [
+            "bakersmorning_return"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "bakersmorning_first",
+          "title": "A second oven key",
+          "text": "Orris teaches Mina the oven. They can trade mornings without giving up fresh bread.",
+          "when": [
+            {
+              "path": "flags.bakersmorning_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.bakersmorning_cover",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "bakersmorning_second",
+          "title": "The shutter comes down",
+          "text": "Orris puts concert mornings on the closed sign. Mina makes sure the street gets breakfast.",
+          "when": [
+            {
+              "path": "flags.bakersmorning_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.bakersmorning_cover",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fenssupper",
+      "region": "bone-appetit",
+      "title": "The last dumpling for Fen",
+      "summary": "Sal and Orris are cooking for a diver’s remembrance. Her old crew and a shy apprentice remember different people.",
+      "npcs": [
+        "appetit-sal",
+        "appetit-orris"
+      ],
+      "flags": [
+        {
+          "id": "fenssupper_taken",
+          "label": "Offer accepted",
+          "description": "Hear which guest Sal is afraid the crew will miss.",
+          "kind": "quest",
+          "owner": "appetit-sal"
+        },
+        {
+          "id": "fenssupper_worked",
+          "label": "Arrangement made",
+          "description": "Choose a way for the apprentice to share Fen’s supper with Orris.",
+          "kind": "quest",
+          "owner": "appetit-orris"
+        },
+        {
+          "id": "fenssupper_done",
+          "label": "Return acknowledged",
+          "description": "Find out what the guests could share.",
+          "kind": "quest",
+          "owner": "appetit-sal"
+        },
+        {
+          "id": "fenssupper_table",
+          "label": "An apprentice joins the crew table",
+          "description": "Sal promises the apprentice a regular place at the crew table.",
+          "kind": "relationship",
+          "owner": "appetit-sal"
+        },
+        {
+          "id": "fenssupper_morning",
+          "label": "A private breakfast kept",
+          "description": "Orris keeps a quiet early breakfast for Fen’s apprentice and Sal.",
+          "kind": "relationship",
+          "owner": "appetit-orris"
+        }
+      ],
+      "stages": [
+        {
+          "id": "fenssupper_offer",
+          "title": "A spoon for Fen",
+          "description": "Hear which guest Sal is afraid the crew will miss.",
+          "when": [
+            {
+              "path": "flags.fenssupper_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.fenssupper_taken",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "fenssupper_offer"
+          ]
+        },
+        {
+          "id": "fenssupper_work",
+          "title": "Fold a place into the dough",
+          "description": "Choose a way for the apprentice to share Fen’s supper with Orris.",
+          "when": [
+            {
+              "path": "flags.fenssupper_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.fenssupper_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.fenssupper_worked",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "fenssupper_work"
+          ]
+        },
+        {
+          "id": "fenssupper_return",
+          "title": "After the bowls",
+          "description": "Find out what the guests could share.",
+          "when": [
+            {
+              "path": "flags.fenssupper_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.fenssupper_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.fenssupper_worked",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "scenes": [
+            "fenssupper_return"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "fenssupper_first",
+          "title": "The funny last dumpling",
+          "text": "The apprentice brings Fen’s joke to the crew and gains a regular place at supper.",
+          "when": [
+            {
+              "path": "flags.fenssupper_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.fenssupper_table",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "fenssupper_second",
+          "title": "Before the pans ring",
+          "text": "The apprentice shares a silent breakfast with Sal and keeps her private memories.",
+          "when": [
+            {
+              "path": "flags.fenssupper_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.fenssupper_table",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lightfare",
+      "region": "great-beyond",
+      "title": "Fare for a thimbleful",
+      "summary": "Small moonlets can pay their fare and still weigh too little to ring the inter-island ferry bell.",
+      "npcs": [
+        "beyond-iona",
+        "beyond-dot"
+      ],
+      "flags": [
+        {
+          "id": "lightfare_taken",
+          "label": "Offer accepted",
+          "description": "Hear why paying passengers keep missing the ferry.",
+          "kind": "quest",
+          "owner": "beyond-iona"
+        },
+        {
+          "id": "lightfare_worked",
+          "label": "Arrangement made",
+          "description": "Help Dot choose a way for light passengers to announce themselves.",
+          "kind": "quest",
+          "owner": "beyond-dot"
+        },
+        {
+          "id": "lightfare_done",
+          "label": "Return acknowledged",
+          "description": "Return to Iona after the first moonlet boarding.",
+          "kind": "quest",
+          "owner": "beyond-iona"
+        },
+        {
+          "id": "lightfare_cord",
+          "label": "Moonlets board independently",
+          "description": "Iona gives little passengers a private boarding cord they can work themselves.",
+          "kind": "relationship",
+          "owner": "beyond-iona"
+        },
+        {
+          "id": "lightfare_call",
+          "label": "Moonlets call the boat",
+          "description": "Dot’s team takes paid turns calling the ferry at the edge of the islands.",
+          "kind": "relationship",
+          "owner": "beyond-dot"
+        }
+      ],
+      "stages": [
+        {
+          "id": "lightfare_offer",
+          "title": "An empty boat on paper",
+          "description": "Hear why paying passengers keep missing the ferry.",
+          "when": [
+            {
+              "path": "flags.lightfare_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.lightfare_taken",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "lightfare_offer"
+          ]
+        },
+        {
+          "id": "lightfare_work",
+          "title": "Set the ferry bell",
+          "description": "Help Dot choose a way for light passengers to announce themselves.",
+          "when": [
+            {
+              "path": "flags.lightfare_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.lightfare_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.lightfare_worked",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "lightfare_work"
+          ]
+        },
+        {
+          "id": "lightfare_return",
+          "title": "Last boat to Bell Court",
+          "description": "Return to Iona after the first moonlet boarding.",
+          "when": [
+            {
+              "path": "flags.lightfare_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.lightfare_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.lightfare_worked",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "scenes": [
+            "lightfare_return"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "lightfare_first",
+          "title": "A bell at any weight",
+          "text": "A fine cord at the dock lets moonlets ring the boarding bell without an audience.",
+          "when": [
+            {
+              "path": "flags.lightfare_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.lightfare_cord",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "lightfare_second",
+          "title": "The traveling caller",
+          "text": "A paid caller goes down to the shifting steps and brings the ferry to the passengers.",
+          "when": [
+            {
+              "path": "flags.lightfare_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.lightfare_cord",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cometnight",
+      "region": "great-beyond",
+      "title": "Two sorts of night",
+      "summary": "Anwen needs a dark square for a rare comet. Iona needs a lit threshold for people arriving at the boundary.",
+      "npcs": [
+        "beyond-anwen",
+        "beyond-iona"
+      ],
+      "flags": [
+        {
+          "id": "cometnight_taken",
+          "label": "Offer accepted",
+          "description": "Find why a sky full of neighbors cannot see the comet.",
+          "kind": "quest",
+          "owner": "beyond-anwen"
+        },
+        {
+          "id": "cometnight_worked",
+          "label": "Arrangement made",
+          "description": "Settle on lit steps or a second observing site with Iona.",
+          "kind": "quest",
+          "owner": "beyond-iona"
+        },
+        {
+          "id": "cometnight_done",
+          "label": "Return acknowledged",
+          "description": "Visit Anwen after the comet passes.",
+          "kind": "quest",
+          "owner": "beyond-anwen"
+        },
+        {
+          "id": "cometnight_shade",
+          "label": "Shared care of the shaded lamp",
+          "description": "Anwen tends the lamp shades with Iona so the threshold and the observing square can share the night.",
+          "kind": "relationship",
+          "owner": "beyond-anwen"
+        },
+        {
+          "id": "cometnight_observatory",
+          "label": "The underside has a sky club",
+          "description": "Iona gives Bell Court residents the observing room. They invite the observatory as their guests.",
+          "kind": "relationship",
+          "owner": "beyond-iona"
+        }
+      ],
+      "stages": [
+        {
+          "id": "cometnight_offer",
+          "title": "The comet through a keyhole",
+          "description": "Find why a sky full of neighbors cannot see the comet.",
+          "when": [
+            {
+              "path": "flags.cometnight_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.cometnight_taken",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "cometnight_offer"
+          ]
+        },
+        {
+          "id": "cometnight_work",
+          "title": "Where the light lands",
+          "description": "Settle on lit steps or a second observing site with Iona.",
+          "when": [
+            {
+              "path": "flags.cometnight_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.cometnight_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.cometnight_worked",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "cometnight_work"
+          ]
+        },
+        {
+          "id": "cometnight_return",
+          "title": "After the tail",
+          "description": "Visit Anwen after the comet passes.",
+          "when": [
+            {
+              "path": "flags.cometnight_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.cometnight_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.cometnight_worked",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "scenes": [
+            "cometnight_return"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "cometnight_first",
+          "title": "One square, two sorts of light",
+          "text": "Low shaded lamps keep the arrival steps bright while the square gets its view of the comet.",
+          "when": [
+            {
+              "path": "flags.cometnight_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.cometnight_shade",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "cometnight_second",
+          "title": "The observatory downstairs",
+          "text": "The boundary lamps stay bright. Bell Court residents run a second viewing room of their own.",
+          "when": [
+            {
+              "path": "flags.cometnight_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.cometnight_shade",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moonholiday",
+      "region": "great-beyond",
+      "title": "A night off the map",
+      "summary": "Pilots navigate by Dot’s crater. She wants to leave her usual patch of sky for her brother’s new-moon night.",
+      "npcs": [
+        "beyond-dot",
+        "beyond-anwen"
+      ],
+      "flags": [
+        {
+          "id": "moonholiday_taken",
+          "label": "Offer accepted",
+          "description": "Hear why a moonlet cannot visit her brother without telling the pilots.",
+          "kind": "quest",
+          "owner": "beyond-dot"
+        },
+        {
+          "id": "moonholiday_worked",
+          "label": "Arrangement made",
+          "description": "Help Anwen teach the harbor a different way to find home.",
+          "kind": "quest",
+          "owner": "beyond-anwen"
+        },
+        {
+          "id": "moonholiday_done",
+          "label": "Return acknowledged",
+          "description": "Hear what Dot brought back from her night away.",
+          "kind": "quest",
+          "owner": "beyond-dot"
+        },
+        {
+          "id": "moonholiday_stars",
+          "label": "Anwen teaches the fixed pair",
+          "description": "Anwen promises Dot to teach pilots a bearing independent of the moonlet’s whereabouts.",
+          "kind": "relationship",
+          "owner": "beyond-anwen"
+        },
+        {
+          "id": "moonholiday_teacher",
+          "label": "Moonlet credited as a pilot teacher",
+          "description": "Dot accepts a paid harbor class on reading a moving moon, with her private dates kept private.",
+          "kind": "relationship",
+          "owner": "beyond-dot"
+        }
+      ],
+      "stages": [
+        {
+          "id": "moonholiday_offer",
+          "title": "An invitation past the goalpost",
+          "description": "Hear why a moonlet cannot visit her brother without telling the pilots.",
+          "when": [
+            {
+              "path": "flags.moonholiday_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.moonholiday_taken",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "moonholiday_offer"
+          ]
+        },
+        {
+          "id": "moonholiday_work",
+          "title": "Navigate an empty patch",
+          "description": "Help Anwen teach the harbor a different way to find home.",
+          "when": [
+            {
+              "path": "flags.moonholiday_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.moonholiday_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.moonholiday_worked",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "scenes": [
+            "moonholiday_work"
+          ]
+        },
+        {
+          "id": "moonholiday_return",
+          "title": "A moon comes home",
+          "description": "Hear what Dot brought back from her night away.",
+          "when": [
+            {
+              "path": "flags.moonholiday_done",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.moonholiday_taken",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.moonholiday_worked",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "scenes": [
+            "moonholiday_return"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "moonholiday_first",
+          "title": "The blue pair at the rim",
+          "text": "Pilots learn a fixed pair of stars. Dot travels without having to announce her movements.",
+          "when": [
+            {
+              "path": "flags.moonholiday_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.moonholiday_stars",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "moonholiday_second",
+          "title": "Pilot school by moonlight",
+          "text": "Dot runs a paid class in reading a moving moon. Her brother’s address stays off the charts.",
+          "when": [
+            {
+              "path": "flags.moonholiday_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.moonholiday_stars",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "npcExtensions": [
+    {
+      "id": "industrial-francis",
+      "barks": [
+        {
+          "id": "magnetcoat_0_0",
+          "text": "Mavis's curtain stays closed. If the foreman wants to talk to someone in there he can wait and admire my hinges.",
+          "when": [
+            {
+              "path": "flags.magnetcoat_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.magnetcoat_fittings",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.magnetcoat_walk",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "magnetcoat_0_1",
+          "text": "Good coat for the walk today. By the third drain you'll be so warm you'll want it open.",
+          "when": [
+            {
+              "path": "flags.magnetcoat_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.magnetcoat_fittings",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.magnetcoat_walk",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "heelprint_1_0",
+          "text": "If something comes in with the scrap and I admire the work, I ask whose hands it came out of.",
+          "when": [
+            {
+              "path": "flags.heelprint_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.heelprint_family",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.heelprint_name",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "heelprint_1_1",
+          "text": "The old fellow's good company at a pour. Knows exactly which bit I hope he won't notice.",
+          "when": [
+            {
+              "path": "flags.heelprint_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.heelprint_family",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.heelprint_name",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "industrial-mavis",
+      "barks": [
+        {
+          "id": "magnetcoat_1_0",
+          "text": "Francis gave us paid fitting time. My sister used hers to ask me which hat went with her spoons.",
+          "when": [
+            {
+              "path": "flags.magnetcoat_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.magnetcoat_fittings",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.magnetcoat_walk",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "magnetcoat_1_1",
+          "text": "Nobody's asked me to cut through old wedding silver this week. The covered walk suits more than one kind of coat.",
+          "when": [
+            {
+              "path": "flags.magnetcoat_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.magnetcoat_fittings",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.magnetcoat_walk",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "washsilk_0_0",
+          "text": "Class starts at six and ends at seven. Dennis the sample stitch has his own little hook.",
+          "when": [
+            {
+              "path": "flags.washsilk_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.washsilk_teacher",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.washsilk_aprons",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "washsilk_0_1",
+          "text": "When Verne says come and see the show, I believe he means come and see the show.",
+          "when": [
+            {
+              "path": "flags.washsilk_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.washsilk_teacher",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.washsilk_aprons",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "industrial-verne",
+      "barks": [
+        {
+          "id": "washsilk_1_0",
+          "text": "I kept Dennis. That ugly first stitch cost me a proper evening's fee and was worth it.",
+          "when": [
+            {
+              "path": "flags.washsilk_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.washsilk_teacher",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.washsilk_aprons",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "washsilk_1_1",
+          "text": "That apron flares out like a tulip in the turns. Mavis gets to watch it from the good seats.",
+          "when": [
+            {
+              "path": "flags.washsilk_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.washsilk_teacher",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.washsilk_aprons",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "heelprint_0_0",
+          "text": "Dad and Francis take tea with the pattern box under Dad's chair. You can't put a price on the good springs.",
+          "when": [
+            {
+              "path": "flags.heelprint_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.heelprint_family",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.heelprint_name",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "heelprint_0_1",
+          "text": "My dad can find his name on the iron without bending down. Claims he can spell with his heels.",
+          "when": [
+            {
+              "path": "flags.heelprint_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.heelprint_family",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.heelprint_name",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "appetit-mina",
+      "barks": [
+        {
+          "id": "silvercup_0_0",
+          "text": "I've been invited to give the swimming prizes. I practice the names with a mouthful of marbles. Pool echo.",
+          "when": [
+            {
+              "path": "flags.silvercup_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.silvercup_home",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.silvercup_loan",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "silvercup_0_1",
+          "text": "When the cup goes swimming for the season I sign the plate and carry the towels. Sal does the talking.",
+          "when": [
+            {
+              "path": "flags.silvercup_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.silvercup_home",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.silvercup_loan",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "bakersmorning_1_0",
+          "text": "Orris takes my judging watch when I'm at a wedding. I've left instructions concerning the battleships.",
+          "when": [
+            {
+              "path": "flags.bakersmorning_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.bakersmorning_cover",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.bakersmorning_shutter",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "bakersmorning_1_1",
+          "text": "Hot cloud rolls for the days the bakery shuts. We can eat breakfast and let a father go out, it turns out.",
+          "when": [
+            {
+              "path": "flags.bakersmorning_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.bakersmorning_cover",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.bakersmorning_shutter",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "appetit-sal",
+      "barks": [
+        {
+          "id": "silvercup_1_0",
+          "text": "When Mina comes to the baths I keep her a dry step. You should see her hand a cup to a shy kid.",
+          "when": [
+            {
+              "path": "flags.silvercup_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.silvercup_home",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.silvercup_loan",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "silvercup_1_1",
+          "text": "Jelly season gets the cup at noon. We're going as a club. My lot have never seen a battleship you can eat.",
+          "when": [
+            {
+              "path": "flags.silvercup_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.silvercup_home",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.silvercup_loan",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "fenssupper_0_0",
+          "text": "There's another apron on the crew peg. I reckon the kid will give us hell at cards when she gets comfortable.",
+          "when": [
+            {
+              "path": "flags.fenssupper_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.fenssupper_table",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.fenssupper_morning",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "fenssupper_0_1",
+          "text": "Quiet kitchen, two bowls. I can make space for that even with a roomful calling for seconds.",
+          "when": [
+            {
+              "path": "flags.fenssupper_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.fenssupper_table",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.fenssupper_morning",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "appetit-orris",
+      "barks": [
+        {
+          "id": "bakersmorning_0_0",
+          "text": "Mina knows the tune of my oven. I'm practicing hearing the wobble of a decent jelly without laughing.",
+          "when": [
+            {
+              "path": "flags.bakersmorning_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.bakersmorning_cover",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.bakersmorning_shutter",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "bakersmorning_0_1",
+          "text": "If you catch me painting CLOSED on that sign, there's probably a school concert. You can come too.",
+          "when": [
+            {
+              "path": "flags.bakersmorning_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.bakersmorning_cover",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.bakersmorning_shutter",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "fenssupper_1_0",
+          "text": "The apprentice can put four corners on a dumpling. I had to show her once. The crew's still trying to count.",
+          "when": [
+            {
+              "path": "flags.fenssupper_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.fenssupper_table",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.fenssupper_morning",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "fenssupper_1_1",
+          "text": "I keep the little breakfast board to one side. Whoever comes early can have the kettle and the quiet.",
+          "when": [
+            {
+              "path": "flags.fenssupper_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.fenssupper_table",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.fenssupper_morning",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond-iona",
+      "barks": [
+        {
+          "id": "lightfare_0_0",
+          "text": "The little cord at the dock is for anybody who wants it. A passenger's business starts and ends at the bell.",
+          "when": [
+            {
+              "path": "flags.lightfare_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.lightfare_cord",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.lightfare_call",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "lightfare_0_1",
+          "text": "The caller collects a proper wage here. Don't any of you try to pay that girl in commemorative teaspoons.",
+          "when": [
+            {
+              "path": "flags.lightfare_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.lightfare_cord",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.lightfare_call",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "cometnight_1_0",
+          "text": "Those low lamps show the white of every step. First arrivals can take their time and see where to put a foot.",
+          "when": [
+            {
+              "path": "flags.cometnight_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.cometnight_shade",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.cometnight_observatory",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "cometnight_1_1",
+          "text": "Bell Court keeps the sky-room key. If a visiting astronomer mislays a scarf he can write to the scarf.",
+          "when": [
+            {
+              "path": "flags.cometnight_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.cometnight_shade",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.cometnight_observatory",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond-dot",
+      "barks": [
+        {
+          "id": "lightfare_1_0",
+          "text": "We made the away match on time, light as bubbles. Our defense took the comparison a little too seriously.",
+          "when": [
+            {
+              "path": "flags.lightfare_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.lightfare_cord",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.lightfare_call",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "lightfare_1_1",
+          "text": "I take the odd shift in the cap. Turns out plenty of moonlets have a perfectly good carrying voice.",
+          "when": [
+            {
+              "path": "flags.lightfare_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.lightfare_cord",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.lightfare_call",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "moonholiday_0_0",
+          "text": "Going somewhere? Lovely. I might go somewhere too. The pilots can look up those blue stars and wish us both a nice trip.",
+          "when": [
+            {
+              "path": "flags.moonholiday_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.moonholiday_stars",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.moonholiday_teacher",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "moonholiday_0_1",
+          "text": "My pilot class includes a very short section on things that are the moon's own business.",
+          "when": [
+            {
+              "path": "flags.moonholiday_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.moonholiday_stars",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.moonholiday_teacher",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond-anwen",
+      "barks": [
+        {
+          "id": "cometnight_0_0",
+          "text": "Sunday's for the lamp hoods. Iona brings the bucket. I get to fuss over the light all the way down twelve steps.",
+          "when": [
+            {
+              "path": "flags.cometnight_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.cometnight_shade",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.cometnight_observatory",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "cometnight_0_1",
+          "text": "I take my own cushion to the sky club. It's their ceiling and they're good enough to give me room under it.",
+          "when": [
+            {
+              "path": "flags.cometnight_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.cometnight_shade",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.cometnight_observatory",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "moonholiday_1_0",
+          "text": "Clear night for the blue pair. I take the new pilots up first, before anybody can teach them to take Dot for granted.",
+          "when": [
+            {
+              "path": "flags.moonholiday_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.moonholiday_stars",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.moonholiday_teacher",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "moonholiday_1_1",
+          "text": "Dot teaches the moving-moon class and I make the tea. She knows a thing about that sky I'm perfectly happy to learn.",
+          "when": [
+            {
+              "path": "flags.moonholiday_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "flags.moonholiday_stars",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "flags.moonholiday_teacher",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

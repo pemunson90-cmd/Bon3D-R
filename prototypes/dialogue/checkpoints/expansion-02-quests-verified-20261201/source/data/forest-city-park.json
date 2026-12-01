@@ -1,0 +1,1330 @@
+{
+  "npcs": [
+    {
+      "id": "maud-withe",
+      "region": "mourning-wood",
+      "name": "Maud Withe",
+      "role": "Widow willow and keeper of the wash",
+      "voice": "Dry, economical. Knows people by their washing.",
+      "motif": "tree",
+      "color": "#84bb8c",
+      "flags": [
+        {
+          "id": "maudHems",
+          "label": "Hems marked",
+          "description": "Maud has the low-water mark on her trunk for hanging the village wash."
+        }
+      ],
+      "barks": [
+        {
+          "id": "maud-withe-b1",
+          "text": "Leave a peg between sheets. Let the poor wind out somewhere."
+        },
+        {
+          "id": "maud-withe-b2",
+          "text": "That's the foreman's shirt. He takes a large. Whoever does his mending thinks he takes a medium."
+        },
+        {
+          "id": "maud-withe-b3",
+          "text": "See the pink shirt? Red sock in a shroud wash. Got a wedding out of it."
+        },
+        {
+          "id": "maud-withe-b4",
+          "text": "You're welcome in my shade. The charge is that you mind where I drip. Through the collar is my specialty."
+        }
+      ]
+    },
+    {
+      "id": "pip-veil",
+      "region": "mourning-wood",
+      "name": "Pip Veil",
+      "role": "Mushroom chemist",
+      "voice": "Quick, precise, delights in an interesting smell.",
+      "motif": "monster",
+      "color": "#d5ae74",
+      "flags": [],
+      "barks": [
+        {
+          "id": "pip-veil-b1",
+          "text": "Rain on the cap means a good day's business. Rain inside the cap means I have put my coat on upside down."
+        },
+        {
+          "id": "pip-veil-b2",
+          "text": "The brown bottles are for roots. The blue bottles are for people with opinions about their roots."
+        },
+        {
+          "id": "pip-veil-b3",
+          "text": "Somebody's eaten the sample again. Fair enough. I wrote 'sample.'"
+        },
+        {
+          "id": "pip-veil-b4",
+          "text": "I can tell a birch sneeze from a pine sneeze through two closed doors. A paying skill for about six days a year."
+        }
+      ]
+    },
+    {
+      "id": "kiln-tick",
+      "region": "mourning-wood",
+      "name": "Kiln Tick",
+      "role": "Woodpecker timber assessor",
+      "voice": "Listens for a living. Blunt on the job, bashful off it.",
+      "motif": "tree",
+      "color": "#db8365",
+      "flags": [],
+      "barks": [
+        {
+          "id": "kiln-tick-b1",
+          "text": "Tick tick tick and then the echo. People pay me for the part I spend keeping my beak shut."
+        },
+        {
+          "id": "kiln-tick-b2",
+          "text": "That log's singing in F. Don't sit on it if you're in G."
+        },
+        {
+          "id": "kiln-tick-b3",
+          "text": "See the white fleck on my beak? Somebody painted over an occupied doorbell."
+        },
+        {
+          "id": "kiln-tick-b4",
+          "text": "Deadfalls only, the mill says. Good. Next question is who's living in the deadfall."
+        }
+      ]
+    },
+    {
+      "id": "lilith",
+      "region": "necropolis",
+      "name": "Lilith",
+      "role": "DJ at the city club",
+      "voice": "Teasing and direct. She hears who the room has left out.",
+      "motif": "star",
+      "color": "#e79cba",
+      "flags": [
+        {
+          "id": "lilithFloor",
+          "label": "Bass checked downstairs",
+          "description": "Lilith has set the low end after a check on the club's basement stair."
+        }
+      ],
+      "barks": [
+        {
+          "id": "lilith-b1",
+          "text": "Mind the cable, gorgeous. The last guy who tripped on it got a sixteen-bar solo."
+        },
+        {
+          "id": "lilith-b2",
+          "text": "See the two by the pillar? Been waiting all night to ask each other to dance. I'm making the intro longer."
+        },
+        {
+          "id": "lilith-b3",
+          "text": "You can sit out a song. The floor will still know who you are."
+        },
+        {
+          "id": "lilith-b4",
+          "text": "Door staff want a list of recognizable faces. I'm telling them to broaden their criteria."
+        }
+      ]
+    },
+    {
+      "id": "una-rue",
+      "region": "necropolis",
+      "name": "Una Rue",
+      "role": "Dead Letter Office sorter",
+      "voice": "Takes the lawful custody of surprises extremely seriously.",
+      "motif": "ghost",
+      "color": "#a0b8f0",
+      "flags": [],
+      "barks": [
+        {
+          "id": "una-rue-b1",
+          "text": "Gummed flap, wax seal or stubborn thumbprint. All three count. A kiss on the back is between you and the weather."
+        },
+        {
+          "id": "una-rue-b2",
+          "text": "If you smell violets it's a love letter. If you smell three hundred violets it's a court summons trying something."
+        },
+        {
+          "id": "una-rue-b3",
+          "text": "The pigeonhole marked UNKNOWN takes any address. The pigeon marked UNKNOWN takes a bite."
+        },
+        {
+          "id": "una-rue-b4",
+          "text": "I'd stand clear of that parcel. Every hour it chimes the quarter and gives everyone hope."
+        }
+      ]
+    },
+    {
+      "id": "mags-cotter",
+      "region": "necropolis",
+      "name": "Mags Cotter",
+      "role": "Franken Line uniform fitter",
+      "voice": "A tailor who measures a city by how people wear out their clothes.",
+      "motif": "mummy",
+      "color": "#ddaa78",
+      "flags": [],
+      "barks": [
+        {
+          "id": "mags-cotter-b1",
+          "text": "One cuff worn shiny means a desk. Both cuffs worn shiny means a desk with a crossword."
+        },
+        {
+          "id": "mags-cotter-b2",
+          "text": "Steam does wonders for a crease. Platform three does wonders for steam."
+        },
+        {
+          "id": "mags-cotter-b3",
+          "text": "I keep one pocket in every coat exactly biscuit-sized. Hasn't met a conductor yet who wanted less."
+        },
+        {
+          "id": "mags-cotter-b4",
+          "text": "Whose jacket's on the rack? Check for little silver hairs. If it has them, it belongs to the whole shift."
+        }
+      ]
+    },
+    {
+      "id": "ferrule",
+      "region": "scareground",
+      "name": "Ferrule",
+      "role": "Living hoop and midway ringmaster",
+      "voice": "An old showman. Unusually good at the gate arithmetic.",
+      "motif": "ring",
+      "color": "#e9c06b",
+      "flags": [
+        {
+          "id": "ferruleBench",
+          "label": "Bench faced in",
+          "description": "The six-tower midway bench faces the field for the evening crowd."
+        }
+      ],
+      "barks": [
+        {
+          "id": "ferrule-b1",
+          "text": "The screams at twelve are the rehearsal. The laughter at five past is the meeting about the rehearsal."
+        },
+        {
+          "id": "ferrule-b2",
+          "text": "You don't have to go through me to get in. That's a figure of speech the children have taken terribly literally."
+        },
+        {
+          "id": "ferrule-b3",
+          "text": "Six towers, one field. If you see a seventh tower, please remind the stilt walker to take her break."
+        },
+        {
+          "id": "ferrule-b4",
+          "text": "I love a full house. Failing that, I love a sparse house in hats. From up here it looks like a full house."
+        }
+      ]
+    },
+    {
+      "id": "jean-day",
+      "region": "scareground",
+      "name": "Jean Day",
+      "role": "Living human employed to frighten ghosts",
+      "voice": "Plainspoken local with a steady pulse and a demanding stage job.",
+      "motif": "monster",
+      "color": "#e7a28a",
+      "flags": [],
+      "barks": [
+        {
+          "id": "jean-day-b1",
+          "text": "Please don't pinch me to see if I'm alive. I've got payslips."
+        },
+        {
+          "id": "jean-day-b2",
+          "text": "Some shriek at the heartbeat. Some ask if I've tried cutting out coffee."
+        },
+        {
+          "id": "jean-day-b3",
+          "text": "Give the little ones an arm's length between them and the scare. They like room to be brave in."
+        },
+        {
+          "id": "jean-day-b4",
+          "text": "The yellow door is the audience exit. The red door is the cast exit. The painted door is where I met the wall last winter."
+        }
+      ]
+    },
+    {
+      "id": "velvet-pike",
+      "region": "scareground",
+      "name": "Velvet Pike",
+      "role": "Retired stunt ghost running the duck pond",
+      "voice": "Show-business grandeur, exceptional patience with small machinery.",
+      "motif": "ghost",
+      "color": "#adabd9",
+      "flags": [],
+      "barks": [
+        {
+          "id": "velvet-pike-b1",
+          "text": "They're hollow tin ducks. People keep bringing them bread, which I eat in a spirit of professionalism."
+        },
+        {
+          "id": "velvet-pike-b2",
+          "text": "Five ducks in a row means the current's jammed again. Four in a row means they're plotting."
+        },
+        {
+          "id": "velvet-pike-b3",
+          "text": "Nobody loses a wedding ring in this pond twice. Round here the second one tends to be a tattoo."
+        },
+        {
+          "id": "velvet-pike-b4",
+          "text": "My diving cape still fits. Of course, so does the teaspoon drawer. Little advantages of being dead."
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "maud-high-water",
+      "npc": "maud-withe",
+      "title": "Washday mark",
+      "intent": "Help the laundry survive a rising stream, or keep Maud company.",
+      "priority": 100,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Would you mind getting muddy for me? I need the mark where the stream came up today. Roots know when they're wet, dear. They don't know which drawer the good linen's in.",
+          "choices": [
+            {
+              "text": "[Set a muddy rib against her trunk at the waterline.]",
+              "to": "mark",
+              "effects": [
+                {
+                  "path": "flags.maudHems",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Settle on a dry root beside the washing.]",
+              "to": "rest"
+            },
+            {
+              "text": "[Roll under the hanging sheets to the far bank.]",
+              "to": "bank",
+              "when": [
+                {
+                  "path": "form",
+                  "op": "eq",
+                  "value": "torso"
+                }
+              ]
+            }
+          ]
+        },
+        "mark": {
+          "text": "Right there! I'll hang the good hems above your print. My husband used to nick the bark with a knife. I married him on the understanding that all future measurements would be in pencil.",
+          "choices": [
+            {
+              "text": "[Nestle beside the little cuts.]",
+              "to": "cuts"
+            },
+            {
+              "text": "[Shift beneath a dripping pillowcase.]",
+              "to": "case"
+            }
+          ]
+        },
+        "rest": {
+          "text": "Pull up some shade then. A minute ago I had four mill hands here arguing about whose pants were whose. Pleasant to have a visitor whose laundry I can account for at a glance.",
+          "end": true
+        },
+        "bank": {
+          "text": "Too late for those ones. Water's embroidered a little brown scallop on every hem. If the mill wives ask, it's Paris. Leave that part to me.",
+          "end": true
+        },
+        "cuts": {
+          "text": "Don't those little cuts look high now? Tree grew. Children grew. Sheets mostly shrank. Something in this household had to show a bit of restraint.",
+          "end": true
+        },
+        "case": {
+          "text": "Perfect. Nearly enough rinse water for the collars. Don't stay longer on account of me. One load leads to another and then it's Wednesday.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "maud-little-wash",
+      "npc": "maud-withe",
+      "title": "One small sleeve",
+      "intent": "Maud has found another use for the handrail by the wash.",
+      "priority": 60,
+      "when": [
+        {
+          "path": "flags.maudHems",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "There's your muddy print still. Kept the red out of the whites. And there's a sleeve caught on the rail underneath. Funny, I can put a whole village to bed in clean sheets, but I can never get this one cuff to lie flat.",
+          "choices": [
+            {
+              "text": "[Ease a rib inside the cuff.]",
+              "to": "cuff"
+            },
+            {
+              "text": "[Wait under the sleeve as it turns in the breeze.]",
+              "to": "wind"
+            }
+          ]
+        },
+        "cuff": {
+          "text": "That'll do. It's my first grandtwig's. They sprout the elbows before the rest has quite committed. One year she was nothing but elbows and requests for jam.",
+          "choices": [
+            {
+              "text": "[Ease the cuff back onto its peg.]",
+              "to": "peg"
+            },
+            {
+              "text": "[Let the sleeve flap free again.]",
+              "to": "wind"
+            }
+          ]
+        },
+        "peg": {
+          "text": "Oh, she doesn't fit it anymore. She hangs it out when her ferry's due. Means put on a second pot. I used to make her come all the way ashore and shout.",
+          "end": true
+        },
+        "wind": {
+          "text": "That's the ferry wake stirring it. If you hear a great crash behind me, it's only my daughter bringing home my grandtwig. The child docks like her mother.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "pip-vapour",
+      "npc": "pip-veil",
+      "title": "The smell on credit",
+      "intent": "Identify the source of an alarming smell at Pip's shop.",
+      "priority": 100,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Stay there. Shop's smelt of wet dog since Tuesday. Everybody insists it's me. That patch of sunlight you're blocking is the last variable.",
+          "choices": [
+            {
+              "text": "[Edge out of the light.]",
+              "to": "sun"
+            },
+            {
+              "text": "[Press closer to the damp counter.]",
+              "to": "counter"
+            }
+          ]
+        },
+        "sun": {
+          "text": "There it is again! Hot varnish. I bought the counter off a werewolf who swore he'd stripped it back to bare wood. He had stripped it back to bare werewolf.",
+          "choices": [
+            {
+              "text": "[Rub a rib against the varnish.]",
+              "to": "rub"
+            },
+            {
+              "text": "[Retreat to the clean end of the shop.]",
+              "to": "clean"
+            }
+          ]
+        },
+        "counter": {
+          "text": "Damp end smells of lemons. The lemons in my front window smell of dog. Oh, to spend one morning among plants that stayed quietly in their assigned bottles.",
+          "choices": [
+            {
+              "text": "[Bump the front window's loose latch.]",
+              "to": "clean"
+            },
+            {
+              "text": "[Rub a rib against the varnish.]",
+              "to": "rub"
+            }
+          ]
+        },
+        "rub": {
+          "text": "Easy! Yes, thank you, it comes off dry. I'll put a little in an envelope for the gentleman who sold it to me. He's overdue for a shed.",
+          "end": true
+        },
+        "clean": {
+          "text": "A draft! How civilized. If the breeze takes that smell downstream, somebody will meet a delightful invisible dog with absolutely no demands on their afternoon.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "pip-deep-bed",
+      "npc": "pip-veil",
+      "title": "The empty jar",
+      "intent": "Decide how to sit with a small and undramatic loss.",
+      "priority": 80,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Got a minute? I'm taking down my teacher's name from that jar. She left her body to the mushroom beds. She also left me her handwriting, which calls for more extensive burial arrangements.",
+          "choices": [
+            {
+              "text": "[Rest against the cool side of the jar.]",
+              "to": "jar"
+            },
+            {
+              "text": "[Settle by the new mushrooms under the shelf.]",
+              "to": "bed"
+            }
+          ]
+        },
+        "jar": {
+          "text": "It's only the label. For years I could tell which side of the shop I was on by the big looping P. I was standing in completely the wrong aisle last night trying to find my own stool.",
+          "choices": [
+            {
+              "text": "[Turn the jar until the label faces her stool.]",
+              "to": "loop"
+            },
+            {
+              "text": "[Move to the soft earth under the shelf.]",
+              "to": "bed"
+            }
+          ]
+        },
+        "loop": {
+          "text": "There. I'll leave the empty one where I can find it and put the stock in a new jar. In my own handwriting. Which she said looked like a gnat losing an argument.",
+          "end": true
+        },
+        "bed": {
+          "text": "Those little caps aren't her. They're busy being themselves. She'd have been out here in her socks to count them. Move over a hair. I'd like to do the counting today.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "kiln-inventory",
+      "npc": "kiln-tick",
+      "title": "Occupied timber",
+      "intent": "Decide what evidence a timber assessor should take to the mill.",
+      "priority": 100,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "A hollow log on a timber invoice is just less log. On my rounds it's six doors and a man who takes his baths in the hall. Be a minute. I need to give the mill something they can hear over a saw.",
+          "choices": [
+            {
+              "text": "[Knock twice against the log.]",
+              "to": "knock"
+            },
+            {
+              "text": "[Press close to the bathwater drain.]",
+              "to": "drain"
+            },
+            {
+              "text": "[Make space for Nose Fur Alpha 2 at the opening.]",
+              "to": "bat",
+              "when": [
+                {
+                  "path": "companion",
+                  "op": "eq",
+                  "value": "nose"
+                }
+              ]
+            }
+          ]
+        },
+        "knock": {
+          "text": "Six knocks back. And a slipper. Good arm on number four. Trouble is, the mill boss'll only hear me pecking. The bath might make a better witness.",
+          "choices": [
+            {
+              "text": "[Wait by the bathwater drain.]",
+              "to": "drain"
+            },
+            {
+              "text": "[Knock back once and withdraw.]",
+              "to": "slipper"
+            }
+          ]
+        },
+        "drain": {
+          "text": "Hear the gurgle go the whole length? Hollow and plumbed. That's what I'll put on the invoice. Come payday the boss can tell his accountants why he wants to saw through a working bathroom.",
+          "end": true
+        },
+        "slipper": {
+          "text": "Fair. They pay their rent in acorns like everybody else. They shouldn't have to put on a breakfast concert just to keep a roof. I'll take the foreman round when they're dressed.",
+          "end": true
+        },
+        "bat": {
+          "text": "Your bat's got manners, waiting till the slipper lands before sounding the place. Six rooms and an extra little echo down there. That's the bath plug. Lovely brass one.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "kiln-quiet",
+      "npc": "kiln-tick",
+      "title": "A private audition",
+      "intent": "Share a working bird's five minutes away from the mill.",
+      "priority": 80,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Off the clock. You can tell because I'm doing this for the blossom dance and the blossom dance has never paid a bird in its entire fragrant life. Want the front row or the bad seats?",
+          "choices": [
+            {
+              "text": "[Settle on the front root.]",
+              "to": "front"
+            },
+            {
+              "text": "[Move behind the enormous stump at the back.]",
+              "to": "back"
+            },
+            {
+              "text": "[Glide from the upper bank to the gallery root.]",
+              "to": "gallery",
+              "when": [
+                {
+                  "path": "wing",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "front": {
+          "text": "Waltz, then the little stumble the flowers make when the wind quits. Then a waltz again. I wrote it so a fellow could come in late and still get his turn.",
+          "choices": [
+            {
+              "text": "[Rock in threes.]",
+              "to": "dance"
+            },
+            {
+              "text": "[Stay for the silence between phrases.]",
+              "to": "hush"
+            }
+          ]
+        },
+        "back": {
+          "text": "Those are my favourites too. Down there the sound goes through your seat. Little beetles come up in their waistcoats. Best dressed paying customers in the Wood, if any sod was paying.",
+          "end": true
+        },
+        "gallery": {
+          "text": "Oh! Nobody takes the high root but family. All right then. From there you get the bit where the left claw keeps time against the bark. People think it's two birds. It's me working overtime.",
+          "end": true
+        },
+        "dance": {
+          "text": "That's it. Swing on the second, wobble on the third. Look at us. Two whole trades the mill hasn't got a use for.",
+          "end": true
+        },
+        "hush": {
+          "text": "You waited for the last one. Audience generally tramples it flat getting up. Have that little beat for your way home. My compliments.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "lilith-downstairs",
+      "npc": "lilith",
+      "title": "Sound through the ceiling",
+      "intent": "Help Lilith tune the low end for the people downstairs, or pick a spot on the floor.",
+      "priority": 100,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Quick, before the floor fills up. Does that bass get you in the ribs or in the rent? The fellow downstairs says his cutlery keeps getting laid for breakfast in the middle of supper.",
+          "choices": [
+            {
+              "text": "[Brace against the basement stair for the sound check.]",
+              "to": "stair",
+              "effects": [
+                {
+                  "path": "flags.lilithFloor",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Rock to the beat on the open floor.]",
+              "to": "floor"
+            },
+            {
+              "text": "[Draw the loose heart-marked spoon toward the stair.]",
+              "to": "spoon",
+              "when": [
+                {
+                  "path": "heart",
+                  "op": "eq",
+                  "value": true
+                }
+              ],
+              "effects": [
+                {
+                  "path": "flags.lilithFloor",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "stair": {
+          "text": "Yes, right there. When your spine quits buzzing, push back. There. You just got a very tired doorman a whole bowl of soup he can eat with one hand.",
+          "choices": [
+            {
+              "text": "[Keep a rib against the banister for one more bar.]",
+              "to": "bar"
+            },
+            {
+              "text": "[Ease back toward the booth.]",
+              "to": "booth"
+            }
+          ]
+        },
+        "spoon": {
+          "text": "That's his soup spoon! If your Heart On can hold it still at that volume I'd say I've found the limit. I'll knock the low end down a touch. He can keep the spoon and you can keep making that move in public.",
+          "end": true
+        },
+        "floor": {
+          "text": "That is a filthy thing to do to a perfectly respectable downbeat. Do it twice so people think you meant it.",
+          "choices": [
+            {
+              "text": "[Rock twice with extravagant care.]",
+              "to": "booth"
+            },
+            {
+              "text": "[Pause and let the next beat pass.]",
+              "to": "bar"
+            }
+          ]
+        },
+        "bar": {
+          "text": "Oh, you can keep still too. That's going to come as a blow to my entire door staff. Stay as long as this feels good.",
+          "end": true
+        },
+        "booth": {
+          "text": "Come round by me. Nobody back here's expecting you to be anybody in particular. Except the bloke with the cable. He expects you to be someplace else.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "lilith-two-seats",
+      "npc": "lilith",
+      "title": "The quiet side",
+      "intent": "Decide what company feels like after Lilith's shift.",
+      "priority": 60,
+      "when": [
+        {
+          "path": "flags.lilithFloor",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Spoons stayed put. The doorman sent up two pears as a thank-you, which was optimistic about at least one of us. I'm off in a minute. Terrace has two seats. Booth's got a little floor left. Pick one.",
+          "choices": [
+            {
+              "text": "[Settle beside the terrace seats.]",
+              "to": "terrace"
+            },
+            {
+              "text": "[Keep time against the booth until her shift ends.]",
+              "to": "booth"
+            }
+          ]
+        },
+        "terrace": {
+          "text": "I know that careful lean. You think there's a right answer you ought to remember. Look at the chair I'm pulling up. That's me asking you for five minutes tonight. You can do tonight.",
+          "choices": [
+            {
+              "text": "[Settle against the leg of her chair.]",
+              "to": "chair"
+            },
+            {
+              "text": "[Move over to leave room to dance.]",
+              "to": "dance"
+            }
+          ]
+        },
+        "booth": {
+          "text": "Still here. Good. I had a whole speech going in my head and it rhymed twice by accident. Sit with me till the temptation passes?",
+          "choices": [
+            {
+              "text": "[Rest against the booth beside her.]",
+              "to": "chair"
+            },
+            {
+              "text": "[Tap out the rhyme on the panel.]",
+              "to": "dance"
+            }
+          ]
+        },
+        "chair": {
+          "text": "Here. I'll take one pear home and eat the other disgracefully in front of you. You can listen to me complain about the bruises. Look at us with plans for the whole evening.",
+          "end": true
+        },
+        "dance": {
+          "text": "All right, one more tune. I'm taking requests by pelvic inclination. So help me, if that's a request for a polka I'll play it and we'll both have to live with what we've done.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "una-cricket",
+      "npc": "una-rue",
+      "title": "Insufficient address",
+      "intent": "An unsigned request reaches the wrong counter and exactly the right block.",
+      "priority": 100,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Addressed to 'the one who can hear the cricket.' Three sorting floors, ninety-six pigeonholes and we've all been listening so hard that Mr. Pimm can hear his own fillings. Just there by your side. Did that crate chirp?",
+          "choices": [
+            {
+              "text": "[Tap the crate and wait.]",
+              "to": "tap"
+            },
+            {
+              "text": "[Hold still by the parcel chute.]",
+              "to": "chute"
+            }
+          ]
+        },
+        "tap": {
+          "text": "There! That's the clockmaker's cricket. He puts one in clocks for people who can't bear the ticking. It does a little song every forty ticks to take your mind off the other thirty-nine.",
+          "choices": [
+            {
+              "text": "[Keep time against the crate.]",
+              "to": "forty"
+            },
+            {
+              "text": "[Shift beside the envelope on the scales.]",
+              "to": "envelope"
+            }
+          ]
+        },
+        "chute": {
+          "text": "Oh. Girl downstairs chirping up the chute with a comb. Her brother's chirping back from Stationery. I'll put them both on the delivery round. Save us a lot of careful listening.",
+          "end": true
+        },
+        "forty": {
+          "text": "It's a slow clock. Good. We can take tea between now and the answer. Pimm! Bring the small cups and come get your fillings checked against official city time.",
+          "end": true
+        },
+        "envelope": {
+          "text": "Thin paper. Smells of oil. Return slip for a repair. Even if he can't hear anything himself now, the clockmaker will know somebody could hear his little cricket. It'll mean something to him.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "una-rain-letter",
+      "npc": "una-rue",
+      "title": "Special delivery by rain",
+      "intent": "Find a home for a letter written on a soluble envelope.",
+      "priority": 80,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Do come under cover. This envelope dissolves if it gets wet. It's for a canal ghost, delivery requested underwater, and I have spent the whole morning admiring the efficiency of the problem.",
+          "choices": [
+            {
+              "text": "[Settle beneath the bridge on the dry bank.]",
+              "to": "bridge"
+            },
+            {
+              "text": "[Rattle the empty speaking tube at the canal edge.]",
+              "to": "tube"
+            },
+            {
+              "text": "[Angle toward Francis and the maintenance hatch.]",
+              "to": "francis",
+              "when": [
+                {
+                  "path": "companion",
+                  "op": "eq",
+                  "value": "francis"
+                }
+              ]
+            }
+          ]
+        },
+        "bridge": {
+          "text": "She does come up under this bridge to listen to the boots. The whole street sounds on its way home even when it's going to work. I could wait with you until then.",
+          "choices": [
+            {
+              "text": "[Rattle a slow passing rhythm against the bridge.]",
+              "to": "rhythm"
+            },
+            {
+              "text": "[Stay quietly under cover with Una.]",
+              "to": "quiet"
+            }
+          ]
+        },
+        "tube": {
+          "text": "Dry reading room at one end, her house at the other. Wouldn't have occurred to me to ring first. Yes, madam, we've a private letter. Would you kindly send up your driest tentacle?",
+          "end": true
+        },
+        "francis": {
+          "text": "Mr. Francis is right. That hatch leads straight down to an air pocket with three chairs and a letter slot. Someone at the Works already solved tomorrow's problem a hundred years ago. I adore a good hatch.",
+          "end": true
+        },
+        "rhythm": {
+          "text": "There she is. Came up at the third knock. You two sound like a marching band to somebody underwater. I'll sew this morning's receipt into my hat as a reminder to take the scenic round.",
+          "end": true
+        },
+        "quiet": {
+          "text": "Your small talk has room in it for a whole canal. Ah, there's her umbrella breaking the surface. Always brings it up in case of rain.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "mags-pockets",
+      "npc": "mags-cotter",
+      "title": "The pocket opposite",
+      "intent": "Help a tailor fit a coat to the shift that will wear it.",
+      "priority": 100,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Settle a quarrel. One coat for the two conductors on the short night shuttle. Tall one keeps a pencil left. Little one keeps it right. City supplies one pencil between them and requires it never leave the coat.",
+          "choices": [
+            {
+              "text": "[Bump the coat so its sides meet.]",
+              "to": "meet"
+            },
+            {
+              "text": "[Move behind the coat where the lining hangs loose.]",
+              "to": "lining"
+            },
+            {
+              "text": "[Stand beside the coat rail for a fitting.]",
+              "to": "fit",
+              "when": [
+                {
+                  "path": "form",
+                  "op": "eq",
+                  "value": "standing"
+                }
+              ]
+            }
+          ]
+        },
+        "meet": {
+          "text": "A string through the buttonhole! No, wait. Last time I gave a conductor a pencil on a string she knitted half a platform's scarves into the carriage door. Let's try the lining.",
+          "choices": [
+            {
+              "text": "[Press the lining flat against the bench.]",
+              "to": "lining"
+            },
+            {
+              "text": "[Nudge the spare pencil tin.]",
+              "to": "tin"
+            }
+          ]
+        },
+        "lining": {
+          "text": "Long pocket, both ends open, pencil sideways through the middle. There. Both conductors can reach it and if the city takes the pencil back the coat will still hold a sausage.",
+          "end": true
+        },
+        "tin": {
+          "text": "You're suggesting I issue them a second pencil. What a bloody luxurious idea. There's half a pencil in my pin box. I'll cut it in two and they can both file a request for the other three quarters.",
+          "end": true
+        },
+        "fit": {
+          "text": "Thank you, dear. Ha! I've pinned the sleeve clear through the armhole and you haven't complained once. You're a treat to fit, dear. I may have to stuff the sleeves with newspaper.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "mags-train-wheels",
+      "npc": "mags-cotter",
+      "title": "Trouser turn",
+      "intent": "Mags finds a fabric pattern in the old wheel wobble.",
+      "priority": 120,
+      "when": [
+        {
+          "path": "jank.enabled",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "jank.looseCartWheels",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "By the window! Those cart wheels waggle like my sister showing off her new flares. Carriage goes straight as a pin. It's the cuffs that've got somewhere to be.",
+          "choices": [
+            {
+              "text": "[Sway in time with the wheels.]",
+              "to": "sway"
+            },
+            {
+              "text": "[Stay level with the carriage instead.]",
+              "to": "level"
+            }
+          ]
+        },
+        "sway": {
+          "text": "That's the cut. Straight seam to the knee, then a bit of the devil from there down. I could get three yards of blue serge and put the whole switch crew in these.",
+          "choices": [
+            {
+              "text": "[Rock into a much wider flare.]",
+              "to": "flare"
+            },
+            {
+              "text": "[Hold the sober middle pose.]",
+              "to": "level"
+            }
+          ]
+        },
+        "level": {
+          "text": "Exactly. Give the jacket a terribly serious collar and let the fabric below it have a private life. The inspector looks up so seldom he'll be the last one to catch on.",
+          "end": true
+        },
+        "flare": {
+          "text": "Gorgeous and completely impossible to press. I'll make a single pair for my sister. She can stand by the window and annoy the railway right back.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "ferrule-six-towers",
+      "npc": "ferrule",
+      "title": "Best seat in the field",
+      "intent": "Choose whether the park's least popular attraction should get a grandstand.",
+      "priority": 100,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "The public demands danger. I gave them six towers and a field where absolutely anything could happen. Yesterday an elderly fellow lost a button. His wife described the afternoon as 'about right.'",
+          "choices": [
+            {
+              "text": "[Brace against the bench to turn it toward the field.]",
+              "to": "bench",
+              "effects": [
+                {
+                  "path": "flags.ferruleBench",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Settle in the grass at button height.]",
+              "to": "grass"
+            }
+          ]
+        },
+        "bench": {
+          "text": "A viewing area! Actually I've been a perfect fool. I kept selling the towers from the ground when I ought to have been selling the ground from a seat.",
+          "choices": [
+            {
+              "text": "[Bump the loose end level.]",
+              "to": "level"
+            },
+            {
+              "text": "[Rest at the end of the bench.]",
+              "to": "endseat"
+            }
+          ]
+        },
+        "grass": {
+          "text": "Ah. Clover's out. Never occurred to me to sell a patch of unmoving shade in a park full of things that toss you about. I'll leave this bit free, see how it goes.",
+          "end": true
+        },
+        "level": {
+          "text": "Thank you. My own ability to move furniture is severely limited by the queue that forms whenever I lie flat. People see a hoop and assume somebody else has already paid.",
+          "end": true
+        },
+        "endseat": {
+          "text": "I'll leave a space there. Had a patron last week who couldn't get far from her little patch of haunted ground. Seemed a shame for her to want a seat and have to bring the floor.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "ferrule-house-full",
+      "npc": "ferrule",
+      "title": "House of seven",
+      "intent": "Take in a small audience's verdict on the quiet attraction.",
+      "priority": 60,
+      "when": [
+        {
+          "path": "flags.ferruleBench",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Seven people on our bench. They came to watch a kestrel on tower two. When it went over to tower five all seven turned together. Forty years in show business and I've never got seven people to do anything together.",
+          "choices": [
+            {
+              "text": "[Turn toward tower five.]",
+              "to": "bird"
+            },
+            {
+              "text": "[Turn toward the seven on the bench.]",
+              "to": "public"
+            }
+          ]
+        },
+        "bird": {
+          "text": "It's a little one. First time I've seen it miss that railing. Couple of clever wingbeats underneath and look at that, straight back up. Nobody spoiling the end for anybody else.",
+          "choices": [
+            {
+              "text": "[Wait for the next pass.]",
+              "to": "pass"
+            },
+            {
+              "text": "[Shift aside for a smaller spectator.]",
+              "to": "child"
+            }
+          ]
+        },
+        "public": {
+          "text": "Lady in the brown veil's crying. Always cries when something gets its wings. I won't go over. You know how an usher gets, they see one person having a feeling and immediately try to sell it an ice cream.",
+          "end": true
+        },
+        "pass": {
+          "text": "There it goes. Eight of you turned together this time. Somebody should write that down before I make it twenty in the telling.",
+          "end": true
+        },
+        "child": {
+          "text": "Bless you. That little one's paid for three separate rides just to see the bird a bit higher up. Her father's going to propose marriage to this bench.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "jean-matinee",
+      "npc": "jean-day",
+      "title": "The live act",
+      "intent": "Give a living scare performer an audience for her matinee material.",
+      "priority": 100,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Six grown ghosts fled the room when I took off a sock. I spent a month learning how to bend a teaspoon with my pulse. Nobody ever wants to see the bloody teaspoon. Well? What's it to be?",
+          "choices": [
+            {
+              "text": "[Settle by the teaspoon on its velvet block.]",
+              "to": "spoon"
+            },
+            {
+              "text": "[Brace behind the footlights by the shoes.]",
+              "to": "shoe"
+            }
+          ]
+        },
+        "spoon": {
+          "text": "Right. Bowl against the wrist, thumb off so you know it's honest. Wait for it. There. Small bend, but it's a soup spoon now and it was for grapefruit. Does that do anything for you?",
+          "choices": [
+            {
+              "text": "[Rattle against the applause board.]",
+              "to": "applause"
+            },
+            {
+              "text": "[Hold still for another beat.]",
+              "to": "wait"
+            }
+          ]
+        },
+        "shoe": {
+          "text": "There. Perfect impression of a warm foot in a cold shoe. One fellow went transparent in reverse. I could see his waistcoat for the first time in thirty years. Terrible waistcoat.",
+          "end": true
+        },
+        "applause": {
+          "text": "Thank you. Lovely getting a response that doesn't involve a chair going over. I'm taking the spoon home to Mum. She's got a drawer full of acts the public wasn't ready for.",
+          "end": true
+        },
+        "wait": {
+          "text": "Goodness. It keeps bending after I've taken my wrist away. All this time I've been stuffing it back in my sleeve before the best bit. Look, it's a ladle.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "jean-close-up",
+      "npc": "jean-day",
+      "title": "The close-up",
+      "intent": "Rehearse an old fright-booth picture with an optically faint co-star.",
+      "priority": 120,
+      "when": [
+        {
+          "path": "jank.enabled",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "jank.closeHeroPop",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Oh, I'd keep that. Camera comes right up and you go suddenly thin as a watermark. Most ghosts spend the whole shoot begging for just that much transparency in the upper arms.",
+          "choices": [
+            {
+              "text": "[Lean close to the booth camera.]",
+              "to": "close"
+            },
+            {
+              "text": "[Back into the painted ballroom.]",
+              "to": "back"
+            }
+          ]
+        },
+        "close": {
+          "text": "There. Still a little of you showing through. I can do something with that. Customer gets a portrait with a suspicious set of ribs just under their evening wear.",
+          "choices": [
+            {
+              "text": "[Hold the pose by the painted corsage.]",
+              "to": "flower"
+            },
+            {
+              "text": "[Ease back into full view.]",
+              "to": "back"
+            }
+          ]
+        },
+        "back": {
+          "text": "And there's the whole skeleton again. Two pictures side by side. 'Before and after taking off a girdle.' My mum will want a dozen and nobody else will dare put one up in the hall.",
+          "end": true
+        },
+        "flower": {
+          "text": "Oh, lovely. Young lady all violets and buttonholes and up pops a bit of you beneath her bodice. Now that's a haunted house I'd believe somebody actually lived in.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "velvet-yellow-three",
+      "npc": "velvet-pike",
+      "title": "The understudy",
+      "intent": "Visit a stunt artist and the small metal performer she keeps winding.",
+      "priority": 100,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Third duck on the left used to travel with my act. I dived into a bucket, she got the first laugh floating around in it beforehand. We split the money down the middle. People thought that was a joke too.",
+          "choices": [
+            {
+              "text": "[Rock the rail as the third duck passes.]",
+              "to": "rock"
+            },
+            {
+              "text": "[Wait at the starting lip for her next circuit.]",
+              "to": "lip"
+            },
+            {
+              "text": "[Roll along the bank at duck speed.]",
+              "to": "roll",
+              "when": [
+                {
+                  "path": "form",
+                  "op": "eq",
+                  "value": "torso"
+                }
+              ]
+            }
+          ]
+        },
+        "rock": {
+          "text": "Careful. She takes a wave broadside, waits till every last feather wants to tip, then rights herself in her own sweet time. No springs left in her at all. That's the weight of the paint.",
+          "choices": [
+            {
+              "text": "[Hold the rail still for the recovery.]",
+              "to": "right"
+            },
+            {
+              "text": "[Keep pace along the pond edge.]",
+              "to": "pace"
+            }
+          ]
+        },
+        "lip": {
+          "text": "I wait here myself. She's all bare tin on this side but the green's still lovely on the other cheek. When she turns round I get the old entrance all over again.",
+          "end": true
+        },
+        "roll": {
+          "text": "Oh, you two are good together. Quite unhurried, no fuss about who's drawing the bigger crowd. Keep it up and I'll be out on my arse again looking for a bucket.",
+          "end": true
+        },
+        "right": {
+          "text": "Up she comes. I used to do three somersaults in the time she took doing that. You can guess which of us still draws repeat business.",
+          "end": true
+        },
+        "pace": {
+          "text": "You see what she's doing? Making you wait until she's gone by before you laugh. That's how she gets you for another turn. A natural.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "velvet-small-print",
+      "npc": "velvet-pike",
+      "title": "Prize of any size",
+      "intent": "Choose what the duck pond should promise its smallest customers.",
+      "priority": 80,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "I inherited a thousand tickets printed 'ANY PRIZE YOUR OWN SIZE.' A tiny ghost has picked out a piano on the sound theory she can haunt the whole thing. I've found her reasoning very difficult to fault.",
+          "choices": [
+            {
+              "text": "[Settle by the piano's silent pedals.]",
+              "to": "piano"
+            },
+            {
+              "text": "[Nudge the spool of unprinted tickets.]",
+              "to": "ticket"
+            }
+          ]
+        },
+        "piano": {
+          "text": "There's a pedal for soft, one for loud and a third that hasn't answered to anyone in years. Little one? Can you give our visitor a chord?",
+          "choices": [
+            {
+              "text": "[Rock with the lowest note.]",
+              "to": "low"
+            },
+            {
+              "text": "[Settle into the silence after the chord.]",
+              "to": "quiet"
+            }
+          ]
+        },
+        "ticket": {
+          "text": "Yes. New roll can say 'choose something you'll enjoy carrying home.' Piano stays on the midway this week and she can haunt it every afternoon till her parents get the floor reinforced.",
+          "end": true
+        },
+        "low": {
+          "text": "That rumble's her. Think of this great instrument all her height, all her width, every last inch of it a proper fit. I'm going to need to borrow somebody's truck.",
+          "end": true
+        },
+        "quiet": {
+          "text": "There goes the lid all by itself. She's put herself to bed in a grand piano at half past four on a Saturday. You've just seen the world's smallest child win an argument about bedtime.",
+          "end": true
+        }
+      }
+    }
+  ]
+}

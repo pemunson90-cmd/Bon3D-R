@@ -50,7 +50,7 @@ function controls(surface) {
   return [...surface.innerHTML.matchAll(/<(button|input)\b([^>]*)>/gi)].map(([, tag, attrs]) => {
     const element = new Surface(tag.toUpperCase());
     for (const [, name, value] of attrs.matchAll(/\bdata-([\w-]+)="([^"]*)"/g)) {
-      element.dataset[name] = value;
+      element.dataset[name.replace(/-([a-z])/g, (_,letter)=>letter.toUpperCase())] = value;
     }
     element.disabled = /(?:^|\s)disabled(?:\s|=|$)/i.test(attrs);
     element.checked = /(?:^|\s)checked(?:\s|=|$)/i.test(attrs);
@@ -100,7 +100,8 @@ function boot(storage = new Map()) {
   });
   for (const [index, script] of scripts.entries()) vm.runInContext(script, context, { filename: 'fieldbook-inline-' + index + '.js' });
   function control(container, attribute, value) {
-    const element = controls(el(container)).find(item => item.dataset[attribute] === value);
+    const datasetKey=attribute.replace(/-([a-z])/g, (_,letter)=>letter.toUpperCase());
+    const element = controls(el(container)).find(item => item.dataset[datasetKey] === value);
     assert.ok(element, `Missing [data-${attribute}="${value}"] in #${container}`);
     return element;
   }
@@ -113,8 +114,8 @@ function boot(storage = new Map()) {
   return {
     el, storage, downloads, fileRequests: () => fileRequests, control,
     notebook() {
-      assert.equal(storage.size, 1, 'The artifact must touch only its own notebook key');
-      return JSON.parse([...storage.values()][0]);
+      assert.ok([...storage.keys()].every(k=>['bon3dr.dialogue.fieldbook.v3','bon3dr.dialogue.fieldbook.v4'].includes(k)), 'The artifact must touch only its own notebook keys');
+      return JSON.parse(storage.get('bon3dr.dialogue.fieldbook.v4'));
     },
     press: (container, attribute, value) => click(control(container, attribute, value)),
     click: id => click(el(id)),
@@ -130,6 +131,10 @@ function boot(storage = new Map()) {
       const target = control('flags', 'flag', id);
       target.checked = checked;
       await el('flags').emit('change', { target });
+    },
+    async questFlag(id, checked) {
+      const target=control('quest-list','quest-flag',id);assert.equal(target.disabled,false);
+      target.checked=checked;await el('quest-list').emit('change',{target});
     },
     async key(key) {
       let handled = false;
@@ -320,6 +325,54 @@ try {
     await app.importFile(new Blob(['{}']));
     assert.match(app.el('notice').textContent, /Import declined/);
     assert.deepEqual(app.notebook(), restored);
+  });
+  await check('Quest board follows complete outcome routes without staging quest facts', async () => {
+    const paths=JSON.parse(await readFile(new URL('./evidence/quest-outcome-paths.json',import.meta.url),'utf8'));
+    const embeddedBank=JSON.parse(scripts[0].slice('globalThis.DIALOGUE_BANK='.length,-1));
+    // One complete route per destination proves the actual quest-board wiring across the atlas.
+    const perRegion=new Map();for(const route of paths){const quest=embeddedBank.quests.find(q=>q.id===route.quest);if(!perRegion.has(quest.region))perRegion.set(quest.region,route);}
+    assert.equal(perRegion.size,9);
+    for(const [region,route] of perRegion){
+      app=boot();const quest=embeddedBank.quests.find(q=>q.id===route.quest);
+      await app.press('regions','region',region);
+      for(const [key,value] of Object.entries(route.situation)){
+        if(['form','wing','heart','companion'].includes(key))await app.set(key,value);
+        if(key==='jank')for(const [jankKey,on] of Object.entries(value))await app.set('jank-'+jankKey,on);
+      }
+      assert.deepEqual(app.notebook().state.flags,{},'Quest facts begin empty');
+      for(const step of route.steps){
+        await app.press('quest-list','quest-start',step.scene);
+        assert.equal(app.el('condition-controls').disabled,true);
+        assert.equal(app.control('quest-list','quest-reset',quest.id).disabled,true);
+        for(const index of step.choices)await choose(index);
+        await action('finish');
+      }
+      const outcome=quest.outcomes.find(o=>o.id===route.outcome);
+      visible('quest-list',outcome.title);
+      const completed=app.notebook();app=boot(app.storage);await app.press('regions','region',region);
+      visible('quest-list',outcome.title);assert.deepEqual(app.notebook().state.flags,completed.state.flags);
+      await app.press('quest-list','quest-reset',quest.id);
+      for(const flag of quest.flags)assert.ok(!app.notebook().state.flags[flag.id]);
+      assert.ok(controls(app.el('quest-list')).some(c=>c.dataset.questStart&&!c.disabled),'Quest restart restores an offer');
+    }
+  });
+  await check('Legacy notebook is copied forward without overwriting the v0.3 storage key', async () => {
+    const old={...app.notebook(),version:'dialogue-fieldbook-0.3.0',state:{form:'torso',wing:false,heart:false,companion:'none',jank:{enabled:false,closeHeroPop:false,looseCartWheels:false},flags:{morrow_route:true}},seen:['morrow_arrival'],barkHistory:{},transcript:[],sequence:0};
+    const raw=JSON.stringify(old),storage=new Map([['bon3dr.dialogue.fieldbook.v3',raw]]);
+    app=boot(storage);assert.equal(app.notebook().version,'dialogue-fieldbook-0.4.0');assert.equal(app.notebook().state.flags.morrow_route,true);
+    assert.equal(storage.get('bon3dr.dialogue.fieldbook.v3'),raw,'Prior notebook remains byte-for-byte intact');
+    assert.ok(storage.has('bon3dr.dialogue.fieldbook.v4'));
+  });
+  await check('Inconsistent manually staged quest facts explain recovery without repeated notices', async () => {
+    app=boot();await app.press('regions','region','dead-sea');
+    await app.questFlag('pelican-moult_taken',true);await app.questFlag('pelican-moult_worked',true);
+    await app.press('quest-list','quest-start','pelican-moult-return');await choose(0);
+    visible('dialogue','These staged facts leave no response here.');
+    await app.search('pelican');await app.search('moult');
+    assert.equal(app.el('dialogue').innerHTML.split('These staged facts leave no response here.').length-1,1);
+    await action('abort');await app.press('quest-list','quest-reset','pelican-moult');
+    assert.ok(!app.notebook().state.flags['pelican-moult_taken']);
+    assert.ok(!app.notebook().state.flags['pelican-moult_worked']);
   });
 } finally {
   report.status = report.groups.some(group => group.status === 'failed') ? 'failed' : 'passed';

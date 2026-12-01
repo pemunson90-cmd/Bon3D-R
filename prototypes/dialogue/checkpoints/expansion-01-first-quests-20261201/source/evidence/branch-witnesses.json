@@ -1,0 +1,4345 @@
+[
+  {
+    "scene": "morrow_arrival",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "morrow_route": false
+      }
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "morrow_arrival",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "morrow_route": false
+      }
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "morrow_arrival",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "morrow_route": false
+      }
+    },
+    "choices": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "morrow_arrival",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "morrow_route": false
+      }
+    },
+    "choices": [
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "morrow_arrival",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "morrow_route": false
+      }
+    },
+    "choices": [
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "morrow_return",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "morrow_route": true
+      }
+    },
+    "choices": [
+      0
+    ]
+  },
+  {
+    "scene": "morrow_return",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "morrow_route": true
+      }
+    },
+    "choices": [
+      1
+    ]
+  },
+  {
+    "scene": "sea-percy-chairs",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "sea_hall_set": false,
+        "sea_mat_set": false
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "sea-percy-chairs",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "sea_hall_set": false,
+        "sea_mat_set": false
+      }
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "sea-percy-chairs",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "sea_hall_set": false,
+        "sea_mat_set": false
+      }
+    },
+    "choices": [
+      2
+    ]
+  },
+  {
+    "scene": "sea-percy-chairs",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "sea_hall_set": false,
+        "sea_mat_set": false
+      }
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "sea-percy-chairs",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "sea_hall_set": false,
+        "sea_mat_set": false
+      }
+    },
+    "choices": [
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "sea-percy-after",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "sea_hall_set": false,
+        "sea_mat_set": false
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "sea-percy-after",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "sea_hall_set": false,
+        "sea_mat_set": false
+      }
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "sea-percy-after",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "sea_hall_set": false,
+        "sea_mat_set": true
+      }
+    },
+    "choices": [
+      3,
+      0
+    ]
+  },
+  {
+    "scene": "sea-percy-after",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "sea_hall_set": true,
+        "sea_mat_set": false
+      }
+    },
+    "choices": [
+      2,
+      0
+    ]
+  },
+  {
+    "scene": "sea-dial",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "sea_dawn_witness": false
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "sea-dial",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "sea_dawn_witness": false
+      }
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "sea-dial",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "sea_dawn_witness": false
+      }
+    },
+    "choices": [
+      2,
+      0
+    ]
+  },
+  {
+    "scene": "sea-dial",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "sea_dawn_witness": false
+      }
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "sea-dial",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "sea_dawn_witness": false
+      }
+    },
+    "choices": [
+      1,
+      1
+    ]
+  },
+  {
+    "scene": "sea-pink",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "sea_dawn_witness": true
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "sea-pink",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "sea_dawn_witness": true
+      }
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "sea-pink",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "sea_dawn_witness": true
+      }
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "sea-glass",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "sea-glass",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "sea-glass",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      2,
+      0
+    ]
+  },
+  {
+    "scene": "sea-glass",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "sea-glass",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      1
+    ]
+  },
+  {
+    "scene": "sea-dimmer",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": true,
+        "closeHeroPop": true,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "sea-dimmer",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": true,
+        "closeHeroPop": true,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "sea-dimmer",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": true,
+        "closeHeroPop": true,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "sea-dimmer",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": true,
+        "closeHeroPop": true,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      1
+    ]
+  },
+  {
+    "scene": "peak-call",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "peak_ring_back": false,
+        "peak_quiet_rest": false,
+        "peak_landing_agreed": false
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "peak-call",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "peak_ring_back": false,
+        "peak_quiet_rest": false,
+        "peak_landing_agreed": false
+      }
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "peak-call",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "peak_ring_back": false,
+        "peak_quiet_rest": false,
+        "peak_landing_agreed": false
+      }
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "peak-call",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "peak_ring_back": false,
+        "peak_quiet_rest": false,
+        "peak_landing_agreed": false
+      }
+    },
+    "choices": [
+      1,
+      1
+    ]
+  },
+  {
+    "scene": "peak-call",
+    "state": {
+      "form": "torso",
+      "wing": true,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "peak_ring_back": false,
+        "peak_quiet_rest": false,
+        "peak_landing_agreed": false
+      }
+    },
+    "choices": [
+      2,
+      0
+    ]
+  },
+  {
+    "scene": "peak-call",
+    "state": {
+      "form": "torso",
+      "wing": true,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "peak_ring_back": false,
+        "peak_quiet_rest": false,
+        "peak_landing_agreed": false
+      }
+    },
+    "choices": [
+      2,
+      1
+    ]
+  },
+  {
+    "scene": "peak-question",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "peak_ring_back": false,
+        "peak_quiet_rest": false,
+        "peak_landing_agreed": true
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "peak-question",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "peak_ring_back": false,
+        "peak_quiet_rest": false,
+        "peak_landing_agreed": true
+      }
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "peak-question",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "peak_ring_back": false,
+        "peak_quiet_rest": false,
+        "peak_landing_agreed": true
+      }
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "peak-question",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "peak_ring_back": false,
+        "peak_quiet_rest": true,
+        "peak_landing_agreed": true
+      }
+    },
+    "choices": [
+      3,
+      0
+    ]
+  },
+  {
+    "scene": "peak-question",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "peak_ring_back": true,
+        "peak_quiet_rest": false,
+        "peak_landing_agreed": true
+      }
+    },
+    "choices": [
+      2,
+      0
+    ]
+  },
+  {
+    "scene": "peak-pockets",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "peak_pocket_inside": false
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "peak-pockets",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "peak_pocket_inside": false
+      }
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "peak-pockets",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "peak_pocket_inside": false
+      }
+    },
+    "choices": [
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "peak-pockets",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "peak_pocket_inside": false
+      }
+    },
+    "choices": [
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "peak-pockets",
+    "state": {
+      "form": "standing",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "peak_pocket_inside": false
+      }
+    },
+    "choices": [
+      2,
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "peak-pockets",
+    "state": {
+      "form": "standing",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "peak_pocket_inside": false
+      }
+    },
+    "choices": [
+      2,
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "peak-darn",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "peak_pocket_inside": false
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "peak-darn",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "peak_pocket_inside": false
+      }
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "peak-darn",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "peak_pocket_inside": false
+      }
+    },
+    "choices": [
+      1,
+      1
+    ]
+  },
+  {
+    "scene": "peak-darn",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "peak_pocket_inside": true
+      }
+    },
+    "choices": [
+      2,
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "peak-saucer",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "peak-saucer",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "peak-saucer",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "peak-saucer",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "francis",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      2,
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "peak-saucer",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "francis",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      2,
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "peak-wheels",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": true,
+        "closeHeroPop": false,
+        "looseCartWheels": true
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "peak-wheels",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": true,
+        "closeHeroPop": false,
+        "looseCartWheels": true
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "peak-wheels",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": true,
+        "closeHeroPop": false,
+        "looseCartWheels": true
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "peak-wheels",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": true,
+        "closeHeroPop": false,
+        "looseCartWheels": true
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      1
+    ]
+  },
+  {
+    "scene": "nile-two-doors",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_shared_address": false,
+        "nile_second_door": false
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "nile-two-doors",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_shared_address": false,
+        "nile_second_door": false
+      }
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "nile-two-doors",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_shared_address": false,
+        "nile_second_door": false
+      }
+    },
+    "choices": [
+      2,
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "nile-two-doors",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_shared_address": false,
+        "nile_second_door": false
+      }
+    },
+    "choices": [
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "nile-two-doors",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_shared_address": false,
+        "nile_second_door": false
+      }
+    },
+    "choices": [
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "nile-two-doors",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_shared_address": false,
+        "nile_second_door": false
+      }
+    },
+    "choices": [
+      2,
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "nile-half-post",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_shared_address": false,
+        "nile_second_door": false
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "nile-half-post",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_shared_address": false,
+        "nile_second_door": false
+      }
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "nile-half-post",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_shared_address": false,
+        "nile_second_door": true
+      }
+    },
+    "choices": [
+      3,
+      0
+    ]
+  },
+  {
+    "scene": "nile-half-post",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_shared_address": true,
+        "nile_second_door": false
+      }
+    },
+    "choices": [
+      2,
+      0
+    ]
+  },
+  {
+    "scene": "nile-courtyard",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_palm_witness": false
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "nile-courtyard",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_palm_witness": false
+      }
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "nile-courtyard",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_palm_witness": false
+      }
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "nile-courtyard",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_palm_witness": false
+      }
+    },
+    "choices": [
+      1,
+      1
+    ]
+  },
+  {
+    "scene": "nile-courtyard",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": true,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_palm_witness": false
+      }
+    },
+    "choices": [
+      2,
+      0
+    ]
+  },
+  {
+    "scene": "nile-courtyard",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": true,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_palm_witness": false
+      }
+    },
+    "choices": [
+      2,
+      1
+    ]
+  },
+  {
+    "scene": "nile-sweet",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_palm_witness": true
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "nile-sweet",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_palm_witness": true
+      }
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "nile-sweet",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_palm_witness": true
+      }
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "nile-sweet",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_palm_witness": true
+      }
+    },
+    "choices": [
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "nile-spoon",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_spoon_loan": false
+      }
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "nile-spoon",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_spoon_loan": false
+      }
+    },
+    "choices": [
+      1,
+      1
+    ]
+  },
+  {
+    "scene": "nile-spoon",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_spoon_loan": false
+      }
+    },
+    "choices": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "nile-spoon",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_spoon_loan": false
+      }
+    },
+    "choices": [
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "nile-spoon",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_spoon_loan": false
+      }
+    },
+    "choices": [
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "nile-spoon",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "lilith",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_spoon_loan": false
+      }
+    },
+    "choices": [
+      2,
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "nile-layertwo",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_spoon_loan": false
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "nile-layertwo",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_spoon_loan": false
+      }
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "nile-layertwo",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_spoon_loan": false
+      }
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "nile-layertwo",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_spoon_loan": false
+      }
+    },
+    "choices": [
+      1,
+      1
+    ]
+  },
+  {
+    "scene": "nile-layertwo",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "nile_spoon_loan": true
+      }
+    },
+    "choices": [
+      2,
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "industrial-francis-bench",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "industrial-francis-bench",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "industrial-francis-bench",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "industrial-francis-bench",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      1
+    ]
+  },
+  {
+    "scene": "industrial-francis-wheels",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": true,
+        "closeHeroPop": false,
+        "looseCartWheels": true
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "industrial-francis-wheels",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": true,
+        "closeHeroPop": false,
+        "looseCartWheels": true
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "industrial-francis-wheels",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": true,
+        "closeHeroPop": false,
+        "looseCartWheels": true
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "industrial-francis-wheels",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": true,
+        "closeHeroPop": false,
+        "looseCartWheels": true
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      1
+    ]
+  },
+  {
+    "scene": "industrial-mavis-fit",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "mavis_coat": false,
+        "mavis_cuff": false
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "industrial-mavis-fit",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "mavis_coat": false,
+        "mavis_cuff": false
+      }
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "industrial-mavis-fit",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "mavis_coat": false,
+        "mavis_cuff": false
+      }
+    },
+    "choices": [
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "industrial-mavis-fit",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "mavis_coat": false,
+        "mavis_cuff": false
+      }
+    },
+    "choices": [
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "industrial-mavis-home",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "mavis_coat": true,
+        "mavis_cuff": false
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "industrial-mavis-home",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "mavis_coat": true,
+        "mavis_cuff": false
+      }
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "industrial-mavis-home",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "mavis_coat": true,
+        "mavis_cuff": true
+      }
+    },
+    "choices": [
+      2,
+      0
+    ]
+  },
+  {
+    "scene": "industrial-verne-beat",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "industrial-verne-beat",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "industrial-verne-beat",
+    "state": {
+      "form": "standing",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      2,
+      0
+    ]
+  },
+  {
+    "scene": "industrial-verne-seat",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "industrial-verne-seat",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "industrial-verne-seat",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      2,
+      0
+    ]
+  },
+  {
+    "scene": "appetit-mina-jelly",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "appetit-mina-jelly",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "appetit-mina-jelly",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "appetit-mina-jelly",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      1
+    ]
+  },
+  {
+    "scene": "appetit-mina-stock",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "appetit-mina-stock",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "appetit-mina-stock",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "lilith",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      2,
+      0
+    ]
+  },
+  {
+    "scene": "appetit-orris-share",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "orris_shared": false
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "appetit-orris-share",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "orris_shared": false
+      }
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "appetit-orris-share",
+    "state": {
+      "form": "standing",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "orris_shared": false
+      }
+    },
+    "choices": [
+      2,
+      0
+    ]
+  },
+  {
+    "scene": "appetit-orris-reply",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "orris_shared": true
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "appetit-orris-reply",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "orris_shared": true
+      }
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "appetit-sal-diving",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "appetit-sal-diving",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "appetit-sal-diving",
+    "state": {
+      "form": "torso",
+      "wing": true,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      2,
+      0
+    ]
+  },
+  {
+    "scene": "appetit-sal-company",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "appetit-sal-company",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "appetit-sal-company",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "appetit-sal-company",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      1
+    ]
+  },
+  {
+    "scene": "beyond-iona-press",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "iona_lodged": false
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "beyond-iona-press",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "iona_lodged": false
+      }
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "beyond-iona-press",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": true,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "iona_lodged": false
+      }
+    },
+    "choices": [
+      2,
+      0
+    ]
+  },
+  {
+    "scene": "beyond-iona-clock",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "iona_lodged": true
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "beyond-iona-clock",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "iona_lodged": true
+      }
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "beyond-anwen-window",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "beyond-anwen-window",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "beyond-anwen-window",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "nose",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      2,
+      0
+    ]
+  },
+  {
+    "scene": "beyond-anwen-camera",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": true,
+        "closeHeroPop": true,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "beyond-anwen-camera",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": true,
+        "closeHeroPop": true,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "beyond-dot-goal",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "beyond-dot-goal",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "beyond-dot-goal",
+    "state": {
+      "form": "torso",
+      "wing": true,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      2,
+      0
+    ]
+  },
+  {
+    "scene": "beyond-dot-bench",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "beyond-dot-bench",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "beyond-dot-bench",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "francis",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      2,
+      0
+    ]
+  },
+  {
+    "scene": "maud-high-water",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "maudHems": false
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "maud-high-water",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "maudHems": false
+      }
+    },
+    "choices": [
+      1
+    ]
+  },
+  {
+    "scene": "maud-high-water",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "maudHems": false
+      }
+    },
+    "choices": [
+      2
+    ]
+  },
+  {
+    "scene": "maud-high-water",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "maudHems": false
+      }
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "maud-little-wash",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "maudHems": true
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "maud-little-wash",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "maudHems": true
+      }
+    },
+    "choices": [
+      1
+    ]
+  },
+  {
+    "scene": "maud-little-wash",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "maudHems": true
+      }
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "pip-vapour",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "pip-vapour",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "pip-vapour",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "pip-vapour",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1,
+      1
+    ]
+  },
+  {
+    "scene": "pip-deep-bed",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "pip-deep-bed",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1
+    ]
+  },
+  {
+    "scene": "pip-deep-bed",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "kiln-inventory",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "kiln-inventory",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1
+    ]
+  },
+  {
+    "scene": "kiln-inventory",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "kiln-inventory",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "nose",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      2
+    ]
+  },
+  {
+    "scene": "kiln-quiet",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "kiln-quiet",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1
+    ]
+  },
+  {
+    "scene": "kiln-quiet",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "kiln-quiet",
+    "state": {
+      "form": "torso",
+      "wing": true,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      2
+    ]
+  },
+  {
+    "scene": "lilith-downstairs",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "lilithFloor": false
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "lilith-downstairs",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "lilithFloor": false
+      }
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "lilith-downstairs",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "lilithFloor": false
+      }
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "lilith-downstairs",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "lilithFloor": false
+      }
+    },
+    "choices": [
+      1,
+      1
+    ]
+  },
+  {
+    "scene": "lilith-downstairs",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": true,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "lilithFloor": false
+      }
+    },
+    "choices": [
+      2
+    ]
+  },
+  {
+    "scene": "lilith-two-seats",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "lilithFloor": true
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "lilith-two-seats",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "lilithFloor": true
+      }
+    },
+    "choices": [
+      1,
+      0
+    ]
+  },
+  {
+    "scene": "lilith-two-seats",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "lilithFloor": true
+      }
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "lilith-two-seats",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "lilithFloor": true
+      }
+    },
+    "choices": [
+      1,
+      1
+    ]
+  },
+  {
+    "scene": "una-cricket",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "una-cricket",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1
+    ]
+  },
+  {
+    "scene": "una-cricket",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "una-rain-letter",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "una-rain-letter",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1
+    ]
+  },
+  {
+    "scene": "una-rain-letter",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "una-rain-letter",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "francis",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      2
+    ]
+  },
+  {
+    "scene": "mags-pockets",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "mags-pockets",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1
+    ]
+  },
+  {
+    "scene": "mags-pockets",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "mags-pockets",
+    "state": {
+      "form": "standing",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      2
+    ]
+  },
+  {
+    "scene": "mags-train-wheels",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": true,
+        "closeHeroPop": false,
+        "looseCartWheels": true
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "mags-train-wheels",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": true,
+        "closeHeroPop": false,
+        "looseCartWheels": true
+      },
+      "flags": {}
+    },
+    "choices": [
+      1
+    ]
+  },
+  {
+    "scene": "mags-train-wheels",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": true,
+        "closeHeroPop": false,
+        "looseCartWheels": true
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "ferrule-six-towers",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "ferruleBench": false
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "ferrule-six-towers",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "ferruleBench": false
+      }
+    },
+    "choices": [
+      1
+    ]
+  },
+  {
+    "scene": "ferrule-six-towers",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "ferruleBench": false
+      }
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "ferrule-house-full",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "ferruleBench": true
+      }
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "ferrule-house-full",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "ferruleBench": true
+      }
+    },
+    "choices": [
+      1
+    ]
+  },
+  {
+    "scene": "ferrule-house-full",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {
+        "ferruleBench": true
+      }
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "jean-matinee",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "jean-matinee",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1
+    ]
+  },
+  {
+    "scene": "jean-matinee",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "jean-close-up",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": true,
+        "closeHeroPop": true,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "jean-close-up",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": true,
+        "closeHeroPop": true,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1
+    ]
+  },
+  {
+    "scene": "jean-close-up",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": true,
+        "closeHeroPop": true,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "velvet-yellow-three",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "velvet-yellow-three",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1
+    ]
+  },
+  {
+    "scene": "velvet-yellow-three",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      2
+    ]
+  },
+  {
+    "scene": "velvet-yellow-three",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      1
+    ]
+  },
+  {
+    "scene": "velvet-small-print",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "velvet-small-print",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      1
+    ]
+  },
+  {
+    "scene": "velvet-small-print",
+    "state": {
+      "form": "torso",
+      "wing": false,
+      "heart": false,
+      "companion": "none",
+      "jank": {
+        "enabled": false,
+        "closeHeroPop": false,
+        "looseCartWheels": false
+      },
+      "flags": {}
+    },
+    "choices": [
+      0,
+      1
+    ]
+  }
+]

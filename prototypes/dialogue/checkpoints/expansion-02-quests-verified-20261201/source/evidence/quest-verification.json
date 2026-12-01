@@ -1,0 +1,222 @@
+{
+  "scope": "Actual complete quest transactions from fresh facts, plus declared consequences and migration",
+  "quests": [
+    {
+      "id": "pelican-moult",
+      "region": "dead-sea",
+      "scenes": 3,
+      "outcomes": 2,
+      "stages": 3,
+      "choices": 29,
+      "bodySituations": 16,
+      "reachableNotebookStates": 112
+    },
+    {
+      "id": "undertow-ball",
+      "region": "dead-sea",
+      "scenes": 3,
+      "outcomes": 2,
+      "stages": 3,
+      "choices": 28,
+      "bodySituations": 16,
+      "reachableNotebookStates": 112
+    },
+    {
+      "id": "hollow-champion",
+      "region": "heights",
+      "scenes": 3,
+      "outcomes": 2,
+      "stages": 3,
+      "choices": 28,
+      "bodySituations": 16,
+      "reachableNotebookStates": 112
+    },
+    {
+      "id": "cold-dance",
+      "region": "heights",
+      "scenes": 3,
+      "outcomes": 2,
+      "stages": 3,
+      "choices": 28,
+      "bodySituations": 16,
+      "reachableNotebookStates": 112
+    },
+    {
+      "id": "borrowed-flood",
+      "region": "de-nile",
+      "scenes": 3,
+      "outcomes": 2,
+      "stages": 3,
+      "choices": 28,
+      "bodySituations": 16,
+      "reachableNotebookStates": 112
+    },
+    {
+      "id": "long-crocodile",
+      "region": "de-nile",
+      "scenes": 3,
+      "outcomes": 2,
+      "stages": 3,
+      "choices": 28,
+      "bodySituations": 16,
+      "reachableNotebookStates": 112
+    },
+    {
+      "id": "magnetcoat",
+      "region": "industrial",
+      "scenes": 3,
+      "outcomes": 2,
+      "stages": 3,
+      "choices": 26,
+      "bodySituations": 2,
+      "reachableNotebookStates": 14
+    },
+    {
+      "id": "washsilk",
+      "region": "industrial",
+      "scenes": 3,
+      "outcomes": 2,
+      "stages": 3,
+      "choices": 26,
+      "bodySituations": 2,
+      "reachableNotebookStates": 14
+    },
+    {
+      "id": "heelprint",
+      "region": "industrial",
+      "scenes": 3,
+      "outcomes": 2,
+      "stages": 3,
+      "choices": 26,
+      "bodySituations": 2,
+      "reachableNotebookStates": 14
+    },
+    {
+      "id": "silvercup",
+      "region": "bone-appetit",
+      "scenes": 3,
+      "outcomes": 2,
+      "stages": 3,
+      "choices": 26,
+      "bodySituations": 2,
+      "reachableNotebookStates": 14
+    },
+    {
+      "id": "bakersmorning",
+      "region": "bone-appetit",
+      "scenes": 3,
+      "outcomes": 2,
+      "stages": 3,
+      "choices": 26,
+      "bodySituations": 2,
+      "reachableNotebookStates": 14
+    },
+    {
+      "id": "fenssupper",
+      "region": "bone-appetit",
+      "scenes": 3,
+      "outcomes": 2,
+      "stages": 3,
+      "choices": 26,
+      "bodySituations": 4,
+      "reachableNotebookStates": 28
+    },
+    {
+      "id": "lightfare",
+      "region": "great-beyond",
+      "scenes": 3,
+      "outcomes": 2,
+      "stages": 3,
+      "choices": 26,
+      "bodySituations": 2,
+      "reachableNotebookStates": 14
+    },
+    {
+      "id": "cometnight",
+      "region": "great-beyond",
+      "scenes": 3,
+      "outcomes": 2,
+      "stages": 3,
+      "choices": 26,
+      "bodySituations": 2,
+      "reachableNotebookStates": 14
+    },
+    {
+      "id": "moonholiday",
+      "region": "great-beyond",
+      "scenes": 3,
+      "outcomes": 2,
+      "stages": 3,
+      "choices": 26,
+      "bodySituations": 4,
+      "reachableNotebookStates": 28
+    },
+    {
+      "id": "mw_bough",
+      "region": "mourning-wood",
+      "scenes": 3,
+      "outcomes": 2,
+      "stages": 3,
+      "choices": 24,
+      "bodySituations": 2,
+      "reachableNotebookStates": 18
+    },
+    {
+      "id": "mw_nose",
+      "region": "mourning-wood",
+      "scenes": 3,
+      "outcomes": 2,
+      "stages": 3,
+      "choices": 24,
+      "bodySituations": 2,
+      "reachableNotebookStates": 18
+    },
+    {
+      "id": "nc_shift",
+      "region": "necropolis",
+      "scenes": 3,
+      "outcomes": 2,
+      "stages": 3,
+      "choices": 24,
+      "bodySituations": 4,
+      "reachableNotebookStates": 36
+    },
+    {
+      "id": "nc_tape",
+      "region": "necropolis",
+      "scenes": 3,
+      "outcomes": 2,
+      "stages": 3,
+      "choices": 24,
+      "bodySituations": 2,
+      "reachableNotebookStates": 18
+    },
+    {
+      "id": "sg_knock",
+      "region": "scareground",
+      "scenes": 3,
+      "outcomes": 2,
+      "stages": 3,
+      "choices": 24,
+      "bodySituations": 2,
+      "reachableNotebookStates": 18
+    },
+    {
+      "id": "sg_duck",
+      "region": "scareground",
+      "scenes": 3,
+      "outcomes": 2,
+      "stages": 3,
+      "choices": 24,
+      "bodySituations": 2,
+      "reachableNotebookStates": 18
+    }
+  ],
+  "status": "PASS",
+  "totalQuests": 21,
+  "outcomes": 42,
+  "newChoiceWitnesses": 547,
+  "actualSceneTransactions": 2658,
+  "preservedOriginalScenes": 56,
+  "migration": "v0.3 notebook facts and history retained"
+}

@@ -1,5 +1,14 @@
 # Dialogue fieldbook evidence
 
+## Current quest expansion, v0.4
+
+The current delivery is the owner-requested quest expansion documented in
+[QA-EXPANSION.md](QA-EXPANSION.md). Its standalone is 424,077 bytes, SHA256
+`0bfe73e3994ebfb979e98c33cc938c77ca306160b3e05af8b9d16a1a0d20b5a9`.
+The v0.3 report below is retained as historical evidence and is not the current artifact identity.
+
+## Historical v0.3 evidence
+
 Date: 2026-12-01. Candidate branch `codex/bon3d-dialogue-20261201`, base `07f9a86`.
 Identity: `dialogue-fieldbook-0.3.0`. Original game build identity is unchanged.
 

@@ -1,0 +1,55 @@
+{
+  "kind": "DOM interaction simulation",
+  "artifact": "fieldbook.html",
+  "sha256": "7dbf15220f75d8d9bef36e927d9d5edc09aa6e4cf09f1bc41c414e5c9eb9653c",
+  "bytes": 424079,
+  "environment": "Node 24.14.1, vm with explicit DOM/storage/download doubles",
+  "exclusions": "No browser execution, rendering, layout, real disk downloads, native file chooser, touch, controller or device evidence.",
+  "groups": [
+    {
+      "name": "Opening, atlas and resident selection",
+      "status": "passed"
+    },
+    {
+      "name": "Draft branch, input locks, temporary favor and Escape rollback",
+      "status": "passed"
+    },
+    {
+      "name": "Finish a favor and surface the unlocked return exchange",
+      "status": "passed"
+    },
+    {
+      "name": "Quick situations, individual switches, local fact control and editorial reread",
+      "status": "passed"
+    },
+    {
+      "name": "Body-gated action label, disabled key selection and available alternate",
+      "status": "passed"
+    },
+    {
+      "name": "Desk search, staging a gated draft, cross-resident selection and leave button",
+      "status": "passed"
+    },
+    {
+      "name": "Notebook and transcript export through generated download links",
+      "status": "passed"
+    },
+    {
+      "name": "Restore through storage, two-click fresh notebook and file import",
+      "status": "passed"
+    },
+    {
+      "name": "Quest board follows complete outcome routes without staging quest facts",
+      "status": "passed"
+    },
+    {
+      "name": "Legacy notebook is copied forward without overwriting the v0.3 storage key",
+      "status": "passed"
+    },
+    {
+      "name": "Inconsistent manually staged quest facts explain recovery without repeated notices",
+      "status": "passed"
+    }
+  ],
+  "status": "passed"
+}

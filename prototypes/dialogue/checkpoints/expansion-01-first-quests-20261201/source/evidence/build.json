@@ -1,0 +1,19 @@
+{
+  "artifact": "fieldbook.html",
+  "version": "dialogue-fieldbook-0.4.0",
+  "bytes": 215162,
+  "sha256": "3b67d949e7eee836c8c93b7263ffed354c5a8e52bc6fcb79dfdb72d68b03e6d9",
+  "npcs": 28,
+  "scenes": 68,
+  "quests": 4,
+  "outcomes": 8,
+  "barks": 131,
+  "files": [
+    "arrival.json",
+    "coast-peak-tombs.json",
+    "factory-kitchen-stars.json",
+    "forest-city-park.json",
+    "quests-coast-peak-tombs.json",
+    "quests-forest-city-park.json"
+  ]
+}

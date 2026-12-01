@@ -1,7 +1,7 @@
 (() => {
   'use strict';
-  const { Runner, VERSION, explain, matches, get, initial } = DialogueCore;
-  const bank = DIALOGUE_BANK, runner = new Runner(bank), STORAGE = 'bon3dr.dialogue.fieldbook.v3';
+  const { Runner, VERSION, explain, matches, get, initial, allFlags, questView } = DialogueCore;
+  const bank = DIALOGUE_BANK, runner = new Runner(bank), STORAGE = 'bon3dr.dialogue.fieldbook.v4', LEGACY_STORAGE = 'bon3dr.dialogue.fieldbook.v3';
   const $ = id => document.getElementById(id);
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const regions = [
@@ -17,7 +17,7 @@
   ].map(([id,name,tag,description,landmark,color,art]) => ({id,name,tag,description,landmark,color,art}));
   let regionId = 'necropolis', npcId = bank.npcs.find(n => n.id === 'morrow')?.id || bank.npcs[0]?.id;
   let storageOK = true, noticeTimer, freshArmed = false;
-  try { const raw = localStorage.getItem(STORAGE); if (raw) runner.restore(JSON.parse(raw)); } catch { storageOK = false; }
+  try { const raw = localStorage.getItem(STORAGE) || localStorage.getItem(LEGACY_STORAGE); if (raw) runner.restore(JSON.parse(raw)); } catch { storageOK = false; }
   function notice(message) { $('notice').textContent = message; clearTimeout(noticeTimer); noticeTimer = setTimeout(() => { $('notice').textContent = ''; }, 5500); }
   function persist() {
     try { localStorage.setItem(STORAGE, JSON.stringify(runner.save())); storageOK = true; } catch { storageOK = false; }
@@ -69,17 +69,34 @@
     $('flags').innerHTML=(npc?.flags || []).map(f=>`<label class="toggle" title="${esc(f.description)}"><input type="checkbox" data-flag="${esc(f.id)}" ${get(runner.state,'flags.'+f.id)?'checked':''}> ${esc(f.label)}</label>`).join('') || '<p class="small muted">No local facts for this resident.</p>';
     $('condition-lock').textContent=runner.active?'Conditions are held for this exchange. Finish or leave to restage.':'';
     $('body-preview').innerHTML=bodyArt();
-    renderDialogue(npc); renderArchive(); renderJournal(); persist();
+    renderQuests(); renderDialogue(npc); renderArchive(); renderJournal(); persist();
+  }
+  function renderQuests() {
+    const quests=(bank.quests || []).filter(q=>q.region===regionId);
+    $('quest-count').textContent=`${quests.filter(q=>questView(q,runner.state).status==='complete').length} / ${quests.length} settled`;
+    $('quest-list').innerHTML=quests.map(q=>{
+      const view=questView(q,runner.state),stage=view.stage;
+      const scenes=(stage?.scenes||[]).map(id=>bank.scenes.find(s=>s.id===id)).filter(Boolean);
+      const activeRelations=q.flags.filter(f=>f.kind==='relationship'&&get(runner.state,'flags.'+f.id));
+      return `<article class="quest-card ${view.status==='complete'?'settled':''}"><div class="quest-kicker">${view.status==='complete'?'SETTLED / DRAFT OUTCOME':view.status==='active'?'OPEN OBLIGATION':'STAGED FACTS CONFLICT'}</div><h4>${esc(q.title)}</h4><p>${esc(q.summary)}</p>${stage?`<div class="quest-step"><b>${esc(stage.title)}</b><p>${esc(stage.description)}</p></div>`:''}${view.outcome?`<div class="quest-outcome"><b>${esc(view.outcome.title)}</b><p>${esc(view.outcome.text)}</p></div>`:''}${view.status==='conflict'?'<p class="reason">These manually staged facts do not describe one clear step. Reset this quest or inspect its facts.</p>':''}${activeRelations.length?`<div class="relation-list">${activeRelations.map(f=>`<span title="${esc(f.description)}">${esc(f.label)}</span>`).join('')}</div>`:''}<div class="quest-actions">${scenes.map(s=>{const why=explain(runner.state,s.when);return `<button data-quest-start="${esc(s.id)}" ${runner.active||why.length?'disabled':''}>${esc(bank.npcs.find(n=>n.id===s.npc).name)} · ${esc(s.title)}</button>${why.length?`<p class="small reason">${esc(why.join(' · '))}</p>`:''}`;}).join('')}</div><details class="quest-tools"><summary>Compare this quest's draft paths</summary><p class="small muted">Restart only this quest to try another outcome. Other quests and the original conversations are kept. Manual fact controls below are for writing experiments.</p><button class="quiet" data-quest-reset="${esc(q.id)}" ${runner.active?'disabled':''}>Restart this quest's notebook state</button>${q.flags.map(f=>`<label class="toggle" title="${esc(f.description)}"><input type="checkbox" data-quest-flag="${esc(f.id)}" ${get(runner.state,'flags.'+f.id)?'checked':''} ${runner.active?'disabled':''}>${esc(f.label)}${f.kind==='relationship'?' · relationship':''}</label>`).join('')}</details></article>`;
+    }).join('') || '<p class="small muted">No quest drafts in this checkpoint for this destination.</p>';
+  }
+  function relationships(npc) {
+    const facts=allFlags(bank).filter(f=>f.kind==='relationship'&&f.owner===npc.id&&get(runner.state,'flags.'+f.id));
+    return facts.length?`<div class="relation-list" aria-label="Relationship consequences">${facts.map(f=>`<span title="${esc(f.description)}">${esc(f.label)}</span>`).join('')}</div>`:'';
   }
   function renderDialogue(npc) {
     if(!npc){$('dialogue').innerHTML='<p class="empty">Choose a destination with residents.</p>';return;}
     const active=runner.active,node=runner.node(),scene=runner.scene(),available=runner.eligible(npc.id);
     const header=`<div class="speaker-row">${portrait(npc)}<div><h3>${esc(node?.speaker || npc.name)}</h3><small>${esc(npc.role)}</small></div></div>`;
     if(!active){
-      $('dialogue').innerHTML=header+`<div class="scene-title">${available.length?'An unread exchange is available':'A familiar face'}</div><p class="line">${esc(available[0]?.title || 'Stay a moment.')}</p><p class="small muted">${esc(npc.voice)}</p><button class="primary" data-action="talk">${available.length?'Start conversation':'Hear a passing remark'}</button><div class="dialogue-bottom"><small>${available.length} eligible unread drafts. ${runner.candidates(npc.id).length} total for this resident. Choices and notebook facts remain local.</small></div>`;return;
+      $('dialogue').innerHTML=header+`<div class="scene-title">${available.length?'An exchange is available':'A familiar face'}</div><p class="line">${esc(available[0]?.title || 'Stay a moment.')}</p><p class="small muted">${esc(npc.voice)}</p>${relationships(npc)}<button class="primary" data-action="talk">${available.length?'Start conversation':'Hear a passing remark'}</button><div class="dialogue-bottom"><small>${available.length} available drafts, including repeatable quest offers. ${runner.candidates(npc.id).length} total for this resident. Choices and notebook facts remain local.</small></div>`;return;
     }
     const choices=runner.choices();
     $('dialogue').innerHTML=header+`<div class="scene-title">${esc(scene?.title || 'Passing remark')} ${active.reread?' / EDITORIAL REREAD':''}</div><p class="line ${node.speaker==='Stage'?'stage-line':''}">${esc(node.text)}</p><div class="choices">${node.end?'<button class="primary" data-action="finish">Finish exchange <span aria-hidden="true">↗</span></button>':choices.map(c=>`<button class="choice" data-choice="${c.index}" ${!c.available?'disabled':''}><span class="key">${c.index+1}</span><span class="choice-text">${esc(c.text)}${c.reasons.length?`<small>${esc(c.reasons.join(' · '))}</small>`:''}${active.reread&&c.effects?.length?'<small>Reread: notebook facts will not change.</small>':''}</span></button>`).join('')}</div><div class="dialogue-bottom"><small>${active.reread?'Editorial reread. Does not consume a scene or change facts.':'Finish to commit this exchange. Leaving rolls back its local facts.'}</small><button class="quiet" data-action="abort">Leave exchange</button></div>`;
+    if(runner.active&&!runner.node().end&&!runner.choices().some(c=>c.available)){
+      $('dialogue').innerHTML='<p class="small reason">These staged facts leave no response here. Leave the exchange and restart this quest, or use its fact controls to restore the chosen method.</p>'+$('dialogue').innerHTML;
+    }
   }
   function renderArchive() {
     const query=$('search').value.toLowerCase().trim();
@@ -98,6 +115,8 @@
     const b=event.target.closest('button'); if(!b||b.disabled)return;
     if(b.dataset.region){regionId=b.dataset.region;npcId=bank.npcs.find(n=>n.region===regionId)?.id;render();}
     if(b.dataset.npc){npcId=b.dataset.npc;render();}
+    if(b.dataset.questStart){const scene=bank.scenes.find(s=>s.id===b.dataset.questStart);if(!scene||runner.active)return;npcId=scene.npc;regionId=bank.npcs.find(n=>n.id===npcId).region;runner.start(scene.id);render();$('conversation').scrollIntoView({block:'center'});focusConversation();}
+    if(b.dataset.questReset){runner.resetQuest(b.dataset.questReset);render();notice('This quest is ready for another path. Other notebook progress is preserved.');}
     if(b.dataset.action){const a=b.dataset.action;if(a==='talk')runner.talk(npcId);if(a==='finish')runner.finish();if(a==='abort')runner.abort();render();focusConversation();}
     if(b.dataset.choice!==undefined){runner.choose(Number(b.dataset.choice));render();focusConversation();}
     if(b.dataset.reread){const scene=bank.scenes.find(s=>s.id===b.dataset.reread);npcId=scene.npc;regionId=bank.npcs.find(n=>n.id===npcId).region;runner.start(scene.id,true);render();$('conversation').scrollIntoView({block:'center'});focusConversation();}
@@ -110,6 +129,7 @@
   for(const key of ['form','wing','heart','companion']) $(key).addEventListener('change',()=>{runner.configure({[key]:['wing','heart'].includes(key)?$(key).checked:$(key).value});$('preset').value='custom';render();});
   for(const key of ['enabled','closeHeroPop','looseCartWheels']) $('jank-'+key).addEventListener('change',()=>{runner.configure({['jank.'+key]:$('jank-'+key).checked});$('preset').value='custom';render();});
   $('flags').addEventListener('change',e=>{if(e.target.dataset.flag){runner.configure({['flags.'+e.target.dataset.flag]:e.target.checked});render();}});
+  $('quest-list').addEventListener('change',e=>{if(e.target.dataset.questFlag&&!runner.active){runner.configure({['flags.'+e.target.dataset.questFlag]:e.target.checked});render();}});
   $('modern').addEventListener('click',()=>{runner.configure({'jank.enabled':false,'jank.closeHeroPop':false,'jank.looseCartWheels':false});$('preset').value='custom';render();});
   $('preset').addEventListener('change',()=>{
     const p=$('preset').value;if(p==='custom')return;
@@ -127,7 +147,7 @@
   $('export-notebook').addEventListener('click',()=>download('bon3dr-dialogue-notebook.json',JSON.stringify(runner.save(),null,2),'application/json'));
   $('export-transcript').addEventListener('click',()=>download('bon3dr-dialogue-transcript.txt','Bon3D/R dialogue drafts, not canon\n'+VERSION+'\n\n'+runner.transcript.map(e=>`${e.sequence}. ${e.type}${e.speaker?' / '+e.speaker:''}: ${e.text||e.scene||e.id||JSON.stringify(e.patch||{})}${e.effects?.length?' | '+JSON.stringify(e.effects):''}`).join('\n\n'),'text/plain'));
   $('import-button').addEventListener('click',()=>$('import-file').click());
-  $('import-file').addEventListener('change',async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>3000000)throw new Error('Notebook exceeds the 3 MB import limit.');const data=JSON.parse(await f.text());runner.restore(data);$('preset').value='custom';render();notice('Notebook restored. No game save was read or written.');}catch(error){notice('Import declined: '+error.message);}finally{e.target.value='';}});
+  $('import-file').addEventListener('change',async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>12000000)throw new Error('Notebook exceeds the 12 MB import limit.');const data=JSON.parse(await f.text());runner.restore(data);$('preset').value='custom';render();notice('Notebook restored. No game save was read or written.');}catch(error){notice('Import declined: '+error.message);}finally{e.target.value='';}});
   $('reset').addEventListener('click',()=>{
     if(!freshArmed){freshArmed=true;$('reset').textContent='Confirm fresh notebook';notice('Export first if you want to keep this notebook. Click again to reset.');setTimeout(()=>{freshArmed=false;$('reset').textContent='Start a fresh notebook';},7000);return;}
     const fresh=new Runner(bank);runner.restore(fresh.save());freshArmed=false;$('reset').textContent='Start a fresh notebook';$('preset').value='custom';render();notice('Fresh notebook started. Draft content is unchanged.');
