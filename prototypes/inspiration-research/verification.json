@@ -1,0 +1,137 @@
+{
+  "verified_utc": "2026-12-01T22:31:37.5556595Z",
+  "kind": "Research document integrity only; no application tests, build or gameplay",
+  "branch": "codex/bon3d-inspiration-research-20261201",
+  "head": "64a5dd08041abc1e2f5d59aafd2c9f60b3b2ae20",
+  "registers": [
+    {
+      "file": "01-mario64-sources.csv",
+      "rows": 13,
+      "schema_ok": true
+    },
+    {
+      "file": "02-sunshine-sources.csv",
+      "rows": 12,
+      "schema_ok": true
+    },
+    {
+      "file": "03-odyssey-sources.csv",
+      "rows": 21,
+      "schema_ok": true
+    },
+    {
+      "file": "04-banjo-family-sources.csv",
+      "rows": 17,
+      "schema_ok": true
+    },
+    {
+      "file": "05-ocarina-sources.csv",
+      "rows": 11,
+      "schema_ok": true
+    },
+    {
+      "file": "06-botw-sources.csv",
+      "rows": 18,
+      "schema_ok": true
+    },
+    {
+      "file": "07-totk-sources.csv",
+      "rows": 23,
+      "schema_ok": true
+    },
+    {
+      "file": "08-paper-mario-sources.csv",
+      "rows": 19,
+      "schema_ok": true
+    },
+    {
+      "file": "09-sonic-adventure-sources.csv",
+      "rows": 12,
+      "schema_ok": true
+    },
+    {
+      "file": "10-conker-sources.csv",
+      "rows": 17,
+      "schema_ok": true
+    },
+    {
+      "file": "11-movement-sources.csv",
+      "rows": 25,
+      "schema_ok": true
+    },
+    {
+      "file": "12-world-structure-sources.csv",
+      "rows": 24,
+      "schema_ok": true
+    },
+    {
+      "file": "13-systemic-interaction-sources.csv",
+      "rows": 23,
+      "schema_ok": true
+    },
+    {
+      "file": "14-tone-provenance-sources.csv",
+      "rows": 23,
+      "schema_ok": true
+    },
+    {
+      "file": "15-art-direction-sources.csv",
+      "rows": 45,
+      "schema_ok": true
+    },
+    {
+      "file": "16-implementation-sources.csv",
+      "rows": 38,
+      "schema_ok": true
+    }
+  ],
+  "evidence_records": 341,
+  "public_unique_urls": 176,
+  "access_counts": [
+    {
+      "status": "IMAGE_VIEWED",
+      "records": 6
+    },
+    {
+      "status": "INACCESSIBLE",
+      "records": 4
+    },
+    {
+      "status": "LINK_ONLY",
+      "records": 21
+    },
+    {
+      "status": "LOCAL_READ",
+      "records": 147
+    },
+    {
+      "status": "METADATA_ONLY",
+      "records": 23
+    },
+    {
+      "status": "PAGE_READ",
+      "records": 133
+    },
+    {
+      "status": "SEARCH_EXCERPT",
+      "records": 5
+    },
+    {
+      "status": "TRANSCRIPT_READ",
+      "records": 2
+    }
+  ],
+  "media_records": 47,
+  "metadata_chapter_locators": 15,
+  "duplicate_ids": [],
+  "invalid_access_status": [],
+  "broken_current_markdown_links": [],
+  "unresolved_combined_local_sources": [],
+  "new_em_dashes": [],
+  "tracked_diff_paths": [],
+  "untracked_outside_scope": [],
+  "current_report_count": 16,
+  "frozen_early_snapshot_links": "Retain originating research-root context; excluded from live link resolution",
+  "external_urls": "Not fetched again; source statuses retained from workers",
+  "pass": true
+}

@@ -1,0 +1,94 @@
+{
+  "recorded_utc": "2026-12-01T22:31:04.0623810Z",
+  "surface": "native collaboration.spawn_agent and list_agents",
+  "requested_worker_model": "gpt-6.2-sol",
+  "requested_reasoning_effort": "high",
+  "fork_turns": "none",
+  "accepted_launches": 16,
+  "completed_workers": 16,
+  "backend_model_attested": false,
+  "lead_astra_ultra_verified": false,
+  "lead_limit": "Current lead model and reasoning configuration not exposed by controls",
+  "workers": [
+    {
+      "task": "/root/r01_mario64",
+      "launch_accepted": true,
+      "final_status": "completed"
+    },
+    {
+      "task": "/root/r02_sunshine",
+      "launch_accepted": true,
+      "final_status": "completed"
+    },
+    {
+      "task": "/root/r03_odyssey",
+      "launch_accepted": true,
+      "final_status": "completed"
+    },
+    {
+      "task": "/root/r04_banjo",
+      "launch_accepted": true,
+      "final_status": "completed"
+    },
+    {
+      "task": "/root/r05_ocarina",
+      "launch_accepted": true,
+      "final_status": "completed"
+    },
+    {
+      "task": "/root/r06_botw",
+      "launch_accepted": true,
+      "final_status": "completed"
+    },
+    {
+      "task": "/root/r07_totk",
+      "launch_accepted": true,
+      "final_status": "completed"
+    },
+    {
+      "task": "/root/r08_paper_mario",
+      "launch_accepted": true,
+      "final_status": "completed"
+    },
+    {
+      "task": "/root/r09_sonic",
+      "launch_accepted": true,
+      "final_status": "completed"
+    },
+    {
+      "task": "/root/r10_conker",
+      "launch_accepted": true,
+      "final_status": "completed"
+    },
+    {
+      "task": "/root/r11_movement",
+      "launch_accepted": true,
+      "final_status": "completed"
+    },
+    {
+      "task": "/root/r12_world",
+      "launch_accepted": true,
+      "final_status": "completed"
+    },
+    {
+      "task": "/root/r13_systems",
+      "launch_accepted": true,
+      "final_status": "completed"
+    },
+    {
+      "task": "/root/r14_tone",
+      "launch_accepted": true,
+      "final_status": "completed"
+    },
+    {
+      "task": "/root/r15_art",
+      "launch_accepted": true,
+      "final_status": "completed"
+    },
+    {
+      "task": "/root/r16_implementation",
+      "launch_accepted": true,
+      "final_status": "completed"
+    }
+  ]
+}
