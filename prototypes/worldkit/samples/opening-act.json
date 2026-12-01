@@ -1,0 +1,355 @@
+{
+  "format": "bon3d-worldkit-candidate",
+  "version": 1,
+  "id": "opening_act",
+  "name": "Opening act: rewards and revisits",
+  "notes": "Candidate graph abstraction of local src/sim/level.ts and src/data/defs.ts at 07f9a86. Existing checkpoint positions are retained where shown. Boss completion is an abstract node grant. Traversal lines are authoring assumptions, not collision or playable-route proof. No atlas or game-loader integration.",
+  "start": "cp_spawn",
+  "initialCapabilities": [
+    "roll"
+  ],
+  "capabilities": [
+    {
+      "id": "roll",
+      "label": "Torso roll"
+    },
+    {
+      "id": "rail_unlocked",
+      "label": "Francis friendship / rail access"
+    },
+    {
+      "id": "glide",
+      "label": "Bone Wing glide"
+    },
+    {
+      "id": "heart",
+      "label": "Heart On"
+    },
+    {
+      "id": "latch_gate",
+      "label": "World edge latch"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cp_spawn",
+      "label": "The Big Finish",
+      "x": 0,
+      "y": 0,
+      "z": 13,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "cp_arena",
+      "label": "Arena bell",
+      "x": 13,
+      "y": 0,
+      "z": 2.5,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "cp_town",
+      "label": "Dead End",
+      "x": 32.4,
+      "y": 0,
+      "z": 0,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "cp_yard",
+      "label": "Francis approach",
+      "x": 38,
+      "y": 0,
+      "z": 20.4,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "francis_reward",
+      "label": "Francis reconciliation",
+      "x": 38,
+      "y": 0,
+      "z": 33,
+      "kind": "landmark",
+      "grants": [
+        "rail_unlocked"
+      ]
+    },
+    {
+      "id": "cp_stationA",
+      "label": "Dead End Station",
+      "x": 56.8,
+      "y": 0.5,
+      "z": -0.9,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "cp_stationB",
+      "label": "Belfry Works Station",
+      "x": 17,
+      "y": 14,
+      "z": -46.2,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "cp_bat",
+      "label": "Belfry Door",
+      "x": -32,
+      "y": 20,
+      "z": -62,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "bat_reward",
+      "label": "Nose Fur Alpha 2 reward",
+      "x": -32,
+      "y": 20,
+      "z": -50,
+      "kind": "landmark",
+      "grants": [
+        "glide"
+      ]
+    },
+    {
+      "id": "cp_terrace",
+      "label": "Wing School",
+      "x": -38,
+      "y": 20,
+      "z": -39.8,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "cp_t2",
+      "label": "Halfway Perch",
+      "x": -49,
+      "y": 16,
+      "z": -22,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "cp_lilith",
+      "label": "The Old Flame",
+      "x": -54,
+      "y": 8,
+      "z": -11.2,
+      "kind": "checkpoint",
+      "grants": [
+        "heart"
+      ]
+    },
+    {
+      "id": "latch_reward",
+      "label": "Heart latch opened",
+      "x": -69.4,
+      "y": 8,
+      "z": 0,
+      "kind": "waypoint",
+      "grants": [
+        "latch_gate"
+      ]
+    },
+    {
+      "id": "cp_threshold",
+      "label": "World's Edge",
+      "x": -71,
+      "y": 8,
+      "z": 0.6,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "north_ledge",
+      "label": "Wing revisit ledge",
+      "x": 0,
+      "y": 7,
+      "z": -16,
+      "kind": "landmark",
+      "grants": []
+    }
+  ],
+  "routes": [
+    {
+      "id": "roll_tutorial",
+      "from": "cp_spawn",
+      "to": "cp_arena",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [
+        "roll"
+      ],
+      "via": []
+    },
+    {
+      "id": "causeway",
+      "from": "cp_arena",
+      "to": "cp_town",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "yard_approach",
+      "from": "cp_town",
+      "to": "cp_yard",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "francis_encounter",
+      "from": "cp_yard",
+      "to": "francis_reward",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "station_gate",
+      "from": "cp_town",
+      "to": "cp_stationA",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [
+        "rail_unlocked"
+      ],
+      "via": []
+    },
+    {
+      "id": "rail_main",
+      "from": "cp_stationA",
+      "to": "cp_stationB",
+      "bidirectional": true,
+      "kind": "rail",
+      "requires": [
+        "rail_unlocked"
+      ],
+      "via": [
+        {
+          "x": 64,
+          "y": 6,
+          "z": -26
+        },
+        {
+          "x": 40,
+          "y": 12,
+          "z": -48
+        }
+      ]
+    },
+    {
+      "id": "belfry_climb",
+      "from": "cp_stationB",
+      "to": "cp_bat",
+      "bidirectional": true,
+      "kind": "jump",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "bat_encounter",
+      "from": "cp_bat",
+      "to": "bat_reward",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "wing_school",
+      "from": "bat_reward",
+      "to": "cp_terrace",
+      "bidirectional": true,
+      "kind": "glide",
+      "requires": [
+        "glide"
+      ],
+      "via": []
+    },
+    {
+      "id": "terrace_gap",
+      "from": "cp_terrace",
+      "to": "cp_t2",
+      "bidirectional": true,
+      "kind": "glide",
+      "requires": [
+        "glide"
+      ],
+      "via": []
+    },
+    {
+      "id": "old_flame",
+      "from": "cp_t2",
+      "to": "cp_lilith",
+      "bidirectional": true,
+      "kind": "glide",
+      "requires": [
+        "glide"
+      ],
+      "via": []
+    },
+    {
+      "id": "heart_gate",
+      "from": "cp_lilith",
+      "to": "latch_reward",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [
+        "heart"
+      ],
+      "via": []
+    },
+    {
+      "id": "world_edge",
+      "from": "latch_reward",
+      "to": "cp_threshold",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [
+        "latch_gate"
+      ],
+      "via": []
+    },
+    {
+      "id": "wing_revisit",
+      "from": "cp_stationB",
+      "to": "north_ledge",
+      "bidirectional": true,
+      "kind": "glide",
+      "requires": [
+        "glide"
+      ],
+      "via": []
+    },
+    {
+      "id": "ledge_drop",
+      "from": "north_ledge",
+      "to": "cp_arena",
+      "bidirectional": false,
+      "kind": "jump",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "town_return",
+      "from": "cp_lilith",
+      "to": "cp_town",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [
+        "heart"
+      ],
+      "via": []
+    }
+  ]
+}

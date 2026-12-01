@@ -1,0 +1,22 @@
+PASS Basic directed route reaches its checkpoint
+PASS Returning capability detour opens a gate and preserves loop reachability
+PASS Capability behind its own gate does not unlock itself
+PASS Circular capability dependency keeps both grants inaccessible
+PASS Mutually exclusive one-way branches cannot pool their capabilities
+PASS Unknown gate requirement and missing route endpoint are actionable errors
+PASS Duplicate node and route identifiers are rejected as invalid data
+PASS A disconnected checkpoint is reported by identifier
+PASS Malformed coordinate types cannot enter through JSON import
+PASS Canonical output is byte-stable under set and entity reordering
+PASS Route control-point order survives deterministic export and reimport
+PASS Validation and canonical export leave the edited document untouched
+  broken-gates.json: 2/6 nodes reachable; 9 errors; 7 warnings
+PASS Local sample broken-gates.json: intended findings and deterministic roundtrip
+  interior-loops.json: 7/7 nodes reachable; 0 errors; 0 warnings
+PASS Local sample interior-loops.json: intended findings and deterministic roundtrip
+  one-way-trap.json: 3/4 nodes reachable; 1 errors; 1 warnings
+PASS Local sample one-way-trap.json: intended findings and deterministic roundtrip
+  opening-act.json: 15/15 nodes reachable; 0 errors; 0 warnings
+PASS Local sample opening-act.json: intended findings and deterministic roundtrip
+PASS Standalone output has inline scripts, styles and all local samples
+Worldkit focused evidence: 17/17 checks passed. No browser or game tests run.

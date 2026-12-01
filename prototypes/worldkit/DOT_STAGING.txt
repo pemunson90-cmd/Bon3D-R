@@ -1,0 +1,40 @@
+Worldkit exact local staging paths
+
+Expected branch: codex/bon3d-worldkit-20261201
+Expected base HEAD: 07f9a863bb56c8155aa5f7c257e669888c6e9634
+
+Staging was denied while creating shared worktree metadata index.lock. Nothing is staged or committed.
+Dot: inspect branch, HEAD, working tree and staged diff before acting. Stage only the named files below.
+Keep all existing unrelated work intact. Do not stage prototypes as a directory or use git add -A.
+After staging, inspect git diff --cached --name-only and git diff --cached --stat.
+A local commit on this lane can preserve the reviewed prototype. No push, main merge or deployment is authorized here.
+Suggested local commit subject: Add offline Worldkit candidate editor and validation
+
+Named paths:
+prototypes/worldkit/app.js
+prototypes/worldkit/build.mjs
+prototypes/worldkit/checkpoint-evidence.txt
+prototypes/worldkit/checkpoint.mjs
+prototypes/worldkit/checkpoints/milestone-1-recovery-sha256.json
+prototypes/worldkit/checkpoints/milestone-1-recovery-source.zip
+prototypes/worldkit/checkpoints/milestone-1-sha256.json
+prototypes/worldkit/checkpoints/milestone-2-sha256.json
+prototypes/worldkit/checkpoints/milestone-2-source.zip
+prototypes/worldkit/core.js
+prototypes/worldkit/DECISIONS.md
+prototypes/worldkit/DOT_STAGING.txt
+prototypes/worldkit/HANDOFF.md
+prototypes/worldkit/index.html
+prototypes/worldkit/README.md
+prototypes/worldkit/SAMPLES.md
+prototypes/worldkit/samples/broken-gates.json
+prototypes/worldkit/samples/interior-loops.json
+prototypes/worldkit/samples/one-way-trap.json
+prototypes/worldkit/samples/opening-act.json
+prototypes/worldkit/style.css
+prototypes/worldkit/ui-evidence.txt
+prototypes/worldkit/validation-evidence.txt
+prototypes/worldkit/VALIDATION.md
+prototypes/worldkit/verify-ui.mjs
+prototypes/worldkit/verify.mjs
+prototypes/worldkit/Worldkit.html

@@ -1,0 +1,19 @@
+PASS default opens the documented opening-act graph
+PASS sample selection loads a repairable invalid graph
+PASS node rename updates start and existing route references
+PASS new layout and inspector create node plus gated bent route
+PASS undo and redo restore the complete route edit
+PASS bend insertion and reversal retain ordered geometry
+PASS malformed bends reject the edit without mutating data
+PASS out-of-range node input rolls back and inspector remains live
+PASS invalid catalog rolls back data and rendered fields
+PASS keyboard map movement updates the selected node and undo
+PASS out-of-range drag rolls back rather than poisoning export
+PASS candidate export and reopening produce identical bytes
+PASS local draft save and restore preserve the exact candidate
+PASS malformed file and unsupported fields preserve the active document
+PASS validation report includes the exact exported candidate
+PASS replacement cancellation preserves unsaved edits
+
+16/16 Node DOM-stub action checks passed.
+Evidence scope: actual application event handlers and serialized data only. No browser, rendering, native downloads, touch, layout or human acceptance was exercised.

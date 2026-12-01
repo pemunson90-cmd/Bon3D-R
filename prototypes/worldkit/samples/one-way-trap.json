@@ -1,0 +1,86 @@
+{
+  "format": "bon3d-worldkit-candidate",
+  "version": 1,
+  "id": "one_way_trap",
+  "name": "Repair exercise: one-way reward trap",
+  "notes": "Synthetic candidate diagnostic. Left branch grants a key but has no return. Right branch needs that key. A global union of rewards would falsely claim the right checkpoint is reachable. Add a return from key_room to start, or change key_drop to bidirectional, and validate again.",
+  "start": "start",
+  "initialCapabilities": [],
+  "capabilities": [
+    {
+      "id": "key",
+      "label": "Return-route key"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "label": "Fork checkpoint",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "key_room",
+      "label": "One-way key room",
+      "x": -22,
+      "y": 0,
+      "z": 20,
+      "kind": "landmark",
+      "grants": [
+        "key"
+      ]
+    },
+    {
+      "id": "right_fork",
+      "label": "Right fork",
+      "x": 22,
+      "y": 0,
+      "z": 20,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "cp_locked",
+      "label": "Checkpoint beyond key gate",
+      "x": 40,
+      "y": 6,
+      "z": 40,
+      "kind": "checkpoint",
+      "grants": []
+    }
+  ],
+  "routes": [
+    {
+      "id": "key_drop",
+      "from": "start",
+      "to": "key_room",
+      "bidirectional": false,
+      "kind": "jump",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "right_path",
+      "from": "start",
+      "to": "right_fork",
+      "bidirectional": false,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "key_gate",
+      "from": "right_fork",
+      "to": "cp_locked",
+      "bidirectional": false,
+      "kind": "door",
+      "requires": [
+        "key"
+      ],
+      "via": []
+    }
+  ]
+}

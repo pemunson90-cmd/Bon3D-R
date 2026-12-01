@@ -1,0 +1,213 @@
+{
+  "format": "bon3d-worldkit-candidate",
+  "version": 1,
+  "id": "interior_loops",
+  "name": "Interiors: service routes and returns",
+  "notes": "Candidate abstraction of local src/sim/interiors.ts and src/sim/level.ts at 07f9a86. cp_town, cp_pub and cp_attic use local checkpoint positions. Task markers aggregate timed activities into persistent grants; node arrival does not prove task completion in the game. Interior doors are transitions, so long map lines are intentional.",
+  "start": "cp_town",
+  "initialCapabilities": [
+    "roll",
+    "stand"
+  ],
+  "capabilities": [
+    {
+      "id": "roll",
+      "label": "Torso roll"
+    },
+    {
+      "id": "stand",
+      "label": "Standing form"
+    },
+    {
+      "id": "pub_shift_done",
+      "label": "Stock count complete"
+    },
+    {
+      "id": "attic_inventory_done",
+      "label": "Attic inventory complete"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cp_town",
+      "label": "Dead End",
+      "x": 32.4,
+      "y": 0,
+      "z": 0,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "cp_pub",
+      "label": "Stiff Upper Lip",
+      "x": 350,
+      "y": 0,
+      "z": 353.4,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "pub_stock",
+      "label": "Stock count markers",
+      "x": 356.9,
+      "y": 0,
+      "z": 340.2,
+      "kind": "waypoint",
+      "grants": [
+        "pub_shift_done"
+      ]
+    },
+    {
+      "id": "alley_return",
+      "label": "Pub alley return",
+      "x": 43.5,
+      "y": 0,
+      "z": -11.5,
+      "kind": "waypoint",
+      "grants": []
+    },
+    {
+      "id": "cp_attic",
+      "label": "The Longest Attic",
+      "x": 410,
+      "y": 0,
+      "z": 354.2,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "attic_stock",
+      "label": "High shelf inventory",
+      "x": 418.5,
+      "y": 3,
+      "z": 342.4,
+      "kind": "landmark",
+      "grants": [
+        "attic_inventory_done"
+      ]
+    },
+    {
+      "id": "chute_return",
+      "label": "Parcel chute landing",
+      "x": 35.7,
+      "y": 0,
+      "z": 11.7,
+      "kind": "waypoint",
+      "grants": []
+    }
+  ],
+  "routes": [
+    {
+      "id": "pub_front_door",
+      "from": "cp_town",
+      "to": "cp_pub",
+      "bidirectional": true,
+      "kind": "door",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "pub_service_hatch",
+      "from": "cp_pub",
+      "to": "pub_stock",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [
+        "roll"
+      ],
+      "via": [
+        {
+          "x": 344,
+          "y": 0,
+          "z": 351
+        },
+        {
+          "x": 344.05,
+          "y": 0,
+          "z": 347.5
+        },
+        {
+          "x": 349.4,
+          "y": 0,
+          "z": 342.7
+        }
+      ]
+    },
+    {
+      "id": "pub_loading",
+      "from": "pub_stock",
+      "to": "alley_return",
+      "bidirectional": false,
+      "kind": "door",
+      "requires": [
+        "pub_shift_done"
+      ],
+      "via": []
+    },
+    {
+      "id": "alley_to_town",
+      "from": "alley_return",
+      "to": "cp_town",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "residence_front_door",
+      "from": "cp_town",
+      "to": "cp_attic",
+      "bidirectional": true,
+      "kind": "door",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "high_shelves",
+      "from": "cp_attic",
+      "to": "attic_stock",
+      "bidirectional": true,
+      "kind": "jump",
+      "requires": [
+        "stand"
+      ],
+      "via": [
+        {
+          "x": 406.5,
+          "y": 0.8,
+          "z": 349
+        },
+        {
+          "x": 406.5,
+          "y": 1.9,
+          "z": 346
+        },
+        {
+          "x": 411,
+          "y": 3,
+          "z": 344
+        }
+      ]
+    },
+    {
+      "id": "attic_chute",
+      "from": "attic_stock",
+      "to": "chute_return",
+      "bidirectional": false,
+      "kind": "door",
+      "requires": [
+        "attic_inventory_done"
+      ],
+      "via": []
+    },
+    {
+      "id": "chute_to_town",
+      "from": "chute_return",
+      "to": "cp_town",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [],
+      "via": []
+    }
+  ]
+}

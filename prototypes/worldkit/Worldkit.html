@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Bon3D/R Worldkit | Offline candidate editor</title>
+  <style>:root{color-scheme:dark;--bg:#0f171d;--panel:#17232c;--line:#30414c;--text:#e9f1f2;--muted:#a8bbc5;--mint:#7de0b6;--amber:#f7c577;--red:#ff9294;--blue:#9bc7ff;font:14px/1.45 system-ui,Segoe UI,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}button{border:1px solid #466070;border-radius:6px;background:#223541;color:var(--text);padding:7px 11px;cursor:pointer;min-height:35px}button:hover{background:#344e5c}button:disabled{opacity:.4;cursor:default}button.primary{background:var(--mint);color:#11271e;border-color:var(--mint);font-weight:700}button[aria-pressed=true]{background:#304d46;border-color:var(--mint);color:var(--mint)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,svg:focus-visible{outline:2px solid var(--mint);outline-offset:2px}input,select,textarea{width:100%;border:1px solid #455a67;border-radius:5px;color:var(--text);background:#101b22;padding:7px;min-width:0}textarea{resize:vertical}label{display:block;color:var(--muted);font-size:12px;margin:10px 0}label input,label select,label textarea{display:block;margin-top:4px;color:var(--text);font-size:13px}h1,h2,h3,p{margin:0}h1{font-size:19px;letter-spacing:2px}h1 small{font-size:11px;font-weight:400;letter-spacing:1px;color:var(--muted)}h2{font-size:11px;letter-spacing:1.6px;color:var(--muted)}h3{font-size:17px;overflow-wrap:anywhere}header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);gap:18px;background:#142029}.brand{display:flex;align-items:center;gap:12px;white-space:nowrap}.brand-icon{display:grid;place-items:center;width:42px;height:42px;color:var(--mint);border:1px solid var(--mint);font-size:25px;font-weight:800;border-radius:9px}.brand p{font-size:11px;color:var(--muted);margin-top:4px}.pill{font-size:10px;padding:3px 7px;border:1px solid #426052;border-radius:20px;letter-spacing:.6px;color:var(--mint);white-space:nowrap}.brand .pill{margin-left:8px}nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}main{display:grid;grid-template-columns:252px minmax(340px,1fr) 280px;height:calc(100dvh - 117px);min-height:640px}.library,.inspector{background:var(--panel);padding:17px;overflow:auto}.library{border-right:1px solid var(--line)}.inspector{border-left:1px solid var(--line)}section+section{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}.library section>select{margin:8px 0}.library section>button{width:100%}.hint{font-size:12px;color:var(--muted)}#sample-note{margin-top:8px}.section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.outline{display:flex;flex-direction:column;gap:4px;margin-top:8px}.outline button{font-size:12px;text-align:left;display:flex;gap:8px;align-items:center;overflow-wrap:anywhere}.outline button span:last-child{min-width:0}.outline .active{border-color:var(--mint);background:#2d423e}.dot{flex-shrink:0;width:8px;height:8px;border-radius:50%;background:var(--mint)}.dot.bad{background:var(--red)}.dot.route{border-radius:0;background:var(--amber);height:3px}.workspace{display:flex;flex-direction:column;overflow:hidden}.map-toolbar{padding:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line)}.tools{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.tools button{font-size:12px}.compact{margin:0;display:flex;align-items:center;gap:4px}.compact select,.compact input{width:auto;margin:0;padding:5px}.compact input{width:58px}.map-wrap{position:relative;flex:1;min-height:300px;overflow:hidden;background:radial-gradient(ellipse at 45% 30%,#1b3038,#101a21)}#map{width:100%;height:100%;display:block;touch-action:none;user-select:none}.map-key{position:absolute;left:12px;top:12px;display:flex;gap:10px;flex-wrap:wrap;pointer-events:none;font-size:10px;color:#bdced6}.map-key span{display:flex;align-items:center;gap:4px}.swatch{width:7px;height:7px;border-radius:50%;display:inline-block}.reachable{background:var(--mint)}.unreachable{background:var(--red)}.gated{background:var(--amber)}.selected{background:var(--blue)}.map-hint{position:absolute;bottom:12px;left:12px;right:12px;pointer-events:none;font-size:11px;color:var(--muted)}.validation-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:#182630;border-top:1px solid var(--line)}.validation-header h2{margin-bottom:5px}.validation-header button{font-size:12px}.issues{max-height:175px;overflow:auto;padding:8px 16px;display:flex;flex-direction:column;gap:6px}.issue{display:flex;align-items:flex-start;text-align:left;gap:8px;font-size:12px;background:transparent;width:100%}.issue .severity{font-size:9px;padding:3px 4px;border:1px solid currentColor;color:var(--amber)}.issue.error .severity{color:var(--red)}.issue strong{display:block;font-size:10px;letter-spacing:.5px;color:var(--muted)}.validation-bound{font-size:11px;color:var(--muted);padding:7px 16px 10px}.empty{padding:24px 2px;color:var(--muted);font-size:13px}.inspector h2{margin-bottom:16px}.inspector hr{border:0;border-top:1px solid var(--line);margin:18px 0}.inspector .row{display:flex;gap:7px}.inspector .row>*{flex:1;min-width:0}.inspector button{margin-top:8px}.inspector .full{width:100%}.inspector .danger{color:var(--red)}.inspector .check{display:flex;gap:8px;align-items:center}.inspector .check input{width:auto;margin:0}.inspector .meta{font:11px/1.5 ui-monospace,Consolas,monospace;color:var(--muted);overflow-wrap:anywhere;margin:10px 0}.inspector .state{margin:9px 0;color:var(--mint);font-size:12px}.inspector .state.bad{color:var(--red)}.notes{padding:10px;border:1px solid var(--line);border-radius:5px;font-size:12px;color:var(--muted)}footer{min-height:31px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 17px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}#status.error{color:var(--red)}#build-label{white-space:nowrap}dialog{background:var(--panel);color:var(--text);border:1px solid #53717f;border-radius:10px;max-width:640px;padding:26px;max-height:85vh}dialog::backdrop{background:#000b}dialog h2{font-size:18px;color:var(--mint)}dialog p,dialog li{margin:12px 0;font-size:13px}svg text{pointer-events:none;font-family:system-ui,Segoe UI,sans-serif}.node-shape{stroke-width:2.5}.hit-route{stroke:transparent;stroke-width:20;fill:none;cursor:pointer}.map-node{cursor:grab}.bend{cursor:move}.grid-label{fill:#647d8b;font-size:10px}.map-label{fill:#dfeaf0;font-size:11px;paint-order:stroke;stroke:#102029;stroke-width:4;stroke-linejoin:round}.map-id{fill:#88a3b3;font-size:9px;paint-order:stroke;stroke:#102029;stroke-width:3}.route-tag{fill:var(--amber);font-size:10px;paint-order:stroke;stroke:#102029;stroke-width:4}@media(min-width:1700px){main{grid-template-columns:280px minmax(400px,1fr) 320px}.map-toolbar{padding:13px}}@media(max-width:1100px){header{align-items:flex-start}.brand-icon{display:none}main{grid-template-columns:220px minmax(330px,1fr) 240px}.library,.inspector{padding:12px}nav button{font-size:12px;padding:5px 8px}}@media(max-width:850px){header{flex-direction:column;gap:10px;padding:12px}nav{justify-content:flex-start}main{height:auto;min-height:0;grid-template-columns:1fr 1fr}.workspace{grid-column:1/-1;grid-row:1;height:640px}.library,.inspector{max-height:650px}.library{grid-column:1}.inspector{grid-column:2}footer{align-items:flex-start}#build-label{display:none}.map-key{max-width:85%}}@media(prefers-reduced-motion:no-preference){button{transition:background .12s,border-color .12s}}
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="brand-icon">W</span><div><h1>WORLDKIT <small>Bon3D/R</small></h1><p>Offline route authoring <span class="pill">CANDIDATE ONLY</span></p></div></div>
+    <nav aria-label="Files and history">
+      <button id="new-layout">New</button><button id="open-file">Open JSON</button>
+      <button id="undo" title="Undo (Ctrl+Z)">Undo</button><button id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
+      <button id="save-draft">Save draft</button><button id="restore-draft">Restore draft</button>
+      <button id="export-layout" class="primary" title="Download deterministic candidate JSON (Ctrl+S)">Export candidate</button>
+      <button id="help-button" aria-label="Open editor help">?</button>
+    </nav>
+  </header>
+  <input id="file-input" type="file" accept=".json,application/json" hidden>
+  <main>
+    <aside class="library" aria-label="Layout and objects">
+      <section><h2>LOCAL SAMPLES</h2><select id="sample-select" aria-label="Documented sample layout"></select><button id="load-sample">Open sample</button><p id="sample-note" class="hint"></p></section>
+      <section><h2>LAYOUT</h2><label>Name<input id="layout-name" maxlength="160"></label><label>Layout ID<input id="layout-id" maxlength="80"></label><label>Start node<select id="layout-start"></select></label><label>Notes<textarea id="layout-notes" rows="2"></textarea></label></section>
+      <section><h2>CAPABILITIES</h2><p class="hint">Permanent grants, not current body pose. Gates require all listed capabilities.</p><label>Catalog: one <code>id = label</code> per line<textarea id="cap-catalog" rows="4" spellcheck="false"></textarea></label><label>Initially owned: comma separated<input id="initial-caps" spellcheck="false"></label><button id="apply-caps">Apply capabilities</button></section>
+      <section class="outline-section"><div class="section-heading"><h2>OBJECTS</h2><span id="object-count" class="hint"></span></div><input id="search" type="search" placeholder="Find node or route" aria-label="Find node or route"><div id="outline" class="outline"></div></section>
+    </aside>
+    <section class="workspace" aria-label="Route visualization">
+      <div class="map-toolbar"><div class="tools" role="group" aria-label="Map tools"><button id="tool-select" aria-pressed="true">Select / move</button><button id="tool-node" aria-pressed="false">+ Checkpoint</button><button id="tool-route" aria-pressed="false">+ Route</button></div><div class="tools"><label class="compact">View<select id="projection"><option value="xz">Plan X / Z</option><option value="xy">Elevation X / Y</option></select></label><label class="compact">Grid<input id="snap" type="number" value="1" min="0.1" max="100" step="0.5"></label><button id="fit">Fit</button><button id="zoom-out" aria-label="Zoom out">-</button><button id="zoom-in" aria-label="Zoom in">+</button></div></div>
+      <div class="map-wrap"><svg id="map" role="application" aria-label="Route map. Use object list to select, arrow keys to move selected node, shift for ten units. Drag empty space to pan." tabindex="0"></svg><div class="map-key"><span><i class="swatch reachable"></i>Reachable</span><span><i class="swatch unreachable"></i>Unreachable</span><span><i class="swatch gated"></i>Gated route</span><span><i class="swatch selected"></i>Selected</span></div><div id="map-hint" class="map-hint"></div></div>
+      <div class="validation-header"><div><h2>VALIDATION <span id="validation-badge" class="pill"></span></h2><p id="validation-summary" class="hint"></p></div><button id="export-report">Export report</button></div>
+      <div id="issues" class="issues" aria-label="Validation findings"></div>
+      <p class="validation-bound">Route-graph analysis only. Geometry, jump distances, combat, checkpoint safety and game integration require separate play validation.</p>
+    </section>
+    <aside class="inspector" aria-label="Selection inspector"><h2>INSPECTOR</h2><div id="inspector"></div></aside>
+  </main>
+  <footer><span id="status" role="status" aria-live="polite">Starting offline editor...</span><span id="build-label"></span></footer>
+  <dialog id="help"><h2>Author a candidate</h2><ol><li>Open a documented sample or a Worldkit candidate JSON file.</li><li>Select a node in the map or object list. Drag it, use arrow keys, or edit its coordinates. Elevation view edits X / Y; plan view edits X / Z.</li><li>Choose + Checkpoint and click the map. Choose + Route, then select its source and destination nodes.</li><li>Routes can be one-way or bidirectional. Edit their permanent capability requirements and bend coordinates in the inspector. Drag square bend handles on a selected route.</li><li>Click a validation finding to select the affected object. Unreachable checkpoints and invalid gates remain editable.</li><li>Export candidate downloads stable JSON. Export report includes findings. Save draft explicitly stores one local draft when browser storage is available.</li></ol><p><strong>Keys:</strong> Ctrl+Z undo, Ctrl+Shift+Z redo, Ctrl+S export, Escape select tool, F fit map. Map arrows move the selected node by the grid size; Shift multiplies by ten. Wheel zooms around the pointer. All map creation and edit actions also have inspector buttons and fields.</p><p>Grants represent permanent progression events. A grant is collected when its node is visited. Reachability accounts for directed travel and gates requiring multiple grants. A reachable result proves a declared graph walk, not a physically playable route. Coordinates and bends visualize intent only.</p><p>Downloads are candidate data, never game save files. No network, atlas import, loader changes or publication. Local samples are abstracted examples with source notes in SAMPLES.md. This editor does not execute imported content.</p><button id="close-help" class="primary">Back to editor</button></dialog>
+  <script>/* Bon3D/R Worldkit candidate graph, independent of the game loader. */
+(function (root) {
+  'use strict';
+  const VERSION = '0.1.0';
+  const FORMAT = 'bon3d-worldkit-candidate';
+  const LIMITS = Object.freeze({ bytes: 2_000_000, nodes: 400, routes: 1200, capabilities: 64, via: 300, states: 50000 });
+  const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+  const sorted = values => [...values].sort(compare);
+  const unique = values => sorted(new Set(values));
+  const nodeKinds = ['checkpoint', 'waypoint', 'landmark'];
+  const routeKinds = ['walk', 'roll', 'jump', 'glide', 'rail', 'door'];
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  function shape(model) {
+    function fail(path, message) { throw new Error(`${path}: ${message}`); }
+    function object(value, path, fields) {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) fail(path, 'expected an object');
+      for (const key of Object.keys(value)) if (!fields.includes(key)) fail(`${path}.${key}`, 'unsupported field; nothing was imported');
+      for (const key of fields) if (!own(value, key)) fail(`${path}.${key}`, 'required field is missing');
+    }
+    function string(value, path, max = 160, empty = false) {
+      if (typeof value !== 'string' || value.length > max || (!empty && !value.trim())) fail(path, `expected ${empty ? 'text' : 'nonempty text'} up to ${max} characters`);
+    }
+    function id(value, path) {
+      if (typeof value !== 'string' || !/^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(value)) fail(path, 'ID must start with a letter and contain at most 64 letters, digits, underscores or hyphens');
+    }
+    function array(value, path, max, item) {
+      if (!Array.isArray(value) || value.length > max) fail(path, `expected an array with at most ${max} entries`);
+      value.forEach((v, i) => item(v, `${path}[${i}]`));
+    }
+    function ids(value, path) { array(value, path, LIMITS.capabilities, id); }
+    function coordinate(value, path) {
+      if (typeof value !== 'number' || !Number.isFinite(value) || Math.abs(value) > 1000000) fail(path, 'expected a finite coordinate from -1000000 to 1000000');
+    }
+    object(model, 'layout', ['format', 'version', 'id', 'name', 'notes', 'start', 'initialCapabilities', 'capabilities', 'nodes', 'routes']);
+    if (model.format !== FORMAT) fail('layout.format', `expected ${FORMAT}`);
+    if (model.version !== 1) fail('layout.version', 'only version 1 is supported');
+    id(model.id, 'layout.id'); string(model.name, 'layout.name'); string(model.notes, 'layout.notes', 10000, true);
+    id(model.start, 'layout.start'); ids(model.initialCapabilities, 'layout.initialCapabilities');
+    array(model.capabilities, 'layout.capabilities', LIMITS.capabilities, (c, p) => {
+      object(c, p, ['id', 'label']); id(c.id, `${p}.id`); string(c.label, `${p}.label`);
+    });
+    array(model.nodes, 'layout.nodes', LIMITS.nodes, (n, p) => {
+      object(n, p, ['id', 'label', 'x', 'y', 'z', 'kind', 'grants']); id(n.id, `${p}.id`); string(n.label, `${p}.label`);
+      for (const axis of ['x', 'y', 'z']) coordinate(n[axis], `${p}.${axis}`);
+      if (!nodeKinds.includes(n.kind)) fail(`${p}.kind`, `expected ${nodeKinds.join(', ')}`);
+      ids(n.grants, `${p}.grants`);
+    });
+    array(model.routes, 'layout.routes', LIMITS.routes, (r, p) => {
+      object(r, p, ['id', 'from', 'to', 'bidirectional', 'kind', 'requires', 'via']);
+      for (const k of ['id', 'from', 'to']) id(r[k], `${p}.${k}`);
+      if (typeof r.bidirectional !== 'boolean') fail(`${p}.bidirectional`, 'expected true or false');
+      if (!routeKinds.includes(r.kind)) fail(`${p}.kind`, `expected ${routeKinds.join(', ')}`);
+      ids(r.requires, `${p}.requires`);
+      array(r.via, `${p}.via`, LIMITS.via, (point, q) => {
+        object(point, q, ['x', 'y', 'z']); for (const axis of ['x', 'y', 'z']) coordinate(point[axis], `${q}.${axis}`);
+      });
+    });
+    return model;
+  }
+  function parse(text) {
+    if (typeof text !== 'string' || text.length > LIMITS.bytes) throw new Error('Layout file is not text or exceeds the 2 MB character limit.');
+    let result;
+    try { result = JSON.parse(text); } catch (error) { throw new Error(`Invalid JSON: ${error.message}`); }
+    return shape(result);
+  }
+  function canonical(model) {
+    shape(model);
+    const entityOrder = (a, b) => compare(a.id, b.id) || compare(JSON.stringify(a), JSON.stringify(b));
+    return JSON.stringify({
+      format: FORMAT, version: 1, id: model.id, name: model.name, notes: model.notes, start: model.start,
+      initialCapabilities: unique(model.initialCapabilities),
+      capabilities: [...model.capabilities].sort((a, b) => compare(a.id, b.id) || compare(a.label, b.label)).map(c => ({ id: c.id, label: c.label })),
+      nodes: model.nodes.map(n => ({
+        id: n.id, label: n.label, x: n.x, y: n.y, z: n.z, kind: n.kind, grants: unique(n.grants)
+      })).sort(entityOrder),
+      routes: model.routes.map(r => ({
+        id: r.id, from: r.from, to: r.to, bidirectional: r.bidirectional, kind: r.kind, requires: unique(r.requires),
+        via: r.via.map(p => ({ x: p.x, y: p.y, z: p.z }))
+      })).sort(entityOrder)
+    }, null, 2) + '\n';
+  }
+  function validate(model, scenarioCapabilities) {
+    const issues = [];
+    const issue = (severity, code, message, entityType = 'layout', entityId = model?.id || 'layout') => issues.push({ severity, code, message, entityType, entityId });
+    const empty = () => ({ issues, reachable: [], acquired: [], blocked: [], parents: Object.create(null), paths: Object.create(null), valid: false, complete: false, stateCount: 0 });
+    try { shape(model); } catch (error) { issue('error', 'SHAPE_ERROR', error.message); return empty(); }
+    const nodes = new Map(), capabilities = new Map(), routeIds = new Set();
+    for (const c of model.capabilities) {
+      if (capabilities.has(c.id)) issue('error', 'DUPLICATE_ID', `Capability ID ${c.id} is repeated.`, 'layout', c.id);
+      else capabilities.set(c.id, 1n << BigInt(capabilities.size));
+    }
+    for (const n of model.nodes) {
+      if (nodes.has(n.id)) issue('error', 'DUPLICATE_ID', `Node ID ${n.id} is repeated.`, 'node', n.id);
+      else nodes.set(n.id, n);
+    }
+    const mask = values => values.reduce((m, id) => m | (capabilities.get(id) || 0n), 0n);
+    const checkCaps = (values, type, id) => {
+      for (const cap of unique(values)) if (!capabilities.has(cap)) issue('error', 'UNKNOWN_CAPABILITY', `Undeclared capability ${cap}. Declare it or remove the reference.`, type, id);
+    };
+    checkCaps(model.initialCapabilities, 'layout', model.id);
+    for (const n of model.nodes) checkCaps(n.grants, 'node', n.id);
+    const initial = scenarioCapabilities === undefined ? model.initialCapabilities : scenarioCapabilities;
+    if (!Array.isArray(initial) || initial.some(c => typeof c !== 'string')) {
+      issue('error', 'SHAPE_ERROR', 'Scenario capabilities must be an array of capability IDs.'); return empty();
+    }
+    if (scenarioCapabilities !== undefined) checkCaps(initial, 'layout', model.id);
+    const adjacency = new Map([...nodes.keys()].map(id => [id, []]));
+    const usableRoutes = [];
+    for (const r of [...model.routes].sort((a, b) => compare(a.id, b.id))) {
+      const duplicate = routeIds.has(r.id);
+      if (duplicate) issue('error', 'DUPLICATE_ID', `Route ID ${r.id} is repeated.`, 'route', r.id);
+      routeIds.add(r.id);
+      checkCaps(r.requires, 'route', r.id);
+      for (const endpoint of ['from', 'to']) if (!nodes.has(r[endpoint])) issue('error', 'UNKNOWN_ENDPOINT', `${endpoint} node ${r[endpoint]} does not exist.`, 'route', r.id);
+      if (r.from === r.to) issue('warning', 'SELF_ROUTE', 'This route returns to its own node; add a different destination if intended.', 'route', r.id);
+      if (duplicate || !nodes.has(r.from) || !nodes.has(r.to) || r.requires.some(c => !capabilities.has(c))) continue;
+      const required = mask(r.requires);
+      adjacency.get(r.from).push({ route: r, to: r.to, required });
+      if (r.bidirectional && r.from !== r.to) adjacency.get(r.to).push({ route: r, to: r.from, required });
+      usableRoutes.push(r);
+    }
+    if (!nodes.has(model.start)) { issue('error', 'MISSING_START', `Start node ${model.start} does not exist.`); return empty(); }
+    // Each state describes one feasible walk. Superset capability states dominate subsets at the same node only.
+    const states = [], masks = new Map([...nodes.keys()].map(id => [id, []]));
+    const first = new Map(), traversed = new Set(), acquired = new Set(), parents = Object.create(null), paths = Object.create(null);
+    let complete = true;
+    function add(nodeId, inventory, parent, routeId) {
+      const withGrants = inventory | mask(nodes.get(nodeId).grants);
+      const existing = masks.get(nodeId);
+      if (existing.some(m => (m & withGrants) === withGrants)) return;
+      if (states.length >= LIMITS.states) { complete = false; return; }
+      masks.set(nodeId, [...existing.filter(m => (m & withGrants) !== m), withGrants]);
+      const index = states.length;
+      states.push({ nodeId, inventory: withGrants, parent, routeId });
+      if (!first.has(nodeId)) {
+        first.set(nodeId, index);
+        if (parent !== null) parents[nodeId] = { nodeId: states[parent].nodeId, routeId };
+      }
+      for (const [cap, bit] of capabilities) if (withGrants & bit) acquired.add(cap);
+    }
+    add(model.start, mask(initial), null, null);
+    for (let cursor = 0; cursor < states.length && complete; cursor++) {
+      const state = states[cursor];
+      for (const edge of adjacency.get(state.nodeId)) if ((state.inventory & edge.required) === edge.required) {
+        traversed.add(edge.route.id); add(edge.to, state.inventory, cursor, edge.route.id);
+        if (!complete) break;
+      }
+    }
+    for (const [id, index] of first) {
+      const walk = [];
+      for (let current = index; states[current].parent !== null; current = states[current].parent) walk.push(states[current].routeId);
+      paths[id] = walk.reverse();
+    }
+    if (!complete) issue('error', 'ANALYSIS_LIMIT', `Search stopped at ${LIMITS.states} states. Reachability is inconclusive; simplify the graph or capability branches.`);
+    if (complete) {
+      for (const n of model.nodes) if (!first.has(n.id)) issue(n.kind === 'checkpoint' ? 'error' : 'warning', n.kind === 'checkpoint' ? 'UNREACHABLE_CHECKPOINT' : 'UNREACHABLE_NODE', `${n.label} has no feasible directed walk from ${model.start} with obtainable capabilities.`, 'node', n.id);
+      for (const r of usableRoutes) if (r.requires.length && !traversed.has(r.id)) {
+        issue('warning', 'BLOCKED_GATE', `Gate never opens on a feasible walk. Requires: ${unique(r.requires).join(', ')}.`, 'route', r.id);
+        const locked = r.requires.filter(cap => !acquired.has(cap) && model.nodes.some(n => n.grants.includes(cap)));
+        if (locked.length) issue('error', 'CAPABILITY_LOCK', `Required reward is unreachable: ${unique(locked).join(', ')}. Inspect a self-lock, circular dependency or disconnected provider.`, 'route', r.id);
+      }
+      for (const [cap] of capabilities) if (!initial.includes(cap) && !model.nodes.some(n => n.grants.includes(cap)) && model.routes.some(r => r.requires.includes(cap))) issue('error', 'CAPABILITY_UNOBTAINABLE', `Required capability ${cap} is neither initially available nor granted by any node.`, 'layout', cap);
+    }
+    const blocked = sorted(new Set(model.routes.filter(r => r.requires.length && !traversed.has(r.id)).map(r => r.id)));
+    issues.sort((a, b) => compare(a.severity, b.severity) || compare(a.entityType, b.entityType) || compare(a.entityId, b.entityId) || compare(a.code, b.code) || compare(a.message, b.message));
+    return { issues, reachable: sorted(first.keys()), acquired: sorted(acquired), blocked, parents, paths, valid: complete && !issues.some(i => i.severity === 'error'), complete, stateCount: states.length };
+  }
+  function newLayout() {
+    return { format: FORMAT, version: 1, id: 'untitled', name: 'Untitled candidate', notes: 'Offline route graph candidate. Geometry and game integration are not validated.', start: 'start', initialCapabilities: [], capabilities: [], nodes: [{ id: 'start', label: 'Start checkpoint', x: 0, y: 0, z: 0, kind: 'checkpoint', grants: [] }], routes: [] };
+  }
+  const api = Object.freeze({ VERSION, FORMAT, LIMITS, nodeKinds, routeKinds, parse, validate, canonical, newLayout });
+  root.WorldkitCore = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(globalThis);
+</script>
+  <script>globalThis.WorldkitSamples = [{"file":"broken-gates.json","layout":{"format":"bon3d-worldkit-candidate","version":1,"id":"broken_gates","name":"Repair exercise: invalid gates","notes":"Deliberately invalid candidate exercise, not a report about the game. Repair undeclared requirement, missing endpoint, disconnected checkpoint and capability rewards trapped behind their own requirements. Compare with opening-act.json after repairs.","start":"start","initialCapabilities":["roll"],"capabilities":[{"id":"roll","label":"Torso roll"},{"id":"wing","label":"Bone Wing candidate"},{"id":"heart","label":"Heart On candidate"},{"id":"permit","label":"Unused provider missing"}],"nodes":[{"id":"start","label":"Start checkpoint","x":0,"y":0,"z":0,"kind":"checkpoint","grants":[]},{"id":"yard","label":"Yard approach","x":20,"y":0,"z":0,"kind":"checkpoint","grants":[]},{"id":"wing_reward","label":"Wing reward behind wing gate","x":40,"y":8,"z":0,"kind":"landmark","grants":["wing"]},{"id":"heart_reward","label":"Heart reward behind heart gate","x":40,"y":8,"z":20,"kind":"landmark","grants":["heart"]},{"id":"cp_locked","label":"Locked checkpoint","x":60,"y":8,"z":0,"kind":"checkpoint","grants":[]},{"id":"cp_island","label":"Disconnected checkpoint","x":0,"y":12,"z":35,"kind":"checkpoint","grants":[]}],"routes":[{"id":"yard_path","from":"start","to":"yard","bidirectional":true,"kind":"roll","requires":["roll"],"via":[]},{"id":"self_locked_wing","from":"yard","to":"wing_reward","bidirectional":true,"kind":"glide","requires":["wing"],"via":[]},{"id":"circular_heart","from":"wing_reward","to":"heart_reward","bidirectional":true,"kind":"walk","requires":["heart"],"via":[]},{"id":"circular_wing","from":"heart_reward","to":"wing_reward","bidirectional":true,"kind":"glide","requires":["wing"],"via":[]},{"id":"locked_checkpoint","from":"wing_reward","to":"cp_locked","bidirectional":true,"kind":"glide","requires":["wing"],"via":[]},{"id":"typo_gate","from":"yard","to":"cp_locked","bidirectional":true,"kind":"walk","requires":["wign"],"via":[]},{"id":"missing_destination","from":"yard","to":"cp_missing","bidirectional":true,"kind":"door","requires":[],"via":[]},{"id":"missing_permit","from":"yard","to":"cp_locked","bidirectional":true,"kind":"door","requires":["permit"],"via":[]}]}},{"file":"interior-loops.json","layout":{"format":"bon3d-worldkit-candidate","version":1,"id":"interior_loops","name":"Interiors: service routes and returns","notes":"Candidate abstraction of local src/sim/interiors.ts and src/sim/level.ts at 07f9a86. cp_town, cp_pub and cp_attic use local checkpoint positions. Task markers aggregate timed activities into persistent grants; node arrival does not prove task completion in the game. Interior doors are transitions, so long map lines are intentional.","start":"cp_town","initialCapabilities":["roll","stand"],"capabilities":[{"id":"roll","label":"Torso roll"},{"id":"stand","label":"Standing form"},{"id":"pub_shift_done","label":"Stock count complete"},{"id":"attic_inventory_done","label":"Attic inventory complete"}],"nodes":[{"id":"cp_town","label":"Dead End","x":32.4,"y":0,"z":0,"kind":"checkpoint","grants":[]},{"id":"cp_pub","label":"Stiff Upper Lip","x":350,"y":0,"z":353.4,"kind":"checkpoint","grants":[]},{"id":"pub_stock","label":"Stock count markers","x":356.9,"y":0,"z":340.2,"kind":"waypoint","grants":["pub_shift_done"]},{"id":"alley_return","label":"Pub alley return","x":43.5,"y":0,"z":-11.5,"kind":"waypoint","grants":[]},{"id":"cp_attic","label":"The Longest Attic","x":410,"y":0,"z":354.2,"kind":"checkpoint","grants":[]},{"id":"attic_stock","label":"High shelf inventory","x":418.5,"y":3,"z":342.4,"kind":"landmark","grants":["attic_inventory_done"]},{"id":"chute_return","label":"Parcel chute landing","x":35.7,"y":0,"z":11.7,"kind":"waypoint","grants":[]}],"routes":[{"id":"pub_front_door","from":"cp_town","to":"cp_pub","bidirectional":true,"kind":"door","requires":[],"via":[]},{"id":"pub_service_hatch","from":"cp_pub","to":"pub_stock","bidirectional":true,"kind":"roll","requires":["roll"],"via":[{"x":344,"y":0,"z":351},{"x":344.05,"y":0,"z":347.5},{"x":349.4,"y":0,"z":342.7}]},{"id":"pub_loading","from":"pub_stock","to":"alley_return","bidirectional":false,"kind":"door","requires":["pub_shift_done"],"via":[]},{"id":"alley_to_town","from":"alley_return","to":"cp_town","bidirectional":true,"kind":"walk","requires":[],"via":[]},{"id":"residence_front_door","from":"cp_town","to":"cp_attic","bidirectional":true,"kind":"door","requires":[],"via":[]},{"id":"high_shelves","from":"cp_attic","to":"attic_stock","bidirectional":true,"kind":"jump","requires":["stand"],"via":[{"x":406.5,"y":0.8,"z":349},{"x":406.5,"y":1.9,"z":346},{"x":411,"y":3,"z":344}]},{"id":"attic_chute","from":"attic_stock","to":"chute_return","bidirectional":false,"kind":"door","requires":["attic_inventory_done"],"via":[]},{"id":"chute_to_town","from":"chute_return","to":"cp_town","bidirectional":true,"kind":"walk","requires":[],"via":[]}]}},{"file":"one-way-trap.json","layout":{"format":"bon3d-worldkit-candidate","version":1,"id":"one_way_trap","name":"Repair exercise: one-way reward trap","notes":"Synthetic candidate diagnostic. Left branch grants a key but has no return. Right branch needs that key. A global union of rewards would falsely claim the right checkpoint is reachable. Add a return from key_room to start, or change key_drop to bidirectional, and validate again.","start":"start","initialCapabilities":[],"capabilities":[{"id":"key","label":"Return-route key"}],"nodes":[{"id":"start","label":"Fork checkpoint","x":0,"y":0,"z":0,"kind":"checkpoint","grants":[]},{"id":"key_room","label":"One-way key room","x":-22,"y":0,"z":20,"kind":"landmark","grants":["key"]},{"id":"right_fork","label":"Right fork","x":22,"y":0,"z":20,"kind":"waypoint","grants":[]},{"id":"cp_locked","label":"Checkpoint beyond key gate","x":40,"y":6,"z":40,"kind":"checkpoint","grants":[]}],"routes":[{"id":"key_drop","from":"start","to":"key_room","bidirectional":false,"kind":"jump","requires":[],"via":[]},{"id":"right_path","from":"start","to":"right_fork","bidirectional":false,"kind":"walk","requires":[],"via":[]},{"id":"key_gate","from":"right_fork","to":"cp_locked","bidirectional":false,"kind":"door","requires":["key"],"via":[]}]}},{"file":"opening-act.json","layout":{"format":"bon3d-worldkit-candidate","version":1,"id":"opening_act","name":"Opening act: rewards and revisits","notes":"Candidate graph abstraction of local src/sim/level.ts and src/data/defs.ts at 07f9a86. Existing checkpoint positions are retained where shown. Boss completion is an abstract node grant. Traversal lines are authoring assumptions, not collision or playable-route proof. No atlas or game-loader integration.","start":"cp_spawn","initialCapabilities":["roll"],"capabilities":[{"id":"roll","label":"Torso roll"},{"id":"rail_unlocked","label":"Francis friendship / rail access"},{"id":"glide","label":"Bone Wing glide"},{"id":"heart","label":"Heart On"},{"id":"latch_gate","label":"World edge latch"}],"nodes":[{"id":"cp_spawn","label":"The Big Finish","x":0,"y":0,"z":13,"kind":"checkpoint","grants":[]},{"id":"cp_arena","label":"Arena bell","x":13,"y":0,"z":2.5,"kind":"checkpoint","grants":[]},{"id":"cp_town","label":"Dead End","x":32.4,"y":0,"z":0,"kind":"checkpoint","grants":[]},{"id":"cp_yard","label":"Francis approach","x":38,"y":0,"z":20.4,"kind":"checkpoint","grants":[]},{"id":"francis_reward","label":"Francis reconciliation","x":38,"y":0,"z":33,"kind":"landmark","grants":["rail_unlocked"]},{"id":"cp_stationA","label":"Dead End Station","x":56.8,"y":0.5,"z":-0.9,"kind":"checkpoint","grants":[]},{"id":"cp_stationB","label":"Belfry Works Station","x":17,"y":14,"z":-46.2,"kind":"checkpoint","grants":[]},{"id":"cp_bat","label":"Belfry Door","x":-32,"y":20,"z":-62,"kind":"checkpoint","grants":[]},{"id":"bat_reward","label":"Nose Fur Alpha 2 reward","x":-32,"y":20,"z":-50,"kind":"landmark","grants":["glide"]},{"id":"cp_terrace","label":"Wing School","x":-38,"y":20,"z":-39.8,"kind":"checkpoint","grants":[]},{"id":"cp_t2","label":"Halfway Perch","x":-49,"y":16,"z":-22,"kind":"checkpoint","grants":[]},{"id":"cp_lilith","label":"The Old Flame","x":-54,"y":8,"z":-11.2,"kind":"checkpoint","grants":["heart"]},{"id":"latch_reward","label":"Heart latch opened","x":-69.4,"y":8,"z":0,"kind":"waypoint","grants":["latch_gate"]},{"id":"cp_threshold","label":"World's Edge","x":-71,"y":8,"z":0.6,"kind":"checkpoint","grants":[]},{"id":"north_ledge","label":"Wing revisit ledge","x":0,"y":7,"z":-16,"kind":"landmark","grants":[]}],"routes":[{"id":"roll_tutorial","from":"cp_spawn","to":"cp_arena","bidirectional":true,"kind":"roll","requires":["roll"],"via":[]},{"id":"causeway","from":"cp_arena","to":"cp_town","bidirectional":true,"kind":"walk","requires":[],"via":[]},{"id":"yard_approach","from":"cp_town","to":"cp_yard","bidirectional":true,"kind":"walk","requires":[],"via":[]},{"id":"francis_encounter","from":"cp_yard","to":"francis_reward","bidirectional":true,"kind":"walk","requires":[],"via":[]},{"id":"station_gate","from":"cp_town","to":"cp_stationA","bidirectional":true,"kind":"walk","requires":["rail_unlocked"],"via":[]},{"id":"rail_main","from":"cp_stationA","to":"cp_stationB","bidirectional":true,"kind":"rail","requires":["rail_unlocked"],"via":[{"x":64,"y":6,"z":-26},{"x":40,"y":12,"z":-48}]},{"id":"belfry_climb","from":"cp_stationB","to":"cp_bat","bidirectional":true,"kind":"jump","requires":[],"via":[]},{"id":"bat_encounter","from":"cp_bat","to":"bat_reward","bidirectional":true,"kind":"walk","requires":[],"via":[]},{"id":"wing_school","from":"bat_reward","to":"cp_terrace","bidirectional":true,"kind":"glide","requires":["glide"],"via":[]},{"id":"terrace_gap","from":"cp_terrace","to":"cp_t2","bidirectional":true,"kind":"glide","requires":["glide"],"via":[]},{"id":"old_flame","from":"cp_t2","to":"cp_lilith","bidirectional":true,"kind":"glide","requires":["glide"],"via":[]},{"id":"heart_gate","from":"cp_lilith","to":"latch_reward","bidirectional":true,"kind":"walk","requires":["heart"],"via":[]},{"id":"world_edge","from":"latch_reward","to":"cp_threshold","bidirectional":true,"kind":"walk","requires":["latch_gate"],"via":[]},{"id":"wing_revisit","from":"cp_stationB","to":"north_ledge","bidirectional":true,"kind":"glide","requires":["glide"],"via":[]},{"id":"ledge_drop","from":"north_ledge","to":"cp_arena","bidirectional":false,"kind":"jump","requires":[],"via":[]},{"id":"town_return","from":"cp_lilith","to":"cp_town","bidirectional":true,"kind":"walk","requires":["heart"],"via":[]}]}}];</script>
+  <script>/* Worldkit is an isolated authoring tool. Nothing here calls a game loader. */
+(() => {
+  'use strict';
+  const C = globalThis.WorldkitCore;
+  const samples = globalThis.WorldkitSamples || [];
+  const $ = id => document.getElementById(id);
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const clone = value => JSON.parse(JSON.stringify(value));
+  const list = text => text.split(',').map(s => s.trim()).filter(Boolean);
+  const uniq = arr => [...new Set(arr)];
+  const DRAFT_KEY = 'bon3d.worldkit.candidate.v1';
+  const initialSample = Math.max(0,samples.findIndex(s=>s.file==='opening-act.json'));
+  let model = clone(samples[initialSample]?.layout || C.newLayout());
+  let selected = null, tool = 'select', routeFrom = null, dirty = false;
+  let past = [], future = [], drag = null, report;
+  let view = {x:0, y:0, zoom:5, plane:'xz'};
+  const map = $('map');
+  function status(message, error = false) { $('status').textContent = message; $('status').className = error ? 'error' : ''; }
+  function snapshot() { return {model:clone(model),selected:clone(selected)}; }
+  function remember(before) { past.push(before); if (past.length > 80) past.shift(); future = []; dirty = true; }
+  function change(fn, message) {
+    const before = snapshot();
+    try { fn(); C.parse(JSON.stringify(model)); }
+    catch (error) { model = before.model; selected = before.selected; render(); status(error.message, true); return false; }
+    if (JSON.stringify(before.model) !== JSON.stringify(model)) remember(before);
+    render(); if (message) status(message); return true;
+  }
+  function history(direction) {
+    const source = direction === 'undo' ? past : future;
+    const dest = direction === 'undo' ? future : past;
+    if (!source.length) return;
+    dest.push(snapshot()); const previous = source.pop(); model = previous.model; selected = previous.selected;
+    dirty = true; routeFrom = null; render(); status(direction === 'undo' ? 'Undid last edit.' : 'Redid last edit.');
+  }
+  function replace(next, message) {
+    if (dirty && !globalThis.confirm('Replace the current draft? Export or save it first if you need to keep a copy. Undo can recover this replacement during this session.')) return false;
+    remember(snapshot()); model = clone(next); selected = null; routeFrom = null; dirty = false;
+    setTool('select'); fit(); render(); status(message); return true;
+  }
+  function idFor(prefix, items) { let i=1; while (items.some(n => n.id === prefix + i)) i++; return prefix + i; }
+  function selectedObject() { return selected ? model[selected.type === 'node' ? 'nodes' : 'routes'][selected.index] : null; }
+  function options(items, value, caption = '') {
+    const entries = items.map(n => ({id:n.id, label:n.label || n.id}));
+    if (value && !entries.some(n => n.id === value)) entries.unshift({id:value,label:'MISSING: ' + value});
+    return (caption ? '<option value="">' + esc(caption) + '</option>' : '') + entries.map(n => '<option value="' + esc(n.id) + '"' + (n.id === value ? ' selected' : '') + '>' + esc(n.label) + ' [' + esc(n.id) + ']</option>').join('');
+  }
+  function select(type, index, center = false) {
+    selected = {type,index};
+    if (center) { const obj = selectedObject(); const node = type === 'node' ? obj : model.nodes.find(n=>n.id===obj.from); if(node) {const p=plane(node);view.x=p.x;view.y=p.y;} }
+    renderOutline(); renderInspector(); draw();
+  }
+  function setTool(next) {
+    tool = next; routeFrom = null;
+    for (const name of ['select','node','route']) $('tool-' + name).setAttribute('aria-pressed', String(tool === name));
+    draw();
+  }
+  function plane(p) { return {x:p.x,y:view.plane === 'xz' ? p.z : -p.y}; }
+  function dimensions() { const r=map.getBoundingClientRect(); return {w:Math.max(1,r.width),h:Math.max(1,r.height)}; }
+  function screen(p) { const {w,h}=dimensions(); const q=plane(p); return {x:(q.x-view.x)*view.zoom+w/2,y:(q.y-view.y)*view.zoom+h/2}; }
+  function unproject(x,y) { const {w,h}=dimensions(); return {x:(x-w/2)/view.zoom+view.x,y:(y-h/2)/view.zoom+view.y}; }
+  function mouse(event) { const r=map.getBoundingClientRect(); return {x:event.clientX-r.left,y:event.clientY-r.top}; }
+  function grid() { const n=Number($('snap').value); return Number.isFinite(n) && n>=0.1 && n<=100 ? n : 1; }
+  const rounded = v => Math.round(v*1000)/1000;
+  function snapped(n) { return rounded(Math.round(n/grid())*grid()); }
+  function assignPlane(obj,p) { obj.x=snapped(p.x); if(view.plane==='xz') obj.z=snapped(p.y); else obj.y=snapped(-p.y); }
+  function fit() {
+    const points=[...model.nodes,...model.routes.flatMap(r=>r.via)].map(plane);
+    const {w,h}=dimensions();
+    if(!points.length){view.x=0;view.y=0;view.zoom=5;draw();return;}
+    const xs=points.map(p=>p.x), ys=points.map(p=>p.y);
+    const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+    view.x=(minX+maxX)/2;view.y=(minY+maxY)/2;
+    view.zoom=Math.max(0.05,Math.min(30,(w-160)/Math.max(20,maxX-minX),(h-130)/Math.max(20,maxY-minY)));
+    draw();
+  }
+  function routePoints(route) {
+    const a=model.nodes.find(n=>n.id===route.from),b=model.nodes.find(n=>n.id===route.to);
+    return a&&b ? [a,...route.via,b] : [];
+  }
+  function routeLength(route) { const p=routePoints(route); return p.slice(1).reduce((sum,b,i)=>sum+Math.hypot(b.x-p[i].x,b.y-p[i].y,b.z-p[i].z),0); }
+  function draw() {
+    if (!C) return;
+    const {w,h}=dimensions(); map.setAttribute('viewBox',`0 0 ${w} ${h}`);
+    const reachable=new Set(report?.reachable || []), blocked=new Set(report?.blocked || []);
+    const spacing=Math.pow(10,Math.ceil(Math.log10(45/view.zoom)));
+    const left=view.x-w/2/view.zoom,top=view.y-h/2/view.zoom;
+    let svg='<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker></defs>';
+    for(let x=Math.ceil(left/spacing)*spacing;x<left+w/view.zoom;x+=spacing){const sx=(x-view.x)*view.zoom+w/2;svg+=`<path d="M${sx} 0V${h}" stroke="#263e49" stroke-width="${Math.abs(x)<.001?1.5:.6}"/><text x="${sx+4}" y="${h-36}" class="grid-label">${rounded(x)}</text>`;}
+    for(let y=Math.ceil(top/spacing)*spacing;y<top+h/view.zoom;y+=spacing){const sy=(y-view.y)*view.zoom+h/2;svg+=`<path d="M0 ${sy}H${w}" stroke="#263e49" stroke-width="${Math.abs(y)<.001?1.5:.6}"/><text x="4" y="${sy-4}" class="grid-label">${rounded(view.plane==='xz'?y:-y)}</text>`;}
+    model.routes.forEach((route,index)=>{
+      const pts=routePoints(route).map(screen);if(pts.length<2)return;
+      const active=selected?.type==='route'&&selected.index===index;
+      const error=report?.issues.some(i=>i.entityType==='route'&&i.entityId===route.id&&i.severity==='error');
+      const color=active?'#9bc7ff':error?'#ff9294':blocked.has(route.id)?'#bc7b70':route.requires.length?'#f7c577':'#73999e';
+      const path=pts.map((p,i)=>`${i?'L':'M'}${p.x} ${p.y}`).join(' ');
+      svg+=`<path d="${path}" fill="none" stroke="${color}" stroke-width="${active?4:2.5}" ${route.requires.length?'stroke-dasharray="7 5"':''} marker-end="url(#arrow)" ${route.bidirectional?'marker-start="url(#arrow)"':''}/><path d="${path}" data-route="${index}" class="hit-route"/>`;
+      if(active||route.requires.length){const p=pts[Math.floor((pts.length-1)/2)],q=pts[Math.ceil((pts.length-1)/2)];svg+=`<text x="${(p.x+q.x)/2+7}" y="${(p.y+q.y)/2-8}" class="route-tag">${esc(active?route.id:route.requires.join(' + '))}</text>`;}
+    });
+    model.nodes.forEach((node,index)=>{
+      const p=screen(node),active=selected?.type==='node'&&selected.index===index,isStart=node.id===model.start;
+      const color=active?'#9bc7ff':reachable.has(node.id)?'#7de0b6':'#ff9294';
+      const shape=node.kind==='checkpoint'?`<rect x="-9" y="-9" width="18" height="18" rx="4" class="node-shape" fill="#172c32" stroke="${color}"/>`:node.kind==='landmark'?`<path d="M0 -11L11 0L0 11L-11 0Z" class="node-shape" fill="#172c32" stroke="${color}"/>`:`<circle r="7" class="node-shape" fill="#172c32" stroke="${color}"/>`;
+      svg+=`<g transform="translate(${p.x},${p.y})" data-node="${index}" class="map-node"><circle r="18" fill="transparent"/>${isStart?'<circle r="15" fill="none" stroke="#7de0b6" stroke-dasharray="3 3"/>':''}${shape}${routeFrom===index?'<circle r="20" fill="none" stroke="#9bc7ff"/>':''}<text x="15" y="-5" class="map-label">${esc(node.label)}${isStart?' [START]':''}</text><text x="15" y="10" class="map-id">${esc(node.id)}${node.grants.length?' | +'+esc(node.grants.join(', ')):''}</text></g>`;
+    });
+    if(selected?.type==='route'){const route=selectedObject();route?.via.forEach((p,i)=>{const q=screen(p);svg+=`<rect x="${q.x-6}" y="${q.y-6}" width="12" height="12" fill="#9bc7ff" stroke="#101b22" data-bend="${i}" class="bend"/>`;});}
+    map.innerHTML=svg;
+    $('map-hint').textContent=tool==='node'?'Click empty map to place a checkpoint. Or use Add at view center in the inspector.':tool==='route'?(routeFrom===null?'Choose a source node, then a destination. Or use the route form.':'Source: '+model.nodes[routeFrom]?.label+'. Choose destination; Escape cancels.'):'Drag nodes or bend handles. Drag empty space to pan. Wheel to zoom. '+(view.plane==='xz'?'X right / Z down':'X right / Y up')+'.';
+  }
+  function renderOutline() {
+    const q=$('search').value.toLowerCase(), reach=new Set(report.reachable);
+    const buttons=[];
+    for(const [type,items] of [['node',model.nodes],['route',model.routes]]) items.forEach((o,index)=>{
+      if(![o.id,o.label,o.from,o.to].join(' ').toLowerCase().includes(q))return;
+      buttons.push(`<button data-type="${type}" data-index="${index}" class="${selected?.type===type&&selected.index===index?'active':''}" aria-pressed="${selected?.type===type&&selected.index===index}"><span class="dot ${type==='route'?'route':reach.has(o.id)?'':'bad'}"></span><span>${esc(o.label||o.id)}<br><span class="hint">${esc(type==='node'?o.kind:o.from+' to '+o.to)}</span></span></button>`);
+    });
+    $('outline').innerHTML=buttons.join('')||'<p class="empty">No matching objects.</p>';
+    $('object-count').textContent=model.nodes.length+' / '+model.routes.length;
+  }
+  function renderIssues() {
+    const errors=report.issues.filter(i=>i.severity==='error').length,warnings=report.issues.length-errors;
+    $('validation-badge').textContent=!report.complete?'INCONCLUSIVE':errors?errors+' ERRORS':warnings?warnings+' WARNINGS':'GRAPH CLEAR';
+    $('validation-badge').style.color=errors?'var(--red)':warnings?'var(--amber)':'var(--mint)';
+    $('validation-summary').textContent=`${report.reachable.length} / ${model.nodes.length} nodes reached. ${errors} errors, ${warnings} warnings. `+(report.complete?'Grants are evaluated along possible walks.':'Analysis incomplete: all other nodes are UNKNOWN, not proven unreachable.');
+    document.querySelector('.swatch.unreachable').parentElement.lastChild.textContent=report.complete?'Unreachable':'Unknown';
+    $('issues').innerHTML=report.issues.length?report.issues.map((issue,index)=>`<button class="issue ${esc(issue.severity)}" data-issue="${index}"><span class="severity">${esc(issue.severity.toUpperCase())}</span><span><strong>${esc(issue.code)}${issue.entityId?' / '+esc(issue.entityId):''}</strong>${esc(issue.message)}</span></button>`).join(''):'<p class="hint">No graph errors found. Select a checkpoint to inspect its route witness. Physical playability remains unverified.</p>';
+  }
+  function field(id,label,value,type='text') { return `<label>${label}<input id="${id}" type="${type}" value="${esc(value)}" ${type==='number'?'step="0.1"':''}></label>`; }
+  function renderInspector() {
+    const box=$('inspector'),obj=selectedObject();
+    if(!obj){
+      selected=null;
+      box.innerHTML='<h3>Build a route</h3><p class="empty">Select any checkpoint, waypoint or route to edit. A dashed route requires permanent capabilities. Red nodes cannot be reached from the start.</p><button id="add-center" class="primary full">Add checkpoint at view center</button><hr><h2>CONNECT NODES</h2><label>From<select id="create-from">'+options(model.nodes,model.start)+'</select></label><label>To<select id="create-to">'+options(model.nodes,model.nodes[1]?.id||model.start)+'</select></label><button id="create-route" class="full">Create route</button><hr><p class="notes">Every layout is candidate data. Use the validation panel to inspect incomplete gates and isolated checkpoints before export.</p>';
+      $('add-center').onclick=()=>addNode({x:view.x,y:view.y});
+      $('create-route').onclick=()=>addRoute($('create-from').value,$('create-to').value);
+      return;
+    }
+    const type=selected.type;
+    let html=`<h3>${esc(type==='node'?obj.label:obj.id)}</h3><p class="meta">${esc(type==='node'?obj.kind:obj.kind+' route')} / ${esc(obj.id)}</p>${field('edit-id','ID (references update when renamed)',obj.id)}`;
+    if(type==='node') {
+      const reached=report.reachable.includes(obj.id);
+      html+=`<p class="state ${reached?'':'bad'}">${reached?'Reachable in declared graph':report.complete?'Not reachable from the start':'Reachability unknown: analysis incomplete'}</p>${field('edit-label','Label',obj.label)}<label>Kind<select id="edit-kind">${['checkpoint','waypoint','landmark'].map(k=>`<option ${obj.kind===k?'selected':''}>${k}</option>`).join('')}</select></label><div class="row">${field('edit-x','X',obj.x,'number')}${field('edit-y','Y (height)',obj.y,'number')}${field('edit-z','Z',obj.z,'number')}</div>${field('edit-grants','Grants (comma separated)',obj.grants.join(', '))}<button id="apply-object" class="primary full">Apply node</button><button id="set-start" class="full">Use as start</button><button id="connect-node" class="full">Connect from this node</button><button id="duplicate-node" class="full">Duplicate node</button>`;
+      const witness=report.paths?.[obj.id];
+      html+='<hr><h2>ROUTE WITNESS</h2><p class="meta">'+esc(witness?JSON.stringify(witness):reached?'Start node or witness unavailable.':report.complete?'No valid walk found with these gates.':'Search incomplete. No reachability conclusion.')+'</p>';
+      html+='<button id="remove-object" class="danger full">Remove node and connected routes</button>';
+    }else{
+      html+=`<label>From<select id="edit-from">${options(model.nodes,obj.from)}</select></label><label>To<select id="edit-to">${options(model.nodes,obj.to)}</select></label><label>Travel kind<select id="edit-kind">${['walk','roll','jump','glide','rail','door'].map(k=>`<option ${obj.kind===k?'selected':''}>${k}</option>`).join('')}</select></label><label class="check"><input id="edit-bidi" type="checkbox" ${obj.bidirectional?'checked':''}>Bidirectional</label>${field('edit-requires','Gate requires ALL (comma separated)',obj.requires.join(', '))}<label>Bends: one X, Y, Z per line<textarea id="edit-via" rows="4" spellcheck="false">${esc(obj.via.map(p=>[p.x,p.y,p.z].join(', ')).join('\n'))}</textarea></label><p class="hint">${routeLength(obj).toFixed(1)} units along declared path. Distance is descriptive, not a movement limit.</p><button id="apply-object" class="primary full">Apply route</button><button id="add-bend" class="full">Add midpoint bend</button><button id="reverse-route" class="full">Reverse route</button><button id="remove-object" class="danger full">Remove route</button>`;
+    }
+    box.innerHTML=html;
+    $('apply-object').onclick=applyObject;
+    $('remove-object').onclick=()=>{
+      if(!globalThis.confirm(type==='node'?'Remove this node and its connected routes? Undo restores them.':'Remove this route? Undo restores it.'))return;
+      change(()=>{if(type==='node'){model.nodes.splice(selected.index,1);model.routes=model.routes.filter(r=>r.from!==obj.id&&r.to!==obj.id);}else model.routes.splice(selected.index,1);selected=null;},'Removed '+type+'. Undo is available.');
+    };
+    if(type==='node'){
+      $('set-start').onclick=()=>change(()=>{model.start=obj.id;},'Start set to '+obj.label+'.');
+      $('connect-node').onclick=()=>{setTool('route');routeFrom=selected.index;draw();status('Select a destination node.');};
+      $('duplicate-node').onclick=()=>change(()=>{const n={...clone(obj),id:idFor('node_',model.nodes),label:obj.label+' copy',x:rounded(obj.x+grid()*3),z:rounded(obj.z+grid()*3)};model.nodes.push(n);selected={type:'node',index:model.nodes.length-1};},'Duplicated node. It needs a route connection.');
+    }else{
+      $('add-bend').onclick=()=>change(()=>{const p=routePoints(obj);if(p.length<2)throw new Error('Repair route endpoints before adding a bend.');const a=p[p.length-2],b=p[p.length-1];obj.via.push({x:rounded((a.x+b.x)/2),y:rounded((a.y+b.y)/2),z:rounded((a.z+b.z)/2)});},'Added a bend. Drag its square handle or edit coordinates.');
+      $('reverse-route').onclick=()=>change(()=>{[obj.from,obj.to]=[obj.to,obj.from];obj.via.reverse();},'Reversed route endpoints and bends.');
+    }
+  }
+  function applyObject() {
+    const obj=selectedObject(),type=selected.type;
+    const id=$('edit-id').value.trim();
+    const items=type==='node'?model.nodes:model.routes;
+    if(!id){status('Enter an ID.',true);return;}
+    if(id!==obj.id&&items.some(n=>n.id===id)){status('That ID is already in use.',true);return;}
+    let patch;
+    if(type==='node'){
+      const values=['x','y','z'].map(k=>$('edit-'+k).value.trim());
+      if(values.some(s=>!s||!Number.isFinite(Number(s)))){status('Coordinates must be finite numbers.',true);return;}
+      patch={id,label:$('edit-label').value,kind:$('edit-kind').value,x:Number(values[0]),y:Number(values[1]),z:Number(values[2]),grants:uniq(list($('edit-grants').value))};
+    }else{
+      let via=[];
+      try {via=$('edit-via').value.split('\n').map(s=>s.trim()).filter(Boolean).map((line,i)=>{const parts=line.split(',').map(s=>s.trim());if(parts.length!==3||parts.some(p=>!p||!Number.isFinite(Number(p))))throw new Error('Bend line '+(i+1)+' needs three finite numbers: X, Y, Z.');const [x,y,z]=parts.map(Number);return {x,y,z};});}
+      catch(error){status(error.message,true);return;}
+      patch={id,from:$('edit-from').value,to:$('edit-to').value,kind:$('edit-kind').value,bidirectional:$('edit-bidi').checked,requires:uniq(list($('edit-requires').value)),via};
+    }
+    const ambiguousRename=type==='node'&&id!==obj.id&&model.nodes.filter(n=>n.id===obj.id).length>1;
+    change(()=>{
+      if(type==='node'&&id!==obj.id&&!ambiguousRename){const old=obj.id;model.routes.forEach(r=>{if(r.from===old)r.from=id;if(r.to===old)r.to=id;});if(model.start===old)model.start=id;}
+      Object.assign(obj,patch);
+    },ambiguousRename?'Renamed duplicate ID. Existing references stay with the other node; connect this node explicitly.':'Applied '+type+' changes; validation updated.');
+  }
+  function addNode(p) {
+    change(()=>{const n={id:idFor('cp_',model.nodes),label:'New checkpoint',kind:'checkpoint',x:0,y:0,z:0,grants:[]};assignPlane(n,p);model.nodes.push(n);selected={type:'node',index:model.nodes.length-1};if(model.nodes.length===1)model.start=n.id;},'Added checkpoint. Connect a route to make it reachable.');
+    setTool('select');
+  }
+  function addRoute(from,to) {
+    if(!from||!to){status('Choose two existing nodes.',true);return;}
+    if(from===to){status('Choose a different destination node.',true);return;}
+    change(()=>{model.routes.push({id:idFor('route_',model.routes),from,to,bidirectional:true,kind:'walk',requires:[],via:[]});selected={type:'route',index:model.routes.length-1};},'Connected nodes. Edit direction and gate requirements in the inspector.');
+    setTool('select');
+  }
+  function render() {
+    report=C.validate(model);
+    $('layout-name').value=model.name;$('layout-id').value=model.id;$('layout-notes').value=model.notes;
+    $('layout-start').innerHTML=options(model.nodes,model.start,'Choose start');
+    $('cap-catalog').value=model.capabilities.map(c=>c.id+' = '+c.label).join('\n');
+    $('initial-caps').value=model.initialCapabilities.join(', ');
+    $('undo').disabled=!past.length;$('redo').disabled=!future.length;
+    $('build-label').textContent='Worldkit 0.1.0 | offline'+(dirty?' | modified':'');
+    renderOutline();renderIssues();renderInspector();draw();
+  }
+  function download(name,text) {
+    const blob=new Blob([text],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+  }
+  const fileStem=()=>model.id.replace(/[^a-zA-Z0-9_-]/g,'_')||'layout';
+  function exportLayout() {
+    try {download(fileStem()+'.candidate.json',C.canonical(model));status('Candidate download requested'+(report.issues.length?' with '+report.issues.length+' validation findings. Export a report before review.':'. Graph clear; physical play remains unverified.'));}
+    catch(error){status('Export failed: '+error.message,true);}
+  }
+  $('sample-select').innerHTML=samples.map((s,i)=>`<option value="${i}">${esc(s.layout.name)}</option>`).join('');
+  $('sample-select').value=String(initialSample);
+  function sampleNote(){const s=samples[Number($('sample-select').value)];$('sample-note').textContent=s?s.layout.notes:'';}
+  $('sample-select').onchange=sampleNote;sampleNote();
+  $('load-sample').onclick=()=>{const s=samples[Number($('sample-select').value)];if(s)replace(C.parse(JSON.stringify(s.layout)),'Opened embedded local sample: '+s.file);};
+  $('new-layout').onclick=()=>replace(C.newLayout(),'Created a new candidate layout.');
+  $('open-file').onclick=()=>{ $('file-input').value='';$('file-input').click(); };
+  $('file-input').onchange=async()=>{
+    const file=$('file-input').files[0];if(!file)return;
+    if(file.size>2_000_000){status('File exceeds the 2 MB candidate import limit.',true);return;}
+    try{const next=C.parse(await file.text());replace(next,'Opened local candidate: '+file.name);}
+    catch(error){status('Could not open file: '+error.message+' Current layout preserved.',true);}
+  };
+  $('export-layout').onclick=exportLayout;
+  $('export-report').onclick=()=>{download(fileStem()+'.validation.json',JSON.stringify({tool:'Bon3D/R Worldkit',version:'0.1.0',layoutId:model.id,scope:'Candidate graph only; no physical simulation or game loader validation.',candidate:JSON.parse(C.canonical(model)),validation:report},null,2)+'\n');status('Validation report download requested, including its exact candidate.');};
+  $('save-draft').onclick=()=>{try{localStorage.setItem(DRAFT_KEY,C.canonical(model));dirty=false;render();status('Saved one draft in this browser profile. Export JSON for a portable copy.');}catch(error){status('Local draft storage unavailable. Use Export candidate to keep a copy.',true);}};
+  $('restore-draft').onclick=()=>{try{const s=localStorage.getItem(DRAFT_KEY);if(!s){status('No saved Worldkit draft in this browser profile.');return;}replace(C.parse(s),'Restored local draft.');}catch(error){status('Could not restore draft: '+error.message,true);}};
+  $('undo').onclick=()=>history('undo');$('redo').onclick=()=>history('redo');
+  for(const key of ['name','id','notes']) $('layout-'+key).onchange=()=>change(()=>{model[key]=$('layout-'+key).value;},'Updated layout '+key+'.');
+  $('layout-start').onchange=()=>change(()=>{model.start=$('layout-start').value;},'Updated start; validation recalculated.');
+  $('apply-caps').onclick=()=>{
+    const rows=$('cap-catalog').value.split('\n').map(s=>s.trim()).filter(Boolean),caps=[];
+    for(const row of rows){const pos=row.indexOf('=');const id=(pos<0?row:row.slice(0,pos)).trim(),label=(pos<0?row:row.slice(pos+1)).trim();if(!id||!label){status('Use one capability per line: id = label.',true);return;}caps.push({id,label});}
+    const initial=uniq(list($('initial-caps').value));
+    change(()=>{model.capabilities=caps;model.initialCapabilities=initial;},'Applied capability catalog. Existing grants and gates are checked for missing IDs.');
+  };
+  $('search').oninput=renderOutline;
+  $('outline').onclick=event=>{const b=event.target.closest('[data-type]');if(b)select(b.dataset.type,Number(b.dataset.index),true);};
+  $('issues').onclick=event=>{const b=event.target.closest('[data-issue]');if(!b)return;const issue=report.issues[Number(b.dataset.issue)];const arr=issue.entityType==='node'?model.nodes:issue.entityType==='route'?model.routes:[];const index=arr.findIndex(o=>o.id===issue.entityId);if(index>=0)select(issue.entityType,index,true);else $('layout-start').focus();status(issue.message,issue.severity==='error');};
+  for(const name of ['select','node','route'])$('tool-'+name).onclick=()=>{setTool(name);if(name!=='select'){selected=null;renderInspector();}};
+  $('projection').onchange=()=>{view.plane=$('projection').value;fit();};
+  $('fit').onclick=fit;$('zoom-in').onclick=()=>{view.zoom=Math.min(80,view.zoom*1.3);draw();};$('zoom-out').onclick=()=>{view.zoom=Math.max(.05,view.zoom/1.3);draw();};
+  $('help-button').onclick=()=>$('help').showModal();$('close-help').onclick=()=>$('help').close();
+  map.addEventListener('pointerdown',event=>{
+    if(event.button!==0||drag)return;
+    const nodeTarget=event.target.closest('[data-node]'),routeTarget=event.target.closest('[data-route]'),bendTarget=event.target.closest('[data-bend]');
+    const p=mouse(event),world=unproject(p.x,p.y);map.focus();
+    if(tool==='route'&&nodeTarget){const i=Number(nodeTarget.dataset.node);if(routeFrom===null){routeFrom=i;draw();}else addRoute(model.nodes[routeFrom].id,model.nodes[i].id);return;}
+    if(tool==='node'&&!nodeTarget&&!routeTarget&&!bendTarget){addNode(world);return;}
+    if(nodeTarget){select('node',Number(nodeTarget.dataset.node));drag={kind:'node',index:selected.index,before:snapshot(),start:p,origin:plane(selectedObject()),pointer:event.pointerId};}
+    else if(bendTarget&&selected?.type==='route'){drag={kind:'bend',index:Number(bendTarget.dataset.bend),before:snapshot(),start:p,origin:plane(selectedObject().via[Number(bendTarget.dataset.bend)]),pointer:event.pointerId};}
+    else if(routeTarget){select('route',Number(routeTarget.dataset.route));return;}
+    else {drag={kind:'pan',start:p,origin:{x:view.x,y:view.y},pointer:event.pointerId};}
+    map.setPointerCapture(event.pointerId);event.preventDefault();
+  });
+  map.addEventListener('pointermove',event=>{
+    if(!drag||drag.pointer!==event.pointerId)return;
+    const p=mouse(event),dx=(p.x-drag.start.x)/view.zoom,dy=(p.y-drag.start.y)/view.zoom;
+    if(drag.kind==='pan'){view.x=drag.origin.x-dx;view.y=drag.origin.y-dy;}
+    else{const obj=drag.kind==='node'?model.nodes[drag.index]:selectedObject().via[drag.index];assignPlane(obj,{x:drag.origin.x+dx,y:drag.origin.y+dy});}
+    draw();
+  });
+  function endDrag(event,cancel=false){
+    if(!drag||drag.pointer!==event.pointerId)return;
+    const state=drag;drag=null;
+    if(map.hasPointerCapture(event.pointerId))map.releasePointerCapture(event.pointerId);
+    if(state.kind!=='pan'){
+      if(cancel){model=state.before.model;selected=state.before.selected;}
+      else if(JSON.stringify(state.before.model)!==JSON.stringify(model)){
+        try{C.parse(JSON.stringify(model));remember(state.before);status('Moved '+(state.kind==='node'?'node':'route bend')+'.');}
+        catch(error){model=state.before.model;selected=state.before.selected;status('Move rejected: '+error.message,true);}
+      }
+      render();
+    }
+  }
+  map.addEventListener('pointerup',e=>endDrag(e));map.addEventListener('pointercancel',e=>endDrag(e,true));
+  map.addEventListener('wheel',event=>{event.preventDefault();const p=mouse(event),before=unproject(p.x,p.y);view.zoom=Math.max(.05,Math.min(80,view.zoom*Math.exp(-event.deltaY*.001)));const after=unproject(p.x,p.y);view.x+=before.x-after.x;view.y+=before.y-after.y;draw();},{passive:false});
+  document.addEventListener('keydown',event=>{
+    const editing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');
+    if($('help').open)return;
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='s'){event.preventDefault();exportLayout();return;}
+    if(editing)return;
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='z'){event.preventDefault();history(event.shiftKey?'redo':'undo');return;}
+    if(event.key==='Escape'){setTool('select');return;}
+    if(event.key.toLowerCase()==='f'&&!event.ctrlKey&&!event.metaKey){fit();return;}
+    if(document.activeElement===map&&selected?.type==='node'&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)){
+      event.preventDefault();const step=grid()*(event.shiftKey?10:1);change(()=>{const n=selectedObject();if(event.key==='ArrowLeft')n.x=rounded(n.x-step);if(event.key==='ArrowRight')n.x=rounded(n.x+step);if(event.key==='ArrowUp'){if(view.plane==='xz')n.z=rounded(n.z-step);else n.y=rounded(n.y+step);}if(event.key==='ArrowDown'){if(view.plane==='xz')n.z=rounded(n.z+step);else n.y=rounded(n.y-step);}},'Moved node by keyboard.');
+    }
+  });
+  globalThis.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
+  new ResizeObserver(()=>draw()).observe(map);
+  render();fit();status('Offline editor ready. Open a sample, edit routes, then export candidate JSON.');
+})();
+</script>
+</body>
+</html>

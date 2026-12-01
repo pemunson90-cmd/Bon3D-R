@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Bon3D/R Worldkit | Offline candidate editor</title>
+  <style>/* WORLDKIT_STYLE */</style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="brand-icon">W</span><div><h1>WORLDKIT <small>Bon3D/R</small></h1><p>Offline route authoring <span class="pill">CANDIDATE ONLY</span></p></div></div>
+    <nav aria-label="Files and history">
+      <button id="new-layout">New</button><button id="open-file">Open JSON</button>
+      <button id="undo" title="Undo (Ctrl+Z)">Undo</button><button id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
+      <button id="save-draft">Save draft</button><button id="restore-draft">Restore draft</button>
+      <button id="export-layout" class="primary" title="Download deterministic candidate JSON (Ctrl+S)">Export candidate</button>
+      <button id="help-button" aria-label="Open editor help">?</button>
+    </nav>
+  </header>
+  <input id="file-input" type="file" accept=".json,application/json" hidden>
+  <main>
+    <aside class="library" aria-label="Layout and objects">
+      <section><h2>LOCAL SAMPLES</h2><select id="sample-select" aria-label="Documented sample layout"></select><button id="load-sample">Open sample</button><p id="sample-note" class="hint"></p></section>
+      <section><h2>LAYOUT</h2><label>Name<input id="layout-name" maxlength="160"></label><label>Layout ID<input id="layout-id" maxlength="80"></label><label>Start node<select id="layout-start"></select></label><label>Notes<textarea id="layout-notes" rows="2"></textarea></label></section>
+      <section><h2>CAPABILITIES</h2><p class="hint">Permanent grants, not current body pose. Gates require all listed capabilities.</p><label>Catalog: one <code>id = label</code> per line<textarea id="cap-catalog" rows="4" spellcheck="false"></textarea></label><label>Initially owned: comma separated<input id="initial-caps" spellcheck="false"></label><button id="apply-caps">Apply capabilities</button></section>
+      <section class="outline-section"><div class="section-heading"><h2>OBJECTS</h2><span id="object-count" class="hint"></span></div><input id="search" type="search" placeholder="Find node or route" aria-label="Find node or route"><div id="outline" class="outline"></div></section>
+    </aside>
+    <section class="workspace" aria-label="Route visualization">
+      <div class="map-toolbar"><div class="tools" role="group" aria-label="Map tools"><button id="tool-select" aria-pressed="true">Select / move</button><button id="tool-node" aria-pressed="false">+ Checkpoint</button><button id="tool-route" aria-pressed="false">+ Route</button></div><div class="tools"><label class="compact">View<select id="projection"><option value="xz">Plan X / Z</option><option value="xy">Elevation X / Y</option></select></label><label class="compact">Grid<input id="snap" type="number" value="1" min="0.1" max="100" step="0.5"></label><button id="fit">Fit</button><button id="zoom-out" aria-label="Zoom out">-</button><button id="zoom-in" aria-label="Zoom in">+</button></div></div>
+      <div class="map-wrap"><svg id="map" role="application" aria-label="Route map. Use object list to select, arrow keys to move selected node, shift for ten units. Drag empty space to pan." tabindex="0"></svg><div class="map-key"><span><i class="swatch reachable"></i>Reachable</span><span><i class="swatch unreachable"></i>Unreachable</span><span><i class="swatch gated"></i>Gated route</span><span><i class="swatch selected"></i>Selected</span></div><div id="map-hint" class="map-hint"></div></div>
+      <div class="validation-header"><div><h2>VALIDATION <span id="validation-badge" class="pill"></span></h2><p id="validation-summary" class="hint"></p></div><button id="export-report">Export report</button></div>
+      <div id="issues" class="issues" aria-label="Validation findings"></div>
+      <p class="validation-bound">Route-graph analysis only. Geometry, jump distances, combat, checkpoint safety and game integration require separate play validation.</p>
+    </section>
+    <aside class="inspector" aria-label="Selection inspector"><h2>INSPECTOR</h2><div id="inspector"></div></aside>
+  </main>
+  <footer><span id="status" role="status" aria-live="polite">Starting offline editor...</span><span id="build-label"></span></footer>
+  <dialog id="help"><h2>Author a candidate</h2><ol><li>Open a documented sample or a Worldkit candidate JSON file.</li><li>Select a node in the map or object list. Drag it, use arrow keys, or edit its coordinates. Elevation view edits X / Y; plan view edits X / Z.</li><li>Choose + Checkpoint and click the map. Choose + Route, then select its source and destination nodes.</li><li>Routes can be one-way or bidirectional. Edit their permanent capability requirements and bend coordinates in the inspector. Drag square bend handles on a selected route.</li><li>Click a validation finding to select the affected object. Unreachable checkpoints and invalid gates remain editable.</li><li>Export candidate downloads stable JSON. Export report includes findings. Save draft explicitly stores one local draft when browser storage is available.</li></ol><p><strong>Keys:</strong> Ctrl+Z undo, Ctrl+Shift+Z redo, Ctrl+S export, Escape select tool, F fit map. Map arrows move the selected node by the grid size; Shift multiplies by ten. Wheel zooms around the pointer. All map creation and edit actions also have inspector buttons and fields.</p><p>Grants represent permanent progression events. A grant is collected when its node is visited. Reachability accounts for directed travel and gates requiring multiple grants. A reachable result proves a declared graph walk, not a physically playable route. Coordinates and bends visualize intent only.</p><p>Downloads are candidate data, never game save files. No network, atlas import, loader changes or publication. Local samples are abstracted examples with source notes in SAMPLES.md. This editor does not execute imported content.</p><button id="close-help" class="primary">Back to editor</button></dialog>
+  <script>/* WORLDKIT_CORE */</script>
+  <script>/* WORLDKIT_SAMPLES */</script>
+  <script>/* WORLDKIT_APP */</script>
+</body>
+</html>

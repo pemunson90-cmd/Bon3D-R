@@ -1,0 +1,177 @@
+{
+  "format": "bon3d-worldkit-candidate",
+  "version": 1,
+  "id": "broken_gates",
+  "name": "Repair exercise: invalid gates",
+  "notes": "Deliberately invalid candidate exercise, not a report about the game. Repair undeclared requirement, missing endpoint, disconnected checkpoint and capability rewards trapped behind their own requirements. Compare with opening-act.json after repairs.",
+  "start": "start",
+  "initialCapabilities": [
+    "roll"
+  ],
+  "capabilities": [
+    {
+      "id": "roll",
+      "label": "Torso roll"
+    },
+    {
+      "id": "wing",
+      "label": "Bone Wing candidate"
+    },
+    {
+      "id": "heart",
+      "label": "Heart On candidate"
+    },
+    {
+      "id": "permit",
+      "label": "Unused provider missing"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "label": "Start checkpoint",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "yard",
+      "label": "Yard approach",
+      "x": 20,
+      "y": 0,
+      "z": 0,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "wing_reward",
+      "label": "Wing reward behind wing gate",
+      "x": 40,
+      "y": 8,
+      "z": 0,
+      "kind": "landmark",
+      "grants": [
+        "wing"
+      ]
+    },
+    {
+      "id": "heart_reward",
+      "label": "Heart reward behind heart gate",
+      "x": 40,
+      "y": 8,
+      "z": 20,
+      "kind": "landmark",
+      "grants": [
+        "heart"
+      ]
+    },
+    {
+      "id": "cp_locked",
+      "label": "Locked checkpoint",
+      "x": 60,
+      "y": 8,
+      "z": 0,
+      "kind": "checkpoint",
+      "grants": []
+    },
+    {
+      "id": "cp_island",
+      "label": "Disconnected checkpoint",
+      "x": 0,
+      "y": 12,
+      "z": 35,
+      "kind": "checkpoint",
+      "grants": []
+    }
+  ],
+  "routes": [
+    {
+      "id": "yard_path",
+      "from": "start",
+      "to": "yard",
+      "bidirectional": true,
+      "kind": "roll",
+      "requires": [
+        "roll"
+      ],
+      "via": []
+    },
+    {
+      "id": "self_locked_wing",
+      "from": "yard",
+      "to": "wing_reward",
+      "bidirectional": true,
+      "kind": "glide",
+      "requires": [
+        "wing"
+      ],
+      "via": []
+    },
+    {
+      "id": "circular_heart",
+      "from": "wing_reward",
+      "to": "heart_reward",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [
+        "heart"
+      ],
+      "via": []
+    },
+    {
+      "id": "circular_wing",
+      "from": "heart_reward",
+      "to": "wing_reward",
+      "bidirectional": true,
+      "kind": "glide",
+      "requires": [
+        "wing"
+      ],
+      "via": []
+    },
+    {
+      "id": "locked_checkpoint",
+      "from": "wing_reward",
+      "to": "cp_locked",
+      "bidirectional": true,
+      "kind": "glide",
+      "requires": [
+        "wing"
+      ],
+      "via": []
+    },
+    {
+      "id": "typo_gate",
+      "from": "yard",
+      "to": "cp_locked",
+      "bidirectional": true,
+      "kind": "walk",
+      "requires": [
+        "wign"
+      ],
+      "via": []
+    },
+    {
+      "id": "missing_destination",
+      "from": "yard",
+      "to": "cp_missing",
+      "bidirectional": true,
+      "kind": "door",
+      "requires": [],
+      "via": []
+    },
+    {
+      "id": "missing_permit",
+      "from": "yard",
+      "to": "cp_locked",
+      "bidirectional": true,
+      "kind": "door",
+      "requires": [
+        "permit"
+      ],
+      "via": []
+    }
+  ]
+}
