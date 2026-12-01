@@ -149,6 +149,11 @@ table.keys td:last-child { text-align: right; color: var(--gold); font-weight: 8
   .zone { top: 50%; }
 }
 
+/* a phone held upright: the talk/read prompt sits above the thumb buttons instead of across them */
+@media (max-width: 560px) {
+  .prompt.touch { bottom: calc(296px * var(--ts, 1) + var(--safe-b)); }
+}
+
 /* short screens (a folded phone in landscape): tighter menus, smaller logo */
 @media (max-height: 480px) {
   .logo { top: calc(2vh + var(--safe-t)); }

@@ -159,7 +159,7 @@ export class UI {
     const pr = g.mode === 'play' && g.prompt ? g.prompt.label : '';
     const pk = pr + this.input.device;
     if (pk !== this.promptKey) {
-      this.promptKey = pk; this.prompt.classList.toggle('hide', !pr);
+      this.promptKey = pk; this.prompt.classList.toggle('hide', !pr); this.prompt.classList.toggle('touch', this.input.device === 'touch');
       if (pr) {
         const tl = ({ talk: 'TALK', read: 'READ', lever: 'PULL', board: 'RIDE' } as Record<string, string>)[g.prompt!.kind] ?? 'ACT';
         this.prompt.innerHTML = `<b>${esc(this.input.device === 'touch' ? tl : this.input.label('interact'))}</b> ${esc(pr)}`;

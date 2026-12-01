@@ -78,7 +78,7 @@ async function boot() {
       audio.setVolumes(settings.music, settings.sfx, settings.voice);
       input.bindings = settings.bindings; input.rumbleOn = settings.rumble;
       gfx.setScale(settings.renderScale, settings.retro);
-      touchRoot.style.setProperty('--ts', String(settings.touchScale));
+      touchRoot.style.setProperty('--ts', String(settings.touchScale)); uiRoot.style.setProperty('--ts', String(settings.touchScale));
       game.textSpeed = 48 * settings.textSpeed;
       saveSettings(kv, settings);
       resize();
