@@ -3,3 +3,5 @@ dist/
 *.log
 .vite/
 tapes/
+.b3-browser-profile/
+docs/b3/recovery/

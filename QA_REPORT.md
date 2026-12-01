@@ -237,3 +237,45 @@ acted on was first reproduced by a test or confirmed in the source.
 - Signposts and decorative scenery (foliage, arches, trim) have no collision.
 - Progress is stored per browser and per address: the phone, the PC and `127.0.0.1` each keep their own save.
 - On a very slow device the simulation slows down rather than skipping time (at most five steps per frame).
+
+## B3 candidate evidence, 2026-12-01
+
+Candidate: `codex/bon3d-activities-20261201`, uncommitted on base
+`28221a29f24beb0fadc31a29c8286bee94a17c3d`. Local Windows runs, 16:35 to 16:38 EST.
+This is evidence for the isolated candidate, not a deployed revision. No broad suite, Actions,
+cloud API or device acceptance was run. Historical evidence above is preserved.
+
+| Bounded check | Result | Question answered |
+|---|---|---|
+| `npm test -- tests/activities.test.ts` | 11 passed, final run 16:38 | Can all three trials finish using ordinary motor inputs after explicit preview setup? Do ordered targets, glide/landing/form gates, touch affordance, cancellation, first-only reward and save isolation behave correctly? |
+| `npm test -- tests/activities.test.ts tests/route.test.ts` | 25 passed at 16:35, before the additional touch-affordance test | Does the unchanged mandatory route still complete, save and reload with the default-off runner? All 15 original route cases passed. |
+| `npm test -- tests/activities-route.test.ts` | 15 passed at 16:37 | Does that same original route pass with B3 enabled through all Game reconstructions/reloads? The wrapper reuses `route.test.ts` without rewriting its route. |
+| `npm run typecheck` | Passed at the final integration boundary | Do the simulation, UI, renderer, typed preview and verification drivers agree? |
+| `npm run single -- --activities` | Passed; separate HTML packed | Can the source produce a self-contained candidate with forced isolated storage, without replacing the baseline artifact? |
+| `git diff --check` | Passed | No whitespace errors in the tracked changes. |
+
+Final bounded evidence totals 41 distinct passing cases: 11 activity, 15 default route, 15 enabled
+route. Passing retries are not added to that total. The first play-script attempts failed because
+they jumped too early before the stump and stopped at the edge of the north ledge. The scripts were
+corrected to approach and centre their landings using normal inputs; terrain and motor were not
+modified to satisfy the scripts. The later glide check was tightened to the rendered ring aperture
+and the focused suite passed again.
+
+### Scoped B3 Coherence Pass
+
+| Layer | Inspection/evidence | Remaining limit |
+|---|---|---|
+| Intent and state | Three optional stage-specific trials, separate badge flags, no original count changes. Default-off candidate and baseline receive identical sampled inputs/state. | Rewards and timers are provisional. |
+| Inputs | Interact shares nearest-target resolution, normal menu options and keyboard/pad bindings. Touch TRIAL and BRAKE visibility checked in the focused suite. Pause cancels. | No physical Fold7 or Xbox use. |
+| Motor and geometry | Ordinary-input scripts traverse the unchanged floors/stumps/overlook/ledge. Ground targets require actual ground height; Wing rings require gliding through the visible aperture. | No human difficulty/feel judgement. |
+| Camera/rendering | Overlay uses normal depth-tested primitives and sprites, next-target highlighting and labels; camera code and collision geometry unchanged. View has an explicit dispose hook. Compiled successfully. | Browser launch blocked; no rendered screenshot or visual camera acceptance. |
+| HUD and feedback | Separate optional badge counter/log, remaining time and next-target distance, instruction description, confirmation/cancel, existing spark/audio/rumble cues. | Readability at phone size, sound and rumble not observed. |
+| Saves/replay | First-only flags survive reload. Partial attempts reset on reload/new session. Regular main, backup, corrupt and settings slots retain sentinel values in the namespace test. Existing critical route passes enabled and disabled. | No real browser reload or in-app graphical replay in this lane. |
+| Player outcome | All three simulated trials finish; unlock denial, wrong height/order, non-glide, damage/form/timeout/respawn and replay reward cases covered. Original 40/3/2 and ending remain intact. | Owner acceptance and integration elsewhere remain pending. |
+
+Automatic approval review rejected launching Chrome with a disposable profile (`blocked by policy`).
+The regular connected browser was not used. Git metadata is read-only: fetch failed on `FETCH_HEAD`.
+Vite reported ready on the probed free loopback port 5313 with `--strictPort`, but a loopback HTTP
+read was also denied by socket access permissions. No HTTP or rendered-browser success is inferred.
+No commit/push/deployment is claimed. The named recovery bundle, artifact hash and exact next steps
+are in [the B3 checkpoint](docs/b3/CANDIDATE.md).

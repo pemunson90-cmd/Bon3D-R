@@ -81,3 +81,17 @@ creative delegation in P29. Nothing below is canon just because it shipped; say 
 7. Swearing level (X21): about right?
 8. Difficulty and length: the test bot beats each boss in under 30 seconds of game time and the critical path in about 3 minutes without reading anything. Human numbers need a human.
 9. Cornered camera: settled by the industry standard (X50, level camera, hero hidden up close). The overhead style (X37) is a switch in Options if you want to compare. Still open: should the hero fade out gradually instead of disappearing at once?
+
+## B3 candidate defaults, 2026-12-01
+
+These are reversible local prototype choices under Pat's explicit B3 lane request and PDD v0.4
+sections 15 and 18. They do not revise the original slice or authorize other work packages.
+
+| ID | Candidate behavior | Reason and seam |
+|---|---|---|
+| B3-D01 | Three short opt-in activities use the existing arena floor, spire stumps, Works overlook and north ledge. | Practice early torso, mid-game standing and post-Wing return without touching the terrain/interior lanes. Data lives in `src/activities/defs.ts`. |
+| B3-D02 | Each trial requires an explicit Interact/Start, an appropriate form and anatomy, ordered movement targets and a generous clock. Death/damage, rail, wrong form and timeout cancel. Partial progress is transient. | No compulsory grind or progression gate. Existing movement, input actions, checkpoint and route behavior are retained. |
+| B3-D03 | First success saves one namespaced badge and restores ribs. Replays grant no more reward. A separate badge log describes all three. | Gives a persistent optional outcome while keeping the original 40 fragments, 3 Funny Bones and 2 mementos intact. No new ability or headless speech. |
+| B3-D04 | The query-enabled prototype wraps all KV access in `bon3dr.b3.prototype.*`. The named B3 HTML forces this mode. | Prevents prototype fixtures, settings, backups and corrupt-save handling from reading or writing regular slots. Save schema remains 1. |
+| B3-D05 | Explicit title-menu sampler entries provide early torso, after-Francis and after-Wing fixtures, replacing only prototype progress. | Makes the isolated candidate reviewable immediately. Fixtures are not part of real New Game progression. |
+| B3-D06 | World markers/HUD are a disposable overlay and gameplay has a default-off constructor option. Existing effects/sounds are reused. | Leaves a small integration seam for the separate owner. Names and copy are provisional; no new canon. |

@@ -10,12 +10,13 @@ import { Boss, BossHost, Francis, Bat, Lilith } from './bosses';
 import { RailSeg, railPos, STATIONS } from './rail';
 import { KV, MemoryKV, SaveData, SCHEMA, loadSave, writeSave, clearSave, LoadStatus } from './save';
 import { BONES, SKILLS, DIALOGUE, LORE, TUTORIALS, Line, SkillDef } from '../data/defs';
+import { Activities } from '../activities/session';
 
 export type Mode = 'play' | 'dialogue' | 'card' | 'cutscene' | 'rail' | 'choice' | 'complete';
 export interface SimEvent { t: string; id?: string; x?: number; y?: number; z?: number; a?: number; text?: string; who?: string }
 export interface DialogueState { lines: Line[]; i: number; shown: number; onDone?: () => void }
 export interface CardState { title: string; boneName: string; skills: SkillDef[]; t: number; onDone?: () => void }
-export interface ChoiceState { title: string; options: string[]; i: number; onPick: (i: number) => void; cool: number }
+export interface ChoiceState { title: string; description?: string; options: string[]; i: number; onPick: (i: number) => void; cool: number }
 export interface Pickup { def: CollectibleDef; pos: V3; visible: boolean; pull: boolean; bob: number }
 export interface Drop { pos: V3; life: number; pull: boolean }
 export interface EnemyState { def: EnemyDef; pos: V3; prev: V3; yaw: number; state: string; t: number; alive: boolean; vx: number; vz: number; hop: number }
@@ -39,6 +40,7 @@ export class Game implements BossHost {
   events: SimEvent[] = [];
   rand = rng(20261130);
   kv: KV;
+  readonly activities: Activities | null;
 
   // durable progression
   bones = new Set<string>(); skills = new Set<string>(); defeated = new Set<string>(); stations = new Set<string>();
@@ -71,8 +73,9 @@ export class Game implements BossHost {
   crusherOff: Record<string, number> = {};
   bannerZone = '';
 
-  constructor(kv?: KV) {
+  constructor(kv?: KV, options: { activities?: boolean } = {}) {
     this.kv = kv ?? new MemoryKV();
+    this.activities = options.activities ? new Activities() : null;
     this.level = buildLevel();
     this.cols = this.level.colliders;
     this.bosses = { francis: new Francis(), bat: new Bat(), lilith: new Lilith() };
@@ -86,6 +89,7 @@ export class Game implements BossHost {
 
   // ───────────────────────── setup / persistence ─────────────────────────
   private resetRuntime() {
+    this.activities?.reset();
     const L = this.level;
     // every session starts from the same random sequence, so a second New Game or Continue on the same page
     // plays out exactly like a first one (found when an in-app replay on a used page drifted from its tape)
@@ -293,6 +297,7 @@ export class Game implements BossHost {
     p.teleport(cp.pos.x, cp.pos.y + p.r + 0.08, cp.pos.z, cp.yaw);
   }
   respawn() {
+    this.activities?.cancel(this, 'Trial ended at the checkpoint. Earned badges are kept.');
     const p = this.player;
     this.deadT = 0; p.frozen = false;
     p.health = p.maxHealth; p.invuln = 1.5;
@@ -359,6 +364,7 @@ export class Game implements BossHost {
       case 'complete': this.settle(dt); break;
       case 'play': this.playTime += dt; this.stepPlay(dt, inp); break;
     }
+    this.activities?.step(this, dt);
   }
 
   private idleInput = emptyInput();
@@ -938,6 +944,7 @@ export class Game implements BossHost {
         consider(st.platform, 3.0, `Board the Franken Line`, 'board', () => this.stationMenu(st.id));
       }
     }
+    if (this.mode === 'play') this.activities?.interactions(this, consider);
     if (act) {
       this.prompt = { label, kind };
       if (inp.interact) (act as () => void)();

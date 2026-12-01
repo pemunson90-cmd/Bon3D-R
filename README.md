@@ -123,3 +123,19 @@ headless run.
 - [`QA_REPORT.md`](QA_REPORT.md): what was tested, how, and what was not.
 - [`LICENSES.md`](LICENSES.md): dependencies and asset provenance.
 - [`docs/CONTINUITY.md`](docs/CONTINUITY.md): the predecessor lore the slice has actually established.
+
+## Local B3 optional-activities candidate
+
+This candidate branch adds three opt-in trials on the existing world: torso steering/braking,
+a standing stump climb and a Wing return to The Big Finish. Original routes and completion totals
+are preserved. Names and rewards are provisional. It is not a public game release.
+
+Run `npm run dev -- --host 127.0.0.1 --port 5313 --strictPort` after checking the port is free, then
+open `http://127.0.0.1:5313/?activities=1` in a disposable profile. Choose **B3 activity sampler**
+for the three quick setups, or **New Game** for the original progression with optional trials.
+The prototype uses separate game and settings keys. Without the option the baseline behavior remains.
+
+`npm run single -- --activities` creates `build/Bon3D-R-B3-candidate.html`, which always uses
+the isolated prototype storage. It preserves the original standalone file.
+[The B3 checkpoint](docs/b3/CANDIDATE.md) contains integration seams, exact evidence, browser limitations,
+recovery files and the candidate-only commit/push handoff for Dot.

@@ -1,0 +1,5 @@
+.b3-identity { position: absolute; top: 2px; left: 50%; transform: translateX(-50%); font: 11px sans-serif; color: #e2aa3f; background: #17121cdd; padding: 3px 8px; text-align: center; pointer-events: none; }
+.b3-hud { position: absolute; left: 50%; bottom: calc(24% + var(--safe-b)); transform: translateX(-50%); max-width: min(90vw, 32em); width: max-content; white-space: pre-line; text-align: center; padding: .45em .8em; background: #17121ce8; border: 1px solid #e2aa3f; border-radius: 8px; font-size: .85em; line-height: 1.4; pointer-events: none; }
+.b3-hud[hidden] { display: none; }
+.b3-hud.b3-compact { left: auto; right: 14px; bottom: auto; top: 65px; transform: none; border: 0; }
+@media (max-height: 500px) { .b3-hud { font-size: 11px; bottom: 24%; max-width: 54vw; } .b3-identity { font-size: 10px; max-width: 50vw; } }

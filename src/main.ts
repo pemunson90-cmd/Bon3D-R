@@ -11,6 +11,9 @@ import { touchButtons } from './input/touch-layout';
 import { AudioSys } from './audio/audio';
 import { UI, App } from './ui/ui';
 import { loadSettings, saveSettings } from './ui/settings';
+import { activityStorage, previewActivity } from './activities/prototype';
+import { ActivitiesView } from './activities/view';
+import { ACTIVITY_BUILD } from './activities/defs';
 
 const STEP = 1 / 60;
 
@@ -29,9 +32,12 @@ const CAPTIONS: [number, number, string][] = [
 async function boot() {
   const canvas = document.getElementById('game') as HTMLCanvasElement;
   const touchRoot = document.getElementById('touch')!, uiRoot = document.getElementById('ui')!, bootEl = document.getElementById('boot')!;
-  const kv = storage();
-  const settings = loadSettings(kv);
   const params = new URLSearchParams(location.search);
+  const b3 = params.get('activities') === '1' || document.documentElement.dataset.b3Prototype === '1';
+  const baseKV = storage();
+  const kv = b3 ? activityStorage(baseKV) : baseKV;
+  const settings = loadSettings(kv);
+  if (b3) document.title = `Bon3D/R - ${ACTIVITY_BUILD}`;
   const forceGL = params.get('gl') === '1';
 
   let gfx: Gfx;
@@ -42,7 +48,7 @@ async function boot() {
   }
   console.info(`[Bon3D/R] renderer backend: ${gfx.info.backend} | adapter: ${gfx.info.adapter} | three r${gfx.info.three}${gfx.info.note ? ' | ' + gfx.info.note : ''}`);
 
-  const game = new Game(kv);
+  const game = new Game(kv, { activities: b3 });
   const world = new WorldView(game);
   const cam = new CameraRig();
   const input = new Input(canvas, touchRoot);
@@ -55,8 +61,14 @@ async function boot() {
 
   const app: App = {
     settings, gfx: gfx.info,
+    buildLabel: b3 ? ACTIVITY_BUILD : undefined,
+    activityPreview: b3 ? id => {
+      previewActivity(game, id); ui.closeAll(); state = 'play';
+      cam.snapBehind(game.player.yaw); ui.setHudVisible(true); ui.setCaption('');
+      input.clearPresses(); acc = 0;
+    } : undefined,
     hasSave: () => game.hasSave(),
-    saveNote: () => (game.loadStatus === 'corrupt' ? 'A damaged save was found and set aside. Starting a new game is safe.' : game.loadStatus === 'recovered' ? 'The main save was damaged, so the backup copy will be used.' : kv instanceof MemoryKV ? 'Browser storage is blocked: progress will not survive closing this tab.' : ''),
+    saveNote: () => (game.loadStatus === 'corrupt' ? 'A damaged save was found and set aside. Starting a new game is safe.' : game.loadStatus === 'recovered' ? 'The main save was damaged, so the backup copy will be used.' : baseKV instanceof MemoryKV ? 'Browser storage is blocked: progress will not survive closing this tab.' : ''),
     newGame() {
       ui.closeAll(); state = 'play';
       game.newGame();
@@ -72,7 +84,7 @@ async function boot() {
       input.clearPresses(); acc = 0;
     },
     resume() { ui.closeAll(); input.clearPresses(); acc = 0; },
-    quitToTitle() { state = 'title'; ui.setHudVisible(false); ui.setCaption(''); ui.showTitle(); input.lockToggle = false; },
+    quitToTitle() { game.activities?.reset(); state = 'title'; ui.setHudVisible(false); ui.setCaption(''); ui.showTitle(); input.lockToggle = false; },
     restartCheckpoint() { ui.closeAll(); game.respawn(); cam.snapBehind(game.player.yaw); input.clearPresses(); },
     applySettings() {
       audio.setVolumes(settings.music, settings.sfx, settings.voice);
@@ -97,6 +109,7 @@ async function boot() {
     },
   };
   const ui = new UI(uiRoot, input, audio, app);
+  const activitiesView = b3 ? new ActivitiesView(world.scene, uiRoot) : null;
 
   function resize() { const { w, h } = gfx.resize(); cam.setAspect(w / h); }
   window.addEventListener('resize', resize);
@@ -241,6 +254,7 @@ async function boot() {
     world.update(game, ui.menuOpen && inGame ? 0 : dt, alpha, time, cam.cam, !inGame);
     if (!inGame) { world.player.root.visible = false; world.cart.visible = false; world.villain.visible = false; }
     ui.update(game, dt, inGame);
+    activitiesView?.update(game, inGame && !ui.menuOpen);
 
     // touch buttons only show what currently does something
     if (input.device === 'touch') { const t = touchButtons(game); input.setTouchVisible(t.show, t.labels); }

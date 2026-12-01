@@ -43,3 +43,10 @@ games named in the design document informed mechanics vocabulary only; no charac
 assets from them are reproduced.
 
 The project itself has no licence file yet (`package.json` says `UNLICENSED`); that is Pat's call.
+
+## B3 candidate provenance, 2026-12-01
+
+`src/activities/` adds original provisional text, procedural primitive markers and canvas labels.
+It reuses existing motor, UI, particle, sound and rumble modules. No art, audio, fonts, services or
+dependencies were imported. Existing pinned local dependencies were copied into the isolated lane;
+the source checkout was not modified. The original asset provenance above still applies.

@@ -34,3 +34,17 @@ Working aliases for the earlier games are *Boned* and *Boned II*. Only "BONED II
 - The hero's name. He has none and cannot speak without his skull (P19).
 - Where the arms are.
 - What lies past World's Edge, beyond a silhouette of towers with lit windows.
+
+## Provisional B3 candidate copy, 2026-12-01
+
+The opt-in candidate displays the following trial and badge names. Its UI labels the flavor
+provisional. These do not establish a resident, past quest, historical event or predecessor fact.
+
+| Trial / badge | Flavor shown on success and in the badge log |
+|---|---|
+| Loose Rib Circuit / Careful Cargo | Delivery standard: arrive with most of yourself. |
+| A Leg Up / Standing Ovation | Five steps. Zero excuses about having no legs. |
+| Return to Sender / Air Mail | The address is familiar. The landing is your problem. |
+
+The headless protagonist remains silent. Existing NPC dialogue and the established ledger above
+are unchanged. See [B3-D01 through B3-D06](../DECISIONS.md#b3-candidate-defaults-2026-12-01).

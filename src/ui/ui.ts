@@ -6,10 +6,13 @@ import { Settings } from './settings';
 import { BONES, SKILLS, LORE } from '../data/defs';
 import { GfxInfo } from '../render/renderer';
 import { drawPortrait } from './portraits';
+import { ACTIVITIES, ActivityId } from '../activities/defs';
 
 export interface App {
   settings: Settings;
   gfx: GfxInfo;
+  buildLabel?: string;
+  activityPreview?: (id: ActivityId) => void;
   hasSave(): boolean;
   saveNote(): string;
   newGame(): void; continueGame(): void; resume(): void; quitToTitle(): void; restartCheckpoint(): void;
@@ -298,6 +301,7 @@ export class UI {
     this.stack.length = 0;
     const a = this.app, has = a.hasSave();
     const items: Item[] = [];
+    if (a.activityPreview) items.push({ kind: 'btn', label: 'B3 activity sampler', act: () => this.showActivitySampler() });
     if (has) items.push({ kind: 'btn', label: 'Continue', act: () => a.continueGame() });
     items.push({ kind: 'btn', label: 'New Game', act: () => { if (has) this.confirm('Start over?', 'This replaces your saved game. The old save cannot be brought back.', 'Start a new game', () => a.newGame()); else a.newGame(); } });
     items.push({ kind: 'btn', label: 'Options', act: () => this.showOptions() });
@@ -308,7 +312,7 @@ export class UI {
     this.push({
       title: '', items, cls: 'title', focus: 0,
       head: `<div class="logo"><div class="big title-font">Bon<em>3</em>D<i>/</i>R</div><div class="sub">The third one. You remember the first two. (Nobody does.)</div></div>`,
-      foot: `${note ? esc(note) + '<br>' : ''}Opening-act slice v0.1 &middot; ${esc(a.gfx.backend)}`,
+      foot: `${note ? esc(note) + '<br>' : ''}${esc(a.buildLabel ?? 'Opening-act slice v0.1')} &middot; ${esc(a.gfx.backend)}`,
     });
   }
 
@@ -326,9 +330,29 @@ export class UI {
       { kind: 'btn', label: 'Options', act: () => this.showOptions() },
       { kind: 'btn', label: 'Restart from checkpoint', act: () => this.confirm('Back to the checkpoint?', 'You keep every bone, memory and collectible. You only lose your position.', 'Restart from checkpoint', () => a.restartCheckpoint()) },
     ];
+    if (g.activities) items.splice(2, 0,
+      { kind: 'btn', label: `Optional badges (${g.activities.count(g)}/3)`, act: () => this.showActivityBadges(g) },
+      ...(g.activities.active ? [{ kind: 'btn' as const, label: 'Cancel optional trial', act: () => { g.activities!.cancel(g); a.resume(); } }] : []));
     if (g.sliceComplete) items.splice(2, 0, { kind: 'btn', label: 'Opening act results', act: () => { this.closeAll(); g.showComplete(); } });
     items.push({ kind: 'btn', label: 'Quit to title', act: () => this.confirm('Quit to title?', 'Progress is saved at checkpoints and pickups.', 'Quit to title', () => a.quitToTitle()) });
     this.push({ title: 'Paused', items, focus: 1, back: () => a.resume() });
+  }
+
+  private showActivitySampler() {
+    this.push({ title: 'B3 activity sampler', focus: 1, back: () => this.pop(), items: [
+      { kind: 'text', label: 'Preview starts replace only this prototype save. New Game follows the original route. Names and flavor are provisional.' },
+      ...ACTIVITIES.map(d => ({ kind: 'btn' as const, label: `${d.id === 'torso' ? 'Early torso' : d.id === 'standing' ? 'After Francis' : 'After Wing'}: ${d.name}`,
+        act: () => this.confirm('Start a preview?', 'This replaces B3 prototype progress with a practice setup. The regular save is separate.', 'Start preview', () => this.app.activityPreview!(d.id)) })),
+      { kind: 'btn', label: 'Back', act: () => this.pop() },
+    ] });
+  }
+
+  private showActivityBadges(g: Game) {
+    this.push({ title: 'Optional activity badges', focus: 4, back: () => this.pop(), items: [
+      { kind: 'text', label: 'Provisional rewards. First completion restores your ribs. Replays award no extra reward. These badges are separate from opening-act results.' },
+      ...ACTIVITIES.map(d => ({ kind: 'text' as const, label: `${g.activities!.earned(g, d.id) ? '[EARNED]' : '[ ]'} ${d.badge}: ${d.name}. ${d.flavor}` })),
+      { kind: 'btn', label: 'Back', act: () => this.pop() },
+    ] });
   }
 
   showOptions() {
@@ -428,6 +452,9 @@ export class UI {
 
   showChoice(g: Game) {
     const c = g.choice!; const last = c.options.length - 1;
-    this.push({ title: c.title, cls: 'clear', focus: 0, back: () => { this.closeAll(); g.pickChoice(last); }, items: c.options.map((o, i) => ({ kind: 'btn' as const, label: o, act: () => { this.closeAll(); g.pickChoice(i); } })) });
+    this.push({ title: c.title, cls: 'clear', focus: c.description ? 1 : 0, back: () => { this.closeAll(); g.pickChoice(last); }, items: [
+      ...(c.description ? [{ kind: 'text' as const, label: c.description }] : []),
+      ...c.options.map((o, i) => ({ kind: 'btn' as const, label: o, act: () => { this.closeAll(); g.pickChoice(i); } })),
+    ] });
   }
 }

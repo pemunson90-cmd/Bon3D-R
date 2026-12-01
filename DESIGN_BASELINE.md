@@ -92,3 +92,16 @@ Music and effects are synthesised in the browser; each speaker has their own dia
 
 Predecessor lore is written only as scenes need it and recorded in
 [`docs/CONTINUITY.md`](docs/CONTINUITY.md) (P23). The villain has no name, face or motive (P/Q).
+
+## B3 candidate addition, 2026-12-01
+
+The opt-in B3 prototype adds Loose Rib Circuit (early torso), A Leg Up (legs after Francis), and
+Return to Sender (Wing return). It overlays markers on existing surfaces and uses the unchanged
+motor and shared Interact action. Ordered targets, explicit trials, cancel/retry, per-trial clocks,
+separate persistent badges and a one-time rib refill are implemented. No new mandatory progression,
+terrain or interiors. The 40/3/2 totals above are unchanged.
+
+The default game has no activity runner. `?activities=1` or the separate B3 standalone enables it
+and namespaces all game/settings storage. The sampler's anatomy fixtures are preview-only.
+Names, flavor and badge rewards are provisional; no predecessor history is added. See the
+[candidate checkpoint](docs/b3/CANDIDATE.md) for the precise integration boundary and evidence limits.

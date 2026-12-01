@@ -1,3 +1,11 @@
+# Active B3 candidate checkpoint
+2026-12-01. Branch `codex/bon3d-activities-20261201`, base `28221a29f24beb0fadc31a29c8286bee94a17c3d`.
+Pat's current assignment is an isolated optional-activities prototype on baseline geometry.
+Current state, evidence, recovery paths and exact Dot steps: [B3 candidate](b3/CANDIDATE.md).
+The candidate has three implemented trials and a separate standalone artifact. Browser observation
+is blocked by the launch policy; no owner acceptance, commit, push, integration elsewhere or deployment.
+The prior cross-lane handoff follows unchanged as historical context.
+
 # Astra / local Codex — Bon3D/R continuation handoff
 2026-12-01 | Owner Pat | Marlow | Start from design/expanded-world-20261201
 ## Mission
