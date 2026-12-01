@@ -5,7 +5,7 @@ import * as THREE from 'three/webgpu';
 import { Collider } from '../sim/colliders';
 import { Baker } from './bake';
 
-interface Chunk { mat: string; pos: number[]; nor: number[]; uv: number[]; col: number[]; q: number[] }
+interface Chunk { mat: string; pos: number[]; nor: number[]; uv: number[]; col: number[]; q: number[]; index: number[] }
 const CHUNK = 44;
 const UNLIT = 255;
 const cA = new THREE.Color();
@@ -19,7 +19,7 @@ export class Batcher {
   private chunk(mat: string, x: number, z: number): Chunk {
     const key = `${mat}|${Math.floor(x / CHUNK)}|${Math.floor(z / CHUNK)}`;
     let c = this.chunks.get(key);
-    if (!c) { c = { mat, pos: [], nor: [], uv: [], col: [], q: [] }; this.chunks.set(key, c); }
+    if (!c) { c = { mat, pos: [], nor: [], uv: [], col: [], q: [], index: [] }; this.chunks.set(key, c); }
     return c;
   }
 
@@ -36,6 +36,7 @@ export class Batcher {
     if (tint !== undefined) { cA.setHex(tint); tr = cA.r; tg = cA.g; tb = cA.b; }
     const code = mat === 'glow' || q === UNLIT ? UNLIT : 10 + q;
     for (let i = 0; i < p.count; i++) {
+      ch.index.push(ch.pos.length / 3);
       const lx = p.getX(i) * s, ly = p.getY(i) * s, lz = p.getZ(i) * s;
       ch.pos.push(lx * cs + lz * sn + x, ly + y, -lx * sn + lz * cs + z);
       if (n) { const nx = n.getX(i), nz = n.getZ(i); ch.nor.push(nx * cs + nz * sn, n.getY(i), -nx * sn + nz * cs); } else ch.nor.push(0, 1, 0);
@@ -52,9 +53,16 @@ export class Batcher {
     const W = nu + 1;
     const ps: number[][] = [], ns: number[][] = [], us: number[][] = [];
     for (let iv = 0; iv <= nv; iv++) for (let iu = 0; iu <= nu; iu++) { const p = P(iu, iv); ps.push(p); ns.push(N(iu, iv)); us.push(UV(p, iu, iv)); }
+    // Share only within this surface. Hard normals, UV seams and separate props stay separate.
+    // Keep first-use order so the baker's quantized cache resolves ties exactly as before.
+    const indices = new Int32Array(ps.length).fill(-1);
     const put = (i: number) => {
-      const p = ps[i], n = ns[i], u = us[i];
-      ch.pos.push(p[0], p[1], p[2]); ch.nor.push(n[0], n[1], n[2]); ch.uv.push(u[0], u[1]); ch.col.push(tint[0], tint[1], tint[2]); ch.q.push(q);
+      if (indices[i] === -1) {
+        indices[i] = ch.pos.length / 3;
+        const p = ps[i], n = ns[i], u = us[i];
+        ch.pos.push(p[0], p[1], p[2]); ch.nor.push(n[0], n[1], n[2]); ch.uv.push(u[0], u[1]); ch.col.push(tint[0], tint[1], tint[2]); ch.q.push(q);
+      }
+      ch.index.push(indices[i]);
     };
     for (let iv = 0; iv < nv; iv++) for (let iu = 0; iu < nu; iu++) {
       const a = iv * W + iu, b = a + 1, c = a + W + 1, d = a + W;
@@ -67,6 +75,20 @@ export class Batcher {
 
   addCollider(c: Collider) {
     if (c.hidden) return;
+    if (c.kind === 'terrain') {
+      // The same triangles define the walkable surface and closed cliff sides.
+      for (const f of c.terrain!.faces) {
+        const ch = this.chunk(f.mat, (f.a.x + f.b.x + f.c.x) / 3, (f.a.z + f.b.z + f.c.z) / 3);
+        for (const p of [f.a, f.b, f.c]) {
+          ch.index.push(ch.pos.length / 3);
+          ch.pos.push(p.x, p.y, p.z); ch.nor.push(f.n.x, f.n.y, f.n.z);
+          ch.uv.push((f.n.y > 0.2 ? p.x : p.x + p.z) * 0.28, (f.n.y > 0.2 ? p.z : p.y) * 0.28);
+          ch.col.push(1, 1, 1); ch.q.push(1);
+        }
+        this.verts += 3;
+      }
+      return;
+    }
     const top = c.c.y + c.h.y;
     // islands show only a lip of their sides (a rock underside is added elsewhere); slabs are thin
     const yLo = c.skirt > 0 ? top - 1.3 : c.slab > 0 ? top - c.slab : c.c.y - c.h.y;
@@ -168,6 +190,7 @@ export class Batcher {
       g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(ch.nor), 3));
       g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(ch.uv), 2));
       g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      g.setIndex(ch.index);
       g.computeBoundingSphere();
       const m = new THREE.Mesh(g, matFor(ch.mat));
       m.matrixAutoUpdate = false;

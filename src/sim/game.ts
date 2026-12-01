@@ -1071,6 +1071,8 @@ export class Game implements BossHost {
       case 'barb': return this.flags.has('cellar_open') ? 'barb_open' : 'barb';
       case 'gourdon': return this.flags.has('rail_unlocked') ? 'gourdon_open' : 'gourdon_closed';
       case 'overdraft': return 'overdraft';
+      case 'tapster': return this.flags.has('pub_shift_done') ? 'tapster_shift_done' : 'tapster_shift';
+      case 'lodger': return this.flags.has('attic_inventory_done') ? 'lodger_inventory_done' : 'lodger_inventory';
     }
     return 'custodian_later';
   }

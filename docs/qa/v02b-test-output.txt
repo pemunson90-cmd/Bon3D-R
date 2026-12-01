@@ -1,0 +1,51 @@
+
+> bon3d-r@0.2.0-preview.1 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/Archi/Documents/Codex Homebase C/Bon3D-R-astra-world-20261201
+
+ ❯ tests/expansion-state.test.ts (6 tests | 2 failed) 545ms
+   × recovers a pre-latch World’s Edge save to cp_lilith 99ms
+   × recovers a pre-latch World’s Edge save to cp_town 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/expansion-state.test.ts > recovers a pre-latch World’s Edge save to cp_lilith
+AssertionError: expected 'cp_threshold' to be 'cp_lilith' // Object.is equality
+
+Expected: "cp_lilith"
+Received: "cp_threshold"
+
+ ❯ tests/expansion-state.test.ts:142:29
+    140|   expect(game.flags.has('latch_gate')).toBe(false);
+    141|   expect(game.gateAmt.gate_threshold).toBe(0);
+    142|   expect(game.checkpointId).toBe(fallback);
+       |                             ^
+    143|   expect(game.zone).toBe(zone);
+    144| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/expansion-state.test.ts > recovers a pre-latch World’s Edge save to cp_town
+AssertionError: expected 'cp_threshold' to be 'cp_town' // Object.is equality
+
+Expected: "cp_town"
+Received: "cp_threshold"
+
+ ❯ tests/expansion-state.test.ts:142:29
+    140|   expect(game.flags.has('latch_gate')).toBe(false);
+    141|   expect(game.gateAmt.gate_threshold).toBe(0);
+    142|   expect(game.checkpointId).toBe(fallback);
+       |                             ^
+    143|   expect(game.zone).toBe(zone);
+    144| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 13 passed (14)
+      Tests  2 failed | 137 passed (139)
+   Start at  16:32:37
+   Duration  17.39s (tests 91%, import 5%, transform 4%)
+

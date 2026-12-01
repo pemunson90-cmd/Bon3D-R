@@ -6,6 +6,7 @@ import { buildRail, railPos, RailGraph } from './rail';
 import type { ActivityDef, DoorDef } from './expansion-types';
 import { appendInteriors } from './interiors';
 import { appendCommons } from './commons';
+import { appendLastBellCommon } from './last-bell-common';
 
 export type CollectType = 'fragment' | 'funny' | 'memo' | 'rib' | 'bone' | 'upgrade';
 export interface CollectibleDef {
@@ -72,6 +73,7 @@ export const ZONE_NAMES: Record<string, string> = {
 
 export function zoneAt(p: V3, prev: string): string {
   if (p.x > 320 && p.z > 310) return p.x < 380 ? 'pub' : 'attic';
+  if (p.x > 55 && p.x < 104 && p.z > 5 && p.z < 48 && p.y < 12) return 'town';
   if (p.x > -2 && p.x < 34 && p.z > 17 && p.z < 48 && p.y < 12) return 'commons';
   const d = (c: V3) => Math.hypot(p.x - c.x, p.z - c.z);
   if (p.x < -68.5 && p.y > 4) return 'threshold';
@@ -312,8 +314,9 @@ export function buildLevel(): Level {
   // boundary walls (leave openings: west causeway, south road, east station)
   B.box(30.3, 1.2, -9.3, 0.3, 1.2, 5.7, 'brick'); B.box(30.3, 1.2, 9.3, 0.3, 1.2, 5.7, 'brick');
   B.box(45, 1.2, -14.7, 15, 1.2, 0.3, 'brick');
-  B.box(32.4, 1.2, 14.7, 2.4, 1.2, 0.3, 'brick'); B.box(50.6, 1.2, 14.7, 9.4, 1.2, 0.3, 'brick');
-  B.box(59.7, 1.2, -10, 0.3, 1.2, 5, 'brick'); B.box(59.7, 1.2, 10, 0.3, 1.2, 5, 'brick');
+  B.box(32.4, 1.2, 14.7, 2.4, 1.2, 0.3, 'brick'); B.box(48.1, 1.2, 14.7, 6.9, 1.2, 0.3, 'brick');
+  B.box(59.7, 1.2, -10, 0.3, 1.2, 5, 'brick');
+  B.box(59.7, 1.2, 6, 0.3, 1.2, 1, 'brick'); B.box(59.7, 1.2, 14, 0.3, 1.2, 1, 'brick');
   // buildings
   B.box(38, 2.1, -11.6, 4, 2.1, 2.6, 'plaster'); B.prop('roof', 38, 4.2, -11.6, 0, 1, { a: 4.4, b: 3.0 });
   B.prop('shopsign', 38, 3.0, -8.9, 0, 1, { text: 'STIFF UPPER LIP' });
@@ -604,7 +607,7 @@ export function buildLevel(): Level {
       B.prop('trestle', p.x, p.y, p.z, Math.atan2(t.x, t.z), 1, { a: p.y + 14 });
     }
   }
-  for (const [x, y, z, s] of [[90, -6, 30, 9], [-20, -8, 70, 12], [-110, -4, -60, 10], [60, -8, -110, 11], [110, -5, -40, 8], [-70, -9, 60, 10], [-120, -6, 30, 12]] as number[][])
+  for (const [x, y, z, s] of [[121, -6, 59, 9], [-20, -8, 70, 12], [-110, -4, -60, 10], [60, -8, -110, 11], [110, -5, -40, 8], [-70, -9, 60, 10], [-120, -6, 30, 12]] as number[][])
     B.prop('farrock', x, y, z, x, s);
 
   checkpoint('cp_spawn', 0, 0, 13, Math.PI, 'The Big Finish');
@@ -622,5 +625,6 @@ export function buildLevel(): Level {
   };
   appendInteriors(level);
   appendCommons(level);
+  appendLastBellCommon(level);
   return level;
 }

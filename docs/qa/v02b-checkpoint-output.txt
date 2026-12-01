@@ -1,0 +1,13 @@
+
+> bon3d-r@0.2.0-preview.1 test
+> vitest run tests/expansion-state.test.ts tests/checkpoints.test.ts
+
+
+ RUN  v5.1.2 C:/Users/Archi/Documents/Codex Homebase C/Bon3D-R-astra-world-20261201
+
+
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+   Start at  16:35:06
+   Duration  842ms (tests 63%, transform 26%, import 10%, worker 2%)
+

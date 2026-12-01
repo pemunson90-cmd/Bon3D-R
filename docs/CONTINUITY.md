@@ -47,3 +47,14 @@ yet been observed in this session. They add local color, not a new predecessor p
 | C17 | Last Orders Green contains the Bone Dial, a low rolling circuit and a hillside crest facing a separate perch. Rib Rally and Last Flight earn routes back through the area. | Commons signs, activities and travel prompts |
 | C18 | Three local favors earn a guest badge that returns the hero to Dead End. | Favor completion toast, Bones & Memories, Pause |
 | C19 | With the corresponding Legacy Jank option enabled, the Custodian jokes that half the hero's ribs clock out near a wall; Gourdon says the cart wheels used to run beside the track and they charged extra for the scenery. | Optional setting-dependent NPC lines; no new historical quest is asserted |
+
+## Authored in v0.2B preview 2
+
+These additions are integrated and exercised through simulation dialogue. Browser presentation
+remains unobserved. No additional predecessor history is asserted.
+
+| ID | Current local fact | Where |
+|---|---|---|
+| C20 | Tapster keeps Barb's stock list, directs temporary staff through the hatch, and acknowledges a completed count. | Stiff Upper Lip guide |
+| C21 | The Lodger says the landlord measured the residence from outside, explains the shelf route, and notes that the parcel chute provides a second exit for the same rent. | Attic guide |
+| C22 | Last Bell Common is an optional wander with a copper bell, low rolling bowl, ridge loop and free quiet bench behind the hill. Its signs point back to Dead End and the Finale Spire. | Southeast terrain and signs |

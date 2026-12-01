@@ -1,0 +1,13 @@
+
+> bon3d-r@0.2.0-preview.2 test
+> vitest run tests/route.test.ts tests/hundred.test.ts
+
+
+ RUN  v5.1.2 C:/Users/Archi/Documents/Codex Homebase C/Bon3D-R-astra-world-20261201
+
+
+ Test Files  2 passed (2)
+      Tests  23 passed (23)
+   Start at  16:49:56
+   Duration  3.89s (tests 94%, import 3%, transform 2%)
+

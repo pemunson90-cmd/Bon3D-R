@@ -1,0 +1,13 @@
+
+> bon3d-r@0.2.0-preview.1 test
+> vitest run tests/terrain.test.ts
+
+
+ RUN  v5.1.2 C:/Users/Archi/Documents/Codex Homebase C/Bon3D-R-astra-world-20261201
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  16:48:45
+   Duration  2.42s (tests 86%, transform 8%, import 6%)
+

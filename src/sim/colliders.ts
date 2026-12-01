@@ -1,10 +1,12 @@
-// Static/dynamic collision primitives: oriented boxes (yaw + pitch, so ramps are just pitched boxes)
-// and vertical cylinders. The player is one or two spheres tested against these.
+// Collision surfaces: oriented boxes, vertical cylinders, and closed heightfield terrain.
+// The player is one or two spheres tested against these.
 import { V3, clamp } from './math';
+import { sphereVsTerrain, terrainHeight, type Terrain } from './terrain';
 
 export interface Collider {
   id: string;
-  kind: 'box' | 'cyl';
+  kind: 'box' | 'cyl' | 'terrain';
+  terrain?: Terrain;
   c: V3;          // centre
   h: V3;          // box: half extents. cyl: h.x = radius, h.y = half height
   yaw: number;
@@ -22,6 +24,15 @@ export interface Collider {
 }
 
 export interface Contact { nx: number; ny: number; nz: number; depth: number }
+
+export function makeTerrain(id: string, terrain: Terrain): Collider {
+  const { min, max } = terrain;
+  const col = makeBox(id, (min.x + max.x) / 2, (min.y + max.y) / 2, (min.z + max.z) / 2,
+    (max.x - min.x) / 2, (max.y - min.y) / 2, (max.z - min.z) / 2, 'b1_terrain');
+  col.kind = 'terrain';
+  col.terrain = terrain;
+  return col;
+}
 
 export function makeBox(id: string, cx: number, cy: number, cz: number, hx: number, hy: number, hz: number,
   mat: string, yaw = 0, pitch = 0): Collider {
@@ -45,6 +56,7 @@ export function makeCyl(id: string, cx: number, cy: number, cz: number, r: numbe
  * penetration depth > 0) when they overlap.
  */
 export function sphereVs(col: Collider, px: number, py: number, pz: number, r: number, out: Contact): boolean {
+  if (col.kind === 'terrain') return sphereVsTerrain(col.terrain!, px, py, pz, r, out);
   const dx = px - col.c.x, dy = py - col.c.y, dz = pz - col.c.z;
   const reach = col.br + r;
   if (dx * dx + dy * dy + dz * dz > reach * reach) return false;
@@ -106,6 +118,7 @@ export function sphereVs(col: Collider, px: number, py: number, pz: number, r: n
 }
 
 const _c: Contact = { nx: 0, ny: 0, nz: 0, depth: 0 };
+const terrainNormal = { x: 0, y: 1, z: 0 };
 
 /** True when a sphere at the point touches any active collider (used for camera and form-change checks). */
 export function sphereBlocked(cols: Collider[], x: number, y: number, z: number, r: number, forCamera = false): boolean {
@@ -119,7 +132,7 @@ export function sphereBlocked(cols: Collider[], x: number, y: number, z: number,
 
 /**
  * Height of the highest solid top surface directly under (x, z) that is not above `y` (+ a small tolerance),
- * or null. Analytic per collider, so it is cheap enough to call every frame for blob shadows.
+ * or null. Primitive tests are analytic, and terrain only checks the relevant spatial cell.
  */
 export function surfaceBelow(cols: Collider[], x: number, y: number, z: number, maxDrop = 40, nOut?: V3): number | null {
   let best = -Infinity, bnx = 0, bny = 1, bnz = 0;
@@ -130,7 +143,12 @@ export function surfaceBelow(cols: Collider[], x: number, y: number, z: number, 
     const dx = x - c.c.x, dz = z - c.c.z;
     if (dx * dx + dz * dz > c.br * c.br) continue;
     let top: number, nx = 0, ny = 1, nz = 0;
-    if (c.kind === 'cyl') {
+    if (c.kind === 'terrain') {
+      const height = terrainHeight(c.terrain!, x, z, terrainNormal);
+      if (height === null) continue;
+      top = height;
+      nx = terrainNormal.x; ny = terrainNormal.y; nz = terrainNormal.z;
+    } else if (c.kind === 'cyl') {
       if (dx * dx + dz * dz > c.h.x * c.h.x) continue;
       top = c.c.y + c.h.y;
     } else if (c.sp === 0) {

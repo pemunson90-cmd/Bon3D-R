@@ -1,0 +1,40 @@
+{
+  "geometry": {
+    "before": {
+      "meshes": 104,
+      "triangleVertices": 186597,
+      "storedVertices": 186597,
+      "bytes": 8210268,
+      "buildMs": 985.8728,
+      "bakes": 59234,
+      "expandedAttributeHash": "94af4d81b5ad41ab4afb0264113498f73d7cb631a08381664f84e8d73253ef17"
+    },
+    "after": {
+      "meshes": 104,
+      "triangleVertices": 186597,
+      "storedVertices": 74723,
+      "bytes": 3661006,
+      "buildMs": 798.0808999999999,
+      "bakes": 59234,
+      "expandedAttributeHash": "94af4d81b5ad41ab4afb0264113498f73d7cb631a08381664f84e8d73253ef17"
+    }
+  },
+  "particles": {
+    "before": {
+      "frames": 360,
+      "spawned": 2267,
+      "peakActive": 445,
+      "particleObjects": 2267,
+      "cpuMs": 48.29459999999972,
+      "renderedInstanceHash": "0431bf083989c448c3480e44c87525857d1a435c4e59a5e2a5d83f2fe9099b47"
+    },
+    "after": {
+      "frames": 360,
+      "spawned": 2267,
+      "peakActive": 445,
+      "particleObjects": 447,
+      "cpuMs": 43.10420000000022,
+      "renderedInstanceHash": "0431bf083989c448c3480e44c87525857d1a435c4e59a5e2a5d83f2fe9099b47"
+    }
+  }
+}

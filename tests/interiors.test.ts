@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { DIALOGUE } from '../src/data/defs';
 import { Game } from '../src/sim/game';
 import { MemoryKV, loadSave } from '../src/sim/save';
 import { Bot } from './bot';
@@ -104,5 +105,39 @@ describe('Dead End interiors', () => {
     expect(game.zone).toBe('town');
     expect(game.player.pos).toMatchObject({ x: 35.7, z: 11.7 });
     expect(loadSave(kv).data?.flags).toContain('attic_inventory_done');
+  });
+
+  it('both room guides change their dialogue after the corresponding saved favor', () => {
+    const rooms = [
+      {
+        entrance: [40.5, -7.4], approach: [[346.8, 352.7], [342.4, 352.75]], guide: 'Tapster',
+        flag: 'pub_shift_done', before: 'tapster_shift', after: 'tapster_shift_done',
+      },
+      {
+        entrance: [32.6, 8], approach: [[413.35, 354.8]], guide: 'The Lodger',
+        flag: 'attic_inventory_done', before: 'lodger_inventory', after: 'lodger_inventory_done',
+      },
+    ];
+    for (const room of rooms) {
+      const { game, bot } = atTown();
+      bot.go(room.entrance[0], room.entrance[1], { tol: 0.35 });
+      expect(game.prompt?.kind).toBe('door');
+      bot.press('interact');
+      const talk = (key: string) => {
+        for (const [x, z] of room.approach) bot.go(x, z, { tol: 0.2 });
+        bot.brake();
+        expect(game.prompt?.label).toBe(`Talk to ${room.guide}`);
+        bot.press('interact');
+        expect(game.mode).toBe('dialogue');
+        expect(game.dialogue?.lines).toEqual(DIALOGUE[key]);
+        bot.settle();
+      };
+      talk(room.before);
+      // The other route tests earn these favors. Load a completed visit to isolate the dialogue.
+      game.flags.add(room.flag);
+      expect(game.save()).toBe(true);
+      expect(game.continueGame()).toBe(true);
+      talk(room.after);
+    }
   });
 });

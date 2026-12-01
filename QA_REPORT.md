@@ -1,6 +1,60 @@
 # Bon3D/R: QA report
 
-## Current local preview, 2026-12-01
+## Current local preview 2, 2026-12-01
+
+| Item | Evidence |
+|---|---|
+| Source | Working changes over Dot's `07f9a863bb56c8155aa5f7c257e669888c6e9634` on `codex/bon3d-expanded-world-20261201` |
+| Identity | `v0.2B preview 2`, package `0.2.0-preview.2` |
+| Standalone | `build/Bon3D-R.html`, 1,202,762 bytes; SHA256 `0B5D73265BDDB861CF6020B9051EED457EA340A4634C117E4964B716652E008F` |
+| Typecheck and pack | Passed; [typecheck](docs/qa/v02b-preview2-typecheck-output.txt), [49-module production/single build](docs/qa/v02b-preview2-build-output.txt) |
+| Performance | 2 differential checks passed; [output](docs/qa/v02b-preview2-performance-output.txt), [measurements](docs/qa/v02b-preview2-performance.json) |
+| Terrain | 5 checks passed; [output](docs/qa/v02b-preview2-terrain-output.txt) |
+| Interiors | 4 checks passed, including normal interaction with both guides before/after saved favors; [output](docs/qa/v02b-preview2-interiors-output.txt) |
+| Campaign | 23 critical-route and 100% checks passed; [output](docs/qa/v02b-preview2-campaign-output.txt). Fresh route tapes were recorded in `tapes/`; not replayed in the browser. |
+| Local entry | Vite started at `http://127.0.0.1:5178/`; packed file at `/build/Bon3D-R.html` |
+| Publication | Dot owns Git publication. No new commit/push or public deployment is claimed by this session. |
+
+This pass ran **34 affected and campaign checks**, not the full suite again. Prior preview-1 evidence
+below remains for unchanged systems. The first three focused receipts show package preview 1 because
+the build label was bumped afterward; the tested gameplay changes were not changed before the final
+campaign/typecheck/build boundary. Activities and navigation UI modules were not edited.
+
+### Selected integration and Coherence Pass
+
+- Performance `509d943`: on the current box/cylinder, skirt and wall-dressing subset, ordered
+  position/normal/UV/baked-color hashes match exactly. Storage including indices fell from
+  8,210,268 to 3,661,006 bytes (55.4%). Stored vertices fell from 186,597 to 74,723; 104 meshes and
+  186,597 triangle vertices stayed unchanged. This subset excludes the newly added terrain mesh and
+  bespoke props. Its one-sample bake measurements, 986 ms versus 798 ms, do not establish live FPS.
+- Particle pooling: the same 2,267 spawns over 360 updates used 447 records instead of 2,267 (80.3%
+  fewer). Peak active instances stayed 445 and every instance transform/color hash matched. Existing
+  capacities, overflow choice, transparency order, effects, audio, controls and save state remain.
+- Terrain `e71fc67`: the exact indexed render triangles and normals match the closed collision mesh.
+  Ground probes, two flush town seams, cliffs and underside were checked. Both torso and standing
+  fixtures traverse both loops and the tucked return with ordinary inputs, no hurt or respawn,
+  retain the town save, and cannot skip the station's locked northern boundary. The current camera
+  retracts before an uphill surface without lens overlap in its focused diagnostic. Actual camera
+  comfort and rendered landscape readability remain unobserved.
+- Interiors `301ee02`: the original room geometry, exits, route markers, favor IDs and save schema
+  remain. Tapster/The Lodger use existing interaction and dialogue; their hidden body colliders sit
+  clear of approaches. Windows, trim, bottles and bedding use the existing static batch. Both rooms'
+  previous ordinary-input routes and the new guide interactions passed. No new menu or activity
+  framework was introduced.
+- Existing campaign: the global collider dispatch and town openings justified one critical and
+  completionist replay in simulation. All three friends, 40 fragments, 3 Funny Bones, 2 memorabilia,
+  cellar upgrade and end gates still pass. Unchanged input/motor/Legacy Jank suites were not repeated.
+- Atmosphere `30e0491`: inspected, not integrated. Its opt-in/comparison menus intersect current UI
+  ownership. No disconnected or hidden setting was added. No new sound or lore is claimed for it.
+
+Browser approval remained denied from preceding turns. No browser call or alternate control surface
+was used. Current WebGPU/WebGL2 rendering, in-app replay, sound, Fold7/Xbox behavior, real-time
+performance and owner acceptance remain unverified. A running server and built artifact are recorded
+separately from observed play. Existing parked-cart/turnout limitations remain. The original public
+game was not accessed or deployed. Recovery and exact Dot paths are in `docs/HANDOFF.md` and
+`docs/DOT_GIT_HANDOFF.md`; independent candidates are in `docs/NATIVE_LANES.md`.
+
+## Historical preview 1 evidence, 2026-12-01
 
 | Item | Current evidence |
 |---|---|

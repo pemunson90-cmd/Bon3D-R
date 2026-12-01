@@ -103,3 +103,12 @@ no-badge default without changing its collectible economy.
 
 No Necropolis, Mourning Wood, companion, new Heart On quest or public release is included in this
 preview. Those remain future work subject to the existing product scope and owner priorities.
+
+## Selected sibling integration, preview 2
+
+| ID | Implemented decision | Reason and compatibility | Source |
+|---|---|---|---|
+| X60 | Adopt `509d943` surface indexing and stable particle-record recycling. | Reduce storage/allocation without changing geometry attributes, particle order, content or settings. Compare the current world against frozen pre-optimization algorithms, not a stale whole-level hash from another branch. | `render/batch.ts`, `effects.ts`; `tests/performance.test.ts` |
+| X61 | Append `e71fc67` Last Bell Common southeast of town; keep Last Orders Green. | The footprints are disjoint. The added continuous bowl/ridge ground, two town seams and quiet path improve spatial variety without replacing the preview's activity routes. One shared terrain mesh drives collision and drawing. Keep the locked station boundary; reuse normal saves and boot. | `sim/terrain.ts`, `last-bell-common.ts`, `colliders.ts`, `level.ts`; `tests/terrain.test.ts` |
+| X62 | Select `301ee02` furnishings and guides, retaining the current interior mechanics. | Keep `cp_pub`, `cp_attic`, all doorway/activity IDs and schema-1 flags. Adapt Tapster and The Lodger to the existing stock count and shelf inventory. No parallel interior engine, duplicate favor or candidate save namespace. | `sim/interiors.ts`, `render/interior-furnishings.ts`, `data/defs.ts`, `Game.npcDialogueId` |
+| X63 | Defer `30e0491` atmosphere/comparison integration while activities and navigation UI remain owned elsewhere. | The portable module is preserved, but accessible opt-in and comparison menus require the active UI surface. No disconnected toggle or temporary debug-only feature is added to the game. This is an ownership boundary, not rejection of the candidate. | `docs/NATIVE_LANES.md` |

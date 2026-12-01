@@ -1,0 +1,13 @@
+
+> bon3d-r@0.2.0-preview.1 test
+> vitest run tests/interiors.test.ts
+
+
+ RUN  v5.1.2 C:/Users/Archi/Documents/Codex Homebase C/Bon3D-R-astra-world-20261201
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  16:48:52
+   Duration  955ms (tests 82%, transform 11%, import 6%, worker 1%)
+

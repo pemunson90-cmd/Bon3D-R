@@ -1,6 +1,6 @@
 # Bon3D/R: design baseline of the built slice
 
-Current implementation: **v0.2B preview 1**, 2026-12-01, governed by the amendment in
+Current implementation: **v0.2B preview 2**, 2026-12-01, governed by the amendment in
 [`docs/Bon3D-R_PDD_v0.4.md`](docs/Bon3D-R_PDD_v0.4.md) and its preserved v0.3 baseline. This describes what the slice
 actually contains. Labels follow the PDD: **P** = Pat's binding decisions, **D** = defaults taken
 during the build (all logged in [`DECISIONS.md`](DECISIONS.md) and reversible).
@@ -13,8 +13,9 @@ return shortcut, Lilith, her reward, a physically opened world gate and a slice-
 free exploration. Platform: HTML + three.js 0.187.0 with a WebGPU backend, WebGL2 fallback (P13, P24).
 All content generated in code (P13).
 
-The preview integrates v0.2A refinements and a bounded v0.2B expansion. It is packaged locally,
-with 139 passing headless tests and no current browser or owner acceptance. The public deployment
+The preview integrates v0.2A refinements and a bounded v0.2B expansion. Preview 1 was committed by
+Dot at `07f9a86`; preview 2 adds selected sibling candidates. This pass has 34 passing affected and
+campaign checks, reusing the prior 139-test evidence elsewhere, with no browser or owner acceptance. The public deployment
 was not changed. Evidence and remaining acceptance are in `QA_REPORT.md`.
 
 ## Dead End expansion
@@ -33,6 +34,17 @@ Rings show the current and next target, the HUD states the required action, and 
 permanent rewards. Completed activities can be replayed and restore ribs; they add no duplicate
 collectible count. Death, Continue and doorway travel clear an unfinished run. Existing save schema
 1 stores the new completion flags and checkpoint IDs without changing old collectible IDs.
+
+Last Bell Common adds a separate southeast district at x55..103, z5..47. Continuous sculpted ground
+forms a low bowl, ridge loop, quiet rear path and two flush town connections. Rendered triangles,
+sphere collision and ground normals come from one closed mesh. A copper bell is the landmark; the
+area uses Dead End's existing ambience and save model. A visible retaining fence preserves the
+station gate. This is optional exploration, with no new activity, collectible, checkpoint or save flag.
+Last Orders Green remains intact to the southwest.
+
+The existing interior layouts now have windows, timber trim, a bottle shelf and attic bedding.
+Tapster and The Lodger use the existing interaction/dialogue system and react to the existing
+pub/attic completion flags. Their bodies sit outside the activity and doorway approaches.
 
 ## Flow
 
@@ -121,6 +133,13 @@ to the speaker. The hero has no head, so he talks by rattling. Nose Fur Alpha 2 
 drawn as Nosferatu: bald dome, tall ears, two front fangs, high collar, and visible nose fur.
 
 Music and effects are synthesised in the browser; each speaker has their own dialogue blip.
+
+Static surface grids now share vertices within each face, preserving hard edges, UV seams, triangle
+order and baked colors. Particle records recycle within the existing layer capacities while retaining
+their order and displayed transforms. The measured box/cylinder, skirt and wall-dressing subset uses
+55.4% less geometry storage; particle records fell 80.3% in the fixed burst check. These are storage
+and allocation measurements, not live frame-rate results. The separate opt-in atmosphere candidate
+is preserved outside this preview because its menu integration overlaps the active UI lane.
 
 The level-angle camera uses swept near-plane clearance against both collision and opaque decorative
 architecture, tests dialogue views of both participants and fades the close hero gradually. The

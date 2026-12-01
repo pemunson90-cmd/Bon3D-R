@@ -92,6 +92,20 @@ export const TUTORIALS: Record<string, string> = {
 const you = (text: string): Line => ({ who: 'You', text });
 
 export const DIALOGUE: Record<string, Line[]> = {
+  tapster_shift: [
+    { who: 'Tapster', text: 'Barb left me the stock list. Clock in by the bar.' },
+    { who: 'Tapster', text: 'Fold up for the iron hatch, then check the stock marks in order. We have low expectations for temps.' },
+  ],
+  tapster_shift_done: [
+    { who: 'Tapster', text: 'Counted and on the books. If anyone asks, the loading hatch always opened that smoothly.' },
+  ],
+  lodger_inventory: [
+    { who: 'The Lodger', text: 'One room, says the landlord. He measured from outside.' },
+    { who: 'The Lodger', text: 'Bring your legs. Start by the shelves, jump up, then cross the catwalk. Miss and the floor will take you back.' },
+  ],
+  lodger_inventory_done: [
+    { who: 'The Lodger', text: 'The parcel chute is open. It drops you beside the house. Look at that. Same rent, two exits.' },
+  ],
   custodian_first: [
     { who: 'The Custodian', text: 'Oh. You\'re up. Well. Most of you. Some of you.' },
     { who: 'The Custodian', text: 'Welcome back to The Big Finish. Final battle of your second adventure. You lost. I\'m told it was close. I\'m told a lot of things.' },

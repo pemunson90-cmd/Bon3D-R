@@ -4,11 +4,12 @@ The third game in a beloved series nobody has played. A late-1990s-style 3D plat
 dismembered skeleton rolling around as a ribcage, getting his bones (and his friends) back, with a sword
 stuck hilt-first in his pelvis.
 
-This repository contains the **v0.2B preview 1** implementation under the amendment in
+This repository contains the **v0.2B preview 2** implementation under the amendment in
 [`docs/Bon3D-R_PDD_v0.4.md`](docs/Bon3D-R_PDD_v0.4.md): the ruined final-boss arena, three reunion
 bosses (Francis, Nose Fur Alpha 2, Lilith), the Franken Line minecart with a real fork, the Bone Wing,
 body reconfiguration, and a first look over the edge of the wider world. The preview adds camera,
-checkpoint and control refinements, two playable interiors and Last Orders Green outside Dead End.
+checkpoint and control refinements, two playable interiors, Last Orders Green and the sculpted
+Last Bell Common outside Dead End. Preview 2 also reduces static geometry storage and particle churn.
 It is integrated and packaged locally; browser and owner acceptance are pending. See
 [`QA_REPORT.md`](QA_REPORT.md) for evidence and [`docs/HANDOFF.md`](docs/HANDOFF.md) for Git status.
 
@@ -29,7 +30,8 @@ effects, UI art and text. There are no imported models, images, fonts or audio f
   host.
 - **Single file:** `npm run single` writes `build/Bon3D-R.html`, a fully self-contained page (about
   1.2 MB). The current preview is saved there; the earlier v0.2A artifact is retained as
-  `build/Bon3D-R-v0.2A.html`. Neither new artifact has been exercised in a browser. Earlier browser
+  `build/Bon3D-R-v0.2A.html`, with preview 1 at `build/Bon3D-R-v0.2B-preview1.html`. The new artifacts
+  have not been exercised in a browser. Earlier browser
   evidence in the QA report applies only to its named historical revisions. Opening straight from
   disk (`file://`) is also untested; browsers may restrict WebGPU or storage there.
 
@@ -37,17 +39,22 @@ The development session uses `npm run dev -- --port 5178 --strictPort` at
 `http://127.0.0.1:5178/`. This address reaches this PC only. To try the packed file through the same
 server, open `http://127.0.0.1:5178/build/Bon3D-R.html`. The browser origin approval gate blocked
 agent testing here. No phone-accessible preview was published. Options shows the build identity
-`v0.2B preview 1 | 2026-12-01` and actual renderer.
+`v0.2B preview 2 | 2026-12-01` and actual renderer.
 
 ## What to try in the preview
 
 - Roll into the Stiff Upper Lip doorway in Dead End. A Short Shift takes the torso through a service
-  hatch and stockroom; finishing opens a loading hatch back to the alley.
+  hatch and stockroom; finishing opens a loading hatch back to the alley. Tapster now keeps the stock
+  list inside the furnished pub and comments on your progress.
 - Enter the residence opposite the pub. Return with legs for High Shelf Inventory, a shelf climb
-  and catwalk that opens the parcel chute. The normal exit works before acquiring legs.
+  and catwalk that opens the parcel chute. The normal exit works before acquiring legs. The Lodger
+  has advice and a complaint about how the landlord measured this room.
 - Follow the south road opening to Last Orders Green. Rib Rally circles the Bone Dial and opens
   its lift. Walk the hillside loop back down, or revisit the crest with the Bone Wing for Last Flight
   and its return draft. Use Interact at each activity's first marker to begin or replay it.
+- Take Dead End's southeast opening to Last Bell Common. Follow the low dirt loop through the bowl,
+  climb the continuous ridge around the copper bell, or find the quiet path behind the hill. Both
+  torso and legs can return through either town connection; no new unlock is needed.
 - Check Bones & Memories for four optional favors. Any three earn a guest badge in Pause that
   returns to Dead End during ordinary exploration. Original collectible totals remain 40 fragments,
   3 Funny Bones and 2 memorabilia; the pub cellar and all three bosses are still present.
@@ -153,3 +160,4 @@ headless run.
 - [`QA_REPORT.md`](QA_REPORT.md): what was tested, how, and what was not.
 - [`LICENSES.md`](LICENSES.md): dependencies and asset provenance.
 - [`docs/CONTINUITY.md`](docs/CONTINUITY.md): the predecessor lore the slice has actually established.
+- [`docs/NATIVE_LANES.md`](docs/NATIVE_LANES.md): bounded independent session candidates and integration ownership.

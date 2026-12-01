@@ -20,6 +20,23 @@ export function appendInteriors(level: Level): void {
     level.signs.push({ id, pos: v3(x, y, z), yaw, title, text });
     prop('sign', x, y, z, yaw, title);
   };
+  const guide = (id: string, kind: string, name: string, x: number, z: number, yaw: number) => {
+    level.npcs.push({ id, kind, name, pos: v3(x, 0, z), yaw });
+    const body = makeCyl('npc_' + id, x, 0.9, z, 0.46, 0.9, 'stone');
+    body.hidden = true;
+    body.noCam = true;
+    level.colliders.push(body);
+  };
+  const wallFurnishings = (room: string, center: number, trimY: number, windowY: number) => {
+    for (const side of [-1, 1]) {
+      const x = center + side * 9.72;
+      const yaw = -side * Math.PI / 2;
+      for (const z of [342, 351]) {
+        prop(room + '_trim', x, trimY, z, yaw);
+        prop(room + '_window', x, windowY, z, yaw);
+      }
+    }
+  };
   const shell = (x: number, south: number, height: number, wall: string) => {
     box(x - 10, height / 2, (338 + south) / 2, 0.28, height / 2, (south - 338) / 2 + 0.25, wall);
     box(x + 10, height / 2, (338 + south) / 2, 0.28, height / 2, (south - 338) / 2 + 0.25, wall);
@@ -55,6 +72,10 @@ export function appendInteriors(level: Level): void {
   prop('torch', 359, 0, 353.25);
   prop('torch', 352.8, 0, 339.2);
   prop('shopsign', 349.7, 3.2, 347.82, 0, 'STIFF UPPER LIP');
+  // Wall trim and stockroom bottle racks adapted from the preserved interiors candidate.
+  wallFurnishings('pub', 350, 3.28, 4.54);
+  prop('pub_bottle_shelf', 348.7, 3.28, 338.28);
+  guide('tapster', 'zombie', 'Tapster', 341.4, 354.8, Math.PI / 2);
   sign('pub_shift_note', 342.2, 0, 350.55, 0.2, 'Shift card', [
     'Barb needs a stock count. Clock in by the bar, roll through the service hatch, and check the two stock marks.',
     'Regular staff use the door. Management has a lower opinion of temps.',
@@ -106,6 +127,9 @@ export function appendInteriors(level: Level): void {
   prop('lamp', 419.1, 3, 344.8);
   prop('lamp', 411.3, 0, 339.2);
   prop('shopsign', 407, 3.2, 344.8, 0, 'MIND THE SHELVES');
+  wallFurnishings('attic', 410, 4.2, 5.53);
+  prop('attic_bedding', 417, 0.61, 353.8);
+  guide('lodger', 'ghost', 'The Lodger', 414.8, 355, -Math.PI / 2);
   sign('attic_manifest', 404.65, 0, 352.05, 0.4, 'Attic inventory', [
     'Every crate has a list. Every list is on a different shelf. The owner regards stairs as an admission of defeat.',
     'Bring your legs. Follow the checks up the shelves and across the loft.',
