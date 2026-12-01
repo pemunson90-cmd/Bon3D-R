@@ -261,7 +261,7 @@ export function buildLevel(): Level {
   B.box(-12.4, 1.6, 10.4, 0.4, 1.6, 1.9, 'ruin');
   B.box(-9.1, 1.6, 10.4, 0.4, 1.6, 1.9, 'ruin');
   B.box(-10.75, 1.6, 12.2, 2.05, 1.6, 0.4, 'ruin');
-  B.box(-10.75, 3.4, 10.5, 2.05, 0.25, 2.1, 'ruin').noCam = true; // roof so nobody bounces in
+  B.box(-10.75, 3.4, 10.5, 2.05, 0.25, 2.1, 'ruin'); // roof so nobody bounces in (solid to the camera too, or it looks down at the roof instead of at the hero inside)
   gate('gate_vault', -10.75, 0, 8.7, Math.PI / 2, 2.9, 3.0, { plate: 'plate_vault' }, 'bars');
   plates.push({ id: 'plate_vault', pos: v3(-6, 0, 4.5), r: 1.1 });
   block('block_vault', -12, 0, 2.5, v3(-14.5, 0, 0.5), v3(-4.2, 0, 6.8));
@@ -315,6 +315,7 @@ export function buildLevel(): Level {
   // pub cellar nook (Funny Bone turnstile)
   B.box(33.7, 1.6, -11.6, 0.3, 1.6, 2.6, 'brick');
   gate('gate_cellar', 32.1, 0, -9.2, Math.PI / 2, 3.0, 2.6, { flag: 'cellar_open' }, 'funnygate');
+  B.box(32.0, 2.85, -11.7, 1.75, 0.15, 2.75, 'brick');   // roof so nobody hops the turnstile (and the camera stays under it)
   item('upgrade_rib', 'upgrade', 32, 1.0, -12.2, 'town', true);
   sign('sign_cellar', 34.4, 0, -8.2, 0, 'Members only',
     ['"STIFF UPPER LIP — CELLAR. Admission: TWO Funny Bones. No bones, no service."',
@@ -366,8 +367,8 @@ export function buildLevel(): Level {
   crate('crate_road1', 40.6, 0, 16.3, 0.6, 'crate'); crate('crate_road2', 40.6, 0, 17.6, 0.6, 'crate');
   item('memo_lunchbox', 'memo', 40.6, 0.7, 17.6, 'town', true, { inCrate: 'crate_road2', ref: 'lore_lunchbox' });
   frag(40.6, 0.7, 16.3, 'town', { inCrate: 'crate_road1' });
-  enemies.push({ id: 'biter_1', kind: 'biter', home: v3(36.5, 0, 17), roam: 2.5 });
-  enemies.push({ id: 'biter_2', kind: 'biter', home: v3(38.5, 0, 19.8), roam: 2.5 });
+  enemies.push({ id: 'biter_1', kind: 'biter', home: v3(36.3, 0, 16.6), roam: 2.2 });
+  enemies.push({ id: 'biter_2', kind: 'biter', home: v3(38.9, 0, 17.4), roam: 2.2 });
   checkpoint('cp_yard', 38, 0, 20.4, 0, 'Yard Gate');
   sign('sign_yard', 35.4, 0, 16, 0.5, 'Keep out',
     ['"F. STEIN-ISH — RAIL WORKS. No trespassing. No rolling. NO ROLLING."',
@@ -470,11 +471,14 @@ export function buildLevel(): Level {
     ['"DECK ACCESS: step. Yes, a step. We built a railway but not a ramp. Take it up with Francis."']);
   frag(-9, 16, -42); frag(-12, 16, -45);
   // crusher corridor to the tower ramps (north strip of the deck)
-  B.box(-10, 16.3, -58.9, 3.0, 1.0, 0.25, 'iron').noCam = true;
+  B.box(-10.5, 16.3, -58.9, 3.5, 1.0, 0.25, 'iron').noCam = true;      // fence: all the way to the deck's west edge
   hazards.push({ id: 'crusher_1', kind: 'crusher', pos: v3(-8.6, 16.2, -61.5), half: v3(0.7, 0.9, 0.8), period: 2.6, on: 0, phase: 0, axis: 'z', amp: 1.5 });
   hazards.push({ id: 'crusher_2', kind: 'crusher', pos: v3(-11.6, 16.2, -61.5), half: v3(0.7, 0.9, 0.8), period: 2.6, on: 0, phase: 1.3, axis: 'z', amp: 1.5 });
   gate('gate_tower', -14, 15.3, -61.5, 0, 4.4, 2.6, { flag: 'lever_tower' }, 'bars');
   B.ramp(-14, 15.3, -61.5, -21, 18, -61.5, 4.6, 'deck');
+  // side walls up the first ramp: without them one jump off the deck corner landed behind the shut gate
+  B.ramp(-13.8, 15.3 + 2.9, -59.05, -21, 18 + 2.9, -59.05, 0.3, 'iron', 2.9);
+  B.ramp(-13.8, 15.3 + 2.9, -63.95, -21, 18 + 2.9, -63.95, 0.3, 'iron', 2.9);
   B.floor(-25, -64, -21, -59, 18, 0.8, 'deck');
   B.ramp(-25, 18, -61.5, -30, 20, -61.5, 4.6, 'deck');
   B.floor(-34.5, -64, -30, -59.2, 20, 0.8, 'deck');
@@ -522,10 +526,13 @@ export function buildLevel(): Level {
   { const c = B.cyl(HOLLOW.x, 8, HOLLOW.z, 9.8, 3, 'hollow'); c.uv = 0.3; c.skirt = 13; }
   { const c = B.cyl(HOLLOW.x, 5, HOLLOW.z, 6, 20, 'tower'); c.noCam = true; c.hidden = true; }
   // balustrade: 24 segs; east (0), west (12), porch (segment 20 ≈ -60°)
-  const lilGaps = B.ring(HOLLOW.x, 8, HOLLOW.z, 9.6, 1.1, 0.5, 24, [0, 12, 20], 'gothic', true);
+  const lilGaps = B.ring(HOLLOW.x, 8, HOLLOW.z, 9.6, 1.1, 0.5, 24, [0, 11, 12, 13, 20], 'gothic', true);
   gate('gate_lil_east', lilGaps[0].x, 8, lilGaps[0].z, lilGaps[0].yaw, lilGaps[0].len, 2.6, { fight: 'lilith' }, 'bars');
-  gate('gate_threshold', lilGaps[1].x, 8, lilGaps[1].z, lilGaps[1].yaw, lilGaps[1].len, 3.4, { flag: 'latch_gate' }, 'heartgate');
-  gate('gate_lil_porch', lilGaps[2].x, 8, lilGaps[2].z, lilGaps[2].yaw, lilGaps[2].len, 2.6, { fight: 'lilith' }, 'bars');
+  gate('gate_threshold', lilGaps[2].x, 8, lilGaps[2].z, lilGaps[2].yaw, lilGaps[2].len, 3.4, { flag: 'latch_gate' }, 'heartgate');
+  gate('gate_lil_porch', lilGaps[4].x, 8, lilGaps[4].z, lilGaps[4].yaw, lilGaps[4].len, 2.6, { fight: 'lilith' }, 'bars');
+  // the wall either side of the heart gate is as tall as the gate (it was a 1.1 m balustrade you could simply hop)
+  // (solid to the camera as well: a camera allowed behind them would have its view filled by the wall)
+  for (const g of [lilGaps[1], lilGaps[3]]) B.box(g.x, 8 + 1.7, g.z, 0.25, 1.7, g.len / 2, 'gothic', g.yaw);
   latches.push({ id: 'latch_gate_l', pos: v3(-69.4, 10.6, -2.6), flag: 'latch_gate_l', group: 'latch_gate' });
   latches.push({ id: 'latch_gate_r', pos: v3(-69.4, 10.6, 2.6), flag: 'latch_gate_r', group: 'latch_gate' });
   B.box(-69.5, 9.6, -2.6, 0.45, 1.6, 0.45, 'gothic').noCam = true; B.box(-69.5, 9.6, 2.6, 0.45, 1.6, 0.45, 'gothic').noCam = true;

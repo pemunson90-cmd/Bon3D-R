@@ -24,7 +24,7 @@ interface Item {
   act?: () => void; get?: () => number | boolean | string; set?: (v: any) => void;
   min?: number; max?: number; step?: number; fmt?: (v: number) => string; action?: Action;
 }
-interface Menu { title: string; items: Item[]; back?: () => void; cls?: string; wide?: boolean; focus: number; foot?: string; head?: string }
+interface Menu { title: string; items: Item[]; back?: () => void; cls?: string; wide?: boolean; focus: number; foot?: string; head?: string; top?: boolean /* a long page: open at its start */ }
 
 const RIB = '<svg viewBox="0 0 46 30"><path d="M3 21 C3 3, 43 1, 43 15 C43 23, 34 25, 32 19 C32 13, 16 12, 14 23 C13 29, 3 28, 3 21 Z"/></svg>';
 const BONE = (c: string) => `<svg viewBox="0 0 32 32"><g fill="${c}" stroke="#17121c" stroke-width="2"><rect x="6" y="13" width="20" height="6" rx="2" transform="rotate(-45 16 16)"/><circle cx="7" cy="22" r="4"/><circle cx="10" cy="25" r="4"/><circle cx="22" cy="7" r="4"/><circle cx="25" cy="10" r="4"/></g></svg>`;
@@ -43,6 +43,7 @@ export class UI {
   private lastRibs = ''; private lastShown = -1; private lastLine: unknown = null; private lastCard: unknown = null; private zoneT = 0;
   private hints: { el: HTMLElement; raw: string; t: number }[] = [];
   private lastHealth = -1; private bossKey = ''; private forkKey = ''; private promptKey = '';
+  private rendered: Menu | null = null; private wantScroll = false; private menuDirty = false; private pointerDown = false;
 
   constructor(root: HTMLElement, private input: Input, private audio: AudioSys, private app: App) {
     this.root = root;
@@ -52,7 +53,7 @@ export class UI {
     this.ribs = mk('ribs', tl); this.frag = mk('counter', tl); this.funny = mk('counter gold', tl); this.shape = mk('shape hide', tl); this.wing = mk('wing hide', tl);
     this.wing.innerHTML = '<span>WING</span><div class="bar"><i></i></div><span class="pip"></span>'; this.wingBar = this.wing.querySelector('i')!;
     this.tr = mk('hud-tr', this.hud);
-    this.boss = mk('boss hide', this.hud); this.zone = mk('zone title-font', this.hud); this.toasts = mk('toasts', this.hud);
+    this.boss = mk('boss hide', this.hud); this.zone = mk('zone title-font', this.hud);
     this.prompt = mk('prompt hide', this.hud); this.fork = mk('fork hide', this.hud);
     this.caption = mk('caption title-font', root); this.skip = mk('skiphint click hide', root);
     this.skip.addEventListener('pointerdown', e => { e.preventDefault(); this.input.press('jump'); });
@@ -65,6 +66,12 @@ export class UI {
     this.card = mk('click hide', root); this.card.id = 'card';
     this.card.addEventListener('pointerdown', e => { e.preventDefault(); this.input.press('jump'); });
     this.menuEl = mk('hide', root); this.menuEl.id = 'menu';
+    // toasts sit above the menus and outside the HUD, so they also show on the title screen and over Options
+    // ("that save could not be loaded", "fullscreen was refused", "controller connected")
+    this.toasts = mk('toasts', root);
+    window.addEventListener('pointerdown', () => { this.pointerDown = true; }, true);
+    const up = () => { this.pointerDown = false; };
+    window.addEventListener('pointerup', up, true); window.addEventListener('pointercancel', up, true);
     this.notice = mk('hide', root); this.notice.id = 'notice';
     this.rotate = mk('hide', root); this.rotate.id = 'rotate'; this.rotate.textContent = 'Tip: landscape gives you more room.';
   }
@@ -97,9 +104,12 @@ export class UI {
   bark(who: string, text: string) { this.toast(`<b>${esc(who)}:</b> ${esc(text)}`, 'bark', 4.2); }
   showZone(name: string) { this.zone.textContent = name; this.zone.classList.add('on'); this.zoneT = 2.6; }
   private fmt(text: string): string { return this.input.tokens(text).replace(/\[([^\]]+)\]/g, '<b>$1</b>'); }
-  refreshLabels() { for (const h of this.hints) h.el.innerHTML = this.fmt(h.raw); this.promptKey = ''; this.shapeKey = '?'; this.lastCard = null; if (this.menuOpen) this.render(); }
+  refreshLabels() { for (const h of this.hints) h.el.innerHTML = this.fmt(h.raw); this.promptKey = ''; this.shapeKey = '?'; this.lastCard = null; if (this.menuOpen) this.menuDirty = true; }
 
   update(g: Game, dt: number, inGame: boolean) {
+    // a change of device relabels the open menu, but never in the middle of a press: rebuilding the rows under a
+    // finger made the tap land on a detached row (and set a slider to its maximum)
+    if (this.menuDirty && !this.pointerDown) { this.menuDirty = false; if (this.menuOpen) this.render(); }
     for (let i = this.hints.length - 1; i >= 0; i--) { const h = this.hints[i]; h.t -= dt; if (h.t <= 0) { h.el.remove(); this.hints.splice(i, 1); } }
     if (this.zoneT > 0) { this.zoneT -= dt; if (this.zoneT <= 0) this.zone.classList.remove('on'); }
     this.rotate.classList.toggle('hide', !(this.input.device === 'touch' && window.innerHeight > window.innerWidth * 1.15 && inGame));
@@ -198,8 +208,10 @@ export class UI {
   }
 
   // ───────────────────────── menus ─────────────────────────
-  private push(m: Menu) { this.stack.push(m); this.fixFocus(m, 1); this.render(); this.audio.sfx('ui_ok'); }
-  pop() { this.stack.pop(); this.render(); }
+  // (a menu scrolls to its focused row when it opens, unless it is a long page that should start at its top,
+  //  and whenever keys or a pad move the focus; a redraw for any other reason leaves the scroll where it was)
+  private push(m: Menu) { this.stack.push(m); this.fixFocus(m, 1); this.wantScroll = !m.top; this.render(); this.audio.sfx('ui_ok'); }
+  pop() { this.stack.pop(); this.wantScroll = true; this.render(); }
   closeAll() { this.stack.length = 0; this.render(); }
   private fixFocus(m: Menu, dir: number) {
     const n = m.items.length; if (!n) return;
@@ -210,7 +222,10 @@ export class UI {
     const m = this.stack[this.stack.length - 1];
     this.menuEl.classList.toggle('hide', !m);
     this.input.touchRoot.classList.toggle('off-play', !!m);
-    if (!m) { this.menuEl.innerHTML = ''; return; }
+    if (!m) { this.menuEl.innerHTML = ''; this.rendered = null; return; }
+    // redrawing the same menu keeps its scroll position; only focus moved by keys or a pad is scrolled into view
+    const oldPanel = this.menuEl.querySelector('.panel') as HTMLElement | null;
+    const keep = this.rendered === m && oldPanel ? oldPanel.scrollTop : null;
     this.menuEl.className = m.cls ?? '';
     this.menuEl.innerHTML = '';
     if (m.head) { const h = document.createElement('div'); h.innerHTML = m.head; this.menuEl.appendChild(h.firstElementChild!); }
@@ -225,17 +240,24 @@ export class UI {
         const v = it.get!() as number, t = (v - it.min!) / (it.max! - it.min!);
         el.innerHTML = `<span>${esc(it.label)}</span><div class="slider"><i style="width:${t * 100}%"></i></div><span class="val">${it.fmt ? it.fmt(v) : pct(v)}</span>`;
         const tr = el.querySelector('.slider') as HTMLElement;
-        const setFrom = (e: PointerEvent) => { const r = tr.getBoundingClientRect(); const k = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); const raw = it.min! + k * (it.max! - it.min!); it.set!(Math.round(raw / it.step!) * it.step!); m.focus = i; this.render(); };
-        tr.addEventListener('pointerdown', e => { e.stopPropagation(); setFrom(e); });
+        const setFrom = (e: MouseEvent) => {
+          const r = tr.getBoundingClientRect(); if (!(r.width > 0)) return;
+          const k = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); const raw = it.min! + k * (it.max! - it.min!);
+          it.set!(+(Math.round(raw / it.step!) * it.step!).toFixed(4)); m.focus = i; this.audio.sfx('ui_tick'); this.render();
+        };
+        tr.addEventListener('click', e => { e.stopPropagation(); setFrom(e); });
       } else if (it.kind === 'toggle') el.innerHTML = `<span>${esc(it.label)}</span><span class="val">${it.get!() ? 'ON' : 'OFF'}</span>`;
       else if (it.kind === 'key') el.innerHTML = `<span>${esc(it.label)}</span><span class="val">${esc(String(it.get!()))}</span>`;
-      el.addEventListener('pointerdown', e => { e.preventDefault(); if (it.disabled) return; m.focus = i; this.activate(m, it, 1); });
+      // Rows act on a click, not on the press: a finger landing on a row to scroll the list must not flip it, and a
+      // click is what browsers accept as the user gesture that fullscreen needs.
+      el.addEventListener('click', e => { e.preventDefault(); if (it.disabled) return; m.focus = i; this.activate(m, it, 1); });
       panel.appendChild(el);
     });
     if (m.foot) { const f = document.createElement('div'); f.className = 'foot'; f.innerHTML = m.foot; panel.appendChild(f); }
     this.menuEl.appendChild(panel);
-    const fo = panel.querySelector('.focus') as HTMLElement | null;
-    fo?.scrollIntoView({ block: 'nearest' });
+    if (keep !== null) panel.scrollTop = keep;
+    if (this.wantScroll) (panel.querySelector('.focus') as HTMLElement | null)?.scrollIntoView({ block: 'nearest' });
+    this.wantScroll = false; this.rendered = m;
   }
 
   private activate(m: Menu, it: Item, dir: number) {
@@ -252,7 +274,17 @@ export class UI {
     const m = this.stack[this.stack.length - 1];
     if (!m) return;
     if (this.input.captureKey) return;
-    if (u.up || u.down) { m.focus += u.up ? -1 : 1; this.fixFocus(m, u.up ? -1 : 1); this.audio.sfx('ui_tick'); this.render(); return; }
+    if (u.up || u.down) {
+      const before = m.focus;
+      m.focus += u.up ? -1 : 1; this.fixFocus(m, u.up ? -1 : 1);
+      if (m.focus === before) {
+        // nothing else to select (a long read-only page such as the log): the same keys scroll it instead
+        const panel = this.menuEl.querySelector('.panel') as HTMLElement | null;
+        if (panel) panel.scrollTop += (u.up ? -1 : 1) * Math.max(60, panel.clientHeight * 0.5);
+        return;
+      }
+      this.audio.sfx('ui_tick'); this.wantScroll = true; this.render(); return;
+    }
     const it = m.items[m.focus];
     if (it && (u.left || u.right) && (it.kind === 'slider' || it.kind === 'toggle')) { this.activate(m, it, u.left ? -1 : 1); return; }
     if (u.confirm && it && !it.disabled) { this.activate(m, it, 1); return; }
@@ -335,8 +367,13 @@ export class UI {
             inp.captureKey = code => {
               this.rebinding = null;
               if (code !== 'Escape' || a === 'pause') {
-                for (const o of ACTIONS) if (o !== a) s.bindings[o] = s.bindings[o].filter(c => c !== code);
-                for (const o of ACTIONS) if (!s.bindings[o].length) s.bindings[o] = [...DEFAULT_BINDINGS[o]].filter(c => c !== code).length ? [...DEFAULT_BINDINGS[o]].filter(c => c !== code) : [...DEFAULT_BINDINGS[o]];
+                // whoever had this key gives it up; if that leaves them with nothing they take this action's old key (a swap),
+                // so two actions never end up sharing one key
+                const mine = s.bindings[a][0];
+                for (const o of ACTIONS) if (o !== a && s.bindings[o].includes(code)) {
+                  s.bindings[o] = s.bindings[o].filter(c => c !== code);
+                  if (!s.bindings[o].length) s.bindings[o] = [mine && mine !== code ? mine : DEFAULT_BINDINGS[o].find(c => c !== code) ?? code];
+                }
                 s.bindings[a] = [code];
                 this.app.applySettings();
               }
@@ -366,7 +403,7 @@ export class UI {
     h += `<h3>MEMORABILIA (what the world remembers)</h3>`;
     h += [...g.lore].map(id => LORE[id]).filter(Boolean).map(l => `<div class="e"><b>${esc(l.title)}</b><br>${esc(l.text)}</div>`).join('') || '<div class="e">Nothing found yet.</div>';
     h += `<h3>COLLECTED</h3><div class="e">Bone fragments ${st.fragments} / ${st.fragmentsTotal} &middot; Funny Bones ${st.funny} / ${st.funnyTotal} &middot; Friends won back ${st.bosses} / 3</div></div>`;
-    this.push({ title: 'Bones & Memories', wide: true, focus: 1, back: () => this.pop(), items: [{ kind: 'text', label: '', html: h }, { kind: 'btn', label: 'Back', act: () => this.pop() }] });
+    this.push({ title: 'Bones & Memories', wide: true, top: true, focus: 1, back: () => this.pop(), items: [{ kind: 'text', label: '', html: h }, { kind: 'btn', label: 'Back', act: () => this.pop() }] });
   }
 
   showComplete(g: Game) {

@@ -7,6 +7,7 @@ import { createGfx, Gfx } from './render/renderer';
 import { WorldView } from './render/world';
 import { CameraRig } from './render/camera';
 import { Input } from './input/input';
+import { touchButtons } from './input/touch-layout';
 import { AudioSys } from './audio/audio';
 import { UI, App } from './ui/ui';
 import { loadSettings, saveSettings } from './ui/settings';
@@ -105,8 +106,13 @@ async function boot() {
   app.applySettings();
 
   input.onDevice = () => ui.refreshLabels();
+  input.onGesture = () => { void audio.unlock(); };
   input.onPad = (on, id) => ui.toast(on ? `Controller connected: ${id.split('(')[0].trim()}` : 'Controller disconnected.');
-  gfx.onLost = msg => ui.fatal(msg + ' The game needs a reload to get its graphics device back.');
+  gfx.onLost = msg => {
+    // stop everything under the message: the frame loop, the simulation and the sound
+    gfx.renderer.setAnimationLoop(null); audio.suspend(); input.releaseAll();
+    ui.fatal(msg + ' The game needs a reload to get its graphics device back.');
+  };
 
   const unlock = () => { void audio.unlock(); };
   window.addEventListener('pointerdown', unlock, { capture: true });
@@ -143,6 +149,9 @@ async function boot() {
       case 'bossstart': ui.toast(`${game.activeBoss()?.name ?? 'Boss'} wants a word.`, 'bark', 2.4); break;
     }
   }
+
+  /** Deliver everything the simulation has raised since the last call to the HUD, sound and world. */
+  function drain() { if (game.events.length) { for (const e of game.events) { seen.add(e.t); onEvent(e); } game.events.length = 0; } }
 
   function stageOpening(t: number) {
     // forceful attack, obscured figure, bones over the horizon
@@ -185,8 +194,9 @@ async function boot() {
     const now = performance.now();
     let dt = (now - last) / 1000; last = now;
     if (typeof forceDt === 'number') dt = forceDt;   // debug: an outside driver supplies the clock
+    fps += (1 / Math.max(dt, 1e-4) - fps) * 0.05;   // from the real frame time, before it is clamped for the simulation
     if (dt > 0.1) dt = 0.1; if (dt <= 0) dt = 0.001;
-    fps += (1 / dt - fps) * 0.05; time += dt;
+    time += dt;
     input.poll(dt, settings.sens);
     const u = input.takeUi();
     const inGame = state === 'play';
@@ -199,7 +209,10 @@ async function boot() {
       ui.handle(u);
       input.clearPresses();
     } else {
-      if (u.pause || input.take('pause')) {
+      // take the press first: left in the queue it fired again a frame later, so skipping a dialogue with the
+      // pause control then popped the pause menu open (or skipped the next dialogue as well)
+      const pausePressed = input.take('pause');
+      if (u.pause || pausePressed) {
         if (game.mode === 'play' || game.mode === 'rail') { input.releaseAll(); ui.showPause(game); }
         else skipNext = true;
       }
@@ -211,30 +224,26 @@ async function boot() {
           if (skipNext) { inp.skip = true; skipNext = false; }
           game.step(STEP, inp);
           acc -= STEP; n++;
-          if (game.events.length) { for (const e of game.events) { seen.add(e.t); onEvent(e); } game.events.length = 0; }
+          drain();
         }
         if (n === 5) acc = 0;
       }
       if (game.mode === 'cutscene' && game.cutscene) stageOpening(game.cutscene.t);
-      if (game.mode === 'choice' && game.choice && !ui.menuOpen) ui.showChoice(game);
-      if (game.mode === 'complete' && !ui.menuOpen) ui.showComplete(game);
-      cam.update(game, input.lookX, input.lookY, dt, { sens: 1, invertY: settings.invertY, invertX: settings.invertX, auto: settings.autoCam && !(input.device === 'kbm' && document.pointerLockElement === canvas), lock: input.lock, shakeScale: settings.shake, dist: settings.camDist }, time, input.take('recenter'));
+      if (game.mode === 'choice' && game.choice && !ui.menuOpen) { input.holdNav(); ui.showChoice(game); }
+      if (game.mode === 'complete' && !ui.menuOpen) { input.holdNav(); ui.showComplete(game); }
+      cam.update(game, input.lookX, input.lookY, dt, { sens: 1, invertY: settings.invertY, invertX: settings.invertX, auto: settings.autoCam && !(input.device === 'kbm' && document.pointerLockElement === canvas), lock: input.lock, shakeScale: settings.shake, dist: settings.camDist }, time, input.take('recenter'), external ? 1 : Math.min(1, acc / STEP));
     }
 
+    // events raised outside a step (a menu action, a respawn from the pause menu) are delivered this frame too
+    drain();
     if (freeCam) { cam.cam.position.set(freeCam[0], freeCam[1], freeCam[2]); cam.cam.lookAt(freeCam[3], freeCam[4], freeCam[5]); }
-    const alpha = inGame && !ui.menuOpen ? Math.min(1, acc / STEP) : 1;
+    const alpha = inGame && !ui.menuOpen && !external ? Math.min(1, acc / STEP) : 1;
     world.update(game, ui.menuOpen && inGame ? 0 : dt, alpha, time, cam.cam, !inGame);
     if (!inGame) { world.player.root.visible = false; world.cart.visible = false; world.villain.visible = false; }
     ui.update(game, dt, inGame);
 
     // touch buttons only show what currently does something
-    if (input.device === 'touch') {
-      const p = game.player;
-      input.setTouchVisible({
-        attack: game.bones.has('sword'), charge: p.form === 'torso', ability: game.bones.has('kissmark'), form: game.bones.has('legs'),
-        lock: !!game.activeBoss(), interact: !!game.prompt || game.mode === 'dialogue',
-      }, game.prompt ? ({ talk: 'TALK', read: 'READ', lever: 'PULL', board: 'RIDE' } as Record<string, string>)[game.prompt.kind] ?? 'ACT' : 'NEXT');
-    }
+    if (input.device === 'touch') { const t = touchButtons(game); input.setTouchVisible(t.show, t.labels); }
     // keep the mouse captured through dialogue and cutscenes; only menus release it
     input.wantPointerLock = inGame && !ui.menuOpen && game.mode !== 'choice' && game.mode !== 'complete';
     if (!input.wantPointerLock && document.pointerLockElement === canvas) document.exitPointerLock();
@@ -242,7 +251,7 @@ async function boot() {
     audio.music(musicFor());
     const p = game.player;
     audio.loops(dt, { charging: inGame && !ui.menuOpen && p.charging, charge: p.charge, gliding: inGame && !ui.menuOpen && p.gliding, rail: inGame && !ui.menuOpen && game.mode === 'rail', railSpeed: game.cart.speed });
-    ui.setNotice(audio.ctx && !audio.running ? 'Sound is waiting for one tap, click or key press.' : '', unlock);
+    ui.setNotice(audio.waiting && !document.hidden ? 'Sound is waiting for one tap, click or key press.' : '', unlock);
 
     gfx.renderer.render(world.scene, cam.cam);
   }
@@ -256,7 +265,7 @@ async function boot() {
     /** Hand the simulation to an outside driver: the frame loop stops stepping it. */
     drive(on: boolean) { external = on; acc = 0; },
     /** One exact simulation step, with its events delivered to UI, audio and world as the frame loop does. */
-    stepRaw(inp: SimInput) { game.step(STEP, inp); if (game.events.length) { for (const e of game.events) { seen.add(e.t); onEvent(e); } game.events.length = 0; } },
+    stepRaw(inp: SimInput) { game.step(STEP, inp); drain(); },
     /** One whole frame (camera, world, HUD, audio, render) right now; `dt` stands in for the real clock if given. */
     tick(dt?: number) { frame(dt); },
     seen,

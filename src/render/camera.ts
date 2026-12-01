@@ -24,6 +24,7 @@ export class CameraRig {
   private blend = 1; private fromP = new THREE.Vector3(); private fromL = new THREE.Vector3(); private lastMode = '';
   private curL = new THREE.Vector3();
   private lift = 0;   // extra pitch while something solid is right behind the hero
+  private cardYaw = 0;   // which side the bone-card shot is taken from
 
   setAspect(a: number) {
     this.cam.aspect = a;
@@ -42,9 +43,34 @@ export class CameraRig {
     this.lastMode = 'title';
   }
 
-  update(g: Game, lookX: number, lookY: number, dt: number, o: CamOpts, time: number, recenter: boolean) {
+  /** For the bone-card shot: the side of the hero with the clearest view (not inside a boss, a wall or a fence). */
+  private pickCardYaw(g: Game, x: number, y: number, z: number, yaw0: number): number {
+    let best = yaw0, bestScore = -1;
+    for (const off of [0, 0.7, -0.7, 1.4, -1.4, 2.2, -2.2, Math.PI]) {
+      let free = 3.4;
+      for (const sway of [-0.3, 0, 0.3]) {
+        const a = yaw0 + off + sway, sx = Math.sin(a), cz = Math.cos(a);
+        for (let d = 0.7; d <= 3.41 && d < free; d += 0.3) {
+          const px = x + sx * d, py = y + 0.6 + 0.5 * (d / 3.4), pz = z + cz * d;
+          let hit = sphereBlocked(g.cols, px, py, pz, 0.3, true);
+          if (!hit) for (const b of g.bossList) if (!(b as any).hidden && Math.abs(py - b.pos.y - 1.2) < 3 && Math.hypot(px - b.pos.x, pz - b.pos.z) < b.bodyR + 0.7) hit = true;
+          if (hit) { free = d; break; }
+        }
+      }
+      const score = free - Math.abs(off) * 0.06;   // prefer the front when it is just as clear
+      if (score > bestScore) { bestScore = score; best = yaw0 + off; }
+    }
+    return best;
+  }
+
+  /** `alpha` is how far the display is between the last two simulation steps (the hero is drawn there too). */
+  update(g: Game, lookX: number, lookY: number, dt: number, o: CamOpts, time: number, recenter: boolean, alpha = 1) {
     const p = g.player, cam = this.cam;
     const mode = g.mode === 'cutscene' ? 'cut' : g.mode === 'card' ? 'card' : g.mode === 'rail' ? 'rail' : 'orbit';
+    // the hero where they are drawn: between the last two steps (a teleport is not interpolated)
+    const ia = Math.hypot(p.pos.x - p.prev.x, p.pos.y - p.prev.y, p.pos.z - p.prev.z) > 2.5 ? 1 : alpha;
+    const hx = lerp(p.prev.x, p.pos.x, ia), hy = lerp(p.prev.y, p.pos.y, ia), hz = lerp(p.prev.z, p.pos.z, ia);
+    if (mode === 'card' && this.lastMode !== 'card') this.cardYaw = this.pickCardYaw(g, p.pos.x, p.pos.y, p.pos.z, p.yaw);
     if (mode !== this.lastMode) {
       // ease between camera modes instead of cutting
       this.fromP.copy(cam.position); this.fromL.copy(this.curL); this.blend = this.lastMode === 'title' || this.lastMode === '' ? 1 : 0;
@@ -60,18 +86,20 @@ export class CameraRig {
       wantP.set(lerp(a.p[0], b.p[0], k), lerp(a.p[1], b.p[1], k), lerp(a.p[2], b.p[2], k));
       wantL.set(lerp(a.l[0], b.l[0], k), lerp(a.l[1], b.l[1], k), lerp(a.l[2], b.l[2], k));
       this.yaw = Math.PI; this.pitch = 0.36; this.distCur = 5;
-      this.target.set(p.pos.x, p.pos.y + 0.6, p.pos.z);
+      this.target.set(hx, hy + 0.6, hz);
     } else if (mode === 'card') {
       // the card sits in the lower part of the screen, so frame the body in the upper half
-      const a = p.yaw + Math.sin(time * 0.6) * 0.5;
-      wantL.set(p.pos.x, p.pos.y + (p.form === 'upright' ? 0.2 : -0.5), p.pos.z);
-      wantP.set(p.pos.x + Math.sin(a) * 3.4, p.pos.y + 1.1, p.pos.z + Math.cos(a) * 3.4);
+      const a = this.cardYaw + Math.sin(time * 0.6) * 0.3;
+      wantL.set(hx, hy + (p.form === 'upright' ? 0.2 : -0.5), hz);
+      wantP.set(hx + Math.sin(a) * 3.4, hy + 1.1, hz + Math.cos(a) * 3.4);
     } else if (mode === 'rail') {
       const c = g.cart;
       this.yaw += wrapAngle(c.yaw - this.yaw) * Math.min(1, dt * 3.2);
       this.pitch += (0.3 - this.pitch) * Math.min(1, dt * 3);
-      const lx = c.pos.x + Math.sin(c.yaw) * 4, lz = c.pos.z + Math.cos(c.yaw) * 4;
-      this.target.lerp(new THREE.Vector3(lx, c.pos.y + 1.5, lz), Math.min(1, dt * 8));
+      const ca = Math.hypot(c.pos.x - c.prev.x, c.pos.z - c.prev.z) > 2.5 ? 1 : alpha;
+      const cx = lerp(c.prev.x, c.pos.x, ca), cyy = lerp(c.prev.y, c.pos.y, ca), cz = lerp(c.prev.z, c.pos.z, ca);
+      const lx = cx + Math.sin(c.yaw) * 4, lz = cz + Math.cos(c.yaw) * 4;
+      this.target.lerp(new THREE.Vector3(lx, cyy + 1.5, lz), Math.min(1, dt * 8));
       const d = 9.5;
       wantL.copy(this.target);
       wantP.set(this.target.x - Math.sin(this.yaw) * d * Math.cos(this.pitch), this.target.y + d * Math.sin(this.pitch), this.target.z - Math.cos(this.yaw) * d * Math.cos(this.pitch));
@@ -100,9 +128,9 @@ export class CameraRig {
         if (Math.abs(d) < 2.5) this.yaw = wrapAngle(this.yaw + Math.sin(d) * dt * 1.15);
         if (this.sinceLook > 3) this.pitch += (0.36 - this.pitch) * Math.min(1, dt * 0.6);
       }
-      const ty = p.pos.y + (p.form === 'upright' ? 1.15 : 0.55);
+      const ty = hy + (p.form === 'upright' ? 1.15 : 0.55);
       const k = Math.min(1, dt * 14);
-      this.target.x += (p.pos.x - this.target.x) * k; this.target.z += (p.pos.z - this.target.z) * k;
+      this.target.x += (hx - this.target.x) * k; this.target.z += (hz - this.target.z) * k;
       this.target.y += (ty - this.target.y) * Math.min(1, dt * 9);
       // how far the boom can reach at a given pitch before geometry is in the way
       const sy0 = Math.sin(this.yaw), cy0 = Math.cos(this.yaw);

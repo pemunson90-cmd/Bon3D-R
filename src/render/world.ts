@@ -15,7 +15,7 @@ import { Game, SimEvent } from '../sim/game';
 import { surfaceBelow } from '../sim/colliders';
 import { railPos } from '../sim/rail';
 import { GateDef, PropDef, YARD, BELFRY, HOLLOW } from '../sim/level';
-import { rng } from '../sim/math';
+import { rng, lerp, v3 } from '../sim/math';
 
 interface Zone { fog: number; tint: number; near: number; far: number }
 const ZONES: Record<string, Zone> = {
@@ -69,7 +69,8 @@ export class WorldView {
   private target!: THREE.Mesh; private chargeArrow!: THREE.Mesh; private sweepArc!: THREE.Mesh;
   private dropMeshes: THREE.Mesh[] = [];
   private updraftRings: THREE.Mesh[] = [];
-  private acc = 0; private r = rng(4242);
+  private acc = 0; private steamAcc = 0; private r = rng(4242);
+  private _n3 = v3(0, 1, 0);
   private _m = new THREE.Matrix4(); private _q = new THREE.Quaternion(); private _e = new THREE.Euler(); private _p = new THREE.Vector3(); private _s = new THREE.Vector3();
   staticMeshes: THREE.Mesh[] = [];
 
@@ -127,6 +128,7 @@ export class WorldView {
     this.stats.foliage = scatterFoliage(L, b, this.baker);
     hangVines(L, b);
     this.staticMeshes = b.build(k => this.staticMat(k), this.baker);
+    this.baker.releaseCache();
     for (const m of this.staticMeshes) S.add(m);
     for (const g of glowDefs) this.glows.add(g.x, g.y, g.z, g.color, g.size, g.flicker);
     this.stats.bakeMs = Math.round(performance.now() - t0); this.stats.verts = b.verts; this.stats.bakes = this.baker.bakes; this.stats.lights = lights.length;
@@ -256,7 +258,7 @@ export class WorldView {
     this.target.visible = false; S.add(this.target);
     this.chargeArrow = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 17).rotateX(-Math.PI / 2).translate(0, 0, 8.5), new THREE.MeshBasicMaterial({ color: 0xff5a3a, transparent: true, opacity: 0.4, depthWrite: false, side: THREE.DoubleSide }));
     this.chargeArrow.visible = false; S.add(this.chargeArrow);
-    this.sweepArc = new THREE.Mesh(new THREE.RingGeometry(0.6, 3.8, 20, 1, Math.PI / 2 - 1.9, 3.8).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xff5a8a, transparent: true, opacity: 0.4, depthWrite: false, side: THREE.DoubleSide }));
+    this.sweepArc = new THREE.Mesh(new THREE.RingGeometry(0.6, 3.8, 20, 1, Math.PI / 2 - 1.9, 3.8).rotateX(Math.PI / 2) /* centred on +Z, her forward: it used to lie behind her */, new THREE.MeshBasicMaterial({ color: 0xff5a8a, transparent: true, opacity: 0.4, depthWrite: false, side: THREE.DoubleSide }));
     this.sweepArc.visible = false; S.add(this.sweepArc);
 
     S.add(this.shadows.mesh, this.glows.mesh, this.fx.group);
@@ -364,10 +366,18 @@ export class WorldView {
         at(box(0.14, 0.5, 0.14, C.dwood), -0.95, 0.2, 0), at(box(0.14, 0.5, 0.14, C.dwood), 0.95, 0.2, 0)]), h.pos.x, h.pos.y, h.pos.z, h.yaw, 1);
     }
     // fork signage at the junction (names destinations, not track numbers)
-    const j = rail.nodes.junction.pos;
-    b.add('vc', merge([at(cyl(0.1, 0.12, 4, 6, C.dwood), -2.2, 1.0, 0), at(cyl(0.1, 0.12, 4, 6, C.dwood), 2.2, 1.0, 0)]), j.x, j.y, j.z + 5, 0, 1);
-    textBoard(ctx, '<< BELFRY EXPRESS', j.x - 2.2, j.y + 2.6, j.z + 5, 0, 3.2, 0.5, { tw: 384, th: 60, bg: '#1f2a24', fg: '#f1e2b8', border: '#d9a441' });
-    textBoard(ctx, 'SCENIC SKULL LOOP >>', j.x + 2.2, j.y + 2.6, j.z + 5, 0, 3.4, 0.5, { tw: 384, th: 56, bg: '#3a1c2c', fg: '#f1e2b8', border: '#d9a441' });
+    // A gantry square across the track a few metres before the points, boards hung high enough to ride under.
+    // (The signs used to stand on two posts, one of them 0.56 m from the centre of the track: it passed through the cart.)
+    const j = rail.nodes.junction.pos, segA = rail.segs.seg_a, tp = v3(), tt = v3();
+    let bs = 0, bd = 1e9;
+    for (let s = 0; s <= segA.length; s += 0.25) { railPos(segA, s, tp); const d = Math.abs(tp.z - (j.z + 5)); if (d < bd) { bd = d; bs = s; } }
+    railPos(segA, bs, tp, tt);
+    const tl = Math.hypot(tt.x, tt.z) || 1, tx = tt.x / tl, tz = tt.z / tl;       // direction of travel towards the fork
+    const gyaw = Math.atan2(-tx, -tz), rx = -tz, rz = tx;                         // boards face the oncoming cart; (rx, rz) is the rider's right
+    b.add('vc', merge([at(cyl(0.11, 0.14, 7.0, 6, C.dwood), -3.75, 2.1, 0), at(cyl(0.11, 0.14, 7.0, 6, C.dwood), 3.75, 2.1, 0), at(box(7.9, 0.22, 0.22, C.dwood), 0, 5.5, 0),
+      at(box(0.08, 0.5, 0.08, C.dwood), -3.2, 5.2, 0), at(box(0.08, 0.5, 0.08, C.dwood), -0.7, 5.2, 0), at(box(0.08, 0.5, 0.08, C.dwood), 0.6, 5.2, 0), at(box(0.08, 0.5, 0.08, C.dwood), 3.3, 5.2, 0)]), tp.x, tp.y, tp.z, gyaw, 1);
+    textBoard(ctx, '<< BELFRY EXPRESS', tp.x - rx * 1.95, tp.y + 4.72, tp.z - rz * 1.95, gyaw, 3.2, 0.5, { tw: 384, th: 60, bg: '#1f2a24', fg: '#f1e2b8', border: '#d9a441' });
+    textBoard(ctx, 'SCENIC SKULL LOOP >>', tp.x + rx * 1.95, tp.y + 4.72, tp.z + rz * 1.95, gyaw, 3.4, 0.5, { tw: 384, th: 56, bg: '#3a1c2c', fg: '#f1e2b8', border: '#d9a441' });
   }
 
   private buildFar() {
@@ -481,10 +491,14 @@ export class WorldView {
     // hazards and updrafts
     this.acc += dt;
     const tick = this.acc > 0.04; if (tick) this.acc = 0;
+    this.steamAcc = (this.steamAcc % 1) + dt * 170;
     for (const h of L.hazards) {
       if (h.kind !== 'steam') continue;
       if (game.hazardHot[h.id]) {
-        for (let i = 0; i < 3; i++) fx.spawn({ shape: 'puff', x: h.pos.x + fx.rand(0.3), y: h.pos.y - h.half.y + 0.2, z: h.pos.z + fx.rand(h.half.z), vx: fx.rand(0.5), vy: 4 + this.r() * 2, vz: fx.rand(0.5), life: 0.45, size: 0.6, size2: 1.5, color: 0xf2f2ff });
+        // so many puffs a second, whatever the frame rate (and none while paused): three a frame used to fill
+        // the whole particle pool on fast displays and whenever the game was paused beside a jet
+        let nP = Math.floor(this.steamAcc); if (nP > 6) nP = 6;
+        for (let i = 0; i < nP; i++) fx.spawn({ shape: 'puff', x: h.pos.x + fx.rand(0.3), y: h.pos.y - h.half.y + 0.2, z: h.pos.z + fx.rand(h.half.z), vx: fx.rand(0.5), vy: 4 + this.r() * 2, vz: fx.rand(0.5), life: 0.45, size: 0.6, size2: 1.5, color: 0xf2f2ff });
       } else if (tick && game.steamWarn(h.id) < 0.7) {
         fx.spawn({ shape: 'soft', x: h.pos.x + fx.rand(0.2), y: h.pos.y - h.half.y + 0.15, z: h.pos.z + (this.r() < 0.5 ? -1 : 1) * (h.half.z + 0.1), vy: 1.2, life: 0.3, size: 0.5, size2: 0.1, color: 0xffb04a });
       }
@@ -496,7 +510,7 @@ export class WorldView {
     });
 
     // enemies and townsfolk
-    game.enemies.forEach((en, i) => this.enemies[i].update(en, game.enemyActive(en), time));
+    game.enemies.forEach((en, i) => this.enemies[i].update(en, game.enemyActive(en), time, alpha));
     // who is talking, and is their mouth open this instant (PDD §7.3: simple facial movement)
     const dlg = game.mode === 'dialogue' ? game.dialogue : null;
     const line = dlg ? dlg.lines[dlg.i] : null;
@@ -516,7 +530,8 @@ export class WorldView {
     // cornered against a wall the camera can end up inside the hero: hide them rather than fill the screen with ribs
     { const r = this.player.root.position, hy = r.y + (p.form === 'upright' ? 1.0 : 0.3); if (Math.hypot(cam.position.x - r.x, cam.position.y - hy, cam.position.z - r.z) < 1.15) this.player.root.visible = false; }
     const B = game.bosses;
-    this.francis.update(B.francis, dt, time, speech); this.bat.update(B.bat, dt, time, speech); this.lilith.update(B.lilith, dt, time, speech);
+    if (title) this.player.root.visible = false;
+    this.francis.update(B.francis, dt, time, speech, alpha); this.bat.update(B.bat, dt, time, speech, alpha); this.lilith.update(B.lilith, dt, time, speech, alpha);
     const ab = game.activeBoss();
     this.stars.visible = !!ab && ab.vulnerable;
     if (ab && ab.vulnerable) { this.stars.position.set(ab.pos.x, ab.pos.y + bossTop(ab), ab.pos.z); this.stars.rotation.y = time * 5; }
@@ -551,7 +566,8 @@ export class WorldView {
 
     // cart
     const c = game.cart;
-    this.cart.position.set(c.pos.x, c.pos.y - 0.3 + c.hopY, c.pos.z);
+    const ca = Math.hypot(c.pos.x - c.prev.x, c.pos.z - c.prev.z) > 2.5 ? 1 : alpha;
+    this.cart.position.set(lerp(c.prev.x, c.pos.x, ca), lerp(c.prev.y, c.pos.y, ca) - 0.3 + lerp(c.prevHop, c.hopY, ca), lerp(c.prev.z, c.pos.z, ca));
     this.cart.rotation.set(-Math.asin(Math.max(-1, Math.min(1, c.tan.y * c.dir))), c.yaw, 0, 'YXZ');
     this.cart.visible = game.flags.has('rail_unlocked') || c.riding;
     if (c.riding && tick && c.hopY <= 0) fx.spawn({ shape: 'soft', x: c.pos.x + fx.rand(0.5), y: c.pos.y - 0.2, z: c.pos.z + fx.rand(0.5), vy: 1 + this.r() * 2, vx: fx.rand(2), vz: fx.rand(2), life: 0.3, size: 0.3, size2: 0.05, color: 0xffb04a, grav: 8 });
@@ -567,13 +583,16 @@ export class WorldView {
     // blob shadows
     const cols = L.colliders, sh = this.shadows;
     sh.begin();
-    if (this.player.root.visible) { const gy = surfaceBelow(cols, p.pos.x, p.pos.y, p.pos.z); sh.put(p.pos.x, gy, p.pos.z, 1.25, gy === null ? 0 : p.pos.y - p.r - gy); }
+    // shadows go where things are drawn (between steps), lie on the slope under them, and the hero has none on the title screen
+    const N = this._n3;
+    if (!title && game.deadT <= 0) { const hp = this.player.root.position, gy = surfaceBelow(cols, hp.x, hp.y, hp.z, 40, N); sh.put(hp.x, gy, hp.z, 1.25, gy === null ? 0 : hp.y - p.r - gy, N.x, N.y, N.z); }
+    const bossRoot: Record<string, THREE.Object3D> = { francis: this.francis.root, bat: this.bat.root, lilith: this.lilith.root };
     for (const boss of game.bossList) {
       if ((boss as unknown as { hidden?: boolean }).hidden) continue;
-      const gy = surfaceBelow(cols, boss.pos.x, boss.pos.y + 0.5, boss.pos.z);
-      sh.put(boss.pos.x, gy, boss.pos.z, boss.id === 'francis' ? 3.0 : boss.id === 'bat' ? 2.6 : 1.3, gy === null ? 0 : Math.max(0, boss.pos.y - gy - 0.9));
+      const bp = bossRoot[boss.id].position, gy = surfaceBelow(cols, bp.x, bp.y + 0.5, bp.z, 40, N);
+      sh.put(bp.x, gy, bp.z, boss.id === 'francis' ? 3.0 : boss.id === 'bat' ? 2.6 : 1.3, gy === null ? 0 : Math.max(0, bp.y - gy - 0.9), N.x, N.y, N.z);
     }
-    game.enemies.forEach(en => { if (en.alive && game.enemyActive(en)) sh.put(en.pos.x, en.pos.y, en.pos.z, 1.0, 0); });
+    game.enemies.forEach((en, i) => { if (en.alive && game.enemyActive(en)) { const ep = this.enemies[i].root.position; sh.put(ep.x, en.pos.y, ep.z, 1.0, 0); } });
     for (const n of this.npcs) sh.put(n.x, n.baseY, n.z, 1.2, 0);
     sh.end();
     this.glows.update(time, cam);

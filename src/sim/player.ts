@@ -53,6 +53,15 @@ export class Player {
   hurtFlash = 0;
   landSquash = 0;
 
+  /** Clear everything that only makes sense in the middle of play. A new or loaded game starts clean: dying,
+   *  quitting to the title inside the death timer and coming back used to leave the hero frozen for good. */
+  resetTransient() {
+    this.frozen = false; this.invuln = 0; this.knockT = 0; this.charging = false; this.charge = 0; this.boostT = 0;
+    this.thrustT = 0; this.thrustCd = 0; this.thrustHit.clear(); this.gliding = false; this.glideT = 0; this.inUpdraft = false;
+    this.airJumps = 0; this.coyote = 0; this.jumpBuf = 0; this.heartCd = 0; this.hurtFlash = 0; this.landSquash = 0; this.airTime = 0;
+    this.vel.x = this.vel.y = this.vel.z = 0;
+  }
+
   speedH(): number { return hyp(this.vel.x, this.vel.z); }
   isRamming(): boolean { return this.form === 'torso' && (this.boostT > 0 || this.speedH() >= TUNE.ramSpeed); }
   headY(): number { return this.pos.y + TUNE.headUp; }

@@ -14,6 +14,7 @@ export interface Spawn {
   life: number; size: number; size2?: number; color: number; grav?: number; drag?: number; spin?: number;
 }
 
+const _up = new THREE.Vector3(0, 1, 0), _n = new THREE.Vector3();
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _qz = new THREE.Quaternion(), _p = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color();
 const Z = new THREE.Vector3(0, 0, 1);
 
@@ -170,10 +171,12 @@ export class Shadows {
     this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   }
   begin() { this.n = 0; }
-  put(x: number, groundY: number | null, z: number, size: number, height: number) {
+  /** `nx, ny, nz` is the ground's normal: on a ramp the blob lies on the slope instead of half-sinking into it. */
+  put(x: number, groundY: number | null, z: number, size: number, height: number, nx = 0, ny = 1, nz = 0) {
     if (groundY === null || this.n >= this.mesh.instanceMatrix.count) return;
     const k = Math.max(0.35, 1 - height * 0.07);
-    _p.set(x, groundY + 0.04, z); _s.set(size * k, 1, size * k); _q.identity();
+    _p.set(x + nx * 0.04, groundY + ny * 0.04, z + nz * 0.04); _s.set(size * k, 1, size * k);
+    if (ny > 0.999) _q.identity(); else _q.setFromUnitVectors(_up, _n.set(nx, ny, nz));
     _m.compose(_p, _q, _s);
     this.mesh.setMatrixAt(this.n++, _m);
   }

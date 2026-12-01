@@ -28,6 +28,7 @@ export abstract class Boss {
   abstract center: V3;
   abstract arenaR: number;       // clear radius inside the arena's ring wall (the camera stays within it during the fight)
   pos: V3 = v3();
+  prev: V3 = v3();               // position one step ago (the renderer draws between the two)
   yaw = 0;
   state = 'dormant';
   t = 0;
@@ -38,6 +39,7 @@ export abstract class Boss {
   hitR = 1.4;
   flip = false;
   animT = 0;
+  wave2 = 0;                     // delay before a follow-up shockwave (Francis, Lilith)
 
   get active(): boolean { return this.state !== 'dormant' && this.state !== 'defeated' && this.state !== 'friend'; }
   get friendly(): boolean { return this.state === 'friend' || this.state === 'defeated'; }
@@ -45,9 +47,10 @@ export abstract class Boss {
   abstract home(): void;         // dormant placement
   abstract friendPlace(): void;  // friendly placement
 
-  start() { this.hits = 0; this.state = 'idle'; this.t = 1.2; this.vulnerable = false; this.waves.length = 0; this.flip = false; }
-  reset() { this.state = 'dormant'; this.hits = 0; this.vulnerable = false; this.waves.length = 0; this.home(); }
-  makeFriend() { this.state = 'friend'; this.vulnerable = false; this.waves.length = 0; this.friendPlace(); }
+  // (the pending second shockwave is cleared too: it used to go off from a boss that had gone back to sleep)
+  start() { this.hits = 0; this.state = 'idle'; this.t = 1.2; this.vulnerable = false; this.waves.length = 0; this.wave2 = 0; this.flip = false; }
+  reset() { this.state = 'dormant'; this.hits = 0; this.vulnerable = false; this.waves.length = 0; this.wave2 = 0; this.home(); }
+  makeFriend() { this.state = 'friend'; this.vulnerable = false; this.waves.length = 0; this.wave2 = 0; this.friendPlace(); }
 
   /** Player attack landed on the body. */
   takeHit(g: BossHost): 'hit' | 'block' {
@@ -96,7 +99,7 @@ export abstract class Boss {
 // ───────────────────────── Francis ─────────────────────────
 export class Francis extends Boss {
   id = 'francis'; name = 'Francis'; maxHits = 3; floorY = 0; center = YARD; arenaR = 9.3;
-  dirX = 0; dirZ = 1; wave2 = 0;
+  dirX = 0; dirZ = 1;
   coils: V3[] = [Math.PI / 2, Math.PI * 7 / 6, Math.PI * 11 / 6].map(a => v3(YARD.x + Math.cos(a) * 6.5, 0, YARD.z + Math.sin(a) * 6.5));
   constructor() { super(); this.bodyR = 1.2; this.hitR = 1.6; this.home(); }
   home() { this.pos = v3(YARD.x, 0, YARD.z + 3); this.yaw = Math.PI; }
@@ -106,7 +109,7 @@ export class Francis extends Boss {
     this.animT += dt;
     this.updateWaves(dt, g);
     const p = g.player;
-    if (this.wave2 > 0) {
+    if (this.wave2 > 0 && this.active) {
       this.wave2 -= dt;
       if (this.wave2 <= 0) { this.waves.push({ x: this.pos.x, y: 0, z: this.pos.z, r: 0.6, speed: 7, max: 21 }); g.sfx('stomp', this.pos.x, 0, this.pos.z); g.shake(0.5); }
     }
@@ -287,7 +290,7 @@ export class Bat extends Boss {
 // ───────────────────────── Lilith ─────────────────────────
 export class Lilith extends Boss {
   id = 'lilith'; name = 'Lilith'; maxHits = 4; floorY = 8; center = HOLLOW; arenaR = 9.0;
-  kisses: Kiss[] = []; dirX = 0; dirZ = 1; wave2 = 0; step3 = 0; hidden = false; sweepArc = 0;
+  kisses: Kiss[] = []; dirX = 0; dirZ = 1; step3 = 0; hidden = false; sweepArc = 0;
   constructor() { super(); this.bodyR = 0.8; this.hitR = 1.3; this.home(); }
   home() { this.pos = v3(HOLLOW.x - 3, 8, HOLLOW.z + 1); this.yaw = 1.2; this.kisses.length = 0; this.hidden = false; }
   friendPlace() { this.pos = v3(HOLLOW.x - 6.2, 8, HOLLOW.z - 3.2); this.yaw = 1.3; this.kisses.length = 0; this.hidden = false; }
@@ -305,7 +308,7 @@ export class Lilith extends Boss {
     this.animT += dt;
     this.updateWaves(dt, g);
     const p = g.player;
-    if (this.wave2 > 0) {
+    if (this.wave2 > 0 && this.active) {
       this.wave2 -= dt;
       if (this.wave2 <= 0) { this.waves.push({ x: this.pos.x, y: 8, z: this.pos.z, r: 0.6, speed: 6.5, max: 11 }); g.sfx('pulse', this.pos.x, 9, this.pos.z); }
     }

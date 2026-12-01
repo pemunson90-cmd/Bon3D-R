@@ -18,6 +18,12 @@ const grp = (...kids: THREE.Object3D[]): THREE.Group => { const g = new THREE.Gr
 const damp = (a: number, b: number, rate: number, dt: number) => a + (b - a) * (1 - Math.exp(-rate * dt));
 const dampAngle = (a: number, b: number, rate: number, dt: number) => a + wrapAngle(b - a) * (1 - Math.exp(-rate * dt));
 const bone = (g: THREE.BufferGeometry) => paint(g, 0xf2ebd4, 0xb5a988);
+type P3 = { x: number; y: number; z: number };
+/** Put a simulated body where it is between its last two steps (a teleport is not interpolated). */
+function between(root: THREE.Object3D, prev: P3, pos: P3, alpha: number, dy = 0) {
+  const a = Math.hypot(pos.x - prev.x, pos.y - prev.y, pos.z - prev.z) > 2.5 ? 1 : alpha;
+  root.position.set(prev.x + (pos.x - prev.x) * a, prev.y + (pos.y - prev.y) * a + dy, prev.z + (pos.z - prev.z) * a);
+}
 const gold = (g: THREE.BufferGeometry) => paint(g, 0xf4c84e, 0x8a6424);
 
 // ───────────────────────── The protagonist ─────────────────────────
@@ -123,8 +129,7 @@ export class PlayerView {
   update(g: Game, dt: number, alpha: number, time: number, sp0: Speech | null = null) {
     const p = g.player;
     const has = (id: string) => g.bones.has(id);
-    const x = lerp(p.prev.x, p.pos.x, alpha), y = lerp(p.prev.y, p.pos.y, alpha), z = lerp(p.prev.z, p.pos.z, alpha);
-    this.root.position.set(x, y, z);
+    between(this.root, p.prev, p.pos, alpha);
     this.heading = dampAngle(this.heading, p.yaw, 18, dt);
     this.root.rotation.y = this.heading;
     const blink = p.invuln > 0 && g.mode === 'play' && Math.floor(time * 18) % 2 === 0;
@@ -298,8 +303,8 @@ export class FrancisView {
     this.head.position.y = 1.72; this.body.add(this.head);
     this.root.add(this.body);
   }
-  update(b: Francis, dt: number, time: number, sp: Speech | null = null) {
-    this.root.position.set(b.pos.x, b.pos.y, b.pos.z);
+  update(b: Francis, dt: number, time: number, sp: Speech | null = null, alpha = 1) {
+    between(this.root, b.prev, b.pos, alpha);
     this.root.rotation.y = dampAngle(this.root.rotation.y, b.yaw, 14, dt);
     const st = b.state;
     let lean = 0, armX = [0.1, 0.1], armZ = [0.12, -0.12], foreX = [-0.15, -0.15], headX = 0, headZ = 0, bodyY = 1.1, legX = [0, 0], sitT = 0, face = 0;
@@ -458,8 +463,8 @@ export class BatView {
     this.root.add(this.body); this.root.scale.setScalar(1.35);
     void m;
   }
-  update(b: Bat, dt: number, time: number, sp: Speech | null = null) {
-    this.root.position.set(b.pos.x, b.pos.y, b.pos.z);
+  update(b: Bat, dt: number, time: number, sp: Speech | null = null, alpha = 1) {
+    between(this.root, b.prev, b.pos, alpha);
     this.root.rotation.y = dampAngle(this.root.rotation.y, b.yaw, 12, dt);
     const st = b.state;
     // wing pose: shoulder lift, shoulder sweep (back), elbow, wrist, finger spread
@@ -489,7 +494,10 @@ export class BatView {
     }
     this.ears.forEach((e, i) => { e.rotation.z = damp(e.rotation.z, (i ? 0.5 : -0.5) * (1 + ear), 10, dt); });
     this.jaw.rotation.x = damp(this.jaw.rotation.x, jaw, 18, dt);
-    this.body.position.y = damp(this.body.position.y, bob, 8, dt);
+    // near the floor the body rides up so he stands on his talons (the simulation rests him 0.9 m up, and his
+    // legs reach 1.56 m below his centre: without this they, and the bottom of the boiler, were under the deck)
+    const stand = Math.max(0, (1.56 - (b.pos.y - b.floorY)) / 1.35);
+    this.body.position.y = damp(this.body.position.y, bob + stand, 8, dt);
     this.body.rotation.x = damp(this.body.rotation.x, pitch, 10, dt);
     this.body.rotation.z = roll;
     this.head.rotation.z = damp(this.head.rotation.z, headZ, 8, dt);
@@ -572,7 +580,7 @@ export class LilithView {
       const wc = new THREE.Color(0x6a2446), we = new THREE.Color(0x2e0f20);
       const fin = [[0.52, 0.34, -0.05], [0.5, 0.0, -0.04], [0.26, -0.22, -0.03]];
       for (let i = 0; i < fin.length - 1; i++) { const mid = [(fin[i][0] + fin[i + 1][0]) * 0.42, (fin[i][1] + fin[i + 1][1]) * 0.44, -0.04];
-        for (const [p, e] of [[[0, 0, 0], 0], [fin[i], 0.7], [mid, 1], [[0, 0, 0], 0], [mid, 1], [fin[i + 1], 0.7]] as [number[], number][]) { P.push(p[0], p[1], p[2]); N.push(0, 0, 1); const kc = new THREE.Color().copy(wc).lerp(we, e); Cc.push(kc.r, kc.g, kc.b); } }
+        for (const [p, e] of [[[0, 0, 0], 0], [fin[i], 0.7], [mid, 1], [[0, 0, 0], 0], [mid, 1], [fin[i + 1], 0.7]] as [number[], number][]) { P.push(p[0], p[1], p[2]); N.push(0, 0, -1); const kc = new THREE.Color().copy(wc).lerp(we, e); Cc.push(kc.r, kc.g, kc.b); } }
       const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); wg.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); wg.setAttribute('color', new THREE.Float32BufferAttribute(Cc, 3));
       wg.setAttribute('uv', new THREE.Float32BufferAttribute(new Array(P.length / 3 * 2).fill(0), 2));
       const wing = grp(mk([fit(wg, Wt), ...fin.map(t => w(tube([[0, 0, 0], [t[0] * 0.5, t[1] * 0.5 + 0.03, t[2] * 0.5], t], [0.016, 0.012, 0.006], 4, 2), dk))], matDS));
@@ -582,7 +590,6 @@ export class LilithView {
     // head: hair first (back volume, fringe, side locks), then horns and ears
     const hp: THREE.BufferGeometry[] = [
       w(place(blob(0.19, 0.21, 0.2, 12, 9), 0, 0, 0), skinC, 0xb292c6),
-      w(place(lathe([[0.001, 0.235], [0.14, 0.2], [0.225, 0.09], [0.24, -0.04], [0.21, -0.22], [0.16, -0.46], [0.07, -0.7], [0.001, -0.74]], 12, Math.PI - 2.15, 4.3), 0, 0, -0.01, 0, 0, 0, 1, 1, 0.92), hl, hair),
       w(place(blob(0.2, 0.09, 0.19, 10, 6), 0, 0.165, -0.01), hl, hair)];
     for (let k = 0; k < 5; k++) hp.push(w(place(new THREE.ConeGeometry(0.055, 0.17, 4), -0.13 + k * 0.065, 0.12 - Math.abs(k - 2) * 0.012, 0.17 - Math.abs(k - 2) * 0.014, Math.PI - 0.25, 0, (k - 2) * 0.12, 1, 1, 0.5), hl, hair));
     for (const s of [1, -1]) {
@@ -592,6 +599,8 @@ export class LilithView {
       hp.push(w(place(new THREE.ConeGeometry(0.035, 0.13, 4), 0.2 * s, 0.01, -0.01, 0, 0, -s * 1.25, 1, 1, 0.5), skinC, sk2));
     }
     this.head.add(mk(hp, mat));
+    // the back hair is an open shell that is seen from inside (front view) and outside (back view): two-sided
+    this.head.add(mk([w(place(lathe([[0.001, -0.74], [0.07, -0.7], [0.16, -0.46], [0.21, -0.22], [0.24, -0.04], [0.225, 0.09], [0.14, 0.2], [0.001, 0.235]], 12, Math.PI - 2.15, 4.3), 0, 0, -0.01, 0, 0, 0, 1, 1, 0.92), hl, hair)], matDS));
     this.face = new Face(this.head, mat, 0.2, 1.7, 1.5, faces, 0, 0.0, 0.004, 0.97, 1.06, 1);
     this.head.position.y = 0.9; this.body.add(this.head);
     // tail: tapered segments ending in a heart
@@ -605,8 +614,8 @@ export class LilithView {
     }
     this.root.add(this.body);
   }
-  update(b: Lilith, dt: number, time: number, sp: Speech | null = null) {
-    this.root.position.set(b.pos.x, b.pos.y, b.pos.z);
+  update(b: Lilith, dt: number, time: number, sp: Speech | null = null, alpha = 1) {
+    between(this.root, b.prev, b.pos, alpha);
     this.root.visible = !b.hidden;
     const st = b.state;
     let lean = 0, armX = [0.3, 0.3], armZ = [0.6, -0.6], foreX = [-1.82, -1.82], foreZ = [-1.03, 1.03], headX = 0, headZ = Math.sin(time * 0.9) * 0.06, hover = 0, legX = [0, 0], tailCurl = 0.35, tailWag = 0.25, sway = Math.sin(time * 1.6) * 0.05, wing = 0.2, face = 0;
@@ -764,11 +773,11 @@ export class EnemyView {
     if (kind === 'rat') this.root.add(mk([at(cyl(0.03, 0.03, 0.3, 5, C.copper), 0, 0.4, -0.2, 1.2), at(torus(0.1, 0.03, C.copper, Math.PI * 2, 4, 8), 0, 0.5, -0.36)], m.vc));
     this.upper.add(mk([at(sph(0.075, 0xffffff, 0xd0d0d0, 7, 5), -0.13, 0.14, 0.2), at(sph(0.075, 0xffffff, 0xd0d0d0, 7, 5), 0.13, 0.14, 0.2), at(sph(0.035, 0x16141c, 0x16141c, 5, 4), -0.13, 0.15, 0.265), at(sph(0.035, 0x16141c, 0x16141c, 5, 4), 0.13, 0.15, 0.265)], m.glow));
   }
-  update(e: { pos: { x: number; y: number; z: number }; yaw: number; state: string; hop: number; alive: boolean }, visible: boolean, time: number) {
+  update(e: { pos: P3; prev: P3; yaw: number; state: string; hop: number; alive: boolean }, visible: boolean, time: number, alpha = 1) {
     this.root.visible = visible && e.alive;
     if (!this.root.visible) return;
     const hopH = e.state === 'stun' ? 0 : Math.abs(Math.sin(e.hop)) * (e.state === 'lunge' ? 0.5 : 0.2);
-    this.root.position.set(e.pos.x, e.pos.y + hopH, e.pos.z);
+    between(this.root, e.prev, e.pos, alpha, hopH);
     this.root.rotation.y = e.yaw;
     this.root.rotation.z = e.state === 'stun' ? Math.sin(time * 14) * 0.3 : 0;
     const open = e.state === 'tele' ? 0.9 : e.state === 'lunge' ? 0.2 : e.state === 'stun' ? 0.5 : Math.abs(Math.sin(time * 9 + e.pos.x)) * 0.55;

@@ -125,6 +125,8 @@ export class AudioSys {
   private r = 1;
 
   get running(): boolean { return !!this.ctx && this.ctx.state === 'running'; }
+  /** Sound exists on this browser but has not started (no gesture yet, or the browser is holding it back). */
+  get waiting(): boolean { return !this.running && typeof window !== 'undefined' && !!((window as any).AudioContext || (window as any).webkitAudioContext); }
 
   /** Call from a user gesture. Safe to call repeatedly. Returns whether audio is actually running. */
   async unlock(): Promise<boolean> {
@@ -154,7 +156,9 @@ export class AudioSys {
     return this.running;
   }
   suspend() { if (this.ctx && this.ctx.state === 'running') void this.ctx.suspend(); }
-  resume() { if (this.ctx && this.ctx.state === 'suspended') void this.ctx.resume(); }
+  // (asked for whatever the current state: a quick hide-and-show used to arrive while the suspend was still
+  //  settling, find the state still 'running', do nothing, and leave the game silent)
+  resume() { if (this.ctx && this.ctx.state !== 'closed') void this.ctx.resume().catch(() => { /* needs a gesture */ }); }
 
   setVolumes(music: number, sfx: number, voice: number) { this.vol = { music, sfx, voice }; this.applyVol(); }
   private applyVol() {

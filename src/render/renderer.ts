@@ -63,7 +63,10 @@ export async function createGfx(canvas: HTMLCanvasElement, forceWebGL: boolean):
       return { w, h };
     },
   };
+  // three's own handler is what marks the device as lost (render() then returns early); keep it and add ours
+  const threeLost = (renderer as any).onDeviceLost?.bind(renderer) as ((inf: unknown) => void) | undefined;
   (renderer as any).onDeviceLost = (inf: any) => {
+    try { threeLost?.(inf); } catch { /* reporting only */ }
     const msg = `Graphics device lost (${inf?.api ?? 'gpu'}: ${inf?.message ?? inf?.reason ?? 'unknown'}).`;
     console.error(msg);
     gfx.onLost?.(msg);

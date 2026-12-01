@@ -22,14 +22,16 @@ function perimeter(c: Collider, n: number): { x: number; z: number; nx: number; 
     for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; out.push({ x: c.c.x + Math.cos(a) * c.h.x, z: c.c.z + Math.sin(a) * c.h.x, nx: Math.cos(a), nz: Math.sin(a) }); }
     return out;
   }
+  // Each side starts exactly on its corner. Sampling the outline evenly used to step over corners, which cut a
+  // triangular hole in the rock under two corners of every rectangular island.
   const hx = c.h.x, hz = c.h.z, per = 4 * (hx + hz);
-  for (let i = 0; i < n; i++) {
-    let d = (i / n) * per, x: number, z: number, nx: number, nz: number;
-    if (d < 2 * hx) { x = -hx + d; z = -hz; nx = 0; nz = -1; }
-    else if ((d -= 2 * hx) < 2 * hz) { x = hx; z = -hz + d; nx = 1; nz = 0; }
-    else if ((d -= 2 * hz) < 2 * hx) { x = hx - d; z = hz; nx = 0; nz = 1; }
-    else { d -= 2 * hx; x = -hx; z = hz - d; nx = -1; nz = 0; }
-    out.push({ x: c.c.x + x, z: c.c.z + z, nx, nz });
+  const na = Math.max(1, Math.round(n * 2 * hx / per)), nb = Math.max(1, Math.floor((n - 2 * na) / 2)), counts = [na, nb, na, n - 2 * na - nb];
+  if (counts[3] < 1) { counts[3] = 1; counts[0] = Math.max(1, n - nb - na - 1); }
+  const sides: [number, number, number, number, number, number][] = [   // start x, z, direction x, z, normal x, z
+    [-hx, -hz, 1, 0, 0, -1], [hx, -hz, 0, 1, 1, 0], [hx, hz, -1, 0, 0, 1], [-hx, hz, 0, -1, -1, 0]];
+  for (let s = 0; s < 4; s++) {
+    const [sx, sz, dx, dz, nx, nz] = sides[s], len = s % 2 ? 2 * hz : 2 * hx, m = counts[s];
+    for (let i = 0; i < m; i++) { const d = (i / m) * len; out.push({ x: c.c.x + sx + dx * d, z: c.c.z + sz + dz * d, nx: i === 0 ? (nx + sides[(s + 3) % 4][4]) * 0.7071 : nx, nz: i === 0 ? (nz + sides[(s + 3) % 4][5]) * 0.7071 : nz }); }
   }
   return out;
 }
@@ -39,8 +41,8 @@ export function buildSkirts(level: Level, b: Batcher) {
     if (c.skirt <= 0) continue;
     const top = c.c.y + c.h.y, y0 = top - 1.3, depth = c.skirt;
     const per = c.kind === 'cyl' ? 2 * Math.PI * c.h.x : 4 * (c.h.x + c.h.z);
-    const n = Math.min(64, Math.max(18, Math.round(per / 2.4))), K = 7;
-    const base = perimeter(c, n);
+    const n0 = Math.min(64, Math.max(18, Math.round(per / 2.4))), K = 7;
+    const base = perimeter(c, n0); const n = base.length;
     const seed = c.c.x * 0.37 + c.c.z * 0.91;
     const ring: number[][][] = [];
     for (let k = 0; k < K; k++) {

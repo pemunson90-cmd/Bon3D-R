@@ -121,15 +121,15 @@ export function sphereBlocked(cols: Collider[], x: number, y: number, z: number,
  * Height of the highest solid top surface directly under (x, z) that is not above `y` (+ a small tolerance),
  * or null. Analytic per collider, so it is cheap enough to call every frame for blob shadows.
  */
-export function surfaceBelow(cols: Collider[], x: number, y: number, z: number, maxDrop = 40): number | null {
-  let best = -Infinity;
+export function surfaceBelow(cols: Collider[], x: number, y: number, z: number, maxDrop = 40, nOut?: V3): number | null {
+  let best = -Infinity, bnx = 0, bny = 1, bnz = 0;
   const limit = y + 0.25;
   for (let i = 0; i < cols.length; i++) {
     const c = cols[i];
     if (!c.on) continue;
     const dx = x - c.c.x, dz = z - c.c.z;
     if (dx * dx + dz * dz > c.br * c.br) continue;
-    let top: number;
+    let top: number, nx = 0, ny = 1, nz = 0;
     if (c.kind === 'cyl') {
       if (dx * dx + dz * dz > c.h.x * c.h.x) continue;
       top = c.c.y + c.h.y;
@@ -147,9 +147,11 @@ export function surfaceBelow(cols: Collider[], x: number, y: number, z: number, 
       const x1 = wx * c.cy - wz * c.sy, z1 = wx * c.sy + wz * c.cy;
       const lz = -wy * c.sp + z1 * c.cp;
       if (Math.abs(x1) > c.h.x || Math.abs(lz) > c.h.z) continue;
+      nx = ux; ny = uy; nz = uz;
     }
-    if (top <= limit && top > best) best = top;
+    if (top <= limit && top > best) { best = top; bnx = nx; bny = ny; bnz = nz; }
   }
   if (best === -Infinity || best < y - maxDrop) return null;
+  if (nOut) { nOut.x = bnx; nOut.y = bny; nOut.z = bnz; }
   return best;
 }

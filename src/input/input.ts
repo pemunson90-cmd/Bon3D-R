@@ -12,7 +12,8 @@ export const ACTION_NAMES: Record<Action, string> = {
 export type Bindings = Record<Action, string[]>;
 export const DEFAULT_BINDINGS: Bindings = {
   jump: ['Space'], attack: ['KeyF'], charge: ['ShiftLeft', 'ShiftRight'], interact: ['KeyE'], ability: ['KeyQ'],
-  form: ['KeyC', 'ControlLeft'], lock: ['Tab'], recenter: ['KeyV'], pause: ['Escape', 'KeyP'],
+  // (no Ctrl here: with Ctrl held, W / S / D / P become browser shortcuts, and Ctrl+W closes the tab)
+  form: ['KeyC'], lock: ['Tab'], recenter: ['KeyV'], pause: ['Escape', 'KeyP'],
 };
 const PAD: Record<Action, number> = { jump: 0, interact: 1, attack: 2, ability: 3, form: 4, lock: 6, charge: 7, pause: 9, recenter: 11 };
 const PAD_LABEL: Record<Action, string> = { jump: 'A', interact: 'B', attack: 'X', ability: 'Y', form: 'LB', lock: 'LT', charge: 'RT', pause: 'Menu', recenter: 'R3' };
@@ -35,6 +36,10 @@ export class Input {
   rumbleOn = true;
   wantPointerLock = false;
   captureKey: ((code: string) => void) | null = null;
+  /** Called once for every fresh controller button press (used to start sound: some browsers count it as a gesture). */
+  onGesture: (() => void) | null = null;
+  private padHad = false;      // a pad was being read last poll
+  private navHold = false;     // a menu has just opened: ignore a stick that is still held until it is let go
   private pressed = new Set<string>();
   private keys = new Set<string>();
   private mouseDX = 0; private mouseDY = 0;
@@ -55,19 +60,25 @@ export class Input {
     window.addEventListener('blur', () => this.releaseAll());
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.releaseAll(); });
     window.addEventListener('orientationchange', () => this.releaseAll());
-    canvas.addEventListener('mousedown', e => {
+    // Mouse only. A finger tap on bare canvas also produces a synthesised mousedown a moment later; listening
+    // for that used to flip the game to keyboard prompts, hide the touch controls and queue a poke.
+    canvas.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse') return;
       this.setDevice('kbm');
-      if (this.wantPointerLock && document.pointerLockElement !== canvas) { try { (canvas as any).requestPointerLock?.(); } catch { /* ignore */ } }
-      if (e.button === 0) this.press('attack'); else if (e.button === 2) this.held['m_lock'] = true; else if (e.button === 1) this.press('recenter');
+      const canLock = !!(canvas as any).requestPointerLock, locked = document.pointerLockElement === canvas;
+      if (this.wantPointerLock && canLock && !locked) { try { (canvas as any).requestPointerLock(); } catch { /* ignore */ } }
+      // the click that captures the mouse is not also a poke (it used to lunge the hero 2 m, sometimes off a ledge)
+      if (e.button === 0) { if (locked || !this.wantPointerLock || !canLock) this.press('attack'); }
+      else if (e.button === 2) this.held['m_lock'] = true; else if (e.button === 1) this.press('recenter');
       e.preventDefault();
     });
-    window.addEventListener('mouseup', e => { if (e.button === 2) this.held['m_lock'] = false; });
+    window.addEventListener('pointerup', e => { if (e.pointerType === 'mouse' && e.button === 2) this.held['m_lock'] = false; });
     canvas.addEventListener('contextmenu', e => e.preventDefault());
     window.addEventListener('mousemove', e => {
       if (document.pointerLockElement === canvas) { this.mouseDX += e.movementX; this.mouseDY += e.movementY; }
     });
     window.addEventListener('gamepadconnected', e => { this.onPad?.(true, (e as GamepadEvent).gamepad.id); });
-    window.addEventListener('gamepaddisconnected', e => { this.onPad?.(false, (e as GamepadEvent).gamepad.id); this.padIndex = -1; this.padMove.x = this.padMove.y = 0; this.padLook.x = this.padLook.y = 0; this.padPrev = []; });
+    window.addEventListener('gamepaddisconnected', e => { this.onPad?.(false, (e as GamepadEvent).gamepad.id); this.dropPad(); this.padHad = false; });
     this.buildTouch();
   }
 
@@ -90,12 +101,23 @@ export class Input {
   }
   get lock(): boolean { return this.isHeld('lock') || !!this.held['m_lock'] || this.lockToggle; }
 
+  /** Forget everything a controller was holding (it was unplugged, ran flat or dropped off Bluetooth). */
+  private dropPad() {
+    for (const a of ACTIONS) this.held['pad_' + a] = false;
+    this.padMove.x = this.padMove.y = this.padLook.x = this.padLook.y = 0;
+    this.padPrev = []; this.padNav.x = this.padNav.y = 0; this.padIndex = -1;
+  }
+  /** A menu is opening: a stick or D-pad that is still held must not start walking through it. */
+  holdNav() { this.navHold = true; }
+
   releaseAll() {
+    this.navHold = true;
     this.keys.clear(); this.held = {}; this.touchHeld = {};
     this.touchMove.id = -1; this.touchMove.x = this.touchMove.y = 0; this.touchLook.id = -1;
     this.moveX = this.moveY = 0; this.mouseDX = this.mouseDY = 0;
     this.stickBase.style.opacity = '0';
     for (const k in this.btns) this.btns[k].classList.remove('down');
+    if (this.lockToggle) this.btns.lock?.classList.add('down');   // the toggle itself is still on
   }
 
   private onKey(e: KeyboardEvent, down: boolean) {
@@ -126,14 +148,19 @@ export class Input {
     // gamepad
     const pads = navigator.getGamepads ? navigator.getGamepads() : [];
     let gp: Gamepad | null = null;
-    if (this.padIndex >= 0 && pads[this.padIndex]) gp = pads[this.padIndex];
-    else for (let i = 0; i < pads.length; i++) if (pads[i] && pads[i]!.connected) { gp = pads[i]; this.padIndex = i; break; }
+    if (this.padIndex >= 0 && pads[this.padIndex] && pads[this.padIndex]!.connected !== false) gp = pads[this.padIndex];
+    else { this.padIndex = -1; for (let i = 0; i < pads.length; i++) if (pads[i] && pads[i]!.connected) { gp = pads[i]; this.padIndex = i; break; } }
     this.padMove.x = this.padMove.y = this.padLook.x = this.padLook.y = 0;
+    // a pad that has gone, with or without a disconnect event, must not leave its buttons held
+    if (!gp && this.padHad) this.dropPad();
+    this.padHad = !!gp;
     if (gp) {
       const dz = (x: number, y: number): [number, number] => { const m = Math.hypot(x, y); if (m < 0.2) return [0, 0]; const k = Math.min(1, (m - 0.2) / 0.75) / m; return [x * k, y * k]; };
       const [mx, my] = dz(gp.axes[0] ?? 0, gp.axes[1] ?? 0), [lx, ly] = dz(gp.axes[2] ?? 0, gp.axes[3] ?? 0);
       const b = (i: number) => !!gp!.buttons[i] && (gp!.buttons[i].pressed || gp!.buttons[i].value > 0.4);
       let active = Math.abs(mx) + Math.abs(my) + Math.abs(lx) + Math.abs(ly) > 0.05;
+      let fresh = false;
+      for (let i = 0; i < gp.buttons.length; i++) if (b(i) && !this.padPrev[i]) fresh = true;
       const dU = b(12), dD = b(13), dL = b(14), dR = b(15);
       this.padMove.x = mx + (dR ? 1 : 0) - (dL ? 1 : 0); this.padMove.y = -my + (dU ? 1 : 0) - (dD ? 1 : 0);
       this.padLook.x = lx; this.padLook.y = ly;
@@ -144,9 +171,11 @@ export class Input {
       }
       // menu navigation with repeat
       const nx = Math.abs(this.padMove.x) > 0.55 ? Math.sign(this.padMove.x) : 0, ny = Math.abs(this.padMove.y) > 0.55 ? Math.sign(this.padMove.y) : 0;
-      if (nx !== this.padNav.x || ny !== this.padNav.y) { this.padNav.x = nx; this.padNav.y = ny; this.padNav.t = 0.36; this.navPulse(nx, ny); }
+      if (this.navHold) { if (!nx && !ny) this.navHold = false; this.padNav.x = nx; this.padNav.y = ny; this.padNav.t = 0.36; }
+      else if (nx !== this.padNav.x || ny !== this.padNav.y) { this.padNav.x = nx; this.padNav.y = ny; this.padNav.t = 0.36; this.navPulse(nx, ny); }
       else if (nx || ny) { this.padNav.t -= dt; if (this.padNav.t <= 0) { this.padNav.t = 0.12; this.navPulse(nx, ny); } }
       for (let i = 0; i < gp.buttons.length; i++) this.padPrev[i] = b(i);
+      if (fresh) { active = true; this.onGesture?.(); }
       if (active) this.setDevice('pad');
     }
     // keyboard move
@@ -176,7 +205,7 @@ export class Input {
     s.attack = this.take('attack'); s.charge = this.isHeld('charge'); this.take('charge');
     s.interact = this.take('interact'); s.ability = this.take('ability'); s.form = this.take('form');
     s.railX = this.moveX; s.menuY = this.moveY;
-    this.take('lock'); this.take('recenter');
+    this.take('lock');   // lock is read as a hold. Re-centre is NOT taken here: the camera takes it after the step.
     return s;
   }
 
@@ -264,8 +293,9 @@ export class Input {
   }
 
   /** Show only the touch buttons that currently do something. */
-  setTouchVisible(v: Partial<Record<string, boolean>>, interactLabel?: string) {
+  setTouchVisible(v: Partial<Record<string, boolean>>, labels: Partial<Record<string, string>> = {}) {
     for (const k in v) { const b = this.btns[k]; if (b) b.style.display = v[k] ? '' : 'none'; }
-    if (interactLabel && this.btns.interact) this.btns.interact.firstElementChild!.textContent = interactLabel;
+    for (const k in labels) { const el = this.btns[k]?.firstElementChild; if (el && el.textContent !== labels[k]) el.textContent = labels[k]!; }
+    this.btns.lock?.classList.toggle('down', this.lockToggle);
   }
 }

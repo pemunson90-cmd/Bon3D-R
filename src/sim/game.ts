@@ -1,6 +1,6 @@
 // Game simulation: progression, interactables, encounters, rail, dialogue and saving.
 // No rendering or browser APIs in here, so the whole thing can be stepped headless in tests.
-import { Collider, Contact, sphereVs } from './colliders';
+import { Collider, Contact, sphereVs, sphereBlocked, surfaceBelow } from './colliders';
 import { V3, v3, hyp, dist3, clamp, approach, rng, yawOf, angleApproach } from './math';
 import { Player, SimInput, emptyInput, Form } from './player';
 import {
@@ -18,12 +18,13 @@ export interface CardState { title: string; boneName: string; skills: SkillDef[]
 export interface ChoiceState { title: string; options: string[]; i: number; onPick: (i: number) => void; cool: number }
 export interface Pickup { def: CollectibleDef; pos: V3; visible: boolean; pull: boolean; bob: number }
 export interface Drop { pos: V3; life: number; pull: boolean }
-export interface EnemyState { def: EnemyDef; pos: V3; yaw: number; state: string; t: number; alive: boolean; vx: number; vz: number; hop: number }
+export interface EnemyState { def: EnemyDef; pos: V3; prev: V3; yaw: number; state: string; t: number; alive: boolean; vx: number; vz: number; hop: number }
 export interface BlockState { def: BlockDef; col: Collider; pullT: number }
 export interface Fork { left: string; right: string; leftLabel: string; rightLabel: string; choice: 'left' | 'right' | null; dist: number }
 export interface Cart {
   riding: boolean; at: string; seg: string; dir: number; s: number; speed: number;
   hopY: number; hopV: number; pos: V3; tan: V3; yaw: number; fork: Fork | null; from: string; hopHit: Set<string>;
+  prev: V3; prevHop: number;   // one step ago, for the renderer
 }
 
 const _c: Contact = { nx: 0, ny: 0, nz: 0, depth: 0 };
@@ -78,7 +79,7 @@ export class Game implements BossHost {
     this.bossList = [this.bosses.francis, this.bosses.bat, this.bosses.lilith];
     this.cart = {
       riding: false, at: 'stationA', seg: 'seg_a', dir: 1, s: 0, speed: 0, hopY: 0, hopV: 0,
-      pos: v3(), tan: v3(0, 0, 1), yaw: 0, fork: null, from: 'stationA', hopHit: new Set(),
+      pos: v3(), tan: v3(0, 0, 1), yaw: 0, fork: null, from: 'stationA', hopHit: new Set(), prev: v3(), prevHop: 0,
     };
     this.resetRuntime();
   }
@@ -86,8 +87,13 @@ export class Game implements BossHost {
   // ───────────────────────── setup / persistence ─────────────────────────
   private resetRuntime() {
     const L = this.level;
+    // every session starts from the same random sequence, so a second New Game or Continue on the same page
+    // plays out exactly like a first one (found when an in-app replay on a used page drifted from its tape)
+    this.rand = rng(20261130);
+    this.time = 0; this.hintCool = 0; this.talkFlip = 0; this.prompt = null;   // crushers and steam run off this clock
+    this.hazardHot = {}; this.crusherOff = {}; this.cart.hopHit.clear();
     this.pickups = L.collectibles.map(def => ({ def, pos: { ...def.pos }, visible: false, pull: false, bob: this.rand() * 6 }));
-    this.enemies = L.enemies.map(def => ({ def, pos: { ...def.home }, yaw: 0, state: 'idle', t: 1 + this.rand(), alive: true, vx: 0, vz: 0, hop: 0 }));
+    this.enemies = L.enemies.map(def => ({ def, pos: { ...def.home }, prev: { ...def.home }, yaw: 0, state: 'idle', t: 1 + this.rand(), alive: true, vx: 0, vz: 0, hop: 0 }));
     this.blocks = L.blocks.map(def => { def.col.c.x = def.home.x; def.col.c.y = def.home.y; def.col.c.z = def.home.z; return { def, col: def.col, pullT: 0 }; });
     this.broken.clear();
     for (const c of L.crates) c.col.on = true;
@@ -97,6 +103,7 @@ export class Game implements BossHost {
     this.drops.length = 0;
     this.dialogue = null; this.card = null; this.choice = null; this.cutscene = null;
     this.deadT = 0; this.cart.riding = false; this.cart.at = 'stationA'; this.parkCart();
+    this.player.resetTransient(); this.fleeT = 0;
     this.events.length = 0;
   }
 
@@ -139,6 +146,7 @@ export class Game implements BossHost {
     p.form = 'torso'; p.r = 0.5;
     this.placeAtCheckpoint();
     if (d.form === 'upright' && this.bones.has('legs')) p.setForm('upright', this.cols);
+    p.invuln = 1.5;   // the same grace a respawn gives
     this.mode = 'play';
     this.zone = zoneAt(p.pos, 'arena'); this.bannerZone = '';
     return true;
@@ -301,6 +309,8 @@ export class Game implements BossHost {
   }
 
   bossDefeated(id: string) {
+    // a hit taken on the very step the winning blow resolves must not respawn the hero after the victory scene
+    this.deadT = 0; this.player.frozen = false;
     this.defeated.add(id);
     if (id === 'francis') { this.flags.add('rail_unlocked'); this.stations.add('stationA'); }
     this.save();
@@ -321,6 +331,11 @@ export class Game implements BossHost {
   // ───────────────────────── main step ─────────────────────────
   step(dt: number, inp: SimInput) {
     this.time += dt;
+    // where moving things were before this step, so the renderer can draw between two steps (nothing reads these here)
+    for (const b of this.bossList) { b.prev.x = b.pos.x; b.prev.y = b.pos.y; b.prev.z = b.pos.z; }
+    for (const e of this.enemies) { e.prev.x = e.pos.x; e.prev.y = e.pos.y; e.prev.z = e.pos.z; }
+    { const c = this.cart; c.prev.x = c.pos.x; c.prev.y = c.pos.y; c.prev.z = c.pos.z; c.prevHop = c.hopY; }
+    if (this.mode === 'rail') { const p = this.player; p.prev.x = p.pos.x; p.prev.y = p.pos.y; p.prev.z = p.pos.z; }
     if (this.hintCool > 0) this.hintCool -= dt;
     this.updateGates(dt);
     this.updateHazardPhases();
@@ -391,7 +406,8 @@ export class Game implements BossHost {
   }
 
   showComplete() { this.mode = 'complete'; this.emit({ t: 'complete' }); }
-  continueExploring() { if (this.mode === 'complete') this.mode = 'play'; }
+  // (back to the ride if the results were opened from the pause menu while on the cart)
+  continueExploring() { if (this.mode === 'complete') this.mode = this.cart.riding ? 'rail' : 'play'; }
 
   // ───────────────────────── play ─────────────────────────
   private stepPlay(dt: number, inp: SimInput) {
@@ -427,6 +443,7 @@ export class Game implements BossHost {
     this.updateHazards();
     this.updateEnemies(dt);
     for (const b of this.bossList) { b.update(dt, this); this.bossBody(b); }
+    this.checkFled(dt);
     this.updatePickups(dt);
     this.updateCheckpoints();
     this.updateTriggers();
@@ -610,7 +627,45 @@ export class Game implements BossHost {
     if (dy < -1.2 || dy > 2.6) return;
     const dx = p.pos.x - b.pos.x, dz = p.pos.z - b.pos.z;
     const d = hyp(dx, dz), min = b.bodyR + p.r;
-    if (d < min && d > 1e-4) { p.pos.x += dx / d * (min - d); p.pos.z += dz / d * (min - d); }
+    if (d < min && d > 1e-4) this.shove(dx / d, dz / d, min - d);
+  }
+
+  /**
+   * Push the player along (ux, uz) by up to `dist`, in small steps, stopping at anything solid. A boss body used to
+   * move the player with no collision test at all: Lilith's dash could carry them through the balustrade or a shut
+   * gate, out of the fight and onto World's Edge.
+   */
+  private shove(ux: number, uz: number, dist: number) {
+    const p = this.player, n = Math.max(1, Math.ceil(dist / 0.12)), step = dist / n, r = p.r * 0.9;
+    for (let i = 0; i < n; i++) {
+      const nx = p.pos.x + ux * step, nz = p.pos.z + uz * step;
+      if (sphereBlocked(this.cols, nx, p.pos.y + 0.06, nz, r)) return;
+      if (p.form === 'upright' && sphereBlocked(this.cols, nx, p.pos.y + 1.0, nz, r)) return;
+      p.pos.x = nx; p.pos.z = nz;
+    }
+  }
+
+  /** Nothing solid on the straight line between two points. */
+  private clearLine(a: V3, b: V3, r = 0.08): boolean {
+    const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z, n = Math.max(1, Math.ceil(Math.hypot(dx, dy, dz) / 0.25));
+    for (let i = 1; i < n; i++) { const t = i / n; if (sphereBlocked(this.cols, a.x + dx * t, a.y + dy * t, a.z + dz * t, r)) return false; }
+    return true;
+  }
+
+  /**
+   * Leaving a boss's arena in the middle of the fight (over a low wall, or off the edge) ends the fight: the boss
+   * goes back to where they wait and the gates open. It used to stay "on" for good, which switched off every
+   * checkpoint, lever, sign and station in the world while sparks and kisses followed the player around.
+   */
+  private fleeT = 0;
+  private checkFled(dt: number) {
+    const b = this.activeBoss();
+    if (!b || this.deadT > 0) { this.fleeT = 0; return; }
+    const p = this.player;
+    const out = hyp(p.pos.x - b.center.x, p.pos.z - b.center.z) > b.arenaR + 2.4 || p.pos.y < b.floorY - 3;
+    if (!out) { this.fleeT = 0; return; }
+    this.fleeT += dt;
+    if (this.fleeT > 0.5) { this.fleeT = 0; b.reset(); this.toast(`${b.name} waits. Come back when you are ready.`); }
   }
 
   private updatePads() {
@@ -658,12 +713,21 @@ export class Game implements BossHost {
 
   // ───────────────────────── enemies ─────────────────────────
   enemyActive(e: EnemyState): boolean { return !e.def.needFlag || this.flags.has(e.def.needFlag); }
+  /** A pest may stand here: nothing solid in the way and floor underfoot (they used to walk and lunge through walls, and off edges). */
+  private pestCanBe(e: EnemyState, x: number, z: number): boolean {
+    if (sphereBlocked(this.cols, x, e.pos.y + 0.5, z, 0.32)) return false;
+    const gy = surfaceBelow(this.cols, x, e.pos.y + 0.4, z, 1.2);
+    return gy !== null && Math.abs(gy - e.pos.y) < 0.35;
+  }
   private updateEnemies(dt: number) {
     const p = this.player;
+    // the active checkpoint is a safe spot: pests do not start on someone standing at it (a loaded game or a retry begins there)
+    const cp = this.level.checkpoints.find(c => c.id === this.checkpointId);
+    const safe = !!cp && hyp(p.pos.x - cp.pos.x, p.pos.z - cp.pos.z) < 2.6 && Math.abs(p.pos.y - cp.pos.y) < 2.5;
     for (const e of this.enemies) {
       if (!e.alive || !this.enemyActive(e)) continue;
       const dx = p.pos.x - e.pos.x, dz = p.pos.z - e.pos.z, d = hyp(dx, dz);
-      const near = d < 5.5 && Math.abs(p.pos.y - e.pos.y) < 2.2;
+      const near = d < 5.5 && Math.abs(p.pos.y - e.pos.y) < 2.2 && !safe;
       e.hop += dt * (e.state === 'idle' ? 6 : 12);
       switch (e.state) {
         case 'idle': {
@@ -673,7 +737,8 @@ export class Game implements BossHost {
             const a = this.rand() * Math.PI * 2;
             e.vx = Math.sin(a) * 1.2; e.vz = Math.cos(a) * 1.2; e.t = 1 + this.rand() * 1.5;
           }
-          e.pos.x += e.vx * dt; e.pos.z += e.vz * dt;
+          if (this.pestCanBe(e, e.pos.x + e.vx * dt, e.pos.z + e.vz * dt)) { e.pos.x += e.vx * dt; e.pos.z += e.vz * dt; }
+          else { e.vx = -e.vx; e.vz = -e.vz; }
           if (hyp(e.vx, e.vz) > 0.1) e.yaw = angleApproach(e.yaw, yawOf(e.vx, e.vz), 5 * dt);
           break;
         }
@@ -683,8 +748,10 @@ export class Game implements BossHost {
           break;
         }
         case 'lunge': {
-          e.t -= dt; e.pos.x += e.vx * dt; e.pos.z += e.vz * dt;
-          if (d < 0.95 && Math.abs(p.pos.y - e.pos.y - 0.4) < 1.2) this.hurtPlayer(e.pos.x, e.pos.z, 5);
+          e.t -= dt;
+          if (this.pestCanBe(e, e.pos.x + e.vx * dt, e.pos.z + e.vz * dt)) { e.pos.x += e.vx * dt; e.pos.z += e.vz * dt; }
+          else { e.t = 0; }   // ran into something: the lunge is over
+          if (d < 0.95 && Math.abs(p.pos.y - e.pos.y - 0.4) < 1.2 && this.clearLine({ x: e.pos.x, y: e.pos.y + 0.5, z: e.pos.z }, p.pos)) this.hurtPlayer(e.pos.x, e.pos.z, 5);
           if (e.t <= 0) { e.state = 'recover'; e.t = 1.1; e.vx = e.vz = 0; }
           break;
         }
@@ -694,7 +761,11 @@ export class Game implements BossHost {
       // leash
       const hx = e.pos.x - e.def.home.x, hz = e.pos.z - e.def.home.z, hd = hyp(hx, hz);
       const leash = e.def.roam + (e.state === 'idle' ? 0 : 2.5);
-      if (hd > leash) { e.pos.x = e.def.home.x + hx / hd * leash; e.pos.z = e.def.home.z + hz / hd * leash; e.vx = -e.vx; e.vz = -e.vz; }
+      if (hd > leash) {
+        const lx = e.def.home.x + hx / hd * leash, lz = e.def.home.z + hz / hd * leash;
+        if (this.pestCanBe(e, lx, lz)) { e.pos.x = lx; e.pos.z = lz; }
+        e.vx = -e.vx; e.vz = -e.vz;
+      }
     }
     for (let i = this.drops.length - 1; i >= 0; i--) {
       const dr = this.drops[i];
@@ -812,8 +883,12 @@ export class Game implements BossHost {
     // slice completion: stand at the world marker beyond the gate
     if (!this.sliceComplete && this.defeated.has('lilith') && !this.activeBoss()
       && hyp(p.pos.x - (OVERLOOK.x - 1), p.pos.z - OVERLOOK.z) < 3.4 && Math.abs(p.pos.y - 8.5) < 2 && p.grounded) {
-      this.sliceComplete = true; this.save();
-      this.say('ending', () => { this.sfx('complete'); this.showComplete(); });
+      // the marker wakes only once both gates on the way have been opened with Heart On (decision X12). With the wing
+      // it is possible to get here round the outside; that is allowed, but it is not the ending.
+      if (this.flags.has('latch_gate') && this.flags.has('latch:plate_world')) {
+        this.sliceComplete = true; this.save();
+        this.say('ending', () => { this.sfx('complete'); this.showComplete(); });
+      } else this.hint('The marker stays dark. It wakes once the heart lock and the World Gate behind you are open.');
     }
     void YARD; void BELFRY; void HOLLOW;
   }
@@ -916,14 +991,15 @@ export class Game implements BossHost {
     for (const b of this.blocks) {
       if (hyp(b.col.c.x - p.pos.x, b.col.c.z - p.pos.z) < 10 && Math.abs(b.col.c.y - p.pos.y) < 3) b.pullT = 1.7;
     }
-    for (const pk of this.pickups) if (pk.visible && !pk.def.rail && dist3(pk.pos, p.pos) < 8.5) pk.pull = true;
+    // only what Heart On can see: a pickup behind a wall or a shut gate stays put (it used to fly out of the cellar)
+    for (const pk of this.pickups) if (pk.visible && !pk.def.rail && dist3(pk.pos, p.pos) < 8.5 && this.clearLine(p.pos, pk.pos)) pk.pull = true;
     for (const d of this.drops) if (dist3(d.pos, p.pos) < 8.5) d.pull = true;
     for (const e of this.enemies) {
       if (!e.alive || !this.enemyActive(e)) continue;
       const dx = p.pos.x - e.pos.x, dz = p.pos.z - e.pos.z, d = hyp(dx, dz);
       if (d < 7.5 && d > 0.1) {
         const pull = Math.min(2.6, Math.max(0, d - 1.6));
-        e.pos.x += dx / d * pull; e.pos.z += dz / d * pull;
+        for (let k = 0, st = pull / 8; k < 8; k++) { const nx = e.pos.x + dx / d * st, nz = e.pos.z + dz / d * st; if (!this.pestCanBe(e, nx, nz)) break; e.pos.x = nx; e.pos.z = nz; }
         e.state = 'stun'; e.t = 2.4; e.vx = e.vz = 0;
         this.fx('heartpop', e.pos.x, e.pos.y + 0.8, e.pos.z);
       }
@@ -1018,7 +1094,6 @@ export class Game implements BossHost {
     railPos(seg, c.s, c.pos, c.tan);
     c.yaw = angleApproach(c.yaw, Math.atan2(c.tan.x * c.dir, c.tan.z * c.dir), 6 * dt);
     p.pos.x = c.pos.x; p.pos.y = c.pos.y + 1.0 + c.hopY; p.pos.z = c.pos.z; p.yaw = c.yaw;
-    p.prev.x = p.pos.x; p.prev.y = p.pos.y; p.prev.z = p.pos.z;
     if (p.invuln > 0) p.invuln -= dt;
     if (p.hurtFlash > 0) p.hurtFlash -= dt;
     // pickups on the line

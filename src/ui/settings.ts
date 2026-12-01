@@ -28,6 +28,8 @@ export function loadSettings(kv: KV): Settings {
       if (d.bindings && typeof d.bindings === 'object') {
         for (const a of ACTIONS) if (Array.isArray(d.bindings[a]) && d.bindings[a].every((x: unknown) => typeof x === 'string') && d.bindings[a].length) s.bindings[a] = d.bindings[a];
       }
+      // saved defaults from before Ctrl was dropped as a second shape key (Ctrl + W closes the tab)
+      if (s.bindings.form.length === 2 && s.bindings.form[0] === 'KeyC' && s.bindings.form[1] === 'ControlLeft') s.bindings.form = ['KeyC'];
     }
   } catch { /* corrupt settings fall back to defaults */ }
   const cl = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));

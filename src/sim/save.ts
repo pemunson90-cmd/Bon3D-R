@@ -28,7 +28,8 @@ export function validate(d: any): d is SaveData {
     && strArr(d.boneIds) && strArr(d.skillIds) && strArr(d.defeatedBossIds) && strArr(d.unlockedStationIds)
     && strArr(d.collectedIds) && strArr(d.loreIds) && strArr(d.tutorialIds) && strArr(d.flags)
     && typeof d.sliceComplete === 'boolean' && (d.form === 'torso' || d.form === 'upright')
-    && typeof d.maxHealth === 'number' && d.maxHealth >= 1 && d.maxHealth <= 9;
+    && typeof d.maxHealth === 'number' && d.maxHealth >= 1 && d.maxHealth <= 9
+    && (d.playTime === undefined || (typeof d.playTime === 'number' && isFinite(d.playTime) && d.playTime >= 0));
 }
 
 export type LoadStatus = 'none' | 'ok' | 'recovered' | 'corrupt';

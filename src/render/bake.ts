@@ -103,6 +103,8 @@ export class Baker {
   private lcells = new Map<number, BakeLight[]>();
   private lcs = 12;
   private cache = new Map<string, number[]>();
+  /** Drop the per-vertex cache once the static world has been built (it was several MB kept for nothing). */
+  releaseCache() { this.cache.clear(); }
   private amb = { sky: [0, 0, 0], ground: [0, 0, 0], moon: 0 };
   private tint = [1, 1, 1];
   bakes = 0;

@@ -377,11 +377,13 @@ describe('world rules', () => {
     expect(bot.tryGo(20.7, -43.4, { tol: 0.6, timeout: 4, jumpIf: b => b.p.grounded && b.p.pos.y < 18 })).toBe(false);
     expect(g.player.pos.y).toBeLessThan(17);
   });
-  it('the slice only completes at the world marker after Lilith (state set directly)', () => {
+  it('the slice only completes at the world marker after Lilith and with both gates opened (state set directly)', () => {
     const g = fresh();
     g.player.teleport(-87, 8.7, 0); run(g, 1);
     expect(g.sliceComplete).toBe(false);
     g.defeated.add('lilith'); g.repairDerived(); run(g, 0.5);
+    expect(g.sliceComplete).toBe(false);                                   // reaching the marker round the outside is not the ending
+    g.flags.add('latch_gate'); g.flags.add('latch:plate_world'); run(g, 0.5);
     const bot = new Bot(g); bot.settle();
     expect(g.sliceComplete).toBe(true); expect(g.mode).toBe('complete');
     g.continueExploring(); run(g, 1); expect(g.mode).toBe('play');       // fires once
