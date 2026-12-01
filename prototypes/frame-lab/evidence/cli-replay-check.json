@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "evidence": "Node only: stored trace CLI replay exactly matches prior full report; expanded CSV has four policy rows and explicit scheduledHz/workProxyMs fields.",
+  "trace": "60e73290",
+  "sourceSHA256": {
+    "replay/run.mjs": "40d285d0b7da0026ce0693ba08b582916931cf4bc0be546615b157ca97a7643f",
+    "replay/replay.mjs": "fee733effdaa2564f54777ed7272492154b68345d75fb2dc30094cedc315e69f"
+  }
+}

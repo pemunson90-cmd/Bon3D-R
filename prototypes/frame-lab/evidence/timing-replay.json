@@ -1,0 +1,68 @@
+{
+  "evidence": "Synthetic Node clock/model checks; no browser, GPU or device",
+  "checks": [
+    {
+      "question": "Does a 90 Hz panel expose 60 Hz alternation while adaptive holds 45 Hz, with equal fixed ticks?",
+      "passed": true,
+      "fixed60": {
+        "2 refreshes": 180,
+        "1 refreshes": 180
+      },
+      "adaptive45": {
+        "2 refreshes": 270
+      },
+      "ticks": 360
+    },
+    {
+      "question": "Can the exported trace repeat exactly with bounded stall debt, complete active-time accounting and no hidden catchup?",
+      "passed": true,
+      "trace": "60e73290",
+      "ticks": 1597,
+      "checksum": "0f40753e",
+      "droppedMs": 353.333,
+      "hiddenMs": 3000,
+      "boundaryDiscardMs": 16.667
+    },
+    {
+      "question": "Does sustained pressure lower detail with dwell, pause avoid instant recovery and backing pixels obey the handheld cap?",
+      "passed": true,
+      "transitions": [
+        {
+          "at": 766.6666666666663,
+          "level": 2
+        },
+        {
+          "at": 2783.3333333333303,
+          "level": 3
+        }
+      ],
+      "afterRecovery": "Lean",
+      "backingSize": {
+        "width": 1469,
+        "height": 1224,
+        "pixelRatio": 0.6656222127128201
+      },
+      "pixelCap": 1800000
+    }
+  ],
+  "sources": [
+    {
+      "path": "core/scheduler.mjs",
+      "sha256": "2327975018276d5d09eb45d9b5776a963b67b09761c8cd96ecadda871a7004a0"
+    },
+    {
+      "path": "core/quality.mjs",
+      "sha256": "51081365cd70c1ee9dddc7330306d6c4fb3bb6373cf85103fd4cf67f2c43a262"
+    },
+    {
+      "path": "replay/replay.mjs",
+      "sha256": "a5fb91f703bb1c33e97d02ab99bb452e6a25229d54bfeb729c004a3274247483"
+    },
+    {
+      "path": "verification/timing-replay.mjs",
+      "sha256": "fad61b126a6d0a8875ad15048e4729e967f65ef3884fd4b7b97e54577c80e0fa"
+    }
+  ],
+  "node": "v24.14.1",
+  "createdAt": "2026-12-01T22:12:14.647Z"
+}

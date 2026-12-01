@@ -1,0 +1,28 @@
+{
+  "command": "node prototypes/frame-lab/verification/live-input.mjs",
+  "node": "v24.14.1",
+  "evidence": "Pure Node state and latch checks. No DOM, browser, GPU or physical input observation.",
+  "checks": [
+    {
+      "question": "Do rapid latest-value inputs coalesce honestly at tick and render boundaries?",
+      "passed": true,
+      "statuses": [
+        "coalesced-before-tick",
+        "coalesced-before-submit",
+        "submitted"
+      ],
+      "submittedSequence": 3
+    },
+    {
+      "question": "Do pause/hide discard pending markers without stale response or catchup, and can the scene latch reset?",
+      "passed": true,
+      "pendingStatus": "suspended",
+      "resumeSequence": 3
+    }
+  ],
+  "sources": {
+    "ui/session.mjs": "6f14404273e419998716d50106a9077d25596a3116cd4955a64968c59d093094",
+    "scene/visual-profile.mjs": "f53f2fe146ad5492050d37d21174a943f5ba651886ba5b58496cca9d64970ee8",
+    "verification/live-input.mjs": "938610b658ba09a46959fd3d9483f3ed59b40415fa06c188682416a5fa5635ca"
+  }
+}

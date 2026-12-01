@@ -1,0 +1,957 @@
+{
+  "format": "bon3dr-frame-lab-expansion-verification-v1",
+  "createdAt": "2026-12-01T22:22:54.337Z",
+  "command": "node prototypes/frame-lab/replay/verify-expansion.mjs",
+  "node": "v24.14.1",
+  "evidence": "Local Node synthetic checks only. No browser, measured latency, GPU, handheld or game acceptance.",
+  "checks": [
+    {
+      "name": "Original seeded trace compatibility",
+      "passed": true,
+      "detail": "Default mixed, steady and background trace hashes match the pre-expansion captures."
+    },
+    {
+      "name": "Four worst-case trace integrity and bounded scheduling",
+      "passed": true,
+      "detail": [
+        {
+          "scenario": "bursty",
+          "traceHash": "c33e2ac7",
+          "simTicks": 681,
+          "droppedMs": 636.667
+        },
+        {
+          "scenario": "oscillation",
+          "traceHash": "8f6b5f2c",
+          "simTicks": 720,
+          "droppedMs": 0
+        },
+        {
+          "scenario": "overload",
+          "traceHash": "d2c70c34",
+          "simTicks": 720,
+          "droppedMs": 0
+        },
+        {
+          "scenario": "jitter",
+          "traceHash": "9ea5dd65",
+          "simTicks": 720,
+          "droppedMs": 0
+        }
+      ]
+    },
+    {
+      "name": "Same timestamped input, queue bounds, stage ordering and visibility accounting",
+      "passed": true,
+      "detail": "Same inputs across four presets; hidden samples have no simulated/submitted/visible timestamps; all finite stage times are ordered; GPU queue never exceeds two."
+    },
+    {
+      "name": "Responsiveness repeatability and independent timestamp schedule",
+      "passed": true,
+      "detail": "Repeated whole report is byte-identical; input schedule depends on seed/time, not policy phases."
+    },
+    {
+      "name": "Model boundary rejection and receipt reconstruction",
+      "passed": true,
+      "detail": "Invalid queue depth, oversized input array, nonfinite cost and unknown envelope rejected; serialized receipt includes the full trace and reproduces all results."
+    }
+  ],
+  "responsivenessSummaries": [
+    {
+      "scenario": "steady",
+      "inputHash": "aba0f10f",
+      "integrity": {
+        "sameInputHash": true,
+        "sameTraceHash": true,
+        "canonicalPerRun": true,
+        "equalTickCounts": true
+      },
+      "results": [
+        {
+          "id": "responsive",
+          "mode": "uncapped",
+          "profile": "budget",
+          "summary": {
+            "inputCount": 113,
+            "hiddenInputs": 0,
+            "estimatedVisibleInputs": 102,
+            "notVisibleInputs": 11,
+            "coalescedInputs": 11,
+            "submittedNotVisibleInputs": 0,
+            "suspendedInputs": 0,
+            "unprocessedInputs": 0,
+            "inputToSimulationMs": {
+              "count": 113,
+              "p50": 8.417,
+              "p95": 16.106,
+              "max": 17.075,
+              "mean": 8.447
+            },
+            "inputToSubmitMs": {
+              "count": 102,
+              "p50": 10.946,
+              "p95": 19.406,
+              "max": 20.519,
+              "mean": 11.344
+            },
+            "estimatedVisibleMs": {
+              "count": 102,
+              "p50": 23.73,
+              "p95": 32.195,
+              "max": 33.292,
+              "mean": 24.102
+            },
+            "estimatedVisiblePercent": 90.265,
+            "callbacks": 1441,
+            "missedCallbacks": 0,
+            "submissions": 1441,
+            "estimatedDisplayedFrames": 1441,
+            "maxQueueDepth": 1,
+            "queueWaitMs": 0,
+            "cpuBusyMs": 5417.388,
+            "simTicks": 720,
+            "checksum": "105243fc",
+            "canonicalChecksum": "105243fc",
+            "canonicalMatch": true,
+            "droppedMs": 0,
+            "boundaryDiscardMs": 0,
+            "qualityChanges": 0,
+            "finalLevel": 2,
+            "displayObservationEndMs": 12017.219
+          }
+        },
+        {
+          "id": "balanced",
+          "mode": "adaptive",
+          "profile": "balanced",
+          "summary": {
+            "inputCount": 113,
+            "hiddenInputs": 0,
+            "estimatedVisibleInputs": 102,
+            "notVisibleInputs": 11,
+            "coalescedInputs": 11,
+            "submittedNotVisibleInputs": 0,
+            "suspendedInputs": 0,
+            "unprocessedInputs": 0,
+            "inputToSimulationMs": {
+              "count": 113,
+              "p50": 8.417,
+              "p95": 16.106,
+              "max": 17.075,
+              "mean": 8.447
+            },
+            "inputToSubmitMs": {
+              "count": 102,
+              "p50": 11.937,
+              "p95": 20.134,
+              "max": 21.389,
+              "mean": 12.116
+            },
+            "estimatedVisibleMs": {
+              "count": 102,
+              "p50": 23.73,
+              "p95": 32.195,
+              "max": 33.292,
+              "mean": 24.102
+            },
+            "estimatedVisiblePercent": 90.265,
+            "callbacks": 1441,
+            "missedCallbacks": 0,
+            "submissions": 721,
+            "estimatedDisplayedFrames": 721,
+            "maxQueueDepth": 1,
+            "queueWaitMs": 0,
+            "cpuBusyMs": 3472.764,
+            "simTicks": 720,
+            "checksum": "105243fc",
+            "canonicalChecksum": "105243fc",
+            "canonicalMatch": true,
+            "droppedMs": 0,
+            "boundaryDiscardMs": 0,
+            "qualityChanges": 1,
+            "finalLevel": 0,
+            "displayObservationEndMs": 12020.964
+          }
+        },
+        {
+          "id": "steady30",
+          "mode": "fixed30",
+          "profile": "balanced",
+          "summary": {
+            "inputCount": 113,
+            "hiddenInputs": 0,
+            "estimatedVisibleInputs": 94,
+            "notVisibleInputs": 19,
+            "coalescedInputs": 19,
+            "submittedNotVisibleInputs": 0,
+            "suspendedInputs": 0,
+            "unprocessedInputs": 0,
+            "inputToSimulationMs": {
+              "count": 113,
+              "p50": 8.417,
+              "p95": 16.106,
+              "max": 17.075,
+              "mean": 8.447
+            },
+            "inputToSubmitMs": {
+              "count": 94,
+              "p50": 17.541,
+              "p95": 36.393,
+              "max": 37.843,
+              "mean": 18.892
+            },
+            "estimatedVisibleMs": {
+              "count": 94,
+              "p50": 29.81,
+              "p95": 48.484,
+              "max": 49.934,
+              "mean": 31.093
+            },
+            "estimatedVisiblePercent": 83.186,
+            "callbacks": 1441,
+            "missedCallbacks": 0,
+            "submissions": 361,
+            "estimatedDisplayedFrames": 361,
+            "maxQueueDepth": 1,
+            "queueWaitMs": 0,
+            "cpuBusyMs": 1886.479,
+            "simTicks": 720,
+            "checksum": "105243fc",
+            "canonicalChecksum": "105243fc",
+            "canonicalMatch": true,
+            "droppedMs": 0,
+            "boundaryDiscardMs": 0,
+            "qualityChanges": 0,
+            "finalLevel": 1,
+            "displayObservationEndMs": 12018.976
+          }
+        },
+        {
+          "id": "crisp",
+          "mode": "fixed60",
+          "profile": "desktop",
+          "summary": {
+            "inputCount": 113,
+            "hiddenInputs": 0,
+            "estimatedVisibleInputs": 102,
+            "notVisibleInputs": 11,
+            "coalescedInputs": 11,
+            "submittedNotVisibleInputs": 0,
+            "suspendedInputs": 0,
+            "unprocessedInputs": 0,
+            "inputToSimulationMs": {
+              "count": 113,
+              "p50": 8.417,
+              "p95": 16.106,
+              "max": 17.075,
+              "mean": 8.447
+            },
+            "inputToSubmitMs": {
+              "count": 102,
+              "p50": 12.069,
+              "p95": 20.528,
+              "max": 21.659,
+              "mean": 12.479
+            },
+            "estimatedVisibleMs": {
+              "count": 102,
+              "p50": 23.73,
+              "p95": 32.195,
+              "max": 33.292,
+              "mean": 24.102
+            },
+            "estimatedVisiblePercent": 90.265,
+            "callbacks": 1441,
+            "missedCallbacks": 0,
+            "submissions": 721,
+            "estimatedDisplayedFrames": 721,
+            "maxQueueDepth": 1,
+            "queueWaitMs": 0,
+            "cpuBusyMs": 3747.089,
+            "simTicks": 720,
+            "checksum": "105243fc",
+            "canonicalChecksum": "105243fc",
+            "canonicalMatch": true,
+            "droppedMs": 0,
+            "boundaryDiscardMs": 0,
+            "qualityChanges": 0,
+            "finalLevel": 0,
+            "displayObservationEndMs": 12020.964
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "overload",
+      "inputHash": "aba0f10f",
+      "integrity": {
+        "sameInputHash": true,
+        "sameTraceHash": true,
+        "canonicalPerRun": true,
+        "equalTickCounts": false
+      },
+      "results": [
+        {
+          "id": "responsive",
+          "mode": "uncapped",
+          "profile": "budget",
+          "summary": {
+            "inputCount": 113,
+            "hiddenInputs": 0,
+            "estimatedVisibleInputs": 88,
+            "notVisibleInputs": 25,
+            "coalescedInputs": 25,
+            "submittedNotVisibleInputs": 0,
+            "suspendedInputs": 0,
+            "unprocessedInputs": 0,
+            "inputToSimulationMs": {
+              "count": 113,
+              "p50": 34.324,
+              "p95": 69.902,
+              "max": 75.084,
+              "mean": 35.955
+            },
+            "inputToSubmitMs": {
+              "count": 88,
+              "p50": 99.511,
+              "p95": 134.756,
+              "max": 145.052,
+              "mean": 101.381
+            },
+            "estimatedVisibleMs": {
+              "count": 88,
+              "p50": 244.934,
+              "p95": 283.141,
+              "max": 297.852,
+              "mean": 246.319
+            },
+            "estimatedVisiblePercent": 77.876,
+            "callbacks": 168,
+            "missedCallbacks": 1273,
+            "submissions": 168,
+            "estimatedDisplayedFrames": 168,
+            "maxQueueDepth": 2,
+            "queueWaitMs": 739.645,
+            "cpuBusyMs": 11349.947,
+            "simTicks": 717,
+            "checksum": "dbd3a09e",
+            "canonicalChecksum": "dbd3a09e",
+            "canonicalMatch": true,
+            "droppedMs": 0,
+            "boundaryDiscardMs": 0,
+            "qualityChanges": 0,
+            "finalLevel": 2,
+            "displayObservationEndMs": 12180.799
+          }
+        },
+        {
+          "id": "balanced",
+          "mode": "adaptive",
+          "profile": "balanced",
+          "summary": {
+            "inputCount": 113,
+            "hiddenInputs": 0,
+            "estimatedVisibleInputs": 89,
+            "notVisibleInputs": 24,
+            "coalescedInputs": 24,
+            "submittedNotVisibleInputs": 0,
+            "suspendedInputs": 0,
+            "unprocessedInputs": 0,
+            "inputToSimulationMs": {
+              "count": 113,
+              "p50": 28.569,
+              "p95": 58.591,
+              "max": 74.246,
+              "mean": 30.866
+            },
+            "inputToSubmitMs": {
+              "count": 89,
+              "p50": 83.668,
+              "p95": 120.427,
+              "max": 156.367,
+              "mean": 86.111
+            },
+            "estimatedVisibleMs": {
+              "count": 89,
+              "p50": 150.797,
+              "p95": 273.063,
+              "max": 327.601,
+              "mean": 170.897
+            },
+            "estimatedVisiblePercent": 78.761,
+            "callbacks": 198,
+            "missedCallbacks": 1243,
+            "submissions": 198,
+            "estimatedDisplayedFrames": 198,
+            "maxQueueDepth": 2,
+            "queueWaitMs": 227.553,
+            "cpuBusyMs": 10988.732,
+            "simTicks": 717,
+            "checksum": "dbd3a09e",
+            "canonicalChecksum": "dbd3a09e",
+            "canonicalMatch": true,
+            "droppedMs": 33.333,
+            "boundaryDiscardMs": 0,
+            "qualityChanges": 2,
+            "finalLevel": 3,
+            "displayObservationEndMs": 12108.002
+          }
+        },
+        {
+          "id": "steady30",
+          "mode": "fixed30",
+          "profile": "balanced",
+          "summary": {
+            "inputCount": 113,
+            "hiddenInputs": 0,
+            "estimatedVisibleInputs": 88,
+            "notVisibleInputs": 25,
+            "coalescedInputs": 25,
+            "submittedNotVisibleInputs": 0,
+            "suspendedInputs": 0,
+            "unprocessedInputs": 0,
+            "inputToSimulationMs": {
+              "count": 113,
+              "p50": 46.841,
+              "p95": 90.701,
+              "max": 100.258,
+              "mean": 45.616
+            },
+            "inputToSubmitMs": {
+              "count": 88,
+              "p50": 136.342,
+              "p95": 179.169,
+              "max": 186.493,
+              "mean": 134.221
+            },
+            "estimatedVisibleMs": {
+              "count": 88,
+              "p50": 326.594,
+              "p95": 373.874,
+              "max": 383.141,
+              "mean": 324.575
+            },
+            "estimatedVisiblePercent": 77.876,
+            "callbacks": 129,
+            "missedCallbacks": 1312,
+            "submissions": 129,
+            "estimatedDisplayedFrames": 129,
+            "maxQueueDepth": 2,
+            "queueWaitMs": 1475.93,
+            "cpuBusyMs": 11528.635,
+            "simTicks": 639,
+            "checksum": "ef1d0652",
+            "canonicalChecksum": "ef1d0652",
+            "canonicalMatch": true,
+            "droppedMs": 1316.667,
+            "boundaryDiscardMs": 0,
+            "qualityChanges": 0,
+            "finalLevel": 1,
+            "displayObservationEndMs": 12252.039
+          }
+        },
+        {
+          "id": "crisp",
+          "mode": "fixed60",
+          "profile": "desktop",
+          "summary": {
+            "inputCount": 113,
+            "hiddenInputs": 0,
+            "estimatedVisibleInputs": 87,
+            "notVisibleInputs": 26,
+            "coalescedInputs": 26,
+            "submittedNotVisibleInputs": 0,
+            "suspendedInputs": 0,
+            "unprocessedInputs": 0,
+            "inputToSimulationMs": {
+              "count": 113,
+              "p50": 61.902,
+              "p95": 111.58,
+              "max": 119.902,
+              "mean": 60.881
+            },
+            "inputToSubmitMs": {
+              "count": 87,
+              "p50": 176.215,
+              "p95": 223.527,
+              "max": 234.962,
+              "mean": 175.252
+            },
+            "estimatedVisibleMs": {
+              "count": 87,
+              "p50": 425.78,
+              "p95": 471.703,
+              "max": 483.141,
+              "mean": 420.263
+            },
+            "estimatedVisiblePercent": 76.991,
+            "callbacks": 101,
+            "missedCallbacks": 1340,
+            "submissions": 101,
+            "estimatedDisplayedFrames": 101,
+            "maxQueueDepth": 2,
+            "queueWaitMs": 2269.608,
+            "cpuBusyMs": 11631.45,
+            "simTicks": 500,
+            "checksum": "91af4e64",
+            "canonicalChecksum": "91af4e64",
+            "canonicalMatch": true,
+            "droppedMs": 3633.333,
+            "boundaryDiscardMs": 0,
+            "qualityChanges": 0,
+            "finalLevel": 0,
+            "displayObservationEndMs": 12332.634
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "background",
+      "inputHash": "aba0f10f",
+      "integrity": {
+        "sameInputHash": true,
+        "sameTraceHash": true,
+        "canonicalPerRun": true,
+        "equalTickCounts": true
+      },
+      "results": [
+        {
+          "id": "responsive",
+          "mode": "uncapped",
+          "profile": "budget",
+          "summary": {
+            "inputCount": 113,
+            "hiddenInputs": 13,
+            "estimatedVisibleInputs": 88,
+            "notVisibleInputs": 12,
+            "coalescedInputs": 12,
+            "submittedNotVisibleInputs": 0,
+            "suspendedInputs": 0,
+            "unprocessedInputs": 0,
+            "inputToSimulationMs": {
+              "count": 100,
+              "p50": 9.499,
+              "p95": 16.106,
+              "max": 17.075,
+              "mean": 9.08
+            },
+            "inputToSubmitMs": {
+              "count": 88,
+              "p50": 11.898,
+              "p95": 19.261,
+              "max": 20.509,
+              "mean": 11.835
+            },
+            "estimatedVisibleMs": {
+              "count": 88,
+              "p50": 24.643,
+              "p95": 32.098,
+              "max": 33.292,
+              "mean": 24.592
+            },
+            "estimatedVisiblePercent": 88,
+            "callbacks": 1291,
+            "missedCallbacks": 0,
+            "submissions": 1291,
+            "estimatedDisplayedFrames": 1289,
+            "maxQueueDepth": 1,
+            "queueWaitMs": 0,
+            "cpuBusyMs": 4854.221,
+            "simTicks": 644,
+            "checksum": "a7212144",
+            "canonicalChecksum": "a7212144",
+            "canonicalMatch": true,
+            "droppedMs": 0,
+            "boundaryDiscardMs": 8.333,
+            "qualityChanges": 0,
+            "finalLevel": 2,
+            "displayObservationEndMs": 12017.206
+          }
+        },
+        {
+          "id": "balanced",
+          "mode": "adaptive",
+          "profile": "balanced",
+          "summary": {
+            "inputCount": 113,
+            "hiddenInputs": 13,
+            "estimatedVisibleInputs": 88,
+            "notVisibleInputs": 12,
+            "coalescedInputs": 12,
+            "submittedNotVisibleInputs": 0,
+            "suspendedInputs": 0,
+            "unprocessedInputs": 0,
+            "inputToSimulationMs": {
+              "count": 100,
+              "p50": 9.499,
+              "p95": 16.106,
+              "max": 17.075,
+              "mean": 9.08
+            },
+            "inputToSubmitMs": {
+              "count": 88,
+              "p50": 12.469,
+              "p95": 19.809,
+              "max": 21.07,
+              "mean": 12.404
+            },
+            "estimatedVisibleMs": {
+              "count": 88,
+              "p50": 24.643,
+              "p95": 32.098,
+              "max": 33.292,
+              "mean": 24.592
+            },
+            "estimatedVisiblePercent": 88,
+            "callbacks": 1291,
+            "missedCallbacks": 0,
+            "submissions": 646,
+            "estimatedDisplayedFrames": 645,
+            "maxQueueDepth": 1,
+            "queueWaitMs": 0,
+            "cpuBusyMs": 2990.767,
+            "simTicks": 644,
+            "checksum": "a7212144",
+            "canonicalChecksum": "a7212144",
+            "canonicalMatch": true,
+            "droppedMs": 0,
+            "boundaryDiscardMs": 8.333,
+            "qualityChanges": 0,
+            "finalLevel": 1,
+            "displayObservationEndMs": 12010.886
+          }
+        },
+        {
+          "id": "steady30",
+          "mode": "fixed30",
+          "profile": "balanced",
+          "summary": {
+            "inputCount": 113,
+            "hiddenInputs": 13,
+            "estimatedVisibleInputs": 82,
+            "notVisibleInputs": 18,
+            "coalescedInputs": 18,
+            "submittedNotVisibleInputs": 0,
+            "suspendedInputs": 0,
+            "unprocessedInputs": 0,
+            "inputToSimulationMs": {
+              "count": 100,
+              "p50": 9.499,
+              "p95": 16.106,
+              "max": 17.075,
+              "mean": 9.08
+            },
+            "inputToSubmitMs": {
+              "count": 82,
+              "p50": 16.124,
+              "p95": 34.628,
+              "max": 36.858,
+              "mean": 18.221
+            },
+            "estimatedVisibleMs": {
+              "count": 82,
+              "p50": 28.358,
+              "p95": 46.767,
+              "max": 48.989,
+              "mean": 30.414
+            },
+            "estimatedVisiblePercent": 82,
+            "callbacks": 1291,
+            "missedCallbacks": 0,
+            "submissions": 324,
+            "estimatedDisplayedFrames": 323,
+            "maxQueueDepth": 1,
+            "queueWaitMs": 0,
+            "cpuBusyMs": 1693.085,
+            "simTicks": 644,
+            "checksum": "a7212144",
+            "canonicalChecksum": "a7212144",
+            "canonicalMatch": true,
+            "droppedMs": 0,
+            "boundaryDiscardMs": 8.333,
+            "qualityChanges": 0,
+            "finalLevel": 1,
+            "displayObservationEndMs": 12010.886
+          }
+        },
+        {
+          "id": "crisp",
+          "mode": "fixed60",
+          "profile": "desktop",
+          "summary": {
+            "inputCount": 113,
+            "hiddenInputs": 13,
+            "estimatedVisibleInputs": 88,
+            "notVisibleInputs": 12,
+            "coalescedInputs": 12,
+            "submittedNotVisibleInputs": 0,
+            "suspendedInputs": 0,
+            "unprocessedInputs": 0,
+            "inputToSimulationMs": {
+              "count": 100,
+              "p50": 9.499,
+              "p95": 16.106,
+              "max": 17.075,
+              "mean": 9.08
+            },
+            "inputToSubmitMs": {
+              "count": 88,
+              "p50": 13.04,
+              "p95": 20.358,
+              "max": 21.632,
+              "mean": 12.972
+            },
+            "estimatedVisibleMs": {
+              "count": 88,
+              "p50": 24.643,
+              "p95": 32.098,
+              "max": 33.292,
+              "mean": 24.592
+            },
+            "estimatedVisiblePercent": 88,
+            "callbacks": 1291,
+            "missedCallbacks": 0,
+            "submissions": 646,
+            "estimatedDisplayedFrames": 645,
+            "maxQueueDepth": 1,
+            "queueWaitMs": 0,
+            "cpuBusyMs": 3358.127,
+            "simTicks": 644,
+            "checksum": "a7212144",
+            "canonicalChecksum": "a7212144",
+            "canonicalMatch": true,
+            "droppedMs": 0,
+            "boundaryDiscardMs": 8.333,
+            "qualityChanges": 0,
+            "finalLevel": 0,
+            "displayObservationEndMs": 12012.935
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "bursty",
+      "inputHash": "aba0f10f",
+      "integrity": {
+        "sameInputHash": true,
+        "sameTraceHash": true,
+        "canonicalPerRun": true,
+        "equalTickCounts": false
+      },
+      "results": [
+        {
+          "id": "responsive",
+          "mode": "uncapped",
+          "profile": "budget",
+          "summary": {
+            "inputCount": 113,
+            "hiddenInputs": 0,
+            "estimatedVisibleInputs": 95,
+            "notVisibleInputs": 18,
+            "coalescedInputs": 18,
+            "submittedNotVisibleInputs": 0,
+            "suspendedInputs": 0,
+            "unprocessedInputs": 0,
+            "inputToSimulationMs": {
+              "count": 113,
+              "p50": 10.846,
+              "p95": 124.19,
+              "max": 171.168,
+              "mean": 19.937
+            },
+            "inputToSubmitMs": {
+              "count": 95,
+              "p50": 18.567,
+              "p95": 44.932,
+              "max": 126.351,
+              "mean": 22.178
+            },
+            "estimatedVisibleMs": {
+              "count": 95,
+              "p50": 36.119,
+              "p95": 59.928,
+              "max": 138.449,
+              "mean": 39.156
+            },
+            "estimatedVisiblePercent": 84.071,
+            "callbacks": 642,
+            "missedCallbacks": 639,
+            "submissions": 642,
+            "estimatedDisplayedFrames": 642,
+            "maxQueueDepth": 1,
+            "queueWaitMs": 0,
+            "cpuBusyMs": 6639.495,
+            "simTicks": 681,
+            "checksum": "3845799e",
+            "canonicalChecksum": "3845799e",
+            "canonicalMatch": true,
+            "droppedMs": 628.333,
+            "boundaryDiscardMs": 0,
+            "qualityChanges": 0,
+            "finalLevel": 2,
+            "displayObservationEndMs": 12020.569
+          }
+        },
+        {
+          "id": "balanced",
+          "mode": "adaptive",
+          "profile": "balanced",
+          "summary": {
+            "inputCount": 113,
+            "hiddenInputs": 0,
+            "estimatedVisibleInputs": 91,
+            "notVisibleInputs": 22,
+            "coalescedInputs": 22,
+            "submittedNotVisibleInputs": 0,
+            "suspendedInputs": 0,
+            "unprocessedInputs": 0,
+            "inputToSimulationMs": {
+              "count": 113,
+              "p50": 11.215,
+              "p95": 124.19,
+              "max": 171.168,
+              "mean": 20.527
+            },
+            "inputToSubmitMs": {
+              "count": 91,
+              "p50": 26.052,
+              "p95": 49.76,
+              "max": 124.717,
+              "mean": 29.231
+            },
+            "estimatedVisibleMs": {
+              "count": 91,
+              "p50": 41.6,
+              "p95": 63.088,
+              "max": 138.449,
+              "mean": 43.921
+            },
+            "estimatedVisiblePercent": 80.531,
+            "callbacks": 917,
+            "missedCallbacks": 364,
+            "submissions": 402,
+            "estimatedDisplayedFrames": 402,
+            "maxQueueDepth": 2,
+            "queueWaitMs": 0,
+            "cpuBusyMs": 3980.543,
+            "simTicks": 685,
+            "checksum": "24f0415e",
+            "canonicalChecksum": "24f0415e",
+            "canonicalMatch": true,
+            "droppedMs": 578.333,
+            "boundaryDiscardMs": 0,
+            "qualityChanges": 2,
+            "finalLevel": 3,
+            "displayObservationEndMs": 12015.851
+          }
+        },
+        {
+          "id": "steady30",
+          "mode": "fixed30",
+          "profile": "balanced",
+          "summary": {
+            "inputCount": 113,
+            "hiddenInputs": 0,
+            "estimatedVisibleInputs": 90,
+            "notVisibleInputs": 23,
+            "coalescedInputs": 23,
+            "submittedNotVisibleInputs": 0,
+            "suspendedInputs": 0,
+            "unprocessedInputs": 0,
+            "inputToSimulationMs": {
+              "count": 113,
+              "p50": 11.215,
+              "p95": 124.19,
+              "max": 171.168,
+              "mean": 21.117
+            },
+            "inputToSubmitMs": {
+              "count": 90,
+              "p50": 33.134,
+              "p95": 53.617,
+              "max": 128.394,
+              "mean": 35.121
+            },
+            "estimatedVisibleMs": {
+              "count": 90,
+              "p50": 52.601,
+              "p95": 74.643,
+              "max": 146.783,
+              "mean": 55.184
+            },
+            "estimatedVisiblePercent": 79.646,
+            "callbacks": 957,
+            "missedCallbacks": 324,
+            "submissions": 333,
+            "estimatedDisplayedFrames": 333,
+            "maxQueueDepth": 2,
+            "queueWaitMs": 0,
+            "cpuBusyMs": 4341.385,
+            "simTicks": 684,
+            "checksum": "858357a4",
+            "canonicalChecksum": "858357a4",
+            "canonicalMatch": true,
+            "droppedMs": 595,
+            "boundaryDiscardMs": 0,
+            "qualityChanges": 0,
+            "finalLevel": 1,
+            "displayObservationEndMs": 12035.436
+          }
+        },
+        {
+          "id": "crisp",
+          "mode": "fixed60",
+          "profile": "desktop",
+          "summary": {
+            "inputCount": 113,
+            "hiddenInputs": 0,
+            "estimatedVisibleInputs": 95,
+            "notVisibleInputs": 18,
+            "coalescedInputs": 18,
+            "submittedNotVisibleInputs": 0,
+            "suspendedInputs": 0,
+            "unprocessedInputs": 0,
+            "inputToSimulationMs": {
+              "count": 113,
+              "p50": 12.832,
+              "p95": 124.19,
+              "max": 171.168,
+              "mean": 21.781
+            },
+            "inputToSubmitMs": {
+              "count": 95,
+              "p50": 26.952,
+              "p95": 49.228,
+              "max": 130.437,
+              "mean": 29.665
+            },
+            "estimatedVisibleMs": {
+              "count": 95,
+              "p50": 69.785,
+              "p95": 84.15,
+              "max": 155.116,
+              "mean": 71.862
+            },
+            "estimatedVisiblePercent": 84.071,
+            "callbacks": 544,
+            "missedCallbacks": 737,
+            "submissions": 544,
+            "estimatedDisplayedFrames": 544,
+            "maxQueueDepth": 2,
+            "queueWaitMs": 916.229,
+            "cpuBusyMs": 8873.664,
+            "simTicks": 682,
+            "checksum": "e10226c4",
+            "canonicalChecksum": "e10226c4",
+            "canonicalMatch": true,
+            "droppedMs": 620,
+            "boundaryDiscardMs": 0,
+            "qualityChanges": 0,
+            "finalLevel": 0,
+            "displayObservationEndMs": 12059.824
+          }
+        }
+      ]
+    }
+  ]
+}

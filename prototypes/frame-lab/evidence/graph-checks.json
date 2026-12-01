@@ -1,0 +1,56 @@
+{
+  "generatedAt": "2026-12-01T22:19:51.296Z",
+  "passed": true,
+  "evidence": "Synthetic Canvas2D draw-call and returned geometry checks in Node. No browser, raster output, screenshot, rendered legibility or device display was observed.",
+  "sourceSHA256": "804957729d32c8921d62c1cfd2d89899fddcf63b9f6e3374ef64e3ce9c8a92a1",
+  "cases": [
+    {
+      "name": "Phone DPR geometry, timing references and unclipped spike evidence",
+      "passed": true,
+      "observations": {
+        "cssSize": [
+          320,
+          180
+        ],
+        "backingSize": [
+          640,
+          360
+        ],
+        "referencesMs": [
+          16.666666666666668,
+          25,
+          33.333333333333336
+        ],
+        "spikeMs": 80,
+        "clipIndicatorDrawn": true
+      }
+    },
+    {
+      "name": "Recorded window and nearest scrub cursor preserve source values",
+      "passed": true,
+      "observations": {
+        "windowMs": [
+          4000,
+          6000
+        ],
+        "visibleSamples": 21,
+        "nearestTimestampMs": 5100,
+        "nearestSourceIndex": 51,
+        "preservedValueMs": 125,
+        "emptyStateHandled": true
+      }
+    },
+    {
+      "name": "Bounded dense traces retain isolated spikes and explicit series",
+      "passed": true,
+      "observations": {
+        "inspectedSamples": 1024,
+        "omittedSourceSamples": 18976,
+        "drawnPoints": 121,
+        "isolatedSpikeRetained": true,
+        "explicitSeriesCursorMs": 50,
+        "finiteCanvasCoordinates": true
+      }
+    }
+  ]
+}

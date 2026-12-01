@@ -1,0 +1,73 @@
+{
+  "generatedAt": "2026-12-01T22:25:13.428Z",
+  "tool": "Node v24.14.1 VM with locally bundled actual app",
+  "evidence": "Synthetic interaction wiring only. DOM/canvas/RAF/renderer/downloads were stubs. Actual browser, GPU, rendering, pointer input, display pacing and handheld behavior were not observed.",
+  "cases": [
+    {
+      "name": "Boot, live pause/resume and reset",
+      "passed": true,
+      "observations": {
+        "initialComparisonRows": 4,
+        "pauseSuppressedSubmits": true,
+        "resumeRestoredSubmits": true,
+        "resetClearedLiveCounters": true,
+        "liveJSONSchema": "bon3dr-frame-lab-live/2"
+      }
+    },
+    {
+      "name": "Presets, response beacon and frame-graph controls reach their adapters",
+      "passed": true,
+      "observations": {
+        "selectedMode": "fixed30",
+        "selectedProfile": "budget",
+        "targetHz": 30,
+        "detailForwarded": 0.5,
+        "responsivePresetForwarded": true,
+        "pulseReachesRenderer": true,
+        "inputStageOrderValid": true,
+        "graphFreezeWorks": true,
+        "pausedPulseDisabled": true
+      }
+    },
+    {
+      "name": "Replay, invalid seed handling and JSON/CSV downloads",
+      "passed": true,
+      "observations": {
+        "seed": 4242,
+        "traceHash": "208b0dee",
+        "jsonResults": 4,
+        "csvRows": 5,
+        "invalidSeedRejected": true,
+        "priorValidReceiptPreserved": true,
+        "liveResumedAfterComparison": true,
+        "responseRows": 4,
+        "responseInputHash": "1f54075c",
+        "selfContainedResponseReceipt": true,
+        "replayScrubChangesReadout": true
+      }
+    },
+    {
+      "name": "Renderer restart replaces canvas and preserves forced backend choice",
+      "passed": true,
+      "observations": {
+        "oldCanvasReplaced": true,
+        "previousRendererDisposed": true,
+        "forceWebGLForwarded": true,
+        "submitsResumed": true,
+        "pageExitDisposesAndCancelsRAF": true
+      }
+    }
+  ],
+  "passed": true,
+  "sourceSHA256": {
+    "app.mjs": "7f797b3c5dba5dd686c22e46d6f1481a7bf759a07542baced611809a54b783db",
+    "index.html": "3f0a080d4b28ee5c70b6709524c9693fb9f96b55f8ce4692224da48afb38d42e",
+    "ui/session.mjs": "6f14404273e419998716d50106a9077d25596a3116cd4955a64968c59d093094",
+    "ui/frame-graph.mjs": "804957729d32c8921d62c1cfd2d89899fddcf63b9f6e3374ef64e3ce9c8a92a1",
+    "core/scheduler.mjs": "2327975018276d5d09eb45d9b5776a963b67b09761c8cd96ecadda871a7004a0",
+    "core/quality.mjs": "51081365cd70c1ee9dddc7330306d6c4fb3bb6373cf85103fd4cf67f2c43a262",
+    "core/presets.mjs": "436a651e83b7c8f0d002564a00ca890132c03420ab0a5ef8735e0e39bf0a99d3",
+    "replay/replay.mjs": "1be6ed6fa2f9429ac10e06116a7a5a2af20305b41093a43a15ceab8dc970f75f",
+    "replay/responsiveness.mjs": "ec491c03b96f66670e43ffe2ba78f582bf66384b86871eedefe9c785eed490dd"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "generatedAt": "2026-12-01T22:12:49.707Z",
+  "tool": "Node v24.14.1 VM with locally bundled actual app",
+  "evidence": "Synthetic interaction wiring only. DOM/canvas/RAF/renderer/downloads were stubs. Actual browser, GPU, rendering, pointer input, display pacing and handheld behavior were not observed.",
+  "cases": [
+    {
+      "name": "Boot, live pause/resume and reset",
+      "passed": true,
+      "observations": {
+        "initialComparisonRows": 4,
+        "pauseSuppressedSubmits": true,
+        "resumeRestoredSubmits": true,
+        "resetClearedLiveCounters": true,
+        "liveJSONSchema": "bon3dr-frame-lab-live/1"
+      }
+    },
+    {
+      "name": "Policy and profile controls reach quality adapter",
+      "passed": true,
+      "observations": {
+        "selectedMode": "fixed30",
+        "selectedProfile": "budget",
+        "targetHz": 30,
+        "detailForwarded": 0.5,
+        "lastComparisonClearlyRetained": true
+      }
+    },
+    {
+      "name": "Replay, invalid seed handling and JSON/CSV downloads",
+      "passed": true,
+      "observations": {
+        "seed": 4242,
+        "traceHash": "8196bf50",
+        "jsonResults": 4,
+        "csvRows": 5,
+        "invalidSeedRejected": true,
+        "priorValidReceiptPreserved": true,
+        "liveResumedAfterComparison": true
+      }
+    },
+    {
+      "name": "Renderer restart replaces canvas and preserves forced backend choice",
+      "passed": true,
+      "observations": {
+        "oldCanvasReplaced": true,
+        "previousRendererDisposed": true,
+        "forceWebGLForwarded": true,
+        "submitsResumed": true,
+        "pageExitDisposesAndCancelsRAF": true
+      }
+    }
+  ],
+  "passed": true,
+  "sourceSHA256": {
+    "app.mjs": "c289731d5336179d032b8624682588b1eddf1c180c89991654152e6d47257c72",
+    "index.html": "744c2e2d421cb985efce19e94b139b32b8b2d8d4e2814c7a6bdd04c5ad0a04b7",
+    "ui/session.mjs": "332e83ff574516f5273ab350576fce9d02fa24ab9501c7ad6978fe12eb60ddb7",
+    "core/scheduler.mjs": "2327975018276d5d09eb45d9b5776a963b67b09761c8cd96ecadda871a7004a0",
+    "core/quality.mjs": "51081365cd70c1ee9dddc7330306d6c4fb3bb6373cf85103fd4cf67f2c43a262",
+    "replay/replay.mjs": "a5fb91f703bb1c33e97d02ab99bb452e6a25229d54bfeb729c004a3274247483"
+  }
+}

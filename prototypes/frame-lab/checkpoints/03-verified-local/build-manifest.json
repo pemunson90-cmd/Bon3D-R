@@ -1,0 +1,135 @@
+{
+  "artifact": "frame-lab.html",
+  "version": "0.3.0",
+  "builtAt": "2026-12-01T22:14:36.106Z",
+  "node": "v24.14.1",
+  "dependencies": {
+    "three": "0.187.0",
+    "rolldown": "1.3.4"
+  },
+  "dependencyPolicy": "Existing local dependency files were read only. No install or network operation.",
+  "files": [
+    {
+      "path": "frame-lab.html",
+      "bytes": 1733316,
+      "sha256": "01f90d31a2cbf3f30b2f2e241d373c57f87b9491354e188462de2f3039c7cc58"
+    },
+    {
+      "path": "frame-lab.js",
+      "bytes": 1719345,
+      "sha256": "d1d3cac7a882b59935d017ca9086045e70ffed556c677f9e4e64b1a27981f069"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "app.mjs",
+      "sha256": "4c58495c52482c59421676fec77abf7ce40024cab8cd2d94ae06a2f61bffed34"
+    },
+    {
+      "path": "CONTINUITY.md",
+      "sha256": "12870286afb461da8fa7e75f060afbf0a48660eec6fc4c318b0eea1f1ddad55a"
+    },
+    {
+      "path": "core/CONTRACT.md",
+      "sha256": "a46071296383bde9a221d38d3c86c5a85a97ae4990177682502af0691932df6a"
+    },
+    {
+      "path": "core/quality.mjs",
+      "sha256": "51081365cd70c1ee9dddc7330306d6c4fb3bb6373cf85103fd4cf67f2c43a262"
+    },
+    {
+      "path": "core/scheduler.mjs",
+      "sha256": "2327975018276d5d09eb45d9b5776a963b67b09761c8cd96ecadda871a7004a0"
+    },
+    {
+      "path": "DECISIONS.md",
+      "sha256": "9c4c1cd638ecff54f3ef0a33fe52dbcd258e1e9c1d9ce8d4113a9700a5f83d7e"
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "915f6b80ab6c1597e4669bdbd0850cdf9afc65a09c7ae007761efd422fe1ec6f"
+    },
+    {
+      "path": "index.html",
+      "sha256": "744c2e2d421cb985efce19e94b139b32b8b2d8d4e2814c7a6bdd04c5ad0a04b7"
+    },
+    {
+      "path": "package.json",
+      "sha256": "9848f919870107331308448c96130feb3650b941ae3d4e0ec58f14694a98e168"
+    },
+    {
+      "path": "README.md",
+      "sha256": "33c03688bbf7f74572cc03163eb7b9ba40ad2332d9908f6beda4239e58cc7a2a"
+    },
+    {
+      "path": "replay/replay.mjs",
+      "sha256": "fee733effdaa2564f54777ed7272492154b68345d75fb2dc30094cedc315e69f"
+    },
+    {
+      "path": "replay/run.mjs",
+      "sha256": "40d285d0b7da0026ce0693ba08b582916931cf4bc0be546615b157ca97a7643f"
+    },
+    {
+      "path": "scene/CHECKPOINT.md",
+      "sha256": "d67471158cd064a7741882e44e4a23e3a8ce7573e091449f422bcef148165425"
+    },
+    {
+      "path": "scene/extract.mjs",
+      "sha256": "8eb60e8d77326bb80d88aeeb553cb518420b060972b5128ad52f56272766cd53"
+    },
+    {
+      "path": "scene/representative.json",
+      "sha256": "c93b8adfc853d54f42fede36174ac48aa5f6a9d223d7327a49341e8f449c8ddb"
+    },
+    {
+      "path": "scene/stress-scene.mjs",
+      "sha256": "90ff3e5d04d379cf88bf4791449357c84e07f59611db827338e404bba04df440"
+    },
+    {
+      "path": "scripts/build.mjs",
+      "sha256": "6b66cc328091561b1c9aec8cc5c53db7027d75e140017ac7994cf35b08a029fb"
+    },
+    {
+      "path": "scripts/CHECKPOINT.md",
+      "sha256": "3fd661d3f363386d718d6f2227c4936e2475318f29050dc21f008e95d1dd46b6"
+    },
+    {
+      "path": "scripts/paths.mjs",
+      "sha256": "c6f107fec644019a71bc52ccc3e795f96709c655d39fec1442900ac5b6565059"
+    },
+    {
+      "path": "scripts/serve.mjs",
+      "sha256": "fd49fc3509691516416bbd15f92027b5d98965a4dd583701d2af6010a9cd301e"
+    },
+    {
+      "path": "scripts/snapshot.mjs",
+      "sha256": "4f05f885002eae6b724c67ffa1a74640808433a9c452240f39948353c176f7d9"
+    },
+    {
+      "path": "scripts/staging-paths.mjs",
+      "sha256": "b042b0761dab2528739ba8ea20ecd7b354cb5046fa2e82592facfaaf0215d4c5"
+    },
+    {
+      "path": "style.css",
+      "sha256": "f6f4021c5e9f8c1a3e797c3ce8b95fff2c6d49b9b5bb3104c0cbfa78af73747a"
+    },
+    {
+      "path": "ui/session.mjs",
+      "sha256": "332e83ff574516f5273ab350576fce9d02fa24ab9501c7ad6978fe12eb60ddb7"
+    },
+    {
+      "path": "verification/timing-replay.mjs",
+      "sha256": "fad61b126a6d0a8875ad15048e4729e967f65ef3884fd4b7b97e54577c80e0fa"
+    },
+    {
+      "path": "verification/ui-interactions.mjs",
+      "sha256": "c6e4f6e13d3ad32992c4fdf9ed0c0c12b35360c1c87b2868beaa0f99598f424b"
+    }
+  ],
+  "verification": {
+    "bundleSyntax": "passed in Node vm.Script",
+    "externalBundleImports": 0,
+    "externalPageAssets": 0,
+    "browserExecution": "not performed"
+  }
+}

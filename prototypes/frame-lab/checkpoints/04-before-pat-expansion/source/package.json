@@ -1,0 +1,13 @@
+{
+  "name": "bon3d-frame-lab",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline rendering and frame pacing prototype; existing local dependencies only",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "snapshot": "node scripts/snapshot.mjs",
+    "staging-paths": "node scripts/staging-paths.mjs"
+  }
+}
