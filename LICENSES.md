@@ -23,6 +23,9 @@ transitive versions are in `package-lock.json`.
 
 ## Game content
 
+B4 atmosphere candidate 1 adds original procedural audio and geometry in `src/atmosphere/`.
+It uses the same pinned dependencies, with no imported sound, art or new packages.
+
 Everything the player sees and hears is produced by this repository's source code at runtime:
 
 - **Geometry and models:** three.js primitives and hand-built buffer geometry (`src/render/`).

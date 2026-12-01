@@ -6,6 +6,8 @@ import { Settings } from './settings';
 import { BONES, SKILLS, LORE } from '../data/defs';
 import { GfxInfo } from '../render/renderer';
 import { drawPortrait } from './portraits';
+import { COMPARISON_SITES } from '../atmosphere/comparison';
+import type { RegionId } from '../atmosphere/regions';
 
 export interface App {
   settings: Settings;
@@ -16,6 +18,7 @@ export interface App {
   applySettings(): void; reloadWith(forceGL: boolean): void; canQuit(): boolean; quit(): void;
   fps(): number;
   canFullscreen(): boolean; isFullscreen(): boolean; toggleFullscreen(): void;
+  comparison: boolean; openAtmosphereComparison(): void; leaveAtmosphereComparison(): void; visitAtmosphere(site: RegionId): void;
 }
 
 interface Item {
@@ -44,10 +47,12 @@ export class UI {
   private hints: { el: HTMLElement; raw: string; t: number }[] = [];
   private lastHealth = -1; private bossKey = ''; private forkKey = ''; private promptKey = '';
   private rendered: Menu | null = null; private wantScroll = false; private menuDirty = false; private pointerDown = false;
+  private atmosphereLabel: HTMLElement;
 
   constructor(root: HTMLElement, private input: Input, private audio: AudioSys, private app: App) {
     this.root = root;
     const mk = (cls: string, parent: HTMLElement = root, tag = 'div'): HTMLElement => { const e = document.createElement(tag); e.className = cls; parent.appendChild(e); return e; };
+    this.atmosphereLabel = mk('atmosphere-status hide');
     this.hud = mk(''); this.hud.id = 'hud';
     const tl = mk('hud-tl', this.hud);
     this.ribs = mk('ribs', tl); this.frag = mk('counter', tl); this.funny = mk('counter gold', tl); this.shape = mk('shape hide', tl); this.wing = mk('wing hide', tl);
@@ -77,6 +82,12 @@ export class UI {
   }
 
   get menuOpen(): boolean { return this.stack.length > 0; }
+
+  updateAtmosphere(label: string) {
+    this.atmosphereLabel.classList.toggle('hide', !label);
+    const text = label ? `B4 comparison | ${label} | Pause to compare` : '';
+    if (this.atmosphereLabel.textContent !== text) this.atmosphereLabel.textContent = text;
+  }
 
   // ───────────────────────── HUD ─────────────────────────
   setHudVisible(v: boolean) { this.hud.classList.toggle('hide', !v); }
@@ -295,12 +306,14 @@ export class UI {
   }
 
   showTitle() {
+    if (this.app.comparison) { this.closeAll(); this.showAtmosphereComparison(true); return; }
     this.stack.length = 0;
     const a = this.app, has = a.hasSave();
     const items: Item[] = [];
     if (has) items.push({ kind: 'btn', label: 'Continue', act: () => a.continueGame() });
     items.push({ kind: 'btn', label: 'New Game', act: () => { if (has) this.confirm('Start over?', 'This replaces your saved game. The old save cannot be brought back.', 'Start a new game', () => a.newGame()); else a.newGame(); } });
     items.push({ kind: 'btn', label: 'Options', act: () => this.showOptions() });
+    items.push({ kind: 'btn', label: 'B4 atmosphere comparison', act: () => a.openAtmosphereComparison() });
     items.push({ kind: 'btn', label: 'Controls', act: () => this.showControls() });
     if (a.canFullscreen() && !a.isFullscreen()) items.push({ kind: 'btn', label: 'Fullscreen', act: () => { a.toggleFullscreen(); setTimeout(() => { if (this.menuOpen) this.showTitle(); }, 400); } });
     if (a.canQuit()) items.push({ kind: 'btn', label: 'Quit', act: () => a.quit() });
@@ -308,7 +321,7 @@ export class UI {
     this.push({
       title: '', items, cls: 'title', focus: 0,
       head: `<div class="logo"><div class="big title-font">Bon<em>3</em>D<i>/</i>R</div><div class="sub">The third one. You remember the first two. (Nobody does.)</div></div>`,
-      foot: `${note ? esc(note) + '<br>' : ''}Opening-act slice v0.1 &middot; ${esc(a.gfx.backend)}`,
+      foot: `${note ? esc(note) + '<br>' : ''}Opening-act slice v0.1 + B4 atmosphere candidate 1 &middot; ${esc(a.gfx.backend)}`,
     });
   }
 
@@ -326,6 +339,7 @@ export class UI {
       { kind: 'btn', label: 'Options', act: () => this.showOptions() },
       { kind: 'btn', label: 'Restart from checkpoint', act: () => this.confirm('Back to the checkpoint?', 'You keep every bone, memory and collectible. You only lose your position.', 'Restart from checkpoint', () => a.restartCheckpoint()) },
     ];
+    if (a.comparison) items.splice(2, 0, { kind: 'btn', label: 'Compare atmosphere / visit another area', act: () => this.showAtmosphereComparison(false) });
     if (g.sliceComplete) items.splice(2, 0, { kind: 'btn', label: 'Opening act results', act: () => { this.closeAll(); g.showComplete(); } });
     items.push({ kind: 'btn', label: 'Quit to title', act: () => this.confirm('Quit to title?', 'Progress is saved at checkpoints and pickups.', 'Quit to title', () => a.quitToTitle()) });
     this.push({ title: 'Paused', items, focus: 1, back: () => a.resume() });
@@ -340,6 +354,8 @@ export class UI {
     this.push({
       title: 'Options', focus: 0, back: () => this.pop(), items: [
         sl('Music', 'music', 0, 1, 0.1), sl('Sound effects', 'sfx', 0, 1, 0.1), sl('Dialogue blips', 'voice', 0, 1, 0.1),
+        tg('B4 atmosphere (optional)', 'atmosphere'),
+        { kind: 'text', label: 'Adds environmental sounds and motes. Sound effects volume mutes the added sounds. Music stays as set above.' },
         sl('Camera sensitivity', 'sens', 0.3, 2.5, 0.1, x), tg('Invert camera Y', 'invertY'), tg('Invert camera X', 'invertX'), tg('Camera follows movement', 'autoCam'), tg('Overhead camera when cornered', 'overheadCam'),
         sl('Camera distance', 'camDist', 3, 7, 0.5, v => v.toFixed(1) + ' m'), sl('Text speed', 'textSpeed', 0.5, 3, 0.25, x), sl('Screen shake', 'shake', 0, 1, 0.25),
         tg('Controller rumble', 'rumble'), sl('Touch control size', 'touchScale', 0.7, 1.5, 0.1, x),
@@ -350,6 +366,25 @@ export class UI {
         { kind: 'btn', label: 'Back', act: () => this.pop() },
       ],
     });
+  }
+
+  showAtmosphereComparison(fromTitle: boolean) {
+    const a = this.app, s = a.settings;
+    const items: Item[] = [
+      { kind: 'text', label: 'A temporary tour with the full traversal kit and friendly bosses. Your saved adventure stays separate. Move, jump, change shape and explore normally.' },
+      { kind: 'toggle', label: 'Added atmosphere', get: () => s.atmosphere, set: v => { s.atmosphere = v; a.applySettings(); } },
+      { kind: 'text', label: 'OFF compares the baseline. ON adds local sounds and motes. Resume or visit a place to hear the change; menus pause the added layer.' },
+      { kind: 'slider', label: 'Music', min: 0, max: 1, step: 0.1, get: () => s.music, set: v => { s.music = v; a.applySettings(); } },
+      { kind: 'slider', label: 'Sound effects + atmosphere', min: 0, max: 1, step: 0.1, get: () => s.sfx, set: v => { s.sfx = v; a.applySettings(); } },
+    ];
+    if (!fromTitle) items.push({ kind: 'btn', label: 'Resume at this spot', act: () => a.resume() });
+    for (const site of COMPARISON_SITES) items.push({ kind: 'btn', label: site.label, act: () => a.visitAtmosphere(site.id) });
+    items.push({ kind: 'btn', label: 'Controls', act: () => this.showControls() });
+    if (!fromTitle) items.push({ kind: 'btn', label: 'Back', act: () => this.pop() });
+    items.push({ kind: 'btn', label: 'Return to normal title', act: () => a.leaveAtmosphereComparison() });
+    this.push({ title: 'B4 atmosphere comparison', items, focus: fromTitle ? 5 : 1,
+      back: fromTitle ? undefined : () => this.pop(),
+      foot: `Candidate 1 on design baseline 28221a2. Existing terrain. ${esc(a.gfx.backend)}.<br>Pause to switch atmosphere or revisit a place. Reload starts a fresh tour.` });
   }
 
   showControls() {

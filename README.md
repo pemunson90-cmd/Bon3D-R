@@ -1,5 +1,12 @@
 # Bon3D/R
 
+**This branch is B4 atmosphere candidate 1, not the integration release.** Based exactly on
+`28221a29f24beb0fadc31a29c8286bee94a17c3d`. Run `npm run dev -- --port 5186 --strictPort`
+and open `http://127.0.0.1:5186/?atmosphere=compare` for the temporary playable comparison.
+The named standalone is `build/Bon3D-R-B4-atmosphere-candidate.html`. The original standalone
+and public game are unchanged. [Current checkpoint, evidence and hookup notes](docs/B4_ATMOSPHERE.md).
+Browser observation of this candidate is pending; prior evidence below describes the old slice.
+
 The third game in a beloved series nobody has played. A late-1990s-style 3D platform adventure about a
 dismembered skeleton rolling around as a ribcage, getting his bones (and his friends) back, with a sword
 stuck hilt-first in his pelvis.

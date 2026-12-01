@@ -1,5 +1,18 @@
 # Bon3D/R: QA report
 
+## B4 atmosphere candidate 1, 2026-12-01
+
+Separate native local candidate, exact starting commit `28221a29f24beb0fadc31a29c8286bee94a17c3d`.
+Typecheck, production build and seven focused checks pass. The checks cover settings migration,
+physical region boundaries, real checkpoint loading and simulation movement, temporary-save guards,
+audio source cancellation/re-entry, bounded node lifetime, and opt-out visual cleanup.
+The audio checks use a graph model, not real Web Audio or listening evidence.
+The local Chrome preview was denied by the browser approval gate. No live rendering, audible
+quality, touch/controller feel, Fold7 acceptance, browser background/re-entry, or renderer parity
+is claimed for this candidate. No full-suite run or deployment.
+See [the active candidate record](docs/B4_ATMOSPHERE.md) for artifact identity, exact reproduction
+commands, the scoped Coherence Pass and next action. Everything below is preserved older evidence.
+
 Date: 1 December 2026. This report replaces the one for build `f9178a8` (still in git history at
 commit `9367b39`; its screenshots are kept in [`docs/qa/screens/build-f9178a8/`](docs/qa/screens/build-f9178a8/)).
 

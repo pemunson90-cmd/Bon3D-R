@@ -90,5 +90,10 @@ Music and effects are synthesised in the browser; each speaker has their own dia
 
 ## Continuity
 
+B4 candidate 1 adds an off-by-default environmental layer to the existing Dead End, Big Finish
+practice bowl and Wingding Terraces. A temporary comparison grants traversal access without using
+the normal save. This candidate does not contain the A improvements or expanded geometry.
+[B4_ATMOSPHERE.md](docs/B4_ATMOSPHERE.md) owns its current state and adoption instructions.
+
 Predecessor lore is written only as scenes need it and recorded in
 [`docs/CONTINUITY.md`](docs/CONTINUITY.md) (P23). The villain has no name, face or motive (P/Q).

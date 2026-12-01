@@ -11,6 +11,8 @@ import { touchButtons } from './input/touch-layout';
 import { AudioSys } from './audio/audio';
 import { UI, App } from './ui/ui';
 import { loadSettings, saveSettings } from './ui/settings';
+import { Atmosphere } from './atmosphere/atmosphere';
+import { prepareComparison } from './atmosphere/comparison';
 
 const STEP = 1 / 60;
 
@@ -29,9 +31,11 @@ const CAPTIONS: [number, number, string][] = [
 async function boot() {
   const canvas = document.getElementById('game') as HTMLCanvasElement;
   const touchRoot = document.getElementById('touch')!, uiRoot = document.getElementById('ui')!, bootEl = document.getElementById('boot')!;
-  const kv = storage();
-  const settings = loadSettings(kv);
   const params = new URLSearchParams(location.search);
+  const comparison = params.get('atmosphere') === 'compare';
+  const kv = comparison ? new MemoryKV() : storage();
+  const settings = loadSettings(kv);
+  if (comparison) settings.atmosphere = true; // Entering the named comparison is explicit opt-in.
   const forceGL = params.get('gl') === '1';
 
   let gfx: Gfx;
@@ -47,6 +51,7 @@ async function boot() {
   const cam = new CameraRig();
   const input = new Input(canvas, touchRoot);
   const audio = new AudioSys();
+  const atmosphere = new Atmosphere(world.scene);
   let state: 'title' | 'play' = 'title';
   let fps = 60, time = 0, acc = 0, last = performance.now(), skipNext = false, cutFx = 0;
   let freeCam: number[] | null = null;   // debug: fixed camera for screenshots
@@ -54,7 +59,19 @@ async function boot() {
   const seen = new Set<string>();        // debug: event types delivered so far
 
   const app: App = {
-    settings, gfx: gfx.info,
+    settings, gfx: gfx.info, comparison,
+    openAtmosphereComparison() {
+      const url = new URL(location.href); url.searchParams.set('atmosphere', 'compare'); location.href = url.toString();
+    },
+    leaveAtmosphereComparison() {
+      const url = new URL(location.href); url.searchParams.delete('atmosphere'); location.href = url.toString();
+    },
+    visitAtmosphere(site) {
+      if (!comparison || !prepareComparison(game, site)) return;
+      atmosphere.silence(); ui.closeAll(); state = 'play';
+      cam.snapBehind(game.player.yaw); input.releaseAll(); acc = 0;
+      ui.setHudVisible(true); ui.setCaption('');
+    },
     hasSave: () => game.hasSave(),
     saveNote: () => (game.loadStatus === 'corrupt' ? 'A damaged save was found and set aside. Starting a new game is safe.' : game.loadStatus === 'recovered' ? 'The main save was damaged, so the backup copy will be used.' : kv instanceof MemoryKV ? 'Browser storage is blocked: progress will not survive closing this tab.' : ''),
     newGame() {
@@ -76,6 +93,7 @@ async function boot() {
     restartCheckpoint() { ui.closeAll(); game.respawn(); cam.snapBehind(game.player.yaw); input.clearPresses(); },
     applySettings() {
       audio.setVolumes(settings.music, settings.sfx, settings.voice);
+      if (!settings.atmosphere || settings.sfx === 0) atmosphere.silence();
       input.bindings = settings.bindings; input.rumbleOn = settings.rumble;
       gfx.setScale(settings.renderScale, settings.retro);
       touchRoot.style.setProperty('--ts', String(settings.touchScale)); uiRoot.style.setProperty('--ts', String(settings.touchScale));
@@ -110,7 +128,7 @@ async function boot() {
   input.onPad = (on, id) => ui.toast(on ? `Controller connected: ${id.split('(')[0].trim()}` : 'Controller disconnected.', 'sys');
   gfx.onLost = msg => {
     // stop everything under the message: the frame loop, the simulation and the sound
-    gfx.renderer.setAnimationLoop(null); audio.suspend(); input.releaseAll();
+    gfx.renderer.setAnimationLoop(null); atmosphere.dispose(); audio.suspend(); input.releaseAll();
     ui.fatal(msg + ' The game needs a reload to get its graphics device back.');
   };
 
@@ -120,8 +138,9 @@ async function boot() {
   window.addEventListener('touchend', unlock, { capture: true });
 
   const pauseNow = () => { if (state === 'play' && !ui.menuOpen && (game.mode === 'play' || game.mode === 'rail')) { input.releaseAll(); ui.showPause(game); } };
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { pauseNow(); audio.suspend(); } else audio.resume(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { atmosphere.silence(); pauseNow(); audio.suspend(); } else audio.resume(); });
   window.addEventListener('blur', pauseNow);
+  window.addEventListener('pagehide', () => atmosphere.dispose());
   document.addEventListener('pointerlockchange', () => { if (document.pointerLockElement !== canvas && input.device === 'kbm') pauseNow(); });
 
   ui.setHudVisible(false);
@@ -250,6 +269,10 @@ async function boot() {
 
     audio.music(musicFor());
     const p = game.player;
+    atmosphere.update({ position: p.pos, dt, enabled: settings.atmosphere,
+      active: inGame && !ui.menuOpen && !document.hidden && game.mode === 'play' && game.deadT === 0 && !game.activeBoss(),
+      effectsVolume: settings.sfx, context: audio.ctx });
+    ui.updateAtmosphere(comparison && inGame && !ui.menuOpen ? atmosphere.status.label : '');
     audio.loops(dt, { charging: inGame && !ui.menuOpen && p.charging, charge: p.charge, gliding: inGame && !ui.menuOpen && p.gliding, rail: inGame && !ui.menuOpen && game.mode === 'rail', railSpeed: game.cart.speed });
     ui.setNotice(audio.waiting && !document.hidden ? 'Sound is waiting for one tap, click or key press.' : '', unlock, inGame);
 
@@ -261,7 +284,7 @@ async function boot() {
   // Debug handle for automated checks and curious people. Not used by the game itself.
   const camOpts = () => ({ sens: 1, invertY: settings.invertY, invertX: settings.invertX, auto: false, lock: input.lock, shakeScale: 0, dist: settings.camDist, overhead: settings.overheadCam });
   (window as any).__bon3dr = {
-    game, world, cam, input, audio, gfx, ui, app, get state() { return state; },
+    game, world, cam, input, audio, atmosphere, gfx, ui, app, get state() { return state; },
     /** Hand the simulation to an outside driver: the frame loop stops stepping it. */
     drive(on: boolean) { external = on; acc = 0; },
     /** One exact simulation step, with its events delivered to UI, audio and world as the frame loop does. */

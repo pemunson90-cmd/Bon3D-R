@@ -70,6 +70,18 @@ creative delegation in P29. Nothing below is canon just because it shipped; say 
 | §8.5: `dist/` as the playable output | `dist/` is built on demand and published to `gh-pages`; the committed artifact is `build/Bon3D-R.html` | — |
 | §6.2: subtitles setting | Not a setting; all speech is text | X23 |
 
+## B4 candidate defaults, 2026-12-01
+
+These are isolated candidate choices under Pat's separate native local assignment. They do not
+ratify B expansion on the integration branch or supersede A decisions.
+
+| ID | Candidate choice | Reason / adoption seam |
+|---|---|---|
+| B4-C01 | Atmosphere is off by default; enabling adds separate procedural environmental sound and noninteractive motes. Sound effects volume controls the new bus. | Keeps existing audio, combat feedback, geometry and saves intact. `src/atmosphere/` owns all added sources and objects. |
+| B4-C02 | Dead End, the existing Big Finish bowl and Wingding Terraces are the three sample regions. | Actual baseline places with distinct warm, hollow and exposed cues. Region bounds are replaceable data; no new terrain or lore is implied. |
+| B4-C03 | Only ordinary unpaused exploration emits atmosphere. Hidden tabs, title, dialogue, cards, rail, combat and death silence it; re-entry starts a fresh delayed phrase. | No overlapping warning vocabulary, scheduled backlog or shared-context suspension by the module. |
+| B4-C04 | The explicit comparison uses MemoryKV for both settings and progress and loads existing checkpoints with a traversal kit and friendly bosses. | Gives immediate playable access and baseline/atmosphere comparison while preserving the saved adventure. The adapter is disposable, not part of the portable module contract. |
+
 ## Open questions for Pat
 
 1. Names in X19: keep, change, or leave as placeholders?
