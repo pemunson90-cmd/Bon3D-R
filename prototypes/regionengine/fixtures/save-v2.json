@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 2,
+  "regionId": "stacks",
+  "position": { "x": 3, "z": 4 },
+  "form": "torso",
+  "collectedIds": ["deadend:stamp", "stacks:seal"],
+  "visitedRegions": ["deadend", "city", "stacks"],
+  "flags": ["route:archive-found"],
+  "elapsedTicks": 14400
+}

@@ -1,0 +1,501 @@
+{
+  "build": "regionengine 0.1.0 / 2026-12-01",
+  "result": "passed",
+  "command": "node --experimental-transform-types prototypes/regionengine/scripts/measure-engine.ts",
+  "comparison": "Actual eager versus streamed construction of the same standalone candidate content. This is not a benchmark of the current game runtime.",
+  "limits": [
+    "No browser or GPU was initialized.",
+    "Geometry bytes count owned CPU attribute ArrayBuffers, not browser heap or GPU memory.",
+    "Resident bytes count terrain payload arrays and overlap geometryBytes; do not add them together.",
+    "Resource peaks include allocations inside transitions; activeChunks peaks are sampled only after constructor or complete simulation ticks.",
+    "Wall times include instrumentation and are advisory, not FPS or deterministic performance evidence.",
+    "The route uses ordinary simulation controls; it does not establish human playability, touch/controller response, audio or device acceptance."
+  ],
+  "route": [
+    "dead-end",
+    "necropolis",
+    "archive",
+    "canopy",
+    "mourning-wood",
+    "coast",
+    "necropolis",
+    "dead-end"
+  ],
+  "loops": 3,
+  "tapeHash": "5ff93ccb27ce59ab2f6384bf310cb56e3c4232cd3acf2c1862c1cb9e25b4aa91",
+  "perTickStateHashesCompared": 35939,
+  "checkpointHashes": [
+    {
+      "tick": 1620,
+      "label": "loop 1: dead-end",
+      "stateHash": "c893d88921eb2f11d88bec6f6179534a61437f01d538ae046b733699bbca70bc"
+    },
+    {
+      "tick": 3054,
+      "label": "loop 1: necropolis",
+      "stateHash": "6888954929e9f00c8bc17a2ea7822643bb2a12653188f0a58d71358b2b8fd3c5"
+    },
+    {
+      "tick": 4203,
+      "label": "loop 1: archive",
+      "stateHash": "22bbb08de6d5d270ddc1faddd27e54ae0412e724754182ba2ef8dbaf27bca30d"
+    },
+    {
+      "tick": 5637,
+      "label": "loop 1: canopy",
+      "stateHash": "3a435ad1073665792aec352583a02060e343653da7387d2da2febfe70fee09dc"
+    },
+    {
+      "tick": 7373,
+      "label": "loop 1: mourning-wood",
+      "stateHash": "0b79ff99878fbece2ec52baf2e892d2397164c8020f4c054856d679cbb0c5493"
+    },
+    {
+      "tick": 8818,
+      "label": "loop 1: coast",
+      "stateHash": "f83c22858857dc89810f7021deae94a56750cd9e12a1ac912f3bc182c7917ae3"
+    },
+    {
+      "tick": 10554,
+      "label": "loop 1: necropolis",
+      "stateHash": "dc613b6820ef30ff39ffd2fce6297c4c426fac7473f4834575ab9e67e70f1f94"
+    },
+    {
+      "tick": 11987,
+      "label": "loop 1: dead-end",
+      "stateHash": "959bcf10fda326b0c6421d814ab4e3c740e5ba42a7118a2015dff592ce6e5887"
+    },
+    {
+      "tick": 13596,
+      "label": "loop 2: dead-end",
+      "stateHash": "a99fd2db54e42fa4a48f692f217f2d30087474c004c9ffbe1c17f0bbfbfd67c6"
+    },
+    {
+      "tick": 15030,
+      "label": "loop 2: necropolis",
+      "stateHash": "a3a105679ee3c6693e6e179564744334036cca950519df2487a4612f9a9f08fb"
+    },
+    {
+      "tick": 16179,
+      "label": "loop 2: archive",
+      "stateHash": "97e76cf7a14bd30b16579cc7d1718255d8e0ad3f7ca686780cdbc1c1e42f6069"
+    },
+    {
+      "tick": 17613,
+      "label": "loop 2: canopy",
+      "stateHash": "0c3e99ce6511b64ef71dc67ac8c20a7b112e6a139a22b7694c52311814c019d2"
+    },
+    {
+      "tick": 19349,
+      "label": "loop 2: mourning-wood",
+      "stateHash": "7958568bb5c6f37d62ec5d84eedaa6ac7934e711d895a5d4964959a6d486fe02"
+    },
+    {
+      "tick": 20794,
+      "label": "loop 2: coast",
+      "stateHash": "7e18611d8741dea1c57563a44e872b0c7c3fbe1b051e65b160ade9e63ff93a12"
+    },
+    {
+      "tick": 22530,
+      "label": "loop 2: necropolis",
+      "stateHash": "4c443ec04e2aeb134a6cd3898be35a45e5d1c06f2e4ac35891389e5482b6ccb5"
+    },
+    {
+      "tick": 23963,
+      "label": "loop 2: dead-end",
+      "stateHash": "c03f2dff2890a1679ab698ae8cec0291e86dc7e4e8234e8d33fc6c6e80e33352"
+    },
+    {
+      "tick": 25572,
+      "label": "loop 3: dead-end",
+      "stateHash": "3ddd3120b64af6b5f8e6997081270009a6c033bf18683fe26cd779092225a371"
+    },
+    {
+      "tick": 27006,
+      "label": "loop 3: necropolis",
+      "stateHash": "cf44977be124102b18dbfe523de0d271262421926e8919c3ba2f507c3bfd5b40"
+    },
+    {
+      "tick": 28155,
+      "label": "loop 3: archive",
+      "stateHash": "c17990df6dea874accc003a4367f0962569a19426b219c553dcee57956b0abe6"
+    },
+    {
+      "tick": 29589,
+      "label": "loop 3: canopy",
+      "stateHash": "18eaa0fc23221898545b518ab397666e0139a54e0c418ac8b7839cb812247b96"
+    },
+    {
+      "tick": 31325,
+      "label": "loop 3: mourning-wood",
+      "stateHash": "9bc38cd29914e7f3bfae0a46b2f1416f6bb179950f51af993b53b3881951dc37"
+    },
+    {
+      "tick": 32770,
+      "label": "loop 3: coast",
+      "stateHash": "fcde563122f0ea6ac8633a272d655f3c2f2351eb26ea0397ed66e3ce5f4e411f"
+    },
+    {
+      "tick": 34506,
+      "label": "loop 3: necropolis",
+      "stateHash": "53650f245566e86d8f53e644e79a53c63bb2a951923caf89e2c51de4c69dbc68"
+    },
+    {
+      "tick": 35939,
+      "label": "loop 3: dead-end",
+      "stateHash": "b31dd47d24a6b4aec0212940a392b873747498bce38054c37a40e4ff7ce6a863"
+    }
+  ],
+  "eager": {
+    "policy": "eager",
+    "startupWallMs": 134.33659999999998,
+    "workloadWallMs": 767.7347,
+    "startup": {
+      "engine": {
+        "builds": 134,
+        "disposals": 0,
+        "peakResidents": 134,
+        "peakBytes": 775056,
+        "bytes": 775056,
+        "maxBuildsPerTick": 0,
+        "transitions": 0,
+        "cancellations": 0,
+        "droppedEvents": 0,
+        "blockedMoves": 0
+      },
+      "scene": {
+        "chunks": 134,
+        "activeChunks": 25,
+        "geometries": 651,
+        "materials": 522,
+        "meshes": 3517,
+        "geometryBytes": 1535768,
+        "createdGeometries": 651,
+        "disposedGeometries": 0,
+        "createdMaterials": 522,
+        "disposedMaterials": 0,
+        "createdMeshes": 3517,
+        "disposedMeshes": 0
+      }
+    },
+    "ticks": 35939,
+    "controlFrames": 35939,
+    "finalStateHash": "b31dd47d24a6b4aec0212940a392b873747498bce38054c37a40e4ff7ce6a863",
+    "finalSnapshot": {
+      "schemaVersion": 3,
+      "regionId": "dead-end",
+      "position": {
+        "x": -0.11760733233043798,
+        "z": -0.09408588501433274
+      },
+      "form": "torso",
+      "collectedIds": [
+        "archive:seal",
+        "archive:stamp",
+        "canopy:seal",
+        "canopy:stamp",
+        "coast:seal",
+        "coast:stamp",
+        "dead-end:seal",
+        "dead-end:stamp",
+        "mourning-wood:seal",
+        "mourning-wood:stamp",
+        "necropolis:seal",
+        "necropolis:stamp"
+      ],
+      "visitedRegions": [
+        "archive",
+        "canopy",
+        "coast",
+        "dead-end",
+        "mourning-wood",
+        "necropolis"
+      ],
+      "flags": [],
+      "elapsedTicks": 35939
+    },
+    "engine": {
+      "builds": 134,
+      "disposals": 0,
+      "peakResidents": 134,
+      "peakBytes": 775056,
+      "bytes": 775056,
+      "maxBuildsPerTick": 0,
+      "transitions": 21,
+      "cancellations": 0,
+      "droppedEvents": 0,
+      "blockedMoves": 0
+    },
+    "scenePeak": {
+      "chunks": 134,
+      "activeChunks": 25,
+      "geometries": 651,
+      "materials": 522,
+      "meshes": 3517,
+      "geometryBytes": 1535768
+    },
+    "finalBeforeShutdown": {
+      "chunks": 134,
+      "activeChunks": 25,
+      "geometries": 651,
+      "materials": 522,
+      "meshes": 3517,
+      "geometryBytes": 1535768,
+      "createdGeometries": 651,
+      "disposedGeometries": 0,
+      "createdMaterials": 522,
+      "disposedMaterials": 0,
+      "createdMeshes": 3517,
+      "disposedMeshes": 0
+    },
+    "shutdown": {
+      "chunks": 0,
+      "activeChunks": 0,
+      "geometries": 0,
+      "materials": 0,
+      "meshes": 0,
+      "geometryBytes": 0,
+      "createdGeometries": 651,
+      "disposedGeometries": 651,
+      "createdMaterials": 522,
+      "disposedMaterials": 522,
+      "createdMeshes": 3517,
+      "disposedMeshes": 3517
+    },
+    "saveRoundtrip": "passed"
+  },
+  "streamed": {
+    "policy": "streamed",
+    "startupWallMs": 0.6895000000001801,
+    "workloadWallMs": 895.0894000000001,
+    "startup": {
+      "engine": {
+        "builds": 1,
+        "disposals": 0,
+        "peakResidents": 1,
+        "peakBytes": 5784,
+        "bytes": 5784,
+        "maxBuildsPerTick": 0,
+        "transitions": 0,
+        "cancellations": 0,
+        "droppedEvents": 0,
+        "blockedMoves": 0
+      },
+      "scene": {
+        "chunks": 1,
+        "activeChunks": 1,
+        "geometries": 6,
+        "materials": 3,
+        "meshes": 13,
+        "geometryBytes": 12656,
+        "createdGeometries": 6,
+        "disposedGeometries": 0,
+        "createdMaterials": 3,
+        "disposedMaterials": 0,
+        "createdMeshes": 13,
+        "disposedMeshes": 0
+      }
+    },
+    "ticks": 35939,
+    "controlFrames": 35939,
+    "finalStateHash": "b31dd47d24a6b4aec0212940a392b873747498bce38054c37a40e4ff7ce6a863",
+    "finalSnapshot": {
+      "schemaVersion": 3,
+      "regionId": "dead-end",
+      "position": {
+        "x": -0.11760733233043798,
+        "z": -0.09408588501433274
+      },
+      "form": "torso",
+      "collectedIds": [
+        "archive:seal",
+        "archive:stamp",
+        "canopy:seal",
+        "canopy:stamp",
+        "coast:seal",
+        "coast:stamp",
+        "dead-end:seal",
+        "dead-end:stamp",
+        "mourning-wood:seal",
+        "mourning-wood:stamp",
+        "necropolis:seal",
+        "necropolis:stamp"
+      ],
+      "visitedRegions": [
+        "archive",
+        "canopy",
+        "coast",
+        "dead-end",
+        "mourning-wood",
+        "necropolis"
+      ],
+      "flags": [],
+      "elapsedTicks": 35939
+    },
+    "engine": {
+      "builds": 996,
+      "disposals": 987,
+      "peakResidents": 10,
+      "peakBytes": 57840,
+      "bytes": 52056,
+      "maxBuildsPerTick": 2,
+      "transitions": 21,
+      "cancellations": 0,
+      "droppedEvents": 0,
+      "blockedMoves": 0
+    },
+    "scenePeak": {
+      "chunks": 10,
+      "activeChunks": 9,
+      "geometries": 59,
+      "materials": 49,
+      "meshes": 412,
+      "geometryBytes": 138424
+    },
+    "finalBeforeShutdown": {
+      "chunks": 9,
+      "activeChunks": 9,
+      "geometries": 48,
+      "materials": 31,
+      "meshes": 186,
+      "geometryBytes": 110416,
+      "createdGeometries": 4716,
+      "disposedGeometries": 4668,
+      "createdMaterials": 4030,
+      "disposedMaterials": 3999,
+      "createdMeshes": 26952,
+      "disposedMeshes": 26766
+    },
+    "shutdown": {
+      "chunks": 0,
+      "activeChunks": 0,
+      "geometries": 0,
+      "materials": 0,
+      "meshes": 0,
+      "geometryBytes": 0,
+      "createdGeometries": 4716,
+      "disposedGeometries": 4716,
+      "createdMaterials": 4030,
+      "disposedMaterials": 4030,
+      "createdMeshes": 26952,
+      "disposedMeshes": 26952
+    },
+    "saveRoundtrip": "passed"
+  },
+  "reductions": {
+    "residentChunks": 124,
+    "peakGeometryBytes": 1397344,
+    "peakGeometryBytesPercent": 90.98665944335342,
+    "peakResidentPayloadBytes": 717216
+  },
+  "lifecycle": [
+    {
+      "name": "Cancel a prepared transition and save its safe source",
+      "result": "passed",
+      "shutdown": {
+        "chunks": 0,
+        "activeChunks": 0,
+        "geometries": 0,
+        "materials": 0,
+        "meshes": 0,
+        "geometryBytes": 0,
+        "createdGeometries": 52,
+        "disposedGeometries": 52,
+        "createdMaterials": 35,
+        "disposedMaterials": 35,
+        "createdMeshes": 211,
+        "disposedMeshes": 211
+      }
+    },
+    {
+      "name": "Supersede destination after its chunk is prepared",
+      "result": "passed",
+      "shutdown": {
+        "chunks": 0,
+        "activeChunks": 0,
+        "geometries": 0,
+        "materials": 0,
+        "meshes": 0,
+        "geometryBytes": 0,
+        "createdGeometries": 79,
+        "disposedGeometries": 79,
+        "createdMaterials": 56,
+        "disposedMaterials": 56,
+        "createdMeshes": 296,
+        "disposedMeshes": 296
+      }
+    },
+    {
+      "name": "Pause and dispose with prepared destination pending",
+      "result": "passed",
+      "shutdown": {
+        "chunks": 0,
+        "activeChunks": 0,
+        "geometries": 0,
+        "materials": 0,
+        "meshes": 0,
+        "geometryBytes": 0,
+        "createdGeometries": 51,
+        "disposedGeometries": 51,
+        "createdMaterials": 34,
+        "disposedMaterials": 34,
+        "createdMeshes": 194,
+        "disposedMeshes": 194
+      }
+    },
+    {
+      "name": "Injected create failure retains source and permits retry",
+      "result": "passed",
+      "shutdown": {
+        "chunks": 0,
+        "activeChunks": 0,
+        "geometries": 0,
+        "materials": 0,
+        "meshes": 0,
+        "geometryBytes": 0,
+        "createdGeometries": 68,
+        "disposedGeometries": 68,
+        "createdMaterials": 62,
+        "disposedMaterials": 62,
+        "createdMeshes": 380,
+        "disposedMeshes": 380
+      }
+    },
+    {
+      "name": "Injected activation failure retains source and permits retry",
+      "result": "passed",
+      "shutdown": {
+        "chunks": 0,
+        "activeChunks": 0,
+        "geometries": 0,
+        "materials": 0,
+        "meshes": 0,
+        "geometryBytes": 0,
+        "createdGeometries": 72,
+        "disposedGeometries": 72,
+        "createdMaterials": 66,
+        "disposedMaterials": 66,
+        "createdMeshes": 405,
+        "disposedMeshes": 405
+      }
+    },
+    {
+      "name": "Partial renderer scene construction rolls back its resources",
+      "result": "passed",
+      "after": {
+        "chunks": 0,
+        "activeChunks": 0,
+        "geometries": 0,
+        "materials": 0,
+        "meshes": 0,
+        "geometryBytes": 0,
+        "createdGeometries": 5,
+        "disposedGeometries": 5,
+        "createdMaterials": 3,
+        "disposedMaterials": 3,
+        "createdMeshes": 12,
+        "disposedMeshes": 12
+      }
+    }
+  ]
+}

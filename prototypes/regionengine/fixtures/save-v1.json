@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "region": "wood",
+  "x": 7,
+  "z": -4,
+  "form": "upright",
+  "collected": ["deadend:stamp", "wood:stamp"],
+  "visited": ["deadend", "city", "wood"],
+  "flags": ["route:forest-found"],
+  "ticks": 7200
+}

@@ -1,0 +1,1 @@
+Candidate TypeScript check passed.

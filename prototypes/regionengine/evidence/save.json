@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-01",
+  "command": "node --experimental-strip-types prototypes/regionengine/scripts/verify-save.ts",
+  "exitCode": 0,
+  "recording": "Preserved from the already observed execution output; not rerun for this evidence file.",
+  "suite": "regionengine save continuity",
+  "passed": 9,
+  "cases": [
+    "Candidate v1/v2 aliases retain progression and resume coordinates",
+    "Existing game payload round-trips verbatim and its storage key is untouched",
+    "Canonical v3 save survives write/load without changing progress",
+    "Damaged primary recovers backup and remains quarantined",
+    "Future primary and backup versions refuse replacement",
+    "Unknown regions and unsafe coordinates fall back without losing durable IDs",
+    "Malformed lists, counters and oversized input are refused",
+    "Full quarantine prevents loss of damaged primary",
+    "Denied read/write storage and primary quota failure remain explicit"
+  ],
+  "limits": "Node assertions and in-memory storage fault simulation only. No browser storage, GPU, physical controller, touch or audio observation."
+}

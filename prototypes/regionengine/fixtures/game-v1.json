@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "checkpointId": "cp_threshold",
+  "boneIds": ["legs", "wing"],
+  "skillIds": ["rev", "glide"],
+  "defeatedBossIds": ["francis", "bat", "lilith"],
+  "unlockedStationIds": ["stationA", "stationB"],
+  "collectedIds": ["fragment-example"],
+  "loreIds": ["lore-example"],
+  "tutorialIds": ["tutorial-example"],
+  "flags": ["world_gate"],
+  "sliceComplete": true,
+  "form": "upright",
+  "maxHealth": 5,
+  "playTime": 773,
+  "unknownFutureField": { "kept": "verbatim" }
+}

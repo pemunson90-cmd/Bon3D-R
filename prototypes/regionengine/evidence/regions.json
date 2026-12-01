@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "scope": "Candidate region geometry, deterministic data, graph and interaction ownership",
+  "counts": {
+    "regions": 6,
+    "chunks": 134,
+    "sharedVertices": 2756,
+    "heightSamples": 77184,
+    "pickups": 12,
+    "portals": 14,
+    "repeatHashes": 134,
+    "protectedRouteProps": 1336,
+    "terrainBytes": 775056
+  },
+  "maxHeightErrorMetres": 2.0141567169673635e-7,
+  "contentSha256": "37145504a91da41e8eb92d6c08c6d8cdf05bb66a87fe679c860d0acf51663693",
+  "limitations": [
+    "No GPU rendering or browser observations",
+    "No physical touch, audio or controller observations",
+    "Protected route check covers spawn-to-portal approaches and pickup clearance; scenery remains non-colliding"
+  ]
+}
