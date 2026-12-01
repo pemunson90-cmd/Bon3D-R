@@ -1,0 +1,40 @@
+Atlas 3-5 bounded input event simulation
+input.ts SHA256 51469eeddcb272ad234eef94bef254ea04cfc5409fdc44a7fd95eea75da2b97a
+PASS Held keyboard movement and skill edge coexist
+PASS Held E is consumed once while W remains held
+PASS Keyboard repeat does not retrigger skill
+PASS Keyboard keyup releases movement
+PASS Independent touch pointers move and activate skill simultaneously
+PASS Held touch skill is one-shot while stick remains active
+PASS Stick pointercancel clears movement and recenters knob
+PASS Touch brake is held
+PASS Touch brake pointercancel releases brake
+PASS Blur clears held keyboard, touch movement and brake state
+PASS A new stick pointer can move after blur without an old pointer release event
+PASS Standard controller A maps only to jump
+PASS Standard controller A uses edge behavior
+PASS Standard controller A releases
+PASS Standard controller X maps only to skill
+PASS Standard controller X uses edge behavior
+PASS Standard controller X releases
+PASS Standard controller B maps only to interact
+PASS Standard controller B uses edge behavior
+PASS Standard controller B releases
+PASS Standard controller LB maps only to form
+PASS Standard controller LB uses edge behavior
+PASS Standard controller LB releases
+PASS Standard controller RT maps only to brake
+PASS Standard controller RT uses held behavior
+PASS Standard controller RT releases
+PASS Standard analog movement normalizes diagonal input
+PASS Selector D-pad right navigates once and does not move the player
+PASS Selector D-pad down navigates once and does not move the player
+PASS Selector D-pad left navigates once and does not move the player
+PASS Selector D-pad up navigates once and does not move the player
+PASS Selector controller A confirms once
+PASS Selector controller B backs out once
+PASS Controller Start requests menu once while disabled
+PASS Controller Start requests menu once while playing
+PASS Disabled input blocks movement, skills, brake and camera from keyboard, touch and controller
+LIMIT: EventTarget stand-ins simulate event wiring. No browser dispatch behavior, rendered UI, physical touch, controller hardware or real-time feel has been observed.
+RESULT PASSED; 0 unresolved failure(s).

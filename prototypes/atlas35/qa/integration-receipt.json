@@ -1,0 +1,30 @@
+{
+  "identity": "atlas35.2",
+  "date": "2026-12-01",
+  "kind": "Observed local command outcomes, not a browser receipt",
+  "typecheck": {
+    "command": "node node_modules/typescript/bin/tsc -p prototypes/atlas35/tsconfig.json",
+    "exitCode": 0,
+    "diagnostics": []
+  },
+  "build": {
+    "command": "node prototypes/atlas35/build.mjs",
+    "exitCode": 0,
+    "vite": "8.4.0",
+    "modules": 15,
+    "warning": "inlineDynamicImports option is deprecated, please use codeSplitting: false instead.",
+    "artifactBytes": 870266,
+    "artifactSha256": "5f1450f73f7b390c9d734f934dc8ea407ed4b87f052090bfb30b5c63f3cccfeb"
+  },
+  "simulation": "qa/simulation.txt and qa/route-3.json through qa/route-5.json",
+  "inputSimulation": "qa/input.txt",
+  "browserAttempted": false,
+  "browserGateBypassed": false,
+  "renderObserved": false,
+  "deviceObserved": false,
+  "ownerAccepted": false,
+  "deployed": false,
+  "gitStaging": "Tool call aborted before dispatch; no Git error output or staged changes",
+  "commit": null,
+  "push": null
+}

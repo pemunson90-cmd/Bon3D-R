@@ -1,0 +1,14 @@
+{
+  "identity": "atlas35.2",
+  "date": "2026-12-01",
+  "artifact": "build/Bon3D-R-Atlas35.html",
+  "bytes": 870266,
+  "sha256": "5f1450f73f7b390c9d734f934dc8ea407ed4b87f052090bfb30b5c63f3cccfeb",
+  "sourceScope": "prototypes/atlas35 only",
+  "worlds": [
+    3,
+    4,
+    5
+  ],
+  "externalAssets": 0
+}

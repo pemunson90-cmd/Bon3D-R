@@ -1,0 +1,29 @@
+PASS Scareground prize rejects zero tickets
+PASS Walking into a pin cannot score
+PASS Rib Rocket physical strikes collect all three tickets
+PASS Scareground completes through prize counter input
+PASS Resort sun console rejects missing lenses
+PASS Lens approach reaches the seabed without oxygen failure
+PASS Lens approach reaches the seabed without oxygen failure
+PASS Lens approach reaches the seabed without oxygen failure
+PASS Buoyancy and physical surface contact collect all three sun lenses
+PASS Dead Sea Resort completes through lighthouse console input
+PASS Grounded skill and frozen rope interaction cannot ring an ice bell
+PASS Airborne Heel Hammer landings expose all three ringable bells
+PASS Bone Chilling Heights completes at lodge through ordinary inputs
+PASS Scareground completion route needs no recovery or teleport
+PASS Scareground factory restart clears goals and timer
+PASS Scareground render props have unique identities
+PASS Scareground post-route render transforms remain finite
+ROUTE Scareground: 18.05 simulated seconds, 1083 fixed steps, no teleport.
+PASS Dead Sea Resort completion route needs no recovery or teleport
+PASS Dead Sea Resort factory restart clears goals and timer
+PASS Dead Sea Resort render props have unique identities
+PASS Dead Sea Resort post-route render transforms remain finite
+ROUTE Dead Sea Resort: 27.88 simulated seconds, 1673 fixed steps, no teleport.
+PASS Bone Chilling Heights completion route needs no recovery or teleport
+PASS Bone Chilling Heights factory restart clears goals and timer
+PASS Bone Chilling Heights render props have unique identities
+PASS Bone Chilling Heights post-route render transforms remain finite
+ROUTE Bone Chilling Heights: 10.58 simulated seconds, 635 fixed steps, no teleport.
+LIMIT: No GPU, browser rendering, real-time feel, audio listening, touch hardware or physical controller evidence.
