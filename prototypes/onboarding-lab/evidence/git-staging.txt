@@ -1,0 +1,3 @@
+fatal: Unable to create 'C:/Users/Archi/Documents/Codex Homebase C/Bon3D-R-astra-world-20261201/.git/worktrees/Bon3D-R-astra-onboarding-lab-20261201/index.lock': Permission denied
+
+One git add attempt used only exact named prototypes/onboarding-lab paths. Exit code 1. No commit or push. No permission change or alternative-index workaround. All source retained locally.

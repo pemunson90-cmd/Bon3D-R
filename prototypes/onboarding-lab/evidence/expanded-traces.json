@@ -1,0 +1,910 @@
+{
+  "scope": "Synthetic 60 Hz lab inputs with scripted steering. Prompt presentation, rendering, audio, physical devices, and human pacing are outside this run.",
+  "traces": {
+    "outer-first-visit": {
+      "fixture": "Fresh Lab and ordinary action inputs, with optional timed practice",
+      "seconds": 103.75,
+      "loopClosedSeconds": 103.42,
+      "fiveActionsSeconds": 74.88,
+      "revBestSeconds": 9.8,
+      "bodyBestSeconds": 6.73,
+      "approaches": [
+        "outer"
+      ],
+      "scenicHopsBest": 0,
+      "waypoints": [
+        {
+          "action": "Fresh launch",
+          "seconds": 0,
+          "position": [
+            -4,
+            0.5,
+            7
+          ],
+          "form": "torso",
+          "speed": 0,
+          "context": "",
+          "progress": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "cart": null
+        },
+        {
+          "action": "Braked at the original bay",
+          "seconds": 7.52,
+          "position": [
+            13.44,
+            0.5,
+            6.19
+          ],
+          "form": "torso",
+          "speed": 0.5,
+          "context": "RETRY MOVEMENT LOOP",
+          "progress": [
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          "cart": null
+        },
+        {
+          "action": "Finish the Rev circuit",
+          "seconds": 21.67,
+          "position": [
+            31.38,
+            0.5,
+            66.05
+          ],
+          "form": "torso",
+          "speed": 0.5,
+          "context": "",
+          "progress": [
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          "cart": null
+        },
+        {
+          "action": "Poke the outer brambles",
+          "seconds": 22.73,
+          "position": [
+            37.39,
+            0.5,
+            66
+          ],
+          "form": "torso",
+          "speed": 8,
+          "context": "",
+          "progress": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "cart": null
+        },
+        {
+          "action": "Land on the first relay shelf",
+          "seconds": 30.23,
+          "position": [
+            59.06,
+            1.7,
+            47.17
+          ],
+          "form": "upright",
+          "speed": 5,
+          "context": "",
+          "progress": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "cart": null
+        },
+        {
+          "action": "Roll through the relay pipe west to east",
+          "seconds": 33.25,
+          "position": [
+            76.55,
+            0.5,
+            48
+          ],
+          "form": "torso",
+          "speed": 6.5,
+          "context": "",
+          "progress": [
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "cart": null
+        },
+        {
+          "action": "Finish the Body Relay on the high target",
+          "seconds": 35.02,
+          "position": [
+            85.46,
+            1.7,
+            48
+          ],
+          "form": "upright",
+          "speed": 7,
+          "context": "",
+          "progress": [
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "cart": null
+        },
+        {
+          "action": "Skirt the outlook and round the outer path",
+          "seconds": 41.68,
+          "position": [
+            95.38,
+            0.4,
+            73.98
+          ],
+          "form": "upright",
+          "speed": 5,
+          "context": "",
+          "progress": [
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "cart": null
+        },
+        {
+          "action": "Enter Belfry Express",
+          "seconds": 69.52,
+          "position": [
+            56,
+            6,
+            -38
+          ],
+          "form": "upright",
+          "speed": 0,
+          "context": "",
+          "progress": [
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "cart": "seg_direct"
+        },
+        {
+          "action": "Arrive at Belfry Works",
+          "seconds": 74.88,
+          "position": [
+            18,
+            15,
+            -46
+          ],
+          "form": "upright",
+          "speed": 0,
+          "context": "RETURN TO DEAD END",
+          "progress": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "cart": null
+        },
+        {
+          "action": "Return to Dead End",
+          "seconds": 86.1,
+          "position": [
+            58.2,
+            0.5,
+            0
+          ],
+          "form": "upright",
+          "speed": 0,
+          "context": "RIDE TO BELFRY",
+          "progress": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "cart": null
+        },
+        {
+          "action": "Open the return cut from the station side",
+          "seconds": 93.95,
+          "position": [
+            44.32,
+            0.4,
+            24
+          ],
+          "form": "upright",
+          "speed": 4.43,
+          "context": "RETURN CUT OPEN",
+          "progress": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "cart": null
+        },
+        {
+          "action": "Close the first-visit loop at the starting bay",
+          "seconds": 103.42,
+          "position": [
+            14,
+            0.4,
+            7.18
+          ],
+          "form": "upright",
+          "speed": 0.2,
+          "context": "RETRY MOVEMENT LOOP",
+          "progress": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "cart": null
+        }
+      ],
+      "events": [
+        {
+          "id": "ring",
+          "text": "1 / 4 movement markers",
+          "t": 1.07
+        },
+        {
+          "id": "ring",
+          "text": "2 / 4 movement markers",
+          "t": 2.25
+        },
+        {
+          "id": "ring",
+          "text": "3 / 4 movement markers",
+          "t": 3.42
+        },
+        {
+          "id": "ring",
+          "text": "4 / 4 movement markers",
+          "t": 4.58
+        },
+        {
+          "id": "rev_start",
+          "text": "",
+          "t": 7.5
+        },
+        {
+          "id": "brake",
+          "text": "Stopped in the bay. Movement loop complete.",
+          "t": 7.52
+        },
+        {
+          "id": "practice",
+          "text": "Rev circuit: release a charge, pass five diamonds, brake in the last bay.",
+          "t": 11.87
+        },
+        {
+          "id": "rev_start",
+          "text": "",
+          "t": 12.13
+        },
+        {
+          "id": "rev_go",
+          "text": "",
+          "t": 12.8
+        },
+        {
+          "id": "rev_marker",
+          "text": "Rev marker 1 / 5",
+          "t": 13.52
+        },
+        {
+          "id": "rev_marker",
+          "text": "Rev marker 2 / 5",
+          "t": 14.83
+        },
+        {
+          "id": "rev_marker",
+          "text": "Rev marker 3 / 5",
+          "t": 16.58
+        },
+        {
+          "id": "rev_marker",
+          "text": "Rev marker 4 / 5",
+          "t": 18.8
+        },
+        {
+          "id": "rev_marker",
+          "text": "Rev marker 5 / 5",
+          "t": 20.78
+        },
+        {
+          "id": "rev_start",
+          "text": "",
+          "t": 21.65
+        },
+        {
+          "id": "rev_complete",
+          "text": "Rev circuit complete. Time recorded at the start post.",
+          "t": 21.67
+        },
+        {
+          "id": "thrust",
+          "text": "",
+          "t": 22.73
+        },
+        {
+          "id": "cut",
+          "text": "Poke cut the brambles. The route is open.",
+          "t": 22.73
+        },
+        {
+          "id": "legs",
+          "text": "Practice legs borrowed. Swap them freely.",
+          "t": 26.9
+        },
+        {
+          "id": "practice",
+          "text": "Body relay: high step, low cut, reassemble, high target.",
+          "t": 28.28
+        },
+        {
+          "id": "jump",
+          "text": "",
+          "t": 29.68
+        },
+        {
+          "id": "shelf",
+          "text": "High ledge reached.",
+          "t": 30.23
+        },
+        {
+          "id": "practice",
+          "text": "High step complete. Collapse for the low cut.",
+          "t": 30.23
+        },
+        {
+          "id": "land",
+          "text": "",
+          "t": 31.52
+        },
+        {
+          "id": "swap",
+          "text": "Torso: low and quick.",
+          "t": 31.57
+        },
+        {
+          "id": "shortcut",
+          "text": "Low cut crossed. It also works in reverse.",
+          "t": 33.1
+        },
+        {
+          "id": "passage",
+          "text": "practice crossed from west",
+          "t": 33.1
+        },
+        {
+          "id": "practice",
+          "text": "Low cut complete. Reassemble for the high target.",
+          "t": 33.1
+        },
+        {
+          "id": "swap",
+          "text": "Legs: a higher jump.",
+          "t": 33.27
+        },
+        {
+          "id": "jump",
+          "text": "",
+          "t": 34.1
+        },
+        {
+          "id": "thrust",
+          "text": "",
+          "t": 35.02
+        },
+        {
+          "id": "bell",
+          "text": "Clean hit.",
+          "t": 35.02
+        },
+        {
+          "id": "body_complete",
+          "text": "Body relay complete. The high target records your time.",
+          "t": 35.02
+        },
+        {
+          "id": "land",
+          "text": "",
+          "t": 36.1
+        },
+        {
+          "id": "board",
+          "text": "Franken Line connected. Choose a branch with left or right.",
+          "t": 63.53
+        },
+        {
+          "id": "branch",
+          "text": "Belfry Express",
+          "t": 69.52
+        },
+        {
+          "id": "arrive",
+          "text": "Belfry Works reached. The platform connects back to Dead End.",
+          "t": 74.88
+        },
+        {
+          "id": "complete",
+          "text": "Five actions connected. Keep exploring or return for another route.",
+          "t": 74.88
+        },
+        {
+          "id": "board",
+          "text": "Returning to Dead End.",
+          "t": 74.9
+        },
+        {
+          "id": "arrive",
+          "text": "Dead End. Follow squares to open the return cut and close the loop.",
+          "t": 86.1
+        },
+        {
+          "id": "return_cut",
+          "text": "Return cut open. Follow squares to the starting bay.",
+          "t": 93.95
+        },
+        {
+          "id": "loop_complete",
+          "text": "First-visit loop closed. Both approaches and advanced practice remain open.",
+          "t": 103.42
+        }
+      ]
+    },
+    "inner-no-coaching": {
+      "fixture": "Fresh Lab and ordinary action inputs, no sign or coaching interaction",
+      "seconds": 100.18,
+      "loopClosedSeconds": 99.85,
+      "fiveActionsSeconds": 84.38,
+      "revBestSeconds": null,
+      "bodyBestSeconds": null,
+      "approaches": [
+        "inner"
+      ],
+      "scenicHopsBest": 3,
+      "waypoints": [
+        {
+          "action": "Fresh launch",
+          "seconds": 0,
+          "position": [
+            -4,
+            0.5,
+            7
+          ],
+          "form": "torso",
+          "speed": 0,
+          "context": "",
+          "progress": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "cart": null
+        },
+        {
+          "action": "Braked at the original bay",
+          "seconds": 7.52,
+          "position": [
+            13.44,
+            0.5,
+            6.19
+          ],
+          "form": "torso",
+          "speed": 0.5,
+          "context": "RETRY MOVEMENT LOOP",
+          "progress": [
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          "cart": null
+        },
+        {
+          "action": "Poke the inner brambles",
+          "seconds": 15.13,
+          "position": [
+            37.45,
+            0.5,
+            40
+          ],
+          "form": "torso",
+          "speed": 7.93,
+          "context": "",
+          "progress": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "cart": null
+        },
+        {
+          "action": "Stay upright around the north bypass",
+          "seconds": 29.47,
+          "position": [
+            82,
+            0.4,
+            24.4
+          ],
+          "form": "upright",
+          "speed": 5,
+          "context": "",
+          "progress": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "cart": null
+        },
+        {
+          "action": "Enter Scenic Skull Loop",
+          "seconds": 44.83,
+          "position": [
+            56,
+            6,
+            -38
+          ],
+          "form": "upright",
+          "speed": 0,
+          "context": "",
+          "progress": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "cart": "seg_scenic"
+        },
+        {
+          "action": "Arrive at Belfry Works",
+          "seconds": 57.23,
+          "position": [
+            18,
+            15,
+            -46
+          ],
+          "form": "upright",
+          "speed": 0,
+          "context": "RETURN TO DEAD END",
+          "progress": [
+            true,
+            true,
+            false,
+            false,
+            true
+          ],
+          "cart": null
+        },
+        {
+          "action": "Return to Dead End",
+          "seconds": 68.45,
+          "position": [
+            58.2,
+            0.5,
+            0
+          ],
+          "form": "upright",
+          "speed": 0,
+          "context": "RIDE TO BELFRY",
+          "progress": [
+            true,
+            true,
+            false,
+            false,
+            true
+          ],
+          "cart": null
+        },
+        {
+          "action": "Earn first passage credit from the east",
+          "seconds": 84.7,
+          "position": [
+            66.41,
+            0.5,
+            48
+          ],
+          "form": "torso",
+          "speed": 6.5,
+          "context": "",
+          "progress": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "cart": null
+        },
+        {
+          "action": "Open the return cut from the station side",
+          "seconds": 92.13,
+          "position": [
+            44,
+            0.5,
+            24.24
+          ],
+          "form": "torso",
+          "speed": 6.32,
+          "context": "RETURN CUT OPEN",
+          "progress": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "cart": null
+        },
+        {
+          "action": "Close the first-visit loop at the starting bay",
+          "seconds": 99.85,
+          "position": [
+            14,
+            0.5,
+            6.52
+          ],
+          "form": "torso",
+          "speed": 0.5,
+          "context": "RETRY MOVEMENT LOOP",
+          "progress": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "cart": null
+        }
+      ],
+      "events": [
+        {
+          "id": "ring",
+          "text": "1 / 4 movement markers",
+          "t": 1.07
+        },
+        {
+          "id": "ring",
+          "text": "2 / 4 movement markers",
+          "t": 2.25
+        },
+        {
+          "id": "ring",
+          "text": "3 / 4 movement markers",
+          "t": 3.42
+        },
+        {
+          "id": "ring",
+          "text": "4 / 4 movement markers",
+          "t": 4.58
+        },
+        {
+          "id": "rev_start",
+          "text": "",
+          "t": 7.5
+        },
+        {
+          "id": "brake",
+          "text": "Stopped in the bay. Movement loop complete.",
+          "t": 7.52
+        },
+        {
+          "id": "thrust",
+          "text": "",
+          "t": 15.12
+        },
+        {
+          "id": "cut",
+          "text": "Poke cut the brambles. The route is open.",
+          "t": 15.13
+        },
+        {
+          "id": "legs",
+          "text": "Practice legs borrowed. Swap them freely.",
+          "t": 18.4
+        },
+        {
+          "id": "jump",
+          "text": "",
+          "t": 19.62
+        },
+        {
+          "id": "shelf",
+          "text": "High ledge reached.",
+          "t": 20.07
+        },
+        {
+          "id": "land",
+          "text": "",
+          "t": 21.35
+        },
+        {
+          "id": "board",
+          "text": "Franken Line connected. Choose a branch with left or right.",
+          "t": 38.85
+        },
+        {
+          "id": "branch",
+          "text": "Scenic Skull Loop",
+          "t": 44.83
+        },
+        {
+          "id": "jump",
+          "text": "",
+          "t": 47.8
+        },
+        {
+          "id": "hop_clear",
+          "text": "Clean cart hop.",
+          "t": 48.07
+        },
+        {
+          "id": "jump",
+          "text": "",
+          "t": 50.22
+        },
+        {
+          "id": "hop_clear",
+          "text": "Clean cart hop.",
+          "t": 50.5
+        },
+        {
+          "id": "jump",
+          "text": "",
+          "t": 52.43
+        },
+        {
+          "id": "hop_clear",
+          "text": "Clean cart hop.",
+          "t": 52.7
+        },
+        {
+          "id": "arrive",
+          "text": "Belfry Works reached. The platform connects back to Dead End.",
+          "t": 57.23
+        },
+        {
+          "id": "board",
+          "text": "Returning to Dead End.",
+          "t": 57.25
+        },
+        {
+          "id": "arrive",
+          "text": "Dead End. Follow squares to open the return cut and close the loop.",
+          "t": 68.45
+        },
+        {
+          "id": "swap",
+          "text": "Torso: low and quick.",
+          "t": 82.8
+        },
+        {
+          "id": "shortcut",
+          "text": "Low cut crossed. It also works in reverse.",
+          "t": 84.38
+        },
+        {
+          "id": "passage",
+          "text": "practice crossed from east",
+          "t": 84.38
+        },
+        {
+          "id": "complete",
+          "text": "Five actions connected. Keep exploring or return for another route.",
+          "t": 84.38
+        },
+        {
+          "id": "return_cut",
+          "text": "Return cut open. Follow squares to the starting bay.",
+          "t": 92.13
+        },
+        {
+          "id": "rev_start",
+          "text": "",
+          "t": 99.83
+        },
+        {
+          "id": "loop_complete",
+          "text": "First-visit loop closed. Both approaches and advanced practice remain open.",
+          "t": 99.85
+        }
+      ]
+    },
+    "interrupted-passage": {
+      "fixture": "Isolated positioning fixture, then ordinary action inputs",
+      "seconds": 8.87,
+      "loopClosedSeconds": null,
+      "fiveActionsSeconds": null,
+      "revBestSeconds": null,
+      "bodyBestSeconds": null,
+      "approaches": [],
+      "scenicHopsBest": 0,
+      "waypoints": [
+        {
+          "action": "Enter from the west without crossing",
+          "seconds": 0.88,
+          "position": [
+            70.56,
+            0.5,
+            48
+          ],
+          "form": "torso",
+          "speed": 6.5,
+          "context": "",
+          "progress": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "cart": null
+        },
+        {
+          "action": "Reach the east mouth with no passage credit",
+          "seconds": 8.87,
+          "position": [
+            79.11,
+            0.5,
+            47.59
+          ],
+          "form": "torso",
+          "speed": 6.5,
+          "context": "",
+          "progress": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "cart": null
+        }
+      ],
+      "events": []
+    }
+  }
+}

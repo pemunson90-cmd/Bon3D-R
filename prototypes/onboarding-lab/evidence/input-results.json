@@ -1,0 +1,17 @@
+{
+  "scope": "Node event stubs only. No browser, real DOM, physical input, rendering, or accessibility observation.",
+  "results": [
+    {
+      "name": "Keyboard actions are edges; movement and held jump coexist",
+      "result": "pass"
+    },
+    {
+      "name": "Independent touch pointers release safely and blur clears the stick",
+      "result": "pass"
+    },
+    {
+      "name": "Gamepad starts, pauses, resumes, and requires neutral before gameplay",
+      "result": "pass"
+    }
+  ]
+}

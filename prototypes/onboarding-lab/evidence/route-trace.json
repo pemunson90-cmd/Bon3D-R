@@ -1,0 +1,826 @@
+{
+  "scope": "Synthetic fixed-step simulation using action inputs. Browser rendering and physical controls were outside this run.",
+  "fiveLessonsCompleteSeconds": 27.15,
+  "fullRouteSeconds": 101.23,
+  "route": [
+    {
+      "action": "Fresh launch",
+      "time": 0,
+      "position": {
+        "x": -4,
+        "y": 0.5,
+        "z": 7
+      },
+      "form": "torso",
+      "speed": 0,
+      "lessonProgress": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "context": "",
+      "cartSegment": null
+    },
+    {
+      "action": "Pass marker 1",
+      "time": 1.07,
+      "position": {
+        "x": 1.7,
+        "y": 0.5,
+        "z": 6.19
+      },
+      "form": "torso",
+      "speed": 6.5,
+      "lessonProgress": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "context": "",
+      "cartSegment": null
+    },
+    {
+      "action": "Pass marker 2",
+      "time": 2.25,
+      "position": {
+        "x": 7.96,
+        "y": 0.5,
+        "z": 1.76
+      },
+      "form": "torso",
+      "speed": 6.5,
+      "lessonProgress": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "context": "",
+      "cartSegment": null
+    },
+    {
+      "action": "Pass marker 3",
+      "time": 3.42,
+      "position": {
+        "x": 4.71,
+        "y": 0.5,
+        "z": -3.98
+      },
+      "form": "torso",
+      "speed": 6.5,
+      "lessonProgress": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "context": "",
+      "cartSegment": null
+    },
+    {
+      "action": "Pass marker 4",
+      "time": 4.58,
+      "position": {
+        "x": -0.96,
+        "y": 0.5,
+        "z": -0.73
+      },
+      "form": "torso",
+      "speed": 6.5,
+      "lessonProgress": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "context": "",
+      "cartSegment": null
+    },
+    {
+      "action": "Brake in the bay",
+      "time": 7.5,
+      "position": {
+        "x": 13.34,
+        "y": 0.5,
+        "z": 6.15
+      },
+      "form": "torso",
+      "speed": 0.5,
+      "lessonProgress": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "context": "RETRY MOVEMENT LOOP",
+      "cartSegment": null
+    },
+    {
+      "action": "Cut the brambles",
+      "time": 8.27,
+      "position": {
+        "x": 17.4,
+        "y": 0.5,
+        "z": 6.01
+      },
+      "form": "torso",
+      "speed": 7.93,
+      "lessonProgress": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "context": "",
+      "cartSegment": null
+    },
+    {
+      "action": "Borrow legs",
+      "time": 9.5,
+      "position": {
+        "x": 25.64,
+        "y": 0.7,
+        "z": 6
+      },
+      "form": "upright",
+      "speed": 5.93,
+      "lessonProgress": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "context": "LEGS EQUIPPED",
+      "cartSegment": null
+    },
+    {
+      "action": "Land on the high shelf",
+      "time": 10.98,
+      "position": {
+        "x": 33.08,
+        "y": 1.7,
+        "z": 6
+      },
+      "form": "upright",
+      "speed": 5,
+      "lessonProgress": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "context": "",
+      "cartSegment": null
+    },
+    {
+      "action": "Swap to torso",
+      "time": 12.9,
+      "position": {
+        "x": 42.66,
+        "y": 0.5,
+        "z": 6
+      },
+      "form": "torso",
+      "speed": 4.82,
+      "lessonProgress": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "context": "",
+      "cartSegment": null
+    },
+    {
+      "action": "Try to stand inside the low cut",
+      "time": 13.88,
+      "position": {
+        "x": 48.99,
+        "y": 0.5,
+        "z": 6
+      },
+      "form": "torso",
+      "speed": 6.32,
+      "lessonProgress": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "context": "",
+      "cartSegment": null
+    },
+    {
+      "action": "Exit the low cut",
+      "time": 14.58,
+      "position": {
+        "x": 53.54,
+        "y": 0.5,
+        "z": 6
+      },
+      "form": "torso",
+      "speed": 6.5,
+      "lessonProgress": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "context": "",
+      "cartSegment": null
+    },
+    {
+      "action": "Enter seg_direct",
+      "time": 21.78,
+      "position": {
+        "x": 56,
+        "y": 6,
+        "z": -38
+      },
+      "form": "torso",
+      "speed": 0,
+      "lessonProgress": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "context": "",
+      "cartSegment": "seg_direct"
+    },
+    {
+      "action": "Arrive at RETURN TO DEAD END",
+      "time": 27.15,
+      "position": {
+        "x": 18,
+        "y": 15,
+        "z": -46
+      },
+      "form": "torso",
+      "speed": 0,
+      "lessonProgress": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "context": "RETURN TO DEAD END",
+      "cartSegment": null
+    },
+    {
+      "action": "Enter seg_direct",
+      "time": 29.25,
+      "position": {
+        "x": 26,
+        "y": 15.6,
+        "z": -50
+      },
+      "form": "torso",
+      "speed": 0,
+      "lessonProgress": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "context": "",
+      "cartSegment": "seg_direct"
+    },
+    {
+      "action": "Arrive at RIDE TO BELFRY",
+      "time": 38.37,
+      "position": {
+        "x": 58.2,
+        "y": 0.5,
+        "z": 0
+      },
+      "form": "torso",
+      "speed": 0,
+      "lessonProgress": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "context": "RIDE TO BELFRY",
+      "cartSegment": null
+    },
+    {
+      "action": "Enter seg_scenic",
+      "time": 44.37,
+      "position": {
+        "x": 56,
+        "y": 6,
+        "z": -38
+      },
+      "form": "torso",
+      "speed": 0,
+      "lessonProgress": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "context": "",
+      "cartSegment": "seg_scenic"
+    },
+    {
+      "action": "Arrive at RETURN TO DEAD END",
+      "time": 56.77,
+      "position": {
+        "x": 18,
+        "y": 15,
+        "z": -46
+      },
+      "form": "torso",
+      "speed": 0,
+      "lessonProgress": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "context": "RETURN TO DEAD END",
+      "cartSegment": null
+    },
+    {
+      "action": "Enter seg_direct",
+      "time": 58.87,
+      "position": {
+        "x": 26,
+        "y": 15.6,
+        "z": -50
+      },
+      "form": "torso",
+      "speed": 0,
+      "lessonProgress": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "context": "",
+      "cartSegment": "seg_direct"
+    },
+    {
+      "action": "Arrive at RIDE TO BELFRY",
+      "time": 67.98,
+      "position": {
+        "x": 58.2,
+        "y": 0.5,
+        "z": 0
+      },
+      "form": "torso",
+      "speed": 0,
+      "lessonProgress": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "context": "RIDE TO BELFRY",
+      "cartSegment": null
+    },
+    {
+      "action": "Enter seg_scenic",
+      "time": 73.98,
+      "position": {
+        "x": 56,
+        "y": 6,
+        "z": -38
+      },
+      "form": "torso",
+      "speed": 0,
+      "lessonProgress": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "context": "",
+      "cartSegment": "seg_scenic"
+    },
+    {
+      "action": "Arrive at RETURN TO DEAD END",
+      "time": 86.38,
+      "position": {
+        "x": 18,
+        "y": 15,
+        "z": -46
+      },
+      "form": "torso",
+      "speed": 0,
+      "lessonProgress": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "context": "RETURN TO DEAD END",
+      "cartSegment": null
+    },
+    {
+      "action": "Enter seg_direct",
+      "time": 88.48,
+      "position": {
+        "x": 26,
+        "y": 15.6,
+        "z": -50
+      },
+      "form": "torso",
+      "speed": 0,
+      "lessonProgress": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "context": "",
+      "cartSegment": "seg_direct"
+    },
+    {
+      "action": "Arrive at RIDE TO BELFRY",
+      "time": 97.6,
+      "position": {
+        "x": 58.2,
+        "y": 0.5,
+        "z": 0
+      },
+      "form": "torso",
+      "speed": 0,
+      "lessonProgress": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "context": "RIDE TO BELFRY",
+      "cartSegment": null
+    },
+    {
+      "action": "Recover to the platform checkpoint",
+      "time": 98.47,
+      "position": {
+        "x": 58.2,
+        "y": 0.5,
+        "z": 0
+      },
+      "form": "torso",
+      "speed": 0,
+      "lessonProgress": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "context": "RIDE TO BELFRY",
+      "cartSegment": null
+    },
+    {
+      "action": "Enter the low cut from the station side",
+      "time": 100.52,
+      "position": {
+        "x": 49.15,
+        "y": 0.5,
+        "z": 6
+      },
+      "form": "torso",
+      "speed": 6.5,
+      "lessonProgress": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "context": "",
+      "cartSegment": null
+    },
+    {
+      "action": "Exit the low cut on the shelf side",
+      "time": 101.23,
+      "position": {
+        "x": 44.49,
+        "y": 0.5,
+        "z": 6
+      },
+      "form": "torso",
+      "speed": 6.5,
+      "lessonProgress": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "context": "",
+      "cartSegment": null
+    }
+  ],
+  "events": [
+    {
+      "id": "ring",
+      "text": "1 / 4 movement markers",
+      "t": 1.07
+    },
+    {
+      "id": "ring",
+      "text": "2 / 4 movement markers",
+      "t": 2.25
+    },
+    {
+      "id": "ring",
+      "text": "3 / 4 movement markers",
+      "t": 3.42
+    },
+    {
+      "id": "ring",
+      "text": "4 / 4 movement markers",
+      "t": 4.58
+    },
+    {
+      "id": "rev_start",
+      "text": "",
+      "t": 7.48
+    },
+    {
+      "id": "brake",
+      "text": "Stopped in the bay. Movement loop complete.",
+      "t": 7.5
+    },
+    {
+      "id": "thrust",
+      "text": "",
+      "t": 8.25
+    },
+    {
+      "id": "cut",
+      "text": "Poke cut the brambles. The route is open.",
+      "t": 8.27
+    },
+    {
+      "id": "legs",
+      "text": "Practice legs borrowed. Swap them freely.",
+      "t": 9.5
+    },
+    {
+      "id": "jump",
+      "text": "",
+      "t": 10.55
+    },
+    {
+      "id": "shelf",
+      "text": "High ledge reached.",
+      "t": 10.98
+    },
+    {
+      "id": "land",
+      "text": "",
+      "t": 12.25
+    },
+    {
+      "id": "swap",
+      "text": "Torso: low and quick.",
+      "t": 12.9
+    },
+    {
+      "id": "blocked",
+      "text": "The low roof leaves no room to stand.",
+      "t": 13.88
+    },
+    {
+      "id": "shortcut",
+      "text": "Low cut crossed. It also works in reverse.",
+      "t": 14.35
+    },
+    {
+      "id": "passage",
+      "text": "original crossed from west",
+      "t": 14.35
+    },
+    {
+      "id": "board",
+      "text": "Franken Line connected. Choose a branch with left or right.",
+      "t": 15.8
+    },
+    {
+      "id": "branch",
+      "text": "Belfry Express",
+      "t": 21.78
+    },
+    {
+      "id": "arrive",
+      "text": "Belfry Works reached. The platform connects back to Dead End.",
+      "t": 27.15
+    },
+    {
+      "id": "complete",
+      "text": "Five actions connected. Keep exploring or return for another route.",
+      "t": 27.15
+    },
+    {
+      "id": "board",
+      "text": "Returning to Dead End.",
+      "t": 27.17
+    },
+    {
+      "id": "arrive",
+      "text": "Dead End. Follow squares to open the return cut and close the loop.",
+      "t": 38.37
+    },
+    {
+      "id": "board",
+      "text": "Franken Line connected. Choose a branch with left or right.",
+      "t": 38.38
+    },
+    {
+      "id": "branch",
+      "text": "Scenic Skull Loop",
+      "t": 44.37
+    },
+    {
+      "id": "hop_miss",
+      "text": "Bar clipped. The practice cart keeps going.",
+      "t": 47.6
+    },
+    {
+      "id": "hop_miss",
+      "text": "Bar clipped. The practice cart keeps going.",
+      "t": 50.03
+    },
+    {
+      "id": "hop_miss",
+      "text": "Bar clipped. The practice cart keeps going.",
+      "t": 52.23
+    },
+    {
+      "id": "arrive",
+      "text": "Belfry Works reached. The platform connects back to Dead End.",
+      "t": 56.77
+    },
+    {
+      "id": "board",
+      "text": "Returning to Dead End.",
+      "t": 56.78
+    },
+    {
+      "id": "arrive",
+      "text": "Dead End. Follow squares to open the return cut and close the loop.",
+      "t": 67.98
+    },
+    {
+      "id": "board",
+      "text": "Franken Line connected. Choose a branch with left or right.",
+      "t": 68
+    },
+    {
+      "id": "branch",
+      "text": "Scenic Skull Loop",
+      "t": 73.98
+    },
+    {
+      "id": "jump",
+      "text": "",
+      "t": 76.95
+    },
+    {
+      "id": "hop_clear",
+      "text": "Clean cart hop.",
+      "t": 77.22
+    },
+    {
+      "id": "jump",
+      "text": "",
+      "t": 79.37
+    },
+    {
+      "id": "hop_clear",
+      "text": "Clean cart hop.",
+      "t": 79.65
+    },
+    {
+      "id": "jump",
+      "text": "",
+      "t": 81.58
+    },
+    {
+      "id": "hop_clear",
+      "text": "Clean cart hop.",
+      "t": 81.85
+    },
+    {
+      "id": "arrive",
+      "text": "Belfry Works reached. The platform connects back to Dead End.",
+      "t": 86.38
+    },
+    {
+      "id": "board",
+      "text": "Returning to Dead End.",
+      "t": 86.4
+    },
+    {
+      "id": "arrive",
+      "text": "Dead End. Follow squares to open the return cut and close the loop.",
+      "t": 97.6
+    },
+    {
+      "id": "recover",
+      "text": "Back on safe ground. Practice progress kept.",
+      "t": 98.47
+    },
+    {
+      "id": "passage",
+      "text": "original crossed from east",
+      "t": 101.02
+    }
+  ],
+  "uprightBypassFixture": [
+    {
+      "action": "Begin upright on the shelf side",
+      "time": 0.02,
+      "position": {
+        "x": 43,
+        "y": 0.4,
+        "z": 6
+      },
+      "form": "upright",
+      "speed": 0,
+      "lessonProgress": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "context": "",
+      "cartSegment": null
+    },
+    {
+      "action": "Round the north end of the wall",
+      "time": 5.97,
+      "position": {
+        "x": 53.53,
+        "y": 0.4,
+        "z": -13.99
+      },
+      "form": "upright",
+      "speed": 5,
+      "lessonProgress": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "context": "",
+      "cartSegment": null
+    },
+    {
+      "action": "Reach the station entrance",
+      "time": 8.9,
+      "position": {
+        "x": 58.83,
+        "y": 0.4,
+        "z": -0.46
+      },
+      "form": "upright",
+      "speed": 5,
+      "lessonProgress": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "context": "RIDE TO BELFRY",
+      "cartSegment": null
+    }
+  ]
+}

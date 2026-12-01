@@ -1,0 +1,50 @@
+{
+  "scope": "Synthetic fixed-step simulation using action inputs. Browser rendering and physical controls were outside this run.",
+  "results": [
+    {
+      "name": "Movement markers and brake",
+      "fixture": "Fresh Lab, simulated ordinary inputs",
+      "result": "pass"
+    },
+    {
+      "name": "Poke cuts the brambles",
+      "fixture": "Fresh route continued through simulation",
+      "result": "pass"
+    },
+    {
+      "name": "Borrow legs, jump and swap",
+      "fixture": "Fresh route continued through simulation",
+      "result": "pass"
+    },
+    {
+      "name": "Low roof blocks assembly and the torso shortcut connects",
+      "fixture": "Fresh route inside the real practice cut",
+      "result": "pass"
+    },
+    {
+      "name": "Express branch, return, and Scenic branch",
+      "fixture": "Fresh route continued through simulation",
+      "result": "pass"
+    },
+    {
+      "name": "Recover to the current checkpoint",
+      "fixture": "Fresh route, same method the pause menu invokes",
+      "result": "pass"
+    },
+    {
+      "name": "Reuse the low cut from the station side",
+      "fixture": "Completed fresh route, simulated ordinary inputs",
+      "result": "pass"
+    },
+    {
+      "name": "Upright north bypass connects to the station",
+      "fixture": "Isolated fixture places the player after the shelf, with legs already borrowed",
+      "result": "pass"
+    },
+    {
+      "name": "Rev Roll cannot cut brambles",
+      "fixture": "Isolated fixture places a torso facing the barrier, then uses ordinary charge input",
+      "result": "pass"
+    }
+  ]
+}

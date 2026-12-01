@@ -1,0 +1,20 @@
+{
+  "scope": "Synthetic 60 Hz lab inputs with scripted steering. Prompt presentation, rendering, audio, physical devices, and human pacing are outside this run.",
+  "results": [
+    {
+      "id": "outer-first-visit",
+      "fixture": "Fresh Lab and ordinary action inputs, with optional timed practice",
+      "result": "pass"
+    },
+    {
+      "id": "inner-no-coaching",
+      "fixture": "Fresh Lab and ordinary action inputs, no sign or coaching interaction",
+      "result": "pass"
+    },
+    {
+      "id": "interrupted-passage",
+      "fixture": "Isolated positioning fixture, then ordinary action inputs",
+      "result": "pass"
+    }
+  ]
+}
