@@ -1,8 +1,10 @@
 # Bon3D/R Anatomy Lab
 
+Current version: **0.2.0 expanded trial park**. Active continuation: [HANDOFF_EXPANSION.md](HANDOFF_EXPANSION.md). The exact prior source and working 0.1.0 artifact were saved first in `checkpoints/pre-expansion-20261201-01/`, without overwriting any earlier checkpoint.
+
 Open **[Bon3D-R-Anatomy-Lab.html](Bon3D-R-Anatomy-Lab.html)** directly in a browser. It is one self-contained offline file, with procedural Three.js geometry, original synthesized feedback and no network requests, installation or server requirement. WebGL2 is required. The first input or Begin starts the timer. Controls opens a guide for the current experiment.
 
-This is a separate playable prototype candidate, not a core-game patch, canon ruling or balance document. Ten trials and one shared comparison yard are implemented. Browser rendering and actual device play were not observed because the prior browser permission denial was respected. Input-only simulation establishes route reachability, not human acceptance.
+This is a separate playable prototype candidate, not a core-game patch, canon ruling or balance document. Sixteen selectable courses now include ten focused trials, three longer combination runs, two cross-kit puzzles and the shared comparison yard. It opens on Canopy Marathon; the grouped course selector retains every earlier trial. Browser rendering and actual device play were not observed because the prior browser permission denial was respected. Input-only simulation establishes route reachability, not human acceptance.
 
 ## Experiments
 
@@ -19,8 +21,15 @@ This is a separate playable prototype candidate, not a core-game patch, canon ru
 | Growth Spurt | Pull a seed into its nursery, grow real collision surfaces and holds, then climb them | Mourning Wood |
 | Full Body Service | Collapse, rev through a hatch, launch off a ramp, rebuild in the air and glide | Bone Appetit |
 | Same Bones, Different Routes | Replay identical geometry with eight kits; use low passages, outer paths, roofs, wind or a Heart door | Comparison yard |
+| Canopy Marathon | A roughly 70 m continuous creek swing, two rooftop climbs and offset swing-to-Wing crossing | Mourning Wood |
+| Grand Service Circuit | A roughly 96 m route through compact launch, aerial reconstruction, landing-jump rhythm and wind ascent | Bone Appetit |
+| Whole Body Relay | A roughly 94 m Heart growth/climb, upper torso/Wing service run and high wind crown | Mourning Wood |
+| Nursery Exchange | Plant with Heart, swap to arms at the root dock, climb, swap to Wing on the canopy, then make two flights | Cross-kit growth puzzle |
+| Freight Exchange | Throw a battery with arms, swap to torso for a low service route, then swap to Heart to build a counterweight bridge | Cross-kit cargo puzzle |
 
-Required moves and rings are tracked separately. The finish only accepts a grounded arrival after both are complete. A fall restores the starting body and keeps solved steps for that attempt; Retry clears all attempt state. Parts are never lost. Standing inside a low roof is refused with feedback. No skull is restored and the hero does not speak.
+Required moves and rings are tracked separately. The finish only accepts a grounded arrival after both and all route stages are complete. Longer routes have gated recovery pads: a fall keeps your current kit and solved world state and returns to the latest activated pad. Retry clears the attempt and restores its original kit. Parts are never lost. Standing inside a low roof is refused with feedback. No skull is restored and the hero does not speak.
+
+Numbered rings emphasize the next outstanding target. Map displays route arrows; stage signs, station anatomy symbols, open shutter frames and labeled checkpoint flags distinguish interactions. The HUD shows a live stage guide, next ring, current kit and recovery point. Less text folds the longer guide while keeping the target. These are implemented readability changes; their actual visual comfort has not been observed.
 
 ## Controls
 
@@ -29,6 +38,7 @@ Required moves and rings are tracked separately. The finish only accepts a groun
 | Move | WASD / arrows, camera relative | Left joystick | Left stick / D-pad |
 | Jump / extra jump / hold glide | Space | JUMP | A |
 | Grab / release / carry / throw | E | GRAB | B |
+| Exchange kit at a physical station | E or kit selector | SWAP or kit selector | B |
 | Climb a held striped anchor | Forward / backward | Joystick forward / backward | Left stick forward / backward |
 | Release a grip upward / mantle | Space | JUMP | A |
 | Heart attraction | Hold Q | Hold HEART | Hold Y |
@@ -45,14 +55,15 @@ The first swing is easier when you jump near the bank edge and catch while risin
 
 ## Comparison and records
 
-Only the comparison yard enables the kit selector. Changing kit starts a clean attempt on the same geometry. Eight kits span torso, legs, arms, Wing, Heart and combinations. The broad perimeter is always available; shortcuts offer different movement vocabularies.
+The comparison yard enables unrestricted kit selection, which starts a clean attempt on the same geometry. The two cross-kit puzzles instead enable the selector only while grounded at an active station. E / B / SWAP cycles that station's listed kits without restarting the world. Remote, airborne, unavailable, cramped, attached or carrying exchanges are refused. Set down a load before exchanging. Eight kits span torso, legs, arms, Wing, Heart and combinations. The comparison yard's broad perimeter is always available.
 
-Completed runs record elapsed time, recoveries, maximum speed/height, grabs, form changes, move timeline and sampled route. The comparison course shows the selected kit's prior best route as a dashed ghost. A local table compares kits. Export runs produces a JSON download, including the current attempt. Records use a unique lab storage key and never access campaign saves. If storage is blocked for a local file, session records and export still work. Device timing is exploratory, not a balance verdict.
+Completed runs record elapsed time, recoveries, maximum speed/height, grabs, form changes, kit exchanges, stage arrival times, move timeline and sampled route including the active kit. The comparison course shows the selected kit's prior best route as a dashed ghost. A local table compares kits. Export runs includes current kit, original kit, checkpoint, stages and trace. Records use a unique lab storage key and never access campaign saves. If storage is blocked for a local file, session records and export still work. Device timing is exploratory, not a balance verdict.
 
 ## Local source and rebuild
 
 - `model.mjs`: independent fixed-step motor and interactions.
 - `courses.mjs`: all courses, kits, ring objectives and reversible atlas themes.
+- `kits.mjs`, `expansion-runs.mjs`, `expansion-puzzles.mjs`: independent capability catalog and new route modules.
 - `render.mjs`: procedural geometry, skeleton animation, state feedback, cameras and route ghost.
 - `controls.mjs`, `shell.html`, `style.css`, `app.mjs`: input, interface, audio and lab records.
 - `vendor/`: copied local Three.js 0.187.0 with its MIT license. No imported art.
@@ -60,8 +71,8 @@ Completed runs record elapsed time, recoveries, maximum speed/height, grabs, for
 
 Run `node prototypes/anatomy/build.mjs` from this checkout. It first looks for the local repo bundler, then the known installed bundler in the existing world checkout, read-only. Alternatively set `ANATOMY_ROLLDOWN` to an already installed `rolldown/dist/index.mjs`. No installation or network fallback is attempted. The resulting HTML has no dependency on either checkout.
 
-The bounded verification runners are optional explicit commands, never hooks: `verify-routes.mjs`, `verify-flight.mjs`, `verify-controls.mjs`, and `verify-state.mjs`. Each writes its scoped evidence under `evidence/`. See [QA.md](QA.md) for what they do and do not establish. No core test suite or build was run for this isolated prototype.
+The bounded verification runners are explicit commands, never hooks: `verify-routes.mjs`, `verify-flight.mjs`, `verify-controls.mjs`, `verify-state.mjs`, `verify-expansion-runs.mjs`, `verify-expansion-puzzles.mjs`, and `verify-expansion-invariants.mjs`. Each writes its scoped evidence under `evidence/`. See [QA.md](QA.md) for the exact checks run, failures found and evidence limits. No core test suite or build was run for this isolated prototype.
 
 ## Status and continuation
 
-Source created, standalone built, route/input simulation passed. Core integration: intentionally absent. Browser render, real feel, audio, Fold7, physical controller and owner acceptance: pending. Deployment: none. See [the unique handoff](../../docs/HANDOFF_ANATOMY_LAB_20261201.md) and [Dot staging instructions](DOT_HANDOFF.md). The candidate branch is `codex/bon3d-anatomy-20261201` only.
+Source created, standalone built, all eighteen simulated routes pass, and bounded input/state checks pass. Core integration is absent. Browser render, real feel, audio, Fold7, physical controller and owner acceptance remain pending. Deployment: none. See [current continuation](HANDOFF_EXPANSION.md) and [current Dot staging instructions](DOT_HANDOFF_EXPANSION.md). The candidate branch is `codex/bon3d-anatomy-20261201` only. Prior delivery history remains in the older handoff and checkpoint files.

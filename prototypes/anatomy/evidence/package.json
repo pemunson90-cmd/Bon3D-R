@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-01T22:03:32.781Z",
+  "at": "2026-12-01T22:24:56.646Z",
   "checks": [
     "One inline script parsed without execution",
     "No external HTML asset references",
@@ -10,32 +10,44 @@
   "scope": "Static package checks only. No browser, WebGL, audio or device was exercised.",
   "files": {
     "Bon3D-R-Anatomy-Lab.html": {
-      "bytes": 651619,
-      "sha256": "6181f41e3181a170b97adbab015832b6586dee226a0a47648cba772c732127cf"
+      "bytes": 684239,
+      "sha256": "509afb6759a9d570016c1617dcce7b39c69e058728d71dc9323c07fad3a49b59"
     },
     "CONTRACT.md": {
       "bytes": 5079,
       "sha256": "c8cb22608ba70302cb9c6283d096127bcf06c0ff5082a48dd0c86ea94c931345"
     },
     "DECISIONS.md": {
-      "bytes": 2603,
-      "sha256": "2d5ac48b3757c6594973af8093359b0d423a3d56f47c6be48bc96356ad8671de"
+      "bytes": 4503,
+      "sha256": "cf1c50bdf932499338d103df6bf12f751e0ce9778640c6a9217b6864ddc3e63f"
     },
     "DOT_HANDOFF.md": {
       "bytes": 2565,
       "sha256": "b86a106332c5c59fedccce64037bb8f96a37f5638649bb92eddccb182453e40f"
     },
+    "DOT_HANDOFF_EXPANSION.md": {
+      "bytes": 2360,
+      "sha256": "6d3361afd480371543d5a064293a14f9ae1de7475a02680daa973db77e23364b"
+    },
+    "EXPANSION_CONTRACT.md": {
+      "bytes": 4313,
+      "sha256": "f546f8ed6c438d9f93f22898db70dbcc28bec2d6d1bdd1e6fe6f529d55dcfefb"
+    },
+    "HANDOFF_EXPANSION.md": {
+      "bytes": 4357,
+      "sha256": "e83728f179620145832e1cd43101cdb72870f38f4fe434ffbf7c7de8c428db30"
+    },
     "QA.md": {
-      "bytes": 7482,
-      "sha256": "d8a1df53117321f3c8bc56fbffb280e54696e2b1d25364eb0dc58f4c3816b2cb"
+      "bytes": 14083,
+      "sha256": "810022760e52f5cc4c1c4ebfc6e28dc680a0196ffc6273cc716325ecd1637e44"
     },
     "README.md": {
-      "bytes": 6489,
-      "sha256": "a02c1ed0c313e9b5ac3eac2aca22b33e817fef416bdbf1b9aa85baa54105f719"
+      "bytes": 8929,
+      "sha256": "b421ef1cd1c647bb85ee7be050f4a162a2b0722d67b1d212c39e90ca8c4a2c6e"
     },
     "app.mjs": {
-      "bytes": 12315,
-      "sha256": "4e7a9ec395c337b91149b1c8412d1a8b6a715f37d599cdbe2a27e57409e453b8"
+      "bytes": 15363,
+      "sha256": "663322733d14a18119bd44cb15868a34cf2310a7a366351abac99e0d63059052"
     },
     "build.mjs": {
       "bytes": 2677,
@@ -46,32 +58,56 @@
       "sha256": "7d4c7c0be558dc248a912f3437ac09e499f7e3ee2ff454da69ce78b7e3202fab"
     },
     "courses.mjs": {
-      "bytes": 16663,
-      "sha256": "93fc3321b2ff5ee280a23a38cd5412bc28dda79abf9548986a95fa51efa06772"
+      "bytes": 15607,
+      "sha256": "7ad9611fbbd75b5cc5979403b7ac04a070f7b2bd1b724b95513e44330b9b41ce"
+    },
+    "expansion-puzzles.mjs": {
+      "bytes": 9846,
+      "sha256": "e3f350fab55e331ff0a1dd0bcd218c55de3021aedabe149959f4c8bfaec96bf3"
+    },
+    "expansion-runs.mjs": {
+      "bytes": 10428,
+      "sha256": "087fef2da21250ac06ea49613c0da7da7c54cc2dd0f0268007522b7e4639a80a"
+    },
+    "kits.mjs": {
+      "bytes": 1331,
+      "sha256": "be1e6cc938f58483d6033a0b35f7e9383aa34fec33cfa84d1e203b379e718ec1"
     },
     "model.mjs": {
-      "bytes": 15383,
-      "sha256": "bde3d788fe07f7833c4e6816f517a9e54b2c68fd6c3c0d85dfbe2b3f4c43e719"
+      "bytes": 19084,
+      "sha256": "4f20f79a18e09fe904b7e6061cb38b0dec5bff1663c9dde5845d1f2ac1e03428"
     },
     "package-receipt.mjs": {
       "bytes": 2063,
       "sha256": "ced495433728097c5bb1fe94a4b665f213186a046c010a133669d8d89551df2a"
     },
     "render.mjs": {
-      "bytes": 28926,
-      "sha256": "b2abb24be451a4d3a410f56c82921c7eeb35fde4e46bbd9fa9f66bf2519d26df"
+      "bytes": 39286,
+      "sha256": "ae974902dbff47137c434b520838b05a46d9cdf38a49d5737689576c452c394d"
     },
     "shell.html": {
-      "bytes": 8297,
-      "sha256": "09396916ba5b1fcda8c043065a330a288d3e56691cfe9e2274f3bc182cda3143"
+      "bytes": 9120,
+      "sha256": "cb04218ba46df0d3247a411fc43777d14579279a0adf4d3136f6d01b9919bb14"
     },
     "style.css": {
-      "bytes": 15636,
-      "sha256": "f77321a80e0b423433d00b60fa2f5b04b0e5506ffe58afb4a23744c78cda3898"
+      "bytes": 17022,
+      "sha256": "88a2d928f191178c2482b3e78c9c4a474ea6ef2710ccc7ee35e66067ce837168"
     },
     "verify-controls.mjs": {
       "bytes": 9838,
       "sha256": "0f3e3b53238ccf32bcd3d86ba489a3e72e1a11e47248a3eb723af9796df463c0"
+    },
+    "verify-expansion-invariants.mjs": {
+      "bytes": 12538,
+      "sha256": "bf8cd14b7ce448983886435eeebb448bb50bed059aacd26149165cbb2238900d"
+    },
+    "verify-expansion-puzzles.mjs": {
+      "bytes": 5103,
+      "sha256": "9a64df4c6c39b8afd1a25c6b90460d3bcac32f4d79361c2d27717b0faa16143d"
+    },
+    "verify-expansion-runs.mjs": {
+      "bytes": 6015,
+      "sha256": "34163eb490b5c845d9f83af27b1e259de86096fcf883e0841f902d43fece7dd7"
     },
     "verify-flight.mjs": {
       "bytes": 3100,

@@ -19,3 +19,19 @@ These choices apply only to the standalone anatomy lab. They add no campaign can
 | AL13 | Respect prior browser gate denial | Code/build/input simulation evidence is reported separately from unobserved rendering and human play |
 
 No predecessor lore was authored. Atlas names and decorative motifs are reversible lab contexts taken from PDD section 16. The root continuity ledger therefore remains unchanged.
+
+## Expansion choices, 2026-12-01
+
+| ID | Choice | Reason and boundary |
+|---|---|---|
+| AL14 | Preserve exact 0.1.0 source/build first; add five courses without replacing old trials | Owner requested a larger actual playable and reversible checkpoints |
+| AL15 | Three linked runs of approximately 70-96 m, with three stages each | Chain tested movement vocabulary into sustained routes with turns and recovery points, rather than adding flat distance |
+| AL16 | Two physical-station cross-kit puzzles, each with two exchanges | Kit changes preserve real world state; Heart-grown holds support later arms, and a battery-opened route supports torso then Heart salvage |
+| AL17 | Station authority is grounded contact, allowed kit list, active mechanism and clear body/load state | Prevent remote or airborne anatomy changes from bypassing the authored puzzle |
+| AL18 | Gated recovery pads keep current kit and solved steps; Retry restores original kit | Longer attempts need forgiving continuation and a clear clean-run boundary |
+| AL19 | Stage arrival times and active-kit traces extend lab records | Make whole paths reviewable without claiming balance or human feel acceptance |
+| AL20 | Numbered current-ring emphasis, map arrows, station glyphs, recovery flags and optional compact HUD | Improve readability through actual geometry and interface state; browser presentation remains unobserved |
+| AL21 | Cache collision lists until a socket changes; reuse renderer vectors and wind orientation | Remove avoidable repeated allocation in larger routes; no measured latency improvement is claimed |
+| AL22 | Explicitly initialize all Wing/Heart effect flags on a new attempt | A bounded Retry fixture reproduced stale state; final invariant rerun verifies the reset |
+
+No core game constants, camera, runtime or saves were modified by this expansion. All choices remain local prototype defaults.

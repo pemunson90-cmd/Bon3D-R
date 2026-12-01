@@ -6,6 +6,16 @@ const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
 const isActive = (lab, item) => !item.requires || lab.latched.has(item.requires);
 const vec = (p) => new THREE.Vector3(p.x, p.y, p.z);
 
+// Pure cue decisions are inspectable without creating a browser or graphics context.
+export function routeReadability(lab) {
+  const rings=lab.course.rings||[];
+  const nextRingIndex=rings.findIndex(r=>!lab.collected.has(r.id));
+  const stages=(lab.course.stages||[]).map(s=>(s.rings||[]).every(id=>lab.collected.has(id))&&(s.events||[]).every(id=>lab.events.has(id)));
+  const stageIndex=stages.findIndex(done=>!done);
+  return {nextRingIndex,stageIndex,stages,
+    finishReady:rings.every(r=>lab.collected.has(r.id))&&(lab.course.requirements||[]).every(id=>lab.events.has(id))&&stages.every(Boolean)};
+}
+
 function rampGeometry(p) {
   const x = p.w / 2, z = p.d / 2, sy = (p.slopeX || 0) * x;
   const vertices = new Float32Array([
@@ -77,6 +87,33 @@ export function createRenderer(canvas) {
     const sprite = new THREE.Sprite(m); sprite.scale.set(size * 6.4, size, 1);
     sprite.userData.label = true; return sprite;
   }
+  function badge(text,color='#fff4d9',size=0.72) {
+    const c=document.createElement('canvas');c.width=c.height=128;
+    const ctx=c.getContext('2d');
+    ctx.fillStyle='#10212bf5';ctx.beginPath();ctx.arc(64,64,57,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle=color;ctx.lineWidth=5;ctx.stroke();ctx.fillStyle=color;
+    ctx.font='800 56px system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,64,67,108);
+    const texture=new THREE.CanvasTexture(c);texture.colorSpace=THREE.SRGBColorSpace;
+    const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true,depthWrite:false}));
+    sprite.scale.set(size,size,1);sprite.userData.label=true;return sprite;
+  }
+  function kitGlyph(id,parent,x,y,z) {
+    const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);
+    const hasArms=['arms','armwing','heartarms','all'].includes(id);
+    const hasWing=['wing','armwing','all'].includes(id);
+    const hasHeart=['heart','heartarms','all'].includes(id);
+    for(let i=0;i<3;i++){const rib=ring(.16,PAL.bone,g,.026);rib.scale.y=.45;rib.position.y=.12+i*.12;}
+    rod({x:0,y:.05,z:0},{x:0,y:.52,z:0},.026,PAL.bone,g);
+    if(id!=='torso')for(const side of [-1,1])rod({x:side*.09,y:.02,z:0},{x:side*.15,y:-.42,z:.04},.033,PAL.bone,g);
+    if(hasArms)for(const side of [-1,1])rod({x:side*.2,y:.43,z:0},{x:side*.39,y:.08,z:.03},.03,PAL.gold,g);
+    if(hasWing)for(const side of [-1,1]){
+      const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute([side*.12,.38,0,side*.67,.55,0,side*.47,.04,0],3));geo.computeVertexNormals();
+      mesh(geo,PAL.cyan,g,{side:THREE.DoubleSide});
+    }
+    if(hasHeart){ball(.08,PAL.heart,g,-.035,.31,.06);ball(.08,PAL.heart,g,.035,.31,.06);const tip=mesh(new THREE.ConeGeometry(.1,.16,3),PAL.heart,g);tip.rotation.z=Math.PI;tip.position.set(0,.22,.06);}
+    if(id==='torso')g.rotation.z=Math.PI/2;
+    return g;
+  }
 
   // The hero deliberately has no skull. Arms and legs are visible only when available.
   const hero = new THREE.Group(); dynamic.add(hero);
@@ -145,10 +182,12 @@ export function createRenderer(canvas) {
 
   let course = null, yaw = Math.PI/2, pitch = 0.53, view = 'follow', fresh = true;
   let platformEntries = [], anchorEntries = [], gateEntries = [], windEntries = [], objectEntries = new Map(), ringEntries = [], socketEntries = [], goalEntry;
+  let stationEntries=[], checkpointEntries=[], signEntries=[], routeEntries=[];
   let occluders = [];
   const aim = new THREE.Vector3(), follow = new THREE.Vector3(), raycaster = new THREE.Raycaster();
   const desired = new THREE.Vector3(), camDelta = new THREE.Vector3();
   const up = new THREE.Vector3(0,1,0);
+  const mapCenter=new THREE.Vector3(),mapOffset=new THREE.Vector3(),visibleOccluders=[];
 
   function disposeTree(group) {
     group.traverse(n => {
@@ -226,6 +265,7 @@ export function createRenderer(canvas) {
   function load(next) {
     disposeTree(world); course = next; fresh = true; yaw = Math.PI/2; pitch = 0.53; view = 'follow'; ghostSource=null; ghost.visible=false;
     platformEntries = []; anchorEntries = []; gateEntries = []; windEntries = []; objectEntries = new Map(); ringEntries = []; socketEntries = []; occluders=[];
+    stationEntries=[];checkpointEntries=[];signEntries=[];routeEntries=[];
     const accent = next.color || PAL.cyan;
     for (const p of next.platforms) {
       const g = new THREE.Group(); world.add(g);
@@ -263,14 +303,14 @@ export function createRenderer(canvas) {
     }
     for (const w of next.winds||[]) {
       const g=new THREE.Group(); g.position.set(w.x,w.y,w.z); world.add(g);
-      const lines=[];
+      const lines=[],direction=new THREE.Vector3(w.vx||0,w.vy||1,w.vz||0).normalize();
       for(let i=0;i<18;i++) {
         const line=mesh(new THREE.CylinderGeometry(0.025,0.025,0.8,4),PAL.cyan,g,{transparent:true,opacity:0.5,emissive:PAL.cyan,emissiveIntensity:0.5});
-        line.userData.seed=i; lines.push(line);
+        line.userData.seed=i;line.quaternion.setFromUnitVectors(up,direction);lines.push(line);
       }
       const base=ring(Math.min(w.w,w.d)*0.44,PAL.cyan,g,0.035,{transparent:true,opacity:0.6}); base.rotation.x=-Math.PI/2; base.position.y=-w.h/2+0.06;
       const tag=label('WIND  /  HOLD JUMP','#a6e9df',0.45); tag.position.set(0,w.h/2+0.55,0); g.add(tag);
-      windEntries.push({data:w,group:g,lines});
+      windEntries.push({data:w,group:g,lines,direction});
     }
     for (const o of next.objects||[]) {
       const g=new THREE.Group(); world.add(g);
@@ -291,21 +331,74 @@ export function createRenderer(canvas) {
       const r=ring(s.r,PAL.heart,g,0.075,{emissive:PAL.heart,emissiveIntensity:0.25}); r.rotation.x=-Math.PI/2;
       const inset=mesh(new THREE.CircleGeometry(s.r*0.82,24),PAL.heart,g,{transparent:true,opacity:0.18,depthWrite:false}); inset.rotation.x=-Math.PI/2; inset.position.y=0.005;
       const tag=label(s.label||'OBJECT SOCKET','#ffb7cd',0.45); tag.position.y=1.8; g.add(tag);
-      socketEntries.push({data:s,group:g,ring:r,inset,tag});
+      const doneTag=label('LATCHED / ROUTE OPEN','#b1f5db',.45);doneTag.position.y=1.8;doneTag.visible=false;g.add(doneTag);
+      socketEntries.push({data:s,group:g,ring:r,inset,tag,doneTag});
     }
     for(const gate of next.gates||[]) {
       const g=new THREE.Group(); world.add(g); g.position.set(gate.x,gate.y-gate.h/2,gate.z);
       const m=box(gate.w,gate.h,gate.d,0xb0576b,g,0,0,0,{transparent:true,opacity:0.78}); occluders.push(m);
       const edge=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:PAL.heart})); g.add(edge);
       const tag=label('SOCKET LOCK','#ffb7cd',0.45); tag.position.y=gate.h/2+0.55; g.add(tag);
-      gateEntries.push({data:gate,group:g});
+      const openFrame=new THREE.Group();openFrame.position.copy(g.position);world.add(openFrame);
+      for(const side of [-1,1])box(.13,gate.h,.13,PAL.cyan,openFrame,0,0,side*gate.d/2,{emissive:PAL.cyan,emissiveIntensity:.2});
+      box(.13,.13,gate.d,PAL.cyan,openFrame,0,gate.h/2,0);
+      const openTag=label('OPEN / SOCKET LATCHED','#b1f5db',.45);openTag.position.y=gate.h/2+.55;openFrame.add(openTag);openFrame.visible=false;
+      gateEntries.push({data:gate,group:g,openFrame});
     }
-    for(const r of next.rings||[]) {
+    for(const [index,r] of (next.rings||[]).entries()) {
       const g=new THREE.Group(); g.position.set(r.x,r.y,r.z); world.add(g);
       const m=ring(Math.min(r.r,1.1),PAL.gold,g,0.065,{emissive:PAL.gold,emissiveIntensity:0.3}); m.rotation.y=Math.PI/2;
       const core=ball(0.13,PAL.gold,g,0,0,0,{emissive:PAL.gold,emissiveIntensity:0.6});
-      const tag=label(r.label||'MEMORY', '#ffda92',0.36); tag.position.y=Math.min(r.r,1.1)+0.5; g.add(tag);
-      ringEntries.push({data:r,group:g,ring:m,core});
+      const tag=label(`${String(index+1).padStart(2,'0')} / ${r.label||'MEMORY'}`, '#ffda92',0.36); tag.position.y=Math.min(r.r,1.1)+0.55; g.add(tag);
+      const number=badge(String(index+1).padStart(2,'0'));number.position.y=.36;g.add(number);
+      const constraint=r.kit?`KIT / ${r.kit.toUpperCase()}`:r.form?`BODY / ${r.form==='torso'?'TORSO':'LEGS'}`:'';
+      const kitTag=constraint?label(constraint,'#ffb59d',.3):null;if(kitTag){kitTag.position.y=-Math.min(r.r,1.1)-.25;g.add(kitTag);}
+      ringEntries.push({data:r,group:g,ring:m,core,tag,number,kitTag,index});
+    }
+    // Overview-only arrows indicate ring order, not traversable bridges or a suggested jump arc.
+    const routePoints=[next.spawn,...(next.rings||[]),next.goal];
+    for(let i=1;i<routePoints.length;i++){
+      const from=vec(routePoints[i-1]).add(new THREE.Vector3(0,1.1,0)),to=vec(routePoints[i]).add(new THREE.Vector3(0,1.1,0));
+      const delta=to.clone().sub(from),length=delta.length();if(length<.05)continue;
+      const direction=delta.clone().normalize();
+      const g=new THREE.Group();world.add(g);
+      const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints([from,to]),new THREE.LineDashedMaterial({color:PAL.cyan,dashSize:.45,gapSize:.3,transparent:true,opacity:.5}));line.computeLineDistances();g.add(line);
+      const head=mesh(new THREE.ConeGeometry(.25,.7,3),PAL.cyan,g,{emissive:PAL.cyan,emissiveIntensity:.3});head.position.copy(from).addScaledVector(delta,.65);head.quaternion.setFromUnitVectors(up,direction);
+      routeEntries.push({group:g,line,head,index:i-1});
+    }
+    for(const [index,s] of (next.stations||[]).entries()){
+      const g=new THREE.Group();g.position.set(s.x,s.y,s.z);world.add(g);
+      const halo=ring(s.r||2,PAL.cyan,g,.07,{emissive:PAL.cyan,emissiveIntensity:.35});halo.rotation.x=-Math.PI/2;halo.position.y=.05;
+      const disc=mesh(new THREE.CircleGeometry((s.r||2)*.8,32),0x243d4b,g,{transparent:true,opacity:.6,depthWrite:false});disc.rotation.x=-Math.PI/2;disc.position.y=.025;
+      const iconRoot=new THREE.Group();g.add(iconRoot);iconRoot.position.set(0,1.65,0);
+      const icons=[];for(const [i,id] of (s.kits||[]).entries()){
+        const x=(i-((s.kits||[]).length-1)/2)*1.35;
+        const glyph=kitGlyph(id,iconRoot,x,0,0);
+        const tag=label(id.toUpperCase(),'#d6e3df',.24);tag.position.set(x,-.72,0);iconRoot.add(tag);
+        const selected=ring(.59,PAL.gold,iconRoot,.035,{emissive:PAL.gold,emissiveIntensity:.5});selected.position.set(x,.1,-.05);
+        icons.push({id,glyph,selected});
+      }
+      const title=label(`KIT STATION ${index+1} / ${s.label||'CHANGE BONES'}`,'#b4f0ec',.52);title.position.y=3;g.add(title);
+      const prompt=label('GRAB / E / B: CHANGE KIT','#fff2c8',.4);prompt.position.y=.72;g.add(prompt);
+      const locked=label('STATION LOCKED / SOLVE SOCKET','#ffb59d',.4);locked.position.y=.72;g.add(locked);
+      stationEntries.push({data:s,group:g,halo,iconRoot,icons,prompt,locked,title});
+    }
+    for(const [index,c] of (next.checkpoints||[]).entries()){
+      const g=new THREE.Group();g.position.set(c.x,c.y,c.z);world.add(g);
+      const halo=ring(c.r||2,0x8a93ac,g,.035);halo.rotation.x=-Math.PI/2;halo.position.y=.035;
+      // Marker sits at the edge of the safe pad so its art never implies a central solid obstacle.
+      const post=new THREE.Group();post.position.z=(c.r||2)*.75;g.add(post);
+      rod({x:0,y:.05,z:0},{x:0,y:2.1,z:0},.04,PAL.bone,post);
+      const flag=box(.7,.4,.04,0x8a93ac,post,.33,1.84,0);
+      const title=label(`CHECKPOINT ${index+1} / ${c.label||'REST PAD'}`,'#d4d7e8',.38);title.position.y=2.5;g.add(title);
+      const activeTag=label('RECOVERY HERE','#a6f0cc',.3);activeTag.position.y=.45;g.add(activeTag);
+      checkpointEntries.push({data:c,group:g,halo,flag,title,activeTag});
+    }
+    for(const [index,s] of (next.signs||[]).entries()){
+      const g=new THREE.Group();g.position.set(s.x,s.y,s.z);world.add(g);
+      const title=label(s.title||`STAGE ${index+1}`,'#f5e8c8',.5);title.position.y=2.4;g.add(title);
+      if(s.detail){const detail=label(s.detail,'#bbd6d4',.32);detail.position.y=1.85;g.add(detail);}
+      signEntries.push({data:s,group:g,index});
     }
     const g=new THREE.Group(); g.position.copy(vec(next.goal)); world.add(g);
     const disc=ring(next.goal.r||1.3,PAL.cyan,g,0.1,{emissive:PAL.cyan,emissiveIntensity:0.5}); disc.rotation.x=-Math.PI/2; disc.position.y=0.08;
@@ -324,6 +417,7 @@ export function createRenderer(canvas) {
   function draw(lab,dt) {
     if(!course||course!==lab.course) load(lab.course);
     const p=lab.p, t=lab.time||0, upright=p.form==='upright', speed=Math.hypot(p.vx,p.vz), moving=speed>0.1;
+    const cues=routeReadability(lab);
     hero.position.set(p.x,p.y,p.z); hero.rotation.y=p.yaw||0;
     body.position.y=upright?0.96:0.36;
     body.rotation.x=upright?clamp(-speed*0.012,-0.16,0):(p.roll||0);
@@ -365,31 +459,65 @@ export function createRenderer(canvas) {
     shadow.visible=Number.isFinite(floor); shadow.position.set(p.x,floor+0.035,p.z);
     shadow.scale.setScalar(clamp(1-(p.y-floor)*0.025,0.4,1));
     for(const e of anchorEntries) { e.group.visible=isActive(lab,e.data); e.ring.rotation.z=t*0.25; }
-    for(const e of gateEntries) e.group.visible=!lab.latched.has(e.data.requires);
+    for(const e of gateEntries){const on=lab.latched.has(e.data.requires);e.group.visible=!on;e.openFrame.visible=on;}
     for(const e of objectEntries.values()) {
       const o=lab.objects.find(item=>item.id===e.data.id); if(!o) continue;
       e.group.position.set(o.x,o.y,o.z); e.halo.rotation.z=t;
       e.group.rotation.y=lab.p.carrying===o.id?p.yaw:0;
     }
     for(const e of ringEntries) {
-      e.group.visible=!lab.collected.has(e.data.id); e.ring.rotation.y=Math.PI/2+Math.sin(t*1.4)*0.18; e.core.rotation.y=t*1.5;
+      const pending=!lab.collected.has(e.data.id),next=e.index===cues.nextRingIndex;
+      e.group.visible=pending;e.ring.rotation.y=Math.PI/2+Math.sin(t*1.4)*.18;e.core.rotation.y=t*1.5;
+      const compatible=(!e.data.kit||e.data.kit===lab.kit.id)&&(!e.data.form||e.data.form===p.form);
+      const color=next?(compatible?PAL.cyan:PAL.coral):0x9b9276;
+      e.ring.material=material(color,{emissive:color,emissiveIntensity:next?.8:.05});
+      e.core.material=material(color,{emissive:color,emissiveIntensity:next?1:.1});
+      e.ring.scale.setScalar(next?1+Math.sin(t*4)*.035:1);
+      e.number.material.opacity=next?1:.55;e.number.scale.setScalar(next?.95:.72);
+      const nearby=Math.hypot(p.x-e.data.x,p.y-e.data.y,p.z-e.data.z)<24;
+      e.tag.visible=next||nearby||view==='overview';e.tag.material.opacity=next?1:.55;
+      if(e.kitTag){e.kitTag.visible=next||nearby;e.kitTag.material.opacity=compatible?.65:1;}
     }
     for(const e of socketEntries) {
       const on=lab.latched.has(e.data.id); e.ring.material=material(on?PAL.cyan:PAL.heart,{emissive:on?PAL.cyan:PAL.heart,emissiveIntensity:0.25});
-      e.tag.visible=!on; e.inset.visible=!on;
+      e.tag.visible=!on;e.doneTag.visible=on;e.inset.visible=!on;
     }
     for(const e of windEntries) {
       e.group.visible=isActive(lab,e.data); const w=e.data;
-      const direction=new THREE.Vector3(w.vx||0,w.vy||1,w.vz||0).normalize();
+      const direction=e.direction;
       for(let i=0;i<e.lines.length;i++) {
         const m=e.lines[i], wrap=v=>((v%1)+1)%1-0.5;
         m.position.set(wrap(i*0.37+t*direction.x*0.5)*w.w,wrap(i*0.618+t*direction.y*0.33)*w.h,wrap(i*0.71+t*direction.z*0.5)*w.d);
-        m.quaternion.setFromUnitVectors(up,direction);
       }
     }
+    for(const e of routeEntries){
+      const next=cues.nextRingIndex<0?ringEntries.length:cues.nextRingIndex;
+      e.group.visible=view==='overview'&&e.index>=next;
+      const activeArrow=e.index===next;e.line.material.opacity=activeArrow?.85:.2;
+      e.head.material=material(activeArrow?PAL.cyan:0x698a8d,{emissive:PAL.cyan,emissiveIntensity:activeArrow?.3:.02});
+    }
+    for(const e of stationEntries){
+      const s=e.data,on=isActive(lab,s),near=p.grounded&&Math.abs(p.y-s.y)<.6&&Math.hypot(p.x-s.x,p.z-s.z)<(s.r||2);
+      e.halo.material=material(on?(near?PAL.gold:PAL.cyan):0x716675,{emissive:on?PAL.cyan:0x716675,emissiveIntensity:near?.7:.2});
+      e.iconRoot.lookAt(camera.position);e.iconRoot.visible=on;
+      for(const icon of e.icons)icon.selected.visible=on&&icon.id===lab.kit.id;
+      e.prompt.visible=on&&(near||view==='overview');e.locked.visible=!on;
+      const reachable=on&&!p.carrying&&!p.grab;
+      e.prompt.material.opacity=reachable?1:.4;
+      e.title.visible=near||view==='overview'||Math.hypot(p.x-s.x,p.z-s.z)<30;
+    }
+    for(const e of checkpointEntries){
+      const c=e.data,on=isActive(lab,c)&&(c.requiresRings||[]).every(id=>lab.collected.has(id)),selected=lab.checkpointId===c.id;
+      const visited=lab.checkpointsVisited?.has(c.id);
+      const color=selected?PAL.cyan:visited?0x85b9ad:on?PAL.gold:0x707b91;
+      e.halo.material=material(color,{emissive:color,emissiveIntensity:selected?.5:.08});e.flag.material=material(color);
+      e.activeTag.visible=selected;e.title.material.opacity=on?1:.45;
+      e.title.visible=view==='overview'||Math.hypot(p.x-c.x,p.z-c.z)<24;
+    }
+    for(const e of signEntries)e.group.visible=view==='overview'||Math.hypot(p.x-e.data.x,p.z-e.data.z)<26;
     goalEntry.beacon.scale.y=0.8+Math.sin(t*2)*0.12;
     goalEntry.disc.rotation.z=t*0.18;
-    const ready=(course.rings||[]).every(r=>lab.collected.has(r.id))&&(course.requirements||[]).every(id=>lab.events.has(id));
+    const ready=cues.finishReady;
     const goalColor=lab.finished?PAL.gold:ready?PAL.cyan:0xbe8374;
     goalEntry.disc.material=material(goalColor,{emissive:goalColor,emissiveIntensity:0.5});
     goalEntry.beacon.material=material(goalColor,{transparent:true,opacity:ready?0.65:0.38,emissive:goalColor,emissiveIntensity:1});
@@ -413,9 +541,9 @@ export function createRenderer(canvas) {
       attr.setXYZ(0,p.x,p.y+(upright?1.3:0.6),p.z); attr.setXYZ(1,pulled.x,pulled.y+0.25,pulled.z); attr.needsUpdate=true; tether.computeLineDistances(); tether.geometry.computeBoundingSphere();
     }
     if(lab.trail?.length>1) {
-      const points=lab.trail.slice(-130), attr=trail.geometry.attributes.position;
-      points.forEach((pt,i)=>attr.setXYZ(i,pt.x,pt.y+0.08,pt.z));
-      attr.needsUpdate=true; trail.geometry.setDrawRange(0,points.length); trail.geometry.computeBoundingSphere(); trail.visible=true;
+      const start=Math.max(0,lab.trail.length-130),count=lab.trail.length-start,attr=trail.geometry.attributes.position;
+      for(let i=0;i<count;i++){const pt=lab.trail[start+i];attr.setXYZ(i,pt.x,pt.y+.08,pt.z);}
+      attr.needsUpdate=true;trail.geometry.setDrawRange(0,count);trail.geometry.computeBoundingSphere();trail.visible=true;
     } else trail.visible=false;
     if(lab.comparisonGhost!==ghostSource) {
       ghostSource=lab.comparisonGhost;
@@ -431,16 +559,19 @@ export function createRenderer(canvas) {
     if(fresh) follow.copy(aim); else follow.lerp(aim,easing);
     if(view==='overview') {
       const b=course.bounds, span=Math.max(b.maxX-b.minX,(b.maxZ-b.minZ)/Math.max(0.65,camera.aspect));
-      const center=new THREE.Vector3((b.minX+b.maxX)/2,1,(b.minZ+b.maxZ)/2);
+      mapCenter.set((b.minX+b.maxX)/2,1,(b.minZ+b.maxZ)/2);
       const dist=Math.max(30,span*0.8);
-      desired.copy(center).add(new THREE.Vector3(-dist*0.28,dist*0.8,dist*0.52));
-      camera.position.lerp(desired,fresh?1:easing); camera.lookAt(center);
+      mapOffset.set(-dist*.28,dist*.8,dist*.52);desired.copy(mapCenter).add(mapOffset);
+      scene.fog.far=Math.max(165,dist*2.2);const far=Math.max(270,dist*3);if(camera.far!==far){camera.far=far;camera.updateProjectionMatrix();}
+      camera.position.lerp(desired,fresh?1:easing); camera.lookAt(mapCenter);
     } else {
+      scene.fog.far=165;if(camera.far!==270){camera.far=270;camera.updateProjectionMatrix();}
       const distance=(p.grab?11:p.gliding?10.8:9.1)*(camera.aspect<1?1.2:1);
       desired.set(follow.x-Math.sin(yaw)*Math.cos(pitch)*distance,follow.y+Math.sin(pitch)*distance,follow.z-Math.cos(yaw)*Math.cos(pitch)*distance);
       camDelta.copy(desired).sub(follow); const len=camDelta.length();
       raycaster.set(follow,camDelta.normalize()); raycaster.far=len;
-      const hits=raycaster.intersectObjects(occluders.filter(m=>m.visible&&m.parent.visible),false);
+      visibleOccluders.length=0;for(const m of occluders)if(m.visible&&m.parent.visible)visibleOccluders.push(m);
+      const hits=raycaster.intersectObjects(visibleOccluders,false);
       if(hits.length&&hits[0].distance<len) desired.copy(follow).addScaledVector(camDelta,Math.max(1.9,hits[0].distance-0.35));
       camera.position.lerp(desired,fresh?1:easing); camera.lookAt(follow);
     }

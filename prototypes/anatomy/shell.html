@@ -26,12 +26,15 @@
   </header>
 
   <main class="overlay">
-    <section class="brief panel" aria-label="Current experiment">
+    <section id="brief-panel" class="brief panel" aria-label="Current experiment">
       <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span id="subtitle">INDEPENDENT POWER-UP EXPERIMENTS</span></div>
       <h1 id="title">A body of possibilities.</h1>
+      <div class="stage-heading"><strong id="stage-label">TRIAL PARK</strong><button id="brief-toggle" type="button" aria-expanded="true">Less text</button></div>
+      <div id="stage-strip" class="stage-strip" aria-label="Route stages"></div>
       <p id="hint">Select an experiment. Try the move, then take it somewhere new.</p>
       <div class="objective"><span class="objective-icon" aria-hidden="true">◎</span><span id="objective">Loading the workshop...</span></div>
       <div id="progress" class="progress" aria-label="Experiment progress"></div>
+      <div id="checkpoint-label" class="checkpoint-label">Recovery: starting pad</div>
     </section>
 
     <aside class="telemetry panel" aria-label="Live movement readout">
@@ -42,7 +45,7 @@
     </aside>
 
     <div id="notice" class="notice" role="status" aria-live="polite"></div>
-    <div class="bottom-info"><span class="candidate-label">LOCAL PROTOTYPE <i>•</i> NONCANON</span><span class="quick-guide">WASD move <i>·</i> SPACE jump <i>·</i> E grab <i>·</i> Q Heart <i>·</i> C form</span></div>
+    <div class="bottom-info"><span class="candidate-label">LOCAL 0.2.0 <i>•</i> EXPANDED PARK <i>•</i> NONCANON</span><span class="quick-guide">WASD move <i>·</i> SPACE jump <i>·</i> E grab / swap <i>·</i> Q Heart <i>·</i> C form</span></div>
     <aside id="records" class="records" aria-label="Local attempt records"></aside>
   </main>
 
@@ -67,13 +70,14 @@
   <section id="help-panel" class="modal-shade" role="dialog" aria-modal="true" aria-labelledby="controls-title" hidden>
     <div class="modal help-modal">
       <div class="modal-heading"><div><span class="eyebrow">MUSCLE MEMORY, OPTIONAL MANUAL</span><h2 id="controls-title">Make yourself useful.</h2></div><button id="close-help" type="button" class="close-button" aria-label="Close controls">Close</button></div>
-      <p>Collect the course rings, perform its requested moves, then land at the finish. Falling brings you back to the start. Retry starts a fresh timed attempt.</p>
+      <p>Collect the numbered rings, perform the requested moves, then land at the finish. Long runs have recovery pads and stage arrival times. Falling returns to your latest pad while keeping solved steps. Retry starts the route over with its original kit.</p>
       <div id="course-guide" class="course-guide"></div>
       <div class="control-table" role="table" aria-label="Keyboard, controller and touch controls">
         <div class="control-head" role="row"><span>Action</span><span>Keyboard</span><span>Xbox / touch</span></div>
         <div role="row"><strong>Move</strong><span>WASD / arrows</span><span>Left stick / joystick</span></div>
         <div role="row"><strong>Jump, extra jump, glide</strong><span>Space, hold in air</span><span>A / JUMP</span></div>
         <div role="row"><strong>Grab, release, carry, throw</strong><span>E</span><span>B / GRAB</span></div>
+        <div role="row"><strong>Exchange kit at a station</strong><span>E or kit selector</span><span>B / SWAP, or kit selector</span></div>
         <div role="row"><strong>Climb a held anchor</strong><span>Forward / backward</span><span>Move forward / backward</span></div>
         <div role="row"><strong>Heart On attraction</strong><span>Hold Q</span><span>Hold Y / HEART</span></div>
         <div role="row"><strong>Attach or fold legs</strong><span>C</span><span>LB / FORM</span></div>
@@ -83,7 +87,7 @@
         <div role="row"><strong>Recenter / overview</strong><span>V / O</span><span>R3 / CAM, Map button</span></div>
         <div role="row"><strong>Retry / pause</strong><span>R / P or Esc</span><span>Menu pauses; Retry button</span></div>
       </div>
-      <div class="help-notes"><p><strong>Hands free.</strong> Legs, arms, Wing and Heart work only when included in the selected kit. The hero stays headless and silent.</p><p><strong>One course, different answers.</strong> The comparison course keeps its geometry while you switch kits. Records stay on this device and can be exported.</p><p><strong>Touch tip.</strong> Hold movement and an action with separate fingers. Drag unused scene space to look around. All actions remain available without a controller.</p></div>
+      <div class="help-notes"><p><strong>Body exchanges.</strong> In cross-kit puzzles, reach a marked station on foot and tap E / B / SWAP. Only its listed kits are available. Release carried objects and grips first. Mechanisms stay solved; no skull is restored.</p><p><strong>Read the route.</strong> The next numbered ring is brightest. Map shows directional arrows. Striped flags mark recovery pads. Kit symbols distinguish stations, and the current stage guide explains the next combination.</p><p><strong>Touch tip.</strong> Hold movement and an action with separate fingers. Drag unused scene space to look around. Less text reduces the HUD while retaining your next target. Records and stage times can be exported.</p></div>
       <p class="fine-print">Reversible lab choices. No core game tuning, campaign saves or story canon are changed. Device feel and presentation still need owner play.</p>
     </div>
   </section>

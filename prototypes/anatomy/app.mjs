@@ -1,5 +1,5 @@
 import {COURSES,KITS} from './courses.mjs';
-import {BUILD,createLab,stepLab,FIXED_DT} from './model.mjs';
+import {BUILD,createLab,stepLab,FIXED_DT,stationAt,switchKit,stageStatus} from './model.mjs';
 import {createControls} from './controls.mjs';
 import {createRenderer} from './render.mjs';
 
@@ -8,17 +8,21 @@ const escapeText=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>'
 const fmt=t=>`${Math.floor(t/60)}:${(t%60).toFixed(2).padStart(5,'0')}`;
 const key='bon3dr.anatomy-lab.records.v1';
 const labels={grab:'Grab a hold',swing:'Build a swing arc',climb:'Climb a hold',carry:'Carry the crate',throw:'Throw the crate',socket:'Latch the socket',chain:'Chain a landing jump',rev:'Release a charged roll',glide:'Open the Wing',wind:'Ride a draft',heart:'Use Heart On',form:'Change body form'};
+const labelFor=e=>e.startsWith('kit:')?'Fit '+(KITS.find(k=>k.id===e.slice(4))?.name||e.slice(4)):labels[e]||e;
+const setHTML=(el,html)=>{if(el.innerHTML!==html)el.innerHTML=html;};
 let records=[],storageOkay=true;
 try{const saved=localStorage.getItem(key);if(saved){const data=JSON.parse(saved);if(!Array.isArray(data))throw Error('Invalid lab records');records=data.filter(r=>r&&typeof r.course==='string'&&typeof r.kit==='string'&&Number.isFinite(r.time)&&r.time>=0&&Number.isFinite(r.falls)&&r.metrics&&Number.isFinite(r.metrics.maxHeight)&&Number.isFinite(r.metrics.maxSpeed)&&Array.isArray(r.trace)&&Array.isArray(r.sequence)).slice(-60);}}
 catch{storageOkay=false;}
 let view,controls,lab,index=0,paused=false,awaiting=true,help=false,helpWasPaused=false,accumulator=0,last=0,hudClock=0,seenEvents=0,sound=false,audioContext=null;
 const startOption=(select,value,name)=>{const o=document.createElement('option');o.value=value;o.textContent=name;select.append(o);};
-COURSES.forEach(c=>startOption($('course-select'),c.id,c.name));
+for(const [title,items] of [['Focused trials',COURSES.slice(0,10)],['Comparison yard',COURSES.slice(10,11)],['Long combination runs',COURSES.slice(11,14)],['Cross-kit puzzles',COURSES.slice(14)]]){
+  const group=document.createElement('optgroup');group.label=title;items.forEach(c=>startOption(group,c.id,c.name));$('course-select').append(group);
+}
 KITS.forEach(k=>startOption($('kit-select'),k.id,k.name));
 function audioGesture(){if(!sound)return;try{audioContext??=new (window.AudioContext||window.webkitAudioContext)();void audioContext.resume().catch(()=>{});}catch{sound=false;$('sound').textContent='Sound unavailable';}}
 function note(event){
   if(!sound||!audioContext||audioContext.state!=='running')return;
-  const pitches={jump:280,airjump:420,grab:180,release:310,ring:660,finish:880,socket:550,rev:110,climb:330,form:140,heart:440,wind:520,chain:400};
+  const pitches={jump:280,airjump:420,grab:180,release:310,ring:660,finish:880,socket:550,rev:110,climb:330,form:140,heart:440,wind:520,chain:400,checkpoint:740,stage:620,'kit-switch':470};
   if(!pitches[event])return;
   const t=audioContext.currentTime,osc=audioContext.createOscillator(),gain=audioContext.createGain();
   osc.type=event==='rev'?'triangle':'sine';osc.frequency.setValueAtTime(pitches[event],t);osc.frequency.exponentialRampToValueAtTime(pitches[event]*1.35,t+.11);
@@ -42,6 +46,18 @@ function loadCourse(n,kitId){
   updateHUD();
   $('game').focus({preventScroll:true});
 }
+function retryCourse(){loadCourse(index,lab.course.stations?.length?lab.startKit.id:lab.kit.id);}
+function updateKitMenu(){
+  const station=stationAt(lab),comparison=lab.course.id==='11-comparison';
+  $('kit-select').disabled=!comparison&&!station;
+  $('kit-select').title=comparison?'Changing kit starts a fresh comparison attempt.':station?'Exchange here without resetting the route.':'Reach a marked kit station to exchange anatomy.';
+  for(const option of $('kit-select').options)option.disabled=!comparison&&(!station||!station.kits.includes(option.value));
+  $('kit-select').value=lab.kit.id;
+  const grabButton=document.querySelector('[data-action="grab"]');
+  const canSwap=station&&!lab.p.grab&&!lab.p.carrying;
+  if(grabButton){grabButton.querySelector('span').textContent=canSwap?'SWAP':'GRAB';grabButton.querySelector('small').textContent=canSwap?'next body kit':'take / let go';}
+  return station;
+}
 function pause(force){paused=force??!paused;controls.clear();accumulator=0;$('pause').textContent=paused?'Resume':'Pause';if(!help)$('game').focus({preventScroll:true});}
 function helpPanel(show){
   if(show){helpWasPaused=paused;help=true;pause(true);$('help-panel').hidden=false;$('close-help').focus();}
@@ -49,35 +65,44 @@ function helpPanel(show){
 }
 function complete(){
   if(lab.finishSaved)return;lab.finishSaved=true;
-  const record={build:BUILD,at:new Date().toISOString(),course:lab.course.id,kit:lab.kit.id,time:lab.finishTime,falls:lab.falls,metrics:{...lab.metrics},sequence:lab.sequence.map(e=>({...e})),trace:lab.ghost.map(p=>({...p}))};
+  const record={build:BUILD,at:new Date().toISOString(),course:lab.course.id,kit:lab.startKit.id,finishKit:lab.kit.id,time:lab.finishTime,falls:lab.falls,metrics:{...lab.metrics},splits:lab.splits.map(s=>({...s})),sequence:lab.sequence.map(e=>({...e})),trace:lab.ghost.map(p=>({...p}))};
   records.push(record);records=records.slice(-60);if(storageOkay)try{localStorage.setItem(key,JSON.stringify(records));}catch{storageOkay=false;}
   $('results-body').innerHTML=`<p>${escapeText(lab.course.name)}<br><strong>${escapeText(lab.kit.name)}</strong></p><table><tr><td>Time</td><td>${fmt(record.time)}</td></tr><tr><td>Recoveries</td><td>${record.falls}</td></tr><tr><td>Peak speed</td><td>${record.metrics.maxSpeed.toFixed(1)} m/s</td></tr><tr><td>Highest feet</td><td>${record.metrics.maxHeight.toFixed(1)} m</td></tr><tr><td>Grabs / form changes</td><td>${record.metrics.grabs} / ${record.metrics.forms}</td></tr></table><p>${storageOkay?'Saved locally. Export runs includes the route trace and move timeline.':'Storage unavailable. Export runs preserves this session.'}</p>`;
+  if(lab.splits.length)$('results-body').insertAdjacentHTML('beforeend',`<p><strong>${lab.metrics.kitSwitches} kit exchanges</strong> / stage arrival times</p><table>${lab.splits.map(s=>`<tr><td>${escapeText(s.label)}</td><td>${fmt(s.time)}</td></tr>`).join('')}</table>`);
   $('records').innerHTML=recordsHTML();$('results').hidden=false;$('next').textContent=lab.course.id==='11-comparison'?'Next body kit':'Next experiment';$('again').focus();controls.clear();
 }
 function updateHUD(){
   const p=lab.p,c=lab.course,req=c.requirements||[],missing=req.filter(e=>!lab.events.has(e));
+  const stage=stageStatus(lab),station=updateKitMenu();
+  const remainingRing=c.rings.find(r=>!lab.collected.has(r.id));
   $('time').textContent=fmt(lab.time);$('speed').textContent=Math.hypot(p.vx,p.vz).toFixed(1)+' m/s';$('height').textContent=p.y.toFixed(1)+' m';
   $('body').textContent=p.form==='torso'?'Rolling torso':'Standing legs';
   $('ability').textContent=p.grab?`Holding ${p.grab.id}. Rope ${p.grab.length.toFixed(1)}m`:p.carrying?'Carrying: GRAB throws':p.charge>.02?`Rev charge ${Math.round(p.charge*100)}%`:p.gliding?`Wing ${p.wingTime.toFixed(1)}s${p.inWind?' / lifting':''}`:`${lab.kit.name} / ${lab.falls} recoveries`;
-  $('objective').textContent=missing.length?labels[missing[0]]||missing[0]:lab.collected.size<c.rings.length?'Follow the remaining floating rings.':'Land inside the green finish beacon.';
-  $('progress').innerHTML=`<span>${lab.collected.size}/${c.rings.length} rings</span>${req.map(e=>`<span style="opacity:${lab.events.has(e)?1:.5}">${lab.events.has(e)?'✓ ':''}${escapeText(labels[e]||e)}</span>`).join('')}`;
+  $('hint').textContent=stage.stage?.hint||c.hint;
+  $('stage-label').textContent=stage.total?`${stage.complete}/${stage.total} stages / ${stage.stage?.label||'Finish ready'}`:'FOCUSED EXPERIMENT';
+  $('checkpoint-label').textContent=lab.checkpoint?`Recovery: ${lab.checkpoint.label}`:'Recovery: starting pad';
+  $('objective').textContent=station&&!p.carrying&&!p.grab?`${station.label}. E / B / SWAP changes kit; progress stays.`:remainingRing?`Next ring ${c.rings.indexOf(remainingRing)+1}: ${remainingRing.label}${remainingRing.kit?' / '+labelFor('kit:'+remainingRing.kit):''}`:missing.length?labelFor(missing[0]):'Land inside the green finish beacon.';
+  const scoped=stage.stage?.events||req;
+  setHTML($('progress'),`<span>${lab.collected.size}/${c.rings.length} rings</span>${scoped.map(e=>`<span class="${lab.events.has(e)?'done':''}">${lab.events.has(e)?'✓ ':''}${escapeText(labelFor(e))}</span>`).join('')}`);
+  setHTML($('stage-strip'),(c.stages||[]).map((s,i)=>`<span class="${i<stage.index?'done':i===stage.index?'current':''}" title="${escapeText(s.label)}">${i<stage.index?'✓':i+1}</span>`).join(''));
   const notice=help?'':paused?'Paused. Resume when ready.':awaiting?'Move or press Begin to start. Take a moment to read the experiment.':lab.messageTime>0?lab.message:'';
   if($('notice').textContent!==notice)$('notice').textContent=notice;
 }
 function fail(error){console.error(error);$('error').hidden=false;$('error').textContent='The lab could not start or lost its graphics context.\n'+error.message+'\nThis standalone needs a browser with WebGL2. No network is needed. Reload after enabling graphics support.';}
 try{
   view=createRenderer($('game'));controls=createControls($('game'));
-  loadCourse(0);
+  loadCourse(11);
   $('course-select').onchange=()=>loadCourse(COURSES.findIndex(c=>c.id===$('course-select').value));
-  $('kit-select').onchange=()=>loadCourse(index,$('kit-select').value);
-  $('restart').onclick=()=>loadCourse(index,lab.kit.id);
+  $('kit-select').onchange=()=>{if(lab.course.id==='11-comparison')loadCourse(index,$('kit-select').value);else{switchKit(lab,$('kit-select').value);controls.clear();updateHUD();$('game').focus({preventScroll:true});}};
+  $('restart').onclick=retryCourse;
   $('pause').onclick=()=>{if(awaiting){awaiting=false;pause(false);}else pause();};
   const toggleView=()=>{const overview=view.getView?.()!=='overview';view.setView(overview?'overview':'follow');$('view').textContent=overview?'Follow':'Map';};
   $('view').onclick=toggleView;$('help').onclick=()=>helpPanel(true);$('close-help').onclick=()=>helpPanel(false);
-  $('again').onclick=()=>loadCourse(index,lab.kit.id);
+  $('again').onclick=retryCourse;
+  $('brief-toggle').onclick=()=>{const collapsed=$('brief-panel').classList.toggle('compact');$('brief-toggle').textContent=collapsed?'Show guide':'Less text';$('brief-toggle').setAttribute('aria-expanded',String(!collapsed));$('game').focus({preventScroll:true});};
   $('next').onclick=()=>{if(lab.course.id==='11-comparison')loadCourse(index,KITS[(KITS.findIndex(k=>k.id===lab.kit.id)+1)%KITS.length].id);else loadCourse(index+1);};
   $('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',String(sound));audioGesture();};
-  $('export').onclick=()=>{const data={build:BUILD,kind:'anatomy-lab-local-observations',records,currentAttempt:{course:lab.course.id,kit:lab.kit.id,time:lab.time,finished:lab.finished,sequence:lab.sequence,trace:lab.ghost},acceptance:'Local user runs only; no automatic balance verdict.'};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='Bon3D-R-Anatomy-Lab-runs.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+  $('export').onclick=()=>{const data={build:BUILD,kind:'anatomy-lab-local-observations',records,currentAttempt:{course:lab.course.id,startKit:lab.startKit.id,kit:lab.kit.id,checkpoint:lab.checkpointId,splits:lab.splits,time:lab.time,finished:lab.finished,sequence:lab.sequence,trace:lab.ghost},acceptance:'Local user runs only; no automatic balance verdict.'};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='Bon3D-R-Anatomy-Lab-runs.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
   document.addEventListener('pointerdown',audioGesture,{passive:true});document.addEventListener('keydown',audioGesture,{passive:true});
   document.addEventListener('click',e=>{if(['view','sound','export'].includes(e.target.closest?.('button')?.id))$('game').focus({preventScroll:true});});
   window.addEventListener('resize',()=>view.resize());
@@ -94,7 +119,7 @@ try{
     try{
       const dt=Math.min(.05,last?(now-last)/1000:1/60);last=now;
       const raw=controls.sample(dt);
-      if(raw.reset&&!help){loadCourse(index,lab.kit.id);pending={};}
+      if(raw.reset&&!help){retryCourse();pending={};}
       if(raw.pause&&!help&&!lab.finished){awaiting=false;pause();}
       if(raw.view&&!help)toggleView();if(raw.recenter&&!help)view.recenter();
       if(!help&&!lab.finished)view.rotate(raw.lookX||0,raw.lookY||0);

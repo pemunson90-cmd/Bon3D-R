@@ -1,3 +1,56 @@
+# Current expansion evidence: 0.2.0
+
+Base commit `be6fe01f0d756cb1d14bf36738387cdd3531966c`, branch `codex/bon3d-anatomy-20261201`. All new writes are within `prototypes/anatomy/`. Previous source and working build were preserved before editing in `checkpoints/pre-expansion-20261201-01/`.
+
+Final offline artifact: `Bon3D-R-Anatomy-Lab.html`, **684,239 bytes**, SHA256 **`509afb6759a9d570016c1617dcce7b39c69e058728d71dc9323c07fad3a49b59`**. The expanded artifact has sixteen courses: all original eleven, three longer runs, two cross-kit puzzles. First expansion and final continuation snapshots are separately named; no earlier checkpoint was overwritten.
+
+## Actual new routes
+
+| Route | Scripted completion | Physical outcomes |
+|---|---|---|
+| Canopy Marathon | 15.658s, zero falls | roughly 70 m, swing, two roof climbs, offset swing/Wing;7 rings,3 stages,2 checkpoints |
+| Grand Service Circuit | 17.442s, zero falls | roughly 96 m, torso launch/reassembly, leg chain, wind ascent;9 rings,3 stages,2 checkpoints |
+| Whole Body Relay | 21.733s, zero falls | roughly 94 m, Heart growth/climb, upper torso/Wing run, wind crown;8 rings,3 stages,2 checkpoints |
+| Nursery Exchange | 20.283s, zero falls | Heart -> arms -> Wing at physical docks; planted world retained, two climbs/two flights;7 rings,4 stages,3 checkpoints |
+| Freight Exchange | 14.250s, zero falls | Arms -> torso -> Heart at physical docks; battery shutter, low route and counterweight bridge;6 rings,4 stages,2 checkpoints |
+
+Times are simulation times under scripted input, not human timings. Drivers start at authored spawns and send ordinary movement/actions. They never assign player coordinates, mark route rings, inject puzzle latches or directly change kit state. Each cross-kit route performs two real GRAB exchanges. Evidence includes source hashes, event history, stage progress and coordinate samples. All thirteen earlier route variants also pass, for **eighteen successful route simulations**.
+
+## Exact verification commands run in this expansion
+
+| Command under `prototypes/anatomy/` | Actual result and purpose |
+|---|---|
+| `node verify-expansion-runs.mjs` | Three routes pass; checks linked movement, lateral joins, stages and checkpoint contact |
+| `node verify-expansion-puzzles.mjs` | First run nursery passed, freight stalled at ramp/deck join; authored deck corrected; second run both pass |
+| `node verify-expansion-invariants.mjs` | First 8/9 groups pass and stale Retry flags found; second 9/9 after initialization fix; final 9/9 after constructor readability cleanup |
+| `node verify-routes.mjs` | Nine earlier ground/climb/puzzle/comparison route variants pass, zero falls |
+| `node verify-flight.mjs` | Four earlier swing/Wing/reassembly routes pass, zero falls |
+| `node verify-state.mjs` | Existing low-roof form rejection, fall/retry and 60/120-step movement agreement pass |
+| `node verify-controls.mjs` | Six existing keyboard/multitouch/controller/cancellation/UI-priority fixture groups pass |
+| `node --check model.mjs`, renderer/data syntax checks | JavaScript parses; no render/device claim |
+| `node build.mjs` | Final bundle built with the installed local Rolldown; packed script parsed before writing |
+| `node package-receipt.mjs` | Inline script syntax, no external HTML assets, required DOM IDs, filled placeholders and no new em dashes checked |
+
+The three renderer cue checks in `evidence/readability-source.json` were performed by a pure Node import of the renderer's decision helper: next ring advances correctly, stage events prevent an early ready beacon, and old courses retain readiness behavior. No graphics context was created. Source inventory records37 new rings,4 kit stations,11 recovery pads,17 stages and17 signs across the five new courses. No FPS or latency measurement was taken.
+
+Final changes after the route runs were effect-flag initialization for Retry, constructor formatting and the visible version label. The targeted invariant suite was rerun against the final motor. Original movement constants and geometry were preserved. No unrelated core suites, hooks, browser automation, service, network install or deployment were run.
+
+## Mechanical invariant scope
+
+The nine groups explicitly distinguish small authored fixtures from whole-route evidence. Some fixture flags are seeded to isolate reset/visibility rules and are labeled in the evidence. They verify station rejection when remote, airborne, locked or unavailable; carried-load refusal; exchange preservation of progress/time/original kit; clean Retry; correct-kit ring collection; grounded and ring-gated checkpoints followed by an actual fall; current-kit recovery; one Wing extra jump and upright-only glide; Heart line of sight through a closed/opened gate with collision-cache refresh; and grounded/action/stage finish gates. Low-roof reconstruction rejection is reused from the existing state runner, not silently inferred.
+
+Two defects were found and fixed: the freight deck intersected the ramp above the allowed step height, and Retry could retain prior Wing/Heart effect flags because the constructor omitted them. Failed and successful evidence remains in `evidence/puzzles-expansion-*.json` and `evidence/expansion-invariants-history.json`.
+
+## Coherence and acceptance boundary
+
+Station kits flow through the same validated function for GRAB and the UI selector. The touch label changes to SWAP only in range. Kit changes retain objects, sockets, rings and time, clear transient ability state and check headroom. Kit-specific rings disclose their kit. Checkpoints and stages drive the HUD, recovery, audio cues, marker state, finish readiness, recorded splits and exported trace. Retry restores the original kit even after several station exchanges.
+
+Visual changes are implemented in actual procedural meshes and interface code: numbered rings, next-ring contrast, map arrows, station anatomy glyphs, checkpoint flags, signs, open-shutter frames, current-stage instructions and a compact-guide toggle. Existing animation, camera, touch, keyboard and controller paths remain. Rendering, actual layout, audio, physical input and Fold7 feel were **not observed**. The prior browser permission denial was respected with no alternate browser/origin or screenshot attempt.
+
+Created and integrated within the standalone lab: yes. Packaged: yes. Simulated routes/invariants: pass within stated scope. Core integration, owner acceptance and public deployment: no. Candidate Git state and continuation are recorded in [HANDOFF_EXPANSION.md](HANDOFF_EXPANSION.md).
+
+## Preserved 0.1.0 evidence
+
 # Anatomy lab evidence
 
 Candidate: `codex/bon3d-anatomy-20261201`, base `07f9a863bb56c8155aa5f7c257e669888c6e9634`. Identity: Anatomy Lab 0.1.0, 2026-12-01.

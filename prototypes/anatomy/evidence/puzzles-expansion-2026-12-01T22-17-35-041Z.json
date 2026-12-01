@@ -1,0 +1,1040 @@
+{
+  "kind": "ordinary-input simulation only; no browser or device evidence",
+  "dt": 0.008333333333333333,
+  "sourceHashes": {
+    "model.mjs": "5ce75f9f1278e8d47b36000b22c6682354f710f937e32b0671fa757d633b14f7",
+    "expansion-puzzles.mjs": "50de7ed3fbc1f154998856f18cbe154327ef5f08024a868e3b9a33146fbea0fe",
+    "verify-expansion-puzzles.mjs": "9a64df4c6c39b8afd1a25c6b90460d3bcac32f4d79361c2d27717b0faa16143d"
+  },
+  "runs": [
+    {
+      "course": "15-nursery-exchange",
+      "pass": true,
+      "time": 20.283333333332823,
+      "falls": 0,
+      "kit": "wing",
+      "metrics": {
+        "maxSpeed": 6.016664020399211,
+        "maxHeight": 18.308055555555576,
+        "grabs": 2,
+        "forms": 0,
+        "kitSwitches": 2
+      },
+      "events": {
+        "land": 11,
+        "ring": 7,
+        "heart": 1,
+        "socket": 1,
+        "stage": 4,
+        "checkpoint": 3,
+        "kit-switch": 2,
+        "kit:arms": 1,
+        "grab": 2,
+        "climb": 4,
+        "release": 2,
+        "kit:wing": 1,
+        "jump": 2,
+        "glide": 2,
+        "wind": 1,
+        "finish": 1
+      },
+      "checkpoint": "nursery-lookout-saved",
+      "phases": [
+        {
+          "label": "stand behind seed socket",
+          "time": 1.442,
+          "x": 2.81,
+          "y": 0,
+          "z": 3.2,
+          "kit": "heart",
+          "checkpoint": "",
+          "latched": [],
+          "rings": [
+            "nursery-heart"
+          ]
+        },
+        {
+          "label": "plant seed",
+          "time": 1.942,
+          "x": 2.82,
+          "y": 0,
+          "z": 3.2,
+          "kit": "heart",
+          "checkpoint": "",
+          "latched": [
+            "nursery-socket"
+          ],
+          "rings": [
+            "nursery-heart"
+          ]
+        },
+        {
+          "label": "kit dock arms",
+          "time": 2.967,
+          "x": -1.79,
+          "y": 0,
+          "z": 3.01,
+          "kit": "heart",
+          "checkpoint": "nursery-roots-saved",
+          "latched": [
+            "nursery-socket"
+          ],
+          "rings": [
+            "nursery-heart"
+          ]
+        },
+        {
+          "label": "climb approach",
+          "time": 4.042,
+          "x": 2.32,
+          "y": 0,
+          "z": 0.12,
+          "kit": "arms",
+          "checkpoint": "nursery-roots-saved",
+          "latched": [
+            "nursery-socket"
+          ],
+          "rings": [
+            "nursery-heart"
+          ]
+        },
+        {
+          "label": "reel to ledge",
+          "time": 5.258,
+          "x": 4.08,
+          "y": 3.27,
+          "z": 0.01,
+          "kit": "arms",
+          "checkpoint": "nursery-roots-saved",
+          "latched": [
+            "nursery-socket"
+          ],
+          "rings": [
+            "nursery-heart"
+          ]
+        },
+        {
+          "label": "mantle landing",
+          "time": 6.2,
+          "x": 7.8,
+          "y": 3.6,
+          "z": 0,
+          "kit": "arms",
+          "checkpoint": "nursery-roots-saved",
+          "latched": [
+            "nursery-socket"
+          ],
+          "rings": [
+            "nursery-heart",
+            "nursery-lower"
+          ]
+        },
+        {
+          "label": "climb approach",
+          "time": 6.775,
+          "x": 10.09,
+          "y": 3.6,
+          "z": 0,
+          "kit": "arms",
+          "checkpoint": "nursery-roots-saved",
+          "latched": [
+            "nursery-socket"
+          ],
+          "rings": [
+            "nursery-heart",
+            "nursery-lower"
+          ]
+        },
+        {
+          "label": "reel to ledge",
+          "time": 7.958,
+          "x": 11.58,
+          "y": 6.87,
+          "z": 0,
+          "kit": "arms",
+          "checkpoint": "nursery-roots-saved",
+          "latched": [
+            "nursery-socket"
+          ],
+          "rings": [
+            "nursery-heart",
+            "nursery-lower"
+          ]
+        },
+        {
+          "label": "mantle landing",
+          "time": 9.275,
+          "x": 16.78,
+          "y": 7.2,
+          "z": 0,
+          "kit": "arms",
+          "checkpoint": "nursery-roots-saved",
+          "latched": [
+            "nursery-socket"
+          ],
+          "rings": [
+            "nursery-heart",
+            "nursery-lower",
+            "nursery-canopy"
+          ]
+        },
+        {
+          "label": "kit dock wing",
+          "time": 10.708,
+          "x": 23.79,
+          "y": 7.2,
+          "z": 1.94,
+          "kit": "arms",
+          "checkpoint": "nursery-canopy-saved",
+          "latched": [
+            "nursery-socket"
+          ],
+          "rings": [
+            "nursery-heart",
+            "nursery-lower",
+            "nursery-canopy"
+          ]
+        },
+        {
+          "label": "canopy takeoff",
+          "time": 11.542,
+          "x": 26.81,
+          "y": 7.2,
+          "z": 0.11,
+          "kit": "wing",
+          "checkpoint": "nursery-canopy-saved",
+          "latched": [
+            "nursery-socket"
+          ],
+          "rings": [
+            "nursery-heart",
+            "nursery-lower",
+            "nursery-canopy"
+          ]
+        },
+        {
+          "label": "rise above lookout",
+          "time": 13.133,
+          "x": 31.82,
+          "y": 15.24,
+          "z": 0,
+          "kit": "wing",
+          "checkpoint": "nursery-canopy-saved",
+          "latched": [
+            "nursery-socket"
+          ],
+          "rings": [
+            "nursery-heart",
+            "nursery-lower",
+            "nursery-canopy",
+            "nursery-lift"
+          ]
+        },
+        {
+          "label": "cross to lookout",
+          "time": 15.067,
+          "x": 41.05,
+          "y": 16.48,
+          "z": 0,
+          "kit": "wing",
+          "checkpoint": "nursery-canopy-saved",
+          "latched": [
+            "nursery-socket"
+          ],
+          "rings": [
+            "nursery-heart",
+            "nursery-lower",
+            "nursery-canopy",
+            "nursery-lift"
+          ]
+        },
+        {
+          "label": "lookout checkpoint",
+          "time": 16.025,
+          "x": 45.78,
+          "y": 12.2,
+          "z": 0,
+          "kit": "wing",
+          "checkpoint": "nursery-lookout-saved",
+          "latched": [
+            "nursery-socket"
+          ],
+          "rings": [
+            "nursery-heart",
+            "nursery-lower",
+            "nursery-canopy",
+            "nursery-lift",
+            "nursery-lookout-ring"
+          ]
+        },
+        {
+          "label": "second flight lip",
+          "time": 16.867,
+          "x": 49.48,
+          "y": 12.2,
+          "z": 0,
+          "kit": "wing",
+          "checkpoint": "nursery-lookout-saved",
+          "latched": [
+            "nursery-socket"
+          ],
+          "rings": [
+            "nursery-heart",
+            "nursery-lower",
+            "nursery-canopy",
+            "nursery-lift",
+            "nursery-lookout-ring"
+          ]
+        },
+        {
+          "label": "nursery flight ring",
+          "time": 18.967,
+          "x": 61.03,
+          "y": 11.67,
+          "z": 0,
+          "kit": "wing",
+          "checkpoint": "nursery-lookout-saved",
+          "latched": [
+            "nursery-socket"
+          ],
+          "rings": [
+            "nursery-heart",
+            "nursery-lower",
+            "nursery-canopy",
+            "nursery-lift",
+            "nursery-lookout-ring",
+            "nursery-flight"
+          ]
+        },
+        {
+          "label": "pollinator landing",
+          "time": 19.708,
+          "x": 64.79,
+          "y": 7.2,
+          "z": 0,
+          "kit": "wing",
+          "checkpoint": "nursery-lookout-saved",
+          "latched": [
+            "nursery-socket"
+          ],
+          "rings": [
+            "nursery-heart",
+            "nursery-lower",
+            "nursery-canopy",
+            "nursery-lift",
+            "nursery-lookout-ring",
+            "nursery-flight",
+            "nursery-arrival"
+          ]
+        },
+        {
+          "label": "nursery finish",
+          "time": 20.283,
+          "x": 67.92,
+          "y": 7.2,
+          "z": 0,
+          "kit": "wing",
+          "checkpoint": "nursery-lookout-saved",
+          "latched": [
+            "nursery-socket"
+          ],
+          "rings": [
+            "nursery-heart",
+            "nursery-lower",
+            "nursery-canopy",
+            "nursery-lift",
+            "nursery-lookout-ring",
+            "nursery-flight",
+            "nursery-arrival"
+          ]
+        }
+      ],
+      "samples": [
+        {
+          "t": 0,
+          "x": -3,
+          "y": 0,
+          "z": 0,
+          "kit": "heart",
+          "checkpoint": ""
+        },
+        {
+          "t": 1,
+          "x": 1.43,
+          "y": 0,
+          "z": 2.46,
+          "kit": "heart",
+          "checkpoint": ""
+        },
+        {
+          "t": 2,
+          "x": 2.74,
+          "y": 0,
+          "z": 3.19,
+          "kit": "heart",
+          "checkpoint": ""
+        },
+        {
+          "t": 3,
+          "x": -1.76,
+          "y": 0,
+          "z": 2.98,
+          "kit": "arms",
+          "checkpoint": "nursery-roots-saved"
+        },
+        {
+          "t": 4,
+          "x": 2.29,
+          "y": 0,
+          "z": 0.15,
+          "kit": "arms",
+          "checkpoint": "nursery-roots-saved"
+        },
+        {
+          "t": 5,
+          "x": 4.11,
+          "y": 2.5,
+          "z": -0.11,
+          "kit": "arms",
+          "checkpoint": "nursery-roots-saved",
+          "grab": "nursery-lower-grip"
+        },
+        {
+          "t": 6,
+          "x": 6.85,
+          "y": 4.94,
+          "z": 0,
+          "kit": "arms",
+          "checkpoint": "nursery-roots-saved"
+        },
+        {
+          "t": 7,
+          "x": 10.64,
+          "y": 4.11,
+          "z": 0,
+          "kit": "arms",
+          "checkpoint": "nursery-roots-saved",
+          "grab": "nursery-upper-grip"
+        },
+        {
+          "t": 8,
+          "x": 11.66,
+          "y": 7.28,
+          "z": 0,
+          "kit": "arms",
+          "checkpoint": "nursery-roots-saved"
+        },
+        {
+          "t": 9,
+          "x": 16.11,
+          "y": 7.2,
+          "z": 0,
+          "kit": "arms",
+          "checkpoint": "nursery-roots-saved"
+        },
+        {
+          "t": 10,
+          "x": 20.69,
+          "y": 7.2,
+          "z": 1.11,
+          "kit": "arms",
+          "checkpoint": "nursery-roots-saved"
+        },
+        {
+          "t": 11,
+          "x": 24.9,
+          "y": 7.2,
+          "z": 1.21,
+          "kit": "wing",
+          "checkpoint": "nursery-canopy-saved"
+        },
+        {
+          "t": 12,
+          "x": 28.49,
+          "y": 9.06,
+          "z": 0.04,
+          "kit": "wing",
+          "checkpoint": "nursery-canopy-saved"
+        },
+        {
+          "t": 13,
+          "x": 31.97,
+          "y": 14.37,
+          "z": 0,
+          "kit": "wing",
+          "checkpoint": "nursery-canopy-saved"
+        },
+        {
+          "t": 14,
+          "x": 34.7,
+          "y": 17.96,
+          "z": 0,
+          "kit": "wing",
+          "checkpoint": "nursery-canopy-saved"
+        },
+        {
+          "t": 15,
+          "x": 40.7,
+          "y": 16.56,
+          "z": 0,
+          "kit": "wing",
+          "checkpoint": "nursery-canopy-saved"
+        },
+        {
+          "t": 16,
+          "x": 45.76,
+          "y": 12.2,
+          "z": 0,
+          "kit": "wing",
+          "checkpoint": "nursery-lookout-saved"
+        },
+        {
+          "t": 17,
+          "x": 49.76,
+          "y": 13.24,
+          "z": 0,
+          "kit": "wing",
+          "checkpoint": "nursery-lookout-saved"
+        },
+        {
+          "t": 18,
+          "x": 55.28,
+          "y": 13.02,
+          "z": 0,
+          "kit": "wing",
+          "checkpoint": "nursery-lookout-saved"
+        },
+        {
+          "t": 19,
+          "x": 61.28,
+          "y": 11.59,
+          "z": 0,
+          "kit": "wing",
+          "checkpoint": "nursery-lookout-saved"
+        },
+        {
+          "t": 20,
+          "x": 66.27,
+          "y": 7.2,
+          "z": 0,
+          "kit": "wing",
+          "checkpoint": "nursery-lookout-saved"
+        }
+      ],
+      "sequence": [
+        {
+          "time": 0.008,
+          "event": "land"
+        },
+        {
+          "time": 0.975,
+          "event": "ring"
+        },
+        {
+          "time": 1.45,
+          "event": "heart"
+        },
+        {
+          "time": 1.942,
+          "event": "socket"
+        },
+        {
+          "time": 1.942,
+          "event": "stage"
+        },
+        {
+          "time": 2.283,
+          "event": "checkpoint"
+        },
+        {
+          "time": 2.975,
+          "event": "kit-switch"
+        },
+        {
+          "time": 2.975,
+          "event": "kit:arms"
+        },
+        {
+          "time": 4.05,
+          "event": "grab"
+        },
+        {
+          "time": 4.067,
+          "event": "land"
+        },
+        {
+          "time": 4.075,
+          "event": "land"
+        },
+        {
+          "time": 4.083,
+          "event": "land"
+        },
+        {
+          "time": 4.117,
+          "event": "climb"
+        },
+        {
+          "time": 5.267,
+          "event": "climb"
+        },
+        {
+          "time": 5.267,
+          "event": "release"
+        },
+        {
+          "time": 6,
+          "event": "ring"
+        },
+        {
+          "time": 6.167,
+          "event": "land"
+        },
+        {
+          "time": 6.783,
+          "event": "grab"
+        },
+        {
+          "time": 6.8,
+          "event": "land"
+        },
+        {
+          "time": 6.808,
+          "event": "land"
+        },
+        {
+          "time": 6.817,
+          "event": "land"
+        },
+        {
+          "time": 6.85,
+          "event": "climb"
+        },
+        {
+          "time": 7.967,
+          "event": "climb"
+        },
+        {
+          "time": 7.967,
+          "event": "release"
+        },
+        {
+          "time": 8.85,
+          "event": "ring"
+        },
+        {
+          "time": 8.85,
+          "event": "stage"
+        },
+        {
+          "time": 8.867,
+          "event": "land"
+        },
+        {
+          "time": 10.175,
+          "event": "checkpoint"
+        },
+        {
+          "time": 10.717,
+          "event": "kit-switch"
+        },
+        {
+          "time": 10.717,
+          "event": "kit:wing"
+        },
+        {
+          "time": 11.55,
+          "event": "jump"
+        },
+        {
+          "time": 11.942,
+          "event": "glide"
+        },
+        {
+          "time": 11.942,
+          "event": "wind"
+        },
+        {
+          "time": 12.283,
+          "event": "ring"
+        },
+        {
+          "time": 15.442,
+          "event": "ring"
+        },
+        {
+          "time": 15.442,
+          "event": "stage"
+        },
+        {
+          "time": 15.625,
+          "event": "land"
+        },
+        {
+          "time": 15.625,
+          "event": "checkpoint"
+        },
+        {
+          "time": 16.875,
+          "event": "jump"
+        },
+        {
+          "time": 17.267,
+          "event": "glide"
+        },
+        {
+          "time": 17.75,
+          "event": "ring"
+        },
+        {
+          "time": 19.392,
+          "event": "ring"
+        },
+        {
+          "time": 19.392,
+          "event": "stage"
+        },
+        {
+          "time": 19.542,
+          "event": "land"
+        },
+        {
+          "time": 20.283,
+          "event": "finish"
+        }
+      ]
+    },
+    {
+      "course": "16-freight-exchange",
+      "pass": false,
+      "error": "Timed out: service tunnel and ramp",
+      "time": 16.48333333333304,
+      "falls": 0,
+      "p": {
+        "x": 43.66,
+        "y": 1.9979999999999989,
+        "z": 0,
+        "vx": 0,
+        "vy": 0,
+        "vz": 0,
+        "yaw": 1.5707963267948966,
+        "form": "torso",
+        "grounded": true,
+        "gliding": false,
+        "wingTime": 4,
+        "charge": 0,
+        "grab": null,
+        "carrying": null,
+        "jumpChain": 0,
+        "roll": 93.25062217423505,
+        "landSquash": 0,
+        "airJump": 0,
+        "boost": 0,
+        "coyote": 0.1,
+        "jumpBuffer": 0,
+        "lastJump": -10,
+        "lastLand": 0.008333333333333333,
+        "grabCooldown": 0,
+        "inWind": false,
+        "groundSlope": 0.3
+      },
+      "kit": "torso",
+      "metrics": {
+        "maxSpeed": 14.85,
+        "maxHeight": 1.9979999999999989,
+        "grabs": 0,
+        "forms": 0,
+        "kitSwitches": 1
+      },
+      "events": {
+        "land": 1,
+        "carry": 1,
+        "throw": 1,
+        "socket": 1,
+        "ring": 3,
+        "stage": 2,
+        "checkpoint": 1,
+        "kit-switch": 1,
+        "kit:torso": 1,
+        "rev": 1
+      },
+      "checkpoint": "freight-loaded-saved",
+      "phases": [
+        {
+          "label": "battery approach",
+          "time": 0.817,
+          "x": -0.22,
+          "y": 0,
+          "z": 0,
+          "kit": "arms",
+          "checkpoint": "",
+          "latched": [],
+          "rings": []
+        },
+        {
+          "label": "throwing mark",
+          "time": 2.058,
+          "x": 5.79,
+          "y": 0,
+          "z": 0,
+          "kit": "arms",
+          "checkpoint": "",
+          "latched": [],
+          "rings": []
+        },
+        {
+          "label": "battery latched",
+          "time": 2.55,
+          "x": 5.83,
+          "y": 0,
+          "z": 0,
+          "kit": "arms",
+          "checkpoint": "",
+          "latched": [
+            "freight-socket"
+          ],
+          "rings": []
+        },
+        {
+          "label": "arms freight ring",
+          "time": 4.967,
+          "x": 18.79,
+          "y": 0,
+          "z": 0,
+          "kit": "arms",
+          "checkpoint": "freight-loaded-saved",
+          "latched": [
+            "freight-socket"
+          ],
+          "rings": [
+            "freight-loaded"
+          ]
+        },
+        {
+          "label": "kit dock torso",
+          "time": 5.525,
+          "x": 20.78,
+          "y": 0,
+          "z": 0,
+          "kit": "arms",
+          "checkpoint": "freight-loaded-saved",
+          "latched": [
+            "freight-socket"
+          ],
+          "rings": [
+            "freight-loaded"
+          ]
+        },
+        {
+          "label": "service tunnel and ramp",
+          "time": 16.483,
+          "x": 43.66,
+          "y": 2,
+          "z": 0,
+          "kit": "torso",
+          "checkpoint": "freight-loaded-saved",
+          "latched": [
+            "freight-socket"
+          ],
+          "rings": [
+            "freight-loaded",
+            "freight-compact",
+            "freight-crest"
+          ]
+        }
+      ],
+      "samples": [
+        {
+          "t": 0,
+          "x": -3,
+          "y": 0,
+          "z": 0,
+          "kit": "arms",
+          "checkpoint": ""
+        },
+        {
+          "t": 1,
+          "x": 0.54,
+          "y": 0,
+          "z": 0,
+          "kit": "arms",
+          "checkpoint": ""
+        },
+        {
+          "t": 2,
+          "x": 5.73,
+          "y": 0,
+          "z": 0,
+          "kit": "arms",
+          "checkpoint": ""
+        },
+        {
+          "t": 3,
+          "x": 8.09,
+          "y": 0,
+          "z": 0,
+          "kit": "arms",
+          "checkpoint": ""
+        },
+        {
+          "t": 4,
+          "x": 14.09,
+          "y": 0,
+          "z": 0,
+          "kit": "arms",
+          "checkpoint": ""
+        },
+        {
+          "t": 5,
+          "x": 18.85,
+          "y": 0,
+          "z": 0,
+          "kit": "arms",
+          "checkpoint": "freight-loaded-saved"
+        },
+        {
+          "t": 6,
+          "x": 20.78,
+          "y": 0,
+          "z": 0,
+          "kit": "torso",
+          "checkpoint": "freight-loaded-saved"
+        },
+        {
+          "t": 7,
+          "x": 28.46,
+          "y": 0,
+          "z": 0,
+          "kit": "torso",
+          "checkpoint": "freight-loaded-saved"
+        },
+        {
+          "t": 8,
+          "x": 42.61,
+          "y": 1.68,
+          "z": 0,
+          "kit": "torso",
+          "checkpoint": "freight-loaded-saved"
+        },
+        {
+          "t": 9,
+          "x": 43.66,
+          "y": 2,
+          "z": 0,
+          "kit": "torso",
+          "checkpoint": "freight-loaded-saved"
+        },
+        {
+          "t": 10,
+          "x": 43.66,
+          "y": 2,
+          "z": 0,
+          "kit": "torso",
+          "checkpoint": "freight-loaded-saved"
+        },
+        {
+          "t": 11,
+          "x": 43.66,
+          "y": 2,
+          "z": 0,
+          "kit": "torso",
+          "checkpoint": "freight-loaded-saved"
+        },
+        {
+          "t": 12,
+          "x": 43.66,
+          "y": 2,
+          "z": 0,
+          "kit": "torso",
+          "checkpoint": "freight-loaded-saved"
+        },
+        {
+          "t": 13,
+          "x": 43.66,
+          "y": 2,
+          "z": 0,
+          "kit": "torso",
+          "checkpoint": "freight-loaded-saved"
+        },
+        {
+          "t": 14,
+          "x": 43.66,
+          "y": 2,
+          "z": 0,
+          "kit": "torso",
+          "checkpoint": "freight-loaded-saved"
+        },
+        {
+          "t": 15,
+          "x": 43.66,
+          "y": 2,
+          "z": 0,
+          "kit": "torso",
+          "checkpoint": "freight-loaded-saved"
+        },
+        {
+          "t": 16,
+          "x": 43.66,
+          "y": 2,
+          "z": 0,
+          "kit": "torso",
+          "checkpoint": "freight-loaded-saved"
+        }
+      ],
+      "sequence": [
+        {
+          "time": 0.008,
+          "event": "land"
+        },
+        {
+          "time": 0.825,
+          "event": "carry"
+        },
+        {
+          "time": 2.067,
+          "event": "throw"
+        },
+        {
+          "time": 2.55,
+          "event": "socket"
+        },
+        {
+          "time": 4.533,
+          "event": "ring"
+        },
+        {
+          "time": 4.533,
+          "event": "stage"
+        },
+        {
+          "time": 4.733,
+          "event": "checkpoint"
+        },
+        {
+          "time": 5.533,
+          "event": "kit-switch"
+        },
+        {
+          "time": 5.533,
+          "event": "kit:torso"
+        },
+        {
+          "time": 6.492,
+          "event": "rev"
+        },
+        {
+          "time": 6.917,
+          "event": "ring"
+        },
+        {
+          "time": 7.958,
+          "event": "ring"
+        },
+        {
+          "time": 7.958,
+          "event": "stage"
+        }
+      ]
+    }
+  ]
+}

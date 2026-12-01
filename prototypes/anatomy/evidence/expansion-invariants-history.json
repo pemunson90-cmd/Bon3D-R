@@ -1,0 +1,339 @@
+{
+  "kind": "Bounded explicitly declared state fixtures; not full player routes, browser, GPU or device evidence",
+  "runs": [
+    {
+      "at": "2026-12-01T22:19:53.188Z",
+      "sourceHashes": {
+        "model.mjs": "5ce75f9f1278e8d47b36000b22c6682354f710f937e32b0671fa757d633b14f7",
+        "verify-expansion-invariants.mjs": "1b1a94eb6742e622ba9943126c709fafda66827c53c44c8e62ea036d779171a5"
+      },
+      "results": [
+        {
+          "name": "Kit station authority: remote, airborne and unavailable requests",
+          "status": "pass",
+          "setup": "Small declared flat fixture. Spawn locations are authored in separate courses; jumps are ordinary input.",
+          "detail": {
+            "remoteRejected": true,
+            "airborneRejected": true,
+            "unavailableRejected": true
+          }
+        },
+        {
+          "name": "Carried load blocks kit change and GRAB releases before exchanging",
+          "status": "pass",
+          "setup": "Ordinary grab, walking, switch request and release inputs on a declared crate/dock fixture.",
+          "detail": {
+            "carriedRejected": true,
+            "releaseDidNotChangeKit": true,
+            "nextGrabChangedKit": true
+          }
+        },
+        {
+          "name": "Successful exchange preserves progress/time/start kit and resets transient abilities",
+          "status": "pass",
+          "setup": "A ring and an object/socket overlap are explicit authored fixture state, earned by stepping. Transient motor flags are then explicitly seeded to isolate reset behavior.",
+          "detail": {
+            "preservedRings": [
+              "stamp"
+            ],
+            "preservedSockets": [
+              "seeded"
+            ],
+            "time": 0.08333333333333333,
+            "originalKit": "wing",
+            "currentKit": "heart"
+          }
+        },
+        {
+          "name": "Retry restores original kit, loose object positions and clean transient state",
+          "status": "fail",
+          "setup": "Declared flat station fixture. The successful kit switch is real; moved object and stale effect flags are explicitly seeded as unfinished-attempt state.",
+          "error": "Retry retained wasGliding"
+        },
+        {
+          "name": "Kit-specific rings reject the wrong kit at identical geometry",
+          "status": "pass",
+          "setup": "Declared ring overlaps a dock. Both observations use stepLab and the validated kit exchange.",
+          "detail": {
+            "wrongKitRejected": true,
+            "correctKitCollected": true
+          }
+        },
+        {
+          "name": "Checkpoint requires rings and grounded contact; recovery preserves solved progress/current kit",
+          "status": "pass",
+          "setup": "Authored small course, normal walking/jump/kit exchange/fall. A distant object begins on its explicit fixture socket; no player coordinates or collection state are assigned.",
+          "detail": {
+            "checkpoint": "safe",
+            "falls": 1,
+            "preservedRing": true,
+            "preservedSocket": true,
+            "currentKit": "heart",
+            "recoveryPosition": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            }
+          }
+        },
+        {
+          "name": "Wing posture and exactly one extra jump before landing",
+          "status": "pass",
+          "setup": "Ordinary form, jump and hold inputs on a declared wide floor. No motor state injected.",
+          "detail": {
+            "extraJumpsBeforeLanding": 1,
+            "torsoCannotGlide": true,
+            "uprightCanGlide": true
+          }
+        },
+        {
+          "name": "Heart respects solid-gate line of sight and sees a latched gate open",
+          "status": "pass",
+          "setup": "Declared gate between player and crate. The gate latch is explicitly seeded for the second observation to isolate visibility/cache invalidation.",
+          "detail": {
+            "closedGateBlocks": true,
+            "latchedGateAllows": true,
+            "objectXAfterPull": 2.8992929180189018
+          }
+        },
+        {
+          "name": "Finish requires grounded contact, requested action and completed stage",
+          "status": "pass",
+          "setup": "Declared goal at spawn, required jump, and a stage requiring form change. Ordinary inputs demonstrate each gate.",
+          "detail": {
+            "missingActionRejected": true,
+            "airborneRejected": true,
+            "incompleteStageRejected": true,
+            "completedGroundedAccepted": true
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T22:20:54.944Z",
+      "sourceHashes": {
+        "model.mjs": "43ff66f1094d7f91998724d9d441e7adc7b26b22ecccb6ec8a1e007fbcb70e20",
+        "verify-expansion-invariants.mjs": "bf8cd14b7ce448983886435eeebb448bb50bed059aacd26149165cbb2238900d"
+      },
+      "results": [
+        {
+          "name": "Kit station authority: remote, airborne and unavailable requests",
+          "status": "pass",
+          "setup": "Small declared flat fixture. Spawn locations are authored in separate courses; jumps are ordinary input.",
+          "detail": {
+            "remoteRejected": true,
+            "airborneRejected": true,
+            "unavailableRejected": true,
+            "lockedStationRejected": true
+          }
+        },
+        {
+          "name": "Carried load blocks kit change and GRAB releases before exchanging",
+          "status": "pass",
+          "setup": "Ordinary grab, walking, switch request and release inputs on a declared crate/dock fixture.",
+          "detail": {
+            "carriedRejected": true,
+            "releaseDidNotChangeKit": true,
+            "nextGrabChangedKit": true
+          }
+        },
+        {
+          "name": "Successful exchange preserves progress/time/start kit and resets transient abilities",
+          "status": "pass",
+          "setup": "A ring and an object/socket overlap are explicit authored fixture state, earned by stepping. Transient motor flags are then explicitly seeded to isolate reset behavior.",
+          "detail": {
+            "preservedRings": [
+              "stamp"
+            ],
+            "preservedSockets": [
+              "seeded"
+            ],
+            "time": 0.08333333333333333,
+            "originalKit": "wing",
+            "currentKit": "heart"
+          }
+        },
+        {
+          "name": "Retry restores original kit, loose object positions and clean transient state",
+          "status": "pass",
+          "setup": "Declared flat station fixture. The successful kit switch is real; moved object and stale effect flags are explicitly seeded as unfinished-attempt state.",
+          "detail": {
+            "originalKitRestored": true,
+            "objectsReset": true,
+            "transientEffectsCleared": true
+          }
+        },
+        {
+          "name": "Kit-specific rings reject the wrong kit at identical geometry",
+          "status": "pass",
+          "setup": "Declared ring overlaps a dock. Both observations use stepLab and the validated kit exchange.",
+          "detail": {
+            "wrongKitRejected": true,
+            "correctKitCollected": true
+          }
+        },
+        {
+          "name": "Checkpoint requires rings and grounded contact; recovery preserves solved progress/current kit",
+          "status": "pass",
+          "setup": "Authored small course, normal walking/jump/kit exchange/fall. A distant object begins on its explicit fixture socket; no player coordinates or collection state are assigned.",
+          "detail": {
+            "checkpoint": "safe",
+            "falls": 1,
+            "preservedRing": true,
+            "preservedSocket": true,
+            "currentKit": "heart",
+            "recoveryPosition": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            }
+          }
+        },
+        {
+          "name": "Wing posture and exactly one extra jump before landing",
+          "status": "pass",
+          "setup": "Ordinary form, jump and hold inputs on a declared wide floor. No motor state injected.",
+          "detail": {
+            "extraJumpsBeforeLanding": 1,
+            "torsoCannotGlide": true,
+            "uprightCanGlide": true
+          }
+        },
+        {
+          "name": "Heart respects solid-gate line of sight and sees a latched gate open",
+          "status": "pass",
+          "setup": "Declared gate between player and crate. The gate latch is explicitly seeded for the second observation to isolate visibility/cache invalidation.",
+          "detail": {
+            "closedGateBlocks": true,
+            "latchedGateAllows": true,
+            "objectXAfterPull": 2.8992929180189018
+          }
+        },
+        {
+          "name": "Finish requires grounded contact, requested action and completed stage",
+          "status": "pass",
+          "setup": "Declared goal at spawn, required jump, and a stage requiring form change. A separate airborne authored spawn isolates the grounded requirement with every other condition already satisfied.",
+          "detail": {
+            "missingActionRejected": true,
+            "airborneRejected": true,
+            "incompleteStageRejected": true,
+            "completedGroundedAccepted": true
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-12-01T22:22:23.315Z",
+      "sourceHashes": {
+        "model.mjs": "4f20f79a18e09fe904b7e6061cb38b0dec5bff1663c9dde5845d1f2ac1e03428",
+        "verify-expansion-invariants.mjs": "bf8cd14b7ce448983886435eeebb448bb50bed059aacd26149165cbb2238900d"
+      },
+      "results": [
+        {
+          "name": "Kit station authority: remote, airborne and unavailable requests",
+          "status": "pass",
+          "setup": "Small declared flat fixture. Spawn locations are authored in separate courses; jumps are ordinary input.",
+          "detail": {
+            "remoteRejected": true,
+            "airborneRejected": true,
+            "unavailableRejected": true,
+            "lockedStationRejected": true
+          }
+        },
+        {
+          "name": "Carried load blocks kit change and GRAB releases before exchanging",
+          "status": "pass",
+          "setup": "Ordinary grab, walking, switch request and release inputs on a declared crate/dock fixture.",
+          "detail": {
+            "carriedRejected": true,
+            "releaseDidNotChangeKit": true,
+            "nextGrabChangedKit": true
+          }
+        },
+        {
+          "name": "Successful exchange preserves progress/time/start kit and resets transient abilities",
+          "status": "pass",
+          "setup": "A ring and an object/socket overlap are explicit authored fixture state, earned by stepping. Transient motor flags are then explicitly seeded to isolate reset behavior.",
+          "detail": {
+            "preservedRings": [
+              "stamp"
+            ],
+            "preservedSockets": [
+              "seeded"
+            ],
+            "time": 0.08333333333333333,
+            "originalKit": "wing",
+            "currentKit": "heart"
+          }
+        },
+        {
+          "name": "Retry restores original kit, loose object positions and clean transient state",
+          "status": "pass",
+          "setup": "Declared flat station fixture. The successful kit switch is real; moved object and stale effect flags are explicitly seeded as unfinished-attempt state.",
+          "detail": {
+            "originalKitRestored": true,
+            "objectsReset": true,
+            "transientEffectsCleared": true
+          }
+        },
+        {
+          "name": "Kit-specific rings reject the wrong kit at identical geometry",
+          "status": "pass",
+          "setup": "Declared ring overlaps a dock. Both observations use stepLab and the validated kit exchange.",
+          "detail": {
+            "wrongKitRejected": true,
+            "correctKitCollected": true
+          }
+        },
+        {
+          "name": "Checkpoint requires rings and grounded contact; recovery preserves solved progress/current kit",
+          "status": "pass",
+          "setup": "Authored small course, normal walking/jump/kit exchange/fall. A distant object begins on its explicit fixture socket; no player coordinates or collection state are assigned.",
+          "detail": {
+            "checkpoint": "safe",
+            "falls": 1,
+            "preservedRing": true,
+            "preservedSocket": true,
+            "currentKit": "heart",
+            "recoveryPosition": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            }
+          }
+        },
+        {
+          "name": "Wing posture and exactly one extra jump before landing",
+          "status": "pass",
+          "setup": "Ordinary form, jump and hold inputs on a declared wide floor. No motor state injected.",
+          "detail": {
+            "extraJumpsBeforeLanding": 1,
+            "torsoCannotGlide": true,
+            "uprightCanGlide": true
+          }
+        },
+        {
+          "name": "Heart respects solid-gate line of sight and sees a latched gate open",
+          "status": "pass",
+          "setup": "Declared gate between player and crate. The gate latch is explicitly seeded for the second observation to isolate visibility/cache invalidation.",
+          "detail": {
+            "closedGateBlocks": true,
+            "latchedGateAllows": true,
+            "objectXAfterPull": 2.8992929180189018
+          }
+        },
+        {
+          "name": "Finish requires grounded contact, requested action and completed stage",
+          "status": "pass",
+          "setup": "Declared goal at spawn, required jump, and a stage requiring form change. A separate airborne authored spawn isolates the grounded requirement with every other condition already satisfied.",
+          "detail": {
+            "missingActionRejected": true,
+            "airborneRejected": true,
+            "incompleteStageRejected": true,
+            "completedGroundedAccepted": true
+          }
+        }
+      ]
+    }
+  ]
+}

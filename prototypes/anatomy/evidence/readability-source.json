@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-01T22:18:13.237Z",
+  "kind": "pure visual-cue CPU inspection",
+  "sourceSHA256": "ae974902dbff47137c434b520838b05a46d9cdf38a49d5737689576c452c394d",
+  "observations": [
+    {
+      "question": "Does the emphasis follow the first outstanding ring?",
+      "result": "pass",
+      "detail": "Index 0 advances to 1 only after ring one is collected."
+    },
+    {
+      "question": "Can a rendered finish claim readiness while a stage event is missing?",
+      "result": "pass",
+      "detail": "All rings and general requirements still leave finish muted until the stage kit event is present."
+    },
+    {
+      "question": "Do courses without stages retain prior readiness?",
+      "result": "pass",
+      "detail": "A legacy single-ring fixture becomes ready when collected."
+    }
+  ],
+  "inventory": [
+    {
+      "id": "12-canopy-marathon",
+      "rings": 7,
+      "stations": 0,
+      "checkpoints": 2,
+      "signs": 3,
+      "stages": 3
+    },
+    {
+      "id": "13-grand-service",
+      "rings": 9,
+      "stations": 0,
+      "checkpoints": 2,
+      "signs": 3,
+      "stages": 3
+    },
+    {
+      "id": "14-whole-body-relay",
+      "rings": 8,
+      "stations": 0,
+      "checkpoints": 2,
+      "signs": 3,
+      "stages": 3
+    },
+    {
+      "id": "15-nursery-exchange",
+      "rings": 7,
+      "stations": 2,
+      "checkpoints": 3,
+      "signs": 4,
+      "stages": 4
+    },
+    {
+      "id": "16-freight-exchange",
+      "rings": 6,
+      "stations": 2,
+      "checkpoints": 2,
+      "signs": 4,
+      "stages": 4
+    }
+  ],
+  "limitations": "No browser or graphics context was created. These observations concern cue decisions and authored marker inventory only; they establish no rendered layout, performance, GPU, audio, device, or player-feel acceptance."
+}

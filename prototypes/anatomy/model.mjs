@@ -1,5 +1,6 @@
 // Independent experimental motor. No imports from the main game's tuning or saves.
-export const BUILD = 'Anatomy Lab 0.1.0 | 2026-12-01';
+import {KITS} from './kits.mjs';
+export const BUILD = 'Anatomy Lab 0.2.0 | Expanded trial park | 2026-12-01';
 export const FIXED_DT = 1 / 120;
 export const active = (lab, item) => !item.requires || lab.latched.has(item.requires);
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -9,20 +10,61 @@ const height = p => p.form === 'upright' ? 1.65 : .7;
 const radius = .34;
 const topAt = (b, x) => b.y + (b.slopeX || 0) * (x - b.x);
 const overlap = (a, b, r = radius) => Math.abs(a.x - b.x) < b.w / 2 + r && Math.abs(a.z - b.z) < b.d / 2 + r;
-const solids = lab => [...lab.course.platforms.filter(b => active(lab, b)), ...(lab.course.gates || []).filter(b => !lab.latched.has(b.requires))];
+const solids = lab => {
+  // Course geometry changes only when a socket latches. Reuse it across motor/LOS/object steps.
+  if(!lab.solidCache || lab.solidVersion!==lab.latched.size){
+    lab.solidCache=[...lab.course.platforms.filter(b=>active(lab,b)),...(lab.course.gates||[]).filter(b=>!lab.latched.has(b.requires))];
+    lab.solidVersion=lab.latched.size;
+  }
+  return lab.solidCache;
+};
 export const blankInput = () => ({mx:0,mz:0,jump:false,jumpHeld:false,grab:false,grabHeld:false,heart:false,heartHeld:false,form:false,charge:false,climb:0});
 
-export function createLab(course, kit) {
+export function createLab(course, kit, kits=KITS) {
   const p = {...course.spawn,vx:0,vy:0,vz:0,yaw:Math.PI/2,form:kit.legs?'upright':'torso',grounded:false,gliding:false,wingTime:4,charge:0,grab:null,carrying:null,jumpChain:0,roll:0,landSquash:0,airJump:0,boost:0,coyote:0,jumpBuffer:0,lastJump:-10,lastLand:-10,grabCooldown:0};
-  return {course,kit,p,time:0,finished:false,finishTime:0,falls:0,events:new Map(),collected:new Set(),latched:new Set(),objects:(course.objects||[]).map(o=>({...o,vx:0,vy:0,vz:0})),trail:[],message:course.hint,messageTime:7,target:null,heartPulse:0,metrics:{maxSpeed:0,maxHeight:p.y,grabs:0,forms:0},sequence:[],ghost:[],pulse:0,finishSaved:false};
+  return {
+    course,kit,kits,startKit:kit,p,time:0,finished:false,finishTime:0,falls:0,
+    events:new Map(),collected:new Set(),latched:new Set(),
+    objects:(course.objects||[]).map(o=>({...o,vx:0,vy:0,vz:0})),
+    trail:[],message:course.hint,messageTime:7,target:null,
+    heartPulse:0,heartTarget:null,wasGliding:false,wasWind:false,wasHeart:false,
+    metrics:{maxSpeed:0,maxHeight:p.y,grabs:0,forms:0,kitSwitches:0},
+    sequence:[],ghost:[],pulse:0,finishSaved:false,
+    checkpoint:null,checkpointId:'',checkpointsVisited:new Set(),
+    splits:[],stageIndex:0,solidCache:null,solidVersion:-1,
+  };
 }
-export function restartLab(lab) { Object.assign(lab, createLab(lab.course, lab.kit)); }
+export function restartLab(lab) { Object.assign(lab, createLab(lab.course, lab.startKit,lab.kits)); }
 export function say(lab, message, duration=3) { lab.message=message;lab.messageTime=duration; }
 function emit(lab,event,message) {
   lab.events.set(event,(lab.events.get(event)||0)+1);
   lab.sequence.push({time:+lab.time.toFixed(3),event});
   if(lab.sequence.length>500) lab.sequence.shift();
   if(message) say(lab,message);
+}
+export function stageStatus(lab){
+  const stages=lab.course.stages||[];
+  const done=s=>s.rings.every(id=>lab.collected.has(id))&&(s.events||[]).every(e=>lab.events.has(e));
+  const index=stages.findIndex(s=>!done(s));
+  return {index:index<0?stages.length:index,stage:index<0?null:stages[index],complete:stages.filter(done).length,total:stages.length};
+}
+export function stationAt(lab){
+  const p=lab.p;if(!p.grounded||lab.finished)return null;
+  return (lab.course.stations||[]).find(s=>active(lab,s)&&Math.hypot(p.x-s.x,p.z-s.z)<s.r&&Math.abs(p.y-s.y)<.6)||null;
+}
+export function switchKit(lab,kitId){
+  const station=stationAt(lab),p=lab.p;
+  if(!station){say(lab,'Change kits at a marked station while standing on its pad.');return false;}
+  if(p.grab||p.carrying){say(lab,'Release your grip or set down the carried object before changing kits.');return false;}
+  const kit=lab.kits.find(k=>k.id===kitId);
+  if(!kit||!station.kits.includes(kit.id)){say(lab,'That kit is not available at this station.');return false;}
+  if(kit.id===lab.kit.id)return false;
+  const form=kit.legs?'upright':'torso';
+  if(bodyBlocked(lab,p.x,p.y,p.z,form)){say(lab,'Not enough room for that kit. Move into the open part of the station.');return false;}
+  lab.kit=kit;p.form=form;p.vx=p.vy=p.vz=0;p.charge=0;p.boost=0;p.gliding=false;p.wingTime=4;p.airJump=0;p.jumpBuffer=0;p.jumpChain=0;
+  lab.wasGliding=false;lab.wasWind=false;lab.wasHeart=false;lab.heartPulse=0;lab.heartTarget=null;lab.target=null;lab.metrics.kitSwitches++;
+  emit(lab,'kit-switch');emit(lab,'kit:'+kit.id,`${station.label}: ${kit.name} fitted. Solved mechanisms and route progress stay in place.`);
+  return true;
 }
 export function bodyBlocked(lab,x,y,z,form) {
   const h= form==='upright'?1.65:.7;
@@ -56,9 +98,12 @@ function safeRespawn(lab) {
   // Attempts retain solved mechanisms and collected rings; Retry resets the whole attempt.
   const old=lab.p;
   if(old.carrying){const o=lab.objects.find(o=>o.id===old.carrying),orig=lab.course.objects.find(o=>o.id===old.carrying);if(o&&orig)Object.assign(o,orig,{vx:0,vy:0,vz:0});}
-  lab.p=createLab(lab.course,lab.kit).p;
+  lab.p=createLab(lab.course,lab.kit,lab.kits).p;
+  if(lab.checkpoint)Object.assign(lab.p,{x:lab.checkpoint.x,y:lab.checkpoint.y,z:lab.checkpoint.z});
+  if(bodyBlocked(lab,lab.p.x,lab.p.y,lab.p.z,lab.p.form))lab.p.form='torso';
+  lab.wasGliding=false;lab.wasWind=false;lab.wasHeart=false;lab.target=null;lab.heartPulse=0;lab.trail=[];
   lab.falls++;
-  emit(lab,'recover','Back on the starting pad. Solved steps kept; Retry starts a clean attempt.');
+  emit(lab,'recover',`Back at ${lab.checkpoint?.label||'the starting pad'}. Solved steps kept; Retry starts a clean attempt.`);
 }
 function moveBody(lab,p,dt,cols) {
   const old={x:p.x,y:p.y,z:p.z};
@@ -135,6 +180,12 @@ export function stepLab(lab, input, dt=FIXED_DT) {
   const m=Math.hypot(inp.mx,inp.mz);if(m>1){inp.mx/=m;inp.mz/=m;}
   const moving=m>.05;
   if(moving)p.yaw=Math.atan2(inp.mx,inp.mz);
+  if(inp.kit)switchKit(lab,inp.kit);
+  const station=stationAt(lab);
+  if(inp.grab&&station&&!p.grab&&!p.carrying){
+    const next=station.kits[(station.kits.indexOf(lab.kit.id)+1)%station.kits.length];
+    switchKit(lab,next);inp.grab=false;
+  }
   if(inp.form){
     if(!lab.kit.legs)say(lab,'This kit has no legs. Switch kits on the comparison course.');
     else{const next=p.form==='torso'?'upright':'torso';
@@ -220,18 +271,30 @@ export function stepLab(lab, input, dt=FIXED_DT) {
   lab.target=pickTarget(lab,lab.kit.arms?'grab':'heart');
   if(lab.kit.heart&&(inp.heartHeld||inp.heart))lab.target=pickTarget(lab,'heart');
   for(const ring of lab.course.rings||[]){
-    if(lab.collected.has(ring.id)||ring.form&&ring.form!==p.form)continue;
+    if(lab.collected.has(ring.id)||ring.form&&ring.form!==p.form||ring.kit&&ring.kit!==lab.kit.id)continue;
     if(dist({x:p.x,y:p.y+.7,z:p.z},ring)<ring.r){lab.collected.add(ring.id);emit(lab,'ring',`${ring.label} collected.`);}
+  }
+  for(const cp of lab.course.checkpoints||[]){
+    if(lab.checkpointsVisited.has(cp.id)||!active(lab,cp)||(cp.requiresRings||[]).some(id=>!lab.collected.has(id)))continue;
+    if(p.grounded&&Math.hypot(p.x-cp.x,p.z-cp.z)<cp.r&&Math.abs(p.y-cp.y)<.6){
+      lab.checkpoint=cp;lab.checkpointId=cp.id;lab.checkpointsVisited.add(cp.id);
+      emit(lab,'checkpoint',`${cp.label} saved for this attempt. Falls recover here.`);
+    }
+  }
+  const stages=stageStatus(lab);
+  if(stages.index>lab.stageIndex){
+    for(let i=lab.stageIndex;i<stages.index;i++)lab.splits.push({id:lab.course.stages[i].id,label:lab.course.stages[i].label,time:+lab.time.toFixed(3)});
+    lab.stageIndex=stages.index;emit(lab,'stage',stages.stage?`Next: ${stages.stage.label}`:'All stages complete. Land at the finish.');
   }
   lab.metrics.maxSpeed=Math.max(lab.metrics.maxSpeed,Math.hypot(p.vx,p.vz));lab.metrics.maxHeight=Math.max(lab.metrics.maxHeight,p.y);
   lab.pulse+=dt;
-  if(lab.pulse>.12){lab.pulse=0;lab.ghost.push({t:+lab.time.toFixed(2),x:+p.x.toFixed(2),y:+p.y.toFixed(2),z:+p.z.toFixed(2),form:p.form});if(lab.ghost.length>6000)lab.ghost.shift();}
+  if(lab.pulse>.12){lab.pulse=0;lab.ghost.push({t:+lab.time.toFixed(2),x:+p.x.toFixed(2),y:+p.y.toFixed(2),z:+p.z.toFixed(2),form:p.form,kit:lab.kit.id});if(lab.ghost.length>6000)lab.ghost.shift();}
   lab.trail.push({x:p.x,y:p.y+.25,z:p.z});if(lab.trail.length>48)lab.trail.shift();
   const goal=lab.course.goal;
   const inGoal=Math.hypot(p.x-goal.x,p.z-goal.z)<goal.r&&Math.abs(p.y-goal.y)<1.2&&p.grounded;
   if(inGoal){
     const missing=(lab.course.requirements||[]).filter(e=>!lab.events.has(e));
-    if(lab.collected.size===(lab.course.rings||[]).length&&!missing.length){lab.finished=true;lab.finishTime=lab.time;emit(lab,'finish','Experiment complete. Compare your path, body changes and recoveries.');}
+    if(lab.collected.size===(lab.course.rings||[]).length&&!missing.length&&stages.complete===stages.total){lab.finished=true;lab.finishTime=lab.time;emit(lab,'finish','Experiment complete. Compare your path, body changes and recoveries.');}
     else if(lab.messageTime<1)say(lab,missing.length?'Try the featured actions first: '+missing.join(', '):'Collect the remaining route rings, then return to the finish.');
   }
   const b=lab.course.bounds;

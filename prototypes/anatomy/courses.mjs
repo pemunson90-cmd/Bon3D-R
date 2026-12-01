@@ -1,14 +1,7 @@
 // Reversible anatomy experiments. These are lab fixtures, not world or story canon.
-export const KITS = [
-  { id: 'torso', name: 'Torso only', description: 'Compact momentum, bounce, brake and charged roll.', legs: false, arms: false, wing: false, heart: false },
-  { id: 'legs', name: 'Legs', description: 'Higher jumps, timed jump chains and voluntary collapse.', legs: true, arms: false, wing: false, heart: false },
-  { id: 'arms', name: 'Arms + legs', description: 'Grab, swing, climb, carry and throw.', legs: true, arms: true, wing: false, heart: false },
-  { id: 'wing', name: 'Wing + legs', description: 'Extra jump, upright glide and wind riding.', legs: true, arms: false, wing: true, heart: false },
-  { id: 'heart', name: 'Heart + legs', description: 'Attract marked loose objects into machinery.', legs: true, arms: false, wing: false, heart: true },
-  { id: 'armwing', name: 'Arms + Wing', description: 'Convert a swing release into a controlled glide.', legs: true, arms: true, wing: true, heart: false },
-  { id: 'heartarms', name: 'Heart + arms', description: 'Grow new holds, then climb the route you made.', legs: true, arms: true, wing: false, heart: true },
-  { id: 'all', name: 'Whole lab kit', description: 'All experimental anatomy, still no skull.', legs: true, arms: true, wing: true, heart: true },
-];
+export {KITS} from './kits.mjs';
+import {EXPANSION_RUNS} from './expansion-runs.mjs';
+import {EXPANSION_PUZZLES} from './expansion-puzzles.mjs';
 
 const pad = (id, x, y, z, w, d, color, extra = {}) => ({ id, x, y, z, w, h: 1.3, d, color, ...extra });
 const ring = (id, x, y, z, label, extra = {}) => ({ id, x, y, z, r: 1.65, label, ...extra });
@@ -163,6 +156,8 @@ export const COURSES = [
     goal: goal(35, 0, 0), requirements: [],
     steps: ['Pick a kit; changing it restarts this identical course.', 'Torso: try the low left passage. Legs: try the broad outer path.', 'Arms: try the rooftop holds. Wing: catch the right-hand updraft.', 'Heart: move the key to the socket. Finish on the common landing.'],
   }),
+  ...EXPANSION_RUNS,
+  ...EXPANSION_PUZZLES,
 ];
 
 

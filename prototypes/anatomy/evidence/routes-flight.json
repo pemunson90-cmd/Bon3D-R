@@ -41,7 +41,8 @@
         "maxSpeed": 6,
         "maxHeight": 2.0618059931677695,
         "grabs": 1,
-        "forms": 0
+        "forms": 0,
+        "kitSwitches": 0
       },
       "stages": [
         {
@@ -153,7 +154,8 @@
         "maxSpeed": 6.016666666666667,
         "maxHeight": 12.108055555555575,
         "grabs": 0,
-        "forms": 0
+        "forms": 0,
+        "kitSwitches": 0
       },
       "stages": [
         {
@@ -274,7 +276,8 @@
         "maxSpeed": 6.279709546029866,
         "maxHeight": 5.376404300588792,
         "grabs": 1,
-        "forms": 0
+        "forms": 0,
+        "kitSwitches": 0
       },
       "stages": [
         {
@@ -411,7 +414,8 @@
         "maxSpeed": 14.85,
         "maxHeight": 3.3549958333333216,
         "grabs": 0,
-        "forms": 2
+        "forms": 2,
+        "kitSwitches": 0
       },
       "stages": [
         {
