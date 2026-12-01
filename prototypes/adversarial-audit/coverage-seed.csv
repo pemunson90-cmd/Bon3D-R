@@ -1,0 +1,4 @@
+audit_id,requirement,authority,candidate_sha,status,evidence,open_question,next_action
+SEED-01,Preserve original creative intent,P01-P29,64a5dd08041abc1e2f5d59aafd2c9f60b3b2ae20,pending review,docs/Bon3D-R_PDD_v0.4.md,Does playable implementation carry the premise through all layers?,Read complete PDD and trace source
+SEED-02,Expanded opening scope,P30-P38 and sections 15-18,64a5dd08041abc1e2f5d59aafd2c9f60b3b2ae20,pending review,docs/HANDOFF.md and docs/NATIVE_LANES.md,Which additions are integrated versus standalone?,Pin candidate sources and artifacts
+SEED-03,Exact candidate provenance,AGENTS verification and delivery,64a5dd08041abc1e2f5d59aafd2c9f60b3b2ae20,partial,docs/HANDOFF.md line 3 and local git log,Stale handoff versus committed source and runnable artifact,Compare build hash and tracked source

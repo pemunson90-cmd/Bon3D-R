@@ -1,0 +1,22 @@
+{
+  "verified_utc": "2026-12-01T22:34:58.7796395Z",
+  "verification_kind": "audit documentation and artifact identity only; no application tests",
+  "head": "64a5dd08041abc1e2f5d59aafd2c9f60b3b2ae20",
+  "branch": "codex/bon3d-adversarial-audit-20261201",
+  "critic_reports": 16,
+  "csv_rows": 276,
+  "csv_fields": 14,
+  "duplicate_ids": 0,
+  "invalid_statuses": 0,
+  "missing_owner_ids": [],
+  "missing_acceptance_ids": [],
+  "broken_top_level_links": [],
+  "new_em_dashes": 0,
+  "tracked_product_changes": [],
+  "staged_changes": [],
+  "untracked_paths_outside_audit": [],
+  "preview3_html_bytes": 1213076,
+  "preview3_html_sha256": "4BD2432EF74D5B4438DAAFDE3133379B4A9BAC3DC6F13435B11F38E6F2EDBB11",
+  "git_writes": "not attempted: metadata read-only",
+  "network_browser_runtime_tests": "not performed"
+}

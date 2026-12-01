@@ -1,0 +1,4 @@
+audit_id,lens,requirement_id,authority,requirement,priority,status,candidate_sha,code_evidence,artifact_test_evidence,acceptance,confidence,counterexample,next_fix
+01-01,premise,P02/P25/A23,binding,Start at the lost final battle as a skeletal torso,P1,integrated in mainline candidate,64a5dd08041abc1e2f5d59aafd2c9f60b3b2ae20,src/main.ts:23-28 and src/sim/game.ts:132-145,QA_REPORT.md historical acceptance,Preview 3 acceptance pending,high,,
+01-02,premise,P19,binding,Remain unnamed and wordless without the skull,P1,integrated in mainline candidate,64a5dd08041abc1e2f5d59aafd2c9f60b3b2ae20,src/data/defs.ts:113 and :234,Historical QA reported,Preview 3 acceptance pending,high,,
+01-03,premise,P11/A04,binding,Recover previous skills through bones and equipment,P1,integrated in mainline candidate,64a5dd08041abc1e2f5d59aafd2c9f60b3b2ae20,src/data/defs.ts:15-60 and src/sim/game.ts:176-201,Historical QA reported,Preview 3 acceptance pending,high,,

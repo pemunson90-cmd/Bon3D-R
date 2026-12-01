@@ -1,0 +1,2 @@
+audit_id,lens,requirement_id,authority,requirement,priority,status,candidate_sha,code_evidence,artifact_test_evidence,acceptance,confidence,counterexample,next_fix
+T03-01,terrain,P12/P32,Owner,Memorable inhabited Dead End starter,P1,partial,64a5dd08041abc1e2f5d59aafd2c9f60b3b2ae20,DECISIONS.md X57/X61/X62,QA_REPORT.md Preview 2 evidence reused,Owner acceptance pending,medium,Experiential quality open,Observe unaided first arrival and revisits

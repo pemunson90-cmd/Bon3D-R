@@ -1,0 +1,17 @@
+codex/bon3d-adversarial-audit-20261201 64a5dd08041abc1e2f5d59aafd2c9f60b3b2ae20 Include Preview 3 controls presentation source
+codex/bon3d-camera-lab-20261201 f3363cf62a7ff0a664c85c548f4fd48ac723d7b9 Integrate Bon3D terrain, interiors and rendering efficiencies
+codex/bon3d-encounter-lab-20261201 07f9a863bb56c8155aa5f7c257e669888c6e9634 Preserve Bon3D/R world candidate
+codex/bon3d-expanded-world-20261201 64a5dd08041abc1e2f5d59aafd2c9f60b3b2ae20 Include Preview 3 controls presentation source
+codex/bon3d-frame-lab-20261201 f3363cf62a7ff0a664c85c548f4fd48ac723d7b9 Integrate Bon3D terrain, interiors and rendering efficiencies
+codex/bon3d-ghost-lab-20261201 f3363cf62a7ff0a664c85c548f4fd48ac723d7b9 Integrate Bon3D terrain, interiors and rendering efficiencies
+codex/bon3d-inspiration-research-20261201 64a5dd08041abc1e2f5d59aafd2c9f60b3b2ae20 Include Preview 3 controls presentation source
+codex/bon3d-onboarding-lab-20261201 f3363cf62a7ff0a664c85c548f4fd48ac723d7b9 Integrate Bon3D terrain, interiors and rendering efficiencies
+codex/bon3d-prototype-gallery-20261201 f3363cf62a7ff0a664c85c548f4fd48ac723d7b9 Integrate Bon3D terrain, interiors and rendering efficiencies
+codex/bon3d-quest-lab-20261201 00bf2be36f14dfcc7da19fee1969440b343eb030 Preserve Bon3D quest-lab offline prototype and evidence
+codex/bon3d-save-lab-20261201 07f9a863bb56c8155aa5f7c257e669888c6e9634 Preserve Bon3D/R world candidate
+codex/bon3d-score-lab-20261201 f3363cf62a7ff0a664c85c548f4fd48ac723d7b9 Integrate Bon3D terrain, interiors and rendering efficiencies
+codex/bon3d-transit-lab-20261201 f3363cf62a7ff0a664c85c548f4fd48ac723d7b9 Integrate Bon3D terrain, interiors and rendering efficiencies
+codex/bon3d-vfx-lab-20261201 f3363cf62a7ff0a664c85c548f4fd48ac723d7b9 Integrate Bon3D terrain, interiors and rendering efficiencies
+codex/bon3d-worldkit-20261201 ea49be3446bfddb4f4d32bb6621283ccca6d7951 Preserve Bon3D worldkit offline prototype and evidence
+design/expanded-world-20261201 28221a29f24beb0fadc31a29c8286bee94a17c3d docs: plan local hooks and reuse flight recorder
+origin/design/expanded-world-20261201 28221a29f24beb0fadc31a29c8286bee94a17c3d docs: plan local hooks and reuse flight recorder
