@@ -24,6 +24,7 @@ export class CameraRig {
   private blend = 1; private fromP = new THREE.Vector3(); private fromL = new THREE.Vector3(); private lastMode = '';
   private curL = new THREE.Vector3();
   private lift = 0;   // extra pitch while something solid is right behind the hero
+  private fwd = 0;    // how far in front of the hero the boom pivots while they are pressed against it
   private cardYaw = 0;   // which side the bone-card shot is taken from
 
   setAspect(a: number) {
@@ -136,33 +137,69 @@ export class CameraRig {
       const k = Math.min(1, dt * 14);
       this.target.x += (hx - this.target.x) * k; this.target.z += (hz - this.target.z) * k;
       this.target.y += (ty - this.target.y) * Math.min(1, dt * 9);
-      // how far the boom can reach at a given pitch before geometry is in the way
+      // how far the boom can reach at a given pitch before geometry is in the way, from a pivot `fw` metres in front of the hero
       const sy0 = Math.sin(this.yaw), cy0 = Math.cos(this.yaw);
-      const reach = (pitch: number): number => {
-        const c = Math.cos(pitch), s = Math.sin(pitch);
-        for (let d = 0.5; d <= o.dist + 0.01; d += 0.25) {
-          const x = this.target.x - sy0 * c * d, z = this.target.z - cy0 * c * d;
+      const reach = (fw: number, pitch: number): number => {
+        const c = Math.cos(pitch), s = Math.sin(pitch), px = this.target.x + sy0 * fw, pz = this.target.z + cy0 * fw;
+        const hit = (d: number): boolean => {
+          const x = px - sy0 * c * d, z = pz - cy0 * c * d;
           // in a boss fight the camera also stays inside the arena ring, where nothing decorative can get in front of it
-          if (boss && Math.hypot(x - boss.center.x, z - boss.center.z) > boss.arenaR) return Math.max(0.9, d - 0.3);
-          if (sphereBlocked(g.cols, x, this.target.y + s * d, z, 0.3, true)) return Math.max(0.9, d - 0.3);
+          return (!!boss && Math.hypot(x - boss.center.x, z - boss.center.z) > boss.arenaR) || sphereBlocked(g.cols, x, this.target.y + s * d, z, 0.3, true);
+        };
+        for (let d = 0.5; d <= o.dist + 0.01; d += 0.25) if (hit(d)) {
+          // home in on where it is blocked, so the boom shortens smoothly as a wall approaches instead of in quarter-metre steps
+          let lo = d - 0.25, hi = d;
+          for (let i = 0; i < 3; i++) { const m = (lo + hi) / 2; if (hit(m)) hi = m; else lo = m; }
+          return Math.max(0.9, lo - 0.08);
         }
         return o.dist;
       };
       // backed against a wall: rather than sitting inside the hero, swing the boom up and look down over them
-      let wantLift = 0, best = reach(this.pitch);
-      if (best < 2.4) for (const up of [0.3, 0.6, 0.9]) {
-        const pt = Math.min(1.35, this.pitch + up), f = reach(pt);
-        if (f > best + 0.3) { best = f; wantLift = pt - this.pitch; if (f >= 2.4) break; }
+      const swing = (fw: number): [number, number] => {
+        let lift = 0, best = reach(fw, this.pitch);
+        if (best < 2.4) for (const up of [0.3, 0.6, 0.9, 1.2, 1.5]) {
+          const pt = Math.min(1.35, this.pitch + up), f = reach(fw, pt);
+          if (f > best + 0.3) { best = f; lift = pt - this.pitch; if (f >= 2.4) break; }
+          if (pt >= 1.35) break;
+        }
+        return [best, lift];
+      };
+      let [best, wantLift] = swing(0);
+      // touching the wall there is no room even for that (the hero used to vanish): as the room runs out, stand the
+      // boom a little in front of the hero, where it can go straight up. Decided from the hero's own position, so
+      // it cannot flip-flop.
+      let wantFwd = 0;
+      if (best < 2.4) {
+        const want = 0.7 * clamp((2.4 - best) / 1.1, 0, 1);
+        for (let f = 0.1; f <= 0.701; f += 0.1) {
+          if (sphereBlocked(g.cols, this.target.x + sy0 * f, this.target.y, this.target.z + cy0 * f, 0.3, true)) break;
+          wantFwd = Math.min(want, f);
+        }
       }
+      this.fwd += (wantFwd - this.fwd) * Math.min(1, dt * (wantFwd > this.fwd ? 7 : 2.5));
+      if (this.fwd > 0.01) [best, wantLift] = swing(this.fwd);
       this.lift += (wantLift - this.lift) * Math.min(1, dt * (wantLift > this.lift ? 7 : 2.5));
       const ep = Math.min(1.4, this.pitch + this.lift);
       // pull in when geometry is in the way; ease back out
-      const free = reach(ep);
+      // (swung up, the boom stays shorter: straight overhead from five metres the hero is a dot)
+      const free = Math.min(reach(this.fwd, ep), o.dist - Math.max(0, o.dist - 3.4) * clamp(this.lift / 0.9, 0, 1));
       const cp = Math.cos(ep), spv = Math.sin(ep);
       const dx = -sy0 * cp, dy = spv, dz = -cy0 * cp;
       if (free < this.distCur) this.distCur = free; else this.distCur += (free - this.distCur) * Math.min(1, dt * 3.5);
-      wantL.copy(this.target);
-      wantP.set(this.target.x + dx * this.distCur, this.target.y + dy * this.distCur, this.target.z + dz * this.distCur);
+      const pvx = this.target.x + sy0 * this.fwd, pvz = this.target.z + cy0 * this.fwd;
+      wantP.set(pvx + dx * this.distCur, this.target.y + dy * this.distCur, pvz + dz * this.distCur);
+      // looking down from above, aim ahead of the hero rather than at their head: they sit low in the frame and the
+      // ground in front (a boss, usually) stays in view. Never aim straight down, where "up" has no meaning.
+      let ahead = 0;
+      const bF = (this.target.x - wantP.x) * sy0 + (this.target.z - wantP.z) * cy0, H = wantP.y - this.target.y;
+      if (H > 0.3) {
+        // (no further than keeps their feet well on the screen; measured to the hero as drawn, who runs ahead of the eased target)
+        const bH = (hx - wantP.x) * sy0 + (hz - wantP.z) * cy0;
+        const a = Math.atan2(H, Math.max(bF, 0.01)), feet = Math.atan2(wantP.y - (hy - 0.5), Math.max(bH, 0.01));
+        const th = Math.min(1.25, Math.max(a - 0.35 * clamp(this.lift / 0.6, 0, 1), feet - 0.4));
+        if (th > 0.2 && th < a - 1e-3) ahead = H / Math.tan(th) - bF;
+      }
+      wantL.set(this.target.x + sy0 * ahead, this.target.y, this.target.z + cy0 * ahead);
     }
 
     if (this.blend < 1) {
