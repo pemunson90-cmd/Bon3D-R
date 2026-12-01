@@ -1,0 +1,1465 @@
+{
+  "npcs": [
+    {
+      "id": "industrial-francis",
+      "region": "industrial",
+      "name": "Francis",
+      "role": "Municipal engineer and Franken Line operator",
+      "voice": "Measures twice. Puts small kindnesses in the same matter-of-fact voice as an axle inspection.",
+      "motif": "monster",
+      "color": "#87ae83",
+      "flags": [],
+      "barks": [
+        {
+          "id": "industrial-francis-b1",
+          "text": "People see a bridge and thank the fellow who laid the first stone. I want the address of whoever tightened the last nut. That's the one I buy a pint."
+        },
+        {
+          "id": "industrial-francis-b2",
+          "text": "Cold day. You can have the sunny end of the bench. I've got insulation somebody paid good money for."
+        },
+        {
+          "id": "industrial-francis-b3",
+          "text": "Half those bolts take a left-hand thread. Saves them coming loose with the vibration. Makes for some interesting language on a Sunday."
+        },
+        {
+          "id": "industrial-francis-b4",
+          "text": "Feel the bench buzz before the whistle? Freight. With a passenger train it's the other way round."
+        }
+      ]
+    },
+    {
+      "id": "industrial-mavis",
+      "region": "industrial",
+      "name": "Mavis Welt",
+      "role": "Work-coat cutter and parent",
+      "voice": "Folds cloth while she talks. Knows the measurements of everyone she loves.",
+      "motif": "monster",
+      "color": "#c1919e",
+      "flags": [
+        {
+          "id": "mavis_coat",
+          "label": "Kit’s coat fitted",
+          "description": "Mavis has fitted the reflective strip for Kit’s school coat."
+        },
+        {
+          "id": "mavis_cuff",
+          "label": "Cuff test chosen",
+          "description": "The reflective strip goes under the turn-back cuff."
+        }
+      ],
+      "barks": [
+        {
+          "id": "industrial-mavis-b1",
+          "text": "The fabric sheds oil. Jam adheres forever. We have got our priorities wrong as a civilization."
+        },
+        {
+          "id": "industrial-mavis-b2",
+          "text": "My Kit grew two inches between cutting out a sleeve and setting it in. She says I sew too slow."
+        },
+        {
+          "id": "industrial-mavis-b3",
+          "text": "If you hear somebody swearing from inside that coat rack, it's my sister doing the linings."
+        },
+        {
+          "id": "industrial-mavis-b4",
+          "text": "Feel that? Waxed cotton, washed until it's soft. Everything in this town arrives hard and has to be loved into shape."
+        }
+      ]
+    },
+    {
+      "id": "industrial-verne",
+      "region": "industrial",
+      "name": "Verne Tick",
+      "role": "Artificial kneejoint maker and washhouse dancer",
+      "voice": "Finds rhythms in tired machinery. Has terrible stage nerves.",
+      "motif": "robot",
+      "color": "#e5ab65",
+      "flags": [],
+      "barks": [
+        {
+          "id": "industrial-verne-b1",
+          "text": "The spin dryers play a waltz in three. Every seventh bar a sock hits the glass and gives us a four."
+        },
+        {
+          "id": "industrial-verne-b2",
+          "text": "My left knee is hand-finished. The squeaky one's an anniversary present. I've been forbidden to oil it."
+        },
+        {
+          "id": "industrial-verne-b3",
+          "text": "We dance here because the lint makes the floor kind. Also the big hall wants a deposit."
+        },
+        {
+          "id": "industrial-verne-b4",
+          "text": "On the belt nobody sees you go the wrong way until you stop. On a dance floor they call it innovation."
+        }
+      ]
+    },
+    {
+      "id": "appetit-mina",
+      "region": "bone-appetit",
+      "name": "Mina Sippet",
+      "role": "Jelly judge in the Wednesday cookery league",
+      "voice": "Treats the indecent behavior of food with the gravity of a figure-skating judge.",
+      "motif": "chef",
+      "color": "#f99380",
+      "flags": [],
+      "barks": [
+        {
+          "id": "appetit-mina-b1",
+          "text": "A good jelly takes a bow and recovers. Once it touches the tablecloth we're into a different sport."
+        },
+        {
+          "id": "appetit-mina-b2",
+          "text": "The quince division fights dirty. Lovely fruit. Absolutely vicious people."
+        },
+        {
+          "id": "appetit-mina-b3",
+          "text": "I am prepared to be convinced by a savory custard. I am sitting here in my clean apron waiting for the first one brave enough to try."
+        },
+        {
+          "id": "appetit-mina-b4",
+          "text": "Someone put a little mint leaf over the crack. That's either presentation or a pair of edible underpants."
+        }
+      ]
+    },
+    {
+      "id": "appetit-orris",
+      "region": "bone-appetit",
+      "name": "Orris Crumb",
+      "role": "Night baker and keeper of a communal starter",
+      "voice": "Talks to yeast as a troublesome old relative, and worries what the neighbors will think.",
+      "motif": "chef",
+      "color": "#d9b175",
+      "flags": [
+        {
+          "id": "orris_shared",
+          "label": "Starter shared",
+          "description": "Orris has divided the street’s sourdough starter and delivered a share to the new neighbors."
+        }
+      ],
+      "barks": [
+        {
+          "id": "appetit-orris-b1",
+          "text": "If the lid rattles, push it across to the cool side. If it knocks three times, I'm moving out."
+        },
+        {
+          "id": "appetit-orris-b2",
+          "text": "Those burns are from my first loaf and my four thousandth. I got cocky again."
+        },
+        {
+          "id": "appetit-orris-b3",
+          "text": "My neighbor keeps sending me bread in my own dish. If I ever send it back empty we'll both know it's serious."
+        },
+        {
+          "id": "appetit-orris-b4",
+          "text": "Starter smells sour when it's hungry and sweet when it's full. Beautiful arrangement. Wish my brother gave that much notice."
+        }
+      ]
+    },
+    {
+      "id": "appetit-sal",
+      "region": "bone-appetit",
+      "name": "Sal Brine",
+      "role": "Retired dumpling diver and bathhouse regular",
+      "voice": "Gregarious until the subject is someone they fancy, when the sentences get very short.",
+      "motif": "crab",
+      "color": "#e58b61",
+      "flags": [],
+      "barks": [
+        {
+          "id": "appetit-sal-b1",
+          "text": "These claws? Championship pair. One for hauling dumplings out, one for hauling my partner out when she eats the float."
+        },
+        {
+          "id": "appetit-sal-b2",
+          "text": "We swim before the salt goes in. Trades say it toughens the skin, but the trades mostly want you out before lunch."
+        },
+        {
+          "id": "appetit-sal-b3",
+          "text": "Proper dumpling floats when it's ready. My lot get up, see the weather, and go straight back under."
+        },
+        {
+          "id": "appetit-sal-b4",
+          "text": "Tuesday nights the bathhouse is for old divers. Knee-deep water, waist-deep stories."
+        }
+      ]
+    },
+    {
+      "id": "beyond-iona",
+      "region": "great-beyond",
+      "name": "Iona Plumb",
+      "role": "Boundary clerk and tenant on the underside of Bell Court",
+      "voice": "Takes statements down in plain language. Her patience improves as the day gets stranger.",
+      "motif": "ghost",
+      "color": "#bba8df",
+      "flags": [
+        {
+          "id": "iona_lodged",
+          "label": "Bell Court petition lodged",
+          "description": "The clerk has pressed Bell Court’s petition into the boundary office register."
+        }
+      ],
+      "barks": [
+        {
+          "id": "beyond-iona-b1",
+          "text": "The window to your left is for first arrivals. This window is for people who live here and have a perfectly ordinary problem with the sky."
+        },
+        {
+          "id": "beyond-iona-b2",
+          "text": "You can miss an appointment by a year on the outer islands. I keep Tuesday open for anybody who looks upset about it."
+        },
+        {
+          "id": "beyond-iona-b3",
+          "text": "The official seal has one blunt point. Means you can tell our genuine business by running a finger over it in the dark."
+        },
+        {
+          "id": "beyond-iona-b4",
+          "text": "The rope on my teapot is exactly long enough to reach a cup. An inch more and somebody downstairs gets a hot bath."
+        }
+      ]
+    },
+    {
+      "id": "beyond-anwen",
+      "region": "great-beyond",
+      "name": "Anwen Wick",
+      "role": "Glass painter at the neighborhood observatory",
+      "voice": "Names colors by the grubby household things they resemble. An unsentimental teacher.",
+      "motif": "star",
+      "color": "#e9a4c3",
+      "flags": [],
+      "barks": [
+        {
+          "id": "beyond-anwen-b1",
+          "text": "Real night isn't lampblack. Scrape the bottom of the plum tin, then come back and tell me what color the night is."
+        },
+        {
+          "id": "beyond-anwen-b2",
+          "text": "Stand where you please. I've been painting this sky so long I'd be grateful if somebody got in the way."
+        },
+        {
+          "id": "beyond-anwen-b3",
+          "text": "I had a brush with six bristles that could do a star in one dab. A comet borrowed it to paint its toenails."
+        },
+        {
+          "id": "beyond-anwen-b4",
+          "text": "Visitors ask how you get a sense of distance on glass. A lot of steps backwards and a very good railing."
+        }
+      ]
+    },
+    {
+      "id": "beyond-dot",
+      "region": "great-beyond",
+      "name": "Dot Perigee",
+      "role": "Moonlet and amateur goalkeeper",
+      "voice": "Has never conceded a goal without a detailed account of local gravity. More generous off the pitch.",
+      "motif": "ring",
+      "color": "#e6c678",
+      "flags": [],
+      "barks": [
+        {
+          "id": "beyond-dot-b1",
+          "text": "We paint the touchline every week because somebody's always off with a bit of the island on their boots."
+        },
+        {
+          "id": "beyond-dot-b2",
+          "text": "It's only a foul if you mean to bring the other player's personal gravity into it. Opinions differ about my face."
+        },
+        {
+          "id": "beyond-dot-b3",
+          "text": "If I ever get a second crater, I shall have a home end and an away end."
+        },
+        {
+          "id": "beyond-dot-b4",
+          "text": "Visiting teams get orange squash and a map showing which way their oranges will fall. We're a respectable club."
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "industrial-francis-bench",
+      "npc": "industrial-francis",
+      "title": "A width of bench",
+      "intent": "An old friend makes room during his break.",
+      "priority": 100,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "You can fit twelve people on this bench according to the drawing. Eleven if they like each other. Here. I've got you a bit of sun.",
+          "choices": [
+            {
+              "text": "[Settle in beside his lunch tin]",
+              "to": "tin"
+            },
+            {
+              "text": "[Press against the long dent in the bench]",
+              "to": "dent"
+            }
+          ]
+        },
+        "tin": {
+          "text": "Correct. The nice tin is for lunch. The lunchbox is for washers. The day I swap them back will be a bad day for my teeth.",
+          "choices": [
+            {
+              "text": "[Shift a little closer]",
+              "to": "close"
+            },
+            {
+              "text": "[Keep the tin from sliding while he eats]",
+              "to": "stay"
+            }
+          ]
+        },
+        "dent": {
+          "text": "I put that in with my backside. Wet paint, night shift. Some fool screwed a little brass plaque over it. I took it off. A man ought to own at least one anonymous achievement.",
+          "choices": [
+            {
+              "text": "[Settle into the dent]",
+              "to": "stay"
+            },
+            {
+              "text": "[Leave him the familiar spot]",
+              "to": "close"
+            }
+          ]
+        },
+        "close": {
+          "text": "I keep wanting to ask if you remember sitting with me. Rotten question. If you did you'd be trying to pinch my pickle. Come here anyway.",
+          "end": true
+        },
+        "stay": {
+          "text": "Good. I usually eat on the move and then I'm cross all afternoon because I haven't sat down. You've done something about my afternoon already.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "industrial-francis-wheels",
+      "npc": "industrial-francis",
+      "title": "Watch the teacup",
+      "intent": "Francis has a practical opinion about the optional wheel wobble.",
+      "priority": 120,
+      "when": [
+        {
+          "path": "jank.enabled",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "jank.looseCartWheels",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Look at the wheels on that cart. Then look at the cup on the sill. If either of us has to fetch a mop, you can write to the council about my railway.",
+          "choices": [
+            {
+              "text": "[Keep pace with the rocking wheels]",
+              "to": "wheels"
+            },
+            {
+              "text": "[Wait beside the brimming cup]",
+              "to": "cup"
+            }
+          ]
+        },
+        "wheels": {
+          "text": "From this angle they look like two drunks bringing a wardrobe home. Carriage is dead level. I can admire the performance and still take the credit for that.",
+          "choices": [
+            {
+              "text": "[Rock in countertime]",
+              "to": "dance"
+            },
+            {
+              "text": "[Come back to the sill]",
+              "to": "tea"
+            }
+          ]
+        },
+        "cup": {
+          "text": "There. The tea hasn't reached the crack in the glaze. That crack is my private instrument. Works with coffee too, if the budget stretches.",
+          "choices": [
+            {
+              "text": "[Settle by the saucer]",
+              "to": "tea"
+            },
+            {
+              "text": "[Mimic the wheel wobble]",
+              "to": "dance"
+            }
+          ]
+        },
+        "dance": {
+          "text": "That's them exactly. If they ever ask me to draw what's happening I shall put you on the table and pass a hat.",
+          "end": true
+        },
+        "tea": {
+          "text": "Used to spend the whole run watching those wheels. Missed some nice bits of countryside. Having somebody else watch the cup helps.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "industrial-mavis-fit",
+      "npc": "industrial-mavis",
+      "title": "An inch of silver",
+      "intent": "Help choose where Kit can uncover a reflective stripe on her new school coat.",
+      "priority": 80,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "My girl's taking the late belt home by herself. She wants her stripe where the driver can see it. She also wants to put it away when there's a photograph. Can I borrow the corner of you?",
+          "choices": [
+            {
+              "text": "[Rest on the coat cuff]",
+              "to": "cuff"
+            },
+            {
+              "text": "[Prop up the collar]",
+              "to": "collar"
+            }
+          ]
+        },
+        "cuff": {
+          "text": "Under the turn-back, then. She sticks a wrist out, she's a searchlight. She tucks it in, she's the brooding little stranger who ate three bowls of my stew last night.",
+          "choices": [
+            {
+              "text": "[Pin the cuff with a rib while Mavis stitches]",
+              "to": "sewnc",
+              "effects": [
+                {
+                  "path": "flags.mavis_coat",
+                  "value": true
+                },
+                {
+                  "path": "flags.mavis_cuff",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Try the collar first]",
+              "to": "collar"
+            }
+          ]
+        },
+        "collar": {
+          "text": "Inside the collar. Flip it up and the stripe makes a ring all the way round. She can look mysterious in broad daylight, which I gather is the chief work of being twelve.",
+          "choices": [
+            {
+              "text": "[Keep the collar raised for the first stitch]",
+              "to": "sewnl",
+              "effects": [
+                {
+                  "path": "flags.mavis_coat",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "[Try folding the cuff]",
+              "to": "cuff"
+            }
+          ]
+        },
+        "sewnc": {
+          "text": "There. She can decide which side of the cuff people get to see. Should've thought of that myself. It's her wrist.",
+          "end": true
+        },
+        "sewnl": {
+          "text": "That'll catch the driver's lamp even from behind. I'll show her how to turn it down with one shrug. I'll pretend she invented it.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "industrial-mavis-home",
+      "npc": "industrial-mavis",
+      "title": "The late belt",
+      "intent": "Hear what happened on Kit’s first solo ride.",
+      "priority": 60,
+      "when": [
+        {
+          "path": "flags.mavis_coat",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "She rode it. All the way to the blue chimney and back. I spent twenty minutes cutting one buttonhole. Bit more buttonhole than the coat really needs.",
+          "choices": [
+            {
+              "text": "[Settle on the step to hear the rest]",
+              "to": "step"
+            },
+            {
+              "text": "[Lean against the patched buttonhole]",
+              "to": "button"
+            },
+            {
+              "text": "[Turn the sample cuff silver-side out]",
+              "to": "cuff",
+              "when": [
+                {
+                  "path": "flags.mavis_cuff",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "step": {
+          "text": "Her schoolmates were there. She let the smallest one work the stripe. Imagine being small enough that somebody lets you switch their coat on and it's your whole evening.",
+          "choices": [
+            {
+              "text": "[Stay for another minute]",
+              "to": "home"
+            }
+          ]
+        },
+        "button": {
+          "text": "I've already made it into a pocket. Holds a tram penny exactly. Fortunately for my reputation nobody's ever paid for public transport with a button.",
+          "choices": [
+            {
+              "text": "[Press the pocket flat]",
+              "to": "home"
+            }
+          ]
+        },
+        "cuff": {
+          "text": "She came in with that cuff shining. Told me she'd signalled the driver. He flashed his lamp back. I think she'd have slept with her wrist hanging out the window if I'd let her.",
+          "choices": [
+            {
+              "text": "[Wait by the window with Mavis]",
+              "to": "home"
+            }
+          ]
+        },
+        "home": {
+          "text": "When she got in, she hung it on the hook herself. Little bit high for her. I left it there.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "industrial-verne-beat",
+      "npc": "industrial-verne",
+      "title": "The sock on the glass",
+      "intent": "Help a nervous dancer find a count that works in a washhouse.",
+      "priority": 100,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "One two three, one two three, sock. There goes the rehearsal. I've a solo tonight and every time somebody's drawers hit the glass I go a bar early.",
+          "choices": [
+            {
+              "text": "[Rock in time with the drum]",
+              "to": "beat"
+            },
+            {
+              "text": "[Wait for the laundry to strike]",
+              "to": "sock"
+            },
+            {
+              "text": "[Mark the beat with alternate heels]",
+              "to": "heel",
+              "when": [
+                {
+                  "path": "form",
+                  "op": "eq",
+                  "value": "standing"
+                }
+              ]
+            }
+          ]
+        },
+        "beat": {
+          "text": "Oh. You kept going straight through the sock. I keep stopping to forgive the machine. Suppose I could bear it a grudge till after the show.",
+          "choices": [
+            {
+              "text": "[Keep a slow count beside him]",
+              "to": "out"
+            }
+          ]
+        },
+        "sock": {
+          "text": "Take it as a cue? I could do a turn right there. Might have to be a very small turn if that turns out to be a handkerchief.",
+          "choices": [
+            {
+              "text": "[Turn a little on the fourth beat]",
+              "to": "out"
+            }
+          ]
+        },
+        "heel": {
+          "text": "Heel, heel, rest. See? You put an empty space where the sock goes. All my life trying to put another foot there and I only own the usual number.",
+          "choices": [
+            {
+              "text": "[Repeat the step while he tries]",
+              "to": "out"
+            }
+          ]
+        },
+        "out": {
+          "text": "Thank you. If I fall over, keep the count going. It does wonders for a man's dignity if he can get up on the beat.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "industrial-verne-seat",
+      "npc": "industrial-verne",
+      "title": "The best seat in the house",
+      "intent": "Verne tries to choose an audience seat for his dad.",
+      "priority": 80,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Would you sit out there for a second? My dad's coming tonight. He's got one working ear, very little neck, and an absolute constitutional right to see my feet.",
+          "choices": [
+            {
+              "text": "[Settle by the warm front rail]",
+              "to": "rail"
+            },
+            {
+              "text": "[Try the bench by the wall]",
+              "to": "wall"
+            },
+            {
+              "text": "[Roll beneath the front rail]",
+              "to": "low",
+              "when": [
+                {
+                  "path": "form",
+                  "op": "eq",
+                  "value": "torso"
+                }
+              ]
+            }
+          ]
+        },
+        "rail": {
+          "text": "Close. Loud. He can see my toes. He can also put a sweet wrapper onstage to get my attention. That is quite a lot of power to grant one man.",
+          "choices": [
+            {
+              "text": "[Hold the spot for him]",
+              "to": "save"
+            }
+          ]
+        },
+        "wall": {
+          "text": "Against the wall he'll feel the dryers in his back. I used to sit leaning against him like that. He had this thick coat. Everything sounded miles away except his laugh.",
+          "choices": [
+            {
+              "text": "[Make room for his coat]",
+              "to": "save"
+            }
+          ]
+        },
+        "low": {
+          "text": "You get a smashing view from down there. If my dad could make that entrance I'd give him my solo and go home.",
+          "choices": [
+            {
+              "text": "[Settle just beyond the rail]",
+              "to": "save"
+            }
+          ]
+        },
+        "save": {
+          "text": "I'll put his coat over the seat. He can move it if he wants. First performance he's been well enough to come to. Reckon he can sit anywhere he bloody likes.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "appetit-mina-jelly",
+      "npc": "appetit-mina",
+      "title": "Trial by saucer",
+      "intent": "Choose what a blind judging panel should pay attention to in a wobble.",
+      "priority": 100,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "I need an impartial body. No tasting. Last season the winner was chosen by a man who'd been licking entries in the cloakroom. Just give that table some encouragement.",
+          "choices": [
+            {
+              "text": "[Rock against the short side of the table]",
+              "to": "short"
+            },
+            {
+              "text": "[Bump the long side once]",
+              "to": "long"
+            }
+          ]
+        },
+        "short": {
+          "text": "Notice the little shiver coming back from the far end? The cook put apple slices down the middle. Gives the jelly a spine. Oh, don't take that personally.",
+          "choices": [
+            {
+              "text": "[Give it a second, gentler nudge]",
+              "to": "shiver"
+            },
+            {
+              "text": "[Let it come completely to rest]",
+              "to": "rest"
+            }
+          ]
+        },
+        "long": {
+          "text": "It's trying to leave the dish. A bold opening. I hope it has some idea where to go for a finish. Last week's aspic ended up in my auntie's bag.",
+          "choices": [
+            {
+              "text": "[Steady the table against your side]",
+              "to": "rest"
+            },
+            {
+              "text": "[Give the table one little encore]",
+              "to": "shiver"
+            }
+          ]
+        },
+        "shiver": {
+          "text": "There's that second ripple. I'll ask the cook to bring it out on two plates next week. A duet. Imagine what the quinces will say.",
+          "end": true
+        },
+        "rest": {
+          "text": "Remarkable. Perfectly still at the top while the bottom's still making up its mind. If my husband could do that I'd let him dance at weddings.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "appetit-mina-stock",
+      "npc": "appetit-mina",
+      "title": "An opinion on skeleton stock",
+      "intent": "Mina hears the neighborhood’s proposed house special.",
+      "priority": 80,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "The supper committee wants a skeleton stock. I told them I'd consult a skeleton. They've sent me bay leaves, a contract, and a pot I could comfortably raise a family in.",
+          "choices": [
+            {
+              "text": "[Lean against the bay leaves]",
+              "to": "bay"
+            },
+            {
+              "text": "[Settle on the unsigned contract]",
+              "to": "paper"
+            },
+            {
+              "text": "[Nudge the pot toward Lilith]",
+              "to": "lilith",
+              "when": [
+                {
+                  "path": "companion",
+                  "op": "eq",
+                  "value": "lilith"
+                }
+              ]
+            }
+          ]
+        },
+        "bay": {
+          "text": "Bay is a very good place to start. Blacken some onions, roast the roots. By the time they remember the bones they'll have eaten it all.",
+          "choices": [
+            {
+              "text": "[Give the onion basket a shove]",
+              "to": "soup"
+            }
+          ]
+        },
+        "paper": {
+          "text": "Excellent. No signature, no stock. Frankly, anybody who asks a fellow without hands to sign his own soup deserves onion water and a bill for the envelope.",
+          "choices": [
+            {
+              "text": "[Rest against the onion basket]",
+              "to": "soup"
+            }
+          ]
+        },
+        "lilith": {
+          "text": "Your friend is reading their contract now. With a red pencil. Oh, this is lovely. She's just drawn a little tureen round the chairman's name.",
+          "choices": [
+            {
+              "text": "[Ease the onion basket toward Mina]",
+              "to": "soup"
+            }
+          ]
+        },
+        "soup": {
+          "text": "I'll call it House Stock. If anyone asks whose house I'll give them the committee's address. Can you stick around while I cut onions? My mascara runs and I like company.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "appetit-orris-share",
+      "npc": "appetit-orris",
+      "title": "A jar across the landing",
+      "intent": "Help divide a street starter for the newest household.",
+      "priority": 80,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "The folks across the landing asked for a cup of our starter. I've got the jar. I've got a scoop. What I don't have is three elbows. Sit on something, would you?",
+          "choices": [
+            {
+              "text": "[Brace the big crock]",
+              "to": "crock"
+            },
+            {
+              "text": "[Wedge the little jar upright]",
+              "to": "jar"
+            },
+            {
+              "text": "[Stand over both jars and brace them with your feet]",
+              "to": "feet",
+              "when": [
+                {
+                  "path": "form",
+                  "op": "eq",
+                  "value": "standing"
+                }
+              ]
+            }
+          ]
+        },
+        "crock": {
+          "text": "That's it. When my gran did this she poured from the shoulder. The mark's still on the ceiling. Whenever we painted the kitchen we went round it.",
+          "choices": [
+            {
+              "text": "[Stay put until he fills the jar]",
+              "to": "deliver",
+              "effects": [
+                {
+                  "path": "flags.orris_shared",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "jar": {
+          "text": "Beautiful. That jar normally scuttles along on the treacle stain. I meant to scrub it, then my kid drew legs on it, and now apparently it's a pet.",
+          "choices": [
+            {
+              "text": "[Hold the jar steady for the scoop]",
+              "to": "deliver",
+              "effects": [
+                {
+                  "path": "flags.orris_shared",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "feet": {
+          "text": "One crock, one jar, both firm. You've ruined my excuse for doing this so slowly. The neighbors have waited three days. New people. Takes me that long to work up to hello.",
+          "choices": [
+            {
+              "text": "[Keep both feet planted while he pours]",
+              "to": "deliver",
+              "effects": [
+                {
+                  "path": "flags.orris_shared",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "deliver": {
+          "text": "Here goes. Mrs. Pepper, are you in? I've brought your breakfast for the next thirty years. You have to help a bit with the middle.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "appetit-orris-reply",
+      "npc": "appetit-orris",
+      "title": "What came back",
+      "intent": "Taste without a mouth when the neighbors send their first bread.",
+      "priority": 60,
+      "when": [
+        {
+          "path": "flags.orris_shared",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "They sent us a loaf. Pepper in the dough, pepper on the crust. Brave thing to do with a brand-new neighbor's grandparent. Here, you can still get the best bit.",
+          "choices": [
+            {
+              "text": "[Lean lightly on the cooling board]",
+              "to": "board"
+            },
+            {
+              "text": "[Nudge the torn end toward Orris]",
+              "to": "end"
+            }
+          ]
+        },
+        "board": {
+          "text": "Hear it crackling? My gran called that the bread talking in its sleep. Scared me witless. I used to do my homework outside so it wouldn't learn arithmetic.",
+          "choices": [
+            {
+              "text": "[Rest until the little cracks stop]",
+              "to": "quiet"
+            }
+          ]
+        },
+        "end": {
+          "text": "Yes. Yes. Oh, that is hot. I've got pepper right up behind my eyes. Excuse me. Going to grin like an idiot till it wears off.",
+          "choices": [
+            {
+              "text": "[Stay by Orris as he eats]",
+              "to": "quiet"
+            }
+          ]
+        },
+        "quiet": {
+          "text": "Funny. Both kitchens have the same starter now. I stood on the landing with my eyes shut and could still tell who baked which loaf. I'll tell them that when I take the board back.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "appetit-sal-diving",
+      "npc": "appetit-sal",
+      "title": "A dive in six inches",
+      "intent": "Take part in a retired diver’s very small sports demonstration.",
+      "priority": 100,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "I can do the whole championship dive in that saucer. Only the splash has suffered with the years. Come round where you can feel it.",
+          "choices": [
+            {
+              "text": "[Settle at the edge of the saucer]",
+              "to": "side"
+            },
+            {
+              "text": "[Settle in the puddle underneath]",
+              "to": "puddle"
+            },
+            {
+              "text": "[Spread the Wing over the front row]",
+              "to": "wing",
+              "when": [
+                {
+                  "path": "wing",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "side": {
+          "text": "Best place. Watch the claw. A judge sees one claw before the other and that's half a point gone, three if it's a rude claw.",
+          "choices": [
+            {
+              "text": "[Tap the starting rhythm against the saucer]",
+              "to": "dive"
+            }
+          ]
+        },
+        "puddle": {
+          "text": "Oh, the cheap seats! You get most of the sports section down there. If anybody asks, the diver says enormous things are being done about drainage.",
+          "choices": [
+            {
+              "text": "[Make a ring in the water]",
+              "to": "dive"
+            }
+          ]
+        },
+        "wing": {
+          "text": "An awning! We had one like that till the season I put a turnip clean through it. I daresay the statute of limitations has expired.",
+          "choices": [
+            {
+              "text": "[Hold the Wing still for the splash]",
+              "to": "dive"
+            }
+          ]
+        },
+        "dive": {
+          "text": "Hup! There. Water on both your sides, saucer still on the table. Listen to that old fellow in the back yelling six. That's me. I do the crowd as well.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "appetit-sal-company",
+      "npc": "appetit-sal",
+      "title": "A place for two",
+      "intent": "Keep Sal company before a first date at the soup baths.",
+      "priority": 80,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Don't sit on the other towel. I've asked somebody to come swimming. All these years being thrown into boiling gravy and this is what gives me the shakes.",
+          "choices": [
+            {
+              "text": "[Settle between the towels]",
+              "to": "wait"
+            },
+            {
+              "text": "[Nudge the two towels a little closer]",
+              "to": "near"
+            }
+          ]
+        },
+        "wait": {
+          "text": "Met her Tuesday. She has a laugh like a spoon in a mincer. I came home and spent all evening trying to remember exactly how it went.",
+          "choices": [
+            {
+              "text": "[Stay through the quiet]",
+              "to": "arrival"
+            },
+            {
+              "text": "[Scoot clear of the path to the water]",
+              "to": "space"
+            }
+          ]
+        },
+        "near": {
+          "text": "Ha! You've put us on the same tile. Outrageous. Leave it like that. Maybe a finger's width back. No, leave it.",
+          "choices": [
+            {
+              "text": "[Keep still and wait]",
+              "to": "arrival"
+            },
+            {
+              "text": "[Make room for a third set of claws]",
+              "to": "space"
+            }
+          ]
+        },
+        "arrival": {
+          "text": "There she is. Listen. That's the laugh. Oh, I remembered it right.",
+          "end": true
+        },
+        "space": {
+          "text": "I've practiced 'nice water' forty times and it's a dry bath today. Never mind. I'll ask her how her week was. I've actually been wondering.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "beyond-iona-press",
+      "npc": "beyond-iona",
+      "title": "Seven minutes for breakfast",
+      "intent": "Lodge a tenants’ petition for a later gravity change on Bell Court.",
+      "priority": 80,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "I live under this island. At eight, the gravity turns over and we all go round the rim to work. New school starts five to eight. Half the street has porridge for a hat. Help me put this petition through?",
+          "choices": [
+            {
+              "text": "[Lean on the brass seal press]",
+              "to": "press"
+            },
+            {
+              "text": "[Brace the register under the type]",
+              "to": "register"
+            },
+            {
+              "text": "[Draw the loose iron seal into place with Heart On]",
+              "to": "heart",
+              "when": [
+                {
+                  "path": "heart",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "press": {
+          "text": "We've asked for seven minutes. Five to get the children out, two to sit down with the last bit of toast. You should've heard the shouting when somebody tried to strike the two.",
+          "choices": [
+            {
+              "text": "[Bear down through the second click]",
+              "to": "file",
+              "effects": [
+                {
+                  "path": "flags.iona_lodged",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "register": {
+          "text": "That's lovely. Last time the book floated off halfway through and we got official permission for everybody on the underside to change their gravy.",
+          "choices": [
+            {
+              "text": "[Hold the book until the type bites]",
+              "to": "file",
+              "effects": [
+                {
+                  "path": "flags.iona_lodged",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "heart": {
+          "text": "Right into the die. There's a little star in that seal, and if it lands upside down I have to ask for three days' leave to turn the island over.",
+          "choices": [
+            {
+              "text": "[Keep the seal there while Iona stamps]",
+              "to": "file",
+              "effects": [
+                {
+                  "path": "flags.iona_lodged",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "file": {
+          "text": "Filed. Twenty-six names. Mrs. Cottle signed twice, once as a tenant and once as a woman who'd very much like to finish her egg. I'll defend it.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "beyond-iona-clock",
+      "npc": "beyond-iona",
+      "title": "Seven minutes granted",
+      "intent": "Spend a little of the tenants’ first unhurried morning at the boundary.",
+      "priority": 60,
+      "when": [
+        {
+          "path": "flags.iona_lodged",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Eight o'clock. There goes the bell, and my teapot's still on the table. The order came through. I've had that rope on there since I was seventeen. Bit of a shock, being allowed breakfast.",
+          "choices": [
+            {
+              "text": "[Bump the empty chair toward the table]",
+              "to": "chair"
+            },
+            {
+              "text": "[Settle by the window over Bell Court]",
+              "to": "window"
+            }
+          ]
+        },
+        "chair": {
+          "text": "Thank you. Normally I'm halfway down the wall by now with one shoe in my pocket. Oh, that's interesting. The marmalade tastes of orange. Usually tastes of shoe.",
+          "choices": [
+            {
+              "text": "[Sit with her until the second bell]",
+              "to": "bell"
+            }
+          ]
+        },
+        "window": {
+          "text": "There's Mrs. Cottle. Brought her egg out on her step. I thought she was being awkward about the toast. She likes to have a little time with her fellow upstairs. See him waving?",
+          "choices": [
+            {
+              "text": "[Stay by the open window]",
+              "to": "bell"
+            }
+          ]
+        },
+        "bell": {
+          "text": "Eight oh seven. Up we go. They gave us the two minutes as well as the five. I've been working this counter thirty years and I never thought to ask before.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "beyond-anwen-window",
+      "npc": "beyond-anwen",
+      "title": "The patch nobody sees",
+      "intent": "Choose which small piece of a painter’s observatory window deserves notice.",
+      "priority": 100,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Pick a patch. The handbill says my window contains a thousand stars. It contains nine hundred and ninety-eight stars, a pinhole, and a very small fried egg.",
+          "choices": [
+            {
+              "text": "[Shift into the light from the pinhole]",
+              "to": "hole"
+            },
+            {
+              "text": "[Rest in the yellow patch from the egg]",
+              "to": "egg"
+            },
+            {
+              "text": "[Tilt the light onto Nose Fur Alpha 2]",
+              "to": "nose",
+              "when": [
+                {
+                  "path": "companion",
+                  "op": "eq",
+                  "value": "nose"
+                }
+              ]
+            }
+          ]
+        },
+        "hole": {
+          "text": "A bit of real sky got in. Best blue in the place and I can't put my name to it. I could make a fortune if somebody would teach me to bottle a hole.",
+          "choices": [
+            {
+              "text": "[Keep the blue patch just off your ribs]",
+              "to": "blue"
+            }
+          ]
+        },
+        "egg": {
+          "text": "My boy painted it. Wanted me to know where he was going to eat his breakfast when he got big. Came back yesterday with a pan and a stepladder.",
+          "choices": [
+            {
+              "text": "[Leave a space beside the yellow patch]",
+              "to": "yellow"
+            }
+          ]
+        },
+        "nose": {
+          "text": "Your friend just counted the stars. Counted the egg separately. I have been trying to get that degree of rigor out of the printers for twenty years.",
+          "choices": [
+            {
+              "text": "[Move back to let the daylight through]",
+              "to": "blue"
+            }
+          ]
+        },
+        "blue": {
+          "text": "That's nicer. Having something close gives you an idea how far away the blue is. Stand easy. You can shake as much as you please. The glass will keep still for both of us.",
+          "end": true
+        },
+        "yellow": {
+          "text": "We sat up there with our spoons and cracked the eggshells into the same pan. Ever seen an observatory full of astronomers pretending they can't smell butter?",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "beyond-anwen-camera",
+      "npc": "beyond-anwen",
+      "title": "Half a sitting",
+      "intent": "The painter compares a close-up camera portrait with her sitter.",
+      "priority": 120,
+      "when": [
+        {
+          "path": "jank.enabled",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "jank.closeHeroPop",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "The portrait camera's moving in. Oh, look at you on the little screen. A good solid customer one inch back and watered milk from here. Hold still. I'm mixing that.",
+          "choices": [
+            {
+              "text": "[Stay close for the thin portrait]",
+              "to": "milk"
+            },
+            {
+              "text": "[Shift clear of the close-up]",
+              "to": "solid"
+            }
+          ]
+        },
+        "milk": {
+          "text": "There you are. Zinc white with too much water. Now there's a bit of the window coming through your ribs that ought to be coming through the gaps. Dear me, that's rather lovely.",
+          "choices": [
+            {
+              "text": "[Remain in the patch of window light]",
+              "to": "both"
+            }
+          ]
+        },
+        "solid": {
+          "text": "And back you come. I can get two perfectly honest pictures of one perfectly honest skeleton and a furious letter from the portrait society.",
+          "choices": [
+            {
+              "text": "[Rest at the edge of the camera’s reach]",
+              "to": "both"
+            }
+          ]
+        },
+        "both": {
+          "text": "I'll hang them side by side. If the committee wants to know which is the authorized likeness I shall send them down here to sit very close to the camera themselves.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "beyond-dot-goal",
+      "npc": "beyond-dot",
+      "title": "Three posts and a moon",
+      "intent": "Help a moonlet goalkeeper explain the local game.",
+      "priority": 100,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "That's a goal, is it? I say that ball's still coming back. Give it until Thursday. You can be the official. We usually ask a chair but it's somebody's birthday and they need all six.",
+          "choices": [
+            {
+              "text": "[Settle between the white posts]",
+              "to": "posts"
+            },
+            {
+              "text": "[Follow the curve of the chalk orbit]",
+              "to": "orbit"
+            },
+            {
+              "text": "[Spread the Wing to mark the high post]",
+              "to": "high",
+              "when": [
+                {
+                  "path": "wing",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "posts": {
+          "text": "You're on the line. Good. If the ball passes right through the posts and comes to rest in somebody's lap it's a goal and an invitation to supper.",
+          "choices": [
+            {
+              "text": "[Rock toward the old dent in the net]",
+              "to": "dent"
+            }
+          ]
+        },
+        "orbit": {
+          "text": "Exactly. Isn't it beautiful? It's gone all the way out and it's coming all the way back. Admittedly it passed between the posts both times. Details.",
+          "choices": [
+            {
+              "text": "[Settle beside the chalk mark]",
+              "to": "dent"
+            }
+          ]
+        },
+        "high": {
+          "text": "That's the height! I keep asking for a crossbar but the island underneath wants it as a bench. I mean literally the same piece of wood. Their council meets during home games.",
+          "choices": [
+            {
+              "text": "[Tuck the Wing in for the ruling]",
+              "to": "dent"
+            }
+          ]
+        },
+        "dent": {
+          "text": "Fine. A goal. But when people ask where you were for my famous ninety-minute save, you tell them you were in a very good position to see the first eighty-nine.",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "beyond-dot-bench",
+      "npc": "beyond-dot",
+      "title": "The traveling supporters",
+      "intent": "Help a local team welcome one visiting fan.",
+      "priority": 80,
+      "when": [],
+      "entry": "in",
+      "nodes": {
+        "in": {
+          "text": "Away team brought one supporter. She's crossed six islands to wave a dish towel at us. Our lot have got drums. Got to do something. Can't have the woman disappearing under a bass solo.",
+          "choices": [
+            {
+              "text": "[Settle on the empty away bench]",
+              "to": "away"
+            },
+            {
+              "text": "[Keep a quiet beat beside the drums]",
+              "to": "drums"
+            },
+            {
+              "text": "[Make room for Francis and his work coat]",
+              "to": "francis",
+              "when": [
+                {
+                  "path": "companion",
+                  "op": "eq",
+                  "value": "francis"
+                }
+              ]
+            }
+          ]
+        },
+        "away": {
+          "text": "That's an away end now. Two bodies and a tea towel. She's taking an orange out for you. Leave it by your side. Being given fruit's the main thing.",
+          "choices": [
+            {
+              "text": "[Stay for the kickoff]",
+              "to": "kick"
+            }
+          ]
+        },
+        "drums": {
+          "text": "Good. They can hear you. They've dropped down to one drum and she's got a proper chant coming. Good heavens. She knows more words for my backside than my mother does.",
+          "choices": [
+            {
+              "text": "[Keep time for her chant]",
+              "to": "kick"
+            }
+          ]
+        },
+        "francis": {
+          "text": "He's hung his coat over the rail behind her. It's caught the wind and she thinks he's made her a flag. Look at that. Now he's saluting it.",
+          "choices": [
+            {
+              "text": "[Stay in the away end]",
+              "to": "kick"
+            }
+          ]
+        },
+        "kick": {
+          "text": "That's her nephew taking the kick. Come all that way to see him. I'll try like hell to save it, of course. You don't cross six islands to see somebody humor your boy.",
+          "end": true
+        }
+      }
+    }
+  ]
+}

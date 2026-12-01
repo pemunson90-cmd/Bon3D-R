@@ -1,0 +1,31 @@
+{
+  "npcs": [{
+    "id": "morrow", "region": "necropolis", "name": "Porter Morrow", "role": "Lost-property porter", "voice": "Unhurried, observant, quietly delighted by the city", "motif": "ghost", "color": "#f0bd78",
+    "flags": [{"id":"morrow_route","label":"Morrow marked a quiet route","description":"A notebook-only favor: the porter marks an accessible route on your borrowed map."}],
+    "barks": [
+      {"id":"morrow_1","text":"If you get lost, wait beside something expensive. Someone will arrive to charge you for it."},
+      {"id":"morrow_2","text":"The clock tower's slow. Gives people a little longer to be expected somewhere."},
+      {"id":"morrow_3","text":"That empty trolley? Reserved for emotional baggage. Yours can go underneath."},
+      {"id":"morrow_4","text":"A city this size needs more benches than statues. We've got the budget precisely backwards."}
+    ]
+  }],
+  "scenes": [{
+    "id":"morrow_arrival","npc":"morrow","title":"Nothing to declare","intent":"A welcoming first conversation without assuming recognition or a fixed route through the full game.","priority":100,"when":[],"entry":"hello",
+    "nodes": {
+      "hello":{"text":"Welcome to Necropolis. Anything to declare? Apart from the obvious shortage.","choices":[{"text":"[Rotate slowly, displaying the shortage.]","to":"shortage"},{"text":"[Settle beside the luggage trolley.]","to":"rest"}]},
+      "shortage":{"text":"No need to itemise. We get a lot of people arriving in instalments. I'll put you down as one passenger, optimistically.","choices":[{"text":"[Lean toward the city map.]","to":"map"},{"text":"[Rock once in appreciation.]","to":"goodbye"}]},
+      "rest":{"text":"Take your time. Everyone comes off that train thinking they must immediately become someone. You can be luggage for a minute.","choices":[{"text":"[Stay still a little longer.]","to":"quiet"},{"text":"[Lean toward the city map.]","to":"map"}]},
+      "quiet":{"text":"Morrow turns the trolley so its shade falls across your ribs. For a moment, nothing needs collecting.","speaker":"Stage","end":true},
+      "map":{"text":"Canal path's level. More bakeries than stairs. I'll mark it for you. Not every useful route needs to be a test.","choices":[{"text":"[Hold the paper flat beneath your ribs.]","to":"marked","effects":[{"path":"flags.morrow_route","value":true}]},{"text":"[Leave the map for the next arrival.]","to":"goodbye"}]},
+      "marked":{"text":"There. A line you can follow today. Tomorrow, if you've got your feet under you, the city can show off.","end":true},
+      "goodbye":{"text":"I'll be here. Lost property tends to find me eventually. Usually claiming it wasn't lost.","end":true}
+    }
+  },{
+    "id":"morrow_return","npc":"morrow","title":"An ordinary way through","intent":"A brief persistent-favor acknowledgement without a duplicate reward.","priority":80,"when":[{"path":"flags.morrow_route","op":"eq","value":true}],"entry":"hello",
+    "nodes":{
+      "hello":{"text":"Still got that map? Good. The city's changed its mind about two streets since lunch, but the canal's too wet to move.","choices":[{"text":"[Tap the marked route with your pelvis.]","to":"route"},{"text":"[Rest beside the trolley again.]","to":"bench"}]},
+      "route":{"text":"That line belongs to you now. You don't owe me an adventure because I drew it.","end":true},
+      "bench":{"text":"Of course. Same shade. No reservation required.","end":true}
+    }
+  }]
+}

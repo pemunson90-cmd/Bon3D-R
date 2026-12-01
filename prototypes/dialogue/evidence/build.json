@@ -1,0 +1,14 @@
+{
+  "artifact": "fieldbook.html",
+  "bytes": 160004,
+  "sha256": "845beb9af8205284383792530b2cc72c447ca84188bc482852b7e6e83d846820",
+  "npcs": 28,
+  "scenes": 56,
+  "barks": 115,
+  "files": [
+    "arrival.json",
+    "coast-peak-tombs.json",
+    "factory-kitchen-stars.json",
+    "forest-city-park.json"
+  ]
+}
