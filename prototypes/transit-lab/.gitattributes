@@ -1,0 +1,2 @@
+# Preserve the checked standalone artifact byte for byte.
+build/Franken-Line.html -text
