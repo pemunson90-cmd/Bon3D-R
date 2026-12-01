@@ -1,2 +1,5 @@
 7887823b0f3283f4d511567c4f490098402b338248659b5abd84428caf23a532  01-playable-source.zip
 657457ef4dcf867be2e2718ad080ccb2906c021a72272507bb8dcaff8213986a  02-verified-candidate-source.zip
+657457ef4dcf867be2e2718ad080ccb2906c021a72272507bb8dcaff8213986a  03-before-intersecting-favors-source.zip
+87dd6ca6865ddc42a9379a90770953b669aa56244e5c61e1f13e702a6d0cf0fe  04-intersecting-favors-integrated-source.zip
+0945cb6846d8f983d0e138e710a6b443dff1612e6daf9a336acf4f7e26f8a4bb  05-expanded-candidate-verified-source.zip

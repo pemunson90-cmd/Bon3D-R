@@ -1,0 +1,128 @@
+{
+  "prototype": "bon3dr.quest-lab",
+  "schemaVersion": 1,
+  "build": "quest-lab 0.3.0",
+  "actions": [
+    {
+      "type": "accept",
+      "id": "pump"
+    },
+    {
+      "type": "accept",
+      "id": "bench"
+    },
+    {
+      "type": "accept",
+      "id": "crew"
+    },
+    {
+      "type": "move",
+      "to": "cache"
+    },
+    {
+      "type": "work",
+      "id": "regulator"
+    },
+    {
+      "type": "move",
+      "to": "mechanism"
+    },
+    {
+      "type": "move",
+      "to": "ridge"
+    },
+    {
+      "type": "move",
+      "to": "landing"
+    },
+    {
+      "type": "work",
+      "id": "pump_power"
+    },
+    {
+      "type": "move",
+      "to": "channel"
+    },
+    {
+      "type": "work",
+      "id": "tools"
+    },
+    {
+      "type": "move",
+      "to": "landing"
+    },
+    {
+      "type": "move",
+      "to": "mechanism"
+    },
+    {
+      "type": "move",
+      "to": "yard"
+    },
+    {
+      "type": "work",
+      "id": "bench_hand"
+    },
+    {
+      "type": "work",
+      "id": "axle"
+    },
+    {
+      "type": "move",
+      "to": "mechanism"
+    },
+    {
+      "type": "move",
+      "to": "landing"
+    },
+    {
+      "type": "move",
+      "to": "channel"
+    },
+    {
+      "type": "work",
+      "id": "crew_deliver"
+    },
+    {
+      "type": "move",
+      "to": "landing"
+    },
+    {
+      "type": "move",
+      "to": "mechanism"
+    },
+    {
+      "type": "move",
+      "to": "cache"
+    },
+    {
+      "type": "move",
+      "to": "ridge"
+    },
+    {
+      "type": "return"
+    }
+  ],
+  "state": {
+    "checkpointId": "yard",
+    "flags": [
+      "axle_made",
+      "quest_lab_bench_done",
+      "quest_lab_crew_done",
+      "quest_lab_pump_done",
+      "regulator_found",
+      "regulator_pump",
+      "tools_found"
+    ],
+    "requests": {
+      "gate": "available",
+      "signal": "available",
+      "parcel": "available",
+      "pump": "active",
+      "bench": "active",
+      "crew": "active"
+    },
+    "moves": 16,
+    "shortcutUses": 9
+  }
+}

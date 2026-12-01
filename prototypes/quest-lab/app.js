@@ -7,7 +7,7 @@
   let live = [], viewed = null, cursor = 0, replayName = '', timer = null, archived = null;
   let saveLabel = 'Memory only', storageAvailable = true, soundEnabled = false, audio = null;
   let corruptSequence = 0;
-  const coords = {yard:[125,280],cache:[130,95],mechanism:[365,255],ridge:[500,90],landing:[680,265]};
+  const coords = {yard:[125,280],cache:[130,95],mechanism:[365,255],ridge:[500,90],landing:[680,265],channel:[550,410]};
   const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const button = (label,data,detail='',disabled=false) => `<button ${data} ${disabled?'disabled':''}>${esc(label)}${detail?`<small>${esc(detail)}</small>`:''}</button>`;
   const current = () => Q.replay(viewed || live,viewed ? cursor : live.length);
@@ -59,17 +59,18 @@
     } catch { storageAvailable = false; saveLabel = 'Export to keep'; $('session-note').textContent = 'Autosave unavailable. Your current run remains in memory. Export JSON before closing.'; }
   }
   function scene(s) {
-    const npc = Q.npc(s), p = coords[s.at], n = coords[npc.at];
-    let out = '<title id="scene-title">Quest fixture space</title><desc id="scene-desc">'+esc(`You are at ${Q.PLACES[s.at]}. Caretaker: ${npc.status}, at ${Q.PLACES[npc.at]}. ${Q.count(s)} favors complete.`)+'</desc>';
-    out += '<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern></defs><rect width="800" height="400" rx="20" fill="#141c29"/><rect width="800" height="400" fill="url(#grid)"/>';
+    const npc = Q.npc(s), runner=Q.runner(s), p = coords[s.at], n = coords[npc.at], r=coords[runner.at];
+    let out = '<title id="scene-title">Quest fixture space</title><desc id="scene-desc">'+esc(`You are at ${Q.PLACES[s.at]}. Caretaker: ${npc.status}, at ${Q.PLACES[npc.at]}. Runner: ${runner.status}, at ${Q.PLACES[runner.at]}. ${Q.count(s)} favors complete.`)+'</desc>';
+    out += '<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern></defs><rect width="800" height="500" rx="20" fill="#141c29"/><rect width="800" height="500" fill="url(#grid)"/>';
     for (const [a,b] of Q.EDGES) {
       const [x,y] = coords[a], [xx,yy] = coords[b];
       out += `<path d="M${x} ${y}L${xx} ${yy}" stroke="#536071" stroke-width="10" fill="none"/><path d="M${x} ${y}L${xx} ${yy}" stroke="#9ba3b0" stroke-opacity=".4" stroke-dasharray="3 12" stroke-width="2"/>`;
     }
     Q.LINKS.forEach((link,i) => {
       const [x,y] = coords[link.ends[0]], [xx,yy] = coords[link.ends[1]], open = s.flags.has(link.flag);
-      const curve = i===0 ? `Q400 395 ${xx} ${yy}` : i===1 ? `Q290 85 ${xx} ${yy}` : `Q445 185 ${xx} ${yy}`;
-      out += `<path d="M${x} ${y}${curve}" fill="none" stroke="${open?['#e8b96c','#76d9c0','#a9a1fa'][i]:'#394357'}" stroke-width="${open?7:3}" ${open?'':'stroke-dasharray="7 9"'}/>`;
+      const bends=[[400,350],[290,85],[445,185],[540,310],[670,390],[770,125],[300,35]], bend=bends[i]||[(x+xx)/2,(y+yy)/2];
+      const curve = `Q${bend[0]} ${bend[1]} ${xx} ${yy}`;
+      out += `<path d="M${x} ${y}${curve}" fill="none" stroke="${open?['#e8b96c','#76d9c0','#a9a1fa','#79bbf1','#79bbf1','#e7c89a','#f6a5bc'][i]:'#394357'}" stroke-width="${open?7:3}" ${open?'':'stroke-dasharray="7 9"'}/>`;
     });
     for (const [id,[x,y]] of Object.entries(coords)) {
       const selected = s.at===id;
@@ -79,37 +80,47 @@
       if (id === 'cache') out += `<path d="M-25 19V-17H25V19M-25 3H25" fill="none" stroke="#a9a1fa" stroke-width="4"/>${s.flags.has('gear_found')?'':'<circle cx="0" cy="-6" r="7" fill="none" stroke="#e8b96c" stroke-width="4"/>'}`;
       if (id === 'yard') out += '<path d="M-26 14V-9L0 -24L26 -9V14Z" fill="none" stroke="#bac7d9" stroke-width="3"/>';
       if (id === 'landing') out += '<path d="M-26 7H26M-18 7V20M18 7V20" stroke="#bac7d9" stroke-width="4"/>';
+      if (id === 'channel') out += s.flags.has('quest_lab_pump_done') ? '<path d="M-28 12H28M-20 -6H20" stroke="#a5d4af" stroke-width="4"/><text y="-10" text-anchor="middle" fill="#a5d4af" font-family="system-ui" font-size="11">DRAINED</text>' : '<path d="M-30 0Q-20 -10 -10 0T10 0T30 0M-30 14Q-20 4 -10 14T10 14T30 14" fill="none" stroke="#79bbf1" stroke-width="4"/>';
+      if (id === 'yard' && s.flags.has('quest_lab_bench_done')) out += '<rect x="23" y="3" width="19" height="10" fill="#e7c89a"/><path d="M26 13V20M39 13V20" stroke="#e7c89a" stroke-width="3"/>';
       out += '</g>';
     }
     out += `<g transform="translate(${n[0]+36} ${n[1]-32})"><circle r="16" fill="#76d9c0" stroke="#142b2c" stroke-width="3"/><path d="M-6 4Q0 -6 6 4" fill="none" stroke="#142b2c" stroke-width="3"/><text y="-23" text-anchor="middle" fill="#76d9c0" font-family="system-ui" font-size="12">CARETAKER</text>${npc.service?'<rect x="-11" y="19" width="22" height="12" rx="3" fill="#a9a1fa"/>':''}</g>`;
+    out += `<g transform="translate(${r[0]+36} ${r[1]-32})"><rect x="-14" y="-14" width="28" height="28" rx="8" fill="#e7c89a" stroke="#312416" stroke-width="3"/><path d="M-7 -2H7M0 -8V5" stroke="#312416" stroke-width="3"/><text y="-23" text-anchor="middle" fill="#e7c89a" font-family="system-ui" font-size="12">RUNNER</text></g>`;
     out += `<g transform="translate(${p[0]-34} ${p[1]-34})"><circle r="16" fill="#fff5e2" stroke="#18202b" stroke-width="3"/><circle cx="-5" cy="-2" r="3" fill="#18202b"/><circle cx="5" cy="-2" r="3" fill="#18202b"/><path d="M-5 7H5" stroke="#18202b" stroke-width="3"/><text y="-23" text-anchor="middle" fill="#fff5e2" font-family="system-ui" font-size="12">YOU</text></g>`;
-    out += '<text x="24" y="377" fill="#9ba8b9" font-family="system-ui" font-size="12">OUTSIDE ROUTE: solid grey / SHORTCUTS: colored when open</text>';
+    out += '<text x="24" y="480" fill="#9ba8b9" font-family="system-ui" font-size="12">OUTSIDE ROUTE: solid grey / UNLOCKED LINKS: colored</text>';
     $('world').innerHTML = out;
   }
   function render() {
     const focusKey = document.activeElement?.dataset?.key;
     const {state:s,events} = current(), npc = Q.npc(s), isReplay = !!viewed;
     $('build-label').textContent = Q.BUILD;
-    $('location').textContent = Q.PLACES[s.at]; $('favor-count').textContent = `${Q.count(s)} / 3`;
-    $('travel-count').textContent = `${s.moves} moves / ${s.uses} shortcuts`;
+    $('location').textContent = Q.PLACES[s.at]; $('favor-count').textContent = `${Q.count(s)} / ${Q.QUESTS.length}`;
+    $('route-count').textContent = `${Q.SCENARIOS.length} PATHS`;
+    $('travel-count').textContent = `${s.moves} moves / ${s.uses} unlocked links`;
     $('save-status').textContent = isReplay ? 'Replay preview' : saveLabel;
     $('mode-label').textContent = isReplay ? replayName : 'YOUR RUN';
     scene(s);
-    $('scene-caption').textContent = `Caretaker: ${npc.status} at ${Q.PLACES[npc.at]}.`;
+    const runner=Q.runner(s);
+    $('scene-caption').textContent = `Caretaker: ${npc.status} at ${Q.PLACES[npc.at]}. Runner: ${runner.status} at ${Q.PLACES[runner.at]}.`;
+    $('consequences').innerHTML=Q.consequences(s).map(c=>`<article class="consequence ${esc(c.tone||'info')}"><span>${esc(c.label)}</span><strong>${esc(c.value)}</strong><p>${esc(c.detail)}</p></article>`).join('');
     const items = [];
     if (s.flags.has('gear_found') && !s.flags.has(Q.QUESTS[0].flag)) items.push('Carrying gear');
     if (s.flags.has('parcel_found') && !s.flags.has(Q.QUESTS[2].flag)) items.push('Carrying parcel');
     if (s.flags.has('power_primed')) items.push('Supply primed');
-    if (Q.count(s) === 3) items.push('Guest badge');
+    if (s.flags.has('regulator_found') && !s.flags.has('regulator_pump') && !s.flags.has('regulator_bench')) items.push('One regulator: choose pump or bench');
+    if (s.flags.has('rope_found') && !s.flags.has('rope_rigged')) items.push('Carrying rope');
+    if (s.flags.has('tools_found')) items.push('Hand tools');
+    if (s.flags.has('axle_made') && !s.flags.has('quest_lab_crew_done')) items.push('Carrying runner axle');
+    if (Q.count(s) >= 3) items.push('Guest badge');
     $('inventory').innerHTML = (items.length ? items : ['Pockets empty']).map(x=>`<span class="pill">${esc(x)}</span>`).join('');
     $('travel').innerHTML = Q.travel(s).map(r=>button(r.name,`data-move="${r.id}" data-key="move-${r.id}" class="${r.shortcut?'primary':'secondary'}"`,r.detail,isReplay)).join('');
-    $('actions').innerHTML = Object.entries(Q.WORK).filter(([,w])=>(w.place==='npc'?npc.at:w.place)===s.at).map(([id,w])=>button(w.label,`data-work="${id}" data-key="work-${id}"`, '',isReplay)).join('');
+    $('actions').innerHTML = Object.entries(Q.WORK).filter(([,w])=>(w.place==='npc'?npc.at:w.place)===s.at).map(([id,w])=>button(id==='crew_deliver'&&s.flags.has('quest_lab_crew_done')?'Check cargo delivery':w.label,`data-work="${id}" data-key="work-${id}"`, Q.workHint(s,id),isReplay)).join('');
     $('quest-list').innerHTML = Q.QUESTS.map(q=>{
       const st = Q.status(s,q), complete = st==='complete';
-      return `<article class="quest-card ${st}"><div class="quest-top"><h3>${q.name}</h3><span class="quest-status">${st}</span></div><ul class="quest-progress">${q.steps.map(([flag,label])=>`<li class="${s.flags.has(flag)?'done':''}">${s.flags.has(flag)?'&#10003;':'&#9675;'} ${esc(label)}</li>`).join('')}</ul><p>${esc(q.reward)}</p><div class="quest-actions">${button(complete?'Check completion':st==='skipped'?'Track again':'Track favor',`data-accept="${q.id}" data-key="accept-${q.id}"`,'',isReplay)}${complete?'':button('Skip for now',`data-skip="${q.id}" data-key="skip-${q.id}"`,'',isReplay || st==='skipped')}</div></article>`;
+      return `<article class="quest-card ${st}"><div class="quest-top"><h3>${q.name}</h3><span class="quest-status">${st}</span></div><ul class="quest-progress">${Q.progress(s,q).map(([done,label])=>`<li class="${done?'done':''}">${done?'&#10003;':'&#9675;'} ${esc(label)}</li>`).join('')}</ul><p>${esc(q.reward)}</p><p class="next-step">${esc(Q.questHint(s,q))}</p><div class="quest-actions">${button(complete?'Check completion':st==='skipped'?'Track again':'Track favor',`data-accept="${q.id}" data-key="accept-${q.id}"`,'',isReplay)}${complete?'':button('Skip for now',`data-skip="${q.id}" data-key="skip-${q.id}"`,'',isReplay || st==='skipped')}</div></article>`;
     }).join('');
     $('badge').disabled = isReplay || Q.count(s)<3 || s.at==='yard';
-    $('badge-hint').textContent = Q.count(s)<3 ? 'Three favors unlock return to the workshop from any stop.' : s.at==='yard' ? 'Guest badge earned. You are already home.' : 'Guest badge ready. Return without losing progress.';
+    $('badge-hint').textContent = Q.count(s)<3 ? 'Any three favors unlock return to the workshop from any stop.' : s.at==='yard' ? 'Guest badge earned. You are already home.' : 'Guest badge ready. Return without losing progress.';
     $('replay-position').max = viewed?.length || 0; $('replay-position').value = isReplay?cursor:0; $('replay-position').disabled = !isReplay;
     $('replay-label').textContent = isReplay?`${cursor} / ${viewed.length}`:'Live';
     $('replay-back').disabled = !isReplay || cursor===0;

@@ -1,0 +1,347 @@
+{
+  "build": "quest-lab 0.3.0",
+  "generatedAt": "2026-12-01T22:19:55.150Z",
+  "kind": "Focused Node simulation and artifact evidence; no browser execution",
+  "artifactSha256": "e6ef6015e7fc2de6a856b40a0244fe9a5b480f4ee0799e196ad846d6c622255d",
+  "checks": [
+    {
+      "question": "Can the original ordered run earn its three favors and use the guest badge?",
+      "result": "PASS"
+    },
+    {
+      "question": "Does completing work before the request open real travel and credit it only once?",
+      "result": "PASS"
+    },
+    {
+      "question": "Can a skipped favor be completed later after an honest prerequisite denial?",
+      "result": "PASS"
+    },
+    {
+      "question": "Do the original three shortcuts still allow travel only after their rewards?",
+      "result": "PASS"
+    },
+    {
+      "question": "Can the player reach the far side while skipping all favors?",
+      "result": "PASS"
+    },
+    {
+      "question": "Can wrong-location, missing-item or premature badge actions grant nothing?",
+      "result": "PASS"
+    },
+    {
+      "question": "Are rewards idempotent and input state immutable?",
+      "result": "PASS"
+    },
+    {
+      "question": "Do reloads and replay prefixes reproduce every route with no lost or ghost state?",
+      "result": "PASS"
+    },
+    {
+      "question": "Are malformed, foreign, tampered and oversized tapes rejected?",
+      "result": "PASS"
+    },
+    {
+      "question": "Is the packaged artifact self-contained, syntactically valid and wired to existing controls?",
+      "result": "PASS"
+    }
+  ],
+  "routes": [
+    {
+      "id": "ordered",
+      "name": "01 / Follow the requests",
+      "actions": 14,
+      "blocked": [],
+      "final": {
+        "checkpointId": "yard",
+        "flags": [
+          "gear_found",
+          "parcel_found",
+          "power_primed",
+          "quest_lab_gate_done",
+          "quest_lab_parcel_done",
+          "quest_lab_signal_done"
+        ],
+        "requests": {
+          "gate": "active",
+          "signal": "active",
+          "parcel": "active",
+          "pump": "available",
+          "bench": "available",
+          "crew": "available"
+        },
+        "moves": 5,
+        "shortcutUses": 1
+      },
+      "npc": {
+        "at": "landing",
+        "service": true,
+        "status": "Service running"
+      },
+      "favors": 3
+    },
+    {
+      "id": "world-first",
+      "name": "02 / Work before words",
+      "actions": 9,
+      "blocked": [],
+      "final": {
+        "checkpointId": "landing",
+        "flags": [
+          "gear_found",
+          "quest_lab_gate_done"
+        ],
+        "requests": {
+          "gate": "available",
+          "signal": "available",
+          "parcel": "available",
+          "pump": "available",
+          "bench": "available",
+          "crew": "available"
+        },
+        "moves": 4,
+        "shortcutUses": 1
+      },
+      "npc": {
+        "at": "landing",
+        "service": false,
+        "status": "Inspecting the open crossing"
+      },
+      "favors": 1
+    },
+    {
+      "id": "skip-return",
+      "name": "03 / Leave it for later",
+      "actions": 16,
+      "blocked": [
+        4
+      ],
+      "final": {
+        "checkpointId": "yard",
+        "flags": [
+          "gear_found",
+          "parcel_found",
+          "power_primed",
+          "quest_lab_gate_done",
+          "quest_lab_parcel_done",
+          "quest_lab_signal_done"
+        ],
+        "requests": {
+          "gate": "skipped",
+          "signal": "available",
+          "parcel": "available",
+          "pump": "available",
+          "bench": "available",
+          "crew": "available"
+        },
+        "moves": 8,
+        "shortcutUses": 1
+      },
+      "npc": {
+        "at": "landing",
+        "service": true,
+        "status": "Service running"
+      },
+      "favors": 3
+    },
+    {
+      "id": "pump-first",
+      "name": "04 / Power the pump first",
+      "actions": 25,
+      "blocked": [],
+      "final": {
+        "checkpointId": "yard",
+        "flags": [
+          "axle_made",
+          "quest_lab_bench_done",
+          "quest_lab_crew_done",
+          "quest_lab_pump_done",
+          "regulator_found",
+          "regulator_pump",
+          "tools_found"
+        ],
+        "requests": {
+          "gate": "available",
+          "signal": "available",
+          "parcel": "available",
+          "pump": "active",
+          "bench": "active",
+          "crew": "active"
+        },
+        "moves": 16,
+        "shortcutUses": 9
+      },
+      "npc": {
+        "at": "yard",
+        "service": false,
+        "status": "Waiting at the workshop"
+      },
+      "favors": 3
+    },
+    {
+      "id": "bench-first-recovery",
+      "name": "05 / Power the bench first",
+      "actions": 27,
+      "blocked": [
+        12
+      ],
+      "final": {
+        "checkpointId": "yard",
+        "flags": [
+          "axle_made",
+          "quest_lab_bench_done",
+          "quest_lab_crew_done",
+          "quest_lab_pump_done",
+          "regulator_bench",
+          "regulator_found",
+          "rope_found",
+          "rope_rigged"
+        ],
+        "requests": {
+          "gate": "available",
+          "signal": "available",
+          "parcel": "available",
+          "pump": "active",
+          "bench": "active",
+          "crew": "active"
+        },
+        "moves": 16,
+        "shortcutUses": 5
+      },
+      "npc": {
+        "at": "yard",
+        "service": false,
+        "status": "Waiting at the workshop"
+      },
+      "favors": 3
+    },
+    {
+      "id": "world-first-expanded",
+      "name": "06 / Fix things by hand",
+      "actions": 25,
+      "blocked": [
+        9
+      ],
+      "final": {
+        "checkpointId": "yard",
+        "flags": [
+          "axle_made",
+          "quest_lab_bench_done",
+          "quest_lab_crew_done",
+          "quest_lab_pump_done",
+          "rope_found",
+          "rope_rigged",
+          "tools_found"
+        ],
+        "requests": {
+          "gate": "available",
+          "signal": "available",
+          "parcel": "available",
+          "pump": "available",
+          "bench": "skipped",
+          "crew": "skipped"
+        },
+        "moves": 15,
+        "shortcutUses": 9
+      },
+      "npc": {
+        "at": "yard",
+        "service": false,
+        "status": "Waiting at the workshop"
+      },
+      "favors": 3
+    }
+  ],
+  "unobserved": [
+    "browser rendering",
+    "real file-origin persistence",
+    "touch",
+    "physical controller",
+    "audio playback",
+    "owner acceptance"
+  ]
+}
+{
+  "build": "quest-lab 0.3.0",
+  "checks": [
+    {
+      "question": "Does pump-first spend the shared regulator once and finish the bench with recovered tools?",
+      "result": "PASS"
+    },
+    {
+      "question": "Does bench-first recover through the rope route after the powered-pump denial?",
+      "result": "PASS"
+    },
+    {
+      "question": "Does skipped/unaccepted out-of-order work keep its denials honest and still finish?",
+      "result": "PASS"
+    },
+    {
+      "question": "Can a player recover manually before choosing a regulator destination?",
+      "result": "PASS"
+    },
+    {
+      "question": "Do newly opened passage, culvert and hoist links change actual travel in both directions?",
+      "result": "PASS"
+    },
+    {
+      "question": "Are shared allocation and completion stable under repeated and conflicting actions?",
+      "result": "PASS"
+    },
+    {
+      "question": "Does the runner require both intersecting favors before moving or opening the hoist?",
+      "result": "PASS"
+    },
+    {
+      "question": "Do all three exact v0.2 tape fixtures import while tampered legacy states are rejected?",
+      "result": "PASS"
+    },
+    {
+      "question": "Can all six favors coexist without losing original rewards or the guest badge?",
+      "result": "PASS"
+    }
+  ],
+  "legacyFixtures": [
+    "ordered",
+    "world-first",
+    "skip-return"
+  ]
+}
+{
+  "build": "quest-lab 0.3.0",
+  "generatedAt": "2026-12-01T22:19:57.158Z",
+  "kind": "Node fake-DOM event adapter evidence only; no rendered browser, real DOM or real localStorage",
+  "checks": [
+    {
+      "question": "Does the app boot and apply world actions through its actual event adapter?",
+      "result": "PASS"
+    },
+    {
+      "question": "Do preview stepping, autoplay and return leave the live saved run unchanged?",
+      "result": "PASS"
+    },
+    {
+      "question": "Can a replay prefix become live and undo restore the preceding run?",
+      "result": "PASS"
+    },
+    {
+      "question": "Does backup recovery retain corrupt bytes, including when storage is full?",
+      "result": "PASS"
+    },
+    {
+      "question": "Can the session play when all browser storage calls are denied?",
+      "result": "PASS"
+    },
+    {
+      "question": "Do both resource branches show their current consequences and preserve live state during preview?",
+      "result": "PASS"
+    },
+    {
+      "question": "Does scrubbing the recovery route restore the locked passage and resource choice before completion?",
+      "result": "PASS"
+    },
+    {
+      "question": "Does a rejected import preserve the current live run?",
+      "result": "PASS"
+    }
+  ]
+}

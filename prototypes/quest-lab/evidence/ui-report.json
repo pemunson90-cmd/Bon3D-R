@@ -1,6 +1,6 @@
 {
-  "build": "quest-lab 0.2.0",
-  "generatedAt": "2026-12-01T22:08:44.168Z",
+  "build": "quest-lab 0.3.0",
+  "generatedAt": "2026-12-01T22:19:57.158Z",
   "kind": "Node fake-DOM event adapter evidence only; no rendered browser, real DOM or real localStorage",
   "checks": [
     {
@@ -21,6 +21,14 @@
     },
     {
       "question": "Can the session play when all browser storage calls are denied?",
+      "result": "PASS"
+    },
+    {
+      "question": "Do both resource branches show their current consequences and preserve live state during preview?",
+      "result": "PASS"
+    },
+    {
+      "question": "Does scrubbing the recovery route restore the locked passage and resource choice before completion?",
       "result": "PASS"
     },
     {

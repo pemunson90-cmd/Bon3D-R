@@ -1,5 +1,41 @@
 # Quest lab focused evidence
 
+## Current expansion evidence, quest-lab 0.3.0
+
+Final standalone: `output/Quest-Lab.html`, 67,901 bytes, SHA256 `e6ef6015e7fc2de6a856b40a0244fe9a5b480f4ee0799e196ad846d6c622255d`. Source baseline HEAD: `00bf2be36f14dfcc7da19fee1969440b343eb030`; expansion is uncommitted. All writes stayed in the candidate subtree.
+
+Exact final commands actually run after the last source changes:
+
+```powershell
+node prototypes/quest-lab/build.mjs
+node prototypes/quest-lab/evidence.mjs
+node prototypes/quest-lab/expansion-evidence.mjs
+node prototypes/quest-lab/ui-evidence.mjs
+```
+
+All exited successfully. Final stdout for the three evidence commands is retained in `evidence/verification-0.3.txt`; structured reports are `report.json`, `expansion-report.json` and `ui-report.json` in that directory. Results: 10 baseline/artifact checks, nine expansion checks and eight fake-DOM adapter checks, all passed. The same three scoped scripts also passed at milestone 04 before minor route/action copy was corrected; repeating them was justified by those source changes. No broad campaign suite or browser was run.
+
+An implementation worker additionally ran one inline PowerShell here-string piped to `node --input-type=module -`. It imported the candidate reducer, replayed six routes, round-tripped packs, and compared legacy fixtures/core read through `git show HEAD:...`; it checked equivalent 0.1 headers, tampered legacy movement and impossible legacy regulator actions. It read the archived 0.1 core to confirm the actual old envelope shape. This was extra simulation evidence, not browser play; final reproducible coverage is in the three scripts above. No separate `node --check` command was run in this expansion turn; the artifact check compiles both inline scripts with Node VM.
+
+| Route | Actions | Blocked actions | Outcome |
+|---|---:|---|---|
+| Original ordered | 14 | None | Original three favors and badge retained |
+| Original world-first | 9 | None | Gate completion before tracking and usable crossing retained |
+| Original skip-return | 16 | 4 | Signal denied before supply; original recovery retained |
+| Pump-first | 25 | None | Regulator in pump; bench repaired with exposed tools; runner and cargo hoist active |
+| Bench-first recovery | 27 | 12 | Powered pump denied after bench allocation; rope reaches flooded passage; spillway clears; runner supplied |
+| World-first expanded | 25 | 9 | Early runner delivery denied; both machines repaired by hand; skipped/untracked favors complete; regulator unspent |
+
+All six cards end in their expected state. All three new card paths complete the new three favors, relocate the runner to Parts rack and use the guest badge. All seven declared links are exercised by the baseline and expansion checks; new links are checked before unlock and in both directions afterward. A separate manual-first tape denies submerged tools before drainage. Combining original ordered and pump-first routes reaches all six completions with old NPC service and badge intact. Repeated or conflicting attempts do not reassign the regulator or duplicate completion. Every prefix of every built-in route survives save/replay continuation. All three exact v0.2 fixtures import; tampered versions are rejected.
+
+Adapter observations: both allocation branches show their consequences and drained SVG state; the runner marker follows state; scrubbing to the start restores locked/flooded presentation; preview does not mutate live saved bytes; forking and undo retain consistent state. These checks use actual event handlers with a fake DOM/storage, not a browser renderer. Existing import-denial and storage-denial/recovery checks still pass.
+
+The scoped source Coherence Pass examined branch hints/progress, world flags, links, inventory, both NPCs, replay and legacy import. No blocker was found. Copy was clarified for six paths, access links and checking a completed delivery after the runner departs. SVG adds only a disposable lower-passage fixture and worker token, not a campaign map. Audio remains the existing optional local cue system; all outcomes also have visible text. No latency claim is made.
+
+Checkpoints 03, 04 and 05 preserve pre-edit, integrated and verified states respectively. Original checkpoints 01 and 02 were retained. Remaining acceptance: browser rendering, actual touch/keyboard/controller use, screen reader, file-origin storage/download, audio and perceived clarity. Prior browser denials were respected without workaround. Candidate is not owner accepted, merged or deployed.
+
+## Historical v0.2 evidence, preserved
+
 Build: `quest-lab 0.2.0`, 2026-12-01. Standalone: `output/Quest-Lab.html`, 45,904 bytes. SHA256 `a3ac4744afd900c09979fe2fbafe1868c575f7872a5dfd391fcdc9a0d91cccdb`.
 
 The owner authorized focused local builds/evidence. Only installed Node and PowerShell were used. No dependency install, campaign build or full test suite, hooks, browser automation, cloud request or deployment occurred.

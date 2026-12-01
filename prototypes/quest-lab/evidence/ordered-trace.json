@@ -15,7 +15,10 @@
       "requests": {
         "gate": "active",
         "signal": "available",
-        "parcel": "available"
+        "parcel": "available",
+        "pump": "available",
+        "bench": "available",
+        "crew": "available"
       },
       "moves": 0,
       "shortcutUses": 0
@@ -37,7 +40,10 @@
       "requests": {
         "gate": "active",
         "signal": "active",
-        "parcel": "available"
+        "parcel": "available",
+        "pump": "available",
+        "bench": "available",
+        "crew": "available"
       },
       "moves": 0,
       "shortcutUses": 0
@@ -59,7 +65,10 @@
       "requests": {
         "gate": "active",
         "signal": "active",
-        "parcel": "active"
+        "parcel": "active",
+        "pump": "available",
+        "bench": "available",
+        "crew": "available"
       },
       "moves": 0,
       "shortcutUses": 0
@@ -81,7 +90,10 @@
       "requests": {
         "gate": "active",
         "signal": "active",
-        "parcel": "active"
+        "parcel": "active",
+        "pump": "available",
+        "bench": "available",
+        "crew": "available"
       },
       "moves": 1,
       "shortcutUses": 0
@@ -105,7 +117,10 @@
       "requests": {
         "gate": "active",
         "signal": "active",
-        "parcel": "active"
+        "parcel": "active",
+        "pump": "available",
+        "bench": "available",
+        "crew": "available"
       },
       "moves": 1,
       "shortcutUses": 0
@@ -129,7 +144,10 @@
       "requests": {
         "gate": "active",
         "signal": "active",
-        "parcel": "active"
+        "parcel": "active",
+        "pump": "available",
+        "bench": "available",
+        "crew": "available"
       },
       "moves": 2,
       "shortcutUses": 0
@@ -154,7 +172,10 @@
       "requests": {
         "gate": "active",
         "signal": "active",
-        "parcel": "active"
+        "parcel": "active",
+        "pump": "available",
+        "bench": "available",
+        "crew": "available"
       },
       "moves": 2,
       "shortcutUses": 0
@@ -180,7 +201,10 @@
       "requests": {
         "gate": "active",
         "signal": "active",
-        "parcel": "active"
+        "parcel": "active",
+        "pump": "available",
+        "bench": "available",
+        "crew": "available"
       },
       "moves": 2,
       "shortcutUses": 0
@@ -206,7 +230,10 @@
       "requests": {
         "gate": "active",
         "signal": "active",
-        "parcel": "active"
+        "parcel": "active",
+        "pump": "available",
+        "bench": "available",
+        "crew": "available"
       },
       "moves": 3,
       "shortcutUses": 0
@@ -233,7 +260,10 @@
       "requests": {
         "gate": "active",
         "signal": "active",
-        "parcel": "active"
+        "parcel": "active",
+        "pump": "available",
+        "bench": "available",
+        "crew": "available"
       },
       "moves": 3,
       "shortcutUses": 0
@@ -261,7 +291,10 @@
       "requests": {
         "gate": "active",
         "signal": "active",
-        "parcel": "active"
+        "parcel": "active",
+        "pump": "available",
+        "bench": "available",
+        "crew": "available"
       },
       "moves": 3,
       "shortcutUses": 0
@@ -289,7 +322,10 @@
       "requests": {
         "gate": "active",
         "signal": "active",
-        "parcel": "active"
+        "parcel": "active",
+        "pump": "available",
+        "bench": "available",
+        "crew": "available"
       },
       "moves": 4,
       "shortcutUses": 0
@@ -318,7 +354,10 @@
       "requests": {
         "gate": "active",
         "signal": "active",
-        "parcel": "active"
+        "parcel": "active",
+        "pump": "available",
+        "bench": "available",
+        "crew": "available"
       },
       "moves": 4,
       "shortcutUses": 0
@@ -346,7 +385,10 @@
       "requests": {
         "gate": "active",
         "signal": "active",
-        "parcel": "active"
+        "parcel": "active",
+        "pump": "available",
+        "bench": "available",
+        "crew": "available"
       },
       "moves": 5,
       "shortcutUses": 1

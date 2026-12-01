@@ -1,11 +1,11 @@
 {
-  "build": "quest-lab 0.2.0",
-  "generatedAt": "2026-12-01T22:08:44.056Z",
+  "build": "quest-lab 0.3.0",
+  "generatedAt": "2026-12-01T22:19:55.150Z",
   "kind": "Focused Node simulation and artifact evidence; no browser execution",
-  "artifactSha256": "a3ac4744afd900c09979fe2fbafe1868c575f7872a5dfd391fcdc9a0d91cccdb",
+  "artifactSha256": "e6ef6015e7fc2de6a856b40a0244fe9a5b480f4ee0799e196ad846d6c622255d",
   "checks": [
     {
-      "question": "Can an ordered run earn all three favors and use the guest badge?",
+      "question": "Can the original ordered run earn its three favors and use the guest badge?",
       "result": "PASS"
     },
     {
@@ -17,7 +17,7 @@
       "result": "PASS"
     },
     {
-      "question": "Do all three shortcuts actually allow travel only after their rewards?",
+      "question": "Do the original three shortcuts still allow travel only after their rewards?",
       "result": "PASS"
     },
     {
@@ -64,7 +64,10 @@
         "requests": {
           "gate": "active",
           "signal": "active",
-          "parcel": "active"
+          "parcel": "active",
+          "pump": "available",
+          "bench": "available",
+          "crew": "available"
         },
         "moves": 5,
         "shortcutUses": 1
@@ -90,7 +93,10 @@
         "requests": {
           "gate": "available",
           "signal": "available",
-          "parcel": "available"
+          "parcel": "available",
+          "pump": "available",
+          "bench": "available",
+          "crew": "available"
         },
         "moves": 4,
         "shortcutUses": 1
@@ -122,7 +128,10 @@
         "requests": {
           "gate": "skipped",
           "signal": "available",
-          "parcel": "available"
+          "parcel": "available",
+          "pump": "available",
+          "bench": "available",
+          "crew": "available"
         },
         "moves": 8,
         "shortcutUses": 1
@@ -131,6 +140,113 @@
         "at": "landing",
         "service": true,
         "status": "Service running"
+      },
+      "favors": 3
+    },
+    {
+      "id": "pump-first",
+      "name": "04 / Power the pump first",
+      "actions": 25,
+      "blocked": [],
+      "final": {
+        "checkpointId": "yard",
+        "flags": [
+          "axle_made",
+          "quest_lab_bench_done",
+          "quest_lab_crew_done",
+          "quest_lab_pump_done",
+          "regulator_found",
+          "regulator_pump",
+          "tools_found"
+        ],
+        "requests": {
+          "gate": "available",
+          "signal": "available",
+          "parcel": "available",
+          "pump": "active",
+          "bench": "active",
+          "crew": "active"
+        },
+        "moves": 16,
+        "shortcutUses": 9
+      },
+      "npc": {
+        "at": "yard",
+        "service": false,
+        "status": "Waiting at the workshop"
+      },
+      "favors": 3
+    },
+    {
+      "id": "bench-first-recovery",
+      "name": "05 / Power the bench first",
+      "actions": 27,
+      "blocked": [
+        12
+      ],
+      "final": {
+        "checkpointId": "yard",
+        "flags": [
+          "axle_made",
+          "quest_lab_bench_done",
+          "quest_lab_crew_done",
+          "quest_lab_pump_done",
+          "regulator_bench",
+          "regulator_found",
+          "rope_found",
+          "rope_rigged"
+        ],
+        "requests": {
+          "gate": "available",
+          "signal": "available",
+          "parcel": "available",
+          "pump": "active",
+          "bench": "active",
+          "crew": "active"
+        },
+        "moves": 16,
+        "shortcutUses": 5
+      },
+      "npc": {
+        "at": "yard",
+        "service": false,
+        "status": "Waiting at the workshop"
+      },
+      "favors": 3
+    },
+    {
+      "id": "world-first-expanded",
+      "name": "06 / Fix things by hand",
+      "actions": 25,
+      "blocked": [
+        9
+      ],
+      "final": {
+        "checkpointId": "yard",
+        "flags": [
+          "axle_made",
+          "quest_lab_bench_done",
+          "quest_lab_crew_done",
+          "quest_lab_pump_done",
+          "rope_found",
+          "rope_rigged",
+          "tools_found"
+        ],
+        "requests": {
+          "gate": "available",
+          "signal": "available",
+          "parcel": "available",
+          "pump": "available",
+          "bench": "skipped",
+          "crew": "skipped"
+        },
+        "moves": 15,
+        "shortcutUses": 9
+      },
+      "npc": {
+        "at": "yard",
+        "service": false,
+        "status": "Waiting at the workshop"
       },
       "favors": 3
     }

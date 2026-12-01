@@ -15,7 +15,10 @@
       "requests": {
         "gate": "available",
         "signal": "available",
-        "parcel": "available"
+        "parcel": "available",
+        "pump": "available",
+        "bench": "available",
+        "crew": "available"
       },
       "moves": 1,
       "shortcutUses": 0
@@ -39,7 +42,10 @@
       "requests": {
         "gate": "available",
         "signal": "available",
-        "parcel": "available"
+        "parcel": "available",
+        "pump": "available",
+        "bench": "available",
+        "crew": "available"
       },
       "moves": 1,
       "shortcutUses": 0
@@ -63,7 +69,10 @@
       "requests": {
         "gate": "available",
         "signal": "available",
-        "parcel": "available"
+        "parcel": "available",
+        "pump": "available",
+        "bench": "available",
+        "crew": "available"
       },
       "moves": 2,
       "shortcutUses": 0
@@ -88,7 +97,10 @@
       "requests": {
         "gate": "available",
         "signal": "available",
-        "parcel": "available"
+        "parcel": "available",
+        "pump": "available",
+        "bench": "available",
+        "crew": "available"
       },
       "moves": 2,
       "shortcutUses": 0
@@ -113,7 +125,10 @@
       "requests": {
         "gate": "available",
         "signal": "available",
-        "parcel": "available"
+        "parcel": "available",
+        "pump": "available",
+        "bench": "available",
+        "crew": "available"
       },
       "moves": 3,
       "shortcutUses": 0
@@ -127,7 +142,7 @@
     },
     "ok": true,
     "title": "Far landing",
-    "message": "Cross the repaired gate. You saved the outside walk.",
+    "message": "Cross the repaired gate. Unlocked route used.",
     "tone": "info",
     "state": {
       "checkpointId": "landing",
@@ -138,7 +153,10 @@
       "requests": {
         "gate": "available",
         "signal": "available",
-        "parcel": "available"
+        "parcel": "available",
+        "pump": "available",
+        "bench": "available",
+        "crew": "available"
       },
       "moves": 4,
       "shortcutUses": 1
@@ -152,7 +170,7 @@
     },
     "ok": true,
     "title": "Inspecting the open crossing",
-    "message": "1 / 3 favors complete. Parcel service is waiting for the delivery. Completed world actions count even if you never tracked a request.",
+    "message": "1 / 6 favors complete. Parcel service is waiting for the delivery. Completed world actions count even if you never tracked a request.",
     "tone": "info",
     "state": {
       "checkpointId": "landing",
@@ -163,7 +181,10 @@
       "requests": {
         "gate": "available",
         "signal": "available",
-        "parcel": "available"
+        "parcel": "available",
+        "pump": "available",
+        "bench": "available",
+        "crew": "available"
       },
       "moves": 4,
       "shortcutUses": 1
@@ -188,7 +209,10 @@
       "requests": {
         "gate": "available",
         "signal": "available",
-        "parcel": "available"
+        "parcel": "available",
+        "pump": "available",
+        "bench": "available",
+        "crew": "available"
       },
       "moves": 4,
       "shortcutUses": 1
@@ -202,7 +226,7 @@
     },
     "ok": true,
     "title": "Inspecting the open crossing",
-    "message": "1 / 3 favors complete. Parcel service is waiting for the delivery. Completed world actions count even if you never tracked a request.",
+    "message": "1 / 6 favors complete. Parcel service is waiting for the delivery. Completed world actions count even if you never tracked a request.",
     "tone": "info",
     "state": {
       "checkpointId": "landing",
@@ -213,7 +237,10 @@
       "requests": {
         "gate": "available",
         "signal": "available",
-        "parcel": "available"
+        "parcel": "available",
+        "pump": "available",
+        "bench": "available",
+        "crew": "available"
       },
       "moves": 4,
       "shortcutUses": 1

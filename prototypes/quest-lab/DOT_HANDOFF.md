@@ -1,15 +1,15 @@
 # Dot candidate staging handoff
 
 Workspace: `C:\Users\Archi\Documents\Codex Homebase C\Bon3D-R-astra-quest-lab-20261201`.
-Branch must remain `codex/bon3d-quest-lab-20261201`; base HEAD is `07f9a863bb56c8155aa5f7c257e669888c6e9634`.
+Branch must remain `codex/bon3d-quest-lab-20261201`; current base HEAD is `00bf2be36f14dfcc7da19fee1969440b343eb030`, which preserved the initial v0.2 candidate externally. The expansion is local and uncommitted.
 
-Staging was attempted once with exact candidate paths. Git returned:
+During the original delivery, staging was attempted once with exact candidate paths. Git returned:
 
 ```text
 Unable to create 'C:/Users/Archi/Documents/Codex Homebase C/Bon3D-R-astra-world-20261201/.git/worktrees/Bon3D-R-astra-quest-lab-20261201/index.lock': Permission denied
 ```
 
-No file was staged and no commit was created. The `.git` file points into shared worktree metadata; the agent did not change its permissions or write via another checkout. Work is preserved in source and both milestone archives.
+That attempt staged nothing. The `.git` file points into shared worktree metadata; the agent did not change its permissions or write via another checkout. The later existing commit above was observed at expansion start. The expansion did not retry blocked metadata writes or use an alternate path. Its source/build/evidence are preserved in checkpoints 03, 04 and 05; earlier archives remain.
 
 Exact final named paths are in `staging-paths.txt`. From this workspace, Dot can review and make a local candidate commit:
 
@@ -20,7 +20,7 @@ $questLabPaths = Get-Content -LiteralPath prototypes/quest-lab/staging-paths.txt
 git add -- $questLabPaths
 git diff --cached --stat
 git diff --cached --name-only
-git commit -m "Add isolated offline quest and favor sandbox candidate"
+git commit -m "Expand quest lab with intersecting favors and recovery paths"
 git status --short
 ```
 

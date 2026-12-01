@@ -1,0 +1,57 @@
+{
+  "prototype": "bon3dr.quest-lab",
+  "schemaVersion": 1,
+  "build": "quest-lab 0.2.0",
+  "actions": [
+    {
+      "type": "move",
+      "to": "cache"
+    },
+    {
+      "type": "work",
+      "id": "gear"
+    },
+    {
+      "type": "move",
+      "to": "mechanism"
+    },
+    {
+      "type": "work",
+      "id": "fit"
+    },
+    {
+      "type": "move",
+      "to": "yard"
+    },
+    {
+      "type": "move",
+      "to": "landing"
+    },
+    {
+      "type": "work",
+      "id": "visit"
+    },
+    {
+      "type": "accept",
+      "id": "gate"
+    },
+    {
+      "type": "work",
+      "id": "visit"
+    }
+  ],
+  "state": {
+    "checkpointId": "landing",
+    "flags": [
+      "gear_found",
+      "quest_lab_gate_done"
+    ],
+    "requests": {
+      "gate": "available",
+      "signal": "available",
+      "parcel": "available"
+    },
+    "moves": 4,
+    "shortcutUses": 1
+  }
+}

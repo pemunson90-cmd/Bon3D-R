@@ -1,0 +1,747 @@
+[
+  {
+    "n": 1,
+    "action": {
+      "type": "skip",
+      "id": "bench"
+    },
+    "ok": true,
+    "title": "Favor set aside",
+    "message": "The outside route remains open. Your actions can still finish this favor later.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "yard",
+      "flags": [],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "available"
+      },
+      "moves": 0,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 2,
+    "action": {
+      "type": "skip",
+      "id": "crew"
+    },
+    "ok": true,
+    "title": "Favor set aside",
+    "message": "The outside route remains open. Your actions can still finish this favor later.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "yard",
+      "flags": [],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "skipped"
+      },
+      "moves": 0,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 3,
+    "action": {
+      "type": "move",
+      "to": "cache"
+    },
+    "ok": true,
+    "title": "Parts rack",
+    "message": "Outside route taken. Favors are optional.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "cache",
+      "flags": [],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "skipped"
+      },
+      "moves": 1,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 4,
+    "action": {
+      "type": "work",
+      "id": "rope"
+    },
+    "ok": true,
+    "title": "Rope collected",
+    "message": "Rig the rope at Signal platform to descend to the flooded spillway.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "cache",
+      "flags": [
+        "rope_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "skipped"
+      },
+      "moves": 1,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 5,
+    "action": {
+      "type": "move",
+      "to": "mechanism"
+    },
+    "ok": true,
+    "title": "Gate works",
+    "message": "Outside route taken. Favors are optional.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "mechanism",
+      "flags": [
+        "rope_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "skipped"
+      },
+      "moves": 2,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 6,
+    "action": {
+      "type": "move",
+      "to": "ridge"
+    },
+    "ok": true,
+    "title": "Signal platform",
+    "message": "Outside route taken. Favors are optional.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "ridge",
+      "flags": [
+        "rope_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "skipped"
+      },
+      "moves": 3,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 7,
+    "action": {
+      "type": "work",
+      "id": "rig"
+    },
+    "ok": true,
+    "title": "Rope descent open",
+    "message": "You can climb between Signal platform and Lower passage even while it is flooded.",
+    "tone": "reward",
+    "state": {
+      "checkpointId": "ridge",
+      "flags": [
+        "rope_found",
+        "rope_rigged"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "skipped"
+      },
+      "moves": 3,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 8,
+    "action": {
+      "type": "move",
+      "to": "channel"
+    },
+    "ok": true,
+    "title": "Lower passage",
+    "message": "Climb the rigged rope. Unlocked route used.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "channel",
+      "flags": [
+        "rope_found",
+        "rope_rigged"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "skipped"
+      },
+      "moves": 4,
+      "shortcutUses": 1
+    }
+  },
+  {
+    "n": 9,
+    "action": {
+      "type": "work",
+      "id": "crew_deliver"
+    },
+    "ok": false,
+    "title": "Not yet",
+    "message": "The passage is still flooded. Drain it so the runner can install the axle.",
+    "tone": "blocked",
+    "state": {
+      "checkpointId": "channel",
+      "flags": [
+        "rope_found",
+        "rope_rigged"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "skipped"
+      },
+      "moves": 4,
+      "shortcutUses": 1
+    }
+  },
+  {
+    "n": 10,
+    "action": {
+      "type": "work",
+      "id": "spillway"
+    },
+    "ok": true,
+    "title": "Spillway clear",
+    "message": "The passage drained by hand. The landing stairs and culvert are open.",
+    "tone": "reward",
+    "state": {
+      "checkpointId": "channel",
+      "flags": [
+        "quest_lab_pump_done",
+        "rope_found",
+        "rope_rigged"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "skipped"
+      },
+      "moves": 4,
+      "shortcutUses": 1
+    }
+  },
+  {
+    "n": 11,
+    "action": {
+      "type": "work",
+      "id": "tools"
+    },
+    "ok": true,
+    "title": "Hand tools recovered",
+    "message": "Carry them to Workshop to repair the workbench by hand.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "channel",
+      "flags": [
+        "quest_lab_pump_done",
+        "rope_found",
+        "rope_rigged",
+        "tools_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "skipped"
+      },
+      "moves": 4,
+      "shortcutUses": 1
+    }
+  },
+  {
+    "n": 12,
+    "action": {
+      "type": "move",
+      "to": "landing"
+    },
+    "ok": true,
+    "title": "Far landing",
+    "message": "Take the dry passage stairs. Unlocked route used.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "landing",
+      "flags": [
+        "quest_lab_pump_done",
+        "rope_found",
+        "rope_rigged",
+        "tools_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "skipped"
+      },
+      "moves": 5,
+      "shortcutUses": 2
+    }
+  },
+  {
+    "n": 13,
+    "action": {
+      "type": "move",
+      "to": "mechanism"
+    },
+    "ok": true,
+    "title": "Gate works",
+    "message": "Cross the dry culvert. Unlocked route used.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "mechanism",
+      "flags": [
+        "quest_lab_pump_done",
+        "rope_found",
+        "rope_rigged",
+        "tools_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "skipped"
+      },
+      "moves": 6,
+      "shortcutUses": 3
+    }
+  },
+  {
+    "n": 14,
+    "action": {
+      "type": "move",
+      "to": "yard"
+    },
+    "ok": true,
+    "title": "Workshop",
+    "message": "Outside route taken. Favors are optional.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "yard",
+      "flags": [
+        "quest_lab_pump_done",
+        "rope_found",
+        "rope_rigged",
+        "tools_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "skipped"
+      },
+      "moves": 7,
+      "shortcutUses": 3
+    }
+  },
+  {
+    "n": 15,
+    "action": {
+      "type": "work",
+      "id": "bench_hand"
+    },
+    "ok": true,
+    "title": "Bench repaired by hand",
+    "message": "The workbench can fabricate the replacement axle.",
+    "tone": "reward",
+    "state": {
+      "checkpointId": "yard",
+      "flags": [
+        "quest_lab_bench_done",
+        "quest_lab_pump_done",
+        "rope_found",
+        "rope_rigged",
+        "tools_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "skipped"
+      },
+      "moves": 7,
+      "shortcutUses": 3
+    }
+  },
+  {
+    "n": 16,
+    "action": {
+      "type": "work",
+      "id": "axle"
+    },
+    "ok": true,
+    "title": "Replacement axle fabricated",
+    "message": "Deliver the axle to the runner in the dry Lower passage.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "yard",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "quest_lab_pump_done",
+        "rope_found",
+        "rope_rigged",
+        "tools_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "skipped"
+      },
+      "moves": 7,
+      "shortcutUses": 3
+    }
+  },
+  {
+    "n": 17,
+    "action": {
+      "type": "move",
+      "to": "mechanism"
+    },
+    "ok": true,
+    "title": "Gate works",
+    "message": "Outside route taken. Favors are optional.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "mechanism",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "quest_lab_pump_done",
+        "rope_found",
+        "rope_rigged",
+        "tools_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "skipped"
+      },
+      "moves": 8,
+      "shortcutUses": 3
+    }
+  },
+  {
+    "n": 18,
+    "action": {
+      "type": "move",
+      "to": "landing"
+    },
+    "ok": true,
+    "title": "Far landing",
+    "message": "Cross the dry culvert. Unlocked route used.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "landing",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "quest_lab_pump_done",
+        "rope_found",
+        "rope_rigged",
+        "tools_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "skipped"
+      },
+      "moves": 9,
+      "shortcutUses": 4
+    }
+  },
+  {
+    "n": 19,
+    "action": {
+      "type": "move",
+      "to": "channel"
+    },
+    "ok": true,
+    "title": "Lower passage",
+    "message": "Take the dry passage stairs. Unlocked route used.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "channel",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "quest_lab_pump_done",
+        "rope_found",
+        "rope_rigged",
+        "tools_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "skipped"
+      },
+      "moves": 10,
+      "shortcutUses": 5
+    }
+  },
+  {
+    "n": 20,
+    "action": {
+      "type": "work",
+      "id": "crew_deliver"
+    },
+    "ok": true,
+    "title": "Cargo hoist running",
+    "message": "The runner installed the axle and moved to Parts rack. The hoist connects Parts rack and Signal platform. Three favors complete: guest badge return is now available.",
+    "tone": "reward",
+    "state": {
+      "checkpointId": "channel",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "quest_lab_crew_done",
+        "quest_lab_pump_done",
+        "rope_found",
+        "rope_rigged",
+        "tools_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "skipped"
+      },
+      "moves": 10,
+      "shortcutUses": 5
+    }
+  },
+  {
+    "n": 21,
+    "action": {
+      "type": "move",
+      "to": "landing"
+    },
+    "ok": true,
+    "title": "Far landing",
+    "message": "Take the dry passage stairs. Unlocked route used.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "landing",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "quest_lab_crew_done",
+        "quest_lab_pump_done",
+        "rope_found",
+        "rope_rigged",
+        "tools_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "skipped"
+      },
+      "moves": 11,
+      "shortcutUses": 6
+    }
+  },
+  {
+    "n": 22,
+    "action": {
+      "type": "move",
+      "to": "mechanism"
+    },
+    "ok": true,
+    "title": "Gate works",
+    "message": "Cross the dry culvert. Unlocked route used.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "mechanism",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "quest_lab_crew_done",
+        "quest_lab_pump_done",
+        "rope_found",
+        "rope_rigged",
+        "tools_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "skipped"
+      },
+      "moves": 12,
+      "shortcutUses": 7
+    }
+  },
+  {
+    "n": 23,
+    "action": {
+      "type": "move",
+      "to": "cache"
+    },
+    "ok": true,
+    "title": "Parts rack",
+    "message": "Outside route taken. Favors are optional.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "cache",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "quest_lab_crew_done",
+        "quest_lab_pump_done",
+        "rope_found",
+        "rope_rigged",
+        "tools_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "skipped"
+      },
+      "moves": 13,
+      "shortcutUses": 7
+    }
+  },
+  {
+    "n": 24,
+    "action": {
+      "type": "move",
+      "to": "ridge"
+    },
+    "ok": true,
+    "title": "Signal platform",
+    "message": "Ride the cargo hoist. Unlocked route used.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "ridge",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "quest_lab_crew_done",
+        "quest_lab_pump_done",
+        "rope_found",
+        "rope_rigged",
+        "tools_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "skipped"
+      },
+      "moves": 14,
+      "shortcutUses": 8
+    }
+  },
+  {
+    "n": 25,
+    "action": {
+      "type": "return"
+    },
+    "ok": true,
+    "title": "Guest badge used",
+    "message": "Returned to the workshop. All completed favors remain complete.",
+    "tone": "reward",
+    "state": {
+      "checkpointId": "yard",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "quest_lab_crew_done",
+        "quest_lab_pump_done",
+        "rope_found",
+        "rope_rigged",
+        "tools_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "skipped",
+        "crew": "skipped"
+      },
+      "moves": 15,
+      "shortcutUses": 9
+    }
+  }
+]

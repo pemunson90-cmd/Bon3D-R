@@ -1,7 +1,7 @@
 {
   "prototype": "bon3dr.quest-lab",
   "schemaVersion": 1,
-  "build": "quest-lab 0.2.0",
+  "build": "quest-lab 0.3.0",
   "actions": [
     {
       "type": "move",
@@ -49,7 +49,10 @@
     "requests": {
       "gate": "available",
       "signal": "available",
-      "parcel": "available"
+      "parcel": "available",
+      "pump": "available",
+      "bench": "available",
+      "crew": "available"
     },
     "moves": 4,
     "shortcutUses": 1

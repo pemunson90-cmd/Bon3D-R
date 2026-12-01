@@ -1,0 +1,101 @@
+{
+  "prototype": "bon3dr.quest-lab",
+  "schemaVersion": 1,
+  "build": "quest-lab 0.3.0",
+  "actions": [
+    {
+      "type": "move",
+      "to": "cache"
+    },
+    {
+      "type": "work",
+      "id": "rope"
+    },
+    {
+      "type": "move",
+      "to": "mechanism"
+    },
+    {
+      "type": "move",
+      "to": "ridge"
+    },
+    {
+      "type": "work",
+      "id": "rig"
+    },
+    {
+      "type": "move",
+      "to": "channel"
+    },
+    {
+      "type": "work",
+      "id": "tools"
+    },
+    {
+      "type": "work",
+      "id": "spillway"
+    },
+    {
+      "type": "work",
+      "id": "tools"
+    },
+    {
+      "type": "move",
+      "to": "ridge"
+    },
+    {
+      "type": "move",
+      "to": "mechanism"
+    },
+    {
+      "type": "move",
+      "to": "yard"
+    },
+    {
+      "type": "work",
+      "id": "bench_hand"
+    },
+    {
+      "type": "work",
+      "id": "axle"
+    },
+    {
+      "type": "move",
+      "to": "mechanism"
+    },
+    {
+      "type": "move",
+      "to": "landing"
+    },
+    {
+      "type": "move",
+      "to": "channel"
+    },
+    {
+      "type": "work",
+      "id": "crew_deliver"
+    }
+  ],
+  "state": {
+    "checkpointId": "channel",
+    "flags": [
+      "axle_made",
+      "quest_lab_bench_done",
+      "quest_lab_crew_done",
+      "quest_lab_pump_done",
+      "rope_found",
+      "rope_rigged",
+      "tools_found"
+    ],
+    "requests": {
+      "gate": "available",
+      "signal": "available",
+      "parcel": "available",
+      "pump": "available",
+      "bench": "available",
+      "crew": "available"
+    },
+    "moves": 10,
+    "shortcutUses": 4
+  }
+}

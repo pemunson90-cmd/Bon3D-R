@@ -1,0 +1,818 @@
+[
+  {
+    "n": 1,
+    "action": {
+      "type": "accept",
+      "id": "bench"
+    },
+    "ok": true,
+    "title": "Favor tracked",
+    "message": "Fit the only regulator at the workshop, or recover hand tools from the drained lower passage.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "yard",
+      "flags": [],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "available",
+        "bench": "active",
+        "crew": "available"
+      },
+      "moves": 0,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 2,
+    "action": {
+      "type": "accept",
+      "id": "pump"
+    },
+    "ok": true,
+    "title": "Favor tracked",
+    "message": "Fit the only regulator to the landing pump, or clear the spillway by hand from the rope descent.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "yard",
+      "flags": [],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "available"
+      },
+      "moves": 0,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 3,
+    "action": {
+      "type": "accept",
+      "id": "crew"
+    },
+    "ok": true,
+    "title": "Favor tracked",
+    "message": "Use the repaired bench to fabricate an axle. Bring it to the runner after the lower passage drains.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "yard",
+      "flags": [],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 0,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 4,
+    "action": {
+      "type": "move",
+      "to": "cache"
+    },
+    "ok": true,
+    "title": "Parts rack",
+    "message": "Outside route taken. Favors are optional.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "cache",
+      "flags": [],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 1,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 5,
+    "action": {
+      "type": "work",
+      "id": "regulator"
+    },
+    "ok": true,
+    "title": "Regulator recovered",
+    "message": "Install it in the pump at Far landing or the bench at Workshop. That choice determines which manual repair is needed.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "cache",
+      "flags": [
+        "regulator_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 1,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 6,
+    "action": {
+      "type": "move",
+      "to": "yard"
+    },
+    "ok": true,
+    "title": "Workshop",
+    "message": "Outside route taken. Favors are optional.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "yard",
+      "flags": [
+        "regulator_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 2,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 7,
+    "action": {
+      "type": "work",
+      "id": "bench_power"
+    },
+    "ok": true,
+    "title": "Bench powered",
+    "message": "The workbench can fabricate the axle. Rig the rope from Signal platform and clear the spillway by hand to drain the passage.",
+    "tone": "reward",
+    "state": {
+      "checkpointId": "yard",
+      "flags": [
+        "quest_lab_bench_done",
+        "regulator_bench",
+        "regulator_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 2,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 8,
+    "action": {
+      "type": "work",
+      "id": "axle"
+    },
+    "ok": true,
+    "title": "Replacement axle fabricated",
+    "message": "Drain the lower passage so the runner can take the axle.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "yard",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "regulator_bench",
+        "regulator_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 2,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 9,
+    "action": {
+      "type": "move",
+      "to": "mechanism"
+    },
+    "ok": true,
+    "title": "Gate works",
+    "message": "Outside route taken. Favors are optional.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "mechanism",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "regulator_bench",
+        "regulator_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 3,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 10,
+    "action": {
+      "type": "move",
+      "to": "ridge"
+    },
+    "ok": true,
+    "title": "Signal platform",
+    "message": "Outside route taken. Favors are optional.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "ridge",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "regulator_bench",
+        "regulator_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 4,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 11,
+    "action": {
+      "type": "move",
+      "to": "landing"
+    },
+    "ok": true,
+    "title": "Far landing",
+    "message": "Outside route taken. Favors are optional.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "landing",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "regulator_bench",
+        "regulator_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 5,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 12,
+    "action": {
+      "type": "work",
+      "id": "pump_power"
+    },
+    "ok": false,
+    "title": "Not yet",
+    "message": "The regulator is installed in the bench. Collect rope, rig it at Signal platform, then clear the spillway from Lower passage.",
+    "tone": "blocked",
+    "state": {
+      "checkpointId": "landing",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "regulator_bench",
+        "regulator_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 5,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 13,
+    "action": {
+      "type": "move",
+      "to": "ridge"
+    },
+    "ok": true,
+    "title": "Signal platform",
+    "message": "Outside route taken. Favors are optional.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "ridge",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "regulator_bench",
+        "regulator_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 6,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 14,
+    "action": {
+      "type": "move",
+      "to": "mechanism"
+    },
+    "ok": true,
+    "title": "Gate works",
+    "message": "Outside route taken. Favors are optional.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "mechanism",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "regulator_bench",
+        "regulator_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 7,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 15,
+    "action": {
+      "type": "move",
+      "to": "cache"
+    },
+    "ok": true,
+    "title": "Parts rack",
+    "message": "Outside route taken. Favors are optional.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "cache",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "regulator_bench",
+        "regulator_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 8,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 16,
+    "action": {
+      "type": "work",
+      "id": "rope"
+    },
+    "ok": true,
+    "title": "Rope collected",
+    "message": "Rig the rope at Signal platform to descend to the flooded spillway.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "cache",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "regulator_bench",
+        "regulator_found",
+        "rope_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 8,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 17,
+    "action": {
+      "type": "move",
+      "to": "mechanism"
+    },
+    "ok": true,
+    "title": "Gate works",
+    "message": "Outside route taken. Favors are optional.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "mechanism",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "regulator_bench",
+        "regulator_found",
+        "rope_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 9,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 18,
+    "action": {
+      "type": "move",
+      "to": "ridge"
+    },
+    "ok": true,
+    "title": "Signal platform",
+    "message": "Outside route taken. Favors are optional.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "ridge",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "regulator_bench",
+        "regulator_found",
+        "rope_found"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 10,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 19,
+    "action": {
+      "type": "work",
+      "id": "rig"
+    },
+    "ok": true,
+    "title": "Rope descent open",
+    "message": "You can climb between Signal platform and Lower passage even while it is flooded.",
+    "tone": "reward",
+    "state": {
+      "checkpointId": "ridge",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "regulator_bench",
+        "regulator_found",
+        "rope_found",
+        "rope_rigged"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 10,
+      "shortcutUses": 0
+    }
+  },
+  {
+    "n": 20,
+    "action": {
+      "type": "move",
+      "to": "channel"
+    },
+    "ok": true,
+    "title": "Lower passage",
+    "message": "Climb the rigged rope. Unlocked route used.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "channel",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "regulator_bench",
+        "regulator_found",
+        "rope_found",
+        "rope_rigged"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 11,
+      "shortcutUses": 1
+    }
+  },
+  {
+    "n": 21,
+    "action": {
+      "type": "work",
+      "id": "spillway"
+    },
+    "ok": true,
+    "title": "Spillway clear",
+    "message": "The passage drained by hand. The landing stairs and culvert are open.",
+    "tone": "reward",
+    "state": {
+      "checkpointId": "channel",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "quest_lab_pump_done",
+        "regulator_bench",
+        "regulator_found",
+        "rope_found",
+        "rope_rigged"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 11,
+      "shortcutUses": 1
+    }
+  },
+  {
+    "n": 22,
+    "action": {
+      "type": "work",
+      "id": "crew_deliver"
+    },
+    "ok": true,
+    "title": "Cargo hoist running",
+    "message": "The runner installed the axle and moved to Parts rack. The hoist connects Parts rack and Signal platform. Three favors complete: guest badge return is now available.",
+    "tone": "reward",
+    "state": {
+      "checkpointId": "channel",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "quest_lab_crew_done",
+        "quest_lab_pump_done",
+        "regulator_bench",
+        "regulator_found",
+        "rope_found",
+        "rope_rigged"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 11,
+      "shortcutUses": 1
+    }
+  },
+  {
+    "n": 23,
+    "action": {
+      "type": "move",
+      "to": "landing"
+    },
+    "ok": true,
+    "title": "Far landing",
+    "message": "Take the dry passage stairs. Unlocked route used.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "landing",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "quest_lab_crew_done",
+        "quest_lab_pump_done",
+        "regulator_bench",
+        "regulator_found",
+        "rope_found",
+        "rope_rigged"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 12,
+      "shortcutUses": 2
+    }
+  },
+  {
+    "n": 24,
+    "action": {
+      "type": "move",
+      "to": "mechanism"
+    },
+    "ok": true,
+    "title": "Gate works",
+    "message": "Cross the dry culvert. Unlocked route used.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "mechanism",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "quest_lab_crew_done",
+        "quest_lab_pump_done",
+        "regulator_bench",
+        "regulator_found",
+        "rope_found",
+        "rope_rigged"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 13,
+      "shortcutUses": 3
+    }
+  },
+  {
+    "n": 25,
+    "action": {
+      "type": "move",
+      "to": "cache"
+    },
+    "ok": true,
+    "title": "Parts rack",
+    "message": "Outside route taken. Favors are optional.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "cache",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "quest_lab_crew_done",
+        "quest_lab_pump_done",
+        "regulator_bench",
+        "regulator_found",
+        "rope_found",
+        "rope_rigged"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 14,
+      "shortcutUses": 3
+    }
+  },
+  {
+    "n": 26,
+    "action": {
+      "type": "move",
+      "to": "ridge"
+    },
+    "ok": true,
+    "title": "Signal platform",
+    "message": "Ride the cargo hoist. Unlocked route used.",
+    "tone": "info",
+    "state": {
+      "checkpointId": "ridge",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "quest_lab_crew_done",
+        "quest_lab_pump_done",
+        "regulator_bench",
+        "regulator_found",
+        "rope_found",
+        "rope_rigged"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 15,
+      "shortcutUses": 4
+    }
+  },
+  {
+    "n": 27,
+    "action": {
+      "type": "return"
+    },
+    "ok": true,
+    "title": "Guest badge used",
+    "message": "Returned to the workshop. All completed favors remain complete.",
+    "tone": "reward",
+    "state": {
+      "checkpointId": "yard",
+      "flags": [
+        "axle_made",
+        "quest_lab_bench_done",
+        "quest_lab_crew_done",
+        "quest_lab_pump_done",
+        "regulator_bench",
+        "regulator_found",
+        "rope_found",
+        "rope_rigged"
+      ],
+      "requests": {
+        "gate": "available",
+        "signal": "available",
+        "parcel": "available",
+        "pump": "active",
+        "bench": "active",
+        "crew": "active"
+      },
+      "moves": 16,
+      "shortcutUses": 5
+    }
+  }
+]

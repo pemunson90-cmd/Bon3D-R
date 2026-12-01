@@ -89,7 +89,7 @@ h1 { margin: 0; font-size: clamp(2rem, 4vw, 3.35rem); line-height: 1.04; letter-
   border: 1px solid rgba(240, 232, 207, .14);
   border-radius: 16px;
   background: linear-gradient(#34324f, #59506a 62%, #84715f);
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 8 / 5;
 }
 .scene svg { display: block; width: 100%; height: 100%; }
 .scene .land { fill: #b99e75; stroke: #e4c891; stroke-width: 2; }
@@ -191,6 +191,16 @@ button small { display: block; margin-top: 6px; font-size: .75rem; font-weight: 
 #session-note { font-size: .8rem; color: var(--amber); }
 h3 { font-size: .94rem; margin-bottom: 5px; }
 .quest-progress li::before { display: none; }
+.outcome-panel { margin-top: 18px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
+.outcome-panel summary { color: var(--ink); min-height: 32px; }
+.consequence-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.consequence { padding: 10px; border-left: 3px solid var(--subtle); border-radius: 6px; background: rgba(10,12,25,.22); }
+.consequence > span { display: block; color: var(--muted); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; }
+.consequence strong { display: block; font-size: .84rem; }
+.consequence p { margin: 5px 0 0; color: var(--muted); font-size: .76rem; }
+.consequence.reward { border-color: var(--mint); }
+.consequence.blocked, .consequence.choice { border-color: var(--amber); }
+.quest-card .next-step { padding: 8px 10px; border-radius: 8px; color: var(--ink); background: rgba(155,228,194,.08); }
 
 @media (max-width: 920px) {
   .layout { grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); }
@@ -225,13 +235,14 @@ h3 { font-size: .94rem; margin-bottom: 5px; }
   <div class="statusbar"><div class="stat"><span>LOCATION</span><strong id="location"></strong></div><div class="stat"><span>FAVORS</span><strong id="favor-count"></strong></div><div class="stat"><span>TRAVEL</span><strong id="travel-count"></strong></div><div class="stat"><span>SESSION</span><strong id="save-status">Memory only</strong></div></div>
   <main class="layout"><div class="play-column">
     <section class="panel"><div class="panel-head"><h2>The test space</h2><span class="tag" id="mode-label">YOUR RUN</span></div>
-      <div class="scene"><svg id="world" role="img" aria-labelledby="scene-title scene-desc" viewBox="0 0 800 400"></svg></div>
+      <div class="scene"><svg id="world" role="img" aria-labelledby="scene-title scene-desc" viewBox="0 0 800 500"></svg></div>
       <div class="scene-caption" id="scene-caption"></div><div class="inventory" id="inventory"></div>
+      <details class="outcome-panel" open><summary>Choices &amp; consequences</summary><div id="consequences" class="consequence-grid"></div></details>
       <h3>Travel</h3><p class="muted">Choose a connected stop. A locked shortcut tells you what is missing.</p><div class="travel-grid" id="travel"></div>
       <h3>Act here</h3><div class="action-grid" id="actions"></div>
     </section>
     <section class="feedback" role="status" aria-live="polite" aria-atomic="true"><strong id="feedback-title">Start anywhere</strong><p id="feedback-body">Recover the gear at Parts rack, or leave the requests aside and take the outside route. You can act before accepting.</p></section>
-    <section class="panel"><div class="panel-head"><h2>Replay &amp; compare</h2><span class="tag">THREE PATHS</span></div><p class="muted">Preview a route without changing your run. Step through every action and consequence, or take control at any point.</p><div class="route-cards" id="routes"></div>
+    <section class="panel"><div class="panel-head"><h2>Replay &amp; compare</h2><span class="tag" id="route-count">SIX PATHS</span></div><p class="muted">Six paths show ordered, skipped and world-first work. Compare the two regulator choices, or fix both machines by hand. Preview never changes your live run.</p><div class="route-cards" id="routes"></div>
       <div class="replay-controls"><button id="replay-own">Replay my run</button><button id="replay-back">Previous</button><button id="replay-next">Next step</button><button id="replay-play">Play replay</button><button id="replay-resume">Return to my run</button><button id="replay-fork">Take control here</button><button id="export-replay">Export viewed route</button></div>
       <label class="scrub-label" for="replay-position">Replay position <output id="replay-label">Live</output></label><input id="replay-position" type="range" min="0" max="0" value="0" disabled>
       <p id="replay-note" class="muted">Your action history is recorded as you play, including blocked attempts.</p>
@@ -240,17 +251,22 @@ h3 { font-size: .94rem; margin-bottom: 5px; }
   </div><aside class="quest-column">
     <section class="panel"><div class="panel-head"><h2>Local favors</h2><span class="tag">OPTIONAL</span></div><p class="muted">Track or skip freely. Finishing the work grants the reward immediately.</p><div id="quest-list"></div><button class="primary" id="badge">Guest badge return</button><p id="badge-hint" class="muted"></p></section>
     <section class="panel"><h2>Your session</h2><p class="muted" id="storage-note">Autosave uses a separate lab slot. Export a JSON copy for reliable file-to-file continuation.</p><div class="toolbar"><button id="export">Export my run</button><label class="file-label">Import lab JSON<input id="import" type="file" accept=".json,application/json"></label><button id="restore">Restore saved run</button><button id="new-run">Fresh run</button><button id="undo-run">Undo branch / fresh run</button><button id="sound" aria-pressed="false">Sound: off</button></div><p id="session-note" role="status"></p>
-      <details><summary>How to play</summary><p>Tap or click Travel, then an action at that stop. Keyboard: Tab to a control, Enter or Space to use it. Optional controller: D-pad selects a control, A activates it. Click Sound once for local synthesized cues.</p><p>The white token is you. The mint token is the caretaker. Colored links are unlocked shortcuts. Dotted links stay unavailable until their favor is complete. Requests never lock travel along the outside route.</p><p>Replay is a separate view. Return to my run restores your live state. Take control here keeps the prefix as a new branch and archives your previous run in memory. Export before closing for a durable copy.</p></details>
+      <details><summary>How to play</summary><p>Tap or click Travel, then an action at that stop. Keyboard: Tab to a control, Enter or Space to use it. Optional controller: D-pad selects a control, A activates it. Click Sound once for local synthesized cues.</p><p>The white token is you. The mint token is the caretaker. The amber token is the runner. Colored links are unlocked shortcuts. Dotted links stay unavailable until opened. Requests never lock travel along the original outside route.</p><p>One regulator can power the pump or workbench. Power the pump first and recover hand tools in the drained passage to repair the bench. Power the bench first and collect rope, rig it at the signal platform, descend and clear the spillway by hand. Both paths can finish every favor. Repaired bench plus drained passage lets you supply the runner and open the cargo hoist.</p><p>Replay is a separate view. Return to my run restores your live state. Take control here keeps the prefix as a new branch and archives your previous run in memory. Export before closing for a durable copy. Any three of six favors still earn the guest badge.</p></details>
     </section>
   </aside></main><footer>Candidate fixture only. No dialogue, world layout, campaign integration or production save migration is proposed. Browser, touch, audio and physical controller acceptance pending.</footer>
 </div><script>/* Candidate fixture only. No campaign identifiers or persistence imports. */
 globalThis.QuestLab = (() => {
   'use strict';
-  const BUILD = 'quest-lab 0.2.0';
+  const BUILD = 'quest-lab 0.3.0';
   const MAX_ACTIONS = 2000;
+  const BADGE_FAVORS = 3;
+  const LEGACY_BUILDS = ['quest-lab 0.1.0', 'quest-lab 0.2.0'];
+  const LEGACY_PLACES = ['yard', 'cache', 'mechanism', 'ridge', 'landing'];
+  const LEGACY_WORK = ['gear', 'fit', 'prime', 'align', 'parcel', 'deliver', 'visit'];
+  const LEGACY_QUESTS = ['gate', 'signal', 'parcel'];
   const PLACES = {
     yard: 'Workshop', cache: 'Parts rack', mechanism: 'Gate works',
-    ridge: 'Signal platform', landing: 'Far landing',
+    ridge: 'Signal platform', landing: 'Far landing', channel: 'Lower passage',
   };
   const QUESTS = [
     { id: 'gate', name: 'A working crossing', flag: 'quest_lab_gate_done',
@@ -265,12 +281,31 @@ globalThis.QuestLab = (() => {
       description: 'Recover the parcel at Signal platform and bring it to the caretaker.',
       reward: 'The caretaker starts service. Landing / parts-rack shuttle opens.',
       steps: [['parcel_found', 'Collect the parcel at Signal platform'], ['quest_lab_parcel_done', 'Deliver to the caretaker, wherever they are']] },
+    { id: 'pump', name: 'Drain the lower passage', flag: 'quest_lab_pump_done',
+      description: 'Fit the only regulator to the landing pump, or clear the spillway by hand from the rope descent.',
+      reward: 'Lower passage dries out. The landing stairs and Gate works / landing culvert open.',
+      steps: [['quest_lab_pump_done', 'Drain the lower passage']] },
+    { id: 'bench', name: 'Get the workbench running', flag: 'quest_lab_bench_done',
+      description: 'Fit the only regulator at the workshop, or recover hand tools from the drained lower passage.',
+      reward: 'The workbench can fabricate a replacement axle.',
+      steps: [['quest_lab_bench_done', 'Repair the workshop bench']] },
+    { id: 'crew', name: 'Get the cargo crew moving', flag: 'quest_lab_crew_done',
+      description: 'Use the repaired bench to fabricate an axle. Bring it to the runner after the lower passage drains.',
+      reward: 'The runner returns to Parts rack. Parts rack / signal platform cargo hoist opens.',
+      steps: [['axle_made', 'Fabricate the axle at the repaired workbench'],
+        ['quest_lab_pump_done', 'Drain the lower passage'],
+        ['quest_lab_crew_done', 'Deliver the axle to the runner']] },
   ];
+  const [, , , pump, bench, crew] = QUESTS;
   const EDGES = [['yard','cache'], ['yard','mechanism'], ['cache','mechanism'], ['mechanism','ridge'], ['ridge','landing']];
   const LINKS = [
     { ends: ['yard','landing'], flag: QUESTS[0].flag, label: 'Cross the repaired gate' },
     { ends: ['ridge','yard'], flag: QUESTS[1].flag, label: 'Ride the signal lift' },
     { ends: ['landing','cache'], flag: QUESTS[2].flag, label: 'Ride the parcel shuttle' },
+    { ends: ['mechanism','landing'], flag: pump.flag, label: 'Cross the dry culvert', locked: 'Drain the lower passage to open the culvert.' },
+    { ends: ['landing','channel'], flag: pump.flag, label: 'Take the dry passage stairs', locked: 'The landing stairs are flooded. Drain the passage or rig the rope at Signal platform.' },
+    { ends: ['ridge','channel'], flag: 'rope_rigged', label: 'Climb the rigged rope', locked: 'Collect rope at Parts rack and rig it at Signal platform.' },
+    { ends: ['cache','ridge'], flag: crew.flag, label: 'Ride the cargo hoist', locked: 'Give the runner the replacement axle to reopen the hoist.' },
   ];
   const WORK = {
     gear: { label: 'Recover gear', place: 'cache' },
@@ -280,15 +315,30 @@ globalThis.QuestLab = (() => {
     parcel: { label: 'Collect parcel', place: 'ridge' },
     deliver: { label: 'Deliver parcel', place: 'npc' },
     visit: { label: 'Check caretaker', place: 'npc' },
+    regulator: { label: 'Recover regulator', place: 'cache' },
+    pump_power: { label: 'Install regulator in pump', place: 'landing' },
+    bench_power: { label: 'Install regulator in bench', place: 'yard' },
+    rope: { label: 'Collect rope', place: 'cache' },
+    rig: { label: 'Rig rope descent', place: 'ridge' },
+    spillway: { label: 'Clear spillway by hand', place: 'channel' },
+    tools: { label: 'Recover hand tools', place: 'channel' },
+    bench_hand: { label: 'Repair bench by hand', place: 'yard' },
+    axle: { label: 'Fabricate replacement axle', place: 'yard' },
+    crew_deliver: { label: 'Deliver axle to runner', place: 'channel' },
   };
   function fresh() {
-    return { at: 'yard', flags: new Set(), requests: { gate:'available', signal:'available', parcel:'available' }, moves:0, uses:0 };
+    const requests = Object.fromEntries(QUESTS.map(q => [q.id, 'available']));
+    return { at: 'yard', flags: new Set(), requests, moves:0, uses:0 };
   }
   function count(s) { return QUESTS.filter(q => s.flags.has(q.flag)).length; }
   function npc(s) {
     return { at:s.flags.has(QUESTS[0].flag) ? 'landing' : 'yard',
       service:s.flags.has(QUESTS[2].flag),
       status:s.flags.has(QUESTS[2].flag) ? 'Service running' : s.flags.has(QUESTS[0].flag) ? 'Inspecting the open crossing' : 'Waiting at the workshop' };
+  }
+  function runner(s) {
+    if (s.flags.has(crew.flag)) return { at:'cache', status:'Operating the cargo hoist' };
+    return { at:'channel', status:s.flags.has(pump.flag) ? 'Waiting for a replacement axle' : 'Waiting above the flooded passage' };
   }
   function status(s, q) { return s.flags.has(q.flag) ? 'complete' : s.requests[q.id]; }
   function snapshot(s) {
@@ -308,8 +358,138 @@ globalThis.QuestLab = (() => {
       const link = LINKS.find(e => e.ends.includes(s.at) && e.ends.includes(id));
       const open = link && s.flags.has(link.flag);
       return { id, name, allowed:normal || !!open, shortcut:!!open,
-        detail:open ? link.label : normal ? 'Walk the outside route' : link ? 'Favor required for this shortcut' : 'No direct connection. Follow the outside route.' };
+        detail:open ? link.label : normal ? 'Walk the outside route' : link ? link.locked || 'Favor required for this shortcut' : 'No direct connection. Follow the outside route.' };
     });
+  }
+  function progress(s, q) {
+    const h = flag => s.flags.has(flag);
+    if (q.id === 'pump' && !h('regulator_pump') && (h('regulator_bench') || h('rope_found'))) {
+      return [
+        [h('rope_found'), 'Collect rope at Parts rack'],
+        [h('rope_rigged'), 'Rig the rope descent at Signal platform'],
+        [h(pump.flag), 'Clear the spillway by hand'],
+      ];
+    }
+    if (q.id === 'bench' && h(pump.flag) && !h('regulator_bench')) {
+      return [
+        [h(pump.flag), 'Drain the lower passage'],
+        [h('tools_found'), 'Recover the exposed hand tools'],
+        [h(bench.flag), 'Repair the bench by hand at Workshop'],
+      ];
+    }
+    return q.steps.map(([flag,label]) => [h(flag),label]);
+  }
+  function questHint(s, q) {
+    const h = flag => s.flags.has(flag);
+    if (h(q.flag)) {
+      if (q.id === 'pump') return h('regulator_pump') ? 'The powered pump keeps the passage dry.' : 'The cleared spillway keeps the passage dry.';
+      if (q.id === 'bench') return h('regulator_bench') ? 'The powered bench is ready to fabricate.' : 'The hand-repaired bench is ready to fabricate.';
+      return q.reward;
+    }
+    switch (q.id) {
+      case 'parcel':
+        if (h('parcel_found')) return `Bring the parcel to the caretaker at ${PLACES[npc(s).at]}.`;
+        break;
+      case 'pump':
+        if (s.at === 'channel') return 'Clear the spillway by hand here.';
+        if (!h('regulator_found') && !h('rope_found')) return 'Recover the regulator or collect rope at Parts rack.';
+        if (h('regulator_found') && !h('regulator_bench')) return 'Install the regulator at Far landing, or reach the spillway by rope and clear it by hand.';
+        if (!h('rope_found')) return 'Collect rope at Parts rack to reach the flooded passage.';
+        if (!h('rope_rigged')) return 'Rig the rope at Signal platform.';
+        return 'Descend the rope from Signal platform and clear the spillway by hand.';
+      case 'bench':
+        if (h('tools_found')) return 'Bring the hand tools to Workshop and repair the bench.';
+        if (h(pump.flag)) return 'Recover the hand tools in the dry Lower passage, then bring them to Workshop.';
+        if (!h('regulator_found')) return 'Recover the regulator at Parts rack, or drain the Lower passage to reach the hand tools.';
+        return 'Install the regulator at Workshop, or drain the Lower passage to reach the hand tools.';
+      case 'crew':
+        if (!h(bench.flag)) return 'Repair the workshop bench so you can fabricate the axle.';
+        if (!h('axle_made')) return 'Fabricate the replacement axle at Workshop.';
+        if (!h(pump.flag)) return 'Drain the lower passage so the runner can take the axle.';
+        return 'Deliver the axle to the runner in the dry Lower passage.';
+    }
+    return `${progress(s, q).find(([done]) => !done)[1]}.`;
+  }
+  function workBlock(s, id) {
+    const h = flag => s.flags.has(flag);
+    switch (id) {
+      case 'pump_power':
+        if (h(pump.flag)) break;
+        if (h('regulator_bench')) return 'The regulator is installed in the bench. Collect rope, rig it at Signal platform, then clear the spillway from Lower passage.';
+        if (!h('regulator_found')) return 'Recover the only regulator at Parts rack first.';
+        break;
+      case 'bench_power':
+        if (h(bench.flag)) break;
+        if (h('regulator_pump')) return 'The regulator is installed in the pump. Recover hand tools from Lower passage and repair the bench by hand.';
+        if (!h('regulator_found')) return 'Recover the only regulator at Parts rack first.';
+        break;
+      case 'rig':
+        if (!h('rope_found')) return 'Collect rope at Parts rack first.';
+        break;
+      case 'tools':
+        if (!h(pump.flag)) return 'The hand tools are under floodwater. Drain the passage first.';
+        break;
+      case 'bench_hand':
+        if (!h(bench.flag) && !h('tools_found')) return h('regulator_pump')
+          ? 'Recover the hand tools from the dry Lower passage first.'
+          : 'The hand tools are in Lower passage. You can install the regulator at the bench instead.';
+        break;
+      case 'axle':
+        if (!h(bench.flag)) return 'Repair the workbench before fabricating the replacement axle.';
+        break;
+      case 'crew_deliver':
+        if (h(crew.flag)) break;
+        if (!h(pump.flag)) return 'The passage is still flooded. Drain it so the runner can install the axle.';
+        if (!h('axle_made')) return 'Fabricate the replacement axle at the repaired Workshop bench first.';
+        break;
+    }
+    return '';
+  }
+  function workHint(s, id) {
+    const h = flag => s.flags.has(flag);
+    const blocked = workBlock(s, id);
+    if (blocked) return blocked;
+    switch (id) {
+      case 'gear': return h('gear_found') ? 'Gear already recovered.' : 'Recover the gear for the crossing gate.';
+      case 'fit': return h('gear_found') ? questHint(s, QUESTS[0]) : 'Recover the gear at Parts rack first.';
+      case 'prime': return h('power_primed') ? 'Supply already primed.' : 'Send power to the signal above.';
+      case 'align': return h('power_primed') ? questHint(s, QUESTS[1]) : 'Prime the supply at Gate works first.';
+      case 'parcel': return h('parcel_found') ? 'Parcel already collected.' : 'Pick up the parcel for the caretaker.';
+      case 'deliver': return h('parcel_found') ? questHint(s, QUESTS[2]) : 'Collect the parcel at Signal platform first.';
+      case 'visit': return npc(s).status;
+      case 'regulator':
+        if (h('regulator_pump')) return 'The regulator is already installed in the pump.';
+        if (h('regulator_bench')) return 'The regulator is already installed in the bench.';
+        return h('regulator_found') ? 'You are carrying the only regulator.' : 'Take the only regulator. You can install it in the pump or the bench.';
+      case 'pump_power': return h(pump.flag) ? questHint(s, pump) : 'Installs the only regulator for this run. The bench remains repairable with the hand tools.';
+      case 'bench_power': return h(bench.flag) ? questHint(s, bench) : 'Installs the only regulator for this run. The passage can still be drained via the rope and spillway.';
+      case 'rope': return h('rope_found') ? 'Rope already collected.' : 'Take this to Signal platform to reach the Lower passage.';
+      case 'rig': return h('rope_rigged') ? 'The rope is secure. Lower passage is reachable.' : 'Open a rope descent between here and Lower passage.';
+      case 'spillway': return h(pump.flag) ? questHint(s, pump) : 'Clear the spillway to drain the passage without power.';
+      case 'tools': return h('tools_found') ? 'Hand tools already recovered.' : 'Recover the exposed tools for a manual bench repair.';
+      case 'bench_hand': return questHint(s, bench);
+      case 'axle': return h('axle_made') ? 'Replacement axle already fabricated.' : 'Make the axle the runner needs to reopen the cargo hoist.';
+      case 'crew_deliver': return h(crew.flag) ? 'The runner moved to Parts rack. The cargo hoist is running.' : 'Hand over the axle to move the runner to Parts rack and open the cargo hoist.';
+      default: return '';
+    }
+  }
+  function consequences(s) {
+    const h = flag => s.flags.has(flag);
+    const pumped = h(pump.flag), repaired = h(bench.flag), delivered = h(crew.flag);
+    const pumpPower = h('regulator_pump'), benchPower = h('regulator_bench'), allocated = pumpPower || benchPower;
+    const allocation = pumpPower ? 'Installed in pump' : benchPower ? 'Installed in bench' : h('regulator_found') ? 'Carried' : 'At Parts rack';
+    const recovery = pumped && !repaired ? questHint(s, bench) : repaired && !pumped ? questHint(s, pump) : pumped && repaired ? questHint(s, crew) : 'Collect the regulator or rope at Parts rack. Compare both installations and their manual routes.';
+    const person = runner(s);
+    return [
+      { label:'Shared regulator', value:allocation, detail:allocated ? 'This installation stays in place for the run.' : 'One installation. The other machine has a manual route.', tone:allocated ? 'reward' : 'info' },
+      { label:'Lower passage', value:pumped ? pumpPower ? 'Drained by pump' : 'Drained by hand' : 'Flooded',
+        detail:pumped ? 'The landing stairs and culvert are open.' : h('rope_rigged') ? 'The rope descent reaches the flooded spillway.' : 'The water blocks the landing stairs and culvert.', tone:pumped ? 'reward' : 'blocked' },
+      { label:'Workbench', value:repaired ? benchPower ? 'Powered' : 'Hand-repaired' : 'Out of service',
+        detail:repaired ? 'The workshop can fabricate a replacement axle.' : 'The axle requires a working bench.', tone:repaired ? 'reward' : 'blocked' },
+      { label:'Runner', value:PLACES[person.at], detail:person.status, tone:delivered ? 'reward' : 'info' },
+      { label:'Recovery', value:delivered ? 'Cargo hoist open' : repaired && pumped ? 'Ready for crew work' : pumped || repaired ? 'Manual route available' : 'Choose an installation or a manual route',
+        detail:recovery, tone:delivered ? 'reward' : 'info' },
+    ];
   }
   function step(previous, action) {
     const s = { ...previous, flags:new Set(previous.flags), requests:{...previous.requests} };
@@ -321,10 +501,10 @@ globalThis.QuestLab = (() => {
       if (!route) return deny('You are already here.');
       if (!route.allowed) return deny(route.detail);
       s.at = action.to; s.moves++; if (route.shortcut) s.uses++;
-      return result(true,PLACES[s.at],route.shortcut ? `${route.detail}. You saved the outside walk.` : 'Outside route taken. Favors are optional.');
+      return result(true,PLACES[s.at],route.shortcut ? `${route.detail}. Unlocked route used.` : 'Outside route taken. Favors are optional.');
     }
     if (action.type === 'return') {
-      if (count(s) < 3) return deny('Complete any three local favors for the guest badge.');
+      if (count(s) < BADGE_FAVORS) return deny('Complete any three local favors for the guest badge.');
       if (s.at === 'yard') return deny('You are already at the workshop.');
       s.at = 'yard'; s.moves++; s.uses++;
       return result(true,'Guest badge used','Returned to the workshop. All completed favors remain complete.','reward');
@@ -338,14 +518,17 @@ globalThis.QuestLab = (() => {
     }
     const work = WORK[action.id];
     const here = work.place === 'npc' ? npc(s).at : work.place;
+    if (action.id === 'crew_deliver' && s.flags.has(crew.flag) && s.at !== here) return deny(workHint(s, action.id));
     if (s.at !== here) return deny(`Go to ${PLACES[here]} to ${work.label.toLowerCase()}.`);
     const finish = (id,title,message) => {
       const q = QUESTS.find(q => q.id === id);
       if (s.flags.has(q.flag)) return result(true,'Already complete','The mechanism still works. No duplicate favor or reward.');
       s.flags.add(q.flag);
-      const badge = count(s) === 3 ? ' Three favors complete: guest badge return is now available.' : '';
+      const badge = count(s) === BADGE_FAVORS ? ' Three favors complete: guest badge return is now available.' : '';
       return result(true,title,message + badge,'reward');
     };
+    const blocked = workBlock(s, action.id);
+    if (blocked) return deny(blocked);
     switch(action.id) {
       case 'gear':
         if (s.flags.has('gear_found')) return result(true,'Rack already searched','One gear recovered. It cannot be collected twice.');
@@ -369,11 +552,44 @@ globalThis.QuestLab = (() => {
         if (!s.flags.has('parcel_found')) return deny('Collect the parcel at Signal platform before delivering.');
         return finish('parcel','Service running','The caretaker unpacks the parcel. Landing / parts-rack shuttle is now usable.');
       case 'visit':
-        return result(true,npc(s).status,`${count(s)} / 3 favors complete. ${npc(s).service ? 'Parcel shuttle service is available.' : 'Parcel service is waiting for the delivery.'} Completed world actions count even if you never tracked a request.`);
+        return result(true,npc(s).status,`${count(s)} / ${QUESTS.length} favors complete. ${npc(s).service ? 'Parcel shuttle service is available.' : 'Parcel service is waiting for the delivery.'} Completed world actions count even if you never tracked a request.`);
+      case 'regulator':
+        if (s.flags.has('regulator_found')) return result(true,'Regulator already recovered',workHint(s, action.id));
+        s.flags.add('regulator_found');
+        return result(true,'Regulator recovered','Install it in the pump at Far landing or the bench at Workshop. That choice determines which manual repair is needed.');
+      case 'pump_power':
+        if (!s.flags.has(pump.flag)) s.flags.add('regulator_pump');
+        return finish('pump','Pump running','The passage is dry. The stairs and culvert are open. Recover hand tools from the passage to repair the bench.');
+      case 'bench_power':
+        if (!s.flags.has(bench.flag)) s.flags.add('regulator_bench');
+        return finish('bench','Bench powered','The workbench can fabricate the axle. Rig the rope from Signal platform and clear the spillway by hand to drain the passage.');
+      case 'rope':
+        if (s.flags.has('rope_found')) return result(true,'Rope already collected',workHint(s, action.id));
+        s.flags.add('rope_found');
+        return result(true,'Rope collected','Rig the rope at Signal platform to descend to the flooded spillway.');
+      case 'rig':
+        if (s.flags.has('rope_rigged')) return result(true,'Rope already rigged',workHint(s, action.id));
+        s.flags.add('rope_rigged');
+        return result(true,'Rope descent open','You can climb between Signal platform and Lower passage even while it is flooded.','reward');
+      case 'spillway':
+        return finish('pump','Spillway clear','The passage drained by hand. The landing stairs and culvert are open.');
+      case 'tools':
+        if (s.flags.has('tools_found')) return result(true,'Hand tools already recovered',workHint(s, action.id));
+        s.flags.add('tools_found');
+        return result(true,'Hand tools recovered','Carry them to Workshop to repair the workbench by hand.');
+      case 'bench_hand':
+        return finish('bench','Bench repaired by hand','The workbench can fabricate the replacement axle.');
+      case 'axle':
+        if (s.flags.has('axle_made')) return result(true,'Axle already fabricated',workHint(s, action.id));
+        s.flags.add('axle_made');
+        return result(true,'Replacement axle fabricated',questHint(s, crew));
+      case 'crew_deliver':
+        return finish('crew','Cargo hoist running','The runner installed the axle and moved to Parts rack. The hoist connects Parts rack and Signal platform.');
     }
   }
-  function replay(actions, limit=actions.length) {
+  function replay(actions, limit) {
     if (!Array.isArray(actions) || actions.length > MAX_ACTIONS || !actions.every(validAction)) throw new Error('Invalid or oversized action tape.');
+    if (limit === undefined) limit = actions.length;
     if (!Number.isInteger(limit) || limit < 0 || limit > actions.length) throw new Error('Invalid replay position.');
     let state = fresh(); const events = [];
     for (const [i,a] of actions.slice(0,limit).entries()) {
@@ -386,25 +602,64 @@ globalThis.QuestLab = (() => {
     const {state} = replay(actions);
     return {prototype:'bon3dr.quest-lab',schemaVersion:1,build:BUILD,actions:actions.map(a=>({...a})),state:snapshot(state)};
   }
+  function validLegacyAction(action) {
+    if (!validAction(action)) return false;
+    if (action.type === 'move') return LEGACY_PLACES.includes(action.to);
+    if (action.type === 'work') return LEGACY_WORK.includes(action.id);
+    if (action.type === 'accept' || action.type === 'skip') return LEGACY_QUESTS.includes(action.id);
+    return true;
+  }
+  function matchesSnapshot(saved, expected) {
+    if (!saved || Object.keys(saved).sort().join(',') !== 'checkpointId,flags,moves,requests,shortcutUses') return false;
+    if (!saved.requests || Object.keys(saved.requests).length !== Object.keys(expected.requests).length) return false;
+    return saved.checkpointId === expected.checkpointId
+      && saved.moves === expected.moves && saved.shortcutUses === expected.shortcutUses
+      && Array.isArray(saved.flags) && saved.flags.length === expected.flags.length
+      && saved.flags.every((flag,i) => flag === expected.flags[i])
+      && Object.entries(expected.requests).every(([id,value]) => Object.hasOwn(saved.requests,id) && saved.requests[id] === value);
+  }
   function unpack(raw) {
     if (typeof raw !== 'string' || raw.length > 500000) throw new Error('Use a lab JSON file under 500 KB.');
     let d; try { d = JSON.parse(raw); } catch { throw new Error('This file is not valid JSON.'); }
-    if (!d || d.prototype !== 'bon3dr.quest-lab' || d.schemaVersion !== 1) throw new Error('This is not a supported quest-lab tape. Campaign saves are not imported.');
+    const legacy = d && LEGACY_BUILDS.includes(d.build);
+    if (!d || Object.keys(d).sort().join(',') !== 'actions,build,prototype,schemaVersion,state'
+      || d.prototype !== 'bon3dr.quest-lab' || d.schemaVersion !== 1 || (!legacy && d.build !== BUILD)) {
+      throw new Error('This is not a supported quest-lab tape. Campaign saves are not imported.');
+    }
+    if (legacy && (!Array.isArray(d.actions) || d.actions.length > MAX_ACTIONS || !d.actions.every(validLegacyAction))) {
+      throw new Error('This tape contains actions unavailable in its original build.');
+    }
     const r = replay(d.actions);
-    if (JSON.stringify(snapshot(r.state)) !== JSON.stringify(d.state)) throw new Error('Tape and saved state disagree. Current play was preserved.');
+    const expected = snapshot(r.state);
+    if (legacy) expected.requests = Object.fromEntries(LEGACY_QUESTS.map(id => [id, expected.requests[id]]));
+    if (!matchesSnapshot(d.state, expected)) throw new Error('Tape and saved state disagree. Current play was preserved.');
     return { actions:d.actions.map(a=>({...a})),...r };
   }
   const m = to => ({type:'move',to}); const w = id => ({type:'work',id});
   const a = id => ({type:'accept',id}); const skip = id => ({type:'skip',id});
   const SCENARIOS = [
-    {id:'ordered',name:'01 / Follow the requests',kind:'Ordered',description:'Track all favors. Repair, signal, deliver, then use your guest badge.',
+    {id:'ordered',name:'01 / Follow the requests',kind:'Ordered',description:'Track the original three favors. Repair, signal, deliver, then use your guest badge.',
       actions:[a('gate'),a('signal'),a('parcel'),m('cache'),w('gear'),m('mechanism'),w('fit'),w('prime'),m('ridge'),w('align'),w('parcel'),m('landing'),w('deliver'),{type:'return'}]},
     {id:'world-first',name:'02 / Work before words',kind:'Skipped request',description:'Repair without accepting. Meet the relocated caretaker, then track the already finished favor.',
       actions:[m('cache'),w('gear'),m('mechanism'),w('fit'),m('yard'),m('landing'),w('visit'),a('gate'),w('visit')]},
     {id:'skip-return',name:'03 / Leave it for later',kind:'Skipped favor + recovery',description:'Skip the gate. Take the outside route, try the unpowered signal, deliver first, and return to repair.',
       actions:[skip('gate'),m('mechanism'),m('ridge'),w('align'),w('parcel'),m('mechanism'),m('yard'),w('deliver'),m('cache'),w('gear'),m('mechanism'),w('fit'),w('prime'),m('ridge'),w('align'),{type:'return'}]},
+    {id:'pump-first',name:'04 / Power the pump first',kind:'Ordered + manual repair',description:'Use the regulator to drain the passage, recover hand tools, then repair the bench and get the hoist running.',
+      actions:[a('pump'),a('bench'),a('crew'),m('cache'),w('regulator'),m('mechanism'),m('ridge'),m('landing'),w('pump_power'),
+        m('channel'),w('tools'),m('landing'),m('mechanism'),m('yard'),w('bench_hand'),w('axle'),
+        m('mechanism'),m('landing'),m('channel'),w('crew_deliver'),m('landing'),m('mechanism'),m('cache'),m('ridge'),{type:'return'}]},
+    {id:'bench-first-recovery',name:'05 / Power the bench first',kind:'Blocked pump + rope recovery',description:'Commit the regulator at the bench, run into the blocked pump, and take the rope route to clear the spillway by hand.',
+      actions:[a('bench'),a('pump'),a('crew'),m('cache'),w('regulator'),m('yard'),w('bench_power'),w('axle'),
+        m('mechanism'),m('ridge'),m('landing'),w('pump_power'),m('ridge'),m('mechanism'),m('cache'),w('rope'),
+        m('mechanism'),m('ridge'),w('rig'),m('channel'),w('spillway'),w('crew_deliver'),m('landing'),m('mechanism'),
+        m('cache'),m('ridge'),{type:'return'}]},
+    {id:'world-first-expanded',name:'06 / Fix things by hand',kind:'World-first + early delivery attempt',description:'Leave the regulator on its rack, attempt delivery while the passage is flooded, then repair both machines by hand.',
+      actions:[skip('bench'),skip('crew'),m('cache'),w('rope'),m('mechanism'),m('ridge'),w('rig'),m('channel'),w('crew_deliver'),
+        w('spillway'),w('tools'),m('landing'),m('mechanism'),m('yard'),w('bench_hand'),w('axle'),
+        m('mechanism'),m('landing'),m('channel'),w('crew_deliver'),m('landing'),m('mechanism'),m('cache'),m('ridge'),{type:'return'}]},
   ];
-  return {BUILD,MAX_ACTIONS,PLACES,QUESTS,EDGES,LINKS,WORK,SCENARIOS,fresh,count,npc,status,snapshot,travel,step,replay,pack,unpack,validAction};
+  return {BUILD,MAX_ACTIONS,BADGE_FAVORS,PLACES,QUESTS,EDGES,LINKS,WORK,SCENARIOS,fresh,count,npc,runner,status,
+    snapshot,travel,progress,questHint,workHint,consequences,step,replay,pack,unpack,validAction};
 })();
 </script><script>(() => {
   'use strict';
@@ -415,7 +670,7 @@ globalThis.QuestLab = (() => {
   let live = [], viewed = null, cursor = 0, replayName = '', timer = null, archived = null;
   let saveLabel = 'Memory only', storageAvailable = true, soundEnabled = false, audio = null;
   let corruptSequence = 0;
-  const coords = {yard:[125,280],cache:[130,95],mechanism:[365,255],ridge:[500,90],landing:[680,265]};
+  const coords = {yard:[125,280],cache:[130,95],mechanism:[365,255],ridge:[500,90],landing:[680,265],channel:[550,410]};
   const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const button = (label,data,detail='',disabled=false) => `<button ${data} ${disabled?'disabled':''}>${esc(label)}${detail?`<small>${esc(detail)}</small>`:''}</button>`;
   const current = () => Q.replay(viewed || live,viewed ? cursor : live.length);
@@ -467,17 +722,18 @@ globalThis.QuestLab = (() => {
     } catch { storageAvailable = false; saveLabel = 'Export to keep'; $('session-note').textContent = 'Autosave unavailable. Your current run remains in memory. Export JSON before closing.'; }
   }
   function scene(s) {
-    const npc = Q.npc(s), p = coords[s.at], n = coords[npc.at];
-    let out = '<title id="scene-title">Quest fixture space</title><desc id="scene-desc">'+esc(`You are at ${Q.PLACES[s.at]}. Caretaker: ${npc.status}, at ${Q.PLACES[npc.at]}. ${Q.count(s)} favors complete.`)+'</desc>';
-    out += '<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern></defs><rect width="800" height="400" rx="20" fill="#141c29"/><rect width="800" height="400" fill="url(#grid)"/>';
+    const npc = Q.npc(s), runner=Q.runner(s), p = coords[s.at], n = coords[npc.at], r=coords[runner.at];
+    let out = '<title id="scene-title">Quest fixture space</title><desc id="scene-desc">'+esc(`You are at ${Q.PLACES[s.at]}. Caretaker: ${npc.status}, at ${Q.PLACES[npc.at]}. Runner: ${runner.status}, at ${Q.PLACES[runner.at]}. ${Q.count(s)} favors complete.`)+'</desc>';
+    out += '<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern></defs><rect width="800" height="500" rx="20" fill="#141c29"/><rect width="800" height="500" fill="url(#grid)"/>';
     for (const [a,b] of Q.EDGES) {
       const [x,y] = coords[a], [xx,yy] = coords[b];
       out += `<path d="M${x} ${y}L${xx} ${yy}" stroke="#536071" stroke-width="10" fill="none"/><path d="M${x} ${y}L${xx} ${yy}" stroke="#9ba3b0" stroke-opacity=".4" stroke-dasharray="3 12" stroke-width="2"/>`;
     }
     Q.LINKS.forEach((link,i) => {
       const [x,y] = coords[link.ends[0]], [xx,yy] = coords[link.ends[1]], open = s.flags.has(link.flag);
-      const curve = i===0 ? `Q400 395 ${xx} ${yy}` : i===1 ? `Q290 85 ${xx} ${yy}` : `Q445 185 ${xx} ${yy}`;
-      out += `<path d="M${x} ${y}${curve}" fill="none" stroke="${open?['#e8b96c','#76d9c0','#a9a1fa'][i]:'#394357'}" stroke-width="${open?7:3}" ${open?'':'stroke-dasharray="7 9"'}/>`;
+      const bends=[[400,350],[290,85],[445,185],[540,310],[670,390],[770,125],[300,35]], bend=bends[i]||[(x+xx)/2,(y+yy)/2];
+      const curve = `Q${bend[0]} ${bend[1]} ${xx} ${yy}`;
+      out += `<path d="M${x} ${y}${curve}" fill="none" stroke="${open?['#e8b96c','#76d9c0','#a9a1fa','#79bbf1','#79bbf1','#e7c89a','#f6a5bc'][i]:'#394357'}" stroke-width="${open?7:3}" ${open?'':'stroke-dasharray="7 9"'}/>`;
     });
     for (const [id,[x,y]] of Object.entries(coords)) {
       const selected = s.at===id;
@@ -487,37 +743,47 @@ globalThis.QuestLab = (() => {
       if (id === 'cache') out += `<path d="M-25 19V-17H25V19M-25 3H25" fill="none" stroke="#a9a1fa" stroke-width="4"/>${s.flags.has('gear_found')?'':'<circle cx="0" cy="-6" r="7" fill="none" stroke="#e8b96c" stroke-width="4"/>'}`;
       if (id === 'yard') out += '<path d="M-26 14V-9L0 -24L26 -9V14Z" fill="none" stroke="#bac7d9" stroke-width="3"/>';
       if (id === 'landing') out += '<path d="M-26 7H26M-18 7V20M18 7V20" stroke="#bac7d9" stroke-width="4"/>';
+      if (id === 'channel') out += s.flags.has('quest_lab_pump_done') ? '<path d="M-28 12H28M-20 -6H20" stroke="#a5d4af" stroke-width="4"/><text y="-10" text-anchor="middle" fill="#a5d4af" font-family="system-ui" font-size="11">DRAINED</text>' : '<path d="M-30 0Q-20 -10 -10 0T10 0T30 0M-30 14Q-20 4 -10 14T10 14T30 14" fill="none" stroke="#79bbf1" stroke-width="4"/>';
+      if (id === 'yard' && s.flags.has('quest_lab_bench_done')) out += '<rect x="23" y="3" width="19" height="10" fill="#e7c89a"/><path d="M26 13V20M39 13V20" stroke="#e7c89a" stroke-width="3"/>';
       out += '</g>';
     }
     out += `<g transform="translate(${n[0]+36} ${n[1]-32})"><circle r="16" fill="#76d9c0" stroke="#142b2c" stroke-width="3"/><path d="M-6 4Q0 -6 6 4" fill="none" stroke="#142b2c" stroke-width="3"/><text y="-23" text-anchor="middle" fill="#76d9c0" font-family="system-ui" font-size="12">CARETAKER</text>${npc.service?'<rect x="-11" y="19" width="22" height="12" rx="3" fill="#a9a1fa"/>':''}</g>`;
+    out += `<g transform="translate(${r[0]+36} ${r[1]-32})"><rect x="-14" y="-14" width="28" height="28" rx="8" fill="#e7c89a" stroke="#312416" stroke-width="3"/><path d="M-7 -2H7M0 -8V5" stroke="#312416" stroke-width="3"/><text y="-23" text-anchor="middle" fill="#e7c89a" font-family="system-ui" font-size="12">RUNNER</text></g>`;
     out += `<g transform="translate(${p[0]-34} ${p[1]-34})"><circle r="16" fill="#fff5e2" stroke="#18202b" stroke-width="3"/><circle cx="-5" cy="-2" r="3" fill="#18202b"/><circle cx="5" cy="-2" r="3" fill="#18202b"/><path d="M-5 7H5" stroke="#18202b" stroke-width="3"/><text y="-23" text-anchor="middle" fill="#fff5e2" font-family="system-ui" font-size="12">YOU</text></g>`;
-    out += '<text x="24" y="377" fill="#9ba8b9" font-family="system-ui" font-size="12">OUTSIDE ROUTE: solid grey / SHORTCUTS: colored when open</text>';
+    out += '<text x="24" y="480" fill="#9ba8b9" font-family="system-ui" font-size="12">OUTSIDE ROUTE: solid grey / UNLOCKED LINKS: colored</text>';
     $('world').innerHTML = out;
   }
   function render() {
     const focusKey = document.activeElement?.dataset?.key;
     const {state:s,events} = current(), npc = Q.npc(s), isReplay = !!viewed;
     $('build-label').textContent = Q.BUILD;
-    $('location').textContent = Q.PLACES[s.at]; $('favor-count').textContent = `${Q.count(s)} / 3`;
-    $('travel-count').textContent = `${s.moves} moves / ${s.uses} shortcuts`;
+    $('location').textContent = Q.PLACES[s.at]; $('favor-count').textContent = `${Q.count(s)} / ${Q.QUESTS.length}`;
+    $('route-count').textContent = `${Q.SCENARIOS.length} PATHS`;
+    $('travel-count').textContent = `${s.moves} moves / ${s.uses} unlocked links`;
     $('save-status').textContent = isReplay ? 'Replay preview' : saveLabel;
     $('mode-label').textContent = isReplay ? replayName : 'YOUR RUN';
     scene(s);
-    $('scene-caption').textContent = `Caretaker: ${npc.status} at ${Q.PLACES[npc.at]}.`;
+    const runner=Q.runner(s);
+    $('scene-caption').textContent = `Caretaker: ${npc.status} at ${Q.PLACES[npc.at]}. Runner: ${runner.status} at ${Q.PLACES[runner.at]}.`;
+    $('consequences').innerHTML=Q.consequences(s).map(c=>`<article class="consequence ${esc(c.tone||'info')}"><span>${esc(c.label)}</span><strong>${esc(c.value)}</strong><p>${esc(c.detail)}</p></article>`).join('');
     const items = [];
     if (s.flags.has('gear_found') && !s.flags.has(Q.QUESTS[0].flag)) items.push('Carrying gear');
     if (s.flags.has('parcel_found') && !s.flags.has(Q.QUESTS[2].flag)) items.push('Carrying parcel');
     if (s.flags.has('power_primed')) items.push('Supply primed');
-    if (Q.count(s) === 3) items.push('Guest badge');
+    if (s.flags.has('regulator_found') && !s.flags.has('regulator_pump') && !s.flags.has('regulator_bench')) items.push('One regulator: choose pump or bench');
+    if (s.flags.has('rope_found') && !s.flags.has('rope_rigged')) items.push('Carrying rope');
+    if (s.flags.has('tools_found')) items.push('Hand tools');
+    if (s.flags.has('axle_made') && !s.flags.has('quest_lab_crew_done')) items.push('Carrying runner axle');
+    if (Q.count(s) >= 3) items.push('Guest badge');
     $('inventory').innerHTML = (items.length ? items : ['Pockets empty']).map(x=>`<span class="pill">${esc(x)}</span>`).join('');
     $('travel').innerHTML = Q.travel(s).map(r=>button(r.name,`data-move="${r.id}" data-key="move-${r.id}" class="${r.shortcut?'primary':'secondary'}"`,r.detail,isReplay)).join('');
-    $('actions').innerHTML = Object.entries(Q.WORK).filter(([,w])=>(w.place==='npc'?npc.at:w.place)===s.at).map(([id,w])=>button(w.label,`data-work="${id}" data-key="work-${id}"`, '',isReplay)).join('');
+    $('actions').innerHTML = Object.entries(Q.WORK).filter(([,w])=>(w.place==='npc'?npc.at:w.place)===s.at).map(([id,w])=>button(id==='crew_deliver'&&s.flags.has('quest_lab_crew_done')?'Check cargo delivery':w.label,`data-work="${id}" data-key="work-${id}"`, Q.workHint(s,id),isReplay)).join('');
     $('quest-list').innerHTML = Q.QUESTS.map(q=>{
       const st = Q.status(s,q), complete = st==='complete';
-      return `<article class="quest-card ${st}"><div class="quest-top"><h3>${q.name}</h3><span class="quest-status">${st}</span></div><ul class="quest-progress">${q.steps.map(([flag,label])=>`<li class="${s.flags.has(flag)?'done':''}">${s.flags.has(flag)?'&#10003;':'&#9675;'} ${esc(label)}</li>`).join('')}</ul><p>${esc(q.reward)}</p><div class="quest-actions">${button(complete?'Check completion':st==='skipped'?'Track again':'Track favor',`data-accept="${q.id}" data-key="accept-${q.id}"`,'',isReplay)}${complete?'':button('Skip for now',`data-skip="${q.id}" data-key="skip-${q.id}"`,'',isReplay || st==='skipped')}</div></article>`;
+      return `<article class="quest-card ${st}"><div class="quest-top"><h3>${q.name}</h3><span class="quest-status">${st}</span></div><ul class="quest-progress">${Q.progress(s,q).map(([done,label])=>`<li class="${done?'done':''}">${done?'&#10003;':'&#9675;'} ${esc(label)}</li>`).join('')}</ul><p>${esc(q.reward)}</p><p class="next-step">${esc(Q.questHint(s,q))}</p><div class="quest-actions">${button(complete?'Check completion':st==='skipped'?'Track again':'Track favor',`data-accept="${q.id}" data-key="accept-${q.id}"`,'',isReplay)}${complete?'':button('Skip for now',`data-skip="${q.id}" data-key="skip-${q.id}"`,'',isReplay || st==='skipped')}</div></article>`;
     }).join('');
     $('badge').disabled = isReplay || Q.count(s)<3 || s.at==='yard';
-    $('badge-hint').textContent = Q.count(s)<3 ? 'Three favors unlock return to the workshop from any stop.' : s.at==='yard' ? 'Guest badge earned. You are already home.' : 'Guest badge ready. Return without losing progress.';
+    $('badge-hint').textContent = Q.count(s)<3 ? 'Any three favors unlock return to the workshop from any stop.' : s.at==='yard' ? 'Guest badge earned. You are already home.' : 'Guest badge ready. Return without losing progress.';
     $('replay-position').max = viewed?.length || 0; $('replay-position').value = isReplay?cursor:0; $('replay-position').disabled = !isReplay;
     $('replay-label').textContent = isReplay?`${cursor} / ${viewed.length}`:'Live';
     $('replay-back').disabled = !isReplay || cursor===0;

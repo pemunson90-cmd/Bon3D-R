@@ -29,7 +29,7 @@ check('Does the app boot and apply world actions through its actual event adapte
   const u=boot([['bon3dr.save.v1','untouched-campaign']]);
   assert.equal(u.nodes.get('location').textContent,'Workshop');
   u.click('move','cache');u.click('work','gear');u.click('move','mechanism');u.click('work','fit');
-  assert.equal(u.nodes.get('favor-count').textContent,'1 / 3');
+  assert.equal(u.nodes.get('favor-count').textContent,`1 / ${Q.QUESTS.length}`);
   assert.match(u.nodes.get('scene-caption').textContent,/Far landing/);
   assert.match(u.nodes.get('world').innerHTML,/CARETAKER/);
   assert.equal(Q.unpack(u.saved.get(KEY)).state.flags.has('quest_lab_gate_done'),true);
@@ -40,9 +40,9 @@ check('Do preview stepping, autoplay and return leave the live saved run unchang
   const u=boot();u.click('move','cache');const before=u.saved.get(KEY);
   u.click('route','ordered');u.press('replay-play');
   const advance=[...u.intervals.values()][0];for(let i=0;i<Q.SCENARIOS[0].actions.length;i++)advance();
-  assert.equal(u.intervals.size,0);assert.equal(u.nodes.get('favor-count').textContent,'3 / 3');
+  assert.equal(u.intervals.size,0);assert.equal(u.nodes.get('favor-count').textContent,`3 / ${Q.QUESTS.length}`);
   assert.equal(u.saved.get(KEY),before);u.press('replay-resume');
-  assert.equal(u.nodes.get('location').textContent,'Parts rack');assert.equal(u.nodes.get('favor-count').textContent,'0 / 3');
+  assert.equal(u.nodes.get('location').textContent,'Parts rack');assert.equal(u.nodes.get('favor-count').textContent,`0 / ${Q.QUESTS.length}`);
 });
 check('Can a replay prefix become live and undo restore the preceding run?',()=>{
   const u=boot();u.click('move','cache');const before=u.saved.get(KEY);
@@ -55,7 +55,7 @@ check('Does backup recovery retain corrupt bytes, including when storage is full
   const good=JSON.stringify(Q.pack(Q.SCENARIOS[1].actions));
   for(const full of [false,true]){
     const u=boot([[KEY,'broken-main'],[KEY+'.bak',good]],{full});
-    assert.equal(u.nodes.get('favor-count').textContent,'1 / 3');
+    assert.equal(u.nodes.get('favor-count').textContent,`1 / ${Q.QUESTS.length}`);
     assert.ok([...u.saved.values()].includes('broken-main'));
     u.click('work','visit');assert.ok([...u.saved.values()].includes('broken-main'));
   }
@@ -66,6 +66,26 @@ check('Can the session play when all browser storage calls are denied?',()=>{
   const u=boot([],{denied:true});u.click('move','cache');u.click('work','gear');
   assert.equal(u.nodes.get('location').textContent,'Parts rack');assert.equal(u.nodes.get('save-status').textContent,'Export to keep');
   assert.match(u.nodes.get('inventory').innerHTML,/Carrying gear/);
+});
+check('Do both resource branches show their current consequences and preserve live state during preview?',()=>{
+  for(const id of ['pump-first','bench-first-recovery']){
+    const u=boot();u.click('move','cache');const before=u.saved.get(KEY),route=Q.SCENARIOS.find(r=>r.id===id);
+    u.click('route',id);for(let n=0;n<route.actions.length;n++)u.press('replay-next');
+    const s=Q.replay(route.actions).state;
+    for(const c of Q.consequences(s))assert.ok(u.nodes.get('consequences').innerHTML.includes(c.value));
+    assert.match(u.nodes.get('world').innerHTML,/DRAINED/);assert.match(u.nodes.get('scene-caption').textContent,/Runner:/);
+    assert.equal(u.saved.get(KEY),before);u.press('replay-fork');
+    assert.deepEqual(Q.snapshot(Q.unpack(u.saved.get(KEY)).state),Q.snapshot(s));
+  }
+});
+check('Does scrubbing the recovery route restore the locked passage and resource choice before completion?',()=>{
+  const u=boot(),route=Q.SCENARIOS.find(r=>r.id==='bench-first-recovery');
+  u.click('route',route.id);for(let n=0;n<route.actions.length;n++)u.press('replay-next');
+  assert.match(u.nodes.get('world').innerHTML,/DRAINED/);
+  u.nodes.get('replay-position').value='0';u.nodes.get('replay-position').oninput();
+  assert.ok(!u.nodes.get('world').innerHTML.includes('DRAINED'));
+  assert.equal(u.nodes.get('favor-count').textContent,`0 / ${Q.QUESTS.length}`);
+  assert.ok(!u.saved.has(KEY));
 });
 const u=boot();u.click('move','cache');const before=u.saved.get(KEY);
 await u.nodes.get('import').onchange({target:{files:[{size:10,text:async()=>'{bad'}],value:'bad.json'}});

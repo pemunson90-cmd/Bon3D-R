@@ -1,0 +1,128 @@
+{
+  "prototype": "bon3dr.quest-lab",
+  "schemaVersion": 1,
+  "build": "quest-lab 0.3.0",
+  "actions": [
+    {
+      "type": "skip",
+      "id": "bench"
+    },
+    {
+      "type": "skip",
+      "id": "crew"
+    },
+    {
+      "type": "move",
+      "to": "cache"
+    },
+    {
+      "type": "work",
+      "id": "rope"
+    },
+    {
+      "type": "move",
+      "to": "mechanism"
+    },
+    {
+      "type": "move",
+      "to": "ridge"
+    },
+    {
+      "type": "work",
+      "id": "rig"
+    },
+    {
+      "type": "move",
+      "to": "channel"
+    },
+    {
+      "type": "work",
+      "id": "crew_deliver"
+    },
+    {
+      "type": "work",
+      "id": "spillway"
+    },
+    {
+      "type": "work",
+      "id": "tools"
+    },
+    {
+      "type": "move",
+      "to": "landing"
+    },
+    {
+      "type": "move",
+      "to": "mechanism"
+    },
+    {
+      "type": "move",
+      "to": "yard"
+    },
+    {
+      "type": "work",
+      "id": "bench_hand"
+    },
+    {
+      "type": "work",
+      "id": "axle"
+    },
+    {
+      "type": "move",
+      "to": "mechanism"
+    },
+    {
+      "type": "move",
+      "to": "landing"
+    },
+    {
+      "type": "move",
+      "to": "channel"
+    },
+    {
+      "type": "work",
+      "id": "crew_deliver"
+    },
+    {
+      "type": "move",
+      "to": "landing"
+    },
+    {
+      "type": "move",
+      "to": "mechanism"
+    },
+    {
+      "type": "move",
+      "to": "cache"
+    },
+    {
+      "type": "move",
+      "to": "ridge"
+    },
+    {
+      "type": "return"
+    }
+  ],
+  "state": {
+    "checkpointId": "yard",
+    "flags": [
+      "axle_made",
+      "quest_lab_bench_done",
+      "quest_lab_crew_done",
+      "quest_lab_pump_done",
+      "rope_found",
+      "rope_rigged",
+      "tools_found"
+    ],
+    "requests": {
+      "gate": "available",
+      "signal": "available",
+      "parcel": "available",
+      "pump": "available",
+      "bench": "skipped",
+      "crew": "skipped"
+    },
+    "moves": 15,
+    "shortcutUses": 9
+  }
+}
