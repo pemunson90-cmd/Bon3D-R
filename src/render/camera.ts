@@ -23,6 +23,7 @@ export class CameraRig {
   private shake = 0; private sinceLook = 9; private look = new THREE.Vector3();
   private blend = 1; private fromP = new THREE.Vector3(); private fromL = new THREE.Vector3(); private lastMode = '';
   private curL = new THREE.Vector3();
+  private lift = 0;   // extra pitch while something solid is right behind the hero
 
   setAspect(a: number) {
     this.cam.aspect = a;
@@ -81,7 +82,14 @@ export class CameraRig {
       else this.sinceLook += dt;
       if (recenter) { this.yaw = p.yaw; this.pitch = 0.36; this.sinceLook = 9; }
       const boss = g.activeBoss();
-      if (o.lock && boss && !(boss as any).hidden) {
+      // conversations: turn to put whoever is speaking in view (control is off while text is up)
+      const line = g.mode === 'dialogue' && g.dialogue ? g.dialogue.lines[g.dialogue.i] : null;
+      const speaker = line ? (g.bossList.find(b => b.name === line.who) ?? g.level.npcs.find(n => n.name === line.who) ?? null) : null;
+      if (speaker && Math.hypot(speaker.pos.x - p.pos.x, speaker.pos.z - p.pos.z) > 0.8) {
+        const want = Math.atan2(speaker.pos.x - p.pos.x, speaker.pos.z - p.pos.z);
+        this.yaw += wrapAngle(want - this.yaw) * Math.min(1, dt * 2.2);
+        this.pitch += (0.3 - this.pitch) * Math.min(1, dt * 2);
+      } else if (o.lock && boss && !(boss as any).hidden) {
         const want = Math.atan2(boss.pos.x - p.pos.x, boss.pos.z - p.pos.z);
         this.yaw += wrapAngle(want - this.yaw) * Math.min(1, dt * 6);
         const dy = boss.pos.y - p.pos.y, dh = Math.hypot(boss.pos.x - p.pos.x, boss.pos.z - p.pos.z);
@@ -96,13 +104,30 @@ export class CameraRig {
       const k = Math.min(1, dt * 14);
       this.target.x += (p.pos.x - this.target.x) * k; this.target.z += (p.pos.z - this.target.z) * k;
       this.target.y += (ty - this.target.y) * Math.min(1, dt * 9);
-      // pull in when geometry is in the way; ease back out
-      const cp = Math.cos(this.pitch), spv = Math.sin(this.pitch);
-      const dx = -Math.sin(this.yaw) * cp, dy = spv, dz = -Math.cos(this.yaw) * cp;
-      let free = o.dist;
-      for (let d = 0.5; d <= o.dist + 0.01; d += 0.25) {
-        if (sphereBlocked(g.cols, this.target.x + dx * d, this.target.y + dy * d, this.target.z + dz * d, 0.3, true)) { free = Math.max(0.9, d - 0.3); break; }
+      // how far the boom can reach at a given pitch before geometry is in the way
+      const sy0 = Math.sin(this.yaw), cy0 = Math.cos(this.yaw);
+      const reach = (pitch: number): number => {
+        const c = Math.cos(pitch), s = Math.sin(pitch);
+        for (let d = 0.5; d <= o.dist + 0.01; d += 0.25) {
+          const x = this.target.x - sy0 * c * d, z = this.target.z - cy0 * c * d;
+          // in a boss fight the camera also stays inside the arena ring, where nothing decorative can get in front of it
+          if (boss && Math.hypot(x - boss.center.x, z - boss.center.z) > boss.arenaR) return Math.max(0.9, d - 0.3);
+          if (sphereBlocked(g.cols, x, this.target.y + s * d, z, 0.3, true)) return Math.max(0.9, d - 0.3);
+        }
+        return o.dist;
+      };
+      // backed against a wall: rather than sitting inside the hero, swing the boom up and look down over them
+      let wantLift = 0, best = reach(this.pitch);
+      if (best < 2.4) for (const up of [0.3, 0.6, 0.9]) {
+        const pt = Math.min(1.35, this.pitch + up), f = reach(pt);
+        if (f > best + 0.3) { best = f; wantLift = pt - this.pitch; if (f >= 2.4) break; }
       }
+      this.lift += (wantLift - this.lift) * Math.min(1, dt * (wantLift > this.lift ? 7 : 2.5));
+      const ep = Math.min(1.4, this.pitch + this.lift);
+      // pull in when geometry is in the way; ease back out
+      const free = reach(ep);
+      const cp = Math.cos(ep), spv = Math.sin(ep);
+      const dx = -sy0 * cp, dy = spv, dz = -cy0 * cp;
       if (free < this.distCur) this.distCur = free; else this.distCur += (free - this.distCur) * Math.min(1, dt * 3.5);
       wantL.copy(this.target);
       wantP.set(this.target.x + dx * this.distCur, this.target.y + dy * this.distCur, this.target.z + dz * this.distCur);

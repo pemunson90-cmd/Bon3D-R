@@ -32,6 +32,8 @@ const mk = (parts: THREE.BufferGeometry[], mat: THREE.Material) => new THREE.Mes
 const damp = (a: number, b: number, rate: number, dt: number) => a + (b - a) * (1 - Math.exp(-rate * dt));
 const lin = (hex: number): number[] => { const c = new THREE.Color(hex); return [c.r, c.g, c.b]; };
 
+const TITLE_PROBE = { x: 0, y: 0.5, z: 13 };   // where the title screen samples its light: the arena floor
+
 export class WorldView {
   scene = new THREE.Scene();
   mats: Mats;
@@ -388,8 +390,9 @@ export class WorldView {
   }
 
   /** Fog, sky tint and the lights that fall on characters, all following where the player is. */
-  private atmosphere(game: Game, dt: number, time: number, cam: THREE.Camera) {
-    const z = ZONES[game.zone] ?? ZONES.arena, k = 1 - Math.exp(-1.6 * dt);
+  private atmosphere(game: Game, dt: number, time: number, cam: THREE.Camera, title: boolean) {
+    // the title screen flies round the arena, so it takes the arena's air whatever zone the saved game is in
+    const z = title ? ZONES.arena : (ZONES[game.zone] ?? ZONES.arena), k = 1 - Math.exp(-1.6 * dt);
     const tmp = new THREE.Color();
     this.fogC.lerp(tmp.setHex(z.fog), k); this.tintC.lerp(tmp.setHex(z.tint), k);
     this.near += (z.near - this.near) * k; this.far += (z.far - this.far) * k;
@@ -405,7 +408,7 @@ export class WorldView {
     this.mist.forEach((m, i) => { m.position.x = cam.position.x - ((cam.position.x - time * sp[i]) % tile[i]); m.position.z = cam.position.z - ((cam.position.z - time * sp[i] * 0.6) % tile[i]); });
     this.clouds.position.x = cam.position.x - ((cam.position.x - time * 2.2) % 320); this.clouds.position.z = cam.position.z - ((cam.position.z - time * 0.9) % 320);
 
-    const p = game.player.pos;
+    const p = title ? TITLE_PROBE : game.player.pos;
     this.baker.probe(p.x, p.y, p.z, this.probe);
     const pr = this.probe, kl = 1 - Math.exp(-7 * dt);
     this.pSky.lerp(tmp.setRGB(pr.sky[0], pr.sky[1], pr.sky[2]), kl); this.pGround.lerp(tmp.setRGB(pr.ground[0], pr.ground[1], pr.ground[2]), kl); this.pSun.lerp(tmp.setRGB(pr.sun[0], pr.sun[1], pr.sun[2]), kl);
@@ -419,9 +422,9 @@ export class WorldView {
     } else this.key.intensity += (0 - this.key.intensity) * kl;
   }
 
-  update(game: Game, dt: number, alpha: number, time: number, cam: THREE.Camera) {
+  update(game: Game, dt: number, alpha: number, time: number, cam: THREE.Camera, title = false) {
     const L = game.level, p = game.player, fx = this.fx;
-    this.atmosphere(game, dt, time, cam);
+    this.atmosphere(game, dt, time, cam, title);
     for (const s of this.spinners) (s.obj.rotation as unknown as Record<string, number>)[s.axis] += s.speed * dt;
     for (const em of this.emitters) {
       em.acc += dt * em.rate;
@@ -510,6 +513,8 @@ export class WorldView {
 
     // characters
     this.player.update(game, dt, alpha, time, speech);
+    // cornered against a wall the camera can end up inside the hero: hide them rather than fill the screen with ribs
+    { const r = this.player.root.position, hy = r.y + (p.form === 'upright' ? 1.0 : 0.3); if (Math.hypot(cam.position.x - r.x, cam.position.y - hy, cam.position.z - r.z) < 1.15) this.player.root.visible = false; }
     const B = game.bosses;
     this.francis.update(B.francis, dt, time, speech); this.bat.update(B.bat, dt, time, speech); this.lilith.update(B.lilith, dt, time, speech);
     const ab = game.activeBoss();

@@ -242,7 +242,7 @@ export class UI {
     void this.audio.unlock();
     if (it.kind === 'btn') { this.audio.sfx('ui_ok'); it.act?.(); return; }
     if (it.kind === 'toggle') { it.set!(!it.get!()); this.audio.sfx('ui_tick'); }
-    else if (it.kind === 'slider') { const v = Math.min(it.max!, Math.max(it.min!, (it.get!() as number) + dir * it.step!)); it.set!(Math.round(v / it.step!) * it.step!); this.audio.sfx('ui_tick'); }
+    else if (it.kind === 'slider') { const v = Math.min(it.max!, Math.max(it.min!, (it.get!() as number) + dir * it.step!)); it.set!(+(Math.round(v / it.step!) * it.step!).toFixed(4)); this.audio.sfx('ui_tick'); }
     else if (it.kind === 'key') { it.act?.(); }
     if (this.stack[this.stack.length - 1] === m) this.render();
   }

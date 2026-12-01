@@ -1,14 +1,17 @@
 // End-to-end: a scripted player completes the whole opening act using only ordinary inputs,
 // with save/reload in the middle (fresh run + resumed run, PDD §9.2 A16).
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterAll } from 'vitest';
 import { Game } from '../src/sim/game';
 import { MemoryKV } from '../src/sim/save';
 import { emptyInput } from '../src/sim/player';
 import { Bot } from './bot';
+import { Tape } from './recorder';
 
 const kv = new MemoryKV();
 let g = new Game(kv);
 let bot = new Bot(g);
+const tape = new Tape('route'); tape.attach(g, 'new');   // only records when BON_TAPE is set
+afterAll(() => tape.save(g));
 
 /** Wait beside a steam jet until it has just finished, then cross it. */
 function crossSteam(b: Bot, id: string, toX: number, z: number) {
@@ -103,7 +106,7 @@ describe('full route', () => {
     expect(g.prompt?.label).toContain('Francis');
     bot.press('interact'); expect(g.mode).toBe('dialogue'); bot.settle();
     expect(g.hurtPlayer(f.pos.x, f.pos.z)).toBe(true);        // (sanity: damage still works outside dialogue)
-    g.player.health = g.player.maxHealth;
+    g.player.health = g.player.maxHealth; tape.note('HP', g.player.maxHealth);
   });
 
   it('save/reload after Francis keeps rewards and the friend state', () => {
@@ -196,7 +199,7 @@ describe('full route', () => {
   });
 
   it('resumed run: reload the save after the bat and carry on from the checkpoint', () => {
-    g = new Game(kv);
+    g = new Game(kv); tape.attach(g, 'reload');
     expect(g.continueGame()).toBe(true);
     bot = new Bot(g);
     expect(g.checkpointId).toBe('cp_bat');

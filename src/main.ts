@@ -1,7 +1,7 @@
 // Entry point: boots the renderer, wires input/audio/UI to the simulation and runs the frame loop.
 import './ui/style.css';
 import { Game, SimEvent } from './sim/game';
-import { emptyInput } from './sim/player';
+import { emptyInput, SimInput } from './sim/player';
 import { KV, MemoryKV } from './sim/save';
 import { createGfx, Gfx } from './render/renderer';
 import { WorldView } from './render/world';
@@ -49,6 +49,8 @@ async function boot() {
   let state: 'title' | 'play' = 'title';
   let fps = 60, time = 0, acc = 0, last = performance.now(), skipNext = false, cutFx = 0;
   let freeCam: number[] | null = null;   // debug: fixed camera for screenshots
+  let external = false;                  // debug: an outside driver steps the simulation (tests/replay-browser.ts)
+  const seen = new Set<string>();        // debug: event types delivered so far
 
   const app: App = {
     settings, gfx: gfx.info,
@@ -179,9 +181,10 @@ async function boot() {
     }
   }
 
-  function frame() {
+  function frame(forceDt?: number) {
     const now = performance.now();
     let dt = (now - last) / 1000; last = now;
+    if (typeof forceDt === 'number') dt = forceDt;   // debug: an outside driver supplies the clock
     if (dt > 0.1) dt = 0.1; if (dt <= 0) dt = 0.001;
     fps += (1 / dt - fps) * 0.05; time += dt;
     input.poll(dt, settings.sens);
@@ -200,7 +203,7 @@ async function boot() {
         if (game.mode === 'play' || game.mode === 'rail') { input.releaseAll(); ui.showPause(game); }
         else skipNext = true;
       }
-      if (!ui.menuOpen) {
+      if (!ui.menuOpen && !external) {
         acc += dt; let n = 0;
         const [fx, fz] = cam.forward();
         while (acc >= STEP && n < 5) {
@@ -208,7 +211,7 @@ async function boot() {
           if (skipNext) { inp.skip = true; skipNext = false; }
           game.step(STEP, inp);
           acc -= STEP; n++;
-          if (game.events.length) { for (const e of game.events) onEvent(e); game.events.length = 0; }
+          if (game.events.length) { for (const e of game.events) { seen.add(e.t); onEvent(e); } game.events.length = 0; }
         }
         if (n === 5) acc = 0;
       }
@@ -220,7 +223,7 @@ async function boot() {
 
     if (freeCam) { cam.cam.position.set(freeCam[0], freeCam[1], freeCam[2]); cam.cam.lookAt(freeCam[3], freeCam[4], freeCam[5]); }
     const alpha = inGame && !ui.menuOpen ? Math.min(1, acc / STEP) : 1;
-    world.update(game, ui.menuOpen && inGame ? 0 : dt, alpha, time, cam.cam);
+    world.update(game, ui.menuOpen && inGame ? 0 : dt, alpha, time, cam.cam, !inGame);
     if (!inGame) { world.player.root.visible = false; world.cart.visible = false; world.villain.visible = false; }
     ui.update(game, dt, inGame);
 
@@ -244,12 +247,19 @@ async function boot() {
     gfx.renderer.render(world.scene, cam.cam);
   }
   resize();
-  gfx.renderer.setAnimationLoop(frame);
+  gfx.renderer.setAnimationLoop(() => frame());
 
   // Debug handle for automated checks and curious people. Not used by the game itself.
   const camOpts = () => ({ sens: 1, invertY: settings.invertY, invertX: settings.invertX, auto: false, lock: input.lock, shakeScale: 0, dist: settings.camDist });
   (window as any).__bon3dr = {
     game, world, cam, input, audio, gfx, ui, app, get state() { return state; },
+    /** Hand the simulation to an outside driver: the frame loop stops stepping it. */
+    drive(on: boolean) { external = on; acc = 0; },
+    /** One exact simulation step, with its events delivered to UI, audio and world as the frame loop does. */
+    stepRaw(inp: SimInput) { game.step(STEP, inp); if (game.events.length) { for (const e of game.events) { seen.add(e.t); onEvent(e); } game.events.length = 0; } },
+    /** One whole frame (camera, world, HUD, audio, render) right now; `dt` stands in for the real clock if given. */
+    tick(dt?: number) { frame(dt); },
+    seen,
     /** Fixed camera for screenshots: view(x, y, z, lookX, lookY, lookZ), or view() to release. */
     view(...v: number[]) { freeCam = v.length === 6 ? v : null; },
     /** Step the simulation directly (the frame loop may be throttled in a background tab). */

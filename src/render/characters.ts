@@ -78,7 +78,7 @@ export class PlayerView {
   legs: { hip: THREE.Group; knee: THREE.Group }[] = [];
   wings: { root: THREE.Group; fore: THREE.Group; side: number }[] = [];
   visRoll = 0; lastRoll = 0; walk = 0; flapT = 0; lastAir = 0; rb = 0; heading = 0; glideK = 0; standK = 0; lastForm = '';
-  assembleT = 0; idleT = 0;
+  assembleT = 0; idleT = 0; showK = 0;
 
   constructor(m: Mats) {
     this.ribs = mk(ribcage(), m.vc);
@@ -155,16 +155,18 @@ export class PlayerView {
     if (this.flapT > 0) this.flapT -= dt;
     this.glideK = damp(this.glideK, p.gliding ? 1 : 0, 12, dt);
     const flap = this.flapT > 0 ? Math.sin((1 - this.flapT / 0.36) * Math.PI * 2) : 0;
+    // the acquisition card for the wing shows it off, spread and beating slowly
+    this.showK = damp(this.showK, g.mode === 'card' && !!g.card && /wing/i.test(g.card.boneName) ? 1 : 0, 6, dt);
     for (const w of this.wings) {
-      const open = Math.max(this.glideK, this.flapT > 0 ? 0.9 : 0);
+      const open = Math.max(this.glideK, this.flapT > 0 ? 0.9 : 0, this.showK);
       const wob = this.glideK * Math.sin(time * 9 + w.side) * 0.06;
       // folded: upper bone hangs down the back, forearm doubles back up, membrane pleats shut
       // (the mirrored wing's own z and y turns are negated, or it would fold the opposite way)
-      w.root.rotation.z = w.side * (lerp(-1.45, 0.12, open) + flap * 0.7 + wob);
-      w.root.rotation.y = w.side * lerp(0.25, 0.0, open);
-      w.fore.rotation.z = lerp(2.75, 0.1, open);
-      w.fore.scale.set(lerp(0.5, 1, open), 1, lerp(0.22, 1, open));
-      w.root.scale.set(w.side, 1, lerp(0.6, 1, open));
+      w.root.rotation.z = w.side * (lerp(-1.15, 0.12, open) + flap * 0.7 + wob + this.showK * Math.sin(time * 4.5) * 0.22);
+      w.root.rotation.y = w.side * lerp(0.5, 0.0, open);
+      w.fore.rotation.z = lerp(2.45, 0.1, open);
+      w.fore.scale.set(lerp(0.62, 1, open), 1, lerp(0.42, 1, open));
+      w.root.scale.set(w.side, 1, lerp(0.8, 1, open));
     }
 
     if (upright) {

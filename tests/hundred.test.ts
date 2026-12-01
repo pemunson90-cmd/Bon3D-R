@@ -1,13 +1,16 @@
 // Completionist run: a scripted player collects everything in the slice (every fragment, Funny Bone,
 // memento and the health upgrade) and exercises every optional puzzle and revisit on the way.
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterAll } from 'vitest';
 import { Game } from '../src/sim/game';
 import { MemoryKV } from '../src/sim/save';
 import { emptyInput } from '../src/sim/player';
 import { Bot } from './bot';
+import { Tape } from './recorder';
 
 const g = new Game(new MemoryKV());
 const bot = new Bot(g);
+const tape = new Tape('hundred'); tape.attach(g, 'new');   // only records when BON_TAPE is set
+afterAll(() => tape.save(g));
 const has = (id: string) => g.collected.has(id);
 const steam = (id: string, toX: number) => { let n = 0; bot.brake(); while ((g.hazardHot[id] || g.steamWarn(id) < 1.2) && n++ < 600) bot.step(); bot.go(toX, -50, { timeout: 5, tol: 0.35 }); bot.brake(); };
 const crusher = (id: string, toX: number) => { let n = 0; while (!((g.crusherOff[id] ?? 0) < -0.9) && n++ < 600) bot.step(); bot.go(toX, -59.9, { timeout: 5 }); };

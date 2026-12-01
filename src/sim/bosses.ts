@@ -26,6 +26,7 @@ export abstract class Boss {
   abstract maxHits: number;
   abstract floorY: number;
   abstract center: V3;
+  abstract arenaR: number;       // clear radius inside the arena's ring wall (the camera stays within it during the fight)
   pos: V3 = v3();
   yaw = 0;
   state = 'dormant';
@@ -94,7 +95,7 @@ export abstract class Boss {
 
 // ───────────────────────── Francis ─────────────────────────
 export class Francis extends Boss {
-  id = 'francis'; name = 'Francis'; maxHits = 3; floorY = 0; center = YARD;
+  id = 'francis'; name = 'Francis'; maxHits = 3; floorY = 0; center = YARD; arenaR = 9.3;
   dirX = 0; dirZ = 1; wave2 = 0;
   coils: V3[] = [Math.PI / 2, Math.PI * 7 / 6, Math.PI * 11 / 6].map(a => v3(YARD.x + Math.cos(a) * 6.5, 0, YARD.z + Math.sin(a) * 6.5));
   constructor() { super(); this.bodyR = 1.2; this.hitR = 1.6; this.home(); }
@@ -172,7 +173,7 @@ export class Francis extends Boss {
 
 // ───────────────────────── Nose Fur Alpha 2 ─────────────────────────
 export class Bat extends Boss {
-  id = 'bat'; name = 'Nose Fur Alpha 2'; maxHits = 4; floorY = 20; center = BELFRY;
+  id = 'bat'; name = 'Nose Fur Alpha 2'; maxHits = 4; floorY = 20; center = BELFRY; arenaR = 9.4;
   ang = 0; target: V3 = v3(); passes = 1; sparks: Spark[] = []; cycle = 0; after = 'hover'; sonarT = 0;
   constructor() { super(); this.bodyR = 1.0; this.hitR = 1.5; this.home(); }
   home() { this.pos = v3(BELFRY.x, 25.5, BELFRY.z); this.yaw = 0; this.sparks.length = 0; }
@@ -285,7 +286,7 @@ export class Bat extends Boss {
 
 // ───────────────────────── Lilith ─────────────────────────
 export class Lilith extends Boss {
-  id = 'lilith'; name = 'Lilith'; maxHits = 4; floorY = 8; center = HOLLOW;
+  id = 'lilith'; name = 'Lilith'; maxHits = 4; floorY = 8; center = HOLLOW; arenaR = 9.0;
   kisses: Kiss[] = []; dirX = 0; dirZ = 1; wave2 = 0; step3 = 0; hidden = false; sweepArc = 0;
   constructor() { super(); this.bodyR = 0.8; this.hitR = 1.3; this.home(); }
   home() { this.pos = v3(HOLLOW.x - 3, 8, HOLLOW.z + 1); this.yaw = 1.2; this.kisses.length = 0; this.hidden = false; }
