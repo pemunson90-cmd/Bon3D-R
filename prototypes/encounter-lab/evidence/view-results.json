@@ -1,0 +1,108 @@
+{
+  "kind": "structural-scene-probe",
+  "createdAt": "2026-12-01T22:11:09.344Z",
+  "sourceHashes": {
+    "src/view.ts": "d1ce11f94dcc9ba4ba445f8ce900fabdee0b46edb6fd82f2c53db8b2b7798e9e",
+    "src/lab.ts": "57428d4b90a090c27378c4c89ea876fde03a9660dc383d2b747c20125fc649c6",
+    "src/contracts.ts": "da6fff319ef5e48f6febc1eb1a1af07b89c6361f7652a0869a219c67a7ce6247"
+  },
+  "setup": "Real LabView and EncounterLab bundled in memory using installed local Vite and Three. Fake Canvas2D text surface and graphics stub only. Direct model state setup is explicitly structural evidence.",
+  "browserCreated": false,
+  "rendererCreated": false,
+  "gpuCreated": false,
+  "limits": [
+    "No pixels rendered or observed.",
+    "No keyboard, touch, controller, audio or real-time feel acceptance.",
+    "Direct state setup does not prove encounter completion or a playable route.",
+    "No browser-origin permission bypass."
+  ],
+  "results": [
+    {
+      "name": "Scene constructs and collider transforms/dimensions match the model",
+      "pass": true,
+      "detail": {
+        "colliderMeshes": 14,
+        "targetMeshes": 4,
+        "cameraAspect": 1.7777777777777777
+      }
+    },
+    {
+      "name": "Target status and guard animation follow guarded/open/latched states",
+      "pass": true,
+      "detail": {
+        "transitions": [
+          "guarded",
+          "open",
+          "latched"
+        ],
+        "setup": "Direct target flags; structural only"
+      }
+    },
+    {
+      "name": "Clapper warning and impact footprints match real model hazards",
+      "pass": true,
+      "detail": {
+        "warningAndImpact": true,
+        "footprint": {
+          "halfX": 2,
+          "halfZ": 1.5,
+          "maxZ": 6
+        },
+        "height": 1
+      }
+    },
+    {
+      "name": "Low-throat camera obstruction fades structurally and bar geometry matches",
+      "pass": true,
+      "detail": {
+        "faded": [
+          "throat-0-roof"
+        ],
+        "barHeight": 1.15,
+        "limitation": "Ray intersection and material state only; no observed pixels"
+      }
+    },
+    {
+      "name": "Warning and active rings show actual height and end at the safe-apron boundary",
+      "pass": true,
+      "detail": {
+        "warningHeight": 3.6,
+        "waves": [
+          {
+            "id": "double-wave-0",
+            "radius": 12.946666666666665,
+            "thickness": 0.55,
+            "height": 3.6,
+            "maxZ": 6
+          },
+          {
+            "id": "double-wave-1",
+            "radius": 8.596666666666666,
+            "thickness": 0.55,
+            "height": 3.6,
+            "maxZ": 2.5966663360595703
+          }
+        ]
+      }
+    },
+    {
+      "name": "Hazards retire without stale visibility and geometry cache stays bounded",
+      "pass": true,
+      "detail": {
+        "hazardCacheEntries": 5,
+        "targetCacheEntries": 4,
+        "transitions": 12
+      }
+    },
+    {
+      "name": "Camera matrices and objective projection remain finite across practice/recovery/leave",
+      "pass": true,
+      "detail": {
+        "practiceTransitions": 3,
+        "renderDelegationsToStub": 1,
+        "actualRendererCalls": 0
+      }
+    }
+  ],
+  "pass": true
+}

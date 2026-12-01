@@ -1,0 +1,9 @@
+{
+  "candidate": true,
+  "tag": "m04-gauntlet-first",
+  "bytes": 932275,
+  "sha256": "e5387abc5bc67d97b2d9a4959256ba79840e7f4e05145382bdc57f8fd71123ed",
+  "sourceSha256": "20d46611d49bfcdf403c45475db30ca7c122eca470854a4ebc4adbd5303b1519",
+  "externalRuntimeAssets": 0,
+  "browserObserved": false
+}

@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-01T22:24:01.976Z",
+  "kind": "Two bounded structural save/retry checks, not browser or ordinary-input route evidence",
+  "sourceHashes": {
+    "lab": "d56f1b7d52a0fe0ad329ad4f5debbe6c167c4c012809307e1382863aa4e47ee4",
+    "gauntlet": "bde87d9ddf5d17373f2df10c67ad668d842e6ac41efd76ec9bb557cb817ba5bf",
+    "compiledRuntime": "c04d1ed4416d73fb4049497cc7d5f8940ed51b90b6bc0280673ff48ba5b04f0e"
+  },
+  "passed": 2,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Relocated high retry restores and settles safely with earned rewards intact",
+      "pass": true,
+      "detail": {
+        "position": {
+          "x": 59,
+          "y": 3.5,
+          "z": 12
+        },
+        "retry": {
+          "id": "high-perch",
+          "label": "Counterweight high retry",
+          "pos": {
+            "x": 59,
+            "y": 3.55,
+            "z": 12
+          },
+          "activated": true
+        },
+        "routeFlags": {
+          "maintenance": true,
+          "scaffold": true
+        },
+        "grace": 1.3000000000000007
+      }
+    },
+    {
+      "name": "Malformed route flags and impossible retry IDs reject without mutation",
+      "pass": true,
+      "detail": {
+        "rejectedFixtures": 7
+      }
+    }
+  ]
+}

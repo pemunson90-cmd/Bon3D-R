@@ -1,0 +1,158 @@
+{
+  "kind": "gauntlet-structural-scene-probe",
+  "createdAt": "2026-12-01T22:25:24.553Z",
+  "sourceHashes": {
+    "src/view.ts": "4eb892666a1b75515cb20405cdb0f3f8e2d33861027f301b34ee2cfa7a5df160",
+    "src/gauntlet-art.ts": "b039f07ece21caa3986358bad520982694ba7c8cf146e7b76e72f0658ddf9c74",
+    "src/lab.ts": "d56f1b7d52a0fe0ad329ad4f5debbe6c167c4c012809307e1382863aa4e47ee4",
+    "src/gauntlet.ts": "bde87d9ddf5d17373f2df10c67ad668d842e6ac41efd76ec9bb557cb817ba5bf",
+    "src/contracts.ts": "09d5640ba6afbe46533304f071c494c3bfe05a897f00dc9154381756825e8633"
+  },
+  "setup": "Real LabView, GauntletArt and EncounterLab bundled in memory from installed local packages. Fake Canvas2D text/atlas and graphics stub. Direct setup of route/phase/checkpoint state is structural evidence only.",
+  "browserCreated": false,
+  "rendererCreated": false,
+  "gpuCreated": false,
+  "limits": [
+    "No pixels rendered or observed.",
+    "No browser-origin access or permission bypass.",
+    "No device input, GPU frame rate, audio listening or feel acceptance.",
+    "Does not prove route completion or obstacle difficulty."
+  ],
+  "results": [
+    {
+      "name": "Original and branch collision geometry remains authoritative beneath decoration",
+      "pass": true,
+      "detail": {
+        "colliderMeshes": 25,
+        "highPad": {
+          "x": 59,
+          "y": 3.04,
+          "z": 12
+        },
+        "lowClearance": 1.18
+      }
+    },
+    {
+      "name": "Optional stencils are supported by real surfaces and distinguish both branches",
+      "pass": true,
+      "detail": [
+        {
+          "id": "maintenance",
+          "supportedStencils": 24,
+          "color": 6479059
+        },
+        {
+          "id": "scaffold",
+          "supportedStencils": 14,
+          "color": 12297215
+        }
+      ]
+    },
+    {
+      "name": "Central retry stays at service junction while active mark follows saved retry",
+      "pass": true,
+      "detail": {
+        "service": {
+          "x": 48,
+          "z": 8
+        },
+        "activeHigh": {
+          "x": 59,
+          "z": 12
+        },
+        "setup": "Direct checkpoint/route state"
+      }
+    },
+    {
+      "name": "Route targets have separate vent/counterweight silhouettes and readable completion state",
+      "pass": true,
+      "detail": [
+        {
+          "id": "vent-relay",
+          "routeId": "maintenance",
+          "shape": "TorusGeometry"
+        },
+        {
+          "id": "counterweight",
+          "routeId": "scaffold",
+          "shape": "BoxGeometry"
+        }
+      ]
+    },
+    {
+      "name": "Branch pressure keeps its full z17 volume and steam stays inside that volume",
+      "pass": true,
+      "detail": {
+        "pressureBounds": {
+          "min": {
+            "x": 16.3,
+            "y": 0.025000000000000022,
+            "z": 15
+          },
+          "max": {
+            "x": 17.7,
+            "y": 1.1749999999999998,
+            "z": 19
+          }
+        },
+        "steamParticles": 7,
+        "gaugeState": "active"
+      }
+    },
+    {
+      "name": "Double waves retain height and safe boundary while exterior machinery follows phases",
+      "pass": true,
+      "detail": {
+        "waves": [
+          {
+            "id": "double-wave-0",
+            "height": 3.6,
+            "maxZ": 6
+          },
+          {
+            "id": "double-wave-1",
+            "height": 3.6,
+            "maxZ": 2.5966663360595703
+          }
+        ],
+        "clapperSwing": 0.9
+      }
+    },
+    {
+      "name": "Aim then simulation then update presents the fresh motor position without duplicate look input",
+      "pass": true,
+      "detail": {
+        "modelPosition": {
+          "x": 0.0022222222222222222,
+          "y": 0.5438888888888889,
+          "z": 8
+        },
+        "shownPosition": {
+          "x": 0.0022222222222222222,
+          "y": 0.5438888888888889,
+          "z": 8
+        },
+        "inputApplied": 1
+      }
+    },
+    {
+      "name": "Shared art resources and repeated transitions stay within a bounded scene budget",
+      "pass": true,
+      "detail": {
+        "nodes": 927,
+        "meshes": 791,
+        "triangles": 16520,
+        "instancedPaintMarks": 84,
+        "geometries": 138,
+        "materials": 136,
+        "mappedTextures": 25,
+        "generatedCanvases": 25,
+        "generatedCanvasPixels": 2129920,
+        "cachedArtGeometries": 9,
+        "repeatedTransitions": 24,
+        "limitation": "Allocation budget, not measured GPU frame rate"
+      }
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,7410 @@
+[
+  {
+    "frame": 1,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.5438888888888889,
+      "z": 7.997777777777777
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": [
+      "start",
+      "start"
+    ]
+  },
+  {
+    "frame": 15,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.5000000000000001,
+      "z": 7.550000000000001
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 30,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.5000000000000001,
+      "z": 6.100555555555562
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 45,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.5000000000000001,
+      "z": 4.475555555555575
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 60,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.5000000000000001,
+      "z": 2.8505555555555775
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 75,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.5000000000000001,
+      "z": 1.2622222222222437
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -0.5635555555555897
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 90,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.5000000000000001,
+      "z": 0.5752777777777982
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": 0.6724444444444118
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 105,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.5000000000000001,
+      "z": 0.9274890133333384
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 120,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.5,
+      "z": 0.5438932799999843
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -0.9678572373333104
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 122,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.5000000000000001,
+      "z": 0.40685829333331486
+    },
+    "form": "torso",
+    "phase": "warning",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -0.7646012586666394
+    },
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "warning",
+        "progress": 0,
+        "radius": 0
+      }
+    ],
+    "events": [
+      "warning"
+    ]
+  },
+  {
+    "frame": 135,
+    "active": 0,
+    "position": {
+      "x": 0.7066316614986984,
+      "y": 0.49999999999999994,
+      "z": -0.1970861169598025
+    },
+    "form": "torso",
+    "phase": "warning",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.8771632851071312,
+      "mz": -0.48019222323988725
+    },
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "warning",
+        "progress": 0.12037037037037035,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 150,
+    "active": 0,
+    "position": {
+      "x": 2.12917374255141,
+      "y": 0.5,
+      "z": -0.9758392364198463
+    },
+    "form": "torso",
+    "phase": "warning",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.8771632851071314,
+      "mz": -0.480192223239887
+    },
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "warning",
+        "progress": 0.25925925925925924,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 165,
+    "active": 0,
+    "position": {
+      "x": 3.5532181281923765,
+      "y": 0.49999999999999994,
+      "z": -1.755414774000284
+    },
+    "form": "torso",
+    "phase": "warning",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.8647391067244321,
+      "mz": -0.47339075999945096
+    },
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "warning",
+        "progress": 0.3981481481481485,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 180,
+    "active": 0,
+    "position": {
+      "x": 4.3875320718956905,
+      "y": 0.49999999999999994,
+      "z": -2.2121496537074314
+    },
+    "form": "torso",
+    "phase": "warning",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.5859487568350105,
+      "mz": 0.3207704209996507
+    },
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "warning",
+        "progress": 0.5370370370370378,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 195,
+    "active": 0,
+    "position": {
+      "x": 4.149533646934999,
+      "y": 0.5,
+      "z": -2.0818603509631792
+    },
+    "form": "torso",
+    "phase": "warning",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.29187718163270376,
+      "mz": 0.15978456365063495
+    },
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "warning",
+        "progress": 0.6759259259259263,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 210,
+    "active": 0,
+    "position": {
+      "x": 4.034986342120722,
+      "y": 0.49999999999999994,
+      "z": -2.019152841541845
+    },
+    "form": "torso",
+    "phase": "warning",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "warning",
+        "progress": 0.8148148148148147,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 225,
+    "active": 0,
+    "position": {
+      "x": 4.034986342120722,
+      "y": 0.49999999999999994,
+      "z": -2.019152841541845
+    },
+    "form": "torso",
+    "phase": "warning",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "warning",
+        "progress": 0.953703703703703,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 231,
+    "active": 0,
+    "position": {
+      "x": 4.034986342120722,
+      "y": 0.49999999999999994,
+      "z": -2.019152841541845
+    },
+    "form": "torso",
+    "phase": "slam",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "active",
+        "progress": 0,
+        "radius": 0
+      }
+    ],
+    "events": [
+      "wave"
+    ]
+  },
+  {
+    "frame": 240,
+    "active": 0,
+    "position": {
+      "x": 4.034986342120722,
+      "y": 0.49999999999999994,
+      "z": -2.019152841541845
+    },
+    "form": "torso",
+    "phase": "slam",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "active",
+        "progress": 0.3333333333333333,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 255,
+    "active": 0,
+    "position": {
+      "x": 4.034986342120722,
+      "y": 0.49999999999999994,
+      "z": -2.019152841541845
+    },
+    "form": "torso",
+    "phase": "slam",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "active",
+        "progress": 0.8888888888888888,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 259,
+    "active": 0,
+    "position": {
+      "x": 4.034986342120722,
+      "y": 0.5000000000000001,
+      "z": -2.019152841541845
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [],
+    "events": [
+      "open"
+    ]
+  },
+  {
+    "frame": 270,
+    "active": 0,
+    "position": {
+      "x": 3.705052563555488,
+      "y": 0.5000000000000001,
+      "z": -2.0257635723386054
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.9997993289855571,
+      "mz": -0.020032517565937512
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 285,
+    "active": 0,
+    "position": {
+      "x": 2.3386601472752258,
+      "y": 0.5000000000000001,
+      "z": -2.0531413463453863
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.9997993289855571,
+      "mz": -0.020032517565937685
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 300,
+    "active": 0,
+    "position": {
+      "x": 0.8078310267430785,
+      "y": 0.5000000000000001,
+      "z": -2.101853574831786
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.16747137511841848,
+      "mz": -0.3632538210617281,
+      "attack": false
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 304,
+    "active": 0,
+    "position": {
+      "x": 0.589191575924577,
+      "y": 0.5000000000000001,
+      "z": -2.29792252017797
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.1308463891368424,
+      "mz": -0.37799368043639303,
+      "attack": true
+    },
+    "hazards": [],
+    "events": [
+      "thrust",
+      "hit"
+    ]
+  },
+  {
+    "frame": 315,
+    "active": 0,
+    "position": {
+      "x": 0.24135825813580392,
+      "y": 0.49999999999999994,
+      "z": -3.3027557206713825
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.13084638913684243,
+      "mz": -0.37799368043639303,
+      "attack": false
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 330,
+    "active": 0,
+    "position": {
+      "x": 0.03474710863240004,
+      "y": 0.5,
+      "z": -3.8996213226583727
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.06725246832077426,
+      "mz": -0.19428131098379425,
+      "attack": false
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 336,
+    "active": 0,
+    "position": {
+      "x": -0.028987304946674078,
+      "y": 0.5,
+      "z": -4.083739552577691
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "attack": true
+    },
+    "hazards": [],
+    "events": [
+      "thrust",
+      "blocked"
+    ]
+  },
+  {
+    "frame": 345,
+    "active": 0,
+    "position": {
+      "x": -0.34056526907877693,
+      "y": 0.5000000000000001,
+      "z": -4.983837004116853
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.13084638913684096,
+      "mz": 0.3779936804363935,
+      "attack": false
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 360,
+    "active": 0,
+    "position": {
+      "x": -0.5003977680313488,
+      "y": 0.5000000000000001,
+      "z": -5.445566784594361
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.13084638913684118,
+      "mz": 0.3779936804363935,
+      "attack": false
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 368,
+    "active": 0,
+    "position": {
+      "x": -0.39026872384117406,
+      "y": 0.5000000000000001,
+      "z": -5.127422103560396
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.1308463891368413,
+      "mz": 0.3779936804363935,
+      "attack": true
+    },
+    "hazards": [],
+    "events": [
+      "thrust",
+      "blocked"
+    ]
+  },
+  {
+    "frame": 375,
+    "active": 0,
+    "position": {
+      "x": -0.14093366009708214,
+      "y": 0.5,
+      "z": -4.407134145839936
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.13084638913684127,
+      "mz": 0.3779936804363935,
+      "attack": false
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 390,
+    "active": 0,
+    "position": {
+      "x": 0.09749753788560621,
+      "y": 0.49999999999999994,
+      "z": -3.718345661489174
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.1308463891368407,
+      "mz": -0.3779936804363937,
+      "attack": false
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 405,
+    "active": 0,
+    "position": {
+      "x": 0.01678011942512037,
+      "y": 0.5000000000000001,
+      "z": -3.9515249970480264
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "attack": false
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 420,
+    "active": 0,
+    "position": {
+      "x": 0.01348872889063293,
+      "y": 0.49999999999999994,
+      "z": -3.961033282527599
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "attack": false
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 435,
+    "active": 0,
+    "position": {
+      "x": 0.01348872889063293,
+      "y": 0.49999999999999994,
+      "z": -3.961033282527599
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "attack": false
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 450,
+    "active": 0,
+    "position": {
+      "x": 0.01348872889063293,
+      "y": 0.49999999999999994,
+      "z": -3.961033282527599
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "attack": false
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 465,
+    "active": 0,
+    "position": {
+      "x": 0.01348872889063293,
+      "y": 0.49999999999999994,
+      "z": -3.961033282527599
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "attack": false
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 480,
+    "active": 0,
+    "position": {
+      "x": 0.01348872889063293,
+      "y": 0.49999999999999994,
+      "z": -3.961033282527599
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "attack": false
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 495,
+    "active": 0,
+    "position": {
+      "x": 0.01348872889063293,
+      "y": 0.49999999999999994,
+      "z": -3.961033282527599
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "attack": false
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 510,
+    "active": 0,
+    "position": {
+      "x": 0.01348872889063293,
+      "y": 0.49999999999999994,
+      "z": -3.961033282527599
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "attack": false
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 525,
+    "active": 0,
+    "position": {
+      "x": 0.011939300844482127,
+      "y": 0.49999999999999994,
+      "z": -3.5060359206970837
+    },
+    "form": "torso",
+    "phase": "rest",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.0034053363651666063,
+      "mz": 0.9999942018253106
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 540,
+    "active": 0,
+    "position": {
+      "x": 0.0069731853119474945,
+      "y": 0.49999999999999994,
+      "z": -2.0477110430351724
+    },
+    "form": "torso",
+    "phase": "rest",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.003405336365166607,
+      "mz": 0.9999942018253107
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 555,
+    "active": 0,
+    "position": {
+      "x": 0.001460324107450001,
+      "y": 0.5000000000000001,
+      "z": -0.4288315407468648
+    },
+    "form": "torso",
+    "phase": "rest",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.0028934802529783617,
+      "mz": 0.8496850724268569
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 560,
+    "active": 0,
+    "position": {
+      "x": 0.00002156949316711043,
+      "y": 0.49999999999999994,
+      "z": -0.006333990475670917
+    },
+    "form": "torso",
+    "phase": "warning",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "warning",
+        "progress": 0,
+        "radius": 0
+      }
+    ],
+    "events": [
+      "warning"
+    ]
+  },
+  {
+    "frame": 570,
+    "active": 0,
+    "position": {
+      "x": -0.08014522419915938,
+      "y": 0.49999999999999994,
+      "z": 0.1931072252584542
+    },
+    "form": "torso",
+    "phase": "warning",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.8726968587823912,
+      "mz": -0.48826242193245506
+    },
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "warning",
+        "progress": 0.09259259259259259,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 585,
+    "active": 0,
+    "position": {
+      "x": -0.8863744547575771,
+      "y": 0.5000000000000001,
+      "z": -0.25796743232015246
+    },
+    "form": "torso",
+    "phase": "warning",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.8726968587823913,
+      "mz": -0.48826242193245517
+    },
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "warning",
+        "progress": 0.23148148148148145,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 600,
+    "active": 0,
+    "position": {
+      "x": -2.2970989946137363,
+      "y": 0.5,
+      "z": -1.047249270083099
+    },
+    "form": "torso",
+    "phase": "warning",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.8726968587823912,
+      "mz": -0.4882624219324551
+    },
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "warning",
+        "progress": 0.37037037037037057,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 615,
+    "active": 0,
+    "position": {
+      "x": -3.6992319477241145,
+      "y": 0.49999999999999994,
+      "z": -1.8317242279879113
+    },
+    "form": "torso",
+    "phase": "warning",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.6154302672586198,
+      "mz": -0.34432514543651077
+    },
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "warning",
+        "progress": 0.5092592592592599,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 630,
+    "active": 0,
+    "position": {
+      "x": -4.405389155955531,
+      "y": 0.5,
+      "z": -2.2268099044015925
+    },
+    "form": "torso",
+    "phase": "warning",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.6296172512709206,
+      "mz": 0.35226257652046306
+    },
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "warning",
+        "progress": 0.6481481481481486,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 645,
+    "active": 0,
+    "position": {
+      "x": -4.099150117310295,
+      "y": 0.5,
+      "z": -2.0554731874254206
+    },
+    "form": "torso",
+    "phase": "warning",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.19376915095868413,
+      "mz": 0.10841129309768079
+    },
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "warning",
+        "progress": 0.787037037037037,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 660,
+    "active": 0,
+    "position": {
+      "x": -4.03484602341234,
+      "y": 0.49999999999999994,
+      "z": -2.019495892089909
+    },
+    "form": "torso",
+    "phase": "warning",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "warning",
+        "progress": 0.9259259259259254,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 669,
+    "active": 0,
+    "position": {
+      "x": -4.03484602341234,
+      "y": 0.49999999999999994,
+      "z": -2.019495892089909
+    },
+    "form": "torso",
+    "phase": "slam",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "active",
+        "progress": 0,
+        "radius": 0
+      }
+    ],
+    "events": [
+      "wave"
+    ]
+  },
+  {
+    "frame": 675,
+    "active": 0,
+    "position": {
+      "x": -4.03484602341234,
+      "y": 0.49999999999999994,
+      "z": -2.019495892089909
+    },
+    "form": "torso",
+    "phase": "slam",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "active",
+        "progress": 0.2222222222222222,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 690,
+    "active": 0,
+    "position": {
+      "x": -4.03484602341234,
+      "y": 0.49999999999999994,
+      "z": -2.019495892089909
+    },
+    "form": "torso",
+    "phase": "slam",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "active",
+        "progress": 0.7777777777777777,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 697,
+    "active": 0,
+    "position": {
+      "x": -4.03484602341234,
+      "y": 0.5000000000000001,
+      "z": -2.019495892089909
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [],
+    "events": [
+      "open"
+    ]
+  },
+  {
+    "frame": 705,
+    "active": 0,
+    "position": {
+      "x": -3.854881840891622,
+      "y": 0.49999999999999994,
+      "z": -2.023086575819978
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9998010140039938,
+      "mz": -0.01994824294482626
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 720,
+    "active": 0,
+    "position": {
+      "x": -2.66345229920353,
+      "y": 0.5,
+      "z": -2.046858231995896
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9998010140039938,
+      "mz": -0.019948242944826222
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 735,
+    "active": 0,
+    "position": {
+      "x": -1.0495402194579135,
+      "y": 0.5,
+      "z": -2.078579792401634
+    },
+    "form": "torso",
+    "phase": "recovery",
+    "hits": [
+      1,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.2049247920240601,
+      "mz": -0.34351976597263767,
+      "attack": false
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 742,
+    "active": 0,
+    "position": {
+      "x": -0.5890215145777113,
+      "y": 0.49999999999999994,
+      "z": -2.298019515397567
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.1308193195527046,
+      "mz": -0.3780030497651671,
+      "attack": true
+    },
+    "hazards": [],
+    "events": [
+      "thrust",
+      "complete"
+    ]
+  },
+  {
+    "frame": 750,
+    "active": 0,
+    "position": {
+      "x": -0.5104809611932936,
+      "y": 0.49999999999999994,
+      "z": -3.071800461097047
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.046057480540488596,
+      "mz": 0.9989387911610312
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 765,
+    "active": 0,
+    "position": {
+      "x": -0.5285038813060209,
+      "y": 0.5,
+      "z": -3.4626988302506274
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.046057480540488596,
+      "mz": 0.9989387911610313
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 780,
+    "active": 0,
+    "position": {
+      "x": -0.49072048749718966,
+      "y": 0.5,
+      "z": -2.6432163641140907
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.0460574805404886,
+      "mz": 0.9989387911610312
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 795,
+    "active": 0,
+    "position": {
+      "x": -0.4170713241598224,
+      "y": 0.5000000000000001,
+      "z": -1.0458427055707031
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.04605748054048862,
+      "mz": 0.9989387911610312
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 810,
+    "active": 0,
+    "position": {
+      "x": -0.34222791828152865,
+      "y": 0.5000000000000001,
+      "z": 0.5774328300659722
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.046057480540488645,
+      "mz": 0.9989387911610312
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 825,
+    "active": 0,
+    "position": {
+      "x": -0.2673845124032349,
+      "y": 0.5000000000000001,
+      "z": 2.200708365702648
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.04605748054048869,
+      "mz": 0.9989387911610311
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 840,
+    "active": 0,
+    "position": {
+      "x": -0.1925411065249406,
+      "y": 0.5000000000000001,
+      "z": 3.823983901339329
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.04605748054048873,
+      "mz": 0.9989387911610313
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 855,
+    "active": 0,
+    "position": {
+      "x": -0.11769770064664618,
+      "y": 0.5000000000000001,
+      "z": 5.44725943697601
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.04605748054048872,
+      "mz": 0.9989387911610313
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 870,
+    "active": 0,
+    "position": {
+      "x": -0.04285429476835194,
+      "y": 0.5000000000000001,
+      "z": 7.070534972612691
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.04605748054048892,
+      "mz": 0.9989387911610312
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 885,
+    "active": 0,
+    "position": {
+      "x": 0.013650913386883578,
+      "y": 0.5,
+      "z": 8.2960740960407
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.018386079441734517,
+      "mz": -0.3987749168253146
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 900,
+    "active": 0,
+    "position": {
+      "x": 0.01370253308877738,
+      "y": 0.49999999999999994,
+      "z": 8.29719367362082
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.02465060835286578,
+      "mz": -0.5346460253671155
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 915,
+    "active": 0,
+    "position": {
+      "x": 0.11126347588730336,
+      "y": 0.5,
+      "z": 8.051502981680018
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999986957547153,
+      "mz": -0.0016150816909460937
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 930,
+    "active": 0,
+    "position": {
+      "x": 1.1707561777527535,
+      "y": 0.49999999999999994,
+      "z": 8.049791812183761
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999986957547153,
+      "mz": -0.0016150816909461538
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 945,
+    "active": 0,
+    "position": {
+      "x": 2.7957540583541647,
+      "y": 0.49999999999999994,
+      "z": 8.047167304435993
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999986957547153,
+      "mz": -0.0016150816909467143
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 960,
+    "active": 0,
+    "position": {
+      "x": 4.420751938955576,
+      "y": 0.49999999999999994,
+      "z": 8.044542796688225
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999986957547153,
+      "mz": -0.001615081690947443
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 975,
+    "active": 0,
+    "position": {
+      "x": 6.0457498195569865,
+      "y": 0.49999999999999994,
+      "z": 8.041918288940456
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999986957547153,
+      "mz": -0.0016150816909482623
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 990,
+    "active": 0,
+    "position": {
+      "x": 7.6707477001583975,
+      "y": 0.49999999999999994,
+      "z": 8.039293781192688
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999986957547153,
+      "mz": -0.0016150816909491906
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1005,
+    "active": 0,
+    "position": {
+      "x": 9.29574558075983,
+      "y": 0.49999999999999994,
+      "z": 8.03666927344492
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999986957547153,
+      "mz": -0.001615081690950253
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1020,
+    "active": 0,
+    "position": {
+      "x": 10.920743461361267,
+      "y": 0.49999999999999994,
+      "z": 8.034044765697134
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999986957547153,
+      "mz": -0.00161508169095064
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1035,
+    "active": 0,
+    "position": {
+      "x": 12.545741341962705,
+      "y": 0.5,
+      "z": 8.031420257949337
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999986957547152,
+      "mz": -0.0016150816909507285
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1050,
+    "active": 0,
+    "position": {
+      "x": 14.170739222564142,
+      "y": 0.5,
+      "z": 8.028795750201544
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999986957547152,
+      "mz": -0.0016150816909506344
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1065,
+    "active": 0,
+    "position": {
+      "x": 15.79573710316558,
+      "y": 0.5,
+      "z": 8.026171242453747
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999986957547152,
+      "mz": -0.00161508169095074
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1080,
+    "active": 0,
+    "position": {
+      "x": 17.42073498376697,
+      "y": 0.5,
+      "z": 8.023546734705954
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999986957547153,
+      "mz": -0.0016150816909506218
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1095,
+    "active": 0,
+    "position": {
+      "x": 19.045732864368354,
+      "y": 0.5,
+      "z": 8.020922226958158
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999986957547152,
+      "mz": -0.0016150816909507452
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1110,
+    "active": 0,
+    "position": {
+      "x": 20.670730744969738,
+      "y": 0.5,
+      "z": 8.018297719210365
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999986957547152,
+      "mz": -0.001615081690950593
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1125,
+    "active": 0,
+    "position": {
+      "x": 22.295728625571122,
+      "y": 0.5,
+      "z": 8.015673211462568
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999986957547153,
+      "mz": -0.0016150816909507528
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1140,
+    "active": 0,
+    "position": {
+      "x": 23.920726506172507,
+      "y": 0.5,
+      "z": 8.013048703714775
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999986957547153,
+      "mz": -0.0016150816909505416
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1155,
+    "active": 0,
+    "position": {
+      "x": 25.54572438677389,
+      "y": 0.5,
+      "z": 8.010424195966978
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999986957547153,
+      "mz": -0.0016150816909507673
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1170,
+    "active": 0,
+    "position": {
+      "x": 27.170722267375275,
+      "y": 0.5,
+      "z": 8.007799688219185
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999986957547152,
+      "mz": -0.0016150816909504219
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1185,
+    "active": 0,
+    "position": {
+      "x": 28.79572014797666,
+      "y": 0.5,
+      "z": 8.005175180471388
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999986957547153,
+      "mz": -0.0016150816909508104
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1200,
+    "active": 0,
+    "position": {
+      "x": 30.420718028578044,
+      "y": 0.5,
+      "z": 8.002550672723595
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999986957547153,
+      "mz": -0.001615081690949842
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1215,
+    "active": 0,
+    "position": {
+      "x": 31.932504782611595,
+      "y": 0.49999999999999994,
+      "z": 8.000109010432007
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.22669140877128485,
+      "mz": -0.0003661256213177922
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1230,
+    "active": 0,
+    "position": {
+      "x": 32.44142037774662,
+      "y": 0.49999999999999994,
+      "z": 7.999287069100064
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.7177955958252482,
+      "mz": 0.0011593000366545425
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1245,
+    "active": 0,
+    "position": {
+      "x": 32.053183597534975,
+      "y": 0.49999999999999994,
+      "z": 7.999914104033334
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1246,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5438888888888889,
+      "z": 8
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "interact": true
+    },
+    "hazards": [],
+    "events": [
+      "start"
+    ]
+  },
+  {
+    "frame": 1260,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5,
+      "z": 7.583333333333332
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1275,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 6.153333333333338
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1290,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 4.52833333333335
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1305,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5,
+      "z": 3.25997777777776
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": 0.30213333333335657
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1320,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.49999999999999994,
+      "z": 3.202144444444373
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": 0.530666666666776
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1335,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 3.4615328888889088
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1350,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 3.4615328888889088
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1365,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 3.4615328888889088
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1380,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 3.4615328888889088
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "warning",
+        "progress": 0.1111111111111111,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 1395,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 3.4615328888889088
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "warning",
+        "progress": 0.24999999999999997,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 1410,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 3.4615328888889088
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "warning",
+        "progress": 0.3888888888888892,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 1425,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 3.4615328888889088
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "warning",
+        "progress": 0.5277777777777785,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 1440,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 3.4615328888889088
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "warning",
+        "progress": 0.666666666666667,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 1455,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 3.4615328888889088
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "warning",
+        "progress": 0.8055555555555554,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 1470,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 3.4615328888889088
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "warning",
+        "progress": 0.9444444444444438,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 1485,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 3.4615328888889088
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "active",
+        "progress": 0.12499999999999827,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 1500,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 3.4615328888889088
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "active",
+        "progress": 0.3333333333333309,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 1515,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 3.4615328888889088
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "active",
+        "progress": 0.5416666666666635,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 1530,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 3.4615328888889088
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "active",
+        "progress": 0.7499999999999961,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 1545,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 3.4615328888889088
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "active",
+        "progress": 0.9583333333333287,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 1560,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 3.1315328888889096
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1575,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5,
+      "z": 1.7648662222222433
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1588,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.49999999999999994,
+      "z": 0.4086488296296322
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      1,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -0.4,
+      "attack": true
+    },
+    "hazards": [
+      {
+        "id": "bar-1",
+        "state": "warning",
+        "progress": 0.03703703703703246,
+        "radius": 0
+      }
+    ],
+    "events": [
+      "thrust",
+      "hit"
+    ]
+  },
+  {
+    "frame": 1590,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 0.14531549629629886
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      1,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [
+      {
+        "id": "bar-1",
+        "state": "warning",
+        "progress": 0.05555555555555092,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 1605,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5,
+      "z": -1.688017837037035
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      1,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [
+      {
+        "id": "bar-1",
+        "state": "warning",
+        "progress": 0.1944444444444393,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 1620,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5,
+      "z": -2.8120781525354435
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      1,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": 0.6000356111743521
+    },
+    "hazards": [
+      {
+        "id": "bar-1",
+        "state": "warning",
+        "progress": 0.3333333333333277,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 1635,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.49999999999999994,
+      "z": -2.674583252474215
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      1,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": 0.5124882155208305
+    },
+    "hazards": [
+      {
+        "id": "bar-1",
+        "state": "warning",
+        "progress": 0.4722222222222166,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 1650,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": -2.4212278651056236
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      1,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-1",
+        "state": "warning",
+        "progress": 0.6111111111111045,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 1665,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": -2.4212278651056236
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      1,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-1",
+        "state": "warning",
+        "progress": 0.7499999999999933,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 1680,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": -2.4212278651056236
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      1,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-1",
+        "state": "warning",
+        "progress": 0.8888888888888813,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 1695,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": -2.4212278651056236
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      1,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-1",
+        "state": "active",
+        "progress": 0.041666666666655236,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 1710,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": -2.4212278651056236
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      1,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-1",
+        "state": "active",
+        "progress": 0.2499999999999871,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 1725,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": -2.4212278651056236
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      1,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-1",
+        "state": "active",
+        "progress": 0.45833333333332044,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 1740,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": -2.4212278651056236
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      1,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-1",
+        "state": "active",
+        "progress": 0.6666666666666523,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 1755,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": -2.4212278651056236
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      1,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-1",
+        "state": "active",
+        "progress": 0.8749999999999857,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 1770,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": -2.496227865105623
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      1,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1785,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5,
+      "z": -3.4712278651056225
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      1,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1800,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5,
+      "z": -5.092894531772281
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      1,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1801,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5,
+      "z": -5.201227865105613
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      2,
+      1,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": [
+      "warning"
+    ]
+  },
+  {
+    "frame": 1808,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5,
+      "z": -5.893497048680748
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -0.4,
+      "attack": true
+    },
+    "hazards": [],
+    "events": [
+      "thrust",
+      "complete"
+    ]
+  },
+  {
+    "frame": 1815,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.49999999999999994,
+      "z": -6.655719270902971
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": 1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1830,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": -7.280719270902972
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": 1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1845,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5,
+      "z": -6.664052604236307
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": 1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1860,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": -5.127385937569649
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": 1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1875,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": -3.502385937569657
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": 1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1890,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": -1.877385937569656
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": 1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1905,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": -0.2523859375696551
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": 1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1920,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 1.3726140624303453
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": 1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1935,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 2.9976140624303462
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": 1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1950,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 4.622614062430342
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": 1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1965,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 6.24761406243033
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": 1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1980,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5,
+      "z": 7.811502951319211
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": 0.4358175001114859
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 1995,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.49999999999999994,
+      "z": 8.446502951319212
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -0.712182499888516
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2010,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 8.07102830762638
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2025,
+    "active": 1,
+    "position": {
+      "x": 32.52529815056158,
+      "y": 0.5000000000000001,
+      "z": 8.055151333572473
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999984648253477,
+      "mz": -0.001752240550819593
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2040,
+    "active": 1,
+    "position": {
+      "x": 34.02211465603436,
+      "y": 0.5000000000000001,
+      "z": 8.052528546968018
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999984648253477,
+      "mz": -0.001752240550819803
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2055,
+    "active": 1,
+    "position": {
+      "x": 35.6471121613756,
+      "y": 0.5000000000000001,
+      "z": 8.049681156072952
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999984648253477,
+      "mz": -0.0017522405508203541
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2070,
+    "active": 1,
+    "position": {
+      "x": 37.272109666716844,
+      "y": 0.5000000000000001,
+      "z": 8.046833765177885
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999984648253476,
+      "mz": -0.001752240550820972
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2085,
+    "active": 1,
+    "position": {
+      "x": 38.897107172058085,
+      "y": 0.5000000000000001,
+      "z": 8.043986374282818
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999984648253477,
+      "mz": -0.0017522405508216697
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2100,
+    "active": 1,
+    "position": {
+      "x": 40.52210467739933,
+      "y": 0.5000000000000001,
+      "z": 8.041138983387752
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999984648253476,
+      "mz": -0.0017522405508224633
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2115,
+    "active": 1,
+    "position": {
+      "x": 42.14710218274057,
+      "y": 0.5000000000000001,
+      "z": 8.038291592492685
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999984648253477,
+      "mz": -0.0017522405508233747
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2130,
+    "active": 1,
+    "position": {
+      "x": 43.77209968808181,
+      "y": 0.5,
+      "z": 8.035444201597619
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999984648253476,
+      "mz": -0.0017522405508244314
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2145,
+    "active": 1,
+    "position": {
+      "x": 45.39709719342305,
+      "y": 0.5,
+      "z": 8.032596810702552
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999984648253477,
+      "mz": -0.001752240550825672
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2160,
+    "active": 1,
+    "position": {
+      "x": 47.02209469876429,
+      "y": 0.5,
+      "z": 8.029749419807475
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999984648253477,
+      "mz": -0.0017522405508265243
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2175,
+    "active": 1,
+    "position": {
+      "x": 48.64709220410553,
+      "y": 0.5,
+      "z": 8.02690202891238
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999984648253477,
+      "mz": -0.0017522405508266369
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2190,
+    "active": 1,
+    "position": {
+      "x": 50.272089709446774,
+      "y": 0.5,
+      "z": 8.024054638017288
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999984648253477,
+      "mz": -0.0017522405508265193
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2205,
+    "active": 1,
+    "position": {
+      "x": 51.897087214788016,
+      "y": 0.5,
+      "z": 8.021207247122193
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999984648253477,
+      "mz": -0.0017522405508266612
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2220,
+    "active": 1,
+    "position": {
+      "x": 53.52208472012926,
+      "y": 0.49999999999999994,
+      "z": 8.018359856227102
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999984648253477,
+      "mz": -0.001752240550826511
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2235,
+    "active": 1,
+    "position": {
+      "x": 55.1470822254705,
+      "y": 0.49999999999999994,
+      "z": 8.015512465332007
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999984648253477,
+      "mz": -0.0017522405508267032
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2250,
+    "active": 1,
+    "position": {
+      "x": 56.77207973081174,
+      "y": 0.49999999999999994,
+      "z": 8.012665074436915
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999984648253476,
+      "mz": -0.0017522405508264957
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2265,
+    "active": 1,
+    "position": {
+      "x": 58.39707723615298,
+      "y": 0.49999999999999994,
+      "z": 8.00981768354182
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999984648253477,
+      "mz": -0.0017522405508267926
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2280,
+    "active": 1,
+    "position": {
+      "x": 60.02207474149422,
+      "y": 0.49999999999999994,
+      "z": 8.006970292646729
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999984648253477,
+      "mz": -0.001752240550826456
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2295,
+    "active": 1,
+    "position": {
+      "x": 61.647072246835464,
+      "y": 0.49999999999999994,
+      "z": 8.004122901751634
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999984648253476,
+      "mz": -0.001752240550827118
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2310,
+    "active": 1,
+    "position": {
+      "x": 63.272069752176705,
+      "y": 0.49999999999999994,
+      "z": 8.001275510856543
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.9999984648253477,
+      "mz": -0.0017522405508261063
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2325,
+    "active": 1,
+    "position": {
+      "x": 64.39201481271826,
+      "y": 0.5,
+      "z": 7.9993130946941156
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.567833048429793,
+      "mz": 0.0009949816210209404
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2340,
+    "active": 1,
+    "position": {
+      "x": 64.25546990551734,
+      "y": 0.5000000000000001,
+      "z": 7.999552354584824
+    },
+    "form": "torso",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.4818054380274135,
+      "mz": 0.0008442403221735618
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2349,
+    "active": 2,
+    "position": {
+      "x": 64,
+      "y": 0.5438888888888889,
+      "z": 8
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "interact": true
+    },
+    "hazards": [],
+    "events": [
+      "start"
+    ]
+  },
+  {
+    "frame": 2350,
+    "active": 2,
+    "position": {
+      "x": 64,
+      "y": 0.43166666666666664,
+      "z": 8
+    },
+    "form": "upright",
+    "phase": "ready",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "form": true
+    },
+    "hazards": [],
+    "events": [
+      "form"
+    ]
+  },
+  {
+    "frame": 2355,
+    "active": 2,
+    "position": {
+      "x": 63.92482214819702,
+      "y": 0.4000000000000001,
+      "z": 7.9849644296394064
+    },
+    "form": "upright",
+    "phase": "ready",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.9805806756909201,
+      "mz": -0.19611613513818443
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2370,
+    "active": 2,
+    "position": {
+      "x": 62.80804971199353,
+      "y": 0.4,
+      "z": 7.761609942398696
+    },
+    "form": "upright",
+    "phase": "ready",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.9805806756909207,
+      "mz": -0.19611613513818069
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2385,
+    "active": 2,
+    "position": {
+      "x": 61.58232386737994,
+      "y": 0.4000000000000001,
+      "z": 7.516464773475969
+    },
+    "form": "upright",
+    "phase": "ready",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.9805806756909224,
+      "mz": -0.19611613513817225
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2400,
+    "active": 2,
+    "position": {
+      "x": 60.3917125310047,
+      "y": 0.4,
+      "z": 7.278342506200936
+    },
+    "form": "upright",
+    "phase": "ready",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.7231615957009808,
+      "mz": -0.14463231914019017
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2412,
+    "active": 2,
+    "position": {
+      "x": 60.088277830950176,
+      "y": 0.5272222222222223,
+      "z": 7.207120916176169
+    },
+    "form": "upright",
+    "phase": "ready",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.019929420897182526,
+      "mz": -0.9497909339337277,
+      "jump": true,
+      "jumpHeld": true
+    },
+    "hazards": [],
+    "events": [
+      "jump"
+    ]
+  },
+  {
+    "frame": 2415,
+    "active": 2,
+    "position": {
+      "x": 60.08733218082898,
+      "y": 0.8722222222222222,
+      "z": 7.162053379271686
+    },
+    "form": "upright",
+    "phase": "ready",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.01992942089717925,
+      "mz": -0.9497909339337278,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2430,
+    "active": 2,
+    "position": {
+      "x": 60.07631042888714,
+      "y": 1.8738888888888896,
+      "z": 6.636781715612301
+    },
+    "form": "upright",
+    "phase": "ready",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.01992942089718006,
+      "mz": -0.9497909339337278,
+      "jump": true,
+      "jumpHeld": true
+    },
+    "hazards": [],
+    "events": [
+      "flap"
+    ]
+  },
+  {
+    "frame": 2445,
+    "active": 2,
+    "position": {
+      "x": 60.05495847050625,
+      "y": 2.9238888888888894,
+      "z": 5.619195876237001
+    },
+    "form": "upright",
+    "phase": "ready",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.019929420897184486,
+      "mz": -0.9497909339337278,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2451,
+    "active": 2,
+    "position": {
+      "x": 60.04493548689716,
+      "y": 2.963166666666667,
+      "z": 5.141523242796646
+    },
+    "form": "upright",
+    "phase": "ready",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.01992942089719348,
+      "mz": -0.9497909339337276,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [],
+    "events": [
+      "glide"
+    ]
+  },
+  {
+    "frame": 2460,
+    "active": 2,
+    "position": {
+      "x": 60.02710389977862,
+      "y": 2.8341666666666674,
+      "z": 4.291710301908575
+    },
+    "form": "upright",
+    "phase": "ready",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.019929420897197164,
+      "mz": -0.9497909339337276,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2475,
+    "active": 2,
+    "position": {
+      "x": 59.995694666259325,
+      "y": 2.460666666666662,
+      "z": 2.794817572697233
+    },
+    "form": "upright",
+    "phase": "ready",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.0036252369960493532,
+      "mz": 0.17277056116896292,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2490,
+    "active": 2,
+    "position": {
+      "x": 59.972094036249416,
+      "y": 2.085666666666657,
+      "z": 1.6700651509336097
+    },
+    "form": "upright",
+    "phase": "ready",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.01992942089726475,
+      "mz": 0.9497909339337262,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2505,
+    "active": 2,
+    "position": {
+      "x": 59.96160486735613,
+      "y": 1.7106666666666568,
+      "z": 1.1701751857053346
+    },
+    "form": "upright",
+    "phase": "ready",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.019929420897258777,
+      "mz": 0.9497909339337262,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2518,
+    "active": 2,
+    "position": {
+      "x": 59.963119969529615,
+      "y": 1.4000000000000001,
+      "z": 1.2423815140160857
+    },
+    "form": "upright",
+    "phase": "ready",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.019929420897252494,
+      "mz": 0.9497909339337263,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [],
+    "events": [
+      "glide_end"
+    ]
+  },
+  {
+    "frame": 2520,
+    "active": 2,
+    "position": {
+      "x": 59.96464672633519,
+      "y": 1.4000000000000001,
+      "z": 1.3151432756215349
+    },
+    "form": "upright",
+    "phase": "ready",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.019929420897258264,
+      "mz": 0.9497909339337264,
+      "jump": false,
+      "jumpHeld": false
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2526,
+    "active": 2,
+    "position": {
+      "x": 59.979377939947426,
+      "y": 1.5272222222222223,
+      "z": 1.7168958145226716
+    },
+    "form": "upright",
+    "phase": "ready",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.8695126201513862,
+      "mz": -0.38268499238599724,
+      "jump": true,
+      "jumpHeld": true
+    },
+    "hazards": [],
+    "events": [
+      "jump"
+    ]
+  },
+  {
+    "frame": 2532,
+    "active": 2,
+    "position": {
+      "x": 60.0508367969436,
+      "y": 2.1622222222222227,
+      "z": 2.0605225272432497
+    },
+    "form": "upright",
+    "phase": "warning",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.8482278904206881,
+      "mz": -0.42779603307238495,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-warning",
+        "state": "warning",
+        "progress": 0,
+        "radius": 2.8
+      }
+    ],
+    "events": [
+      "warning"
+    ]
+  },
+  {
+    "frame": 2535,
+    "active": 2,
+    "position": {
+      "x": 60.10259473200236,
+      "y": 2.397222222222222,
+      "z": 2.2069783462473413
+    },
+    "form": "upright",
+    "phase": "warning",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.8379439273359363,
+      "mz": -0.4476047080190593,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-warning",
+        "state": "warning",
+        "progress": 0.022727272727272728,
+        "radius": 2.8
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 2548,
+    "active": 2,
+    "position": {
+      "x": 60.444432531870476,
+      "y": 2.7842777777777794,
+      "z": 2.639467930042212
+    },
+    "form": "upright",
+    "phase": "warning",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.7973859167828455,
+      "mz": -0.5164065256330334,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-warning",
+        "state": "warning",
+        "progress": 0.1212121212121212,
+        "radius": 2.8
+      }
+    ],
+    "events": [
+      "glide"
+    ]
+  },
+  {
+    "frame": 2549,
+    "active": 2,
+    "position": {
+      "x": 60.47855898650532,
+      "y": 2.9031666666666682,
+      "z": 2.6589140397179465
+    },
+    "form": "upright",
+    "phase": "warning",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.7946634225137944,
+      "mz": -0.5205862511809767,
+      "jump": true,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-warning",
+        "state": "warning",
+        "progress": 0.12878787878787878,
+        "radius": 2.8
+      }
+    ],
+    "events": [
+      "flap"
+    ]
+  },
+  {
+    "frame": 2550,
+    "active": 2,
+    "position": {
+      "x": 60.51368620040083,
+      "y": 3.015944444444446,
+      "z": 2.676376024269822
+    },
+    "form": "upright",
+    "phase": "warning",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.7919041351388921,
+      "mz": -0.5247740854405094,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-warning",
+        "state": "warning",
+        "progress": 0.13636363636363635,
+        "radius": 2.8
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 2565,
+    "active": 2,
+    "position": {
+      "x": 61.15355300749485,
+      "y": 3.974277777777779,
+      "z": 2.6968001368585233
+    },
+    "form": "upright",
+    "phase": "warning",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.7571536959074275,
+      "mz": -0.5737754619829283,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-warning",
+        "state": "warning",
+        "progress": 0.25,
+        "radius": 2.8
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 2570,
+    "active": 2,
+    "position": {
+      "x": 61.41161355878974,
+      "y": 3.9924444444444456,
+      "z": 2.5989779462053697
+    },
+    "form": "upright",
+    "phase": "warning",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.7488322567664911,
+      "mz": -0.584594090994772,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-warning",
+        "state": "warning",
+        "progress": 0.287878787878788,
+        "radius": 2.8
+      }
+    ],
+    "events": [
+      "glide"
+    ]
+  },
+  {
+    "frame": 2580,
+    "active": 2,
+    "position": {
+      "x": 62.03905237292753,
+      "y": 3.8399444444444457,
+      "z": 2.2151773631799
+    },
+    "form": "upright",
+    "phase": "warning",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.7382431209934797,
+      "mz": -0.5979106072865794,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-warning",
+        "state": "warning",
+        "progress": 0.363636363636364,
+        "radius": 2.8
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 2595,
+    "active": 2,
+    "position": {
+      "x": 63.18123575873568,
+      "y": 3.4649444444444404,
+      "z": 1.301672262905424
+    },
+    "form": "upright",
+    "phase": "warning",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.7358462582949992,
+      "mz": -0.6008579567195971,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-warning",
+        "state": "warning",
+        "progress": 0.47727272727272774,
+        "radius": 2.8
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 2610,
+    "active": 2,
+    "position": {
+      "x": 64.34309827183296,
+      "y": 3.089944444444435,
+      "z": 0.3529491733481778
+    },
+    "form": "upright",
+    "phase": "warning",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.7358462582950125,
+      "mz": -0.6008579567195806,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-warning",
+        "state": "warning",
+        "progress": 0.5909090909090909,
+        "radius": 2.8
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 2625,
+    "active": 2,
+    "position": {
+      "x": 65.50496078493023,
+      "y": 2.7149444444444297,
+      "z": -0.595773916209023
+    },
+    "form": "upright",
+    "phase": "warning",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.7358462582950536,
+      "mz": -0.6008579567195307,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-warning",
+        "state": "warning",
+        "progress": 0.7045454545454543,
+        "radius": 2.8
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 2638,
+    "active": 2,
+    "position": {
+      "x": 66.47963433758417,
+      "y": 2.4,
+      "z": -1.391647174670847
+    },
+    "form": "upright",
+    "phase": "warning",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.6606957167094152,
+      "mz": 0.5394935068029206,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-warning",
+        "state": "warning",
+        "progress": 0.8030303030303023,
+        "radius": 2.8
+      }
+    ],
+    "events": [
+      "glide_end"
+    ]
+  },
+  {
+    "frame": 2639,
+    "active": 2,
+    "position": {
+      "x": 66.5313858640381,
+      "y": 2.5272222222222225,
+      "z": -1.447477030256676
+    },
+    "form": "upright",
+    "phase": "warning",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.5280555501739879,
+      "mz": -0.7897197831702374,
+      "jump": true,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-warning",
+        "state": "warning",
+        "progress": 0.8106060606060599,
+        "radius": 2.8
+      }
+    ],
+    "events": [
+      "jump"
+    ]
+  },
+  {
+    "frame": 2640,
+    "active": 2,
+    "position": {
+      "x": 66.58092520899518,
+      "y": 2.648333333333334,
+      "z": -1.5035178944441334
+    },
+    "form": "upright",
+    "phase": "warning",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.5411419189661733,
+      "mz": -0.7808107475807486,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-warning",
+        "state": "warning",
+        "progress": 0.8181818181818175,
+        "radius": 2.8
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 2655,
+    "active": 2,
+    "position": {
+      "x": 67.05775532110434,
+      "y": 3.7316666666666687,
+      "z": -2.3558915335780486
+    },
+    "form": "upright",
+    "phase": "warning",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.6988239929987906,
+      "mz": -0.6435410063152359,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-warning",
+        "state": "warning",
+        "progress": 0.9318181818181807,
+        "radius": 2.8
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 2661,
+    "active": 2,
+    "position": {
+      "x": 67.10864786918197,
+      "y": 3.906111111111113,
+      "z": -2.693481648096743
+    },
+    "form": "upright",
+    "phase": "warning",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.7444214457701701,
+      "mz": -0.5902005685167119,
+      "jump": true,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-warning",
+        "state": "warning",
+        "progress": 0.977272727272726,
+        "radius": 2.8
+      }
+    ],
+    "events": [
+      "flap"
+    ]
+  },
+  {
+    "frame": 2665,
+    "active": 2,
+    "position": {
+      "x": 67.09838374346535,
+      "y": 4.320555555555559,
+      "z": -2.91390153826436
+    },
+    "form": "upright",
+    "phase": "waves",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.7702871796398049,
+      "mz": -0.5560194788697199,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-wave-0",
+        "state": "active",
+        "progress": 0,
+        "radius": 0.8
+      }
+    ],
+    "events": [
+      "wave"
+    ]
+  },
+  {
+    "frame": 2670,
+    "active": 2,
+    "position": {
+      "x": 67.03616766262718,
+      "y": 4.701111111111113,
+      "z": -3.181671068020018
+    },
+    "form": "upright",
+    "phase": "waves",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.7981144101936323,
+      "mz": -0.51527991251481,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-wave-0",
+        "state": "active",
+        "progress": 0.03787878787878787,
+        "radius": 1.2833333333333332
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 2682,
+    "active": 2,
+    "position": {
+      "x": 66.66369823537508,
+      "y": 4.995388888888892,
+      "z": -3.772059978864863
+    },
+    "form": "upright",
+    "phase": "waves",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.8473059195248774,
+      "mz": -0.429619225289211,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-wave-0",
+        "state": "active",
+        "progress": 0.12878787878787878,
+        "radius": 2.4433333333333334
+      }
+    ],
+    "events": [
+      "glide"
+    ]
+  },
+  {
+    "frame": 2685,
+    "active": 2,
+    "position": {
+      "x": 66.51122508071566,
+      "y": 4.968888888888892,
+      "z": -3.9083846476324653
+    },
+    "form": "upright",
+    "phase": "waves",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.8556889737539368,
+      "mz": -0.41266981982686124,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-wave-0",
+        "state": "active",
+        "progress": 0.1515151515151515,
+        "radius": 2.7333333333333334
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 2700,
+    "active": 2,
+    "position": {
+      "x": 65.38018243522814,
+      "y": 4.64288888888889,
+      "z": -4.538728803989411
+    },
+    "form": "upright",
+    "phase": "waves",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": -0.8800159990503937,
+      "mz": -0.35787126374624906,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-wave-0",
+        "state": "active",
+        "progress": 0.2651515151515152,
+        "radius": 4.1833333333333345
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 2715,
+    "active": 2,
+    "position": {
+      "x": 63.99068348935913,
+      "y": 4.267888888888884,
+      "z": -5.103788694115055
+    },
+    "form": "upright",
+    "phase": "waves",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-wave-0",
+        "state": "active",
+        "progress": 0.3787878787878792,
+        "radius": 5.633333333333338
+      },
+      {
+        "id": "double-wave-1",
+        "state": "active",
+        "progress": 0.037878787878788296,
+        "radius": 1.2833333333333388
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 2730,
+    "active": 2,
+    "position": {
+      "x": 62.871364894075725,
+      "y": 3.892888888888879,
+      "z": -5.558975827827362
+    },
+    "form": "upright",
+    "phase": "waves",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.8800159990504016,
+      "mz": 0.3578712637462294,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-wave-0",
+        "state": "active",
+        "progress": 0.4924242424242429,
+        "radius": 7.083333333333339
+      },
+      {
+        "id": "double-wave-1",
+        "state": "active",
+        "progress": 0.15151515151515196,
+        "radius": 2.7333333333333396
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 2745,
+    "active": 2,
+    "position": {
+      "x": 62.331004192904416,
+      "y": 3.5178888888888737,
+      "z": -5.778721340653993
+    },
+    "form": "upright",
+    "phase": "waves",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.8800159990504022,
+      "mz": 0.3578712637462282,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-wave-0",
+        "state": "active",
+        "progress": 0.6060606060606061,
+        "radius": 8.533333333333335
+      },
+      {
+        "id": "double-wave-1",
+        "state": "active",
+        "progress": 0.2651515151515152,
+        "radius": 4.1833333333333345
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 2750,
+    "active": 2,
+    "position": {
+      "x": 62.27954126898334,
+      "y": 3.4,
+      "z": -5.7996494847327185
+    },
+    "form": "upright",
+    "phase": "waves",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.8800159990504023,
+      "mz": 0.357871263746228,
+      "jump": false,
+      "jumpHeld": true
+    },
+    "hazards": [
+      {
+        "id": "double-wave-0",
+        "state": "active",
+        "progress": 0.6439393939393938,
+        "radius": 9.016666666666666
+      },
+      {
+        "id": "double-wave-1",
+        "state": "active",
+        "progress": 0.3030303030303029,
+        "radius": 4.666666666666666
+      }
+    ],
+    "events": [
+      "glide_end"
+    ]
+  },
+  {
+    "frame": 2760,
+    "active": 2,
+    "position": {
+      "x": 62.71646149307327,
+      "y": 3.4,
+      "z": -5.621969541504328
+    },
+    "form": "upright",
+    "phase": "waves",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.880015999050403,
+      "mz": 0.3578712637462264,
+      "jump": false,
+      "jumpHeld": false
+    },
+    "hazards": [
+      {
+        "id": "double-wave-0",
+        "state": "active",
+        "progress": 0.7196969696969693,
+        "radius": 9.983333333333329
+      },
+      {
+        "id": "double-wave-1",
+        "state": "active",
+        "progress": 0.3787878787878784,
+        "radius": 5.633333333333328
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 2775,
+    "active": 2,
+    "position": {
+      "x": 63.061520397964074,
+      "y": 3.4,
+      "z": -5.481646335456466
+    },
+    "form": "upright",
+    "phase": "waves",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "double-wave-0",
+        "state": "active",
+        "progress": 0.8333333333333325,
+        "radius": 11.433333333333325
+      },
+      {
+        "id": "double-wave-1",
+        "state": "active",
+        "progress": 0.49242424242424165,
+        "radius": 7.083333333333323
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 2790,
+    "active": 2,
+    "position": {
+      "x": 63.061520397964074,
+      "y": 3.4,
+      "z": -5.481646335456466
+    },
+    "form": "upright",
+    "phase": "waves",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "double-wave-0",
+        "state": "active",
+        "progress": 0.9469696969696958,
+        "radius": 12.883333333333319
+      },
+      {
+        "id": "double-wave-1",
+        "state": "active",
+        "progress": 0.6060606060606049,
+        "radius": 8.533333333333319
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 2805,
+    "active": 2,
+    "position": {
+      "x": 63.061520397964074,
+      "y": 3.4,
+      "z": -5.481646335456466
+    },
+    "form": "upright",
+    "phase": "waves",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "double-wave-1",
+        "state": "active",
+        "progress": 0.7196969696969681,
+        "radius": 9.983333333333315
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 2820,
+    "active": 2,
+    "position": {
+      "x": 63.061520397964074,
+      "y": 3.4,
+      "z": -5.481646335456466
+    },
+    "form": "upright",
+    "phase": "waves",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "double-wave-1",
+        "state": "active",
+        "progress": 0.8333333333333313,
+        "radius": 11.433333333333309
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 2835,
+    "active": 2,
+    "position": {
+      "x": 63.061520397964074,
+      "y": 3.4,
+      "z": -5.481646335456466
+    },
+    "form": "upright",
+    "phase": "waves",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "double-wave-1",
+        "state": "active",
+        "progress": 0.9469696969696946,
+        "radius": 12.883333333333304
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 2850,
+    "active": 2,
+    "position": {
+      "x": 63.061520397964074,
+      "y": 3.4,
+      "z": -5.481646335456466
+    },
+    "form": "upright",
+    "phase": "waves",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2865,
+    "active": 2,
+    "position": {
+      "x": 63.061520397964074,
+      "y": 3.4,
+      "z": -5.481646335456466
+    },
+    "form": "upright",
+    "phase": "waves",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2876,
+    "active": 2,
+    "position": {
+      "x": 63.061520397964074,
+      "y": 3.4,
+      "z": -5.481646335456466
+    },
+    "form": "upright",
+    "phase": "recovery",
+    "hits": [
+      2,
+      2,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [],
+    "events": [
+      "open"
+    ]
+  },
+  {
+    "frame": 2880,
+    "active": 2,
+    "position": {
+      "x": 63.21324807725861,
+      "y": 3.4,
+      "z": -5.56545060611338
+    },
+    "form": "upright",
+    "phase": "clear",
+    "hits": [
+      2,
+      2,
+      1
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0.35014079837201817,
+      "mz": -0.19339447074672464,
+      "attack": true
+    },
+    "hazards": [],
+    "events": [
+      "thrust",
+      "complete"
+    ]
+  },
+  {
+    "frame": 2881,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.5438888888888889,
+      "z": 8.002222222222223
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mz": 1
+    },
+    "hazards": [],
+    "events": [
+      "start"
+    ]
+  },
+  {
+    "frame": 2895,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.5000000000000001,
+      "z": 8.450000000000003
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mz": 1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2910,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.5000000000000001,
+      "z": 9.899444444444455
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mz": 1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2925,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.2900941277169606,
+      "z": 11.533742466777962
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mz": 1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2940,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": -0.5349058722830393,
+      "z": 13.210768216932593
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mz": 1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2955,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": -2.7349058722830395,
+      "z": 14.887793967087223
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mz": 1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2962,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.55,
+      "z": 8
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 1,
+    "input": {
+      "mz": 1
+    },
+    "hazards": [],
+    "events": [
+      "rescue"
+    ]
+  },
+  {
+    "frame": 2963,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.5438888888888889,
+      "z": 7.997777777777777
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": [
+      "start"
+    ]
+  },
+  {
+    "frame": 2970,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.49999999999999994,
+      "z": 7.892222222222223
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 2985,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.5000000000000001,
+      "z": 6.85888888888889
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3000,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.5000000000000001,
+      "z": 5.233888888888902
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3015,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.5000000000000001,
+      "z": 3.6088888888889112
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3030,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.5000000000000001,
+      "z": 1.9838888888889104
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3045,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.5000000000000001,
+      "z": 0.7347222222222429
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": 0.3488888888888557
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3060,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.5000000000000001,
+      "z": 0.7286111111111315
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": 0.4928888888888562
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3075,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.49999999999999994,
+      "z": 0.9585126577777761
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3084,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.49999999999999994,
+      "z": 0.9585126577777761
+    },
+    "form": "torso",
+    "phase": "warning",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "warning",
+        "progress": 0,
+        "radius": 0
+      }
+    ],
+    "events": [
+      "warning"
+    ]
+  },
+  {
+    "frame": 3090,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.49999999999999994,
+      "z": 0.9585126577777761
+    },
+    "form": "torso",
+    "phase": "warning",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "warning",
+        "progress": 0.05555555555555555,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3105,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.49999999999999994,
+      "z": 0.9585126577777761
+    },
+    "form": "torso",
+    "phase": "warning",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "warning",
+        "progress": 0.19444444444444442,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3120,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.49999999999999994,
+      "z": 0.9585126577777761
+    },
+    "form": "torso",
+    "phase": "warning",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "warning",
+        "progress": 0.3333333333333334,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3135,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.49999999999999994,
+      "z": 0.9585126577777761
+    },
+    "form": "torso",
+    "phase": "warning",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "warning",
+        "progress": 0.47222222222222276,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3150,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.49999999999999994,
+      "z": 0.9585126577777761
+    },
+    "form": "torso",
+    "phase": "warning",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "warning",
+        "progress": 0.6111111111111116,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3165,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.49999999999999994,
+      "z": 0.9585126577777761
+    },
+    "form": "torso",
+    "phase": "warning",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "warning",
+        "progress": 0.75,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3180,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.49999999999999994,
+      "z": 0.9585126577777761
+    },
+    "form": "torso",
+    "phase": "warning",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "clapper-slam",
+        "state": "warning",
+        "progress": 0.8888888888888884,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3193,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.55,
+      "z": 8
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 1,
+    "input": {},
+    "hazards": [],
+    "events": [
+      "wave",
+      "rescue"
+    ]
+  },
+  {
+    "frame": 3195,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.5316666666666667,
+      "z": 8
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 1,
+    "input": {},
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3210,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.49999999999999994,
+      "z": 8
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 1,
+    "input": {},
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3225,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.49999999999999994,
+      "z": 8
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 1,
+    "input": {},
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3240,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.49999999999999994,
+      "z": 8
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 1,
+    "input": {},
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3255,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.49999999999999994,
+      "z": 8
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 1,
+    "input": {},
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3270,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.49999999999999994,
+      "z": 8
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 1,
+    "input": {},
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3285,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.49999999999999994,
+      "z": 8
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 1,
+    "input": {},
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3300,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.49999999999999994,
+      "z": 8
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 1,
+    "input": {},
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3315,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.49999999999999994,
+      "z": 8
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 1,
+    "input": {},
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3330,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.49999999999999994,
+      "z": 8
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 1,
+    "input": {},
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3345,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.49999999999999994,
+      "z": 8
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 1,
+    "input": {},
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3360,
+    "active": 0,
+    "position": {
+      "x": 0,
+      "y": 0.49999999999999994,
+      "z": 8
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 1,
+    "input": {},
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3374,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5438888888888889,
+      "z": 7.997777777777777
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": [
+      "start"
+    ]
+  },
+  {
+    "frame": 3375,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5316666666666667,
+      "z": 7.993333333333332
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3390,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.49999999999999994,
+      "z": 7.407222222222224
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3405,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 5.883888888888897
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3420,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 4.25888888888891
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3435,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5,
+      "z": 3.1258333333333574
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": 0.5377777777777396
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3450,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 3.248333333333357
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": 0.47422222222218413
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3465,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.49999999999999994,
+      "z": 3.460120148148147
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3480,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.49999999999999994,
+      "z": 3.460120148148147
+    },
+    "form": "torso",
+    "phase": "ready",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3495,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.49999999999999994,
+      "z": 3.460120148148147
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "warning",
+        "progress": 0,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3510,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.49999999999999994,
+      "z": 3.460120148148147
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "warning",
+        "progress": 0.13888888888888887,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3525,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.49999999999999994,
+      "z": 3.460120148148147
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "warning",
+        "progress": 0.27777777777777773,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3540,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.49999999999999994,
+      "z": 3.460120148148147
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "warning",
+        "progress": 0.416666666666667,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3555,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.49999999999999994,
+      "z": 3.460120148148147
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "warning",
+        "progress": 0.5555555555555562,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3570,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.49999999999999994,
+      "z": 3.460120148148147
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "warning",
+        "progress": 0.6944444444444446,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3585,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.49999999999999994,
+      "z": 3.460120148148147
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "warning",
+        "progress": 0.833333333333333,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3600,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.49999999999999994,
+      "z": 3.460120148148147
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "warning",
+        "progress": 0.9722222222222214,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3615,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.49999999999999994,
+      "z": 3.460120148148147
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "active",
+        "progress": 0.1666666666666648,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3630,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.49999999999999994,
+      "z": 3.460120148148147
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "active",
+        "progress": 0.3749999999999974,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3645,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.49999999999999994,
+      "z": 3.460120148148147
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "active",
+        "progress": 0.58333333333333,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3660,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.49999999999999994,
+      "z": 3.460120148148147
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "active",
+        "progress": 0.7916666666666626,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3675,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.49999999999999994,
+      "z": 3.460120148148147
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [
+      {
+        "id": "bar-0",
+        "state": "active",
+        "progress": 0.9999999999999952,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3690,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5,
+      "z": 2.9351201481481475
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3705,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5,
+      "z": 1.8656757037037033
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {},
+    "hazards": [],
+    "events": []
+  },
+  {
+    "frame": 3720,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.49999999999999994,
+      "z": 1.8664548780246903
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": 0.25847442962963146
+    },
+    "hazards": [
+      {
+        "id": "bar-1",
+        "state": "warning",
+        "progress": 0.0833333333333286,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3725,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.49999999999999994,
+      "z": 1.9478114944112375
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "form": true
+    },
+    "hazards": [
+      {
+        "id": "bar-1",
+        "state": "warning",
+        "progress": 0.12962962962962474,
+        "radius": 0
+      }
+    ],
+    "events": [
+      "notice"
+    ]
+  },
+  {
+    "frame": 3735,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 1.7513890380771922
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -1
+    },
+    "hazards": [
+      {
+        "id": "bar-1",
+        "state": "warning",
+        "progress": 0.222222222222217,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3750,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": 0.5365398448429333
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": -0.8620193073042488
+    },
+    "hazards": [
+      {
+        "id": "bar-1",
+        "state": "warning",
+        "progress": 0.3611111111111059,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3765,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5,
+      "z": -0.35512682182373384
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": 0.6966473593624187
+    },
+    "hazards": [
+      {
+        "id": "bar-1",
+        "state": "warning",
+        "progress": 0.4999999999999938,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3780,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.5000000000000001,
+      "z": -0.040794207808725697
+    },
+    "form": "torso",
+    "phase": "bars",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "mx": 0,
+      "mz": 0.2764703488575212
+    },
+    "hazards": [
+      {
+        "id": "bar-1",
+        "state": "warning",
+        "progress": 0.6388888888888826,
+        "radius": 0
+      }
+    ],
+    "events": []
+  },
+  {
+    "frame": 3786,
+    "active": 1,
+    "position": {
+      "x": 32,
+      "y": 0.4000000000000001,
+      "z": 0.04773481439654066
+    },
+    "form": "upright",
+    "phase": "bars",
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "recoveries": 0,
+    "input": {
+      "form": true
+    },
+    "hazards": [
+      {
+        "id": "bar-1",
+        "state": "warning",
+        "progress": 0.694444444444438,
+        "radius": 0
+      }
+    ],
+    "events": [
+      "form"
+    ]
+  }
+]

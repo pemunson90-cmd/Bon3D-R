@@ -1,0 +1,7 @@
+.vite/
+evidence/runtime/
+evidence/gauntlet-runtime-*/
+evidence/tsconfig.local.json
+output/*/assets/
+output/*/index.html
+output/*/Bon3D-R-Encounter-Lab.html

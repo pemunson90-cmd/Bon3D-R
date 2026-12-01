@@ -1,0 +1,9 @@
+{
+  "candidate": true,
+  "tag": "m05-gauntlet-candidate",
+  "bytes": 932364,
+  "sha256": "52fd0d3196bcdcc982cb0fb074a08a29a91bdb30960a73f0d82aede0e2dd1550",
+  "sourceSha256": "3ff12ef14bb19e02db86875cb4f0396cd6c7a6b35115281fce356a9548d0add9",
+  "externalRuntimeAssets": 0,
+  "browserObserved": false
+}

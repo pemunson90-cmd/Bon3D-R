@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-01T22:08:46.401Z",
+  "kind": "Focused deterministic simulation evidence; no browser, GPU, input-device or feel observation",
+  "noRouteTeleportsOrStateEdits": true,
+  "fixedHz": 60,
+  "frames": 3786,
+  "passed": 11,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Integrated route: Clapper uses ordinary input and two separate recovery openings",
+      "pass": true,
+      "frames": 742,
+      "detail": {
+        "hits": 2,
+        "recoveries": 0,
+        "position": {
+          "x": -0.5890215145777113,
+          "y": 0.49999999999999994,
+          "z": -2.298019515397567
+        }
+      }
+    },
+    {
+      "name": "Integrated route: walk first bridge and enter Squeeze Play",
+      "pass": true,
+      "frames": 504,
+      "detail": {
+        "position": {
+          "x": 32,
+          "y": 0.5438888888888889,
+          "z": 8
+        }
+      }
+    },
+    {
+      "name": "Integrated route: low throat, timed first bar, Poke Relay A",
+      "pass": true,
+      "frames": 342,
+      "detail": {
+        "hits": 1,
+        "position": {
+          "x": 32,
+          "y": 0.49999999999999994,
+          "z": 0.4086488296296322
+        }
+      }
+    },
+    {
+      "name": "Relay checkpoint survives retry and valid isolated save",
+      "pass": true,
+      "frames": 0,
+      "detail": {
+        "restoredSafePosition": {
+          "x": 32,
+          "y": 0.55,
+          "z": -1.4
+        },
+        "hitCounts": [
+          2,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "name": "Integrated route: timed second throat and Poke Relay B",
+      "pass": true,
+      "frames": 220,
+      "detail": {
+        "recoveries": 0,
+        "position": {
+          "x": 32,
+          "y": 0.5,
+          "z": -5.893497048680748
+        }
+      }
+    },
+    {
+      "name": "Integrated route: walk second bridge and enter Double Take",
+      "pass": true,
+      "frames": 541,
+      "detail": {
+        "position": {
+          "x": 64,
+          "y": 0.5438888888888889,
+          "z": 8
+        }
+      }
+    },
+    {
+      "name": "Integrated route: raised traversal, double wave, recovery Poke, all three complete",
+      "pass": true,
+      "frames": 531,
+      "detail": {
+        "hits": [
+          2,
+          2,
+          1
+        ],
+        "recoveries": 0,
+        "seconds": 47.99999999999856
+      }
+    },
+    {
+      "name": "Malformed isolated saves are rejected without changing progress",
+      "pass": true,
+      "frames": 0,
+      "detail": {
+        "rejected": 6
+      }
+    },
+    {
+      "name": "Ordinary walk off slab recovers to safe pad with full warning preparation",
+      "pass": true,
+      "frames": 82,
+      "detail": {
+        "position": {
+          "x": 0,
+          "y": 0.55,
+          "z": 8
+        }
+      }
+    },
+    {
+      "name": "Locked slam warns before damage, then recovers once and pauses safely at arrival",
+      "pass": true,
+      "frames": 411,
+      "detail": {
+        "warningFrames": 109,
+        "warningSeconds": 1.8166666666666667,
+        "recoveries": 1,
+        "position": {
+          "x": 0,
+          "y": 0.5000000000000001,
+          "z": 8
+        }
+      }
+    },
+    {
+      "name": "Low ceiling refuses standing, ordinary movement exits passage",
+      "pass": true,
+      "frames": 413,
+      "detail": {
+        "position": {
+          "x": 32,
+          "y": 0.4000000000000001,
+          "z": 0.04773481439654066
+        },
+        "form": "upright"
+      }
+    }
+  ]
+}

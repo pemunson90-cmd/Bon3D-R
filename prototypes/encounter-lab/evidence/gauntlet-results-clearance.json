@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-01T22:21:57.988Z",
+  "tag": "clearance",
+  "scope": "routes",
+  "sourceSha256": "d56f1b7d52a0fe0ad329ad4f5debbe6c167c4c012809307e1382863aa4e47ee4",
+  "kind": "Focused deterministic connected-gauntlet simulation evidence; no browser, GPU, physical-device or feel observation",
+  "noRouteTeleportsOrStateEdits": true,
+  "fixedHz": 60,
+  "frames": 13795,
+  "passed": 2,
+  "failed": 3,
+  "results": [
+    {
+      "name": "Ordinary-input connected gauntlet: direct + direct",
+      "pass": true,
+      "frames": 2880,
+      "detail": {
+        "flags": [
+          {
+            "id": "maintenance",
+            "complete": false
+          },
+          {
+            "id": "scaffold",
+            "complete": false
+          }
+        ],
+        "hits": [
+          2,
+          2,
+          1
+        ],
+        "recoveries": 0,
+        "simulatedSeconds": 47.99999999999856,
+        "finish": {
+          "x": 63.21324807725861,
+          "y": 3.4,
+          "z": -5.56545060611338
+        },
+        "cycleAfterClear": 1
+      }
+    },
+    {
+      "name": "Ordinary-input connected gauntlet: maintenance + direct",
+      "pass": true,
+      "frames": 3261,
+      "detail": {
+        "flags": [
+          {
+            "id": "maintenance",
+            "complete": true
+          },
+          {
+            "id": "scaffold",
+            "complete": false
+          }
+        ],
+        "hits": [
+          2,
+          2,
+          1
+        ],
+        "recoveries": 0,
+        "simulatedSeconds": 54.3499999999982,
+        "finish": {
+          "x": 63.21324807725861,
+          "y": 3.4,
+          "z": -5.56545060611338
+        },
+        "cycleAfterClear": 1
+      }
+    },
+    {
+      "name": "Ordinary-input connected gauntlet: direct + scaffold",
+      "pass": false,
+      "frames": 3144,
+      "error": "Error: Hop to 64,-5.1 recovered at frame 72. Safe position {\"x\":59,\"y\":3.4499999999999997,\"z\":12}"
+    },
+    {
+      "name": "Ordinary-input connected gauntlet: maintenance + scaffold",
+      "pass": false,
+      "frames": 3525,
+      "error": "Error: Hop to 64,-5.1 recovered at frame 72. Safe position {\"x\":59,\"y\":3.4499999999999997,\"z\":12}"
+    },
+    {
+      "name": "Leave and ordinary direct return preserve earned detours and reopen the high Double approach",
+      "pass": false,
+      "frames": 985,
+      "error": "Error: Hop to 64,-5.1 recovered at frame 72. Safe position {\"x\":59,\"y\":3.4499999999999997,\"z\":12}"
+    }
+  ]
+}

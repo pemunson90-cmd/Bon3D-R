@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-01T22:19:15.621Z",
+  "tag": "first",
+  "sourceSha256": "dc4e455a6670bad4258c8aca4167561946c9945a4849223dde5a70bd1d5be628",
+  "kind": "Focused deterministic connected-gauntlet simulation evidence; no browser, GPU, physical-device or feel observation",
+  "noRouteTeleportsOrStateEdits": true,
+  "fixedHz": 60,
+  "frames": 21885,
+  "passed": 5,
+  "failed": 5,
+  "results": [
+    {
+      "name": "Ordinary-input connected gauntlet: direct + direct",
+      "pass": false,
+      "frames": 3909,
+      "error": "Error: Double Take did not clear: {\"x\":64,\"y\":-0.2711666666666615,\"z\":1.4}"
+    },
+    {
+      "name": "Ordinary-input connected gauntlet: maintenance + direct",
+      "pass": false,
+      "frames": 4290,
+      "error": "Error: Double Take did not clear: {\"x\":64,\"y\":-0.2711666666666615,\"z\":1.4}"
+    },
+    {
+      "name": "Ordinary-input connected gauntlet: direct + scaffold",
+      "pass": false,
+      "frames": 3242,
+      "error": "Error: Hop to 64,-5.1 recovered at frame 20. Safe position {\"x\":58,\"y\":3.4499999999999997,\"z\":8}"
+    },
+    {
+      "name": "Ordinary-input connected gauntlet: maintenance + scaffold",
+      "pass": false,
+      "frames": 3623,
+      "error": "Error: Hop to 64,-5.1 recovered at frame 20. Safe position {\"x\":58,\"y\":3.4499999999999997,\"z\":8}"
+    },
+    {
+      "name": "Earned maintenance reward lengthens the same Squeeze cycle by exactly two seconds",
+      "pass": true,
+      "frames": 3235,
+      "detail": {
+        "originalCycleSeconds": 7.2,
+        "earnedCycleSeconds": 9.2,
+        "addedClearSeconds": 1.9999999999999991
+      }
+    },
+    {
+      "name": "New save restores earned route choices and high retry without changing campaign data",
+      "pass": true,
+      "frames": 12,
+      "detail": {
+        "retry": {
+          "id": "high-perch",
+          "label": "Counterweight high retry",
+          "pos": {
+            "x": 58,
+            "y": 3.55,
+            "z": 8
+          },
+          "activated": true
+        },
+        "restoredPosition": {
+          "x": 58,
+          "y": 3.5,
+          "z": 8
+        },
+        "schema": "bon3dr-encounter-lab-2"
+      }
+    },
+    {
+      "name": "Ordinary maintenance fall returns to nearby safe entry and traversal remains usable",
+      "pass": true,
+      "frames": 1390,
+      "detail": {
+        "retry": {
+          "id": "maintenance-entry",
+          "label": "Maintenance west landing",
+          "pos": {
+            "x": 8,
+            "y": 0.55,
+            "z": 12
+          },
+          "activated": true
+        },
+        "resumedPosition": {
+          "x": 15.052658108416747,
+          "y": 0.5,
+          "z": 16.999650999359396
+        },
+        "recoveries": 1
+      }
+    },
+    {
+      "name": "Ordinary scaffold fall returns to nearby entry and the first raised jump remains usable",
+      "pass": true,
+      "frames": 1248,
+      "detail": {
+        "retry": {
+          "id": "scaffold-entry",
+          "label": "Scaffold landing",
+          "pos": {
+            "x": 48,
+            "y": 0.55,
+            "z": 12
+          },
+          "activated": true
+        },
+        "resumedPosition": {
+          "x": 50.48409024566476,
+          "y": 1.4000000000000001,
+          "z": 19.23060837442502
+        },
+        "recoveries": 1
+      }
+    },
+    {
+      "name": "Leave and ordinary direct return preserve earned detours and reopen the high Double approach",
+      "pass": false,
+      "frames": 936,
+      "error": "Error: Hop to 64,-5.1 recovered at frame 20. Safe position {\"x\":58,\"y\":3.4499999999999997,\"z\":8}"
+    },
+    {
+      "name": "Legacy v1 save migrates original clears and relays without granting new route rewards",
+      "pass": true,
+      "frames": 0,
+      "detail": {
+        "migratedSchema": "bon3dr-encounter-lab-2",
+        "hits": [
+          2,
+          2,
+          0
+        ],
+        "routes": [
+          {
+            "id": "maintenance",
+            "complete": false
+          },
+          {
+            "id": "scaffold",
+            "complete": false
+          }
+        ],
+        "retry": {
+          "id": "arrival-2",
+          "label": "Double Take arrival",
+          "pos": {
+            "x": 64,
+            "y": 0.55,
+            "z": 8
+          },
+          "activated": true
+        }
+      }
+    }
+  ]
+}

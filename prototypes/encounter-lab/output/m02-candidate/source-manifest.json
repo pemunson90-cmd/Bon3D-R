@@ -1,0 +1,62 @@
+[
+  {
+    "path": "index.html",
+    "sha256": "1325327dc6fa91d13ea0905fafa01c2e222b6ec41baa9668da97e4e307c216e8"
+  },
+  {
+    "path": "src/audio.ts",
+    "sha256": "acdad2ac4c0c31a235c2a319482dad29643dfe739d8c24709fa0f125f4e3afae"
+  },
+  {
+    "path": "src/contracts.ts",
+    "sha256": "da6fff319ef5e48f6febc1eb1a1af07b89c6361f7652a0869a219c67a7ce6247"
+  },
+  {
+    "path": "src/env.d.ts",
+    "sha256": "da5bf71d48cf909584a01c80b445f730507068f5b34c920f352e2bfcf0315e4c"
+  },
+  {
+    "path": "src/input.ts",
+    "sha256": "02edab37c14d401e5c7bbc62b2970f3e2f9b3ea2671579a8ea05a4938331289e"
+  },
+  {
+    "path": "src/lab.ts",
+    "sha256": "57428d4b90a090c27378c4c89ea876fde03a9660dc383d2b747c20125fc649c6"
+  },
+  {
+    "path": "src/main.ts",
+    "sha256": "e0433c1545c8241a35ae6b870f31c5777715292acd60431e193cbe67df9e0b9d"
+  },
+  {
+    "path": "src/menu.ts",
+    "sha256": "50d09369b5f4a9905d482ebf69f8f09fd478d11c3f3280240b0fd73c30e8199f"
+  },
+  {
+    "path": "src/motor/colliders.ts",
+    "sha256": "f4c86560614fd81e72a990b2407e06708c0f72adbec51ab597d5b2d2132fd29e"
+  },
+  {
+    "path": "src/motor/combat.ts",
+    "sha256": "657cdf5770c8856ce22676205ef368d766e1dd67d82207bc7f14b8e4ad42ae14"
+  },
+  {
+    "path": "src/motor/math.ts",
+    "sha256": "3a0e5590e94481ec06bbb956feee32fdf018361d95a0769591a31e76f0660a2d"
+  },
+  {
+    "path": "src/motor/player.ts",
+    "sha256": "bc64849fee3bf1cc0f16837beb1b2e2d54db7eef8d0b61b2087f2ee64ebcf854"
+  },
+  {
+    "path": "src/renderer.ts",
+    "sha256": "d7f72d9d8fe2ccde462947d9e34ae25cdf7be6955e7404924ac9ca1a14552484"
+  },
+  {
+    "path": "src/style.css",
+    "sha256": "1cf4e6f41080908fe4214f7dc44d757d6fde734a1073d5d98eb5a7aed56d1d8d"
+  },
+  {
+    "path": "src/view.ts",
+    "sha256": "d1ce11f94dcc9ba4ba445f8ce900fabdee0b46edb6fd82f2c53db8b2b7798e9e"
+  }
+]

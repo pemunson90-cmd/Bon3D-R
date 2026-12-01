@@ -1,0 +1,87 @@
+[
+  {
+    "Name": "Bon3D-R-Encounter-Lab.html",
+    "Bytes": 932364,
+    "SHA256": "52FD0D3196BCDCC982CB0FB074A08A29A91BDB30960A73F0D82AEDE0E2DD1550"
+  },
+  {
+    "Name": "CONTINUATION.md",
+    "Bytes": 4124,
+    "SHA256": "81D00F5E7FE77BFC3FD5F8527C0719AD64DB25ABC9D1C096789974D499ECA7BE"
+  },
+  {
+    "Name": "source.zip",
+    "Bytes": 104937,
+    "SHA256": "1E537F37472137F58C2E683AE2D40B031579ED94141FC5CB1237018EDA9EDA69"
+  },
+  {
+    "Name": "evidence/gauntlet-results-clearance.json",
+    "Bytes": 2485,
+    "SHA256": "41D68BD5D87240275E4103A760EF9D89DAA8FBFBE3CBAB3DF8B385E6C6BB4628"
+  },
+  {
+    "Name": "evidence/gauntlet-results-first.json",
+    "Bytes": 4357,
+    "SHA256": "94BC65EABECA5096E7C2D6AFF850F324EB443B011B2516A907B3245E39505047"
+  },
+  {
+    "Name": "evidence/gauntlet-results-high-timing.json",
+    "Bytes": 2287,
+    "SHA256": "F88F7AA9F1439FE291032EAA7138E62D871C3410B2A62BD07A739DD556BB5175"
+  },
+  {
+    "Name": "evidence/gauntlet-save-results.json",
+    "Bytes": 1247,
+    "SHA256": "171443EBE5B5A2E640BF1DB9EFE70F6E28B1AA358A913C0D2F55266AE831013A"
+  },
+  {
+    "Name": "evidence/gauntlet-trace-clearance.json",
+    "Bytes": 2317912,
+    "SHA256": "CD722B02C466154221E6EAEE02A3C291DD93CEA4BF29B8D7EDAE27AF4BE86288"
+  },
+  {
+    "Name": "evidence/gauntlet-trace-first.json",
+    "Bytes": 3624826,
+    "SHA256": "9D87C2514C988D139D69CCD9FD5D82ACFB716B7870362B2533C96D0B6FB60B5F"
+  },
+  {
+    "Name": "evidence/gauntlet-trace-high-timing.json",
+    "Bytes": 1410268,
+    "SHA256": "25FAFE0B1566630867D778504CDEAB05DE92303AF642C32350D27645DCEBF359"
+  },
+  {
+    "Name": "evidence/gauntlet-view-first-results.json",
+    "Bytes": 4363,
+    "SHA256": "A0F27F059FBA87A679D29265EE7392D70F7ADE59AA311F4548F5C9BCB1AA06C5"
+  },
+  {
+    "Name": "evidence/gauntlet-view-results.json",
+    "Bytes": 4533,
+    "SHA256": "998DBE7ADEF16F713E49224E1744B126D127BC7592B13F825D9B9DBB994231F1"
+  },
+  {
+    "Name": "evidence/input-results.json",
+    "Bytes": 4144,
+    "SHA256": "E47CF5DF4BC6A7FCF82016BEBD45F1B1E50AB8B0E9245607B3A16D3CFD83DA12"
+  },
+  {
+    "Name": "evidence/route-results.json",
+    "Bytes": 3492,
+    "SHA256": "EC3B33F85CEE528AACE30DA7118B8E6815FBB083F24B09B7B86A05A32EA5EA6B"
+  },
+  {
+    "Name": "evidence/route-trace.json",
+    "Bytes": 122192,
+    "SHA256": "679C69078BE3E73C48699BF76FE5DFC89956DBEA259C6832242948C28ED224ED"
+  },
+  {
+    "Name": "evidence/typecheck.txt",
+    "Bytes": 58,
+    "SHA256": "BBA0FE170AA33744C22B226F17DAC14C51910973ED88D718B14A085CD6E18050"
+  },
+  {
+    "Name": "evidence/view-results.json",
+    "Bytes": 3206,
+    "SHA256": "C57645B428E5BE0FD029B462E98BBB0E0050C4A5354E66EF8E2466CB10E6B765"
+  }
+]

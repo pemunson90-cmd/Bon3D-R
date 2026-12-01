@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-01T22:22:59.862Z",
+  "tag": "high-timing",
+  "scope": "high",
+  "sourceSha256": "d56f1b7d52a0fe0ad329ad4f5debbe6c167c4c012809307e1382863aa4e47ee4",
+  "kind": "Focused deterministic connected-gauntlet simulation evidence; no browser, GPU, physical-device or feel observation",
+  "noRouteTeleportsOrStateEdits": true,
+  "fixedHz": 60,
+  "frames": 8164,
+  "passed": 3,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Ordinary-input connected gauntlet: direct + scaffold",
+      "pass": true,
+      "frames": 3314,
+      "detail": {
+        "flags": [
+          {
+            "id": "maintenance",
+            "complete": false
+          },
+          {
+            "id": "scaffold",
+            "complete": true
+          }
+        ],
+        "hits": [
+          2,
+          2,
+          1
+        ],
+        "recoveries": 0,
+        "simulatedSeconds": 55.23333333333148,
+        "finish": {
+          "x": 63.14830723532924,
+          "y": 3.4,
+          "z": -5.508493817886898
+        },
+        "cycleAfterClear": 1
+      }
+    },
+    {
+      "name": "Ordinary-input connected gauntlet: maintenance + scaffold",
+      "pass": true,
+      "frames": 3695,
+      "detail": {
+        "flags": [
+          {
+            "id": "maintenance",
+            "complete": true
+          },
+          {
+            "id": "scaffold",
+            "complete": true
+          }
+        ],
+        "hits": [
+          2,
+          2,
+          1
+        ],
+        "recoveries": 0,
+        "simulatedSeconds": 61.58333333333112,
+        "finish": {
+          "x": 63.14830723532924,
+          "y": 3.4,
+          "z": -5.508493817886898
+        },
+        "cycleAfterClear": 1
+      }
+    },
+    {
+      "name": "Leave and ordinary direct return preserve earned detours and reopen the high Double approach",
+      "pass": true,
+      "frames": 1155,
+      "detail": {
+        "flags": [
+          {
+            "id": "maintenance",
+            "complete": true
+          },
+          {
+            "id": "scaffold",
+            "complete": true
+          }
+        ],
+        "hits": [
+          2,
+          2,
+          1
+        ],
+        "finalPosition": {
+          "x": 63.14830723532924,
+          "y": 3.4,
+          "z": -5.508493817886898
+        }
+      }
+    }
+  ]
+}

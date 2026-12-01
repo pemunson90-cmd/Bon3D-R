@@ -1,0 +1,72 @@
+[
+  {
+    "Name": "Bon3D-R-Encounter-Lab.html",
+    "Bytes": 932275,
+    "SHA256": "E5387ABC5BC67D97B2D9A4959256BA79840E7F4E05145382BDC57F8FD71123ED"
+  },
+  {
+    "Name": "CONTINUATION.md",
+    "Bytes": 4549,
+    "SHA256": "C19F844B8F62CED51702C845D4811693DB57A984D7773DE37FC73B82CF5C3C13"
+  },
+  {
+    "Name": "source.zip",
+    "Bytes": 93508,
+    "SHA256": "DA92417DA600F269957DB687A7A0AC0B0C71354246642F97A55F6A18B9A85509"
+  },
+  {
+    "Name": "evidence/gauntlet-results-clearance.json",
+    "Bytes": 2485,
+    "SHA256": "41D68BD5D87240275E4103A760EF9D89DAA8FBFBE3CBAB3DF8B385E6C6BB4628"
+  },
+  {
+    "Name": "evidence/gauntlet-results-first.json",
+    "Bytes": 4357,
+    "SHA256": "94BC65EABECA5096E7C2D6AFF850F324EB443B011B2516A907B3245E39505047"
+  },
+  {
+    "Name": "evidence/gauntlet-results-high-timing.json",
+    "Bytes": 2287,
+    "SHA256": "F88F7AA9F1439FE291032EAA7138E62D871C3410B2A62BD07A739DD556BB5175"
+  },
+  {
+    "Name": "evidence/gauntlet-trace-clearance.json",
+    "Bytes": 2317912,
+    "SHA256": "CD722B02C466154221E6EAEE02A3C291DD93CEA4BF29B8D7EDAE27AF4BE86288"
+  },
+  {
+    "Name": "evidence/gauntlet-trace-first.json",
+    "Bytes": 3624826,
+    "SHA256": "9D87C2514C988D139D69CCD9FD5D82ACFB716B7870362B2533C96D0B6FB60B5F"
+  },
+  {
+    "Name": "evidence/gauntlet-trace-high-timing.json",
+    "Bytes": 1410268,
+    "SHA256": "25FAFE0B1566630867D778504CDEAB05DE92303AF642C32350D27645DCEBF359"
+  },
+  {
+    "Name": "evidence/input-results.json",
+    "Bytes": 4144,
+    "SHA256": "E47CF5DF4BC6A7FCF82016BEBD45F1B1E50AB8B0E9245607B3A16D3CFD83DA12"
+  },
+  {
+    "Name": "evidence/route-results.json",
+    "Bytes": 3492,
+    "SHA256": "EC3B33F85CEE528AACE30DA7118B8E6815FBB083F24B09B7B86A05A32EA5EA6B"
+  },
+  {
+    "Name": "evidence/route-trace.json",
+    "Bytes": 122192,
+    "SHA256": "679C69078BE3E73C48699BF76FE5DFC89956DBEA259C6832242948C28ED224ED"
+  },
+  {
+    "Name": "evidence/typecheck.txt",
+    "Bytes": 58,
+    "SHA256": "913C91D0A1AB99C865E3A20C440C13711FA6E12FB8AE04E8123A2F4F7BB96679"
+  },
+  {
+    "Name": "evidence/view-results.json",
+    "Bytes": 3206,
+    "SHA256": "C57645B428E5BE0FD029B462E98BBB0E0050C4A5354E66EF8E2466CB10E6B765"
+  }
+]

@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-01T22:12:21.948Z",
+  "kind": "Scoped event/input/menu evidence with minimal DOM and gamepad fixtures; not browser or physical-device acceptance",
+  "passed": 6,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Keyboard emits one jump/Poke edge, sustained glide hold, then clean release",
+      "pass": true,
+      "detail": {
+        "first": {
+          "mx": 0,
+          "mz": 1,
+          "jump": true,
+          "jumpHeld": true,
+          "attack": true,
+          "charge": false,
+          "interact": false,
+          "ability": false,
+          "form": false,
+          "railX": 0,
+          "menuY": 1,
+          "skip": false
+        },
+        "next": {
+          "mx": 0,
+          "mz": 1,
+          "jump": false,
+          "jumpHeld": true,
+          "attack": false,
+          "charge": false,
+          "interact": false,
+          "ability": false,
+          "form": false,
+          "railX": 0,
+          "menuY": 1,
+          "skip": false
+        },
+        "released": {
+          "mx": 0,
+          "mz": 0,
+          "jump": false,
+          "jumpHeld": false,
+          "attack": false,
+          "charge": false,
+          "interact": false,
+          "ability": false,
+          "form": false,
+          "railX": 0,
+          "menuY": 0,
+          "skip": false
+        }
+      }
+    },
+    {
+      "name": "Gamepad vocabulary and disconnect clear ordinary actions",
+      "pass": true,
+      "detail": {
+        "state": {
+          "mx": -0.6,
+          "mz": 0.8,
+          "jump": true,
+          "jumpHeld": true,
+          "attack": true,
+          "charge": true,
+          "interact": true,
+          "ability": false,
+          "form": true,
+          "railX": 0.6,
+          "menuY": 0.8,
+          "skip": false
+        },
+        "disconnected": {
+          "mx": 0,
+          "mz": 0,
+          "jump": false,
+          "jumpHeld": false,
+          "attack": false,
+          "charge": false,
+          "interact": false,
+          "ability": false,
+          "form": false,
+          "railX": 0,
+          "menuY": 0,
+          "skip": false
+        }
+      }
+    },
+    {
+      "name": "Touch move, jump and Poke own separate pointers and cancellation releases each",
+      "pass": true,
+      "detail": {
+        "simultaneous": {
+          "mx": 0,
+          "mz": 0.9633431085043989,
+          "jump": true,
+          "jumpHeld": true,
+          "attack": true,
+          "charge": false,
+          "interact": false,
+          "ability": false,
+          "form": false,
+          "railX": 0,
+          "menuY": 0.9633431085043989,
+          "skip": false
+        },
+        "jumpCancelled": {
+          "mx": 0,
+          "mz": 0.9633431085043989,
+          "jump": false,
+          "jumpHeld": false,
+          "attack": false,
+          "charge": false,
+          "interact": false,
+          "ability": false,
+          "form": false,
+          "railX": 0,
+          "menuY": 0.9633431085043989,
+          "skip": false
+        },
+        "released": {
+          "mx": 0,
+          "mz": 0,
+          "jump": false,
+          "jumpHeld": false,
+          "attack": false,
+          "charge": false,
+          "interact": false,
+          "ability": false,
+          "form": false,
+          "railX": 0,
+          "menuY": 0,
+          "skip": false
+        }
+      }
+    },
+    {
+      "name": "Keyboard menu traps Tab, skips unavailable choices and activates once per Enter edge",
+      "pass": true,
+      "detail": {
+        "activated": 2,
+        "hiddenAndDisabledSkipped": true
+      }
+    },
+    {
+      "name": "Controller can reach practice, choose encounter, activate GO and invoke safe back",
+      "pass": true,
+      "detail": {
+        "selection": 1,
+        "goActivations": 1,
+        "backCalls": 1
+      }
+    },
+    {
+      "name": "Boot markup keeps all playable start choices disabled until renderer initialization",
+      "pass": true,
+      "detail": {
+        "initiallyDisabled": [
+          "start",
+          "resume",
+          "practice-go"
+        ],
+        "method": "Source and markup inspection, no DOM rendering"
+      }
+    }
+  ]
+}

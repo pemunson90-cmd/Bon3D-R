@@ -1,0 +1,11 @@
+{
+  "name": "bon3d-r-encounter-lab-candidate",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "node scripts/typecheck.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}

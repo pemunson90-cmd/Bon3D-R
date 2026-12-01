@@ -1,0 +1,9 @@
+{
+  "candidate": true,
+  "tag": "m02-candidate",
+  "bytes": 899936,
+  "sha256": "6b2efe25b5904eb1f4a6f34ab8d6748f4afad1417f64a4b4b846126a581dd93b",
+  "sourceSha256": "5a853de237c90b726c23e0fef94e3d47ef5b5717de7e66726a57ae0bfe62c780",
+  "externalRuntimeAssets": 0,
+  "browserObserved": false
+}
