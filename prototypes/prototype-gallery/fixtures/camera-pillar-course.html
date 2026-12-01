@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pillar Camera Course</title>
+<style>
+  :root { color-scheme: dark; font: 15px system-ui, sans-serif; color: #eff4fb; background: #171e2b; }
+  body { max-width: 840px; margin: 0 auto; padding: clamp(12px, 3vw, 26px); }
+  h1 { margin: 4px 0; font: 700 clamp(26px, 5vw, 44px) Georgia, serif; color: #f6bdab; }
+  p { margin: 6px 0 12px; color: #d9e1ee; }
+  small { color: #bdcadb; }
+  svg { display: block; width: 100%; height: auto; border: 1px solid #596e86; border-radius: 14px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { min-width: 46px; min-height: 44px; padding: 8px 12px; border: 1px solid #8197af; border-radius: 8px; background: #29394e; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  button:focus-visible { outline: 3px solid #f6bdab; outline-offset: 2px; }
+  button[aria-pressed="true"] { background: #3a5a62; }
+  #readout { color: #95dfd9; font-weight: 600; }
+  #status { min-height: 1.5em; }
+</style>
+<main>
+  <small>Standalone gallery demo · Non-canon</small>
+  <h1>Pillar Camera Course</h1>
+  <p>Light both beacons, then reach the far doorway. Toggle camera retraction to compare the view near pillars.</p>
+  <svg viewBox="0 0 600 302" role="img" aria-label="A side view of a pillar course with a camera position strip below">
+    <defs>
+      <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1d2b4a"/><stop offset="1" stop-color="#624964"/></linearGradient>
+      <pattern id="masonry" width="32" height="22" patternUnits="userSpaceOnUse"><path d="M0 1h32m-16 0v11m-16 0h32m-32 0v10" fill="none" stroke="#d0959a" stroke-opacity=".22"/></pattern>
+      <clipPath id="scene"><rect x="0" y="0" width="600" height="216"/></clipPath>
+    </defs>
+    <g clip-path="url(#scene)">
+      <rect width="600" height="216" fill="url(#sky)"/>
+      <circle cx="474" cy="46" r="30" fill="#f6bcaa"/>
+      <path d="M0 161V98l26-22 28 22v27h42v-23l35-31 34 31v37h34V86l34-26 34 26v39h37V92l42-33 45 33v36h35V83l35-29 31 29v51h23V101l34-29 34 29v20h23v42z" fill="#33324c"/>
+      <path d="M0 176Q130 160 234 167t366-1v50H0z" fill="#222234" stroke="#7b626d" stroke-width="2"/>
+      <g id="scenery"></g>
+      <g id="hero">
+        <ellipse cy="5" rx="19" ry="5" fill="#16182c"/>
+        <path d="M-10 2l6-11h8l6 11m-18-15-10 6m26-6 10 6" fill="none" stroke="#9ee2d9" stroke-width="4" stroke-linecap="round"/>
+        <circle cy="-24" r="12" fill="#f5f6e8" stroke="#262c3e" stroke-width="2"/>
+        <path d="M-5-24h1m8 0h1" stroke="#292b41" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <g id="pillars"></g>
+    </g>
+    <rect y="216" width="600" height="86" fill="#181f2e"/>
+    <text x="22" y="238" fill="#d2dfef" font-size="14">Camera trace</text>
+    <path d="M37 266H562" stroke="#597088" stroke-width="3"/>
+    <g id="trace"></g>
+    <path id="ray" d="" stroke="#f6bdab" stroke-width="4" stroke-linecap="round"/>
+    <circle id="camera" cy="266" r="6" fill="#f6bdab"/>
+    <circle id="target" cy="266" r="6" fill="#9ee2d9"/>
+    <text x="22" y="290" fill="#f6bdab" font-size="12">Camera</text>
+    <text x="78" y="290" fill="#9ee2d9" font-size="12">Player</text>
+  </svg>
+  <p id="readout"></p>
+  <p id="status" role="status" aria-live="polite"></p>
+  <div class="controls" aria-label="Camera course controls">
+    <button type="button" id="left" aria-label="Move left">←</button>
+    <button type="button" id="right" aria-label="Move right">→</button>
+    <button type="button" id="light">Light beacon</button>
+    <button type="button" id="mode" aria-pressed="false">Auto retract</button>
+    <button type="button" id="reset">Reset</button>
+  </div>
+  <p><small>Move with ← and → or A and D. Press E to light a beacon, or C to toggle the camera mode.</small></p>
+</main>
+<script>
+  const walls = [3.4, 6.4];
+  const beacons = [4, 7];
+  const doorway = 10;
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const scenery = document.querySelector('#scenery');
+  const pillars = document.querySelector('#pillars');
+  const hero = document.querySelector('#hero');
+  const trace = document.querySelector('#trace');
+  const mode = document.querySelector('#mode');
+  const status = document.querySelector('#status');
+  const readout = document.querySelector('#readout');
+  const ray = document.querySelector('#ray');
+  const camera = document.querySelector('#camera');
+  const target = document.querySelector('#target');
+  let position, retract, lit, finished;
+
+  function add(parent, tag, attributes) {
+    const node = document.createElementNS(svgNS, tag);
+    Object.entries(attributes).forEach(([name, value]) => node.setAttribute(name, value));
+    parent.append(node);
+    return node;
+  }
+
+  const mapX = x => 144 + x * 41;
+  walls.forEach(x => add(trace, 'rect', {x: mapX(x) - 4, y: 256, width: 8, height: 20, rx: 2, fill: '#69788b'}));
+
+  function update(message) {
+    const back = position - 2.35;
+    const obstruction = walls.findLast(wall => wall > back && wall < position);
+    const blocked = obstruction !== undefined;
+    const cameraPosition = retract && blocked ? obstruction + 0.15 : back;
+    const screenScale = retract && blocked ? 110 : 84;
+    const screenX = value => 300 + (value - position) * screenScale;
+
+    scenery.replaceChildren();
+    pillars.replaceChildren();
+    const exitX = screenX(doorway);
+    add(scenery, 'path', {d: `M${exitX - 23} 171v-49q23-42 46 0v49z`, fill: lit.size === 2 ? '#77b9a8' : '#1a2230', stroke: '#f1b796', 'stroke-width': 3});
+    beacons.forEach(point => {
+      const x = screenX(point);
+      add(scenery, 'path', {d: `M${x - 13} 147h26l-6 10v14h-14v-14z`, fill: '#8c697f', stroke: '#e0a1a3', 'stroke-width': 2});
+      add(scenery, 'circle', {cx: x, cy: 137, r: lit.has(point) ? 11 : 6, fill: lit.has(point) ? '#ffd888' : '#8d83a7'});
+    });
+    walls.forEach(wall => {
+      const coversHero = wall > cameraPosition && wall < position;
+      const x = coversHero ? 300 : screenX(wall);
+      const width = coversHero ? 132 : 34;
+      const parent = coversHero ? pillars : scenery;
+      const attributes = {x: x - width / 2, y: 17, width, height: 157, rx: 4};
+      add(parent, 'rect', {...attributes, fill: coversHero ? '#44334d' : '#695366', stroke: '#956c83', 'stroke-width': 2});
+      add(parent, 'rect', {...attributes, fill: 'url(#masonry)'});
+    });
+    hero.setAttribute('transform', `translate(300 171) scale(${retract && blocked ? 1.15 : 1})`);
+    camera.setAttribute('cx', mapX(cameraPosition));
+    target.setAttribute('cx', mapX(position));
+    ray.setAttribute('d', `M${mapX(cameraPosition)} 266H${mapX(position)}`);
+    mode.setAttribute('aria-pressed', String(retract));
+    const view = blocked ? (retract ? 'Camera retracted' : 'Pillar blocks the view') : 'View clear';
+    readout.textContent = `${lit.size}/2 lit · ${retract ? 'Auto retract' : 'Fixed camera'} · ${view}`;
+    status.textContent = message;
+  }
+
+  function reset() {
+    position = 0;
+    retract = false;
+    lit = new Set();
+    finished = false;
+    update('Follow the course to the first beacon.');
+  }
+
+  function move(step) {
+    if (finished) return;
+    const next = position + step;
+    if (next < 0 || next > doorway) return;
+    position = next;
+    finished = position === doorway && lit.size === beacons.length;
+    if (finished) update('Both beacons lit. Course complete!');
+    else if (position === doorway) update('Light both beacons to open the doorway.');
+    else update(beacons.includes(position) ? 'Beacon within reach. Press E or tap Light beacon.' : 'Keep moving along the course.');
+  }
+
+  function light() {
+    if (finished) return;
+    if (beacons.includes(position)) {
+      lit.add(position);
+      update('Beacon lit.');
+    } else update('Move alongside a beacon to light it.');
+  }
+
+  function toggle() {
+    retract = !retract;
+    update(finished ? 'Both beacons lit. Course complete!' : 'Camera mode changed.');
+  }
+
+  document.querySelector('#left').addEventListener('click', () => move(-1));
+  document.querySelector('#right').addEventListener('click', () => move(1));
+  document.querySelector('#light').addEventListener('click', light);
+  document.querySelector('#reset').addEventListener('click', reset);
+  mode.addEventListener('click', toggle);
+  document.addEventListener('keydown', event => {
+    const key = event.key.toLowerCase();
+    if (key === 'arrowleft' || key === 'arrowright') event.preventDefault();
+    if (key === 'arrowleft' || key === 'a') move(-1);
+    if (key === 'arrowright' || key === 'd') move(1);
+    if (key === 'e') light();
+    if (key === 'r') reset();
+    if (key === 'c' && !event.repeat) toggle();
+  });
+  reset();
+</script>
+</html>

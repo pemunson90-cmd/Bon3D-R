@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dead End Rooftops</title>
+<style>
+  :root { color-scheme: dark; font: 15px system-ui, sans-serif; background: #151020; color: #fff4e7; }
+  body { max-width: 840px; margin: 0 auto; padding: clamp(12px, 3vw, 26px); }
+  h1 { margin: 4px 0; font: 700 clamp(26px, 5vw, 44px) Georgia, serif; color: #ffd58c; }
+  p { margin: 6px 0 12px; color: #e2d0e4; }
+  small { color: #f1bfb4; }
+  svg { display: block; width: 100%; height: auto; border: 1px solid #5e416f; border-radius: 14px; }
+  .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  button { min-width: 46px; min-height: 44px; padding: 8px 12px; border: 1px solid #9b789e; border-radius: 8px; background: #30203f; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  button:focus-visible { outline: 3px solid #ffd58c; outline-offset: 2px; }
+  #status { min-height: 1.5em; color: #ffd58c; }
+</style>
+<main>
+  <small>Standalone gallery demo · Non-canon</small>
+  <h1>Dead End Rooftops</h1>
+  <p>Follow the connected roofs, pick up three bell clappers, and reach the bell at the far corner.</p>
+  <svg viewBox="0 0 600 340" role="img" aria-label="A moonlit grid of connected rooftops above Dead End">
+    <defs>
+      <linearGradient id="night" x2="0" y2="1"><stop stop-color="#211531"/><stop offset="1" stop-color="#43263f"/></linearGradient>
+      <pattern id="tiles" width="18" height="14" patternUnits="userSpaceOnUse"><path d="M0 1h18m-9 0v6m-9 0h18m-18 0v7" fill="none" stroke="#cf87a2" stroke-opacity=".18"/></pattern>
+    </defs>
+    <rect width="600" height="340" fill="url(#night)"/>
+    <circle cx="510" cy="70" r="48" fill="#ffdca2"/>
+    <path d="M0 302V149l42-23 39 23v29h25v-73l37-26 40 26v163h27V146l43-30 47 30v137h17V126l38-29 50 29v69h26V150l40-31 49 31v128h36V174l44-43v209H0z" fill="#2b1a37"/>
+    <path d="M0 340v-76h51v-27h69v67h34v-53h53v-41h43v94h39v-63h67v29h67v-61h58v77h45v-49h74v103z" fill="#211429"/>
+    <g id="roofs"></g>
+    <g id="markers"></g>
+    <g id="player">
+      <ellipse cy="12" rx="18" ry="5" fill="#2a1c31" opacity=".65"/>
+      <path d="M-9 10l4-7h10l4 7M-13 0l5-5m21 5-5-5" fill="none" stroke="#68daf1" stroke-width="4" stroke-linecap="round"/>
+      <circle cy="-9" r="10" fill="#d4f9ff" stroke="#271b31" stroke-width="2"/>
+      <path d="M-4-9h1m6 0h1" stroke="#271b31" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </svg>
+  <p id="status" role="status" aria-live="polite"></p>
+  <div class="controls" aria-label="Movement controls">
+    <button type="button" data-move="-1,0" aria-label="Move left">←</button>
+    <button type="button" data-move="0,-1" aria-label="Move up">↑</button>
+    <button type="button" data-move="0,1" aria-label="Move down">↓</button>
+    <button type="button" data-move="1,0" aria-label="Move right">→</button>
+    <button type="button" id="reset">Reset</button>
+  </div>
+  <p><small>Move with arrows, WASD, or the onscreen controls.</small></p>
+</main>
+<script>
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const status = document.querySelector('#status');
+  const player = document.querySelector('#player');
+  const roofs = document.querySelector('#roofs');
+  const markers = document.querySelector('#markers');
+  const map = ['...##B', '##C#..', '.#.#C#', 'SC##.#'];
+  const positions = [...map.join('')].filter(cell => cell === 'C').length;
+  const keys = {arrowleft: [-1, 0], a: [-1, 0], arrowup: [0, -1], w: [0, -1], arrowright: [1, 0], d: [1, 0], arrowdown: [0, 1], s: [0, 1]};
+  let x, y, collected, finished;
+
+  function shape(parent, tag, attributes) {
+    const node = document.createElementNS(svgNS, tag);
+    Object.entries(attributes).forEach(([name, value]) => node.setAttribute(name, value));
+    parent.append(node);
+    return node;
+  }
+
+  map.forEach((row, rowIndex) => [...row].forEach((cell, column) => {
+    if (cell === '.') return;
+    const cx = 71 + column * 92;
+    const cy = 76 + rowIndex * 64;
+    shape(roofs, 'rect', {x: cx - 42, y: cy - 24, width: 84, height: 54, rx: 5, fill: '#100e19'});
+    if (row[column + 1] && row[column + 1] !== '.') shape(roofs, 'path', {d: `M${cx + 40} ${cy}h13`, stroke: '#e2a08f', 'stroke-width': 8});
+    if (map[rowIndex + 1]?.[column] && map[rowIndex + 1][column] !== '.') shape(roofs, 'path', {d: `M${cx} ${cy + 22}v22`, stroke: '#e2a08f', 'stroke-width': 8});
+    shape(roofs, 'rect', {x: cx - 42, y: cy - 24, width: 84, height: 47, rx: 5, fill: '#714158', stroke: '#d694a0'});
+    shape(roofs, 'rect', {x: cx - 42, y: cy - 24, width: 84, height: 47, rx: 5, fill: 'url(#tiles)'});
+    if (cell === 'C') shape(markers, 'path', {id: `clapper-${column}-${rowIndex}`, d: `M${cx} ${cy - 12}l9 12-9 12-9-12z`, fill: '#ffd182', stroke: '#3b2630', 'stroke-width': 3});
+    if (cell === 'B') shape(markers, 'path', {d: `M${cx - 14} ${cy + 8}h28l-4-6v-8a10 10 0 0 0-20 0v8zm11 3h6l-3 5z`, fill: '#ffd182'});
+  }));
+
+  function update(message) {
+    player.setAttribute('transform', `translate(${71 + x * 92} ${76 + y * 64})`);
+    status.textContent = `${collected.size}/${positions} clappers. ${message}`;
+  }
+
+  function reset() {
+    x = 0;
+    y = 3;
+    collected = new Set();
+    finished = false;
+    [...markers.children].forEach(node => node.removeAttribute('visibility'));
+    update('Find a route to the bell.');
+  }
+
+  function move(dx, dy) {
+    if (finished) return;
+    const cell = map[y + dy]?.[x + dx];
+    if (!cell || cell === '.') {
+      update('The roof ends here. Look for a bridge.');
+      return;
+    }
+    x += dx;
+    y += dy;
+    if (cell === 'C') {
+      const id = `clapper-${x}-${y}`;
+      if (!collected.has(id)) {
+        collected.add(id);
+        document.getElementById(id).setAttribute('visibility', 'hidden');
+        update('Clapper collected.');
+        return;
+      }
+    }
+    if (cell === 'B') {
+      finished = collected.size === positions;
+      update(finished ? 'Bell rung. Route complete!' : 'The bell still needs its missing clappers.');
+      return;
+    }
+    update('Keep following the bridges.');
+  }
+
+  document.addEventListener('keydown', event => {
+    const key = event.key.toLowerCase();
+    if (keys[key]) {
+      event.preventDefault();
+      move(...keys[key]);
+    }
+    if (key === 'r') reset();
+  });
+  document.querySelectorAll('[data-move]').forEach(button => button.addEventListener('click', () => move(...button.dataset.move.split(',').map(Number))));
+  document.querySelector('#reset').addEventListener('click', reset);
+  reset();
+</script>
+</html>

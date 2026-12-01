@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob: data:; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; worker-src blob:; frame-src 'self' about: blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Bon3D/R | Private playtest gallery</title>
+<style>:root{color-scheme:dark;--bg:#101918;--panel:#182422;--line:#3a4840;--text:#eceee3;--muted:#b3bdb0;--lime:#d4f596;--amber:#f8be80;--blue:#a3d5dc;--purple:#ccb0e9;font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#273b2c66,transparent 55%),var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}button,.file-button{min-height:44px;border:1px solid #60705c;border-radius:7px;background:#24332c;color:var(--text);padding:9px 14px;cursor:pointer;font-weight:650}button:hover,.file-button:hover{background:#3b4b38;border-color:var(--lime)}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--lime);color:#142319;border-color:var(--lime)}.primary:hover{background:#e2ffb4;color:#142319}.quiet{background:transparent}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.file-button:focus-within{outline:3px solid var(--amber);outline-offset:3px}a{color:var(--lime)}input,textarea,select{display:block;width:100%;background:#101a17;border:1px solid #53634f;border-radius:5px;color:var(--text);padding:10px 11px;min-height:44px;min-width:0}textarea{resize:vertical}label{display:block;font-size:.8rem;font-weight:650;color:#ced5c6}label>input,label>select,label>textarea{margin-top:6px}input::placeholder,textarea::placeholder{color:#9da997}p{margin:.65em 0}h1,h2,h3{line-height:1.12;margin:0;font-weight:650}h1{font-family:Georgia,serif;font-size:clamp(2.8rem,5.8vw,5rem);letter-spacing:-.045em;max-width:900px}h2{font-size:1.5rem}h3{font-size:1.35rem}.masthead{display:flex;align-items:center;gap:24px;padding:24px 4vw;border-bottom:1px solid var(--line)}.brand{display:flex;gap:12px;align-items:center;margin-right:auto}.brand-mark{font-family:Georgia,serif;font-size:24px;border:1px solid #8b9c70;border-radius:50%;width:56px;height:56px;display:grid;place-items:center;color:var(--lime);transform:rotate(-9deg)}.brand strong{display:block;font-size:20px}.brand div>span{display:block;font-size:9px;letter-spacing:.18em;color:var(--muted)}.local-badge{font-size:12px;white-space:nowrap;color:var(--muted)}.local-badge>span{display:inline-block;width:7px;height:7px;background:var(--lime);border-radius:50%;margin-right:6px}main{max-width:1600px;margin:auto;padding:0 4vw}.intro{padding:54px 0 36px;display:flex;justify-content:space-between;gap:36px;align-items:center}.eyebrow{font-size:.65rem;letter-spacing:.17em;font-weight:750;color:var(--lime);margin:0 0 12px}.lede{font-size:1rem;color:var(--muted);margin-top:20px}.session-overview{border-left:1px solid #71805a;padding:8px 0 8px 28px;min-width:230px;display:flex;flex-direction:column;gap:8px}.session-overview strong{font-family:Georgia,serif;font-size:2.5rem;font-weight:400}.session-overview>.eyebrow{margin:0}.session-overview>span:not(.eyebrow){font-size:.8rem;color:var(--muted)}.session-overview button{margin-top:8px}.notice{font-size:.85rem;background:#24372a;border:1px solid #4c684a;padding:12px 16px;border-radius:7px;margin:0 0 30px}.notice.error{background:#452d28;border-color:#a47154;color:#ffe1b9}.workbench{display:grid;grid-template-columns:minmax(0,1fr) 345px;gap:32px;align-items:start}.section-title{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}.section-title .eyebrow{margin-bottom:6px}.count{font-size:.8rem;color:var(--muted)}.filters{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:10px;margin-bottom:22px}.filters input,.filters select{font-size:.82rem;padding:9px}.candidate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#1b2823;display:flex;flex-direction:column}.card.selected{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime)}.card-art{height:110px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;padding:16px;background:linear-gradient(145deg,#47623e,#192a26);border-bottom:1px solid #617554}.card-art:before{content:"";position:absolute;width:145px;height:145px;border:1px solid #e1efb66b;border-radius:50%;right:24px;top:-25px;box-shadow:0 0 0 18px #d4f5960a,0 0 0 38px #d4f59609}.card-art:after{content:"";position:absolute;width:140px;height:70px;right:38px;bottom:-21px;background:repeating-linear-gradient(100deg,transparent 0 17px,#edf5c751 18px 19px);transform:rotate(-15deg)}.card-art.city{background:linear-gradient(145deg,#384d67,#18282f);border-color:#486881}.card-art.wood{background:linear-gradient(145deg,#655137,#273627);border-color:#7a7751}.card-art.system{background:linear-gradient(145deg,#5b436a,#272435);border-color:#6d5575}.card-number{font:46px/1 Georgia,serif;position:relative;z-index:1;color:#e9f2dcbb}.card-art .world-label{position:relative;z-index:1;text-transform:uppercase;font-size:.65rem;font-weight:750;letter-spacing:.12em;max-width:65%;overflow-wrap:anywhere}.card-body{padding:20px;display:flex;flex-direction:column;gap:13px;flex:1}.card-top{display:flex;gap:8px;align-items:center;justify-content:space-between}.pill{font-size:.66rem;padding:3px 8px;border:1px solid #627457;border-radius:20px;color:var(--lime);overflow-wrap:anywhere}.state-pill{font-size:.66rem;color:var(--muted)}.card h3,.card p{overflow-wrap:anywhere}.card p{font-size:.86rem;color:var(--muted);margin:0}.card-build{font:11px/1.5 ui-monospace,Consolas,monospace;color:#c8d0bb;overflow-wrap:anywhere}.card details{font-size:.8rem}.card details p{margin:8px 0}.card summary{cursor:pointer;color:var(--lime)}.fingerprint{font:11px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;user-select:all}.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.card-actions button{font-size:.8rem;flex:1}.queue-toggle{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:400}.queue-toggle input{width:19px;height:19px;min-height:0;margin:0;accent-color:var(--lime)}.panel{background:var(--panel);border:1px solid var(--line);padding:24px;border-radius:10px}.notebook{position:sticky;top:18px}.notebook label{margin-bottom:15px}.notebook h2{font-family:Georgia,serif;font-size:1.75rem}.notebook-icon{color:var(--lime);font-size:2rem}.two-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}hr{border:0;border-top:1px solid var(--line);margin:22px 0}#selected-summary{font-size:.85rem;margin-bottom:20px;overflow-wrap:anywhere}#selected-summary strong{display:block;font-size:1rem;color:var(--lime)}#selected-summary small{display:block;margin-top:8px;color:var(--muted)}.muted{font-size:.75rem;color:var(--muted);line-height:1.6}.button-row{display:flex;flex-wrap:wrap;gap:8px}.button-row button{flex:1;font-size:.8rem}.file-button{position:relative;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;font-size:.85rem}.file-button input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}.notebook .file-button{margin-top:12px;margin-bottom:0}.session-footer{display:flex;align-items:center;gap:30px;justify-content:space-between;margin:32px 0 20px}.session-footer h2{font-size:1.2rem}.session-footer p{font-size:.85rem;color:var(--muted);max-width:600px}.session-footer .button-row{min-width:290px}.guide{border-bottom:1px solid var(--line);padding:10px 0 24px;font-size:.85rem;color:var(--muted)}.guide summary{cursor:pointer;color:var(--text)}.guide div{max-width:1000px}.guide p{margin:15px 0}.import-panel{margin-bottom:32px}.import-panel>p{max-width:1000px;font-size:.85rem}.import-controls{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:22px 0}.import-controls>span{font-size:.8rem;color:var(--muted)}.review-row{padding:15px;background:#111e18;border:1px solid var(--line);border-radius:6px;margin:12px 0;overflow-wrap:anywhere}.review-row label{display:flex;gap:12px;align-items:center;font-size:1rem}.review-row input[type=checkbox]{width:20px;min-height:20px;margin:0}.review-row p{font-size:.8rem}.review-row .metadata-edit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.metadata-edit label{display:block;font-size:.75rem}.empty{text-align:center;padding:70px 15px;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}footer{padding:25px 0 40px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:.65rem;color:#a6b19c}footer b{font-weight:400}.skip{position:fixed;left:20px;top:-100px;z-index:5;background:var(--lime);color:#152020;padding:10px}.skip:focus{top:10px}[hidden]{display:none!important}@media(min-width:1450px){.candidate-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.workbench{grid-template-columns:minmax(0,1fr) 360px}}@media(max-width:1100px){.workbench{grid-template-columns:minmax(0,1fr) 310px;gap:20px}.filters{grid-template-columns:1fr 1fr}.card-actions{flex-direction:column}.card-body{padding:16px}}@media(max-width:850px){.workbench{grid-template-columns:1fr}.notebook{position:static}.card-actions{flex-direction:row}.intro{align-items:flex-start}.session-overview{min-width:190px}.local-badge{display:none}.session-footer{align-items:flex-start;flex-direction:column}.session-footer .button-row{min-width:0;width:100%}}@media(max-width:560px){.masthead{padding:16px 5vw;gap:10px}.brand-mark{width:42px;height:42px;font-size:19px}.brand div>span{max-width:110px;font-size:8px}.masthead>button{font-size:.75rem;padding:8px}main{padding:0 5vw}.intro{flex-direction:column;gap:22px;padding:34px 0 24px}h1{font-size:3rem}.session-overview{border-left:0;border-top:1px solid var(--line);padding:18px 0 0;width:100%;display:grid;grid-template-columns:1fr 1fr;align-items:center}.session-overview strong{font-size:2rem;grid-row:2}.session-overview button{grid-column:2;grid-row:1/3;margin:0}.session-overview #queue-summary{grid-column:1/-1}.candidate-grid{grid-template-columns:1fr}.card-art{height:95px}.panel{padding:20px}.review-row .metadata-edit{grid-template-columns:1fr}.section-title{align-items:flex-start}.notice{font-size:.8rem}.filters{gap:12px}.notebook-icon{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#library">Skip to candidates</a>
+<header class="masthead">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">B/3</span><div><strong>Bon3D/R</strong><span>THE PRIVATE PLAYTEST ROOM</span></div></div>
+  <div class="local-badge"><span aria-hidden="true"></span> Offline · On this device</div>
+  <button id="open-import" class="primary">Import a candidate</button>
+</header>
+<main>
+  <section class="intro">
+    <div><p class="eyebrow">ONE SESSION. SEPARATE EXPERIMENTS.</p><h1>A world of loose bones.</h1><p class="lede">Pick a place. Try a system. Bring back a useful note.<br>Every prototype gets its own isolated play window.</p></div>
+    <div class="session-overview"><span class="eyebrow">YOUR SESSION</span><strong id="progress">0 / 0 tried</strong><span id="queue-summary">Choose your next experiment.</span><button id="next-candidate">Play next queued</button></div>
+  </section>
+  <div id="notice" class="notice" role="status" aria-live="polite">Local demo fixtures are ready. Nothing plays until you press Launch.</div>
+  <section id="import-panel" class="panel import-panel" hidden aria-labelledby="import-title">
+    <div class="section-title"><div><p class="eyebrow">EXPLICIT LOCAL IMPORT</p><h2 id="import-title">Bring a finished candidate</h2></div><button id="close-import" class="quiet">Close import</button></div>
+    <p>Choose standalone HTML or a <code>.bon3d-gallery.json</code> bundle with embedded HTML. Reading files only prepares a text review. Add them to the session, then launch separately.</p>
+    <div class="import-controls"><label class="file-button">Choose local files<input id="candidate-files" type="file" accept=".html,.htm,.json" multiple></label><span>16 MiB per input · 8 MiB per candidate · 32 per bundle</span></div>
+    <p class="muted">Use self-contained exports. Relative assets and internet dependencies will not load. ZIPs and folders are not supported. Source metadata is a claim; the HTML fingerprint is computed here.</p>
+    <div id="import-review"></div><button id="commit-import" class="primary" disabled>Add reviewed candidates</button>
+  </section>
+  <div class="workbench">
+    <section id="library" class="library" tabindex="-1" aria-labelledby="library-title">
+      <div class="section-title"><div><p class="eyebrow">THE COLLECTION</p><h2 id="library-title">Worlds & systems</h2></div><span id="candidate-count" class="count"></span></div>
+      <div class="filters"><label class="search">Search<input id="search" type="search" placeholder="A place, mechanic, build…"></label><label>World<select id="world-filter"><option value="all">All worlds</option></select></label><label>System<select id="system-filter"><option value="all">All systems</option></select></label><label>Progress<select id="status-filter"><option value="all">Everything</option><option value="unplayed">Not launched</option><option value="played">Launched</option><option value="noted">Has notes</option></select></label></div>
+      <div id="candidate-grid" class="candidate-grid"></div>
+      <div id="empty" class="empty" hidden><h3>No candidates match.</h3><p>Change the world, system or search text.</p><button id="clear-filters">Clear filters</button></div>
+    </section>
+    <aside class="notebook panel" aria-labelledby="notebook-title">
+      <div class="section-title"><div><p class="eyebrow">FIELD NOTES</p><h2 id="notebook-title">Your playtest</h2></div><span class="notebook-icon" aria-hidden="true">✎</span></div>
+      <label>Session name<input id="session-title" maxlength="120" value="Loose bones playtest"></label>
+      <div class="two-fields"><label>Tester<input id="tester" maxlength="80" placeholder="Optional name"></label><label>Input<select id="input-mode"><option>Keyboard + mouse</option><option>Touch</option><option>Controller</option><option>Mixed</option></select></label></div>
+      <label>Device / browser<input id="device" maxlength="160" placeholder="e.g. Fold7 · Brave"></label>
+      <hr><div id="selected-summary"></div>
+      <label>Verdict<select id="verdict"><option value="unrated">Not rated yet</option><option value="ready">Ready for another playtest</option><option value="promising">Promising</option><option value="needs-work">Needs work</option><option value="blocked">Blocked / did not run</option></select></label>
+      <label>What happened?<textarea id="notes" rows="7" maxlength="16000" placeholder="What I tried…&#10;What worked…&#10;Where I got stuck…&#10;What I would change…"></textarea></label>
+      <p id="note-state" class="muted">Notes stay in memory until exported.</p>
+      <div class="button-row"><button id="export-json" class="primary">Export notes JSON</button><button id="export-md">Export Markdown</button></div>
+      <label class="file-button quiet">Restore notes JSON<input id="restore-notes" type="file" accept=".json"></label>
+      <p class="muted">Exports include build fingerprints and launch records, never playable HTML. Save a session bundle below if you also need the candidates.</p>
+    </aside>
+  </div>
+  <section class="session-footer panel"><div><h2>Keep this session together</h2><p>Queue the builds you want to compare. Export a portable bundle and your notes before closing this page.</p></div><div><div class="button-row"><button id="export-bundle">Export candidate bundle</button><button id="close-launches">End all play windows</button></div><div id="bundle-downloads" class="button-row" aria-live="polite"></div></div></section>
+  <details class="guide"><summary>How isolation, fingerprints and local files work</summary><div><p>Imports are read as data, with no previews and no candidate scripts in this page. A separate launch window contains a sandboxed frame with an opaque origin. Candidates cannot access gallery notes, parent documents or normal game saves. Each launch starts fresh.</p><p>Scripts and inline data assets are supported. Storage, service workers, forms, popups, downloads, parent navigation and external resource requests are restricted. A prototype that requires localStorage may need a temporary in-memory storage fallback. This is isolation for trusted local prototypes, not a malware analysis environment; frame self-navigation is not a network firewall.</p><p>SHA-256 identifies the exact UTF-8 HTML payload, including whitespace. A matching hash means matching content, not authorship or safety. Branch, commit and build labels are supplied metadata. A launch record means a window was opened, not that the game passed a test.</p><p>Nothing is uploaded or automatically persisted. Export notes and the optional bundle to keep your work. Closing a play window stops that candidate; closing the gallery also asks its tracked windows to close. The gallery has keyboard and touch controls. Gamepad behavior belongs to each candidate and is unverified.</p></div></details>
+  <footer><span>Bon3D/R · Private prototype gallery <b id="gallery-version"></b></span><span id="build-identity"></span><span>Representative fixtures, not integrated game builds.</span></footer>
+</main>
+<noscript>This offline gallery needs JavaScript enabled to read files and launch isolated candidates.</noscript>
+<script id="demo-data" type="application/json">{"format":"bon3d-gallery-bundle","version":1,"candidates":[{"id":"dead-end-rooftops","title":"Dead End Rooftops","world":"Dead End","system":"Traversal","build":"fixture-1","summary":"A moonlit rooftop route with bridges, side paths, and a bell.","objective":"Collect three bell clappers and reach the bell.","controls":"Arrow keys, WASD, or the movement buttons. Press R or use Reset to start over.","source":{"branch":"local-fixture","commit":"uncommitted","builtAt":"2026-12-01"},"html":"\u003c!doctype html>\n\u003chtml lang=\"en\">\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003ctitle>Dead End Rooftops\u003c/title>\n\u003cstyle>\n  :root { color-scheme: dark; font: 15px system-ui, sans-serif; background: #151020; color: #fff4e7; }\n  body { max-width: 840px; margin: 0 auto; padding: clamp(12px, 3vw, 26px); }\n  h1 { margin: 4px 0; font: 700 clamp(26px, 5vw, 44px) Georgia, serif; color: #ffd58c; }\n  p { margin: 6px 0 12px; color: #e2d0e4; }\n  small { color: #f1bfb4; }\n  svg { display: block; width: 100%; height: auto; border: 1px solid #5e416f; border-radius: 14px; }\n  .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }\n  button { min-width: 46px; min-height: 44px; padding: 8px 12px; border: 1px solid #9b789e; border-radius: 8px; background: #30203f; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }\n  button:focus-visible { outline: 3px solid #ffd58c; outline-offset: 2px; }\n  #status { min-height: 1.5em; color: #ffd58c; }\n\u003c/style>\n\u003cmain>\n  \u003csmall>Standalone gallery demo · Non-canon\u003c/small>\n  \u003ch1>Dead End Rooftops\u003c/h1>\n  \u003cp>Follow the connected roofs, pick up three bell clappers, and reach the bell at the far corner.\u003c/p>\n  \u003csvg viewBox=\"0 0 600 340\" role=\"img\" aria-label=\"A moonlit grid of connected rooftops above Dead End\">\n    \u003cdefs>\n      \u003clinearGradient id=\"night\" x2=\"0\" y2=\"1\">\u003cstop stop-color=\"#211531\"/>\u003cstop offset=\"1\" stop-color=\"#43263f\"/>\u003c/linearGradient>\n      \u003cpattern id=\"tiles\" width=\"18\" height=\"14\" patternUnits=\"userSpaceOnUse\">\u003cpath d=\"M0 1h18m-9 0v6m-9 0h18m-18 0v7\" fill=\"none\" stroke=\"#cf87a2\" stroke-opacity=\".18\"/>\u003c/pattern>\n    \u003c/defs>\n    \u003crect width=\"600\" height=\"340\" fill=\"url(#night)\"/>\n    \u003ccircle cx=\"510\" cy=\"70\" r=\"48\" fill=\"#ffdca2\"/>\n    \u003cpath d=\"M0 302V149l42-23 39 23v29h25v-73l37-26 40 26v163h27V146l43-30 47 30v137h17V126l38-29 50 29v69h26V150l40-31 49 31v128h36V174l44-43v209H0z\" fill=\"#2b1a37\"/>\n    \u003cpath d=\"M0 340v-76h51v-27h69v67h34v-53h53v-41h43v94h39v-63h67v29h67v-61h58v77h45v-49h74v103z\" fill=\"#211429\"/>\n    \u003cg id=\"roofs\">\u003c/g>\n    \u003cg id=\"markers\">\u003c/g>\n    \u003cg id=\"player\">\n      \u003cellipse cy=\"12\" rx=\"18\" ry=\"5\" fill=\"#2a1c31\" opacity=\".65\"/>\n      \u003cpath d=\"M-9 10l4-7h10l4 7M-13 0l5-5m21 5-5-5\" fill=\"none\" stroke=\"#68daf1\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n      \u003ccircle cy=\"-9\" r=\"10\" fill=\"#d4f9ff\" stroke=\"#271b31\" stroke-width=\"2\"/>\n      \u003cpath d=\"M-4-9h1m6 0h1\" stroke=\"#271b31\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n    \u003c/g>\n  \u003c/svg>\n  \u003cp id=\"status\" role=\"status\" aria-live=\"polite\">\u003c/p>\n  \u003cdiv class=\"controls\" aria-label=\"Movement controls\">\n    \u003cbutton type=\"button\" data-move=\"-1,0\" aria-label=\"Move left\">←\u003c/button>\n    \u003cbutton type=\"button\" data-move=\"0,-1\" aria-label=\"Move up\">↑\u003c/button>\n    \u003cbutton type=\"button\" data-move=\"0,1\" aria-label=\"Move down\">↓\u003c/button>\n    \u003cbutton type=\"button\" data-move=\"1,0\" aria-label=\"Move right\">→\u003c/button>\n    \u003cbutton type=\"button\" id=\"reset\">Reset\u003c/button>\n  \u003c/div>\n  \u003cp>\u003csmall>Move with arrows, WASD, or the onscreen controls.\u003c/small>\u003c/p>\n\u003c/main>\n\u003cscript>\n  const svgNS = 'http://www.w3.org/2000/svg';\n  const status = document.querySelector('#status');\n  const player = document.querySelector('#player');\n  const roofs = document.querySelector('#roofs');\n  const markers = document.querySelector('#markers');\n  const map = ['...##B', '##C#..', '.#.#C#', 'SC##.#'];\n  const positions = [...map.join('')].filter(cell => cell === 'C').length;\n  const keys = {arrowleft: [-1, 0], a: [-1, 0], arrowup: [0, -1], w: [0, -1], arrowright: [1, 0], d: [1, 0], arrowdown: [0, 1], s: [0, 1]};\n  let x, y, collected, finished;\n\n  function shape(parent, tag, attributes) {\n    const node = document.createElementNS(svgNS, tag);\n    Object.entries(attributes).forEach(([name, value]) => node.setAttribute(name, value));\n    parent.append(node);\n    return node;\n  }\n\n  map.forEach((row, rowIndex) => [...row].forEach((cell, column) => {\n    if (cell === '.') return;\n    const cx = 71 + column * 92;\n    const cy = 76 + rowIndex * 64;\n    shape(roofs, 'rect', {x: cx - 42, y: cy - 24, width: 84, height: 54, rx: 5, fill: '#100e19'});\n    if (row[column + 1] && row[column + 1] !== '.') shape(roofs, 'path', {d: `M${cx + 40} ${cy}h13`, stroke: '#e2a08f', 'stroke-width': 8});\n    if (map[rowIndex + 1]?.[column] && map[rowIndex + 1][column] !== '.') shape(roofs, 'path', {d: `M${cx} ${cy + 22}v22`, stroke: '#e2a08f', 'stroke-width': 8});\n    shape(roofs, 'rect', {x: cx - 42, y: cy - 24, width: 84, height: 47, rx: 5, fill: '#714158', stroke: '#d694a0'});\n    shape(roofs, 'rect', {x: cx - 42, y: cy - 24, width: 84, height: 47, rx: 5, fill: 'url(#tiles)'});\n    if (cell === 'C') shape(markers, 'path', {id: `clapper-${column}-${rowIndex}`, d: `M${cx} ${cy - 12}l9 12-9 12-9-12z`, fill: '#ffd182', stroke: '#3b2630', 'stroke-width': 3});\n    if (cell === 'B') shape(markers, 'path', {d: `M${cx - 14} ${cy + 8}h28l-4-6v-8a10 10 0 0 0-20 0v8zm11 3h6l-3 5z`, fill: '#ffd182'});\n  }));\n\n  function update(message) {\n    player.setAttribute('transform', `translate(${71 + x * 92} ${76 + y * 64})`);\n    status.textContent = `${collected.size}/${positions} clappers. ${message}`;\n  }\n\n  function reset() {\n    x = 0;\n    y = 3;\n    collected = new Set();\n    finished = false;\n    [...markers.children].forEach(node => node.removeAttribute('visibility'));\n    update('Find a route to the bell.');\n  }\n\n  function move(dx, dy) {\n    if (finished) return;\n    const cell = map[y + dy]?.[x + dx];\n    if (!cell || cell === '.') {\n      update('The roof ends here. Look for a bridge.');\n      return;\n    }\n    x += dx;\n    y += dy;\n    if (cell === 'C') {\n      const id = `clapper-${x}-${y}`;\n      if (!collected.has(id)) {\n        collected.add(id);\n        document.getElementById(id).setAttribute('visibility', 'hidden');\n        update('Clapper collected.');\n        return;\n      }\n    }\n    if (cell === 'B') {\n      finished = collected.size === positions;\n      update(finished ? 'Bell rung. Route complete!' : 'The bell still needs its missing clappers.');\n      return;\n    }\n    update('Keep following the bridges.');\n  }\n\n  document.addEventListener('keydown', event => {\n    const key = event.key.toLowerCase();\n    if (keys[key]) {\n      event.preventDefault();\n      move(...keys[key]);\n    }\n    if (key === 'r') reset();\n  });\n  document.querySelectorAll('[data-move]').forEach(button => button.addEventListener('click', () => move(...button.dataset.move.split(',').map(Number))));\n  document.querySelector('#reset').addEventListener('click', reset);\n  reset();\n\u003c/script>\n\u003c/html>\n","expectedSha256":"6a327fc37e979eb233581242ac8730b883027e8bf4e051f39cfff20fabe169ff"},{"id":"necropolis-night-post","title":"Necropolis Night Post","world":"Necropolis","system":"Transit","build":"fixture-1","summary":"A short mail shift on the Franken Line with an illuminated route map.","objective":"Deliver two parcels in order and return to the depot within six hops.","controls":"Press 1 to 5 or use the stop buttons to ride. Press R or use Reset to start over.","source":{"branch":"local-fixture","commit":"uncommitted","builtAt":"2026-12-01"},"html":"\u003c!doctype html>\n\u003chtml lang=\"en\">\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003ctitle>Necropolis Night Post\u003c/title>\n\u003cstyle>\n  :root { color-scheme: dark; font: 15px system-ui, sans-serif; color: #f8f4da; background: #102126; }\n  body { max-width: 830px; margin: 0 auto; padding: clamp(12px, 3vw, 26px); }\n  h1 { margin: 4px 0; font: 700 clamp(26px, 5vw, 44px) Georgia, serif; color: #a1eedb; }\n  p { margin: 6px 0 12px; color: #d1e7de; }\n  small { color: #abcbc1; }\n  svg { width: 100%; height: auto; display: block; border: 1px solid #3c746b; border-radius: 14px; }\n  .stops { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 6px; margin: 10px 0; }\n  button { min-height: 44px; border: 1px solid #75aa9d; border-radius: 8px; padding: 7px; background: #1f3c40; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }\n  button:focus-visible { outline: 3px solid #a1eedb; outline-offset: 2px; }\n  button[aria-disabled=\"true\"] { opacity: .58; }\n  #goal { color: #f9d48b; font-weight: 600; }\n  #status { min-height: 1.5em; }\n\u003c/style>\n\u003cmain>\n  \u003csmall>Standalone gallery demo · Non-canon\u003c/small>\n  \u003ch1>Necropolis Night Post\u003c/h1>\n  \u003cp>Ride the Franken Line and deliver two parcels in six hops or fewer. The route map lights up the next available tracks.\u003c/p>\n  \u003csvg viewBox=\"0 0 600 320\" role=\"img\" aria-label=\"Necropolis railway map with five stops and an illuminated car\">\n    \u003cdefs>\n      \u003cpattern id=\"blocks\" width=\"37\" height=\"32\" patternUnits=\"userSpaceOnUse\">\u003cpath d=\"M2 2h26v22H2z\" fill=\"#183137\" stroke=\"#24434a\"/>\u003cpath d=\"M7 8h13M7 13h8\" stroke=\"#315159\"/>\u003c/pattern>\n    \u003c/defs>\n    \u003crect width=\"600\" height=\"320\" fill=\"#11282f\"/>\n    \u003crect width=\"600\" height=\"320\" fill=\"url(#blocks)\" opacity=\".8\"/>\n    \u003cpath d=\"M-15 73Q175 8 270 161t355 78\" fill=\"none\" stroke=\"#183e58\" stroke-width=\"30\"/>\n    \u003cpath d=\"M-15 73Q175 8 270 161t355 78\" fill=\"none\" stroke=\"#285572\" stroke-width=\"2\"/>\n    \u003cg id=\"tracks\">\u003c/g>\n    \u003cg id=\"stations\">\u003c/g>\n    \u003cg id=\"car\">\n      \u003crect x=\"-15\" y=\"-26\" width=\"30\" height=\"18\" rx=\"6\" fill=\"#f9d48b\" stroke=\"#17292c\" stroke-width=\"2\"/>\n      \u003cpath d=\"M-9-20h5m8 0h5\" stroke=\"#254850\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n      \u003ccircle cx=\"-8\" cy=\"-8\" r=\"3\" fill=\"#eeb076\"/>\n      \u003ccircle cx=\"8\" cy=\"-8\" r=\"3\" fill=\"#eeb076\"/>\n    \u003c/g>\n  \u003c/svg>\n  \u003cp id=\"goal\">\u003c/p>\n  \u003cp id=\"status\" role=\"status\" aria-live=\"polite\">\u003c/p>\n  \u003cdiv class=\"stops\" aria-label=\"Rail stops\">\n    \u003cbutton type=\"button\" data-stop=\"0\">1 · Depot\u003c/button>\n    \u003cbutton type=\"button\" data-stop=\"1\">2 · Exchange\u003c/button>\n    \u003cbutton type=\"button\" data-stop=\"2\">3 · Crypt\u003c/button>\n    \u003cbutton type=\"button\" data-stop=\"3\">4 · Letter Office\u003c/button>\n    \u003cbutton type=\"button\" data-stop=\"4\">5 · Canal\u003c/button>\n    \u003cbutton type=\"button\" id=\"reset\">Reset\u003c/button>\n  \u003c/div>\n  \u003cp>\u003csmall>Choose a stop with 1 to 5 or tap a stop button. Press R to reset.\u003c/small>\u003c/p>\n\u003c/main>\n\u003cscript>\n  const stops = [\n    {name: 'Depot', x: 80, y: 160},\n    {name: 'Exchange', x: 245, y: 87},\n    {name: 'Crypt', x: 503, y: 85},\n    {name: 'Letter Office', x: 508, y: 250},\n    {name: 'Canal', x: 230, y: 237},\n  ];\n  const links = [[0, 1], [0, 4], [1, 2], [1, 4], [2, 3], [3, 4]];\n  const parcels = [2, 3];\n  const hopLimit = 6;\n  const svgNS = 'http://www.w3.org/2000/svg';\n  const tracks = document.querySelector('#tracks');\n  const stations = document.querySelector('#stations');\n  const car = document.querySelector('#car');\n  const goal = document.querySelector('#goal');\n  const status = document.querySelector('#status');\n  const buttons = [...document.querySelectorAll('[data-stop]')];\n  let current, hops, delivered, finished;\n\n  function add(parent, tag, attributes, label) {\n    const node = document.createElementNS(svgNS, tag);\n    Object.entries(attributes).forEach(([name, value]) => node.setAttribute(name, value));\n    if (label) node.textContent = label;\n    parent.append(node);\n    return node;\n  }\n\n  const railLines = links.map(([a, b]) => {\n    const from = stops[a];\n    const to = stops[b];\n    const endpoints = {x1: from.x, y1: from.y, x2: to.x, y2: to.y, 'stroke-linecap': 'round'};\n    add(tracks, 'line', {...endpoints, stroke: '#0b171c', 'stroke-width': 11});\n    return add(tracks, 'line', {...endpoints, 'stroke-width': 3});\n  });\n  const stationDots = stops.map(({x, y, name}, index) => {\n    const dot = add(stations, 'circle', {cx: x, cy: y, r: 12, stroke: '#0b171c', 'stroke-width': 4});\n    add(stations, 'text', {x, y: y + 33, fill: '#e8f9ed', 'font-size': 17, 'text-anchor': 'middle', 'paint-order': 'stroke', stroke: '#11282f', 'stroke-width': 5}, `${index + 1} · ${name}`);\n    return dot;\n  });\n\n  function connected(from, to) {\n    return links.some(([a, b]) => (a === from && b === to) || (b === from && a === to));\n  }\n\n  function update(message) {\n    const {x, y, name} = stops[current];\n    const next = stops[parcels[delivered]]?.name || 'Depot';\n    car.setAttribute('transform', `translate(${x} ${y})`);\n    railLines.forEach((line, index) => line.setAttribute('stroke', links[index].includes(current) ? '#a1eedb' : '#6b8e93'));\n    stationDots.forEach((dot, index) => dot.setAttribute('fill', index === current ? '#a1eedb' : index === parcels[delivered] ? '#f9d48b' : '#688b94'));\n    buttons.forEach((button, index) => button.setAttribute('aria-disabled', String(finished || !connected(current, index))));\n    goal.textContent = `${delivered}/2 delivered · ${hops}/${hopLimit} hops · ${finished ? 'Shift ended' : 'Next: ' + next}`;\n    status.textContent = `${name}. ${message}`;\n  }\n\n  function reset() {\n    current = 0;\n    hops = 0;\n    delivered = 0;\n    finished = false;\n    update('Take the parcels out, then return the car to the depot.');\n  }\n\n  function ride(target) {\n    if (finished) return;\n    if (!connected(current, target)) {\n      update('Choose a stop on one of the lit tracks.');\n      return;\n    }\n    current = target;\n    hops += 1;\n    const delivery = current === parcels[delivered];\n    if (delivery) delivered += 1;\n    if (delivered === parcels.length && current === 0) {\n      finished = true;\n      update('Both parcels delivered and the car is home. Shift complete!');\n    } else if (hops === hopLimit) {\n      finished = true;\n      update('Out of hops. Reset to try a shorter route.');\n    } else {\n      update(delivery ? 'Parcel delivered.' : 'The car arrived.');\n    }\n  }\n\n  buttons.forEach(button => button.addEventListener('click', () => ride(Number(button.dataset.stop))));\n  document.querySelector('#reset').addEventListener('click', reset);\n  document.addEventListener('keydown', event => {\n    if (event.key >= '1' && event.key \u003c= '5' && event.key.length === 1) ride(Number(event.key) - 1);\n    if (event.key.toLowerCase() === 'r') reset();\n  });\n  reset();\n\u003c/script>\n\u003c/html>\n","expectedSha256":"59ff38563bf1b6d254af5b4a2968ff9f7514e1f9ba1f4b62351d0068bcc4c2f5"},{"id":"mourning-wood-tributary","title":"Mourning Wood Tributary","world":"Mourning Wood","system":"World interaction","build":"fixture-1","summary":"A forest clearing where a seed and a creek gate can provide a crossing.","objective":"Collect and plant a seed, route water to the bed, and cross to the tree.","controls":"Move with Left and Right, A and D, or the movement buttons. Press Space or use Heart On to interact.","source":{"branch":"local-fixture","commit":"uncommitted","builtAt":"2026-12-01"},"html":"\u003c!doctype html>\n\u003chtml lang=\"en\">\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003ctitle>Mourning Wood Tributary\u003c/title>\n\u003cstyle>\n  :root { color-scheme: dark; font: 15px system-ui, sans-serif; background: #14271c; color: #f1f4de; }\n  body { max-width: 830px; margin: 0 auto; padding: clamp(12px, 3vw, 26px); }\n  h1 { margin: 4px 0; font: 700 clamp(26px, 5vw, 44px) Georgia, serif; color: #d9ea98; }\n  p { margin: 6px 0 12px; color: #e2ebd1; }\n  small { color: #b9d0a5; }\n  svg { display: block; width: 100%; height: auto; border: 1px solid #607c4e; border-radius: 14px; }\n  .controls { display: flex; flex-wrap: wrap; gap: 6px; }\n  button { min-width: 46px; min-height: 44px; padding: 8px 12px; border: 1px solid #8ca575; border-radius: 8px; background: #2d452c; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }\n  button:focus-visible { outline: 3px solid #d9ea98; outline-offset: 2px; }\n  #status { color: #e9e796; min-height: 1.5em; }\n  .water { stroke-dasharray: 9 6; animation: flow 1s infinite linear; }\n  @keyframes flow { to { stroke-dashoffset: -30; } }\n  @media (prefers-reduced-motion: reduce) { .water { animation: none; } }\n\u003c/style>\n\u003cmain>\n  \u003csmall>Standalone gallery demo · Non-canon\u003c/small>\n  \u003ch1>Mourning Wood Tributary\u003c/h1>\n  \u003cp>Use Heart On at the seed shelf, planting bed, and creek gate. Grow a crossing to the tree.\u003c/p>\n  \u003csvg viewBox=\"0 0 600 315\" role=\"img\" aria-label=\"A forest hollow with a path, a seed shelf, and a creek beneath the canopy\">\n    \u003cdefs>\n      \u003clinearGradient id=\"hollow\" x2=\"0\" y2=\"1\">\u003cstop stop-color=\"#182e27\"/>\u003cstop offset=\"1\" stop-color=\"#425034\"/>\u003c/linearGradient>\n      \u003clinearGradient id=\"bank\" x2=\"0\" y2=\"1\">\u003cstop stop-color=\"#536440\"/>\u003cstop offset=\"1\" stop-color=\"#283a2c\"/>\u003c/linearGradient>\n    \u003c/defs>\n    \u003crect width=\"600\" height=\"315\" fill=\"url(#hollow)\"/>\n    \u003ccircle cx=\"121\" cy=\"67\" r=\"42\" fill=\"#e8dc9c\" opacity=\".85\"/>\n    \u003cpath d=\"M0 87Q33 49 71 82q43-35 84 10 41-41 86-6 32-59 82-35 40-29 83 11 48-55 100-13 55-31 94 15v116H0z\" fill=\"#253e2c\"/>\n    \u003cpath d=\"M0 148Q48 95 104 133q26-35 68-7 68-39 129 8 98-30 171-24 49-22 128 41v164H0z\" fill=\"#36533d\"/>\n    \u003cpath d=\"M488 224q37-77 29-176l34-45 15 47-10 51 16 39 28 37v75l-62 25z\" fill=\"#4e3d30\" stroke=\"#77624c\" stroke-width=\"3\"/>\n    \u003cpath d=\"M523 56q-29-4-48-30m61 82q26-23 41-46m-32 129q25 19 46 17\" fill=\"none\" stroke=\"#8c7458\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    \u003cpath d=\"M0 218q55-40 142-28 64-2 155 38l53 4q18 36 38 53H0zm438 20q62-27 162-31v108H413z\" fill=\"url(#bank)\" stroke=\"#69764c\" stroke-width=\"3\"/>\n    \u003cpath d=\"M351 310q-8-32-12-55-7-42-31-55t-94-27m157 139q67-18 64-61-2-24-23-43t-15-43\" fill=\"none\" stroke=\"#1d4f50\" stroke-width=\"23\"/>\n    \u003cpath d=\"M351 310q-8-32-12-55-7-42-31-55t-94-27m157 139q67-18 64-61-2-24-23-43t-15-43\" fill=\"none\" stroke=\"#48918b\" stroke-width=\"3\"/>\n    \u003cpath d=\"M52 238Q172 230 293 242L346 248m101-4 89-15\" fill=\"none\" stroke=\"#bba781\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n    \u003cpath id=\"flow\" class=\"water\" d=\"M287 239Q252 209 190 236\" fill=\"none\" stroke=\"#a7e3ce\" stroke-width=\"5\" stroke-linecap=\"round\" visibility=\"hidden\"/>\n    \u003cpath id=\"bridge\" d=\"M190 240Q235 204 293 226t53 11q49-42 103 1\" fill=\"none\" stroke=\"#b8dd77\" stroke-width=\"11\" stroke-linecap=\"round\" visibility=\"hidden\"/>\n    \u003cpath d=\"M104 233v-20m-20 0q20-23 40 0z\" fill=\"#d5a784\" stroke=\"#754c46\" stroke-width=\"3\"/>\n    \u003cpath id=\"seed\" d=\"M104 192q-15 7 0 18 15-11 0-18z\" fill=\"#e9e796\"/>\n    \u003cellipse cx=\"190\" cy=\"239\" rx=\"17\" ry=\"5\" fill=\"#44392a\" stroke=\"#bca87d\"/>\n    \u003cpath id=\"sprout\" d=\"M190 236v-17q-13-13-14-4 2 9 14 11 8-17 15-14 2 8-15 14\" stroke=\"#dfef95\" fill=\"#83a653\" stroke-width=\"2\" visibility=\"hidden\"/>\n    \u003cpath d=\"M278 242v-21h22v21m-11-34v13m-9-13h18\" fill=\"none\" stroke=\"#f0ca7a\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    \u003cpath d=\"M464 240v-33m0 0 25 7-25 10\" fill=\"#f1dc7e\" stroke=\"#f1dc7e\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n    \u003cg id=\"player\">\n      \u003cellipse cy=\"9\" rx=\"12\" ry=\"4\" fill=\"#16261d\"/>\n      \u003cpath d=\"M-7 7l3-7h8l3 7m-14-9l4 2m10-2-4 2\" fill=\"none\" stroke=\"#d5cbfb\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n      \u003ccircle cy=\"-9\" r=\"8\" fill=\"#eeebfd\" stroke=\"#2e2540\" stroke-width=\"2\"/>\n      \u003cpath d=\"M-3-9h.1m6 0h.1\" stroke=\"#302344\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n    \u003c/g>\n  \u003c/svg>\n  \u003cp id=\"status\" role=\"status\" aria-live=\"polite\">\u003c/p>\n  \u003cdiv class=\"controls\" aria-label=\"Forest controls\">\n    \u003cbutton type=\"button\" id=\"left\" aria-label=\"Move left\">←\u003c/button>\n    \u003cbutton type=\"button\" id=\"right\" aria-label=\"Move right\">→\u003c/button>\n    \u003cbutton type=\"button\" id=\"heart\">Heart On\u003c/button>\n    \u003cbutton type=\"button\" id=\"reset\">Reset\u003c/button>\n  \u003c/div>\n  \u003cp>\u003csmall>Move with ← and → or A and D. Press Space or tap Heart On to interact.\u003c/small>\u003c/p>\n\u003c/main>\n\u003cscript>\n  const clearing = [\n    {name: 'Trailhead', x: 52, y: 237},\n    {name: 'Seed shelf', x: 104, y: 237},\n    {name: 'Planting bed', x: 190, y: 236},\n    {name: 'Creek gate', x: 277, y: 242},\n    {name: 'Creek bank', x: 343, y: 248},\n    {name: 'Tree trail', x: 464, y: 240},\n  ];\n  const status = document.querySelector('#status');\n  const player = document.querySelector('#player');\n  const seed = document.querySelector('#seed');\n  const sprout = document.querySelector('#sprout');\n  const flow = document.querySelector('#flow');\n  const bridge = document.querySelector('#bridge');\n  const actions = {\n    1: () => {\n      if (seedState !== 'shelf') return 'The shelf is empty.';\n      seedState = 'carried';\n      return 'Seed collected. Carry it to the planting bed.';\n    },\n    2: () => {\n      if (seedState === 'shelf') return 'Find a seed for the planting bed.';\n      if (seedState === 'planted') return 'A seed is already planted here.';\n      seedState = 'planted';\n      return watered ? 'The water reaches the seed. A crossing grows!' : 'Seed planted. Open the creek gate to water it.';\n    },\n    3: () => {\n      if (watered) return 'The gate is already feeding the planting bed.';\n      watered = true;\n      return seedState === 'planted' ? 'The water reaches the seed. A crossing grows!' : 'Gate opened. The planting bed has water.';\n    },\n  };\n  let current, seedState, watered;\n\n  function update(message) {\n    const {name, x, y} = clearing[current];\n    player.setAttribute('transform', `translate(${x} ${y})`);\n    seed.setAttribute('visibility', seedState === 'shelf' ? 'visible' : 'hidden');\n    sprout.setAttribute('visibility', seedState === 'planted' ? 'visible' : 'hidden');\n    flow.setAttribute('visibility', watered ? 'visible' : 'hidden');\n    bridge.setAttribute('visibility', watered && seedState === 'planted' ? 'visible' : 'hidden');\n    status.textContent = `${name}. ${message}`;\n  }\n\n  function move(step) {\n    if (current === clearing.length - 1) return;\n    const next = current + step;\n    if (next \u003c 0) return;\n    if (next === clearing.length - 1 && (!watered || seedState !== 'planted')) {\n      update('The creek is too wide. Grow a crossing first.');\n      return;\n    }\n    current = next;\n    update(current === clearing.length - 1 ? 'Crossing grown and tree reached. Trail complete!' : 'Continue along the trail or use Heart On.');\n  }\n\n  function heart() {\n    if (current === clearing.length - 1) return;\n    update(actions[current]?.() || 'Nothing here responds to Heart On.');\n  }\n\n  function reset() {\n    current = 0;\n    seedState = 'shelf';\n    watered = false;\n    update('Find the seed shelf.');\n  }\n\n  document.querySelector('#left').addEventListener('click', () => move(-1));\n  document.querySelector('#right').addEventListener('click', () => move(1));\n  document.querySelector('#heart').addEventListener('click', heart);\n  document.querySelector('#reset').addEventListener('click', reset);\n  document.addEventListener('keydown', event => {\n    const key = event.key.toLowerCase();\n    if (['arrowleft', 'arrowright', 'a', 'd', ' ', 'r'].includes(key) && !(key === ' ' && event.target instanceof HTMLButtonElement)) {\n      event.preventDefault();\n      if (key === 'arrowleft' || key === 'a') move(-1);\n      if (key === 'arrowright' || key === 'd') move(1);\n      if (key === ' ') heart();\n      if (key === 'r') reset();\n    }\n  });\n  reset();\n\u003c/script>\n\u003c/html>\n","expectedSha256":"da050b63610717c8a806d7fa7591a6631e167a47f66d587f49682136134030dd"},{"id":"camera-pillar-course","title":"Pillar Camera Course","world":"Dead End","system":"Camera","build":"fixture-1","summary":"A simplified pillar course for comparing fixed and retracting camera positions.","objective":"Light both beacons and leave through the far doorway.","controls":"Move with Left and Right, A and D, or the movement buttons. Press E to light a beacon and C to toggle camera retraction, or use the action buttons.","source":{"branch":"local-fixture","commit":"uncommitted","builtAt":"2026-12-01"},"html":"\u003c!doctype html>\n\u003chtml lang=\"en\">\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003ctitle>Pillar Camera Course\u003c/title>\n\u003cstyle>\n  :root { color-scheme: dark; font: 15px system-ui, sans-serif; color: #eff4fb; background: #171e2b; }\n  body { max-width: 840px; margin: 0 auto; padding: clamp(12px, 3vw, 26px); }\n  h1 { margin: 4px 0; font: 700 clamp(26px, 5vw, 44px) Georgia, serif; color: #f6bdab; }\n  p { margin: 6px 0 12px; color: #d9e1ee; }\n  small { color: #bdcadb; }\n  svg { display: block; width: 100%; height: auto; border: 1px solid #596e86; border-radius: 14px; }\n  .controls { display: flex; flex-wrap: wrap; gap: 6px; }\n  button { min-width: 46px; min-height: 44px; padding: 8px 12px; border: 1px solid #8197af; border-radius: 8px; background: #29394e; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }\n  button:focus-visible { outline: 3px solid #f6bdab; outline-offset: 2px; }\n  button[aria-pressed=\"true\"] { background: #3a5a62; }\n  #readout { color: #95dfd9; font-weight: 600; }\n  #status { min-height: 1.5em; }\n\u003c/style>\n\u003cmain>\n  \u003csmall>Standalone gallery demo · Non-canon\u003c/small>\n  \u003ch1>Pillar Camera Course\u003c/h1>\n  \u003cp>Light both beacons, then reach the far doorway. Toggle camera retraction to compare the view near pillars.\u003c/p>\n  \u003csvg viewBox=\"0 0 600 302\" role=\"img\" aria-label=\"A side view of a pillar course with a camera position strip below\">\n    \u003cdefs>\n      \u003clinearGradient id=\"sky\" x2=\"0\" y2=\"1\">\u003cstop stop-color=\"#1d2b4a\"/>\u003cstop offset=\"1\" stop-color=\"#624964\"/>\u003c/linearGradient>\n      \u003cpattern id=\"masonry\" width=\"32\" height=\"22\" patternUnits=\"userSpaceOnUse\">\u003cpath d=\"M0 1h32m-16 0v11m-16 0h32m-32 0v10\" fill=\"none\" stroke=\"#d0959a\" stroke-opacity=\".22\"/>\u003c/pattern>\n      \u003cclipPath id=\"scene\">\u003crect x=\"0\" y=\"0\" width=\"600\" height=\"216\"/>\u003c/clipPath>\n    \u003c/defs>\n    \u003cg clip-path=\"url(#scene)\">\n      \u003crect width=\"600\" height=\"216\" fill=\"url(#sky)\"/>\n      \u003ccircle cx=\"474\" cy=\"46\" r=\"30\" fill=\"#f6bcaa\"/>\n      \u003cpath d=\"M0 161V98l26-22 28 22v27h42v-23l35-31 34 31v37h34V86l34-26 34 26v39h37V92l42-33 45 33v36h35V83l35-29 31 29v51h23V101l34-29 34 29v20h23v42z\" fill=\"#33324c\"/>\n      \u003cpath d=\"M0 176Q130 160 234 167t366-1v50H0z\" fill=\"#222234\" stroke=\"#7b626d\" stroke-width=\"2\"/>\n      \u003cg id=\"scenery\">\u003c/g>\n      \u003cg id=\"hero\">\n        \u003cellipse cy=\"5\" rx=\"19\" ry=\"5\" fill=\"#16182c\"/>\n        \u003cpath d=\"M-10 2l6-11h8l6 11m-18-15-10 6m26-6 10 6\" fill=\"none\" stroke=\"#9ee2d9\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n        \u003ccircle cy=\"-24\" r=\"12\" fill=\"#f5f6e8\" stroke=\"#262c3e\" stroke-width=\"2\"/>\n        \u003cpath d=\"M-5-24h1m8 0h1\" stroke=\"#292b41\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n      \u003c/g>\n      \u003cg id=\"pillars\">\u003c/g>\n    \u003c/g>\n    \u003crect y=\"216\" width=\"600\" height=\"86\" fill=\"#181f2e\"/>\n    \u003ctext x=\"22\" y=\"238\" fill=\"#d2dfef\" font-size=\"14\">Camera trace\u003c/text>\n    \u003cpath d=\"M37 266H562\" stroke=\"#597088\" stroke-width=\"3\"/>\n    \u003cg id=\"trace\">\u003c/g>\n    \u003cpath id=\"ray\" d=\"\" stroke=\"#f6bdab\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    \u003ccircle id=\"camera\" cy=\"266\" r=\"6\" fill=\"#f6bdab\"/>\n    \u003ccircle id=\"target\" cy=\"266\" r=\"6\" fill=\"#9ee2d9\"/>\n    \u003ctext x=\"22\" y=\"290\" fill=\"#f6bdab\" font-size=\"12\">Camera\u003c/text>\n    \u003ctext x=\"78\" y=\"290\" fill=\"#9ee2d9\" font-size=\"12\">Player\u003c/text>\n  \u003c/svg>\n  \u003cp id=\"readout\">\u003c/p>\n  \u003cp id=\"status\" role=\"status\" aria-live=\"polite\">\u003c/p>\n  \u003cdiv class=\"controls\" aria-label=\"Camera course controls\">\n    \u003cbutton type=\"button\" id=\"left\" aria-label=\"Move left\">←\u003c/button>\n    \u003cbutton type=\"button\" id=\"right\" aria-label=\"Move right\">→\u003c/button>\n    \u003cbutton type=\"button\" id=\"light\">Light beacon\u003c/button>\n    \u003cbutton type=\"button\" id=\"mode\" aria-pressed=\"false\">Auto retract\u003c/button>\n    \u003cbutton type=\"button\" id=\"reset\">Reset\u003c/button>\n  \u003c/div>\n  \u003cp>\u003csmall>Move with ← and → or A and D. Press E to light a beacon, or C to toggle the camera mode.\u003c/small>\u003c/p>\n\u003c/main>\n\u003cscript>\n  const walls = [3.4, 6.4];\n  const beacons = [4, 7];\n  const doorway = 10;\n  const svgNS = 'http://www.w3.org/2000/svg';\n  const scenery = document.querySelector('#scenery');\n  const pillars = document.querySelector('#pillars');\n  const hero = document.querySelector('#hero');\n  const trace = document.querySelector('#trace');\n  const mode = document.querySelector('#mode');\n  const status = document.querySelector('#status');\n  const readout = document.querySelector('#readout');\n  const ray = document.querySelector('#ray');\n  const camera = document.querySelector('#camera');\n  const target = document.querySelector('#target');\n  let position, retract, lit, finished;\n\n  function add(parent, tag, attributes) {\n    const node = document.createElementNS(svgNS, tag);\n    Object.entries(attributes).forEach(([name, value]) => node.setAttribute(name, value));\n    parent.append(node);\n    return node;\n  }\n\n  const mapX = x => 144 + x * 41;\n  walls.forEach(x => add(trace, 'rect', {x: mapX(x) - 4, y: 256, width: 8, height: 20, rx: 2, fill: '#69788b'}));\n\n  function update(message) {\n    const back = position - 2.35;\n    const obstruction = walls.findLast(wall => wall > back && wall \u003c position);\n    const blocked = obstruction !== undefined;\n    const cameraPosition = retract && blocked ? obstruction + 0.15 : back;\n    const screenScale = retract && blocked ? 110 : 84;\n    const screenX = value => 300 + (value - position) * screenScale;\n\n    scenery.replaceChildren();\n    pillars.replaceChildren();\n    const exitX = screenX(doorway);\n    add(scenery, 'path', {d: `M${exitX - 23} 171v-49q23-42 46 0v49z`, fill: lit.size === 2 ? '#77b9a8' : '#1a2230', stroke: '#f1b796', 'stroke-width': 3});\n    beacons.forEach(point => {\n      const x = screenX(point);\n      add(scenery, 'path', {d: `M${x - 13} 147h26l-6 10v14h-14v-14z`, fill: '#8c697f', stroke: '#e0a1a3', 'stroke-width': 2});\n      add(scenery, 'circle', {cx: x, cy: 137, r: lit.has(point) ? 11 : 6, fill: lit.has(point) ? '#ffd888' : '#8d83a7'});\n    });\n    walls.forEach(wall => {\n      const coversHero = wall > cameraPosition && wall \u003c position;\n      const x = coversHero ? 300 : screenX(wall);\n      const width = coversHero ? 132 : 34;\n      const parent = coversHero ? pillars : scenery;\n      const attributes = {x: x - width / 2, y: 17, width, height: 157, rx: 4};\n      add(parent, 'rect', {...attributes, fill: coversHero ? '#44334d' : '#695366', stroke: '#956c83', 'stroke-width': 2});\n      add(parent, 'rect', {...attributes, fill: 'url(#masonry)'});\n    });\n    hero.setAttribute('transform', `translate(300 171) scale(${retract && blocked ? 1.15 : 1})`);\n    camera.setAttribute('cx', mapX(cameraPosition));\n    target.setAttribute('cx', mapX(position));\n    ray.setAttribute('d', `M${mapX(cameraPosition)} 266H${mapX(position)}`);\n    mode.setAttribute('aria-pressed', String(retract));\n    const view = blocked ? (retract ? 'Camera retracted' : 'Pillar blocks the view') : 'View clear';\n    readout.textContent = `${lit.size}/2 lit · ${retract ? 'Auto retract' : 'Fixed camera'} · ${view}`;\n    status.textContent = message;\n  }\n\n  function reset() {\n    position = 0;\n    retract = false;\n    lit = new Set();\n    finished = false;\n    update('Follow the course to the first beacon.');\n  }\n\n  function move(step) {\n    if (finished) return;\n    const next = position + step;\n    if (next \u003c 0 || next > doorway) return;\n    position = next;\n    finished = position === doorway && lit.size === beacons.length;\n    if (finished) update('Both beacons lit. Course complete!');\n    else if (position === doorway) update('Light both beacons to open the doorway.');\n    else update(beacons.includes(position) ? 'Beacon within reach. Press E or tap Light beacon.' : 'Keep moving along the course.');\n  }\n\n  function light() {\n    if (finished) return;\n    if (beacons.includes(position)) {\n      lit.add(position);\n      update('Beacon lit.');\n    } else update('Move alongside a beacon to light it.');\n  }\n\n  function toggle() {\n    retract = !retract;\n    update(finished ? 'Both beacons lit. Course complete!' : 'Camera mode changed.');\n  }\n\n  document.querySelector('#left').addEventListener('click', () => move(-1));\n  document.querySelector('#right').addEventListener('click', () => move(1));\n  document.querySelector('#light').addEventListener('click', light);\n  document.querySelector('#reset').addEventListener('click', reset);\n  mode.addEventListener('click', toggle);\n  document.addEventListener('keydown', event => {\n    const key = event.key.toLowerCase();\n    if (key === 'arrowleft' || key === 'arrowright') event.preventDefault();\n    if (key === 'arrowleft' || key === 'a') move(-1);\n    if (key === 'arrowright' || key === 'd') move(1);\n    if (key === 'e') light();\n    if (key === 'r') reset();\n    if (key === 'c' && !event.repeat) toggle();\n  });\n  reset();\n\u003c/script>\n\u003c/html>\n","expectedSha256":"de92444465fd9b3c2b2acbd17b88c74d0df5e01c5ecbd43177c2161a87ee3cef"}]}</script>
+<script>"use strict";
+const BUILD_ID = "360f286f90234566";
+const Core = (() => {
+const GALLERY_VERSION = '0.1.0';
+
+const LIMITS = Object.freeze({
+  inputBytes: 16 * 1024 * 1024,
+  candidateBytes: 8 * 1024 * 1024,
+  candidateCount: 32,
+  filename: 255,
+  id: 120,
+  title: 160,
+  world: 100,
+  system: 100,
+  build: 120,
+  summary: 2000,
+  objective: 2000,
+  controls: 2000,
+  branch: 200,
+  commit: 80,
+  builtAt: 80,
+});
+
+const utf8 = new TextEncoder();
+const sourceFields = ['branch', 'commit', 'builtAt'];
+const candidateFields = ['title', 'world', 'system', 'build', 'summary', 'objective', 'controls'];
+const initialHash = [
+  0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+  0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
+];
+const roundConstants = [
+  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+  0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+  0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+  0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+  0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+  0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+  0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+];
+
+function rotateRight(value, count) {
+  return (value >>> count) | (value << (32 - count));
+}
+
+function hashBytes(bytes) {
+  const padded = new Uint8Array(Math.ceil((bytes.length + 9) / 64) * 64);
+  padded.set(bytes);
+  padded[bytes.length] = 0x80;
+  const blocks = new DataView(padded.buffer);
+  const bitLength = bytes.length * 8;
+  blocks.setUint32(padded.length - 8, Math.floor(bitLength / 0x100000000));
+  blocks.setUint32(padded.length - 4, bitLength);
+
+  const hash = new Uint32Array(initialHash);
+  const words = new Uint32Array(64);
+  for (let offset = 0; offset < padded.length; offset += 64) {
+    for (let i = 0; i < 16; i++) words[i] = blocks.getUint32(offset + i * 4);
+    for (let i = 16; i < 64; i++) {
+      const first = words[i - 15];
+      const second = words[i - 2];
+      const sigma0 = rotateRight(first, 7) ^ rotateRight(first, 18) ^ (first >>> 3);
+      const sigma1 = rotateRight(second, 17) ^ rotateRight(second, 19) ^ (second >>> 10);
+      words[i] = words[i - 16] + sigma0 + words[i - 7] + sigma1;
+    }
+
+    let [a, b, c, d, e, f, g, h] = hash;
+    for (let i = 0; i < 64; i++) {
+      const sum1 = rotateRight(e, 6) ^ rotateRight(e, 11) ^ rotateRight(e, 25);
+      const choose = (e & f) ^ (~e & g);
+      const temp1 = (h + sum1 + choose + roundConstants[i] + words[i]) | 0;
+      const sum0 = rotateRight(a, 2) ^ rotateRight(a, 13) ^ rotateRight(a, 22);
+      const majority = (a & b) ^ (a & c) ^ (b & c);
+      const temp2 = (sum0 + majority) | 0;
+      h = g;
+      g = f;
+      f = e;
+      e = (d + temp1) | 0;
+      d = c;
+      c = b;
+      b = a;
+      a = (temp1 + temp2) | 0;
+    }
+
+    const working = [a, b, c, d, e, f, g, h];
+    for (let i = 0; i < hash.length; i++) hash[i] += working[i];
+  }
+  return Array.from(hash, word => word.toString(16).padStart(8, '0')).join('');
+}
+
+function sha256(text) {
+  if (typeof text !== 'string') throw new TypeError('SHA-256 input must be text.');
+  return hashBytes(utf8.encode(text));
+}
+
+function requireObject(value, allowedFields, label) {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+    throw new Error(`${label} must be an object.`);
+  }
+  for (const key of Object.keys(value)) {
+    if (!allowedFields.includes(key)) throw new Error(`${label} contains an unsupported field.`);
+  }
+}
+
+function optionalString(record, key, label) {
+  if (!Object.hasOwn(record, key)) return '';
+  const value = record[key];
+  if (typeof value !== 'string' || value.length > LIMITS[key]) {
+    throw new Error(`${label} ${key} must be text of at most ${LIMITS[key]} characters.`);
+  }
+  return value;
+}
+
+function normalizeCandidate(record, filename, defaultTitle, label) {
+  requireObject(record, [...candidateFields, 'id', 'html', 'source', 'expectedSha256'], label);
+  if (typeof record.html !== 'string' || !record.html.trim()) {
+    throw new Error(`${label} must contain embedded HTML text.`);
+  }
+  // In Unicode mode, a valid surrogate pair is one code point outside this range.
+  if (/[\uD800-\uDFFF]/u.test(record.html)) throw new Error(`${label} HTML must contain well-formed Unicode, without lone surrogates.`);
+
+  const source = { branch: '', commit: '', builtAt: '' };
+  if (Object.hasOwn(record, 'source')) {
+    requireObject(record.source, sourceFields, `${label} source`);
+    for (const key of sourceFields) source[key] = optionalString(record.source, key, `${label} source`);
+  }
+  const sourceId = optionalString(record, 'id', label);
+  const metadata = Object.fromEntries(candidateFields.map(key => [key, optionalString(record, key, label)]));
+  metadata.title = metadata.title.trim() ? metadata.title : defaultTitle;
+  metadata.world = metadata.world.trim() ? metadata.world : 'Unassigned';
+  metadata.system = metadata.system.trim() ? metadata.system : 'Unclassified';
+  metadata.build = metadata.build.trim() ? metadata.build : 'Unlabeled build';
+
+  if (record.html.length > LIMITS.candidateBytes) throw new Error(`${label} exceeds the 8 MiB HTML limit.`);
+  const bytes = utf8.encode(record.html);
+  if (bytes.length > LIMITS.candidateBytes) throw new Error(`${label} exceeds the 8 MiB HTML limit.`);
+  const digest = hashBytes(bytes);
+  if (Object.hasOwn(record, 'expectedSha256')) {
+    if (typeof record.expectedSha256 !== 'string' || !/^[a-f\d]{64}$/i.test(record.expectedSha256)) {
+      throw new Error(`${label} expected SHA-256 must contain 64 hexadecimal digits.`);
+    }
+    if (record.expectedSha256.toLowerCase() !== digest) throw new Error(`${label} SHA-256 does not match.`);
+  }
+
+  return Object.freeze({
+    id: digest,
+    sourceId,
+    ...metadata,
+    source: Object.freeze(source),
+    html: record.html,
+    sha256: digest,
+    bytes: bytes.length,
+    filename,
+  });
+}
+
+function parseImport({ name, text, bytes } = {}) {
+  if (typeof name !== 'string' || typeof text !== 'string') throw new Error('A filename and file text are required.');
+  const filename = name.split(/[\\/]/).at(-1);
+  if (!filename || filename.length > LIMITS.filename) throw new Error('The filename is missing or too long.');
+  const extension = filename.match(/\.(html?|json)$/i)?.[1].toLowerCase();
+  if (!extension) throw new Error('Choose an .html, .htm, or .json file.');
+  if (bytes !== undefined && (!Number.isSafeInteger(bytes) || bytes < 0)) {
+    throw new Error('The file size must be a non-negative integer.');
+  }
+  if (bytes > LIMITS.inputBytes || text.length > LIMITS.inputBytes || utf8.encode(text).length > LIMITS.inputBytes) {
+    throw new Error('The file exceeds the 16 MiB import limit.');
+  }
+
+  const defaultTitle = filename.slice(0, -extension.length - 1).trim().slice(0, LIMITS.title) || 'Untitled candidate';
+  if (extension !== 'json') return [normalizeCandidate({ html: text }, filename, defaultTitle, 'The file')];
+
+  let bundle;
+  try {
+    bundle = JSON.parse(text.replace(/^\uFEFF/, ''));
+  } catch {
+    throw new Error('The bundle is not valid JSON.');
+  }
+  requireObject(bundle, ['format', 'version', 'candidates'], 'The bundle');
+  if (bundle.format !== 'bon3d-gallery-bundle' || bundle.version !== 1) {
+    throw new Error('Use a bon3d-gallery-bundle version 1 file.');
+  }
+  if (!Array.isArray(bundle.candidates) || bundle.candidates.length < 1 || bundle.candidates.length > LIMITS.candidateCount) {
+    throw new Error(`The bundle must contain between 1 and ${LIMITS.candidateCount} candidates.`);
+  }
+  return bundle.candidates.map((record, index) =>
+    normalizeCandidate(record, filename, `${defaultTitle} #${index + 1}`.slice(0, LIMITS.title), `Candidate ${index + 1}`),
+  );
+}
+
+function filterCandidates(candidates, { query = '', world = '', system = '', status = 'all' } = {}, feedback = {}) {
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const worldFilter = world.trim().toLowerCase();
+  const systemFilter = system.trim().toLowerCase();
+  return candidates.filter(candidate => {
+    if (worldFilter && worldFilter !== 'all' && candidate.world.toLowerCase() !== worldFilter) return false;
+    if (systemFilter && systemFilter !== 'all' && candidate.system.toLowerCase() !== systemFilter) return false;
+    const record = feedback[candidate.id];
+    const played = record?.status === 'played' || record?.launches?.some(launch => launch?.outcome !== 'blocked');
+    if (status === 'unplayed' && played) return false;
+    if (status === 'played' && !played) return false;
+    if (status === 'noted' && !record?.notes?.trim()) return false;
+    if (status === 'blocked' && record?.status !== 'blocked') return false;
+    if (!terms.length) return true;
+
+    const searchable = [
+      ...candidateFields.map(key => candidate[key]),
+      ...sourceFields.map(key => candidate.source[key]),
+      candidate.sourceId, candidate.filename, candidate.sha256,
+    ].join(' ').toLowerCase();
+    return terms.every(term => searchable.includes(term));
+  });
+}
+
+function stringFields(record, fields) {
+  return Object.fromEntries(fields.map(key => [key, typeof record?.[key] === 'string' ? record[key] : '']));
+}
+
+function stringList(values) {
+  return Array.isArray(values) ? values.filter(value => typeof value === 'string') : [];
+}
+
+function exportRecord(record) {
+  return {
+    ...stringFields(record, ['notes', 'rating', 'status']),
+    launches: Array.isArray(record?.launches) ? record.launches.map(launch => ({
+      ...stringFields(launch, ['id', 'startedAt', 'endedAt', 'outcome']),
+      durationSeconds: Number.isFinite(launch?.durationSeconds) ? launch.durationSeconds : null,
+    })) : [],
+    tags: stringList(record?.tags),
+  };
+}
+
+function escapeMarkdown(value) {
+  return String(value).replace(/[\u0000-\u0020\u007f]+/g, ' ').trim()
+    .replace(/[!"#$%&'()*+,\-./:;<=>?@[\]\\^_`{|}~]/g, '\\$&');
+}
+
+function addMarkdownFields(lines, record, labels) {
+  for (const [key, label] of Object.entries(labels)) {
+    const value = record[key];
+    if (value !== '' && value !== null && value !== undefined) lines.push(`- **${label}** ${escapeMarkdown(value)}`);
+  }
+}
+
+function exportFeedback({ session, candidates, feedback }, format = 'json') {
+  const dataset = {
+    format: 'bon3d-gallery-feedback',
+    version: 1,
+    galleryVersion: GALLERY_VERSION,
+    session: {
+      ...stringFields(session, ['id', 'title', 'tester', 'device', 'input', 'startedAt', 'updatedAt']),
+      queue: stringList(session?.queue),
+    },
+    candidates: candidates.map(({ id, sourceId, title, world, system, build, summary, objective, controls, source, sha256, bytes, filename }) => ({
+      id, sourceId, title, world, system, build, summary, objective, controls,
+      source: stringFields(source, sourceFields), sha256, bytes, filename,
+    })),
+    feedback: Object.fromEntries(Object.entries(feedback ?? {}).map(([id, record]) => [id, exportRecord(record)])),
+  };
+  if (format === 'json') return `${JSON.stringify(dataset, null, 2)}\n`;
+  if (format !== 'markdown' && format !== 'md') throw new Error('Choose JSON or Markdown feedback.');
+
+  const lines = ['# Bon3D/R Prototype Gallery feedback', '', '## Session', ''];
+  addMarkdownFields(lines, dataset.session, {
+    id: 'Session ID', title: 'Title', tester: 'Tester', device: 'Device', input: 'Input',
+    startedAt: 'Started', updatedAt: 'Updated',
+  });
+  if (dataset.session.queue.length) lines.push(`- **Queue** ${dataset.session.queue.map(escapeMarkdown).join(', ')}`);
+
+  for (const candidate of dataset.candidates) {
+    const record = dataset.feedback[candidate.id];
+    lines.push('', `## ${escapeMarkdown(candidate.title)}`, '');
+    addMarkdownFields(lines, candidate, {
+      id: 'Candidate ID', sourceId: 'Source ID', world: 'World', system: 'System', build: 'Build', summary: 'Summary',
+      objective: 'Objective', controls: 'Controls', sha256: 'SHA-256', bytes: 'Bytes', filename: 'Import filename',
+    });
+    addMarkdownFields(lines, candidate.source, { branch: 'Claimed branch', commit: 'Claimed commit', builtAt: 'Claimed build time' });
+    if (!record) continue;
+
+    addMarkdownFields(lines, record, { status: 'Status', rating: 'Rating' });
+    if (record.tags.length) lines.push(`- **Tags** ${record.tags.map(escapeMarkdown).join(', ')}`);
+    for (const launch of record.launches) {
+      const details = [launch.id, launch.startedAt, launch.endedAt, launch.outcome, launch.durationSeconds]
+        .filter(value => value !== '' && value !== null).map(escapeMarkdown);
+      lines.push(`- **Launch** ${details.join(' | ')}`);
+    }
+    if (record.notes) {
+      lines.push('', '### Notes', '');
+      lines.push(...record.notes.split(/\r\n?|\n/).map(escapeMarkdown));
+    }
+  }
+  return `${lines.join('\n')}\n`;
+}
+
+return {GALLERY_VERSION,LIMITS,sha256,parseImport,filterCandidates,exportFeedback};
+})();
+const Launcher = (() => {
+// Only this module may attach candidate HTML, and only inside a new sandboxed window.
+const SANDBOX = 'allow-scripts allow-pointer-lock';
+const OFFLINE_POLICY = "default-src 'none'; script-src 'unsafe-inline' blob: data:; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; worker-src blob:; frame-src 'self' about: blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'";
+
+function launchCandidate(candidate, host = window) {
+  const popup = host.open('', '_blank', 'popup=false');
+  if (!popup) return { opened: false, reason: 'The launch window was blocked. Allow a new window for this local file, then press Launch again.' };
+  try {
+    popup.opener = null;
+    const doc = popup.document;
+    doc.title = 'Playtest | ' + candidate.title;
+    const policy = doc.createElement('meta');
+    policy.httpEquiv = 'Content-Security-Policy';
+    policy.content = OFFLINE_POLICY;
+    doc.head.append(policy);
+    const referrer = doc.createElement('meta');
+    referrer.name = 'referrer';
+    referrer.content = 'no-referrer';
+    doc.head.append(referrer);
+    const style = doc.createElement('style');
+    style.textContent = 'html,body{margin:0;height:100%;background:#101922;color:#f2eee3;font:14px system-ui}body{display:flex;flex-direction:column}header{padding:10px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #42504d}strong{color:#d9f695}span{flex:1}small{display:block;color:#c8d0ca}button{padding:10px 16px;background:#d9f695;color:#152020;border:0;border-radius:6px;font:inherit;cursor:pointer}iframe{display:block;flex:1;width:100%;border:0;background:#101922;min-height:0}';
+    doc.head.append(style);
+    const header = doc.createElement('header');
+    const title = doc.createElement('strong');
+    title.textContent = candidate.title;
+    const context = doc.createElement('span');
+    context.textContent = candidate.build + ' | SHA-256 ' + candidate.sha256.slice(0, 12);
+    const hint = doc.createElement('small');
+    hint.textContent = 'Isolated, temporary play. Return to the gallery for notes. No game saves are shared.';
+    context.append(hint);
+    const close = doc.createElement('button');
+    close.type = 'button';
+    close.textContent = 'End playtest';
+    close.addEventListener('click', () => popup.close());
+    header.append(title, context, close);
+    doc.body.append(header);
+    const frame = doc.createElement('iframe');
+    frame.setAttribute('title', candidate.title + ' isolated playtest');
+    frame.setAttribute('sandbox', SANDBOX);
+    frame.setAttribute('referrerpolicy', 'no-referrer');
+    frame.setAttribute('allow', "camera 'none'; microphone 'none'; geolocation 'none'; clipboard-read 'none'; clipboard-write 'none'; fullscreen *; gamepad *");
+    frame.setAttribute('allowfullscreen', '');
+    // Attribute order matters: sandbox before srcdoc and before connection to the DOM.
+    frame.srcdoc = candidate.html;
+    doc.body.append(frame);
+    popup.focus();
+    return { opened: true, window: popup };
+  } catch (error) {
+    try { popup.close(); } catch { /* Closing an already closed window is harmless. */ }
+    return { opened: false, reason: 'Could not prepare an isolated launch: ' + error.message };
+  }
+}
+
+return {SANDBOX,OFFLINE_POLICY,launchCandidate};
+})();
+const { GALLERY_VERSION, LIMITS, parseImport, filterCandidates, exportFeedback } = Core;
+const { launchCandidate } = Launcher;
+
+const byId = id => document.getElementById(id);
+const now = () => new Date().toISOString();
+const uniqueId = () => globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+const session = { id: uniqueId(), title: 'Loose bones playtest', tester: '', device: '', input: 'Keyboard + mouse', startedAt: now(), updatedAt: now(), queue: [] };
+const candidates = parseImport({ name: 'representative-fixtures.json', text: byId('demo-data').textContent });
+const feedback = Object.create(null);
+const archivedCandidates = new Map();
+const launches = new Map();
+let selectedId = candidates[0]?.id;
+let staged = [];
+let readToken = 0;
+let restoreToken = 0;
+let dirty = false;
+let exportSequence = 0;
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function button(text, action, className) {
+  const node = element('button', text, className);
+  node.type = 'button';
+  node.addEventListener('click', action);
+  return node;
+}
+function notify(message, error = false) {
+  byId('notice').textContent = message;
+  byId('notice').classList.toggle('error', error);
+}
+function touch() {
+  session.updatedAt = now();
+  dirty = true;
+  byId('note-state').textContent = 'Changes are in memory. Export notes to keep them.';
+}
+function record(id) {
+  return feedback[id] ||= { notes: '', rating: 'unrated', status: 'unplayed', launches: [], tags: [] };
+}
+function successful(id) { return feedback[id]?.launches?.some(item => item.outcome !== 'blocked'); }
+function filters() {
+  return { query: byId('search').value, world: byId('world-filter').value, system: byId('system-filter').value, status: byId('status-filter').value };
+}
+function refreshOptions() {
+  for (const [id, field, label] of [['world-filter', 'world', 'All worlds'], ['system-filter', 'system', 'All systems']]) {
+    const select = byId(id), previous = select.value;
+    const first = element('option', label); first.value = 'all';
+    select.replaceChildren(first);
+    for (const value of [...new Set(candidates.map(item => item[field]))].sort()) {
+      const option = element('option', value); option.value = value; select.append(option);
+    }
+    select.value = [...select.options].some(option => option.value === previous) ? previous : 'all';
+  }
+}
+function updateProgress() {
+  const tried = candidates.filter(item => successful(item.id)).length;
+  byId('progress').textContent = tried + ' / ' + candidates.length + ' launched';
+  const remaining = session.queue.filter(id => candidates.some(item => item.id === id) && !successful(id));
+  byId('queue-summary').textContent = remaining.length ? remaining.length + ' queued. Next: ' + candidates.find(item => item.id === remaining[0]).title : session.queue.length ? 'Queue tried. Relaunch any candidate below.' : 'Queue candidates in the order you want to try them.';
+  byId('next-candidate').disabled = !remaining.length;
+  byId('close-launches').disabled = !launches.size;
+}
+function renderLibrary() {
+  const visible = filterCandidates(candidates, filters(), feedback);
+  byId('candidate-count').textContent = visible.length + ' of ' + candidates.length;
+  byId('empty').hidden = visible.length !== 0;
+  const grid = byId('candidate-grid'); grid.replaceChildren();
+  for (const candidate of visible) {
+    const card = element('article', undefined, 'card' + (candidate.id === selectedId ? ' selected' : ''));
+    const color = candidate.world.includes('Necropolis') ? 'city' : candidate.world.includes('Wood') ? 'wood' : candidate.system.toLowerCase().includes('encounter') ? 'system' : '';
+    const art = element('div', undefined, 'card-art ' + color);
+    art.append(element('span', candidate.world, 'world-label'), element('span', String(candidates.indexOf(candidate) + 1).padStart(2, '0'), 'card-number'));
+    const body = element('div', undefined, 'card-body');
+    const top = element('div', undefined, 'card-top');
+    const state = launches.has(candidate.id) ? 'Window open' : feedback[candidate.id]?.rating === 'blocked' ? 'Marked blocked' : successful(candidate.id) ? 'Launched' : 'Not launched';
+    top.append(element('span', candidate.system, 'pill'), element('span', state, 'state-pill'));
+    body.append(top, element('h3', candidate.title), element('p', candidate.summary || 'Imported local candidate. Read the build details, then launch when ready.'));
+    body.append(element('div', candidate.build + ' · ' + (candidate.bytes / 1024).toFixed(1) + ' KiB\nSHA-256 ' + candidate.sha256.slice(0, 12), 'card-build'));
+    const details = element('details'); details.append(element('summary', 'Brief & build details'));
+    for (const [label, value] of [['Try', candidate.objective], ['Controls', candidate.controls], ['Source file', candidate.filename], ['Source ID', candidate.sourceId], ['Claimed branch', candidate.source.branch], ['Claimed commit', candidate.source.commit], ['Claimed built at', candidate.source.builtAt]]) {
+      if (value) { const line = element('p'); line.append(element('strong', label + ': '), document.createTextNode(value)); details.append(line); }
+    }
+    details.append(element('p', 'Computed HTML SHA-256'), element('div', candidate.sha256, 'fingerprint'));
+    body.append(details);
+    const queue = element('label', undefined, 'queue-toggle'), check = element('input');
+    check.type = 'checkbox'; check.checked = session.queue.includes(candidate.id);
+    check.addEventListener('change', () => {
+      session.queue = check.checked ? [...session.queue, candidate.id] : session.queue.filter(id => id !== candidate.id);
+      touch(); updateProgress();
+    });
+    queue.append(check, document.createTextNode('Add to play queue')); body.append(queue);
+    const actions = element('div', undefined, 'card-actions');
+    actions.append(button(launches.has(candidate.id) ? 'Restart isolated' : 'Launch isolated', () => start(candidate), 'primary'), button('Write notes' + (feedback[candidate.id]?.notes?.trim() ? ' •' : ''), () => select(candidate.id, true)));
+    body.append(actions); card.append(art, body); grid.append(card);
+  }
+  updateProgress();
+}
+function select(id, focus = false) {
+  selectedId = id;
+  const candidate = candidates.find(item => item.id === id);
+  const summary = byId('selected-summary'); summary.replaceChildren();
+  if (!candidate) return;
+  const data = record(id);
+  summary.append(element('span', 'NOTES FOR'), element('strong', candidate.title), element('small', candidate.build + ' · ' + candidate.sha256.slice(0, 12)));
+  byId('notes').value = data.notes;
+  byId('verdict').value = data.rating || 'unrated';
+  renderLibrary();
+  if (focus) { byId('notes').focus(); byId('selected-summary').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+}
+function endLaunch(id) {
+  const active = launches.get(id);
+  if (!active) return;
+  try { active.window.close(); } catch { /* A closed window needs no cleanup. */ }
+  active.log.endedAt = now();
+  active.log.durationSeconds = Math.max(0, Math.round((Date.now() - Date.parse(active.log.startedAt)) / 1000));
+  active.log.outcome = 'closed';
+  launches.delete(id); touch();
+}
+function start(candidate) {
+  // This synchronous call is reached only by an explicit launch button click.
+  const outcome = launchCandidate(candidate);
+  const data = record(candidate.id);
+  const log = { id: uniqueId(), startedAt: now(), endedAt: '', outcome: outcome.opened ? 'opened' : 'blocked', durationSeconds: null };
+  if (outcome.opened) {
+    endLaunch(candidate.id);
+    launches.set(candidate.id, { window: outcome.window, log }); data.status = 'played';
+    notify('Opened ' + candidate.title + ' in its own isolated window. Return here for notes; opening does not verify successful play.');
+  } else {
+    log.endedAt = log.startedAt; log.durationSeconds = 0;
+    notify(outcome.reason, true);
+  }
+  data.launches.push(log); touch(); select(candidate.id);
+}
+function readLocalFile(file, maximum = LIMITS.inputBytes) {
+  if (!file || !Number.isFinite(file.size) || file.size > maximum) throw new Error('The local file exceeds the ' + Math.floor(maximum / 1024 / 1024) + ' MiB limit.');
+  return file.arrayBuffer().then(buffer => new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(buffer));
+}
+function renderReview() {
+  const root = byId('import-review'); root.replaceChildren();
+  for (const entry of staged) {
+    const row = element('div', undefined, 'review-row'), label = element('label'), check = element('input');
+    check.type = 'checkbox'; check.checked = entry.selected;
+    check.addEventListener('change', () => { entry.selected = check.checked; byId('commit-import').disabled = !staged.some(item => item.selected); });
+    label.append(check, document.createTextNode(entry.candidate.title)); row.append(label);
+    row.append(element('p', entry.candidate.filename + ' · ' + entry.candidate.bytes + ' bytes · ' + entry.candidate.build));
+    const edit = element('div', undefined, 'metadata-edit');
+    for (const key of ['title', 'world', 'system']) {
+      const field = element('label', key[0].toUpperCase() + key.slice(1)), input = element('input');
+      input.value = entry.candidate[key]; input.maxLength = LIMITS[key];
+      input.addEventListener('input', () => { entry.edits[key] = input.value; });
+      field.append(input); edit.append(field);
+    }
+    row.append(edit, element('div', 'SHA-256 ' + entry.candidate.sha256, 'fingerprint'));
+    if (candidates.some(candidate => candidate.id === entry.candidate.id)) row.append(element('p', 'Already in this session. Matching HTML is kept as one candidate.'));
+    root.append(row);
+  }
+  byId('commit-import').disabled = !staged.some(item => item.selected);
+}
+async function prepareImports(files) {
+  const token = ++readToken;
+  staged = []; renderReview();
+  if (!files.length) return;
+  try {
+    if (files.length > 32 || files.reduce((sum, file) => sum + file.size, 0) > 64 * 1024 * 1024) throw new Error('Choose at most 32 files totaling 64 MiB.');
+    notify('Reading selected files as text. No candidate is running.');
+    const pending = [];
+    for (const file of files) {
+      const text = await readLocalFile(file);
+      if (token !== readToken) return;
+      const parsed = parseImport({ name: file.name, text, bytes: file.size });
+      pending.push(...parsed.map(candidate => ({ candidate, selected: true, edits: {} })));
+      if (pending.length > 64) throw new Error('One import review supports up to 64 candidates.');
+    }
+    staged = pending; renderReview();
+    notify(staged.length + ' candidate(s) ready for text review. Nothing has been added or launched.');
+  } catch (error) {
+    if (token !== readToken) return;
+    staged = []; renderReview(); notify('Import not added: ' + error.message, true);
+  }
+}
+function bundleRecord(candidate) {
+  return { id: candidate.sourceId, title: candidate.title, world: candidate.world, system: candidate.system, build: candidate.build, summary: candidate.summary, objective: candidate.objective, controls: candidate.controls, source: candidate.source, html: candidate.html, expectedSha256: candidate.sha256 };
+}
+function commitImports() {
+  try {
+    const additions = [], seen = new Set(candidates.map(candidate => candidate.id));
+    let duplicates = 0;
+    for (const entry of staged.filter(item => item.selected)) {
+      if (seen.has(entry.candidate.id)) { duplicates++; continue; }
+      const edits = {};
+      for (const key of ['title', 'world', 'system']) {
+        const value = entry.edits[key] ?? entry.candidate[key];
+        if (typeof value !== 'string' || value.length > LIMITS[key]) throw new Error(key + ' is too long.');
+        edits[key] = value.trim() ? value : entry.candidate[key];
+      }
+      const candidate = Object.freeze({ ...entry.candidate, ...edits });
+      additions.push(candidate); seen.add(candidate.id);
+    }
+    if (candidates.length + additions.length > 64 || [...candidates, ...additions].reduce((sum, candidate) => sum + candidate.bytes, 0) > 64 * 1024 * 1024) throw new Error('A session supports 64 candidates and 64 MiB of HTML. Start another gallery copy for a larger collection.');
+    if (new Set([...candidates, ...additions].map(candidate => candidate.id).concat([...archivedCandidates.keys()])).size > 128) throw new Error('This session already holds the maximum 128 candidate identities including archived notes. Export and start another session.');
+    candidates.push(...additions);
+    for (const item of additions) archivedCandidates.delete(item.id);
+    staged = []; renderReview(); refreshOptions(); touch();
+    if (additions.length) { byId('search').value = ''; byId('world-filter').value = 'all'; byId('system-filter').value = 'all'; byId('status-filter').value = 'all'; select(additions[0].id); }
+    else renderLibrary();
+    notify('Added ' + additions.length + ' candidate(s); ' + duplicates + ' matching fingerprint(s) kept once. Press Launch when ready.');
+  } catch (error) { notify('Import not added: ' + error.message, true); }
+}
+function download(content, extension, type, prefix) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const link = element('a');
+  link.href = url;
+  link.download = (prefix || 'bon3dr-playtest') + '-' + new Date().toISOString().replace(/[:.]/g, '-') + '-' + (++exportSequence) + '.' + extension;
+  document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+function exportNotes(format) {
+  try {
+    const content = exportFeedback({ session, candidates: [...candidates, ...archivedCandidates.values()], feedback }, format);
+    const oversizedReport = new TextEncoder().encode(content).length > 4 * 1024 * 1024 || Object.values(feedback).some(item => item.launches.length > 1000);
+    download(content, format === 'json' ? 'json' : 'md', format === 'json' ? 'application/json' : 'text/markdown');
+    // A download click cannot prove the user saved the file. Keep the unload reminder active.
+    byId('note-state').textContent = 'Export requested. Confirm the file was saved before closing.';
+    notify(oversizedReport ? 'Full notes report export requested. This large report exceeds automatic restore limits; keep it as a report and start a fresh session. Confirm the download was saved.' : 'Notes export requested, including fingerprints and launch records. Confirm the download was saved.');
+  } catch (error) { notify('Notes were not exported: ' + error.message, true); }
+}
+function bind() {
+  byId('open-import').addEventListener('click', () => { byId('import-panel').hidden = false; byId('candidate-files').focus(); });
+  byId('close-import').addEventListener('click', () => { byId('import-panel').hidden = true; byId('open-import').focus(); });
+  byId('candidate-files').addEventListener('change', event => { prepareImports([...event.target.files]); event.target.value = ''; });
+  byId('commit-import').addEventListener('click', commitImports);
+  for (const id of ['search', 'world-filter', 'system-filter', 'status-filter']) byId(id).addEventListener(id === 'search' ? 'input' : 'change', renderLibrary);
+  byId('clear-filters').addEventListener('click', () => { byId('search').value = ''; for (const id of ['world-filter', 'system-filter', 'status-filter']) byId(id).value = 'all'; renderLibrary(); });
+  for (const [id, field] of [['session-title', 'title'], ['tester', 'tester'], ['device', 'device'], ['input-mode', 'input']]) byId(id).addEventListener('input', event => { session[field] = event.target.value; touch(); });
+  byId('notes').addEventListener('input', event => { if (selectedId) { record(selectedId).notes = event.target.value; touch(); renderLibrary(); } });
+  byId('verdict').addEventListener('change', event => { if (selectedId) { record(selectedId).rating = event.target.value; touch(); renderLibrary(); } });
+  byId('export-json').addEventListener('click', () => exportNotes('json'));
+  byId('export-md').addEventListener('click', () => exportNotes('markdown'));
+  byId('next-candidate').addEventListener('click', () => { const candidate = session.queue.map(id => candidates.find(item => item.id === id)).find(item => item && !successful(item.id)); if (candidate) start(candidate); });
+  byId('close-launches').addEventListener('click', () => { for (const id of [...launches.keys()]) endLaunch(id); renderLibrary(); notify('Tracked play windows were asked to close. Your notes are still here.'); });
+  byId('export-bundle').addEventListener('click', () => {
+    try {
+      // Split portable exports to obey the same per-input and candidate-count limits on reimport.
+      const batches = []; let batch = [];
+      const encode = values => JSON.stringify({ format: 'bon3d-gallery-bundle', version: 1, candidates: values }, null, 2);
+      for (const candidate of candidates) {
+        const item = bundleRecord(candidate);
+        if (batch.length && (batch.length >= LIMITS.candidateCount || new TextEncoder().encode(encode([...batch, item])).length > LIMITS.inputBytes)) { batches.push(batch); batch = []; }
+        if (new TextEncoder().encode(encode([item])).length > LIMITS.inputBytes) throw new Error('One HTML payload expands beyond the JSON bundle limit. Keep its original HTML file and export notes separately.');
+        batch.push(item);
+      }
+      if (batch.length) batches.push(batch);
+      byId('bundle-downloads').replaceChildren();
+      if (batches.length === 1) {
+        download(encode(batches[0]), 'bon3d-gallery.json', 'application/json', 'bon3dr-candidates');
+        notify('Candidate bundle export requested. Export notes separately to retain your feedback.');
+      } else {
+        batches.forEach((part, index) => byId('bundle-downloads').append(button('Save bundle ' + (index + 1) + ' of ' + batches.length, () => download(encode(part), 'bon3d-gallery.json', 'application/json', 'bon3dr-candidates-part-' + (index + 1)))));
+        notify('Prepared ' + batches.length + ' portable bundles. Use each Save bundle button, then export your notes.');
+      }
+    } catch (error) { notify('Bundle export not requested: ' + error.message, true); }
+  });
+  byId('restore-notes').addEventListener('change', async event => {
+    const file = event.target.files[0]; event.target.value = '';
+    if (file) await restoreNotes(file);
+  });
+  setInterval(() => { let changed = false; for (const [id, active] of launches) { if (active.window.closed) { endLaunch(id); changed = true; } } if (changed) renderLibrary(); }, 1000);
+  window.addEventListener('beforeunload', event => { if (dirty || launches.size) { event.preventDefault(); event.returnValue = ''; } });
+  window.addEventListener('pagehide', () => { for (const active of launches.values()) { try { active.window.close(); } catch { /* Best-effort shutdown. */ } } });
+}
+
+async function restoreNotes(file) {
+  const token = ++restoreToken;
+  try {
+    const text = await readLocalFile(file, 4 * 1024 * 1024);
+    if (token !== restoreToken) return;
+    const data = JSON.parse(text.replace(/^\uFEFF/, ''));
+    if (data?.format !== 'bon3d-gallery-feedback' || data.version !== 1 || !Array.isArray(data.candidates) || data.candidates.length > 128 || !data.feedback || typeof data.feedback !== 'object' || Array.isArray(data.feedback)) throw new Error('Choose a gallery feedback JSON export.');
+    const pending = [], incomingIds = new Set();
+    const safeString = (value, max) => { if (typeof value !== 'string' || value.length > max) throw new Error('Invalid or oversized notes metadata.'); return value; };
+    const restoredSession = {};
+    if (!data.session || typeof data.session !== 'object') throw new Error('Missing session metadata.');
+    for (const [key, max] of [['id', 160], ['title', 120], ['tester', 80], ['device', 160], ['input', 80], ['startedAt', 80], ['updatedAt', 80]]) restoredSession[key] = safeString(data.session[key], max);
+    if (!restoredSession.id || !['Keyboard + mouse', 'Touch', 'Controller', 'Mixed'].includes(restoredSession.input)) throw new Error('Invalid session identity or input mode.');
+    if (!Array.isArray(data.session.queue) || data.session.queue.length > 64 || data.session.queue.some(id => typeof id !== 'string' || !/^[a-f0-9]{64}$/.test(id))) throw new Error('Invalid session queue.');
+    restoredSession.queue = [...new Set(data.session.queue)];
+    const hasActivity = Object.values(feedback).some(item => item.notes?.trim() || item.launches?.length || (item.rating && item.rating !== 'unrated'));
+    if (hasActivity && restoredSession.id !== session.id) throw new Error('These notes belong to another session. Export this session, then restore into a fresh gallery copy to preserve tester and device attribution.');
+    for (const candidate of data.candidates) {
+      if (!candidate || typeof candidate.id !== 'string' || !/^[a-f0-9]{64}$/.test(candidate.id) || candidate.id !== candidate.sha256 || typeof candidate.bytes !== 'number' || candidate.bytes < 0 || !Number.isSafeInteger(candidate.bytes) || !candidate.source || incomingIds.has(candidate.id)) throw new Error('Invalid or duplicate candidate identity in notes.');
+      incomingIds.add(candidate.id);
+      const metadata = { id: candidate.id, sha256: candidate.id, bytes: candidate.bytes, source: {} };
+      for (const key of ['sourceId', 'title', 'world', 'system', 'build', 'summary', 'objective', 'controls', 'filename']) metadata[key] = safeString(candidate[key], LIMITS[key === 'sourceId' ? 'id' : key]);
+      for (const key of ['branch', 'commit', 'builtAt']) metadata.source[key] = safeString(candidate.source[key], LIMITS[key]);
+      const incoming = data.feedback[candidate.id];
+      if (!incoming) continue;
+      if (!['unrated', 'ready', 'promising', 'needs-work', 'blocked', ''].includes(incoming.rating) || !['unplayed', 'played', 'blocked', ''].includes(incoming.status) || !Array.isArray(incoming.launches) || incoming.launches.length > 1000) throw new Error('Invalid feedback record.');
+      const notes = safeString(incoming.notes, 16000);
+      if (!Array.isArray(incoming.tags) || incoming.tags.length > 64) throw new Error('Invalid feedback tags.');
+      const tags = incoming.tags.map(tag => safeString(tag, 120));
+      const logs = incoming.launches.map(item => {
+        if (!item || !['opened', 'closed', 'blocked'].includes(item.outcome) || (item.durationSeconds !== null && (!Number.isFinite(item.durationSeconds) || item.durationSeconds < 0))) throw new Error('Invalid launch record.');
+        return { id: safeString(item.id, 160), startedAt: safeString(item.startedAt, 80), endedAt: safeString(item.endedAt, 80), outcome: item.outcome, durationSeconds: item.durationSeconds };
+      });
+      const current = feedback[candidate.id];
+      const marker = '\n\n[Restored note]\n';
+      const alreadyRetained = current?.notes === notes || current?.notes?.split(marker).includes(notes);
+      const mergedNotes = current?.notes && notes && !alreadyRetained ? current.notes + marker + notes : current?.notes || notes;
+      if (mergedNotes.length > 16000) throw new Error('Merging these notes would exceed 16,000 characters. Export the current notes first and restore into a fresh gallery.');
+      const mergedLogs = [...new Map([...logs, ...(current?.launches || [])].map(log => [log.id, log])).values()];
+      if (mergedLogs.length > 1000) throw new Error('Too many launch records for one candidate.');
+      const mergedTags = [...new Set([...(current?.tags || []), ...tags])];
+      if (mergedTags.length > 64) throw new Error('Too many feedback tags for one candidate.');
+      pending.push({ metadata, value: { notes: mergedNotes, rating: current?.rating && current.rating !== 'unrated' ? current.rating : incoming.rating || 'unrated', status: current?.status === 'played' ? 'played' : incoming.status || 'unplayed', launches: mergedLogs, tags: mergedTags } });
+    }
+    if (Object.keys(data.feedback).some(id => !incomingIds.has(id))) throw new Error('Feedback references a missing candidate identity.');
+    const retainedIds = new Set([...candidates.map(item => item.id), ...pending.map(item => item.metadata.id), ...archivedCandidates.keys()]);
+    if (retainedIds.size > 128) throw new Error('Too many candidate identities including archived notes. Restore into a fresh gallery.');
+    if (restoredSession.queue.some(id => !retainedIds.has(id))) throw new Error('The restored queue references an unknown candidate.');
+    for (const item of pending) { feedback[item.metadata.id] = item.value; if (!candidates.some(candidate => candidate.id === item.metadata.id)) archivedCandidates.set(item.metadata.id, item.metadata); }
+    Object.assign(session, restoredSession);
+    for (const [id, field] of [['session-title', 'title'], ['tester', 'tester'], ['device', 'device'], ['input-mode', 'input']]) byId(id).value = session[field];
+    touch(); select(selectedId);
+    notify('Restored session and ' + pending.length + ' note record(s), matched by HTML fingerprint. ' + archivedCandidates.size + ' unmatched record(s) retained for export; import their candidates to edit them.');
+  } catch (error) { if (token === restoreToken) notify('Notes not restored: ' + error.message, true); }
+}
+
+byId('gallery-version').textContent = GALLERY_VERSION;
+byId('build-identity').textContent = 'Source ' + BUILD_ID;
+refreshOptions(); bind(); select(selectedId);
+</script>
+</body>
+</html>

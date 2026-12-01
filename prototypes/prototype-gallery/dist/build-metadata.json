@@ -1,0 +1,31 @@
+{
+  "format": "bon3d-gallery-build",
+  "version": 1,
+  "galleryVersion": "0.1.0",
+  "sourceFingerprint": "360f286f90234566d0ee34b8fed61eb60dc71dcbcf290520dc1d3875c6fd52ff",
+  "artifact": "Bon3DR-Playtest-Gallery.html",
+  "bytes": 95790,
+  "sha256": "e777e84577c9019f10656dd7989b1aa73d369eb127cc1d370c46829695394a18",
+  "candidates": [
+    {
+      "id": "dead-end-rooftops",
+      "title": "Dead End Rooftops",
+      "sha256": "6a327fc37e979eb233581242ac8730b883027e8bf4e051f39cfff20fabe169ff"
+    },
+    {
+      "id": "necropolis-night-post",
+      "title": "Necropolis Night Post",
+      "sha256": "59ff38563bf1b6d254af5b4a2968ff9f7514e1f9ba1f4b62351d0068bcc4c2f5"
+    },
+    {
+      "id": "mourning-wood-tributary",
+      "title": "Mourning Wood Tributary",
+      "sha256": "da050b63610717c8a806d7fa7591a6631e167a47f66d587f49682136134030dd"
+    },
+    {
+      "id": "camera-pillar-course",
+      "title": "Pillar Camera Course",
+      "sha256": "de92444465fd9b3c2b2acbd17b88c74d0df5e01c5ecbd43177c2161a87ee3cef"
+    }
+  ]
+}

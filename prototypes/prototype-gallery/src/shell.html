@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="__POLICY__">
+<meta name="referrer" content="no-referrer">
+<title>Bon3D/R | Private playtest gallery</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<a class="skip" href="#library">Skip to candidates</a>
+<header class="masthead">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">B/3</span><div><strong>Bon3D/R</strong><span>THE PRIVATE PLAYTEST ROOM</span></div></div>
+  <div class="local-badge"><span aria-hidden="true"></span> Offline · On this device</div>
+  <button id="open-import" class="primary">Import a candidate</button>
+</header>
+<main>
+  <section class="intro">
+    <div><p class="eyebrow">ONE SESSION. SEPARATE EXPERIMENTS.</p><h1>A world of loose bones.</h1><p class="lede">Pick a place. Try a system. Bring back a useful note.<br>Every prototype gets its own isolated play window.</p></div>
+    <div class="session-overview"><span class="eyebrow">YOUR SESSION</span><strong id="progress">0 / 0 tried</strong><span id="queue-summary">Choose your next experiment.</span><button id="next-candidate">Play next queued</button></div>
+  </section>
+  <div id="notice" class="notice" role="status" aria-live="polite">Local demo fixtures are ready. Nothing plays until you press Launch.</div>
+  <section id="import-panel" class="panel import-panel" hidden aria-labelledby="import-title">
+    <div class="section-title"><div><p class="eyebrow">EXPLICIT LOCAL IMPORT</p><h2 id="import-title">Bring a finished candidate</h2></div><button id="close-import" class="quiet">Close import</button></div>
+    <p>Choose standalone HTML or a <code>.bon3d-gallery.json</code> bundle with embedded HTML. Reading files only prepares a text review. Add them to the session, then launch separately.</p>
+    <div class="import-controls"><label class="file-button">Choose local files<input id="candidate-files" type="file" accept=".html,.htm,.json" multiple></label><span>16 MiB per input · 8 MiB per candidate · 32 per bundle</span></div>
+    <p class="muted">Use self-contained exports. Relative assets and internet dependencies will not load. ZIPs and folders are not supported. Source metadata is a claim; the HTML fingerprint is computed here.</p>
+    <div id="import-review"></div><button id="commit-import" class="primary" disabled>Add reviewed candidates</button>
+  </section>
+  <div class="workbench">
+    <section id="library" class="library" tabindex="-1" aria-labelledby="library-title">
+      <div class="section-title"><div><p class="eyebrow">THE COLLECTION</p><h2 id="library-title">Worlds & systems</h2></div><span id="candidate-count" class="count"></span></div>
+      <div class="filters"><label class="search">Search<input id="search" type="search" placeholder="A place, mechanic, build…"></label><label>World<select id="world-filter"><option value="all">All worlds</option></select></label><label>System<select id="system-filter"><option value="all">All systems</option></select></label><label>Progress<select id="status-filter"><option value="all">Everything</option><option value="unplayed">Not launched</option><option value="played">Launched</option><option value="noted">Has notes</option></select></label></div>
+      <div id="candidate-grid" class="candidate-grid"></div>
+      <div id="empty" class="empty" hidden><h3>No candidates match.</h3><p>Change the world, system or search text.</p><button id="clear-filters">Clear filters</button></div>
+    </section>
+    <aside class="notebook panel" aria-labelledby="notebook-title">
+      <div class="section-title"><div><p class="eyebrow">FIELD NOTES</p><h2 id="notebook-title">Your playtest</h2></div><span class="notebook-icon" aria-hidden="true">✎</span></div>
+      <label>Session name<input id="session-title" maxlength="120" value="Loose bones playtest"></label>
+      <div class="two-fields"><label>Tester<input id="tester" maxlength="80" placeholder="Optional name"></label><label>Input<select id="input-mode"><option>Keyboard + mouse</option><option>Touch</option><option>Controller</option><option>Mixed</option></select></label></div>
+      <label>Device / browser<input id="device" maxlength="160" placeholder="e.g. Fold7 · Brave"></label>
+      <hr><div id="selected-summary"></div>
+      <label>Verdict<select id="verdict"><option value="unrated">Not rated yet</option><option value="ready">Ready for another playtest</option><option value="promising">Promising</option><option value="needs-work">Needs work</option><option value="blocked">Blocked / did not run</option></select></label>
+      <label>What happened?<textarea id="notes" rows="7" maxlength="16000" placeholder="What I tried…&#10;What worked…&#10;Where I got stuck…&#10;What I would change…"></textarea></label>
+      <p id="note-state" class="muted">Notes stay in memory until exported.</p>
+      <div class="button-row"><button id="export-json" class="primary">Export notes JSON</button><button id="export-md">Export Markdown</button></div>
+      <label class="file-button quiet">Restore notes JSON<input id="restore-notes" type="file" accept=".json"></label>
+      <p class="muted">Exports include build fingerprints and launch records, never playable HTML. Save a session bundle below if you also need the candidates.</p>
+    </aside>
+  </div>
+  <section class="session-footer panel"><div><h2>Keep this session together</h2><p>Queue the builds you want to compare. Export a portable bundle and your notes before closing this page.</p></div><div><div class="button-row"><button id="export-bundle">Export candidate bundle</button><button id="close-launches">End all play windows</button></div><div id="bundle-downloads" class="button-row" aria-live="polite"></div></div></section>
+  <details class="guide"><summary>How isolation, fingerprints and local files work</summary><div><p>Imports are read as data, with no previews and no candidate scripts in this page. A separate launch window contains a sandboxed frame with an opaque origin. Candidates cannot access gallery notes, parent documents or normal game saves. Each launch starts fresh.</p><p>Scripts and inline data assets are supported. Storage, service workers, forms, popups, downloads, parent navigation and external resource requests are restricted. A prototype that requires localStorage may need a temporary in-memory storage fallback. This is isolation for trusted local prototypes, not a malware analysis environment; frame self-navigation is not a network firewall.</p><p>SHA-256 identifies the exact UTF-8 HTML payload, including whitespace. A matching hash means matching content, not authorship or safety. Branch, commit and build labels are supplied metadata. A launch record means a window was opened, not that the game passed a test.</p><p>Nothing is uploaded or automatically persisted. Export notes and the optional bundle to keep your work. Closing a play window stops that candidate; closing the gallery also asks its tracked windows to close. The gallery has keyboard and touch controls. Gamepad behavior belongs to each candidate and is unverified.</p></div></details>
+  <footer><span>Bon3D/R · Private prototype gallery <b id="gallery-version"></b></span><span id="build-identity"></span><span>Representative fixtures, not integrated game builds.</span></footer>
+</main>
+<noscript>This offline gallery needs JavaScript enabled to read files and launch isolated candidates.</noscript>
+<script id="demo-data" type="application/json">__DEMO__</script>
+<script>__SCRIPT__</script>
+</body>
+</html>

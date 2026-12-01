@@ -1,0 +1,31 @@
+✔ generated gallery filters and commits reviewed local files without opening a launch (30.6961ms)
+✔ review can commit valid raw HTML whose escaped JSON would exceed the bundle limit (230.3549ms)
+✔ candidate bundle downloads reimport with the same fingerprints, including split parts (46.2355ms)
+✔ explicit launch and queue clicks record opens, blocks, closures, and per-candidate notes (21.4703ms)
+✔ restore is atomic and attaches notes by exact HTML fingerprint on later import (18.4361ms)
+✔ a slower notes read cannot overwrite a newer restore (13.4593ms)
+✔ SHA-256 matches Node for UTF-8 and block padding boundaries (7.3244ms)
+✔ inert HTML and the same bundled HTML share a content identity (2.7506ms)
+✔ bundles reject unsupported forms, mistyped metadata, and mismatched checksums (1.6591ms)
+✔ malformed Unicode HTML cannot share a fingerprint with a real replacement character (0.5082ms)
+✔ import limits cover stated size, actual UTF-8 size, and candidate count (55.6792ms)
+✔ filters combine metadata search, world and system, and playback feedback (0.9321ms)
+✔ feedback exports retain data and hashes without candidate HTML or active Markdown (2.3573ms)
+✔ Dead End collects every clapper over bridges and resets the route (15.5634ms)
+✔ Necropolis rejects disconnected stops and supports successful and missed shifts (10.6197ms)
+✔ Mourning Wood grows a crossing when the seed and water reach the bed (3.7106ms)
+✔ Pillar Course retracts the camera and completes via two beacons (7.2565ms)
+✔ importing the launcher is inert (2.9247ms)
+✔ each explicit launch requests a fresh blank window (1.979ms)
+✔ launch isolates the candidate before assigning or attaching its HTML (0.885ms)
+✔ metadata stays literal and the candidate source goes only to iframe.srcdoc (0.513ms)
+✔ a blocked popup returns an error without preparing a document (0.4226ms)
+✔ a synchronous setup failure closes the blank popup (0.3833ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 514.97

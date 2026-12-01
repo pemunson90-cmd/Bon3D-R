@@ -1,0 +1,66 @@
+[
+  {
+    "id": "dead-end-rooftops",
+    "title": "Dead End Rooftops",
+    "world": "Dead End",
+    "system": "Traversal",
+    "build": "fixture-1",
+    "summary": "A moonlit rooftop route with bridges, side paths, and a bell.",
+    "objective": "Collect three bell clappers and reach the bell.",
+    "controls": "Arrow keys, WASD, or the movement buttons. Press R or use Reset to start over.",
+    "source": {
+      "branch": "local-fixture",
+      "commit": "uncommitted",
+      "builtAt": "2026-12-01"
+    },
+    "file": "dead-end-rooftops.html"
+  },
+  {
+    "id": "necropolis-night-post",
+    "title": "Necropolis Night Post",
+    "world": "Necropolis",
+    "system": "Transit",
+    "build": "fixture-1",
+    "summary": "A short mail shift on the Franken Line with an illuminated route map.",
+    "objective": "Deliver two parcels in order and return to the depot within six hops.",
+    "controls": "Press 1 to 5 or use the stop buttons to ride. Press R or use Reset to start over.",
+    "source": {
+      "branch": "local-fixture",
+      "commit": "uncommitted",
+      "builtAt": "2026-12-01"
+    },
+    "file": "necropolis-night-post.html"
+  },
+  {
+    "id": "mourning-wood-tributary",
+    "title": "Mourning Wood Tributary",
+    "world": "Mourning Wood",
+    "system": "World interaction",
+    "build": "fixture-1",
+    "summary": "A forest clearing where a seed and a creek gate can provide a crossing.",
+    "objective": "Collect and plant a seed, route water to the bed, and cross to the tree.",
+    "controls": "Move with Left and Right, A and D, or the movement buttons. Press Space or use Heart On to interact.",
+    "source": {
+      "branch": "local-fixture",
+      "commit": "uncommitted",
+      "builtAt": "2026-12-01"
+    },
+    "file": "mourning-wood-tributary.html"
+  },
+  {
+    "id": "camera-pillar-course",
+    "title": "Pillar Camera Course",
+    "world": "Dead End",
+    "system": "Camera",
+    "build": "fixture-1",
+    "summary": "A simplified pillar course for comparing fixed and retracting camera positions.",
+    "objective": "Light both beacons and leave through the far doorway.",
+    "controls": "Move with Left and Right, A and D, or the movement buttons. Press E to light a beacon and C to toggle camera retraction, or use the action buttons.",
+    "source": {
+      "branch": "local-fixture",
+      "commit": "uncommitted",
+      "builtAt": "2026-12-01"
+    },
+    "file": "camera-pillar-course.html"
+  }
+]

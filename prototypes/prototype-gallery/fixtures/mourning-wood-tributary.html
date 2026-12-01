@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mourning Wood Tributary</title>
+<style>
+  :root { color-scheme: dark; font: 15px system-ui, sans-serif; background: #14271c; color: #f1f4de; }
+  body { max-width: 830px; margin: 0 auto; padding: clamp(12px, 3vw, 26px); }
+  h1 { margin: 4px 0; font: 700 clamp(26px, 5vw, 44px) Georgia, serif; color: #d9ea98; }
+  p { margin: 6px 0 12px; color: #e2ebd1; }
+  small { color: #b9d0a5; }
+  svg { display: block; width: 100%; height: auto; border: 1px solid #607c4e; border-radius: 14px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { min-width: 46px; min-height: 44px; padding: 8px 12px; border: 1px solid #8ca575; border-radius: 8px; background: #2d452c; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  button:focus-visible { outline: 3px solid #d9ea98; outline-offset: 2px; }
+  #status { color: #e9e796; min-height: 1.5em; }
+  .water { stroke-dasharray: 9 6; animation: flow 1s infinite linear; }
+  @keyframes flow { to { stroke-dashoffset: -30; } }
+  @media (prefers-reduced-motion: reduce) { .water { animation: none; } }
+</style>
+<main>
+  <small>Standalone gallery demo · Non-canon</small>
+  <h1>Mourning Wood Tributary</h1>
+  <p>Use Heart On at the seed shelf, planting bed, and creek gate. Grow a crossing to the tree.</p>
+  <svg viewBox="0 0 600 315" role="img" aria-label="A forest hollow with a path, a seed shelf, and a creek beneath the canopy">
+    <defs>
+      <linearGradient id="hollow" x2="0" y2="1"><stop stop-color="#182e27"/><stop offset="1" stop-color="#425034"/></linearGradient>
+      <linearGradient id="bank" x2="0" y2="1"><stop stop-color="#536440"/><stop offset="1" stop-color="#283a2c"/></linearGradient>
+    </defs>
+    <rect width="600" height="315" fill="url(#hollow)"/>
+    <circle cx="121" cy="67" r="42" fill="#e8dc9c" opacity=".85"/>
+    <path d="M0 87Q33 49 71 82q43-35 84 10 41-41 86-6 32-59 82-35 40-29 83 11 48-55 100-13 55-31 94 15v116H0z" fill="#253e2c"/>
+    <path d="M0 148Q48 95 104 133q26-35 68-7 68-39 129 8 98-30 171-24 49-22 128 41v164H0z" fill="#36533d"/>
+    <path d="M488 224q37-77 29-176l34-45 15 47-10 51 16 39 28 37v75l-62 25z" fill="#4e3d30" stroke="#77624c" stroke-width="3"/>
+    <path d="M523 56q-29-4-48-30m61 82q26-23 41-46m-32 129q25 19 46 17" fill="none" stroke="#8c7458" stroke-width="4" stroke-linecap="round"/>
+    <path d="M0 218q55-40 142-28 64-2 155 38l53 4q18 36 38 53H0zm438 20q62-27 162-31v108H413z" fill="url(#bank)" stroke="#69764c" stroke-width="3"/>
+    <path d="M351 310q-8-32-12-55-7-42-31-55t-94-27m157 139q67-18 64-61-2-24-23-43t-15-43" fill="none" stroke="#1d4f50" stroke-width="23"/>
+    <path d="M351 310q-8-32-12-55-7-42-31-55t-94-27m157 139q67-18 64-61-2-24-23-43t-15-43" fill="none" stroke="#48918b" stroke-width="3"/>
+    <path d="M52 238Q172 230 293 242L346 248m101-4 89-15" fill="none" stroke="#bba781" stroke-width="5" stroke-linecap="round"/>
+    <path id="flow" class="water" d="M287 239Q252 209 190 236" fill="none" stroke="#a7e3ce" stroke-width="5" stroke-linecap="round" visibility="hidden"/>
+    <path id="bridge" d="M190 240Q235 204 293 226t53 11q49-42 103 1" fill="none" stroke="#b8dd77" stroke-width="11" stroke-linecap="round" visibility="hidden"/>
+    <path d="M104 233v-20m-20 0q20-23 40 0z" fill="#d5a784" stroke="#754c46" stroke-width="3"/>
+    <path id="seed" d="M104 192q-15 7 0 18 15-11 0-18z" fill="#e9e796"/>
+    <ellipse cx="190" cy="239" rx="17" ry="5" fill="#44392a" stroke="#bca87d"/>
+    <path id="sprout" d="M190 236v-17q-13-13-14-4 2 9 14 11 8-17 15-14 2 8-15 14" stroke="#dfef95" fill="#83a653" stroke-width="2" visibility="hidden"/>
+    <path d="M278 242v-21h22v21m-11-34v13m-9-13h18" fill="none" stroke="#f0ca7a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M464 240v-33m0 0 25 7-25 10" fill="#f1dc7e" stroke="#f1dc7e" stroke-width="3" stroke-linejoin="round"/>
+    <g id="player">
+      <ellipse cy="9" rx="12" ry="4" fill="#16261d"/>
+      <path d="M-7 7l3-7h8l3 7m-14-9l4 2m10-2-4 2" fill="none" stroke="#d5cbfb" stroke-width="3" stroke-linecap="round"/>
+      <circle cy="-9" r="8" fill="#eeebfd" stroke="#2e2540" stroke-width="2"/>
+      <path d="M-3-9h.1m6 0h.1" stroke="#302344" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </svg>
+  <p id="status" role="status" aria-live="polite"></p>
+  <div class="controls" aria-label="Forest controls">
+    <button type="button" id="left" aria-label="Move left">←</button>
+    <button type="button" id="right" aria-label="Move right">→</button>
+    <button type="button" id="heart">Heart On</button>
+    <button type="button" id="reset">Reset</button>
+  </div>
+  <p><small>Move with ← and → or A and D. Press Space or tap Heart On to interact.</small></p>
+</main>
+<script>
+  const clearing = [
+    {name: 'Trailhead', x: 52, y: 237},
+    {name: 'Seed shelf', x: 104, y: 237},
+    {name: 'Planting bed', x: 190, y: 236},
+    {name: 'Creek gate', x: 277, y: 242},
+    {name: 'Creek bank', x: 343, y: 248},
+    {name: 'Tree trail', x: 464, y: 240},
+  ];
+  const status = document.querySelector('#status');
+  const player = document.querySelector('#player');
+  const seed = document.querySelector('#seed');
+  const sprout = document.querySelector('#sprout');
+  const flow = document.querySelector('#flow');
+  const bridge = document.querySelector('#bridge');
+  const actions = {
+    1: () => {
+      if (seedState !== 'shelf') return 'The shelf is empty.';
+      seedState = 'carried';
+      return 'Seed collected. Carry it to the planting bed.';
+    },
+    2: () => {
+      if (seedState === 'shelf') return 'Find a seed for the planting bed.';
+      if (seedState === 'planted') return 'A seed is already planted here.';
+      seedState = 'planted';
+      return watered ? 'The water reaches the seed. A crossing grows!' : 'Seed planted. Open the creek gate to water it.';
+    },
+    3: () => {
+      if (watered) return 'The gate is already feeding the planting bed.';
+      watered = true;
+      return seedState === 'planted' ? 'The water reaches the seed. A crossing grows!' : 'Gate opened. The planting bed has water.';
+    },
+  };
+  let current, seedState, watered;
+
+  function update(message) {
+    const {name, x, y} = clearing[current];
+    player.setAttribute('transform', `translate(${x} ${y})`);
+    seed.setAttribute('visibility', seedState === 'shelf' ? 'visible' : 'hidden');
+    sprout.setAttribute('visibility', seedState === 'planted' ? 'visible' : 'hidden');
+    flow.setAttribute('visibility', watered ? 'visible' : 'hidden');
+    bridge.setAttribute('visibility', watered && seedState === 'planted' ? 'visible' : 'hidden');
+    status.textContent = `${name}. ${message}`;
+  }
+
+  function move(step) {
+    if (current === clearing.length - 1) return;
+    const next = current + step;
+    if (next < 0) return;
+    if (next === clearing.length - 1 && (!watered || seedState !== 'planted')) {
+      update('The creek is too wide. Grow a crossing first.');
+      return;
+    }
+    current = next;
+    update(current === clearing.length - 1 ? 'Crossing grown and tree reached. Trail complete!' : 'Continue along the trail or use Heart On.');
+  }
+
+  function heart() {
+    if (current === clearing.length - 1) return;
+    update(actions[current]?.() || 'Nothing here responds to Heart On.');
+  }
+
+  function reset() {
+    current = 0;
+    seedState = 'shelf';
+    watered = false;
+    update('Find the seed shelf.');
+  }
+
+  document.querySelector('#left').addEventListener('click', () => move(-1));
+  document.querySelector('#right').addEventListener('click', () => move(1));
+  document.querySelector('#heart').addEventListener('click', heart);
+  document.querySelector('#reset').addEventListener('click', reset);
+  document.addEventListener('keydown', event => {
+    const key = event.key.toLowerCase();
+    if (['arrowleft', 'arrowright', 'a', 'd', ' ', 'r'].includes(key) && !(key === ' ' && event.target instanceof HTMLButtonElement)) {
+      event.preventDefault();
+      if (key === 'arrowleft' || key === 'a') move(-1);
+      if (key === 'arrowright' || key === 'd') move(1);
+      if (key === ' ') heart();
+      if (key === 'r') reset();
+    }
+  });
+  reset();
+</script>
+</html>
