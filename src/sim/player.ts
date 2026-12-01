@@ -192,7 +192,8 @@ export class Player {
     }
 
     // ── glide ──
-    const canGlide = upright && this.caps.has('glide') && !this.grounded && inp.jumpHeld && v.y <= 0
+    // an updraft may push a glider upward, so rising is only disallowed outside one
+    const canGlide = upright && this.caps.has('glide') && !this.grounded && inp.jumpHeld && (v.y <= 0 || (this.gliding && this.inUpdraft))
       && (this.glideT < T.glideTime || this.inUpdraft) && this.knockT <= 0 && !jumped;
     if (canGlide) {
       if (!this.gliding) { this.gliding = true; emit('glide'); }
@@ -217,6 +218,9 @@ export class Player {
     if (stick) v.y = -(hyp(v.x, v.z) * 0.9 + 2);
     const fallSpeed = -v.y;
     let ground = false, gnx = 0, gny = 1, gnz = 0;
+    // while walking/rolling, small lips (up to roughly a quarter of a metre) are stepped over instead of
+    // acting as walls; in the air the strict slope limit applies so ledges still need a real jump
+    const walkNy = wasGrounded && !jumped ? 0.35 : T.walkNy;
     const sub = 2, h = dt / sub;
     for (let s = 0; s < sub; s++) {
       this.pos.x += v.x * h; this.pos.y += v.y * h; this.pos.z += v.z * h;
@@ -225,7 +229,7 @@ export class Player {
           const c = cols[i];
           if (!c.on) continue;
           if (sphereVs(c, this.pos.x, this.pos.y, this.pos.z, this.r, _c)) {
-            if (_c.ny > T.walkNy) {
+            if (_c.ny > walkNy) {
               this.pos.y += _c.depth / _c.ny;
               if (v.y < 0) v.y = 0;
               ground = true; gnx = _c.nx; gny = _c.ny; gnz = _c.nz;

@@ -15,8 +15,8 @@ html, body { margin: 0; height: 100%; background: #07060c; overflow: hidden; col
 #hud { position: absolute; inset: 0; padding: calc(10px + var(--safe-t)) calc(14px + var(--safe-r)) calc(10px + var(--safe-b)) calc(14px + var(--safe-l)); }
 .hud-tl { position: absolute; left: calc(14px + var(--safe-l)); top: calc(10px + var(--safe-t)); display: flex; flex-direction: column; gap: 6px; }
 .ribs { display: flex; gap: 4px; filter: drop-shadow(0 2px 0 var(--ink)); }
-.rib { width: 2.3em; height: 1.5em; }
-.rib path { fill: var(--bone); stroke: var(--ink); stroke-width: 3; }
+.rib { width: 2.6em; height: 1.7em; }
+.rib path { fill: var(--bone); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
 .rib.lost path { fill: rgba(0, 0, 0, .35); stroke: var(--bone2); stroke-dasharray: 5 4; }
 .rib.pop { animation: pop .35s; }
 .counter { display: flex; align-items: center; gap: .4em; font-weight: 900; font-size: 1.15em; text-shadow: 0 2px 0 var(--ink), 0 0 6px #000; }
@@ -59,7 +59,7 @@ html, body { margin: 0; height: 100%; background: #07060c; overflow: hidden; col
 #dialogue .text { font-size: 1.12em; line-height: 1.35; min-height: 2.8em; }
 #dialogue .more { position: absolute; right: 1em; bottom: .35em; font-size: .8em; opacity: .8; }
 #dialogue .more b { color: var(--gold); animation: blink .5s infinite alternate; }
-#card { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(92vw, 34em); max-height: 92vh; overflow: auto; background: radial-gradient(circle at 50% 0%, #5a3a52, #241a2c 70%); border: 5px solid var(--ink); outline: 4px solid var(--gold); border-radius: 18px; padding: 1.1em 1.3em; text-align: center; box-shadow: 0 10px 0 rgba(0, 0, 0, .5); animation: cardin .4s; }
+#card { position: absolute; left: 50%; bottom: calc(3% + var(--safe-b)); transform: translateX(-50%); width: min(94vw, 36em); max-height: 62vh; overflow: auto; background: radial-gradient(circle at 50% 0%, #5a3a52, #241a2c 70%); border: 5px solid var(--ink); outline: 4px solid var(--gold); border-radius: 18px; padding: 1.1em 1.3em; text-align: center; box-shadow: 0 10px 0 rgba(0, 0, 0, .5); animation: cardin .4s; }
 #card h2 { margin: 0; font-size: 1.05em; letter-spacing: .2em; color: var(--green); }
 #card h1 { margin: .1em 0 .4em; font-size: 2em; color: var(--bone); text-shadow: 0 3px 0 var(--ink); }
 #card .skill { background: rgba(0, 0, 0, .28); border-radius: 10px; padding: .5em .7em; margin: .5em 0; }
@@ -132,5 +132,5 @@ table.keys td:last-child { text-align: right; color: var(--gold); font-weight: 8
 @keyframes pop { 0% { transform: scale(1.6); } 100% { transform: scale(1); } }
 @keyframes blink { from { opacity: 1; } to { opacity: .35; } }
 @keyframes drop { from { transform: translateY(-10px); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes cardin { from { transform: translate(-50%, -50%) scale(.7) rotate(-4deg); opacity: 0; } to { transform: translate(-50%, -50%); opacity: 1; } }
+@keyframes cardin { from { transform: translateX(-50%) translateY(30px) scale(.9); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .toast, #card, .rib.pop { animation: none; } }

@@ -132,7 +132,7 @@ class Builder {
     const solid: Record<string, [number, number, boolean]> = {   // radius, height, camera ignores it
       tree: [0.34, 3.4, true], lamp: [0.14, 3.2, true], torch: [0.16, 2.6, true], tombstone: [0.4, 1.0, true], pumpkin: [0.36, 0.7, true],
       bench: [0.75, 0.9, true], lovebench: [0.8, 1.0, true], dummy: [0.38, 2.3, true], chimney: [0.95, 9, false], spyglass: [0.2, 1.5, true],
-      pedestal: [0.6, 0.85, true], sign: [0.12, 1.5, true],
+      pedestal: [0.6, 0.85, true],
     };
     const d = solid[type];
     if (d) {

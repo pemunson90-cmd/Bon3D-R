@@ -14,6 +14,7 @@ export interface GoOpts {
   until?: (b: Bot) => boolean;       // stop early
   guard?: boolean;                   // poke nearby pests
   glide?: boolean;                   // hold jump while airborne
+  air?: boolean;                     // allow arriving while still airborne
 }
 
 export class Bot {
@@ -64,7 +65,7 @@ export class Bot {
     while (n++ < timeout * 60) {
       const p = this.p.pos;
       const dx = x - p.x, dz = z - p.z, d = hyp(dx, dz);
-      if (this.g.mode === 'play' && d < tol) return;
+      if (this.g.mode === 'play' && d < tol && (this.p.grounded || o.air)) return;
       if (o.until && o.until(this)) return;
       const inp = { ...emptyInput(), ...o.hold };
       if (this.g.mode === 'play') {
@@ -95,6 +96,22 @@ export class Bot {
     const hold = { mx: dx / d * 0.3, mz: dz / d * 0.3, charge: true };
     for (let i = 0; i < 55; i++) this.step({ ...emptyInput(), ...hold });
     for (let i = 0; i < rollSec * 60; i++) this.step({ ...emptyInput(), mx: dx / d, mz: dz / d });
+  }
+
+  /** Shove a pushable block along one axis until the predicate holds. The bot walks round behind it first. */
+  push(blockId: string, axis: 'x' | 'z', dir: 1 | -1, until: (x: number, z: number) => boolean, maxSec = 14) {
+    const b = this.g.blocks.find(k => k.def.id === blockId)!; const c = b.col.c;
+    const sx = axis === 'x' ? c.x - dir * 1.5 : c.x, sz = axis === 'z' ? c.z - dir * 1.5 : c.z;
+    // approach from the side so we do not nudge it the wrong way
+    if (axis === 'x') this.go(sx, c.z + (this.p.pos.z > c.z ? 1.7 : -1.7), { tol: 0.4 }); else this.go(c.x + (this.p.pos.x > c.x ? 1.7 : -1.7), sz, { tol: 0.4 });
+    this.go(sx, sz, { tol: 0.25 });
+    let n = 0;
+    while (!until(c.x, c.z)) {
+      if (n++ > maxSec * 60) throw new Error(`could not push ${blockId}; block at (${c.x.toFixed(2)}, ${c.z.toFixed(2)}); bot ${this.where()}`);
+      const inp = emptyInput(); if (axis === 'x') { inp.mx = dir; inp.mz = (c.z - this.p.pos.z) * 2; } else { inp.mz = dir; inp.mx = (c.x - this.p.pos.x) * 2; }
+      this.step(inp);
+    }
+    this.brake();
   }
 
   /** Jump (optionally a second time at the apex) and glide to a landing spot. */
@@ -217,6 +234,8 @@ export class Bot {
       if (side !== 'none') inp.railX = side === 'left' ? -1 : 1;
       const c = g.cart;
       for (const h of g.level.railHops) { if (h.seg === c.seg && !c.hopHit.has(h.id)) { const ahead = (h.s - c.s) * c.dir; if (ahead > 0 && ahead < 2.6 && c.hopY <= 0.001) inp.jump = true; } }
+      // hop for pickups that float above the track
+      for (const pk of g.pickups) { if (pk.visible && pk.def.rail && pk.pos.y - c.pos.y > 2.0 && Math.hypot(pk.pos.x - c.pos.x, pk.pos.z - c.pos.z) < 2.6 && c.hopY <= 0.001) inp.jump = true; }
       this.step(inp);
     }
   }

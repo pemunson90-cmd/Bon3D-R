@@ -8,11 +8,12 @@ export interface CamOpts { sens: number; invertY: boolean; invertX: boolean; aut
 
 const OPENING: { t: number; p: number[]; l: number[] }[] = [
   { t: 0, p: [14, 20, 34], l: [0, 6, -6] },
-  { t: 3.2, p: [6, 9, 26], l: [-4, 7, -4] },
-  { t: 5.6, p: [9, 4.5, 22], l: [-10, 6, 4] },
-  { t: 8.2, p: [5, 3.2, 20], l: [-14, 5, 6] },
-  { t: 9.6, p: [1.5, 2.6, 18.4], l: [0, 0.8, 13] },
-  { t: 11, p: [0, 2.4, 17.7], l: [0, 1.1, 13] },
+  { t: 3.2, p: [7, 10, 24], l: [-4, 6, -2] },
+  // stay inside the rim wall once the camera drops below its top
+  { t: 5.6, p: [8, 6.5, 14.5], l: [-14, 6, 2] },
+  { t: 8.2, p: [4, 3.6, 16.2], l: [-18, 5, 4] },
+  { t: 9.6, p: [1.2, 2.8, 17.0], l: [0, 0.8, 13] },
+  { t: 11, p: [0, 2.6, 17.4], l: [0, 1.1, 13] },
 ];
 
 export class CameraRig {
@@ -60,9 +61,10 @@ export class CameraRig {
       this.yaw = Math.PI; this.pitch = 0.36; this.distCur = 5;
       this.target.set(p.pos.x, p.pos.y + 0.6, p.pos.z);
     } else if (mode === 'card') {
+      // the card sits in the lower part of the screen, so frame the body in the upper half
       const a = p.yaw + Math.sin(time * 0.6) * 0.5;
-      wantL.set(p.pos.x, p.pos.y + (p.form === 'upright' ? 0.8 : 0.2), p.pos.z);
-      wantP.set(p.pos.x + Math.sin(a) * 3.6, p.pos.y + 1.4, p.pos.z + Math.cos(a) * 3.6);
+      wantL.set(p.pos.x, p.pos.y + (p.form === 'upright' ? 0.2 : -0.5), p.pos.z);
+      wantP.set(p.pos.x + Math.sin(a) * 3.4, p.pos.y + 1.1, p.pos.z + Math.cos(a) * 3.4);
     } else if (mode === 'rail') {
       const c = g.cart;
       this.yaw += wrapAngle(c.yaw - this.yaw) * Math.min(1, dt * 3.2);
