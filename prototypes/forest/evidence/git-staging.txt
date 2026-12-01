@@ -1,0 +1,7 @@
+Observed Git staging attempt in this session:
+git add -- prototypes/forest
+
+Result: exit 1
+fatal: Unable to create 'C:/Users/Archi/Documents/Codex Homebase C/Bon3D-R-astra-forest-20261201/.git/index.lock': Permission denied
+
+No files staged, no commit, no push. No workaround attempted.

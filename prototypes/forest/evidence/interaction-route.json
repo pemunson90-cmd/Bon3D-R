@@ -1,0 +1,101 @@
+{
+  "evidence": "Pure simulation with ordinary movement/form/interact input. No teleport or injected progress in the completion run.",
+  "source": "prototypes/forest/sim.mjs + layout.mjs",
+  "elapsedSimSeconds": 99,
+  "completedAt": 65.82,
+  "frames": 5940,
+  "spores": 6,
+  "flags": {
+    "grown": true,
+    "canopyReward": true,
+    "returned": true,
+    "rootVisited": true,
+    "canopyVisited": true
+  },
+  "milestones": [
+    {
+      "label": "fresh trailhead",
+      "seconds": 0,
+      "x": 0,
+      "y": 1.136,
+      "z": 28,
+      "surface": "ground"
+    },
+    {
+      "label": "root route traversed",
+      "seconds": 12.83,
+      "x": -20,
+      "y": -2.816,
+      "z": -6.009,
+      "surface": "ground"
+    },
+    {
+      "label": "weight and wind grew traversable route",
+      "seconds": 30.63,
+      "x": -14.967,
+      "y": -1.345,
+      "z": -6.033,
+      "surface": "growth"
+    },
+    {
+      "label": "canopy reached by grown path",
+      "seconds": 35.23,
+      "x": -6.047,
+      "y": 11,
+      "z": 6.982,
+      "surface": "canopy"
+    },
+    {
+      "label": "north crown seed gathered",
+      "seconds": 48.13,
+      "x": -0.049,
+      "y": 11,
+      "z": -8.999,
+      "surface": "canopy"
+    },
+    {
+      "label": "east return route and trailhead planting complete",
+      "seconds": 65.82,
+      "x": 0.047,
+      "y": 1.133,
+      "z": 28,
+      "surface": "ground"
+    },
+    {
+      "label": "alternate stream draft lifts the player",
+      "seconds": 93.53,
+      "x": 22.993,
+      "y": 7.075,
+      "z": 7.948,
+      "surface": "air"
+    },
+    {
+      "label": "six optional spores collected",
+      "seconds": 99,
+      "x": 24.991,
+      "y": -1.063,
+      "z": 17.951,
+      "surface": "ground"
+    }
+  ],
+  "questionsAnswered": [
+    "Root passage distinguishes upright and torso and stops jumps at its roof",
+    "Body pressure opens the shutter only while the player stays on the scale",
+    "Growth requires physical weight plus directed wind",
+    "Grown path reaches canopy by ordinary controls",
+    "Canopy reward opens traversable return route",
+    "Return goal completes at trailhead",
+    "Alternate wind setting physically lifts the gliding player",
+    "All six optional spores remain reachable after completion",
+    "Save/reload retains discoveries and recovers carried weight safely"
+  ],
+  "notVerified": [
+    "GPU rendering",
+    "camera comfort",
+    "live touch",
+    "physical gamepad",
+    "audio",
+    "real-time feel",
+    "owner acceptance"
+  ]
+}
