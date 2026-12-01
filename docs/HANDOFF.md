@@ -1,3 +1,18 @@
+# Active controls accessibility checkpoint | 2026-12-01
+
+- Branch: `codex/bon3d-access-20261201`; starting HEAD `07f9a863bb56c8155aa5f7c257e669888c6e9634`, clean on arrival, one local worktree.
+- Assigned scope: optional Controls help, menu/touch spacing and legibility, explicit keyboard/controller focus and remap feedback. Preserve mappings, saves, movement and combat; do not edit the navigation guide or world/rail.
+- Implemented and integrated: device-selectable Controls help (including CAM and contextual touch actions); cancellable remap prompt with old/new and swap messages; keyboard Tab/Shift+Tab menu selection, DOM focus and slider/switch semantics; 44 px minimum menu/touch targets, 8 px menu row gaps, readable type floors and a CAM/pause gap that follows touch scale. Default gameplay mappings and the existing remap swap rule remain.
+- Actual candidate identity: `v0.2B preview 1 + controls access | 2026-12-01`; package remains `0.2.0-preview.1`. Named standalone: `build/Bon3D-R-controls-access-20261201.html`, 1,198,179 bytes, SHA256 `FCDB7C2B56E53AF4FFC52195A058378205ED56E75898D0FC4CE00DF98B9A0BA4`. Original `build/Bon3D-R.html` is byte-identical to the starting preview.
+- Evidence: typecheck passed; 18 bounded input/UI tests in 2 files passed; production build and standalone packaging passed (47 modules). Local pinned dependency entries matched; only the donor lockfile's root package version differed. Source dependencies were read only and copied into this checkout. No install/network fetch.
+- Scoped Coherence Pass: menu state, keyboard/controller selection, touch CSS, remap prompts, HUD label invalidation and settings round-trip reviewed. No simulation, world/rail, camera, combat tuning, movement, save schema, navigation guide or lore changes. Existing UI sounds reused; audibility unverified. See `QA_REPORT.md` for exact evidence boundaries.
+- Browser access remains denied and was not retried or bypassed. Created/integrated/built and synthetic input flows verified; rendered playability, visual layout, screen reader behavior, physical touch/controller, audio and owner acceptance remain unverified. Nothing deployed.
+- Git blocker: staging the exact named scope failed with `Unable to create .git/index.lock: Permission denied`. HEAD remains the exact base above; nothing staged, committed or pushed. No escalation or alternate Git directory was attempted. Dot's exact candidate paths and guarded commands are in `docs/DOT_CONTROLS_ACCESS_HANDOFF.md` and `docs/controls-access-staging.txt`.
+- Recovery: current source remains in this checkout, with a rebuildable copy in `build/checkpoints/controls-access-source-20261201.zip`; artifact/snapshot hashes are in `build/checkpoints/controls-access-SHA256SUMS.txt`. No dependency directory or Git metadata is archived.
+- Next executable action: Dot reviews and commits/pushes only this candidate branch using the named scope, then verifies its remote SHA. After browser access is separately allowed, perform the short acceptance sequence in `QA_REPORT.md`. No work continues asynchronously after this turn.
+
+Prior integration checkpoint follows unchanged as historical context.
+
 # Active Codex checkpoint | 2026-12-01
 
 - Branch: `codex/bon3d-expanded-world-20261201`. HEAD remains `28221a29f24beb0fadc31a29c8286bee94a17c3d`; implementation is uncommitted in this isolated checkout. No new commit or push is claimed.

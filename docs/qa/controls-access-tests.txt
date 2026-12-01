@@ -1,0 +1,13 @@
+
+> bon3d-r@0.2.0-preview.1 test
+> vitest run tests/input.test.ts tests/ui-controls.test.ts
+
+
+ RUN  v5.1.2 C:/Users/Archi/Documents/Codex Homebase C/Bon3D-R-astra-access-20261201
+
+
+ Test Files  2 passed (2)
+      Tests  18 passed (18)
+   Start at  16:52:46
+   Duration  1.26s (transform 78%, import 16%, tests 4%, worker 2%)
+

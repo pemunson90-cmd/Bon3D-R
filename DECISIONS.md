@@ -103,3 +103,16 @@ no-badge default without changing its collectible economy.
 
 No Necropolis, Mourning Wood, companion, new Heart On quest or public release is included in this
 preview. Those remain future work subject to the existing product scope and owner priorities.
+
+## Controls accessibility candidate, 2026-12-01
+
+Owner-authorized independent lane over `07f9a863bb56c8155aa5f7c257e669888c6e9634`, branch
+`codex/bon3d-access-20261201`. These are reversible UI defaults, not owner acceptance or new gameplay
+design. Prefix `ACCESS` avoids allocating other workers' sequential decision IDs.
+
+| ID | Implemented choice | Demonstrated source deficiency and scope |
+|---|---|---|
+| ACCESS01 | Controls opens a device chooser, initially selecting the last-used device. Each help page stays on the requested mapping while the menu input hints follow the active input. Include CAM, mouse recenter, contextual interaction labels and touch-size location. | Old content was chosen only at menu creation, so a redraw after switching input could retain the wrong device's page; no way to choose another without closing and reopening. No gameplay bindings changed. |
+| ACCESS02 | Show an explicit key-capture dialog, visible Cancel action, persistent result and live-region/toast feedback. Report every changed binding after the existing replacement/swap rule. Ignore held-key repeats during capture. Preserve Escape-to-Pause behavior and explain its cancellation exception. | Capture state was rendered before its handler was set; swaps and cancellation had no result message. Keyboard reset confirms completion. Existing saves/settings keys and default bindings remain unchanged. |
+| ACCESS03 | Synchronize the highlighted menu row with DOM focus, expose button/slider/switch semantics, and support Tab/Shift+Tab in menus. Keep navigation keys out of gameplay state while menus are open and restore the prior selected row after remapping. | Menu rows were unfocusable divs and Tab was swallowed as boss lock. Tab remains the unchanged boss-lock mapping during play. Keyboard/gamepad menu navigation and settings values are exercised synthetically. |
+| ACCESS04 | Minimum menu/touch hit size 44 px, menu gaps 8 px, menu type at least 16 px and small touch labels at least 12 px. Scale CAM's offset from the actual pause-button width, retaining an 18 px box gap. Keep title menus scrollable below the logo. | Short-screen menu rows could be 26 px; CAM/LOCK/FORM dropped below 44 px at 0.7 touch size; CAM overlapped pause at 1.5. This is a CSS/source calculation, not a measured browser layout or device acceptance claim. |

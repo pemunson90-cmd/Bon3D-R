@@ -1,5 +1,57 @@
 # Bon3D/R: QA report
 
+## Controls accessibility candidate, 2026-12-01
+
+Base: exact first v0.2B preview `07f9a863bb56c8155aa5f7c257e669888c6e9634`. Candidate branch:
+`codex/bon3d-access-20261201`. Current Git checkpoint is in `docs/HANDOFF.md`.
+
+| Evidence | Result and limits |
+|---|---|
+| Source/title/Options identity | `v0.2B preview 1 + controls access` dated 2026-12-01; package stays `0.2.0-preview.1` |
+| Typecheck | Passed: [output](docs/qa/controls-access-typecheck.txt) |
+| Bounded input/UI verification | 2 files, 18 tests passed: [output](docs/qa/controls-access-tests.txt). Uses fake DOM and synthetic controller events, no browser or hardware. |
+| Production build | Passed, 47 modules: [output](docs/qa/controls-access-build.txt) |
+| Standalone packaging | Passed, CSS and JS inlined: [output](docs/qa/controls-access-standalone.txt). Build identity, remap text and absence of asset references checked. |
+| Named artifact | [Bon3D-R-controls-access-20261201.html](build/Bon3D-R-controls-access-20261201.html), 1,198,179 bytes; SHA256 `FCDB7C2B56E53AF4FFC52195A058378205ED56E75898D0FC4CE00DF98B9A0BA4`. [Hash record](docs/qa/controls-access-artifact.txt) |
+| Preserved first preview | `build/Bon3D-R.html` still SHA256 `FACBEFB58F446B87CE926690851A225BF0877ED9BA18AD10968640BD5F0A7076` |
+| Git / recovery | Staging denied at `.git/index.lock`; no commit/push. [Dot handoff](docs/DOT_CONTROLS_ACCESS_HANDOFF.md), [source snapshot](build/checkpoints/controls-access-source-20261201.zip), [hashes](build/checkpoints/controls-access-SHA256SUMS.txt). |
+| Dependencies | Copied pinned local packages into this checkout after comparing every dependency lock entry. Donor root package version was preview.2; dependency entries matched preview.1. No other checkout was edited. |
+| Delivery state | UI source created and integrated, standalone built. Synthetic flows verified. Browser playability/layout, real input feel, screen reader announcements, audio and owner acceptance unverified. Not deployed. |
+
+### Scoped Coherence Pass
+
+- Controls has explicit keyboard, controller and touch help choices, with the current device
+  selected on entry. Looking up another mapping does not change the player's input settings.
+- Menu navigation, DOM focus and value semantics share the same selected item. Tab/Shift+Tab select
+  menu rows; existing arrow/WASD and gamepad choices remain. Gameplay key state is not queued while
+  navigating menus; Tab still locks the camera during play.
+- The actual rebind UI reports old/new keys, conflicts/swaps, cancellation and default restoration.
+  Focus returns to the edited action. Held activation-key repeats cannot bind themselves. Tests
+  cover Escape cancellation, pointer Cancel, synthetic gamepad B, the existing Escape-to-Pause
+  exception, round-trip settings and unchanged unrelated settings.
+- Remap completion invalidates HUD/prompt labels. Existing UI tick/confirm sounds are used, without
+  any new audio asset or mix change. No claim of hearing those sounds.
+- Source inspection finds menu row and touch size floors and a scale-dependent CAM/pause gap.
+  Neither CSS layout nor the visible outline/contrast has been observed in a browser here.
+- Simulation, player movement, camera/world/rail geometry, combat parameters, progress saves,
+  replay files, navigation guide and authored continuity are unchanged. No new lore was added;
+  `docs/CONTINUITY.md` remains applicable. Full campaign tests/replays were not repeated for this UI lane.
+
+### Remaining acceptance, after browser access is separately authorized
+
+1. From title and Pause, open all three Controls pages with keyboard, controller and touch. Scroll
+   the long pages and return; verify the focus outline and menu instructions match the active input.
+2. Rebind Jump to F, verify both reported keys and gameplay prompts; cancel another remap by each
+   offered method, reset defaults, and reload a disposable test save to verify persisted settings.
+3. Inspect short landscape, portrait and Fold7 layouts at touch sizes 0.7, 1.0 and 1.5. Confirm
+   labels fit and visible hit regions stay separated, including CAM/pause, and menu rows remain
+   reachable by scrolling. Exercise move/look/POKE with separate fingers.
+4. Check focus and value announcements with a screen reader, controller-only menu use, returning
+   to play without stale button presses, and the existing UI sounds on real hardware.
+
+Prior browser access was denied. This lane made no browser request and no workaround attempt.
+The historical evidence below applies only to its original revisions, not to this candidate.
+
 ## Current local preview, 2026-12-01
 
 | Item | Current evidence |

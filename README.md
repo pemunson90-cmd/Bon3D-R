@@ -1,5 +1,12 @@
 # Bon3D/R
 
+Controls accessibility candidate, 2026-12-01: [named standalone](build/Bon3D-R-controls-access-20261201.html)
+adds selectable device help, clearer remap results and menu focus, and larger UI targets to the exact
+first v0.2B preview. Source/title/Options identity: `v0.2B preview 1 + controls access | 2026-12-01`.
+The original `build/Bon3D-R.html` below is retained unchanged. Typecheck, bounded input/UI checks
+and packaging passed; browser/device acceptance is pending. [Candidate evidence](QA_REPORT.md),
+[active checkpoint](docs/HANDOFF.md).
+
 The third game in a beloved series nobody has played. A late-1990s-style 3D platform adventure about a
 dismembered skeleton rolling around as a ribcage, getting his bones (and his friends) back, with a sword
 stuck hilt-first in his pelvis.

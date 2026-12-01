@@ -1,5 +1,11 @@
 # Bon3D/R: design baseline of the built slice
 
+Controls accessibility candidate, 2026-12-01, adds optional device help pages, explicit remap
+capture/cancel/swap results, semantic menu focus and minimum UI target/type sizes. It starts at
+`07f9a863bb56c8155aa5f7c257e669888c6e9634`; gameplay mappings, tuning, world and saves remain that
+preview's baseline. Candidate decisions use the `ACCESS` prefix in `DECISIONS.md`. Current bounded
+evidence is at the front of `QA_REPORT.md`; the earlier 139-test record below was not rerun here.
+
 Current implementation: **v0.2B preview 1**, 2026-12-01, governed by the amendment in
 [`docs/Bon3D-R_PDD_v0.4.md`](docs/Bon3D-R_PDD_v0.4.md) and its preserved v0.3 baseline. This describes what the slice
 actually contains. Labels follow the PDD: **P** = Pat's binding decisions, **D** = defaults taken

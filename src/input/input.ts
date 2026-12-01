@@ -16,7 +16,7 @@ export const DEFAULT_BINDINGS: Bindings = {
   form: ['KeyC'], lock: ['Tab'], recenter: ['KeyV'], pause: ['Escape', 'KeyP'],
 };
 const PAD: Record<Action, number> = { jump: 0, interact: 1, attack: 2, ability: 3, form: 4, lock: 6, charge: 7, pause: 9, recenter: 11 };
-const PAD_LABEL: Record<Action, string> = { jump: 'A', interact: 'B', attack: 'X', ability: 'Y', form: 'LB', lock: 'LT', charge: 'RT', pause: 'Menu', recenter: 'R3' };
+export const PAD_LABEL: Record<Action, string> = { jump: 'A', interact: 'B', attack: 'X', ability: 'Y', form: 'LB', lock: 'LT', charge: 'RT', pause: 'Menu', recenter: 'R3' };
 const TOUCH_LABEL: Record<Action, string> = { jump: 'JUMP', interact: 'the green button', attack: 'POKE', ability: 'HEART', form: 'FORM', lock: 'LOCK', charge: 'REV', pause: 'II', recenter: 'CAM' };
 
 export const prettyKey = (code: string): string =>
@@ -36,6 +36,7 @@ export class Input {
   rumbleOn = true;
   wantPointerLock = false;
   captureKey: ((code: string) => void) | null = null;
+  menuOpen = false;
   /** Called once for every fresh controller button press (used to start sound: some browsers count it as a gesture). */
   onGesture: (() => void) | null = null;
   private padHad = false;      // a pad was being read last poll
@@ -123,19 +124,28 @@ export class Input {
 
   private onKey(e: KeyboardEvent, down: boolean) {
     const code = e.code;
-    if (down && this.captureKey) { e.preventDefault(); const cb = this.captureKey; this.captureKey = null; cb(code); return; }
+    if (down && this.captureKey) {
+      e.preventDefault();
+      if (e.repeat) return;
+      this.setDevice('kbm');
+      const cb = this.captureKey; this.captureKey = null; this.clearPresses(); cb(code); return;
+    }
     const tag = (e.target as HTMLElement)?.tagName;
     if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
     if (['Space', 'Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(code)) e.preventDefault();
+    if (this.menuOpen && ['Enter', 'NumpadEnter', 'Backspace'].includes(code)) e.preventDefault();
     if (down) {
       this.setDevice('kbm');
+      if (this.menuOpen && code === 'Tab') { if (e.shiftKey) this.ui.up = true; else this.ui.down = true; return; }
       if (e.repeat) {
         if (code === 'ArrowUp' || code === 'KeyW') this.ui.up = true; if (code === 'ArrowDown' || code === 'KeyS') this.ui.down = true;
         if (code === 'ArrowLeft' || code === 'KeyA') this.ui.left = true; if (code === 'ArrowRight' || code === 'KeyD') this.ui.right = true;
         return;
       }
-      this.keys.add(code);
-      for (const a of ACTIONS) if (this.bindings[a].includes(code)) this.pressed.add(a);
+      if (!this.menuOpen) {
+        this.keys.add(code);
+        for (const a of ACTIONS) if (this.bindings[a].includes(code)) this.pressed.add(a);
+      }
       if (code === 'ArrowUp' || code === 'KeyW') this.ui.up = true; if (code === 'ArrowDown' || code === 'KeyS') this.ui.down = true;
       if (code === 'ArrowLeft' || code === 'KeyA') this.ui.left = true; if (code === 'ArrowRight' || code === 'KeyD') this.ui.right = true;
       if (code === 'Enter' || code === 'NumpadEnter' || code === 'Space') this.ui.confirm = true;

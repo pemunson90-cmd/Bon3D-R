@@ -54,6 +54,28 @@ describe('input edges', () => {
     key('Tab', true); key('Tab', false); input.sim(0, 1);
     expect(input.take('lock')).toBe(false);
   });
+
+  it('Tab selects menu rows in both directions without queuing boss lock, then still locks during play', () => {
+    input.menuOpen = true;
+    key('Tab', true);
+    expect(input.takeUi().down).toBe(true);
+    expect(input.lock).toBe(false); expect(input.take('lock')).toBe(false);
+    win.fire('keydown', { code: 'Tab', shiftKey: true, target: {} });
+    expect(input.takeUi().up).toBe(true);
+    input.menuOpen = false;
+    key('Tab', true);
+    expect(input.lock).toBe(true);
+    key('Tab', false);
+    expect(input.lock).toBe(false);
+  });
+
+  it('menu navigation never queues movement or gameplay actions', () => {
+    input.menuOpen = true;
+    key('KeyW', true); key('Space', true); input.poll(1 / 60, 1);
+    expect(input.takeUi()).toMatchObject({ up: true, confirm: true });
+    expect(input.moveY).toBe(0);
+    expect(input.sim(0, 1)).toMatchObject({ jump: false, jumpHeld: false });
+  });
 });
 
 describe('controller', () => {
