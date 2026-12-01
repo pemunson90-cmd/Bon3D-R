@@ -1,0 +1,106 @@
+{
+  "tool": "Node v24.14.1 built-in TypeScript stripping",
+  "artifact": {
+    "path": "dist/Bon3D-Save-Lab.html",
+    "bytes": 293454,
+    "sha256": "041395a873145f8fd836a9db5355e68b634985a84fbce034817e429917dd7932"
+  },
+  "sources": {
+    "prototypes/save-lab/app.mjs": {
+      "sha256": "32e3a23865d109e3a0cc567ae272fbad7c470f1f486b1be53ddc9d1602855c7a",
+      "bytes": 31309
+    },
+    "prototypes/save-lab/baseline.mjs": {
+      "sha256": "da34574de1cb3e82ce75faf373af1e6bdf2a17f1ce489a7ecb5fbebce319571e",
+      "bytes": 3247
+    },
+    "prototypes/save-lab/build.mjs": {
+      "sha256": "e3529e67aaed3c63ad761af0941ad8fb308129b626b3da41647dff5faefee39d",
+      "bytes": 6052
+    },
+    "prototypes/save-lab/contracts.mjs": {
+      "sha256": "e97c3b6b21548e1ca05e93e8ceb4fbe3a0dc3df5417940ab6873df8055bccc59",
+      "bytes": 2928
+    },
+    "prototypes/save-lab/engine.mjs": {
+      "sha256": "0f34753ed4ddf2a30236f1f39e4e898687db011d164b5502f4e6bac97171762d",
+      "bytes": 13615
+    },
+    "prototypes/save-lab/index.html": {
+      "sha256": "9dc4d09f365adfa9e44ea3c1495ca5dc1b207b7315e66fe3a640e3b9a922e088",
+      "bytes": 12542
+    },
+    "prototypes/save-lab/journey.mjs": {
+      "sha256": "268771cf4fe443e2cd9f38537e5e7bc1237de7d66154e4792d31cac019d0dded",
+      "bytes": 11350
+    },
+    "prototypes/save-lab/runtime.mjs": {
+      "sha256": "0621cc1b1daa002145c62e61b048240374e917934115cd0a972e1caf4883d9f8",
+      "bytes": 193026
+    },
+    "prototypes/save-lab/storage.mjs": {
+      "sha256": "63ecd7701aedb029f331b9c10b0f0de23c351a43e8e9ad8473eb8ca0b72cdb62",
+      "bytes": 3677
+    },
+    "prototypes/save-lab/timeline-view.mjs": {
+      "sha256": "a8bdaa444f8185fb77f9a5535444b0cd4bef877b1cdd77fadc27d5c700f8c908",
+      "bytes": 7472
+    },
+    "prototypes/save-lab/timeline.mjs": {
+      "sha256": "a57f2775103f54b9f5c2ed651e5ac7dd15e787517c09ed43f5b9ed68b7429fbb",
+      "bytes": 11754
+    },
+    "src/data/defs.ts": {
+      "sha256": "8c28bea73409db0a8ca174b8843c5f6a972fbd98520308f44d7e6fc4f41612e3",
+      "bytes": 16472
+    },
+    "src/data/legacy-jank.ts": {
+      "sha256": "ccdde6dbe886a65a35e481ac63e574ee5180538c05aa464e585b852f087876a2",
+      "bytes": 2026
+    },
+    "src/sim/bosses.ts": {
+      "sha256": "0dfd8d0af935e4130184a6a2b612826dc26fcd4a0b79d7ed668024d706b0f1ba",
+      "bytes": 21517
+    },
+    "src/sim/colliders.ts": {
+      "sha256": "f4c86560614fd81e72a990b2407e06708c0f72adbec51ab597d5b2d2132fd29e",
+      "bytes": 6874
+    },
+    "src/sim/combat.ts": {
+      "sha256": "657cdf5770c8856ce22676205ef368d766e1dd67d82207bc7f14b8e4ad42ae14",
+      "bytes": 1891
+    },
+    "src/sim/commons.ts": {
+      "sha256": "f010b0a07137953a8d7e8473d163d1fede690f6087d0decb23ede02c50c66654",
+      "bytes": 7588
+    },
+    "src/sim/game.ts": {
+      "sha256": "a399fc7f5e9b4b0ea5e53207a118d2e36310dc11100c5b8430a42eb9cc9d6571",
+      "bytes": 66881
+    },
+    "src/sim/interiors.ts": {
+      "sha256": "d57ff0572be6c342314c79e498dd3f0bddb59d91d843b0ba1e25bdd232c1b25a",
+      "bytes": 7698
+    },
+    "src/sim/level.ts": {
+      "sha256": "ad922c800291d54f552131c6a334741a0165fa0cef34059bcd16db2cada25377",
+      "bytes": 40345
+    },
+    "src/sim/math.ts": {
+      "sha256": "3a0e5590e94481ec06bbb956feee32fdf018361d95a0769591a31e76f0660a2d",
+      "bytes": 1841
+    },
+    "src/sim/player.ts": {
+      "sha256": "bc64849fee3bf1cc0f16837beb1b2e2d54db7eef8d0b61b2087f2ee64ebcf854",
+      "bytes": 14747
+    },
+    "src/sim/rail.ts": {
+      "sha256": "57083508cdc04912480a2044995c0c8ee70cb3c835093ee79aea679d5d48f67c",
+      "bytes": 4647
+    },
+    "src/sim/save.ts": {
+      "sha256": "7f7fc9a1bd5fd1e516a8f7efb75cbf28e2fd8d6b102af1cefea901325605539b",
+      "bytes": 3186
+    }
+  }
+}
