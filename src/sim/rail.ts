@@ -66,8 +66,17 @@ export function buildRail(): RailGraph {
     [42, 14.2, -62], [35, 14.6, -53], [26, 14.6, -50]], 8));
   add(buildSeg('seg_b', 'merge', 'stB', 'Belfry spur', [
     [26, 14.6, -50], [22, 14.6, -50], [18, 14.6, -50]], 6));
+  const postal = buildSeg('seg_post', 'stA', 'stCentral', 'Necropolis night post', [
+    [61, 0.6, 0], [61.7, 0.6, 3], [65.4, 0.8, 4.3], [75, 2, 1], [96, 6, -16],
+    [111, 7, -40], [126, 2, -53], [134, 0.6, -54], [141, 0.6, -54]], 11);
+  const crypt = buildSeg('seg_crypt', 'stCentral', 'stCrypt', 'Financial Crypt', [
+    [141, 0.6, -54], [156, 0.6, -54], [175, 0.6, -54], [188, 0.6, -54]], 8);
+  add(postal);
+  add(crypt);
   const nodes: Record<string, RailNode> = {
-    stA: { id: 'stA', station: 'stationA', pos: v3(61, 0.6, 0), segs: ['seg_a'] },
+    stA: { id: 'stA', station: 'stationA', pos: v3(61, 0.6, 0), segs: ['seg_a', 'seg_post'] },
+    stCentral: { id: 'stCentral', station: 'central', pos: postal.pts[postal.pts.length - 1], segs: ['seg_post', 'seg_crypt'] },
+    stCrypt: { id: 'stCrypt', station: 'crypt', pos: crypt.pts[crypt.pts.length - 1], segs: ['seg_crypt'] },
     junction: { id: 'junction', pos: v3(56, 5, -38), segs: ['seg_a', 'seg_direct', 'seg_scenic'] },
     merge: { id: 'merge', pos: v3(26, 14.6, -50), segs: ['seg_direct', 'seg_scenic', 'seg_b'] },
     stB: { id: 'stB', station: 'stationB', pos: v3(18, 14.6, -50), segs: ['seg_b'] },
@@ -77,6 +86,8 @@ export function buildRail(): RailGraph {
 
 export const STATIONS: Record<string, { id: string; name: string; node: string; platform: V3; checkpoint: string }> = {
   stationA: { id: 'stationA', name: 'Dead End', node: 'stA', platform: v3(58.2, 1.1, 0), checkpoint: 'cp_stationA' },
+  central: { id: 'central', name: 'Last Stop Central', node: 'stCentral', platform: v3(141, 0.5, -56.5), checkpoint: 'cp_central' },
+  crypt: { id: 'crypt', name: 'Financial Crypt', node: 'stCrypt', platform: v3(188, 0.5, -56.5), checkpoint: 'cp_crypt' },
   stationB: { id: 'stationB', name: 'Belfry Works', node: 'stB', platform: v3(18, 14.6, -47.2), checkpoint: 'cp_stationB' },
 };
 

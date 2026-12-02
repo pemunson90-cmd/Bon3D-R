@@ -27,6 +27,9 @@ const ZONES: Record<string, Zone> = {
   town: { fog: 0x2c2238, tint: 0xe6c0c8, near: 38, far: 190 },
   commons: { fog: 0x343729, tint: 0xe2d2a1, near: 33, far: 180 },
   pub: { fog: 0x312221, tint: 0xffc582, near: 8, far: 40 },
+  civic: { fog: 0x303047, tint: 0xdfbbc1, near: 40, far: 172 },
+  financial: { fog: 0x303447, tint: 0xc8c9a6, near: 35, far: 160 },
+  office: { fog: 0x30272c, tint: 0xffe4c8, near: 9, far: 42 },
   attic: { fog: 0x222936, tint: 0xaac8e6, near: 8, far: 40 },
   yard: { fog: 0x1f3030, tint: 0xb4e4d4, near: 38, far: 190 },
   rail: { fog: 0x1e2446, tint: 0xbcc6f4, near: 46, far: 220 },
@@ -445,7 +448,7 @@ export class WorldView {
     this.fogC.lerp(tmp.setHex(z.fog), k); this.tintC.lerp(tmp.setHex(z.tint), k);
     this.near += (z.near - this.near) * k; this.far += (z.far - this.far) * k;
     const fog = this.scene.fog as THREE.Fog; fog.color.copy(this.fogC); fog.near = this.near; fog.far = this.far;
-    const exterior = title || (game.zone !== 'pub' && game.zone !== 'attic');
+    const exterior = title || (game.zone !== 'pub' && game.zone !== 'attic' && game.zone !== 'office');
     this.sky.visible = this.moon.visible = this.clouds.visible = this.farScenery.visible = exterior;
     (this.sky.material as THREE.MeshBasicMaterial).color.copy(this.tintC);
     // the sea of mist: the floor matches the fog, the drifting layers catch a little moonlight

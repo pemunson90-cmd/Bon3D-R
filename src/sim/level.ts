@@ -4,6 +4,7 @@ import { Collider, makeBox, makeCyl } from './colliders';
 import { V3, v3 } from './math';
 import { buildRail, railPos, RailGraph } from './rail';
 import type { ActivityDef, DoorDef } from './expansion-types';
+import { appendCivic } from './civic';
 import { appendInteriors } from './interiors';
 import { appendCommons } from './commons';
 import { appendLastBellCommon } from './last-bell-common';
@@ -58,6 +59,7 @@ export const OVERLOOK = v3(-86, 8, 0);
 const HOLLOW_PORCH = { x0: -56.6, z0: -13.4, x1: -51.4, z1: -8, y: 8 };
 
 export const ZONE_NAMES: Record<string, string> = {
+  civic: 'Necropolis / Civic Afterlife', financial: 'Financial Crypt', office: 'Dead Letter Office',
   pub: 'The Stiff Upper Lip', attic: 'The Longest Attic', commons: 'Last Orders Green',
   arena: 'The Big Finish',
   causeway: 'Sore Loser\'s Causeway',
@@ -72,6 +74,8 @@ export const ZONE_NAMES: Record<string, string> = {
 };
 
 export function zoneAt(p: V3, prev: string): string {
+  if (p.x > 445 && p.z > 315) return 'office';
+  if (p.x > 129 && p.z < -48) return p.x >= 175 ? 'financial' : 'civic';
   if (p.x > 320 && p.z > 310) return p.x < 380 ? 'pub' : 'attic';
   if (p.x > 55 && p.x < 150 && p.z > 5 && p.z < 74 && p.y < 12) return 'town';
   if (p.x > -2 && p.x < 34 && p.z > 17 && p.z < 48 && p.y < 12) return 'commons';
@@ -91,7 +95,7 @@ export function zoneAt(p: V3, prev: string): string {
   return prev;
 }
 
-class Builder {
+export class Builder {
   cols: Collider[] = [];
   props: PropDef[] = [];
   n = 0;
@@ -626,5 +630,6 @@ export function buildLevel(): Level {
   appendInteriors(level);
   appendCommons(level);
   appendLastBellCommon(level);
+  appendCivic(level, B);
   return level;
 }
