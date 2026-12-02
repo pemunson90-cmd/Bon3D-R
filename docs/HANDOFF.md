@@ -1,5 +1,7 @@
 # Active local continuation
 
+The [opening polish checkpoint](checkpoints/opening-polish-20261202.md) tracks this branch.
+
 The [Plot Twist checkpoint](checkpoints/dot-plot-twist-20261202.md) records the playable artifact, measured collision envelope, browser results and next owner playcheck on `codex/dot-plot-twist-20261202`. The final standalone and caliper alignment fix are at commit `04538dd`.
 
 ## Historical source handoff, 2026-12-01

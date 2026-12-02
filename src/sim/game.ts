@@ -154,7 +154,9 @@ export class Game implements BossHost {
     this.bones = new Set(d.boneIds); this.skills = new Set(d.skillIds); this.defeated = new Set(d.defeatedBossIds);
     this.stations = new Set(d.unlockedStationIds); this.collected = new Set(d.collectedIds); this.lore = new Set(d.loreIds);
     this.tutorials = new Set(d.tutorialIds); this.flags = new Set(d.flags);
-    this.checkpointId = this.level.checkpoints.some(c => c.id === d.checkpointId) ? d.checkpointId : 'cp_spawn';
+    // The old Causeway post shared the town entrance. Resolve it without rotating either save slot.
+    const checkpoint = d.checkpointId === 'cp_causeway' ? 'cp_town' : d.checkpointId;
+    this.checkpointId = this.level.checkpoints.some(c => c.id === checkpoint) ? checkpoint : 'cp_spawn';
     this.sliceComplete = d.sliceComplete; this.playTime = d.playTime || 0;
     this.bones.add('ribcage'); this.bones.add('pelvis');
     this.resetRuntime();

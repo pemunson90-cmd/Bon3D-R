@@ -90,11 +90,12 @@ describe('full route', () => {
     bot.idle(0.5);
     expect(g.broken.has('bramble_2')).toBe(true);
     bot.go(28.4, 0, { tol: 1.0 });
-    expect(g.checkpointId).toBe('cp_causeway');
+    expect(g.checkpointId).toBe('cp_arena');
   });
 
   it('town to the yard; Francis is beatable as a torso with no later upgrades', () => {
     bot.go(32.4, 0, { tol: 1 });
+    expect(g.checkpointId).toBe('cp_town');
     bot.go(38, 9); bot.go(38, 14.5, { timeout: 20 });
     bot.go(38, 20.4, { tol: 1.2, timeout: 25 });
     expect(g.checkpointId).toBe('cp_yard');
