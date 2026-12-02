@@ -10,3 +10,5 @@ Worktree branch `codex/dot-campaign-wave-20261202` started clean at `d5cc519f12c
 ## First private package
 
 Open [Bon3D-R-Campaign.html](../../build/Bon3D-R-Campaign.html) from disk. Build with `npm ci`, then `npm run single`. The candidate title and Options show `v0.2B Campaign Candidate | 2026-12-02`. The first package SHA-256 is `56b052a9d232d9399b2e8b1f9cebbff1d8e93778446db9e1025440e0ea6439db`. On both baseline and candidate, fresh isolated Chrome storage, offline WebGPU, New Game, opening cutscene and ordinary W input moved the torso from z=13 to z=11.087. Neither file made HTTP requests or raised a page exception. No personal save was opened. The only remote reports PUBLIC. Keep this private branch local until a private destination or explicit public-repository branch authorization is supplied.
+
+The [campaign inventory and review route](../CAMPAIGN_REVIEW.md) follows first visits, optional returns, the opening ending and the production path beyond it.
