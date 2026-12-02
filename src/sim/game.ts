@@ -9,6 +9,7 @@ import {
   Level, buildLevel, KILL_Y, zoneAt, CollectibleDef, GateDef, BlockDef, CheckpointDef, EnemyDef, OVERLOOK, YARD, BELFRY, HOLLOW, ZONE_NAMES,
 } from './level';
 import { Boss, BossHost, Francis, Bat, Lilith } from './bosses';
+import { CITY_WALK, SITES, SITE_LABEL, tendSite, tributaryObjective, type Site } from './tributary';
 import { civicStatus, POSTAL_BOARD, POSTAL_ORDERS } from './civic';
 import { RailSeg, railPos, STATIONS } from './rail';
 import { CART_COLLISION_BOXES, cartRiderLocal, cartPoint, cartPose } from './cart';
@@ -221,6 +222,7 @@ export class Game implements BossHost {
       if (this.flags.has('broken:' + c.id)) { this.broken.add(c.id); c.col.on = false; }
     }
     for (const p of this.pickups) p.visible = !this.collected.has(p.def.id) && (!p.def.inCrate || this.broken.has(p.def.inCrate));
+    for (const { flag, col } of this.level.rootWalks) col.on = this.flags.has(flag);
     this.updateGates(snap ? 99 : 0);
   }
 
@@ -271,6 +273,8 @@ export class Game implements BossHost {
 
   /** One-line nudge toward the next step, shown in the pause menu. Derived from progress, never stored. */
   objective(): string {
+    if (this.zone === 'tributary' || (this.zone === 'financial' && this.flags.has('wood_crown'))) return tributaryObjective(this.flags);
+    if (this.zone === 'financial' && this.flags.has('civic_permit') && this.player.caps.has('heart')) return 'A timber run leaves from the Crypt platform for Mourning Wood. Look for the landing south of the bank steps.';
     if (['civic', 'financial', 'office'].includes(this.zone)) return civicStatus(this.flags);
     if (this.sliceComplete && !this.knowsNightPost()) return 'The night post departs from the north end of the Dead End platform for Necropolis.';
     if (this.sliceComplete && !this.flags.has('civic_permit')) return civicStatus(this.flags);
@@ -1100,6 +1104,7 @@ export class Game implements BossHost {
     if (id === 'nell') return [{ who: 'Nell', text: this.flags.has('civic_permit')
       ? 'My sister made the short crossing after her shift. First time in a week we ate at the same table.'
       : 'My sister counts money on the far bank. I can see her window. By the time she walks home my dinner has gone cold.' }];
+    if (id === 'ledger' && this.flags.has(CITY_WALK)) return [{who: 'Count Ledger', text: 'They used to carry my ledgers up the west stairs one at a time. Today the porter rolled the whole trolley straight onto Receiving.'}];
     if (id === 'ledger') return [{ who: 'Count Ledger', text: this.flags.has('civic_permit')
       ? 'I can hear the night car again. The tellers have put their walking shoes back under the counter.'
       : 'You flew over? Lovely. Try getting a cash trolley to do that.' }];
@@ -1137,6 +1142,12 @@ export class Game implements BossHost {
       const d = Math.hypot(p.pos.x - pos.x, (p.pos.y - pos.y - 0.5) * 0.5, p.pos.z - pos.z);
       if (d < range && d < best) { best = d; act = fn; label = l; kind = k; }
     };
+    const plantSite = this.nearbyPlantSite();
+    if (plantSite) consider(SITES[plantSite], 3.8, 'Inspect ' + SITE_LABEL[plantSite], 'read', () => {
+      this.say([{who: SITE_LABEL[plantSite], text: plantSite === 'quay' && !this.flags.has('wood_crown')
+        ? 'A root could climb from this wet planter to Receiving. The timber landing brings nursery stock from Mourning Wood.'
+        : 'Use Heart On here. ' + tributaryObjective(this.flags)}]);
+    });
     for (const order of POSTAL_ORDERS) {
       if (this.flags.has(order.flag) || Math.abs(p.pos.y - p.r - order.pos.y) > 0.85) continue;
       consider(order.pos, 1.5, order.label, 'read', () => {
@@ -1219,11 +1230,32 @@ export class Game implements BossHost {
   }
 
   // ───────────────────────── Heart On ─────────────────────────
+  private nearbyPlantSite(): Site | undefined {
+    const p = this.player.pos;
+    for (const id of Object.keys(SITES) as Site[]) {
+      const point = SITES[id];
+      if (Math.abs(p.y - point.y) < 2.8 && Math.hypot(p.x - point.x, p.z - point.z) < 3.5) return id;
+    }
+  }
+
   private doHeart() {
     const p = this.player;
     p.heartCd = 1.2;
     this.sfx('heart', p.pos.x, p.pos.y, p.pos.z); this.fx('heartpulse', p.pos.x, p.pos.y + 0.3, p.pos.z);
     this.emit({ t: 'rumble', a: 0.35 });
+    const site = this.nearbyPlantSite();
+    if (site) {
+      const count = this.flags.size;
+      const message = tendSite(site, this.flags);
+      this.toast(message);
+      if (count !== this.flags.size) {
+        this.refreshWorld(false);
+        const at = SITES[site];
+        this.fx('heartpop', at.x, at.y + 0.8, at.z);
+        this.sfx('unlock', at.x, at.y, at.z);
+        this.save();
+      }
+    }
     let newly = false;
     for (const l of this.level.latches) {
       if (this.flags.has(l.flag)) continue;

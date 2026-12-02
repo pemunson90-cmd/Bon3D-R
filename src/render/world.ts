@@ -27,6 +27,7 @@ const ZONES: Record<string, Zone> = {
   town: { fog: 0x2c2238, tint: 0xe6c0c8, near: 38, far: 190 },
   commons: { fog: 0x343729, tint: 0xe2d2a1, near: 33, far: 180 },
   pub: { fog: 0x312221, tint: 0xffc582, near: 8, far: 40 },
+  tributary: { fog: 0x334a43, tint: 0xdbe6aa, near: 27, far: 105 },
   civic: { fog: 0x303047, tint: 0xdfbbc1, near: 40, far: 172 },
   financial: { fog: 0x303447, tint: 0xc8c9a6, near: 35, far: 160 },
   office: { fog: 0x30272c, tint: 0xffe4c8, near: 9, far: 42 },

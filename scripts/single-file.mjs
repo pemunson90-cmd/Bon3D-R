@@ -1,4 +1,4 @@
-// Packs dist/ into one self-contained HTML file (build/Bon3D-R-Campaign.html): JS and CSS inlined, no other files.
+// Packs dist/ into one self-contained HTML file (build/Bon3D-R-Mourning-Wood.html): JS and CSS inlined, no other files.
 // Usage: npm run single   (runs a build first)
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -17,6 +17,6 @@ html = html.replace(/<script type="module"[^>]*src="\.\/([^"]+)"[^>]*><\/script>
 });
 if (inlined < 2 || /(src|href)="\.\/assets\//.test(html)) throw new Error('single-file packing failed: an asset reference was left behind');
 mkdirSync(join(root, 'build'), { recursive: true });
-const out = join(root, 'build', 'Bon3D-R-Campaign.html');
+const out = join(root, 'build', 'Bon3D-R-Mourning-Wood.html');
 writeFileSync(out, html);
 console.log(`Wrote ${out} (${(html.length / 1024).toFixed(0)} kB, ${inlined} assets inlined).`);

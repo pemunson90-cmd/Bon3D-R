@@ -1,4 +1,5 @@
 import * as THREE from 'three/webgpu';
+import { TributaryView } from './tributary';
 import { POSTAL_ORDERS } from '../sim/civic';
 import type { Game } from '../sim/game';
 import type { ActivityDef, DoorDef } from '../sim/expansion-types';
@@ -14,6 +15,7 @@ const material = (color: number) => new THREE.MeshBasicMaterial({ color });
 
 export class ActivityView {
   readonly group = new THREE.Group();
+  private readonly tributary: TributaryView;
   private readonly envelopes: { flag: string; mesh: THREE.Mesh }[] = [];
   private readonly doors: DoorView[] = [];
   private readonly routes: RouteView[] = [];
@@ -25,6 +27,8 @@ export class ActivityView {
   };
 
   constructor(game: Game) {
+    this.tributary = new TributaryView(game);
+    this.group.add(this.tributary.group);
     const paper = material(0xffe7b6), ink = material(0x805157);
     const envelope = box(0.94, 0.60, 0.11, 0xffffff);
     const flap = merge([
@@ -108,6 +112,7 @@ export class ActivityView {
   }
 
   update(game: Game, time: number) {
+    this.tributary.update(game.flags);
     for (const order of this.envelopes) {
       order.mesh.visible = !game.flags.has(order.flag);
       order.mesh.rotation.y = time * 0.7;

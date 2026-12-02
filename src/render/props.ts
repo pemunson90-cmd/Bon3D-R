@@ -6,6 +6,7 @@ import { textTexture } from './textures';
 import { PropDef } from '../sim/level';
 import { architectureBoxes, STATION_POSTS, STATION_SIGN_Y } from './architecture';
 import { interiorFurnishing } from './interior-furnishings';
+import { tributaryProp } from './tributary';
 import { gardenProp } from './garden-props';
 
 export const C = {
@@ -57,6 +58,8 @@ function gearGeo(r: number, color: number): THREE.BufferGeometry {
 export function buildProp(ctx: PropCtx, p: PropDef) {
   const { b } = ctx;
   const add = (parts: THREE.BufferGeometry[], mat = 'vc') => b.add(mat, merge(parts), p.x, p.y, p.z, p.yaw, p.s);
+  const woods = tributaryProp(p.type);
+  if (woods) { add(woods); return; }
   const furnishing = interiorFurnishing(p.type);
   if (furnishing) { add(furnishing); return; }
   const garden = gardenProp(p.type);
