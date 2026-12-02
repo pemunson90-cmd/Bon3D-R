@@ -167,7 +167,7 @@ table.keys td:last-child { text-align: right; color: var(--gold); font-weight: 8
 
 /* a phone held upright: the talk/read prompt sits above the thumb buttons instead of across them */
 @media (max-width: 560px) {
-  .b-attack { right: calc(118px * var(--ts) + var(--safe-r)); }
+  .b-attack { right: calc(128px * var(--ts) + var(--safe-r)); }
   .b-interact, .b-ability, .b-lock { right: calc(126px * var(--ts) + var(--safe-r)); }
   .b-ability { bottom: calc(212px * var(--ts) + var(--safe-b)); }
   .b-lock { bottom: calc(298px * var(--ts) + var(--safe-b)); }

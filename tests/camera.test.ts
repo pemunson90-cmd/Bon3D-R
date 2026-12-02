@@ -113,6 +113,20 @@ describe('camera in the default level style', () => {
   });
 });
 
+it('sees the front of Lilith from the normal Old Flame checkpoint approach', () => {
+  const g = fresh(), cam = new CameraRig();
+  cam.setAspect(884 / 740);
+  const l = g.bosses.lilith;
+  g.player.teleport(-56.3044, 8.4, -6.8985);
+  settle(g, cam, 2.7, 0.36, LEVEL);
+  g.say('lilith_intro');
+  for (let i = 0; i < 60; i++) cam.update(g, 0, 0, DT, LEVEL, i * DT, false);
+  const vx = cam.cam.position.x - l.pos.x, vz = cam.cam.position.z - l.pos.z;
+  expect((vx * Math.sin(l.yaw) + vz * Math.cos(l.yaw)) / Math.hypot(vx, vz)).toBeGreaterThan(0.12);
+  const face = { x: l.pos.x, y: l.pos.y + 1.65, z: l.pos.z };
+  expect(clearTo(cameraObstacles(g.level, g.cols, l.pos, 22, true), cam.cam.position, face, 0.14)).toBe(1);
+});
+
 describe('camera in the optional overhead style, with a wall right behind the hero', () => {
   it('rolling back-first into the arena wall and staying there, the hero is never hidden and never leaves the screen', () => {
     const g = fresh(), cam = new CameraRig(); cam.setAspect(16 / 9);

@@ -79,18 +79,20 @@ export class CameraRig {
     return best;
   }
 
-  private pickDialogueShot(g: Game, hero: V3, face: V3, speaker: object) {
+  private pickDialogueShot(g: Game, hero: V3, face: V3, speaker: object, facing: number) {
     const obstacles = cameraObstacles(g.level, g.cols, hero, 22, true);
     const mid = new THREE.Vector3(lerp(hero.x, face.x, 0.52), lerp(hero.y, face.y, 0.52) - 0.35, lerp(hero.z, face.z, 0.52));
     const dx = face.x - hero.x, dz = face.z - hero.z, span = Math.hypot(dx, dz);
     const base = span > 0.4 ? Math.atan2(dx, dz) : this.yaw;
-    const distance = clamp(4.15 + span * 0.39, 4.15, 8.5);
     const clearance = this.clearance();
     const tanV = Math.tan(this.cam.fov * Math.PI / 360), tanH = tanV * this.cam.aspect;
+    // Leave room for both bodies in a side view on the narrow cover screen.
+    const distance = clamp(Math.max(4.15 + span * 0.39, (span * 0.5 + 0.7) / (tanH * 0.78)), 4.15, 13);
+    const faceX = Math.sin(facing), faceZ = Math.cos(facing);
     let bestScore = -Infinity;
     let position = new THREE.Vector3(), look = mid;
-    let clear = false;
-    for (const off of [0.45, -0.45, 0, 0.85, -0.85, 1.2, -1.2, 1.65, -1.65, 2.2, -2.2, Math.PI]) {
+    let clear = false, frontView = false;
+    for (const off of [facing + Math.PI - base, 0.45, -0.45, 0, 0.85, -0.85, 1.2, -1.2, 1.65, -1.65, 2.2, -2.2, Math.PI]) {
       const a = base + off;
       for (const pitch of [0.22, 0.43, 0.62]) {
         const d = distance * Math.cos(pitch);
@@ -105,15 +107,19 @@ export class CameraRig {
         };
         const speakerVisible = framed(face) && clearTo(obstacles, p, face, 0.14) === 1;
         const heroVisible = framed(hero) && clearTo(obstacles, p, hero, 0.12) === 1;
-        const score = (speakerVisible ? 8 : 0) + (heroVisible ? 6 : 0) - Math.abs(Math.abs(off) - 0.45) * 0.3
-          - pitch * 0.4 - this.cam.position.distanceTo(p) * 0.025;
-        if (score > bestScore) { bestScore = score; position = p; clear = speakerVisible; }
+        // A clear ray to the back of a speaker's head still misses the performance.
+        const vx = p.x - face.x, vz = p.z - face.z;
+        const front = (vx * faceX + vz * faceZ) / (Math.hypot(vx, vz) || 1);
+        const separation = Math.min(1, Math.abs(dx * right.x + dz * right.z) / 1.8);
+        const score = (speakerVisible ? 16 : 0) + (heroVisible ? 3 : 0)
+          + (front > 0.12 ? 5 : 0) + front + separation - pitch * 0.4 - this.cam.position.distanceTo(p) * 0.025;
+        if (score > bestScore) { bestScore = score; position = p; clear = speakerVisible; frontView = front > 0.12; }
       }
     }
     // Tight rooms can fit a close-up even when the two-shot is obstructed.
-    if (!clear) {
+    if (!clear || !frontView) {
       for (const off of [0, 0.5, -0.5, 1.1, -1.1, 1.7, -1.7, Math.PI]) {
-        const a = base + off, p = new THREE.Vector3(face.x - Math.sin(a) * 3.2, face.y + 0.65, face.z - Math.cos(a) * 3.2);
+        const a = facing + off, p = new THREE.Vector3(face.x + Math.sin(a) * 3.2, face.y + 0.65, face.z + Math.cos(a) * 3.2);
         if (cameraBlocked(obstacles, p.x, p.y, p.z, clearance) || clearTo(obstacles, p, face, 0.14) < 1) continue;
         position = p;
         look = new THREE.Vector3(face.x, face.y - 0.3, face.z);
@@ -185,7 +191,11 @@ export class CameraRig {
     } else if (speaker) {
       const face = { x: speaker.pos.x, y: speaker.pos.y + ('bodyR' in speaker ? Math.max(1.65, speaker.bodyR * 1.9) : 1.4), z: speaker.pos.z };
       if (!this.dialogueShot || this.dialogueShot.speaker !== speaker) {
-        this.dialogueShot = this.pickDialogueShot(g, hero, face, speaker);
+        const dx = hero.x - face.x, dz = hero.z - face.z;
+        // Nearby townsfolk turn to the hero. The seated Count and bosses retain their authored heading.
+        const facing = 'kind' in speaker && speaker.kind !== 'vampire' && dx * dx + dz * dz < 49
+          ? Math.atan2(dx, dz) : speaker.yaw;
+        this.dialogueShot = this.pickDialogueShot(g, hero, face, speaker, facing);
       }
       if (this.dialogueShot.clear) {
         wantP.copy(this.dialogueShot.position); wantL.copy(this.dialogueShot.look);
