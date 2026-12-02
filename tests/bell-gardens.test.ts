@@ -6,7 +6,8 @@ import { terrainHeight } from '../src/sim/terrain';
 import { sphereVs } from '../src/sim/colliders';
 import { CameraRig } from '../src/render/camera';
 import { gardenProp } from '../src/render/garden-props';
-import { Bot } from './bot';
+import { emptyInput } from '../src/sim/player';
+import { Bot, DT } from './bot';
 
 function fromTown(standing: boolean) {
   const store = new MemoryKV(), game = new Game(store);
@@ -40,6 +41,15 @@ describe('Bell Gardens through normal world paths', () => {
     expect(game.activity).toBeNull();
     walk(bot, [[108.5, 36], [109.5, 38.2]]); bot.brake(); bot.press('interact');
     expect(game.dialogue?.lines[0].who).toBe('PLOT INSPECTOR'); bot.settle();
+    walk(bot, [[113, 34], [126, 39], [136, 47], [136, 50.5]]); bot.brake();
+    expect(game.prompt?.kind).toBe('door');
+    game.step(DT, { ...emptyInput(), interact: true });
+    expect(game.events).toContainEqual(expect.objectContaining({
+      t: 'toast', text: 'Finish Plot Inspection to open this return to Dead End. The meadow path is always open.',
+    }));
+    expect(game.checkpointId).toBe('cp_bell_gardens');
+    expect(Math.hypot(game.player.pos.x - 136, game.player.pos.z - 50.5)).toBeLessThan(1);
+    expect(game.flags.has('bell_garden_round_done')).toBe(false);
     // Continue a legitimate post-Francis save at the new checkpoint; no teleports during the round.
     game.defeated.add('francis'); game.repairDerived(); game.save(); expect(game.continueGame()).toBe(true); bot.settle();
     bot.press('form'); walk(bot, [[113, 34]]); bot.brake(); bot.press('interact');

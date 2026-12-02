@@ -68,7 +68,7 @@ export function appendBellGardens(level: Level, ground: Terrain) {
   });
   level.doors.push({ id: 'garden_return', label: 'Catch the inspection return draft', at: at(136, 50.5), to: v3(32.4, 0, 0),
     yaw: Math.PI / 2, checkpoint: 'cp_town', marker: 'draft', needFlag: 'bell_garden_round_done',
-    hint: "Finish Bell Tender's Round to open this return to Dead End. The meadow path is always open." });
+    hint: 'Finish Plot Inspection to open this return to Dead End. The meadow path is always open.' });
   sign('lookout', 134, 48.5, 'INSPECTION MAST', [
     'The giant calipers are west. Quiet Corner is southwest, down the allotment ridge. The nearer meadow cuts the walk in half.',
     'The mast catches wind. Inspectors with completed paperwork may use the return draft. Everyone else can walk.']);
