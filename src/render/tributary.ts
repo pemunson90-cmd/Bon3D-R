@@ -26,7 +26,7 @@ export function tributaryProp(type: string) {
         at(box(1.9,.28,.39,0x805b47),0,1.84,0),at(cyl(.065,.065,1.2,8,0xb69a72),0,1.55,0),
         at(box(.7,.12,.2,0xd3b281),0,2.16,0)];
     case 'tributary_stream':
-      return [box(14.98,.03,34.96,0x427478), ...Array.from({length:43},(_,i)=>
+      return [box(17.8,.03,47.96,0x427478), ...Array.from({length:43},(_,i)=>
         at(box(.12,.02,1.3+(i%4)*.37, i%3 ? 0x69949c : 0x95b4aa),Math.sin(i*2.4)*6.6,.028,-16+i*.75,0,Math.cos(i)*.26))];
   }
 }
@@ -61,8 +61,7 @@ export class TributaryView {
       add([at(cyl(.06,.11,.67,6,0xa3b569),0,.35,0),...[-1,1].map(s=>at(sph(.3,0xb6d07d),s*.24,.49,0,0,0,s*.55,1.25,.38,.77))],place,f=>f.has(flag));
     }
     add([box(.65,.025,11.9,0x8bd2be)],{x:312,y:.07,z:-174},f=>f.has('wood_water'));
-    const gate=add([box(1.24,.75,.23,0x8b684e)],{x:313,y:.53,z:-180},f=>!f.has('wood_water'));
-    gate.rotation.y = 0;
+    add([box(1.24,.75,.23,0x8b684e)],{x:313,y:.53,z:-180},f=>!f.has('wood_water'));
   }
   update(flags:Set<string>) {
     for (const {mesh,shown} of this.objects) mesh.visible=shown(flags);

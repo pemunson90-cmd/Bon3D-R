@@ -1,5 +1,6 @@
 import type { Builder, Level } from './level';
-import type { Collider } from './colliders';
+import { makeTerrain, type Collider } from './colliders';
+import { createTerrain, terrainFace, terrainHeight } from './terrain';
 import { v3 } from './math';
 
 export interface RootWalk { flag: string; col: Collider }
@@ -47,16 +48,51 @@ export function tendSite(site: Site, flags: Set<string>): string {
   return tributaryObjective(flags);
 }
 
+// Section lines follow the creek. One closed triangulation supplies the banks, streambed and paths.
+function carveCreek(level: Level) {
+  const ground = createTerrain(-6);
+  const section = [280, 285, 290, 294, 298, 302, 306, 310, 313, 316, 317.5, 322, 326, 329.5, 331, 335, 340, 345, 350, 356];
+  const rows = [];
+  for (let z = -196; z <= -148; z += 2) {
+    const bend = Math.sin((z + 168) * .23) * 1.25;
+    const row = section.map(x => {
+      const edge = Math.min(1, Math.max(0, (x - 311) / 4), Math.max(0, (336 - x) / 4));
+      const px = x + bend * edge;
+      const height = x >= 331 ? 3.2 : x > 316 ? -3.15 : 0;
+      const rim = Math.max(0, -180-z, z+158) * .22 + Math.max(0, 290-x, x-345) * .25;
+      const y = x > 313 && x < 335 ? height : height + rim * (.8 + .35*Math.sin(px*.29 + z*.17));
+      return v3(px,y,z);
+    });
+    rows.push(row);
+  }
+  for (let j = 1; j < rows.length; j++) for (let i = 1; i < section.length; i++) {
+    const a=rows[j-1][i-1], b=rows[j][i-1], c=rows[j][i], d=rows[j-1][i];
+    const midX=(a.x+c.x)/2, midZ=(a.z+c.z)/2;
+    const pathZ=-168-3*Math.sin((midX-293)*.18);
+    const mat=section[i] > 316 && section[i] <= 331 ? 'rock' : Math.abs(midZ-pathZ) < 2.1 ? 'dirt' : 'grass';
+    terrainFace(ground,a,b,c,mat); terrainFace(ground,a,c,d,mat);
+  }
+  const last = rows.length-1;
+  const rim=[...rows[0], ...rows.slice(1).map(r=>r[r.length-1]), ...rows[last].slice(0,-1).reverse(),
+    ...rows.slice(1,-1).reverse().map(r=>r[0])];
+  for (let i=0;i<rim.length;i++) {
+    const a=rim[i], b=rim[(i+1)%rim.length], loA=v3(a.x,-6,a.z), loB=v3(b.x,-6,b.z);
+    terrainFace(ground,a,b,loB,'rock'); terrainFace(ground,a,loB,loA,'rock');
+    terrainFace(ground,v3(321,-6,-172),loA,loB,'rock');
+  }
+  level.colliders.push(makeTerrain('tributary_ground',ground));
+  return ground;
+}
+
 export function appendTributary(level: Level, b: Builder) {
   // Two banks, with a lower creek bed and a walk-out downstream for a missed crossing.
-  b.floor(287, -190, 316, -155, 0, 5, 'grass');
-  b.floor(331, -190, 350, -155, 3.2, 8.2, 'grass');
-  b.floor(316, -190, 331, -155, -3.1, 1.9, 'stone');
+  const ground = carveCreek(level);
   b.ramp(324, -3.1, -158.5, 315, 0, -158.5, 4, 'stone');
   for (const [x,z,s] of [[289,-189,2],[296,-188,1.8],[303,-187,1.7],[311,-188,2],
     [288,-164,1.8],[289,-156,2],[302,-156,1.6],[348,-188,2],[344,-157,2],[334,-188,1.8]]) {
-    b.prop('tributary_tree', x, x >= 331 ? 3.2 : 0, z, x, s);
-    const trunk = b.cyl(x, (x >= 331 ? 3.2 : 0) + 3*s, z, 0.56*s, 3*s, 'wood');
+    const y = terrainHeight(ground, x, z)!;
+    b.prop('tributary_tree', x, y, z, x, s);
+    const trunk = b.cyl(x, y + 3*s, z, 0.56*s, 3*s, 'wood');
     trunk.hidden = true;
   }
   b.prop('tributary_tree', 340.5, 3.2, -169.5, 1.8, 3.6);
@@ -70,8 +106,8 @@ export function appendTributary(level: Level, b: Builder) {
   }
   // The route's visible footing uses the same ramp transform as player and camera contacts.
   for (const [flag, col] of [
-    [TREE_WALK, b.ramp(313, 0.04, -168, 333, 3.24, -168, 3, 'wood', 0.32)],
-    [CITY_WALK, b.ramp(177.5, 0.04, -82.5, 156.2, 4.24, -82.5, 2.8, 'wood', 0.32)],
+    [TREE_WALK, b.ramp(313, 0.04, -168, 331.1, 3.36, -168, 3, 'wood', 0.32)],
+    [CITY_WALK, b.ramp(177.5, 0.04, -82.5, 157.95, 4.35, -82.5, 2.8, 'wood', 0.32)],
   ] as const) {
     col.hidden = true; col.on = false; level.rootWalks.push({flag, col});
   }

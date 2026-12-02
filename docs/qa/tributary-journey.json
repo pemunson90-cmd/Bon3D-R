@@ -1,0 +1,211 @@
+{
+  "artifact": "Bon3D-R-Mourning-Wood.html",
+  "sha256": "a95b4899a4717b664dee86406b669066563af7af0eb62349c8bc49c7334eb33a",
+  "entry": "Continue from a synthetic post-opening Crypt save in offline Chrome. Walking and Heart On via fixed-step inputs. No forest flags prefilled.",
+  "observations": [
+    {
+      "name": "Dry quay before the trip",
+      "zone": "financial",
+      "checkpoint": "cp_crypt",
+      "feet": 0,
+      "x": 176.48,
+      "flags": [],
+      "walks": [
+        false,
+        false
+      ],
+      "grounded": true,
+      "renderer": "WebGPU"
+    },
+    {
+      "name": "Approached from the Crypt",
+      "zone": "tributary",
+      "checkpoint": "cp_tributary",
+      "feet": 0,
+      "x": 293,
+      "flags": [],
+      "walks": [
+        false,
+        false
+      ],
+      "grounded": true,
+      "renderer": "WebGPU"
+    },
+    {
+      "name": "Wet bed without seed",
+      "zone": "tributary",
+      "checkpoint": "cp_tributary",
+      "feet": 0,
+      "x": 312.82,
+      "flags": [
+        "wood_water"
+      ],
+      "walks": [
+        false,
+        false
+      ],
+      "grounded": true,
+      "renderer": "WebGPU"
+    },
+    {
+      "name": "Water retained on Continue",
+      "zone": "tributary",
+      "checkpoint": "cp_tributary",
+      "feet": 0,
+      "x": 293,
+      "flags": [
+        "wood_water"
+      ],
+      "walks": [
+        false,
+        false
+      ],
+      "grounded": true,
+      "renderer": "WebGPU"
+    },
+    {
+      "name": "Nursery grew",
+      "zone": "tributary",
+      "checkpoint": "cp_tributary",
+      "feet": 0,
+      "x": 310.82,
+      "flags": [
+        "wood_planted",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        false
+      ],
+      "grounded": true,
+      "renderer": "WebGPU"
+    },
+    {
+      "name": "On the grown creek crossing",
+      "zone": "tributary",
+      "checkpoint": "cp_tributary",
+      "feet": 1.75,
+      "x": 322.29,
+      "flags": [
+        "wood_planted",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        false
+      ],
+      "grounded": true,
+      "renderer": "WebGPU"
+    },
+    {
+      "name": "Back at Financial Crypt with crown seed",
+      "zone": "financial",
+      "checkpoint": "cp_crypt",
+      "feet": 0,
+      "x": 189,
+      "flags": [
+        "wood_crown",
+        "wood_planted",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        false
+      ],
+      "grounded": true,
+      "renderer": "WebGPU"
+    },
+    {
+      "name": "Second root grew in the old quay",
+      "zone": "financial",
+      "checkpoint": "cp_crypt",
+      "feet": 0.27,
+      "x": 176.5,
+      "flags": [
+        "wood_crown",
+        "wood_planted",
+        "wood_quay_walk",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        true
+      ],
+      "grounded": true,
+      "renderer": "WebGPU"
+    },
+    {
+      "name": "Both crossings retained on Continue",
+      "zone": "financial",
+      "checkpoint": "cp_crypt",
+      "feet": 0.48,
+      "x": 190,
+      "flags": [
+        "wood_crown",
+        "wood_planted",
+        "wood_quay_walk",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        true
+      ],
+      "grounded": true,
+      "renderer": "WebGPU"
+    },
+    {
+      "name": "Walking over canal from the Crypt bank",
+      "zone": "civic",
+      "checkpoint": "cp_crypt",
+      "feet": 2.36,
+      "x": 167,
+      "flags": [
+        "wood_crown",
+        "wood_planted",
+        "wood_quay_walk",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        true
+      ],
+      "grounded": true,
+      "renderer": "WebGPU"
+    },
+    {
+      "name": "Receiving roof reached on foot",
+      "zone": "civic",
+      "checkpoint": "cp_receiving",
+      "feet": 4.2,
+      "x": 155.43,
+      "flags": [
+        "wood_crown",
+        "wood_planted",
+        "wood_quay_walk",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        true
+      ],
+      "grounded": true,
+      "renderer": "WebGPU"
+    }
+  ],
+  "errors": [],
+  "requests": []
+}
