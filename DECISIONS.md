@@ -139,3 +139,8 @@ preview. Those remain future work subject to the existing product scope and owne
 On 2026-12-02 the local branch packaged X70 and X71. The [continuation note](docs/checkpoints/dot-plot-twist-20261202.md) records the geometry check and both draft states.
 
 See P39-P42 in the PDD and `docs/CREATIVE_REVISION_01.md` for authority, actual changes and outstanding acceptance. X61/X67/X68 remain historical Preview 4 facts, not current creative requirements. No new gameplay mechanics or owner acceptance are claimed.
+
+
+## Local anatomy candidate, 2026-12-02
+
+The anatomy candidate combines a six-tick one-slot Poke with directional roll carry and a second launch line through Last Flight. Both approaches earn the same original reward. These are reversible movement defaults for playtesting. [Rationale and evidence](docs/checkpoints/anatomy-wave.md)

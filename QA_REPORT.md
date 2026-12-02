@@ -507,3 +507,8 @@ acted on was first reproduced by a test or confirmed in the source.
 - Signposts and decorative scenery (foliage, arches, trim) have no collision.
 - Progress is stored per browser and per address: the phone, the PC and `127.0.0.1` each keep their own save.
 - On a very slow device the simulation slows down rather than skipping time (at most five steps per frame).
+
+
+## Local anatomy candidate, 2026-12-02
+
+The local Anatomy candidate at `5732e74` has an offline WebGPU entry and two completed Last Flight approaches. The [movement checkpoint](docs/checkpoints/anatomy-wave.md) records the Poke and clearance boundaries, route times, test scope and hardware gaps.

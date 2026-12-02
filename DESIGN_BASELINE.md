@@ -187,3 +187,8 @@ turns the effects off without changing other settings or progress.
 
 Predecessor lore is written only as scenes need it and recorded in
 [`docs/CONTINUITY.md`](docs/CONTINUITY.md) (P23). The villain has no name, face or motive (P/Q).
+
+
+## Local anatomy candidate, 2026-12-02
+
+The local Anatomy branch gives one queued Poke six simulation ticks of recovery tolerance. A fast roll can carry into standing and glide when the player keeps steering forward. Last Flight accepts either shape at its first air ring and reports the finish time. [Movement baseline and measured routes](docs/checkpoints/anatomy-wave.md)
