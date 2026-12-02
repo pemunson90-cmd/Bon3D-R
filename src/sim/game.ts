@@ -263,10 +263,14 @@ export class Game implements BossHost {
     };
   }
 
+  knowsNightPost(): boolean {
+    return this.stations.has('central') || this.flags.has('civic_job') || this.flags.has('civic_roof') || this.flags.has('civic_canal');
+  }
+
   /** One-line nudge toward the next step, shown in the pause menu. Derived from progress, never stored. */
   objective(): string {
     if (['civic', 'financial', 'office'].includes(this.zone)) return civicStatus(this.flags);
-    if (this.sliceComplete && !this.stations.has('central')) return 'The night post departs from the north end of the Dead End platform for Necropolis.';
+    if (this.sliceComplete && !this.knowsNightPost()) return 'The night post departs from the north end of the Dead End platform for Necropolis.';
     if (this.sliceComplete && !this.flags.has('civic_permit')) return civicStatus(this.flags);
     if (this.sliceComplete) return 'The parcel run connects the Dead End residence to Mabel’s counter. Return through either hatch whenever you like.';
     if (!this.bones.has('lumbar')) return 'There is a piece of you up on the rubble in The Big Finish. Take the ramp and bounce the gap.';

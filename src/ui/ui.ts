@@ -506,7 +506,7 @@ export class UI {
     h += [...g.skills].map(id => SKILLS[id]).filter(Boolean).map(s => `<div class="e"><b>${esc(s.name)}</b><span class="tag ${eff.has(s.id) ? '' : 'off'}">${eff.has(s.id) ? 'usable now' : 'needs the other shape'}</span><br>${this.fmt(esc(s.how))}<small>${esc(s.history)}</small></div>`).join('') || '<div class="e">Nothing yet. The gut is working on it.</div>';
     h += `<h3>MEMORABILIA (what the world remembers)</h3>`;
     h += [...g.lore].map(id => LORE[id]).filter(Boolean).map(l => `<div class="e"><b>${esc(l.title)}</b><br>${esc(l.text)}</div>`).join('') || '<div class="e">Nothing found yet.</div>';
-    if (g.stations.has('central') || g.flags.has('civic_job') || g.flags.has('civic_roof') || g.flags.has('civic_canal')) h += `<h3>NECROPOLIS NIGHT POST</h3><div class="e">${esc(civicStatus(g.flags))}</div>`;
+    if (g.knowsNightPost()) h += `<h3>NECROPOLIS NIGHT POST</h3><div class="e">${esc(civicStatus(g.flags))}</div>`;
     h += `<h3>DEAD END FAVORS (${g.localFavors()} / ${g.level.activities.length})</h3><div class="e">Help around town for shortcut keys. Three favors earn a guest badge that returns you to Dead End from the pause menu. All optional.</div>`;
     h += g.level.activities.map(a => `<div class="e"><b>${esc(a.name)}</b><span class="tag ${g.flags.has(a.flag) ? '' : 'off'}">${g.flags.has(a.flag) ? 'done' : 'open'}</span><br>${esc(g.flags.has(a.flag) ? a.reward : a.description)}</div>`).join('');
     h += `<h3>COLLECTED</h3><div class="e">Bone fragments ${st.fragments} / ${st.fragmentsTotal} &middot; Funny Bones ${st.funny} / ${st.funnyTotal} &middot; Friends won back ${st.bosses} / 3</div></div>`;
