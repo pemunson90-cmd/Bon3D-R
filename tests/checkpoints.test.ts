@@ -22,31 +22,34 @@ function checkpointSounds(game: Game) {
 }
 
 describe('checkpoint reach and selection', () => {
-  it('keeps the first active post while its reach overlaps another post, then switches once', () => {
-    const kv = new class extends MemoryKV {
-      writes = 0;
-      setItem(key: string, value: string) {
-        if (key === SAVE_KEY) this.writes++;
-        super.setItem(key, value);
-      }
-    }();
-    const game = fresh(kv);
-    const startWrites = kv.writes;
-    game.player.teleport(30.2, 0.51, 0);
-    idle(game);
-    expect(game.checkpointId).toBe('cp_causeway');
-    game.player.teleport(30.6, 0.51, 0);
-    idle(game, 120);
-    expect(game.checkpointId).toBe('cp_causeway');
+  it('saves once on crossing into town, including a return across the removed post', () => {
+    const game = fresh();
+    for (const x of [27, 28.4, 29.8]) {
+      game.player.teleport(x, 0.51, 0);
+      idle(game);
+      expect(game.checkpointId).toBe('cp_spawn');
+    }
+    for (const x of [30.2, 32.4, 28.4, 32.4]) {
+      game.player.teleport(x, 0.51, 0);
+      idle(game);
+      expect(game.checkpointId).toBe('cp_town');
+    }
     expect(checkpointSounds(game)).toHaveLength(1);
-    expect(kv.writes).toBe(startWrites + 1);
+  });
 
-    game.player.teleport(31.1, 0.51, 0);
-    idle(game, 120);
+  it('resolves old Causeway saves in memory and preserves both slots until the next save', () => {
+    const kv = new MemoryKV();
+    const original = fresh(kv).serialize();
+    kv.setItem(SAVE_KEY, JSON.stringify({ ...original, checkpointId: 'cp_causeway', flags: ['broken:bramble_2'] }));
+    const before = new Map(kv.m);
+    const game = new Game(kv);
+    expect(game.continueGame()).toBe(true);
     expect(game.checkpointId).toBe('cp_town');
-    expect(checkpointSounds(game)).toHaveLength(2);
-    expect(kv.writes).toBe(startWrites + 2);
-    expect(loadSave(kv).data?.checkpointId).toBe('cp_town');
+    expect(game.player.pos).toMatchObject({ x: 32.4, z: 0 });
+    expect(game.player.yaw).toBeCloseTo(Math.PI / 2);
+    expect(kv.m).toEqual(before);
+    game.save();
+    expect(loadSave(kv).data).toMatchObject({ checkpointId: 'cp_town', flags: ['broken:bramble_2'] });
   });
 
   it('activates at 2.3 m on approach only after the player lands on the checkpoint floor', () => {
@@ -114,7 +117,9 @@ describe('checkpoint recovery', () => {
 
     const cp = game.level.checkpoints.find(c => c.id === 'cp_threshold')!;
     const biter = game.enemies.find(e => e.def.id === 'biter_3')!;
-    expect(Math.hypot(biter.pos.x - cp.pos.x, biter.pos.z - cp.pos.z)).toBeGreaterThan(3.2);
+    for (const enemy of game.enemies.filter(e => e.def.needFlag === 'latch_gate')) {
+      expect(Math.hypot(enemy.pos.x - cp.pos.x, enemy.pos.z - cp.pos.z)).toBeGreaterThan(5.5);
+    }
     idle(game, 180);
     expect(game.player.grounded).toBe(true);
     expect(game.player.health).toBe(game.player.maxHealth);

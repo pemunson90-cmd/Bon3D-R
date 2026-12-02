@@ -310,7 +310,6 @@ export function buildLevel(): Level {
   crate('bramble_1', 26, 0, -2.2, 1.12, 'bramble', 1.0);
   crate('bramble_2', 26, 0, 0, 1.12, 'bramble', 1.0);
   crate('bramble_3', 26, 0, 2.2, 1.12, 'bramble', 1.0);
-  checkpoint('cp_causeway', 28.4, 0, 0, -Math.PI / 2, 'Causeway');
   frag(20, 0.7, -2); frag(24, 0.7, 2);
 
   // ───────────────────────── Town: Dead End ─────────────────────────
@@ -364,7 +363,7 @@ export function buildLevel(): Level {
   npcs.push({ id: 'barb', kind: 'zombie', pos: v3(38, 0, -8.2), yaw: 0, name: 'Barb' });
   npcs.push({ id: 'gourdon', kind: 'pumpkin', pos: v3(52.6, 0, 3.4), yaw: -1.9, name: 'Gourdon' });
   npcs.push({ id: 'overdraft', kind: 'vampire', pos: v3(44.2, 0, 7.6), yaw: 2.6, name: 'Count Overdraft' });
-  checkpoint('cp_town', 32.4, 0, 0, -Math.PI / 2, 'Dead End');
+  checkpoint('cp_town', 32.4, 0, 0, Math.PI / 2, 'Dead End');
 
   // station A
   B.floor(54, -5, 60, 5, 0.5, 0.5, 'plank');
@@ -589,9 +588,9 @@ export function buildLevel(): Level {
   block('block_world', -71.2, 8, -3.9, v3(-77.6, 8, -3.9), v3(-71.2, 8, -3.9), true);
   gate('gate_world', -79, 8, -1, 0, 6.2, 3.2, { plate: 'plate_world' }, 'portcullis');
   B.box(-79, 9.6, -4.6, 0.35, 1.6, 0.5, 'gothic'); B.box(-79, 9.6, 2.6, 0.35, 1.6, 0.5, 'gothic');
-  enemies.push({ id: 'biter_3', kind: 'biter', home: v3(-74, 8, -0.8), roam: 2.2, needFlag: 'latch_gate' });
-  enemies.push({ id: 'biter_4', kind: 'biter', home: v3(-76, 8, -0.6), roam: 2.2, needFlag: 'latch_gate' });
-  enemies.push({ id: 'biter_5', kind: 'biter', home: v3(-74.5, 8, 1.6), roam: 2.2, needFlag: 'latch_gate' });
+  enemies.push({ id: 'biter_3', kind: 'biter', home: v3(-76.5, 8, -1.6), roam: 2.2, needFlag: 'latch_gate' });
+  enemies.push({ id: 'biter_4', kind: 'biter', home: v3(-77.7, 8, 0), roam: 2.2, needFlag: 'latch_gate' });
+  enemies.push({ id: 'biter_5', kind: 'biter', home: v3(-76.7, 8, 1.8), roam: 2.2, needFlag: 'latch_gate' });
   checkpoint('cp_threshold', -71, 8, 0.6, -Math.PI / 2, 'World\'s Edge', 'latch_gate');
   sign('sign_world', -71.6, 8, -1.6, Math.PI / 2, 'Heart lock',
     ['"WORLD GATE. Weight on the button opens it. The weight is in the cage. The cage is not for you."',
