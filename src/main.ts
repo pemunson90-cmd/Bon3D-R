@@ -126,7 +126,7 @@ async function boot() {
   window.addEventListener('keydown', unlock, { capture: true });
   window.addEventListener('touchend', unlock, { capture: true });
 
-  const pauseNow = () => { if (state === 'play' && !ui.menuOpen && (game.mode === 'play' || game.mode === 'rail')) { input.releaseAll(); ui.showPause(game); } };
+  const pauseNow = () => { if (state === 'play' && !ui.menuOpen && (game.mode === 'play' || game.mode === 'rail')) { game.player.cancelPendingPoke(); input.releaseAll(); input.clearPresses(); ui.showPause(game); } };
   document.addEventListener('visibilitychange', () => { if (document.hidden) { pauseNow(); audio.suspend(); } else audio.resume(); });
   window.addEventListener('blur', pauseNow);
   document.addEventListener('pointerlockchange', () => { if (document.pointerLockElement !== canvas && input.device === 'kbm') pauseNow(); });
@@ -208,7 +208,7 @@ async function boot() {
       // pause control then popped the pause menu open (or skipped the next dialogue as well)
       const pausePressed = input.take('pause');
       if (u.pause || pausePressed) {
-        if (game.mode === 'play' || game.mode === 'rail') { input.releaseAll(); ui.showPause(game); }
+        if (game.mode === 'play' || game.mode === 'rail') pauseNow();
         else skipNext = true;
       }
       if (!ui.menuOpen && !external) {

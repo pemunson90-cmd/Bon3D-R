@@ -375,6 +375,7 @@ export class Game implements BossHost {
     for (const e of this.enemies) { e.prev.x = e.pos.x; e.prev.y = e.pos.y; e.prev.z = e.pos.z; }
     { const c = this.cart; c.prev.x = c.pos.x; c.prev.y = c.pos.y; c.prev.z = c.pos.z; c.prevHop = c.hopY; c.prevYaw = c.yaw; c.prevPitch = c.pitch; }
     for (const col of this.cartSolids) col.on = !this.cart.riding && this.flags.has('rail_unlocked');
+    if (this.mode !== 'play') this.player.cancelPendingPoke();
     if (this.mode === 'rail') { const p = this.player; p.prev.x = p.pos.x; p.prev.y = p.pos.y; p.prev.z = p.pos.z; }
     if (this.hintCool > 0) this.hintCool -= dt;
     this.updateGates(dt);

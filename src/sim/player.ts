@@ -27,7 +27,7 @@ export const TUNE = {
   torsoJump: 6, uprightJump: 8, airJump: 7.5,
   coyote: 0.10, buffer: 0.12,
   chargeTime: 0.7, chargeMin: 7.5, chargeMax: 11.5,
-  thrustDuration: 0.28, thrustCooldown: 0.5,
+  thrustDuration: 0.28, thrustCooldown: 0.5, thrustBufferTicks: 6,
   glideFall: 1.5, glideSpeed: 6, glideTime: 3,
   torsoR: 0.5, uprightR: 0.4, headUp: 1.0,
   walkNy: 0.67,                  // cos(48°)
@@ -46,6 +46,8 @@ export class Player {
   gliding = false; glideT = 0; inUpdraft = false;
   charge = 0; charging = false; boostT = 0;
   thrustT = 0; thrustCd = 0; thrustHit = new Set<string>();
+  private pokeTicks = 0;
+  cancelPendingPoke() { this.pokeTicks = 0; }
   invuln = 0; knockT = 0;
   health = 4; maxHealth = 4;
   caps = new Set<string>(['roll', 'bounce']);
@@ -60,6 +62,7 @@ export class Player {
   /** Clear everything that only makes sense in the middle of play. A new or loaded game starts clean: dying,
    *  quitting to the title inside the death timer and coming back used to leave the hero frozen for good. */
   resetTransient() {
+    this.cancelPendingPoke();
     this.frozen = false; this.invuln = 0; this.knockT = 0; this.charging = false; this.charge = 0; this.boostT = 0;
     this.thrustT = 0; this.thrustCd = 0; this.thrustHit.clear(); this.gliding = false; this.glideT = 0; this.inUpdraft = false;
     this.airJumps = 0; this.coyote = 0; this.jumpBuf = 0; this.heartCd = 0; this.hurtFlash = 0; this.landSquash = 0; this.airTime = 0;
@@ -72,6 +75,7 @@ export class Player {
   headY(): number { return this.pos.y + TUNE.headUp; }
 
   teleport(x: number, y: number, z: number, yaw?: number) {
+    this.cancelPendingPoke();
     this.pos.x = x; this.pos.y = y; this.pos.z = z;
     this.prev.x = x; this.prev.y = y; this.prev.z = z;
     this.vel.x = this.vel.y = this.vel.z = 0;
@@ -100,6 +104,7 @@ export class Player {
   }
 
   knock(fromX: number, fromZ: number, power = 6) {
+    this.cancelPendingPoke();
     let dx = this.pos.x - fromX, dz = this.pos.z - fromZ;
     const l = hyp(dx, dz);
     if (l < 1e-4) { dx = -Math.sin(this.yaw); dz = -Math.cos(this.yaw); } else { dx /= l; dz /= l; }
@@ -215,7 +220,13 @@ export class Player {
     if (!inp.jumpHeld && v.y > 2.5 && !this.grounded) v.y -= 26 * dt; // short hop when released early
 
     // ── thrust ──
-    if (inp.attack && this.caps.has('thrust') && this.thrustCd <= 0 && this.knockT <= 0 && !this.frozen) {
+    const canPoke = this.caps.has('thrust') && this.knockT <= 0 && !this.frozen;
+    const startPoke = canPoke && this.thrustCd <= 0 && (inp.attack || this.pokeTicks > 0);
+    // Remember only a press. Facing, form, targets and occlusion are sampled when the strike starts.
+    if (!canPoke || startPoke) this.cancelPendingPoke();
+    else if (inp.attack) this.pokeTicks = T.thrustBufferTicks;
+    else if (this.pokeTicks > 0) this.pokeTicks--;
+    if (startPoke) {
       const aimed = aim?.(this.yaw);
       if (aimed !== undefined) this.yaw = aimed;
       this.thrustT = T.thrustDuration; this.thrustCd = T.thrustCooldown; this.thrustHit.clear();

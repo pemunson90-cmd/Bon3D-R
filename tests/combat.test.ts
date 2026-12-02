@@ -2,7 +2,28 @@ import { describe, it, expect } from 'vitest';
 import { AIM, assistedThrustYaw, clearThrustPath } from '../src/sim/combat';
 import { makeBox } from '../src/sim/colliders';
 import { Game } from '../src/sim/game';
-import { emptyInput, TUNE } from '../src/sim/player';
+import { emptyInput, Player, TUNE } from '../src/sim/player';
+
+it('buffers one Poke for six future motor ticks and resolves aim only on a legal start', () => {
+  const run = (presses: number[], interrupt?: (p: Player) => void) => {
+    const p = new Player();
+    p.caps.add('thrust');
+    const starts: number[] = [], aims: number[] = [];
+    for (let tick = 0; tick < 70; tick++) {
+      if (tick === 30) interrupt?.(p);
+      p.step(1 / 60, { ...emptyInput(), attack: tick === 0 || presses.includes(tick) }, [],
+        id => { if (id === 'thrust') starts.push(tick); },
+        yaw => { aims.push(tick); return yaw; });
+    }
+    expect(aims).toEqual(starts);
+    return starts;
+  };
+  expect(run([24])).toEqual([0]);
+  expect(run([25])).toEqual([0, 31]);
+  expect(run([25, 28, 30, 31])).toEqual([0, 31]);
+  expect(run([25], p => p.knock(1, 0))).toEqual([0]);
+  expect(run([25], p => p.teleport(2, 1, 2))).toEqual([0]);
+});
 
 describe('intentional poke assistance', () => {
   const origin = { x: 0, y: 1, z: 0 };
