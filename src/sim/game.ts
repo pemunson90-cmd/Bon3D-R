@@ -278,6 +278,7 @@ export class Game implements BossHost {
     if (['civic', 'financial', 'office'].includes(this.zone)) return civicStatus(this.flags);
     if (this.sliceComplete && !this.knowsNightPost()) return 'The night post departs from the north end of the Dead End platform for Necropolis.';
     if (this.sliceComplete && !this.flags.has('civic_permit')) return civicStatus(this.flags);
+    if (this.sliceComplete && this.flags.has('civic_permit') && !this.flags.has(CITY_WALK)) return 'The attic parcel run returns to Necropolis. Beyond the Crypt crossing, the timber landing serves Mourning Wood.';
     if (this.sliceComplete) return 'The parcel run connects the Dead End residence to Mabel’s counter. Return through either hatch whenever you like.';
     if (!this.bones.has('lumbar')) return 'There is a piece of you up on the rubble in The Big Finish. Take the ramp and bounce the gap.';
     if (!this.flags.has('gong_arena')) return 'Rev up and smash the rubble by the east wall, then ring the bell behind it.';

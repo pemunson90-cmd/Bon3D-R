@@ -2,7 +2,7 @@
 import './ui/style.css';
 import { Game, SimEvent } from './sim/game';
 import { emptyInput, SimInput, TUNE } from './sim/player';
-import { KV, MemoryKV } from './sim/save';
+import { KV, MemoryKV, tributaryStorage } from './sim/save';
 import { createGfx, Gfx } from './render/renderer';
 import { WorldView } from './render/world';
 import { CameraRig } from './render/camera';
@@ -43,7 +43,7 @@ async function boot() {
   }
   console.info(`[Bon3D/R] renderer backend: ${gfx.info.backend} | adapter: ${gfx.info.adapter} | three r${gfx.info.three}${gfx.info.note ? ' | ' + gfx.info.note : ''}`);
 
-  const game = new Game(kv);
+  const game = new Game(tributaryStorage(kv));
   const world = new WorldView(game);
   const cam = new CameraRig();
   const input = new Input(canvas, touchRoot);

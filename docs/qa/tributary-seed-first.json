@@ -1,0 +1,229 @@
+{
+  "artifact": "Bon3D-R-Mourning-Wood.html",
+  "sha256": "852799dbfe29fb03d2183c607fe3e9671d71f81c610c01a450231b7e7d1687c3",
+  "priorCampaignSlotsByteIdentical": true,
+  "order": "seed first",
+  "entry": "Continue from a synthetic post-opening Crypt save in offline Chrome. Walking and Heart On via fixed-step inputs. No forest flags prefilled.",
+  "observations": [
+    {
+      "name": "Dry quay before the trip",
+      "zone": "financial",
+      "checkpoint": "cp_crypt",
+      "feet": 0,
+      "x": 176.48,
+      "flags": [],
+      "walks": [
+        false,
+        false
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Approached from the Crypt",
+      "zone": "tributary",
+      "checkpoint": "cp_tributary",
+      "feet": 0,
+      "x": 293,
+      "flags": [],
+      "walks": [
+        false,
+        false
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Missed crossing landed on the creek bed",
+      "zone": "tributary",
+      "checkpoint": "cp_tributary",
+      "feet": -3.15,
+      "x": 322.79,
+      "flags": [],
+      "walks": [
+        false,
+        false
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Planted before watering",
+      "zone": "tributary",
+      "checkpoint": "cp_tributary",
+      "feet": 0,
+      "x": 310.82,
+      "flags": [
+        "wood_planted",
+        "wood_seed"
+      ],
+      "walks": [
+        false,
+        false
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Dry planted bed restored",
+      "zone": "tributary",
+      "checkpoint": "cp_tributary",
+      "feet": 0,
+      "x": 293,
+      "flags": [
+        "wood_planted",
+        "wood_seed"
+      ],
+      "walks": [
+        false,
+        false
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Sluice watered an existing plant",
+      "zone": "tributary",
+      "checkpoint": "cp_tributary",
+      "feet": 0.12,
+      "x": 313.39,
+      "flags": [
+        "wood_planted",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        false
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "On the grown creek crossing",
+      "zone": "tributary",
+      "checkpoint": "cp_tributary",
+      "feet": 1.75,
+      "x": 322.3,
+      "flags": [
+        "wood_planted",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        false
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Back at Financial Crypt with crown seed",
+      "zone": "financial",
+      "checkpoint": "cp_crypt",
+      "feet": 0,
+      "x": 189,
+      "flags": [
+        "wood_crown",
+        "wood_planted",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        false
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Second root grew in the old quay",
+      "zone": "financial",
+      "checkpoint": "cp_crypt",
+      "feet": 0.27,
+      "x": 176.5,
+      "flags": [
+        "wood_crown",
+        "wood_planted",
+        "wood_quay_walk",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        true
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Both crossings retained on Continue",
+      "zone": "financial",
+      "checkpoint": "cp_crypt",
+      "feet": 0.48,
+      "x": 190,
+      "flags": [
+        "wood_crown",
+        "wood_planted",
+        "wood_quay_walk",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        true
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Walking over canal from the Crypt bank",
+      "zone": "civic",
+      "checkpoint": "cp_crypt",
+      "feet": 2.36,
+      "x": 167,
+      "flags": [
+        "wood_crown",
+        "wood_planted",
+        "wood_quay_walk",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        true
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Receiving roof reached on foot",
+      "zone": "civic",
+      "checkpoint": "cp_receiving",
+      "feet": 4.2,
+      "x": 155.43,
+      "flags": [
+        "wood_crown",
+        "wood_planted",
+        "wood_quay_walk",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        true
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    }
+  ],
+  "errors": [],
+  "requests": []
+}

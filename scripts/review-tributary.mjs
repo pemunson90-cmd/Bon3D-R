@@ -8,6 +8,9 @@ import { join } from 'node:path';
 
 const { chromium } = createRequire(import.meta.url)(process.env.LAB_PLAYWRIGHT || 'playwright-core');
 const file = new URL('../build/Bon3D-R-Mourning-Wood.html', import.meta.url);
+const alternate = process.argv.includes('--seed-first');
+const entry = new URL(file);
+if (alternate) entry.searchParams.set('gl','1');
 const output = process.env.TRIBUTARY_SCREENS;
 if (output) await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ channel: process.env.LAB_BROWSER || 'chrome', args: ['--enable-unsafe-webgpu'] });
@@ -16,16 +19,22 @@ try {
   const errors = [], requests = [], observations = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('request', request => { if (/^https?:/.test(request.url())) requests.push(request.url()); });
-  await page.goto(file.href);
   // This reproduces the campaign receipt's earned anatomy and city permit at the Crypt stop.
   // All forest progress starts empty. Never read or write a personal browser profile.
   const receipt = JSON.parse(await readFile(new URL('../docs/qa/campaign-wave-journey.json', import.meta.url)));
   const earned = receipt.afterFinalContinue;
-  await page.evaluate(earned => localStorage.setItem('bon3dr.save.v1', JSON.stringify({
+  await page.addInitScript(earned => {
+    if (localStorage.getItem('bon3dr.save.v1')) return;
+    const source = JSON.stringify({
     schemaVersion:1, checkpointId:'cp_crypt', boneIds:earned.bones, skillIds:[], defeatedBossIds:earned.friends,
     unlockedStationIds:['stationA','stationB','central','crypt'], collectedIds:[], loreIds:[], tutorialIds:[],
     flags:['rail_unlocked','latch_gate',...earned.postalFlags], sliceComplete:true, form:'upright', maxHealth:4, playTime:240,
-  })), earned);
+    });
+    localStorage.setItem('bon3dr.save.v1', source);
+    localStorage.setItem('bon3dr.save.bak', JSON.stringify({...JSON.parse(source), playTime:239}));
+  }, earned);
+  await page.goto(entry.href);
+  const oldSlots=await page.evaluate(()=>['bon3dr.save.v1','bon3dr.save.bak'].map(k=>localStorage.getItem(k)));
 
   async function resume() {
     await page.reload();
@@ -69,6 +78,22 @@ try {
   await evaluate(()=>{trail.walk(176.6,-66.5);trail.walk(189,-66.5);trail.use('timber run');});
   assert.equal((await observe('Approached from the Crypt')).zone,'tributary');
   await shot('tributary-arrival');
+  if (alternate) {
+    // Fall into the still-open creek, find the downstream timber ramp and walk out.
+    await evaluate(()=>{trail.walk(315,-168);trail.walk(323,-168);});
+    const creek = await observe('Missed crossing landed on the creek bed');
+    assert.ok(creek.grounded && creek.feet < -2.8);
+    await evaluate(()=>{trail.walk(324,-158.5);trail.walk(315,-158.5);trail.walk(299,-175.2);window.__bon3dr.drive(false);});
+    await page.keyboard.down('q');
+    try { await page.waitForFunction(()=>window.__bon3dr.game.flags.has('wood_seed'),null,{timeout:5000}); }
+    finally { await page.keyboard.up('q'); }
+    await evaluate(()=>{window.__bon3dr.drive(true);trail.walk(311,-168);trail.pulse();});
+    assert.deepEqual((await observe('Planted before watering')).walks,[false,false]);
+    await resume();
+    assert.deepEqual((await observe('Dry planted bed restored')).flags,['wood_planted','wood_seed']);
+    await evaluate(()=>{trail.walk(313,-180);trail.pulse();trail.walk(313.4,-168);});
+    assert.deepEqual((await observe('Sluice watered an existing plant')).walks,[true,false]);
+  } else {
   // Pull the gate first, then leave the page mid-puzzle to exercise partial progress.
   await evaluate(()=>{trail.walk(313,-180);trail.pulse();});
   assert.deepEqual((await observe('Wet bed without seed')).flags,['wood_water']);
@@ -76,6 +101,7 @@ try {
   assert.deepEqual((await observe('Water retained on Continue')).flags,['wood_water']);
   await evaluate(()=>{trail.walk(299,-175.2);trail.pulse();trail.walk(311,-168);trail.pulse();});
   assert.deepEqual((await observe('Nursery grew')).walks,[true,false]);
+  }
   await evaluate(()=>{trail.walk(313.4,-168);trail.walk(322.5,-168);});
   const mid=await observe('On the grown creek crossing');
   assert.ok(mid.grounded && mid.feet>1.1 && mid.feet<2);
@@ -91,7 +117,11 @@ try {
   await shot('tributary-quay-after');
   await evaluate(()=>{trail.walk(156.2,-82.5);trail.walk(155.3,-83.9);});
   const roof=await observe('Receiving roof reached on foot'); assert.ok(roof.grounded && roof.feet>=4.1);
+  const original=await page.evaluate(()=>['bon3dr.save.v1','bon3dr.save.bak'].map(k=>localStorage.getItem(k)));
+  assert.deepEqual(original,oldSlots);
+  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('tributary.bon3dr.save.v1')));
+  assert.ok(saved.flags.includes('wood_quay_walk'));
   assert.deepEqual(errors,[]); assert.deepEqual(requests,[]);
   console.log(JSON.stringify({artifact:fileURLToPath(file).split(/[\\/]/).pop(),sha256:createHash('sha256').update(await readFile(file)).digest('hex'),
-    entry:'Continue from a synthetic post-opening Crypt save in offline Chrome. Walking and Heart On via fixed-step inputs. No forest flags prefilled.',observations,errors,requests},null,2));
+    priorCampaignSlotsByteIdentical:true, order:alternate?'seed first':'water first', entry:'Continue from a synthetic post-opening Crypt save in offline Chrome. Walking and Heart On via fixed-step inputs. No forest flags prefilled.',observations,errors,requests},null,2));
 } finally { await browser.close(); }

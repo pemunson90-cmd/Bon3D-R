@@ -21,6 +21,27 @@ export class MemoryKV implements KV {
   removeItem(k: string) { this.m.delete(k); }
 }
 
+/** The tributary may share an origin with the pinned campaign. Give it private progress slots. */
+export function tributaryStorage(source: KV): KV {
+  const prefix = 'tributary.';
+  const local: KV = {
+    getItem: key => source.getItem(prefix + key),
+    setItem: (key, value) => source.setItem(prefix + key, value),
+    removeItem: key => source.removeItem(prefix + key),
+  };
+  const initialized = 'profile.ready';
+  try {
+    if (!local.getItem(initialized)) {
+      for (const key of [SAVE_KEY, BACKUP_KEY]) {
+        const legacy = source.getItem(key);
+        if (legacy && local.getItem(key) === null) local.setItem(key, legacy);
+      }
+      local.setItem(initialized, '1');
+    }
+  } catch { /* The usual save/load status still reports unavailable persistence. */ }
+  return local;
+}
+
 const strArr = (v: unknown): v is string[] => Array.isArray(v) && v.every(x => typeof x === 'string');
 
 export function validate(d: any): d is SaveData {
