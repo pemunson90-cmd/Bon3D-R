@@ -4,7 +4,7 @@ import { box, cyl, sph, cone, torus, plane, at, merge, shade } from './geo';
 import { Batcher } from './batch';
 import { textTexture } from './textures';
 import { PropDef } from '../sim/level';
-import { architectureBoxes } from './architecture';
+import { architectureBoxes, STATION_POSTS, STATION_SIGN_Y } from './architecture';
 import { interiorFurnishing } from './interior-furnishings';
 import { gardenProp } from './garden-props';
 
@@ -212,10 +212,10 @@ export function buildProp(ctx: PropCtx, p: PropDef) {
       break;
     case 'stationroof': {
       const parts = architecture();
-      for (const [x, z] of [[-2.4, -1.4], [2.4, -1.4], [-2.4, 1.4], [2.4, 1.4]]) parts.push(at(cyl(0.09, 0.09, 3.0, 6, C.iron), x, 1.5, z));
-      parts.push(at(cyl(0.03, 0.03, 0.5, 4, C.iron), 0, 2.75, -1.3), at(cyl(0.03, 0.03, 0.5, 4, C.iron), 0, 2.75, 1.3));
+      for (const [x, z] of STATION_POSTS) parts.push(at(cyl(0.09, 0.09, 3.0, 6, C.iron), x, 1.5, z));
+      parts.push(at(cyl(0.03, 0.03, 0.5, 4, C.iron), 0, 3.34, -1.3), at(cyl(0.03, 0.03, 0.5, 4, C.iron), 0, 3.34, 1.3));
       add(parts);
-      textBoard(ctx, p.text ?? '', p.x, p.y + 2.3, p.z, p.yaw + Math.PI / 2, 3.0, 0.46, { tw: 384, th: 60, bg: '#1f2a24', fg: '#f1e2b8', border: '#d9a441' });
+      textBoard(ctx, p.text ?? '', p.x, p.y + STATION_SIGN_Y * p.s, p.z, p.yaw + Math.PI / 2, 3.0, 0.46, { tw: 384, th: 60, bg: '#1f2a24', fg: '#f1e2b8', border: '#d9a441' });
       ctx.glows.push({ x: p.x, y: p.y + 2.8, z: p.z, color: 0xffb060, size: 3, flicker: 0.15 });
       break;
     }

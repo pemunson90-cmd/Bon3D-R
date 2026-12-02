@@ -7,6 +7,10 @@ interface ArchitectureBox {
   yaw?: number; pitch?: number;
 }
 
+// Both stations share the same roof, supports and raised two-sided sign.
+export const STATION_SIGN_Y = 3.85;
+export const STATION_POSTS = [[-2.4, -1.4], [2.4, -1.4], [-2.4, 1.4], [2.4, 1.4]] as const;
+
 /** The large, opaque prop surfaces that affect both the rendered scene and camera. */
 export function architectureBoxes(type: PropDef['type']): ArchitectureBox[] {
   switch (type) {
@@ -15,7 +19,7 @@ export function architectureBoxes(type: PropDef['type']): ArchitectureBox[] {
         { x: 0, y: 3.05, z: 0, w: 5.6, h: 0.16, d: 3.6, color: 0x4a3550 },
         { x: 0, y: 3.2, z: 1.8, w: 5.9, h: 0.2, d: 0.3, color: 0xb26c3c },
         { x: 0, y: 3.2, z: -1.8, w: 5.9, h: 0.2, d: 0.3, color: 0xb26c3c },
-        { x: 0, y: 2.3, z: 0, w: 3.2, h: 0.6, d: 0.06, yaw: Math.PI / 2, color: 0x3d2a18 },
+        { x: 0, y: STATION_SIGN_Y, z: 0, w: 3.2, h: 0.6, d: 0.06, yaw: Math.PI / 2, color: 0x3d2a18 },
       ];
     case 'belfryarch':
       return [30, 150, 210, 330].flatMap(deg => {

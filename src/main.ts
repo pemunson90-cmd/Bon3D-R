@@ -103,7 +103,10 @@ async function boot() {
 
   function resize() {
     const { w, h } = gfx.resize(); cam.setAspect(w / h);
-    const touchSize = Math.min(settings.touchScale, Math.max(0.7, (window.innerWidth - 28) / 316), Math.max(0.7, (window.innerHeight - 95) / 302));
+    const width = window.innerWidth;
+    // On the cover screen the compact action cluster must leave the entire left stick zone free.
+    const widthLimit = width <= 560 ? (width * 0.58 - 16) / 208 : (width - 28) / 316;
+    const touchSize = Math.min(settings.touchScale, Math.max(0.7, widthLimit), Math.max(0.7, (window.innerHeight - 95) / 302));
     touchRoot.style.setProperty('--ts', String(touchSize)); uiRoot.style.setProperty('--ts', String(touchSize));
   }
   window.addEventListener('resize', resize);
@@ -215,7 +218,9 @@ async function boot() {
         acc += dt; let n = 0;
         const [fx, fz] = cam.forward();
         while (acc >= STEP && n < 5) {
-          const inp = (game.mode === 'choice' || game.mode === 'complete') ? emptyInput() : input.sim(fx, fz);
+          const playablePoke = game.mode === 'play' && game.deadT <= 0 && game.player.knockT <= 0;
+          const cooldown = playablePoke ? game.player.thrustCd - STEP : undefined;
+          const inp = (game.mode === 'choice' || game.mode === 'complete') ? emptyInput() : input.sim(fx, fz, cooldown);
           if (skipNext) { inp.skip = true; skipNext = false; }
           game.step(STEP, inp);
           acc -= STEP; n++;

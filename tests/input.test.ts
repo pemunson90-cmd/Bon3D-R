@@ -141,6 +141,25 @@ describe('touch layout', () => {
 });
 
 describe('simultaneous touch gestures', () => {
+  it('spends a late touch tap once and drops it on interruption', () => {
+    const input = boot();
+    const root = input.touchRoot as unknown as FakeEl;
+    const button = root.children.find(x => x.className.includes('b-attack'))!;
+    const tap = () => {
+      button.fire('pointerdown', { pointerType: 'touch', pointerId: 2 });
+      button.fire('pointerup', { pointerId: 2 });
+    };
+    tap();
+    expect(input.sim(0, 1, 0.08).attack).toBe(false);
+    expect(input.sim(0, 1, 0.03).attack).toBe(false);
+    expect(input.sim(0, 1, 0).attack).toBe(true);
+    expect(input.sim(0, 1, 0).attack).toBe(false);
+    tap();
+    input.sim(0, 1, 0.07);
+    input.releaseAll();
+    expect(input.sim(0, 1, 0).attack).toBe(false);
+  });
+
   it('keeps movement and camera active while poking, and releases only the matching pointer', () => {
     const input = boot();
     const root = input.touchRoot as unknown as FakeEl;

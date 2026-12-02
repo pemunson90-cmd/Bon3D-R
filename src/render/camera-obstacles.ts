@@ -1,7 +1,7 @@
-import { Collider, makeBox, sphereVs } from '../sim/colliders';
+import { Collider, makeBox, makeCyl, sphereVs } from '../sim/colliders';
 import type { Level } from '../sim/level';
 import type { V3 } from '../sim/math';
-import { architectureBoxes } from './architecture';
+import { architectureBoxes, STATION_POSTS } from './architecture';
 
 const propsByLevel = new WeakMap<Level, Collider[]>();
 const contact = { nx: 0, ny: 0, nz: 0, depth: 0 };
@@ -12,6 +12,12 @@ function propObstacles(level: Level) {
   const obstacles: Collider[] = [];
   level.props.forEach((p, i) => {
     const c = Math.cos(p.yaw), s = Math.sin(p.yaw);
+    if (p.type === 'stationroof') {
+      for (const [x, z] of STATION_POSTS) {
+        obstacles.push(makeCyl(`camera_post_${i}_${x}_${z}`, p.x + p.s * (x * c + z * s),
+          p.y + 1.5 * p.s, p.z + p.s * (z * c - x * s), 0.09 * p.s, 1.5 * p.s, ''));
+      }
+    }
     architectureBoxes(p.type).forEach((b, j) => {
       obstacles.push(makeBox(`camera_prop_${i}_${j}`, p.x + p.s * (b.x * c + b.z * s), p.y + p.s * b.y,
         p.z + p.s * (b.z * c - b.x * s), p.s * b.w / 2, p.s * b.h / 2, p.s * b.d / 2,

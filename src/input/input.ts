@@ -48,6 +48,7 @@ export class Input {
   private padPrev: boolean[] = []; private padNav = { x: 0, y: 0, t: 0 }; private padIndex = -1;
   private padMove = { x: 0, y: 0 }; private padLook = { x: 0, y: 0 };
   private touchMove = { x: 0, y: 0, id: -1, ox: 0, oy: 0 }; private touchLook = { id: -1, x: 0, y: 0, dx: 0, dy: 0 };
+  private touchPokePending = false;
   private touchHeld: Record<string, boolean> = {};
   private touchPointers = new Map<string, Set<number>>();
   private canvas: HTMLElement;
@@ -86,6 +87,7 @@ export class Input {
 
   private setDevice(d: Device) {
     if (d === this.device) return;
+    this.touchPokePending = false;
     this.device = d;
     this.touchRoot.classList.toggle('on', d === 'touch');
     this.onDevice?.(d);
@@ -94,7 +96,7 @@ export class Input {
   press(a: string) { this.pressed.add(a); }
   /** True once per press. */
   take(a: string): boolean { if (this.pressed.has(a)) { this.pressed.delete(a); return true; } return false; }
-  clearPresses() { this.pressed.clear(); this.ui = { up: false, down: false, left: false, right: false, confirm: false, back: false, pause: false }; }
+  clearPresses() { this.touchPokePending = false; this.pressed.clear(); this.ui = { up: false, down: false, left: false, right: false, confirm: false, back: false, pause: false }; }
   isHeld(a: Action): boolean {
     if (this.touchHeld[a]) return true;
     if (this.held['pad_' + a]) return true;
@@ -114,6 +116,8 @@ export class Input {
 
   releaseAll() {
     this.navHold = true;
+    this.touchPokePending = false;
+    this.touchLook.dx = this.touchLook.dy = 0;
     this.keys.clear(); this.held = {}; this.touchHeld = {}; this.touchPointers.clear();
     this.touchMove.id = -1; this.touchMove.x = this.touchMove.y = 0; this.touchLook.id = -1;
     this.moveX = this.moveY = 0; this.mouseDX = this.mouseDY = 0;
@@ -208,12 +212,24 @@ export class Input {
   takeUi(): UiPress { const u = this.ui; this.ui = { up: false, down: false, left: false, right: false, confirm: false, back: false, pause: false }; return u; }
 
   /** Build the simulation input for one fixed step. Edge presses are consumed here. */
-  sim(fx: number, fz: number): SimInput {
+  sim(fx: number, fz: number, pokeCooldown?: number): SimInput {
     const s = emptyInput();
     // right vector for forward (fx, fz) is (-fz, fx)
     s.mx = fx * this.moveY - fz * this.moveX; s.mz = fz * this.moveY + fx * this.moveX;
     s.jump = this.take('jump'); s.jumpHeld = this.isHeld('jump');
-    s.attack = this.take('attack'); s.charge = this.isHeld('charge'); this.take('charge');
+    s.attack = this.take('attack');
+    // A discrete touch press just before recovery finishes gets one Poke on the ready step.
+    // The caller omits cooldown outside active gameplay. A held finger never repeats.
+    if (this.device === 'touch' && pokeCooldown !== undefined && pokeCooldown <= 0.10) {
+      if (pokeCooldown > 0) {
+        this.touchPokePending ||= s.attack;
+        s.attack = false;
+      } else {
+        s.attack ||= this.touchPokePending;
+        this.touchPokePending = false;
+      }
+    } else this.touchPokePending = false;
+    s.charge = this.isHeld('charge'); this.take('charge');
     s.interact = this.take('interact'); s.ability = this.take('ability'); s.form = this.take('form');
     s.railX = this.moveX; s.menuY = this.moveY;
     this.take('lock');   // lock is read as a hold. Re-centre is NOT taken here: the camera takes it after the step.
