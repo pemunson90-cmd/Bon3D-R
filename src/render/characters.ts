@@ -94,6 +94,7 @@ export class PlayerView {
   wings: { root: THREE.Group; fore: THREE.Group; side: number }[] = [];
   visRoll = 0; lastRoll = 0; walk = 0; flapT = 0; lastAir = 0; rb = 0; heading = 0; glideK = 0; standK = 0; lastForm = '';
   assembleT = 0; idleT = 0; showK = 0;
+  private startStandK = 0;
   private assemblyPose = [this.torso, this.pelvis, this.swordPivot].map(part => ({
     part, position: new THREE.Vector3(), rotation: new THREE.Quaternion(),
   }));
@@ -171,6 +172,7 @@ export class PlayerView {
     if (p.form !== this.lastForm) {
       this.assembleT = this.lastForm && !riding ? 0.3 : 0;
       this.lastForm = p.form;
+      this.startStandK = this.standK;
       for (const pose of this.assemblyPose) {
         pose.position.copy(pose.part.position);
         pose.rotation.copy(pose.part.quaternion);
@@ -178,7 +180,8 @@ export class PlayerView {
     }
     if (this.assembleT > 0) this.assembleT -= dt;
     const pop = this.assembleT > 0 ? 1 + Math.sin(this.assembleT / 0.3 * Math.PI) * 0.25 : 1;
-    this.standK = damp(this.standK, upright ? 1 : 0, 16, dt);
+    const previousWeight = smooth(this.assembleT / 0.3);
+    this.standK = lerp(upright ? 1 : 0, this.startStandK, previousWeight);
     // restless when left alone: he looks about, fidgets, taps a foot (personality without a face, P19)
     this.idleT = (sp < 0.25 && p.grounded && g.mode === 'play' && !p.charging && thrust === 0) ? this.idleT + dt : 0;
     const fid = this.idleT > 3 ? Math.min(1, (this.idleT - 3) / 0.6) : 0;
@@ -258,7 +261,6 @@ export class PlayerView {
       this.lumbar.scale.y = 0.6;
     }
     if (this.assembleT > 0) {
-      const previousWeight = smooth(this.assembleT / 0.3);
       for (const pose of this.assemblyPose) {
         pose.part.position.lerp(pose.position, previousWeight);
         pose.part.quaternion.slerp(pose.rotation, previousWeight);

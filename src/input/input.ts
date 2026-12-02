@@ -325,10 +325,10 @@ export class Input {
     this.btns.lock?.classList.toggle('down', this.lockToggle);
   }
 
-  setAttackReady(fraction: number) {
+  setAttackReady(fraction: number, queued: boolean) {
     const button = this.btns.attack;
     button.style.setProperty('--poke-ready', String(fraction));
     button.classList.toggle('cooling', fraction < 1);
-    button.setAttribute('aria-label', fraction >= 1 ? 'Poke ready' : 'Poke recovering');
+    button.setAttribute('aria-label', queued ? 'Poke queued' : fraction >= 1 ? 'Poke ready' : 'Poke recovering');
   }
 }

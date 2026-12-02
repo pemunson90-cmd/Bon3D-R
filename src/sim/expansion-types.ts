@@ -9,5 +9,5 @@ export interface ActivityStage { pos: V3; radius: number; form?: Form; capabilit
 export interface ActivityDef {
   id: string; name: string; description: string; zone: string;
   stages: ActivityStage[]; reward: string; flag: string;
-  needCapability?: string; seconds?: number;
+  needCapability?: string; seconds?: number; reportTime?: boolean;
 }

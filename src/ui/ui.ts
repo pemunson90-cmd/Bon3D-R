@@ -137,13 +137,13 @@ export class UI {
     if (!inGame) { this.dlg.classList.add('hide'); this.card.classList.add('hide'); this.skip.classList.add('hide'); return; }
     const p = g.player;
     const ready = Math.max(0, Math.min(1, 1 - p.thrustCd / TUNE.thrustCooldown));
-    this.input.setAttackReady(ready);
+    this.input.setAttackReady(ready, p.pokeQueued);
     this.poke.classList.toggle('hide', !g.bones.has('sword') || g.mode !== 'play');
     this.poke.style.setProperty('--poke-ready', String(ready));
     this.poke.classList.toggle('cooling', ready < 1);
     this.pokeHitT = Math.max(0, this.pokeHitT - dt);
     this.poke.classList.toggle('hit', this.pokeHitT > 0);
-    this.poke.textContent = this.pokeHitT > 0 ? 'HIT!' : ready >= 1 ? `${this.input.label('attack')} POKE READY` : `POKE ${Math.max(0, p.thrustCd).toFixed(1)}s`;
+    this.poke.textContent = this.pokeHitT > 0 ? 'HIT!' : p.pokeQueued ? 'POKE QUEUED' : ready >= 1 ? `${this.input.label('attack')} POKE READY` : `POKE ${Math.max(0, p.thrustCd).toFixed(1)}s`;
     const run = g.activity, trial = run && g.level.activities.find(a => a.id === run.id);
     this.activityHud.classList.toggle('hide', !trial || g.mode !== 'play');
     if (run && trial) {

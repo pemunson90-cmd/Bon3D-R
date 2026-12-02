@@ -1043,7 +1043,8 @@ export class Game implements BossHost {
     const fresh = !this.flags.has(def.flag);
     this.flags.add(def.flag); p.health = p.maxHealth;
     this.sfx('funny'); this.emit({ t: 'rumble', a: 0.3 });
-    this.toast(fresh ? `${def.name}: ${def.reward}` : `${def.name}: clear again. Ribs restored.`);
+    const finish = def.reportTime ? `${def.name} (${run.elapsed.toFixed(2)}s)` : def.name;
+    this.toast(`${finish}: ${fresh ? def.reward : 'clear again. Ribs restored.'}`);
     if (fresh && this.localFavors() === 3) this.toast('Three local favors! Your guest badge can bring you back to Dead End from the pause menu.');
     this.save();
   }

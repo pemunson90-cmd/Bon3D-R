@@ -17,6 +17,21 @@ function track(form: Form = 'torso', pitch = 0) {
   return { p, cols, run, events };
 }
 
+it('keeps rolling underneath a thin shelf until a fresh stand press has clearance', () => {
+  const { p, cols, run } = track();
+  run(30, { mx: 1 });
+  const shelf = makeBox('thin shelf', p.pos.x, 1.065, 0, 0.65, 0.02, 2, 'plank');
+  cols.push(shelf);
+  const feet = p.pos.y - p.r, speed = p.speedH();
+  expect(p.setForm('upright', cols)).toBe(false);
+  expect(p.form).toBe('torso');
+  expect(p.pos.y - p.r).toBe(feet);
+  expect(p.speedH()).toBe(speed);
+  run(20, { mx: 1 });
+  expect(p.form).toBe('torso');
+  expect(p.setForm('upright', cols)).toBe(true);
+});
+
 it('steers a rolling torso through a right angle without an instant pivot', () => {
   const { p, run } = track();
   run(36, { mx: 1 });
