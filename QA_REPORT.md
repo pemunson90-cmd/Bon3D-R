@@ -1,6 +1,10 @@
 # Bon3D/R: QA report
 
-## Source-only creative revision status (2026-12-01)
+## Plot Twist local candidate, 2026-12-02
+
+The [local QA checkpoint](docs/checkpoints/dot-plot-twist-20261202.md) records the standalone checksums, nine affected simulation checks, renderer coverage and the save/reload return. See the [locked draft](docs/qa/screens/plot-twist-locked-draft.jpg) and [high-road calipers](docs/qa/screens/plot-twist-calipers.jpg) captured from the packed HTML.
+
+## Historical source-only creative revision status (2026-12-01)
 
 The `dev/plot-twist-20261201` branch contains a creative revision based on `d83027c`. Changed source: `src/sim/last-bell-common.ts`, `src/sim/bell-gardens.ts`, `src/render/props.ts`, `src/render/garden-props.ts`; affected test expectations in `tests/bell-gardens.test.ts` and `tests/terrain.test.ts` were updated. Source changes are committed, but no typecheck, build, test, browser replay or owner playtest has been run for this revision. Prior Preview 4 evidence below is historical and cannot be presented as evidence of the revised build. The committed standalone HTML remains Preview 4. Next authorized verification should check actual new prop/collider alignment, unchanged terrain/form route and save IDs, new dialogue/labels, then build and inspect the revised artifact. Do not rerun unrelated suites merely to increase counts. No new runtime evidence was gathered during chat reconciliation.
 

@@ -136,4 +136,6 @@ preview. Those remain future work subject to the existing product scope and owne
 | X70 | Replace bell-themed southeast common dressing with Plot Twist and Repossession Grounds on an isolated revision branch. | Owner authorized the first anti-generic creative revision case. Municipal burial allotments and a plot inspector give the existing routes a local social purpose. Exact labels and art remain candidate choices. | `src/sim/last-bell-common.ts`, `src/sim/bell-gardens.ts`, `src/render/props.ts`, `src/render/garden-props.ts`. |
 | X71 | Preserve existing terrain, route/stage topology, rewards and legacy save/prop IDs. | Retain working mechanics; creative revision is not a mandate to replace underlying progression. Existing collider envelopes require review against new visual geometry. | Same source paths; affected tests retain legacy IDs. No revision build or test has run. |
 
+On 2026-12-02 the local branch packaged X70 and X71. The [continuation note](docs/checkpoints/dot-plot-twist-20261202.md) records the geometry check and both draft states.
+
 See P39-P42 in the PDD and `docs/CREATIVE_REVISION_01.md` for authority, actual changes and outstanding acceptance. X61/X67/X68 remain historical Preview 4 facts, not current creative requirements. No new gameplay mechanics or owner acceptance are claimed.

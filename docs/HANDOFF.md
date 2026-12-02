@@ -1,4 +1,8 @@
-# Active continuation: Plot Twist source revision and subsequent design decisions
+# Active local continuation
+
+The [Plot Twist checkpoint](checkpoints/dot-plot-twist-20261202.md) records the playable artifact, measured collision envelope, browser results and next owner playcheck on `codex/dot-plot-twist-20261202`. The final standalone and caliper alignment fix are at commit `04538dd`.
+
+## Historical source handoff, 2026-12-01
 
 - Branch `dev/plot-twist-20261201` derives from integrated Preview 4 `d83027c`; original integration branch and public deployment remain separate. Read this checkpoint before historical instructions below.
 - Source revision committed (four source files, two updated test expectations); see `docs/CREATIVE_REVISION_01.md`. Current names are Plot Twist, Repossession Grounds, Plot Inspector and Plot Inspection. Existing terrain/stages/save IDs and rewards remain. Prior packed HTML is unchanged Preview 4; do not distribute it as Plot Twist.

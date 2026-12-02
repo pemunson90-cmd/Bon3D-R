@@ -75,9 +75,9 @@ inferred from these technical improvements.
 
 No new predecessor history, world-atlas claim or mandatory campaign beat is asserted.
 
-## Plot Twist source revision (candidate, not yet observed in a playable)
+## Plot Twist local candidate
 
-C22-C25 above describe historical Preview 4. The following provisional replacements exist in the revision branch's source only; they are not evidence of an observed or accepted new playable.
+C22-C25 above describe historical Preview 4. The local Plot Twist standalone contains C26-C28. Owner review of the creative revision is pending.
 
 | ID | Candidate local fact | Source |
 |---|---|---|
