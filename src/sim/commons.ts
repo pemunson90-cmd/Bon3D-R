@@ -34,6 +34,7 @@ const flight: ActivityDef = {
   flag: 'commons_wing_done',
   reward: 'Use the return draft to ride back to the Bone Dial.',
   needCapability: 'glide',
+  reportTime: true,
   stages: [
     { pos: v3(15.1, CREST, 36.25), radius: 1.75 },
     { pos: v3(8.35, 5.85, 36.25), radius: 1.65 },

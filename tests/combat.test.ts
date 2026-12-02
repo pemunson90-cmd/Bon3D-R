@@ -14,6 +14,8 @@ it('buffers one Poke for six future motor ticks and resolves aim only on a legal
       p.step(1 / 60, { ...emptyInput(), attack: tick === 0 || presses.includes(tick) }, [],
         id => { if (id === 'thrust') starts.push(tick); },
         yaw => { aims.push(tick); return yaw; });
+      if (tick === 24) expect(p.pokeQueued).toBe(false);
+      if (tick === 25 && presses.includes(25)) expect(p.pokeQueued).toBe(true);
     }
     expect(aims).toEqual(starts);
     return starts;
@@ -38,6 +40,36 @@ describe('intentional poke assistance', () => {
     expect(assistedThrustYaw(origin, 0, [{ pos: target }], [wall])).toBeUndefined();
     wall.on = false;
     expect(assistedThrustYaw(origin, 0, [{ pos: target }], [wall])).toBeDefined();
+  });
+  it('checks the path again when a buffered strike reaches a target', () => {
+    const play = (closeWall: boolean) => {
+      const g = new Game();
+      g.newGame(); g.mode = 'play'; g.cutscene = null;
+      g.bones.add('sword').add('legs'); g.recomputeCaps();
+      const floor = makeBox('practice', 120, -1, 120, 20, 1, 20, 'stone');
+      g.cols = [floor];
+      const p = g.player;
+      p.teleport(120, p.r, 120, 0);
+      p.setForm('upright', g.cols); p.grounded = true;
+      for (const enemy of g.enemies) enemy.alive = false;
+      const enemy = g.enemies[0], hits: number[] = [];
+      for (let tick = 0; tick < 55; tick++) {
+        if (tick === 25) {
+          enemy.pos = { x: p.pos.x + 0.35, y: 0, z: p.pos.z + 1.9 };
+          enemy.def = { ...enemy.def, home: { ...enemy.pos }, needFlag: undefined };
+          enemy.alive = true; enemy.state = 'stun'; enemy.t = 10;
+        }
+        if (tick === 28 && closeWall) {
+          g.cols.push(makeBox('shutter', p.pos.x, 1, p.pos.z + 1, 2, 1, 0.02, 'stone'));
+        }
+        g.events.length = 0;
+        g.step(1 / 60, { ...emptyInput(), attack: [0, 25, 30].includes(tick) });
+        if (g.events.some(e => e.t === 'pokehit')) hits.push(tick);
+      }
+      return hits;
+    };
+    expect(play(false)).toEqual([31]);
+    expect(play(true)).toEqual([]);
   });
   it('allows the target crate itself while respecting other blockers', () => {
     const crate = makeBox('crate', 0.3, 1, 2, 0.5, 0.5, 0.5, 'wood');

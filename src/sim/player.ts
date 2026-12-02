@@ -47,6 +47,7 @@ export class Player {
   charge = 0; charging = false; boostT = 0;
   thrustT = 0; thrustCd = 0; thrustHit = new Set<string>();
   private pokeTicks = 0;
+  get pokeQueued() { return this.pokeTicks > 0; }
   cancelPendingPoke() { this.pokeTicks = 0; }
   invuln = 0; knockT = 0;
   health = 4; maxHealth = 4;
@@ -94,7 +95,14 @@ export class Player {
     const bottom = this.pos.y - this.r;
     if (form === 'upright') {
       const ny = bottom + TUNE.uprightR;
-      if (!force && sphereBlocked(cols, this.pos.x, ny + TUNE.headUp + 0.05, this.pos.z, TUNE.uprightR - 0.06)) return false;
+      if (!force) {
+        // Overlapping spheres along the extension catch shelves between the folded and standing heads.
+        const head = ny + TUNE.headUp + 0.05;
+        for (let sample = 1; sample <= 4; sample++) {
+          const y = lerp(this.pos.y, head, sample / 4);
+          if (sphereBlocked(cols, this.pos.x, y, this.pos.z, TUNE.uprightR - 0.06)) return false;
+        }
+      }
       this.form = 'upright'; this.r = TUNE.uprightR; this.pos.y = ny;
       this.charging = false; this.charge = 0; this.boostT = 0;
       this.rollOnLanding = false;
@@ -233,7 +241,7 @@ export class Player {
     const startPoke = canPoke && this.thrustCd <= 0 && (inp.attack || this.pokeTicks > 0);
     // Remember only a press. Facing, form, targets and occlusion are sampled when the strike starts.
     if (!canPoke || startPoke) this.cancelPendingPoke();
-    else if (inp.attack) this.pokeTicks = T.thrustBufferTicks;
+    else if (inp.attack && this.thrustCd <= T.thrustBufferTicks * dt) this.pokeTicks = T.thrustBufferTicks;
     else if (this.pokeTicks > 0) this.pokeTicks--;
     if (startPoke) {
       this.carryingRoll = false;
