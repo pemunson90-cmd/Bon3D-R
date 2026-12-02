@@ -9,7 +9,7 @@ import {
   Level, buildLevel, KILL_Y, zoneAt, CollectibleDef, GateDef, BlockDef, CheckpointDef, EnemyDef, OVERLOOK, YARD, BELFRY, HOLLOW, ZONE_NAMES,
 } from './level';
 import { Boss, BossHost, Francis, Bat, Lilith } from './bosses';
-import { civicStatus, POSTAL_ORDERS } from './civic';
+import { civicStatus, POSTAL_BOARD, POSTAL_ORDERS } from './civic';
 import { RailSeg, railPos, STATIONS } from './rail';
 import { CART_COLLISION_BOXES, cartRiderLocal, cartPoint, cartPose } from './cart';
 import { KV, MemoryKV, SaveData, SCHEMA, loadSave, writeSave, clearSave, LoadStatus } from './save';
@@ -167,6 +167,11 @@ export class Game implements BossHost {
     this.refreshWorld(true);
     p.form = 'torso'; p.r = TUNE.torsoR;
     this.placeAtCheckpoint();
+    // Rejoin a night car at the same platform after Continue.
+    if (this.checkpointId === 'cp_crypt' || this.checkpointId === 'cp_central') {
+      this.cart.at = this.checkpointId === 'cp_crypt' ? 'crypt' : 'central';
+      this.parkCart();
+    }
     if (d.form === 'upright' && this.bones.has('legs')) p.setForm('upright', this.cols);
     p.invuln = RESPAWN_GRACE;
     this.mode = 'play';
@@ -1048,7 +1053,7 @@ export class Game implements BossHost {
   }
 
   private travelDoor(door: DoorDef): boolean {
-    if (door.needFlag && !this.flags.has(door.needFlag)) { this.hint(door.hint ?? 'Open this shortcut from the other side.'); this.sfx('deny'); return false; }
+    if ((door.needFlag && !this.flags.has(door.needFlag)) || (door.needCapability && !this.player.caps.has(door.needCapability))) { this.hint(door.hint ?? 'Open this shortcut from the other side.'); this.sfx('deny'); return false; }
     if (this.checkpointLanding(door.to) === null) { this.hint('The landing is blocked. Try again once it is clear.'); this.sfx('deny'); return false; }
     const p = this.player, wasStanding = p.form === 'upright';
     this.activity = null; this.prompt = null; p.resetTransient(); p.form = 'torso'; p.r = TUNE.torsoR;
@@ -1139,7 +1144,7 @@ export class Game implements BossHost {
       const start = activity.stages[0];
       if (Math.abs(p.pos.y - p.r - start.pos.y) < 1.2) consider(start.pos, 1.8, `${this.flags.has(activity.flag) ? 'Replay' : 'Try'} ${activity.name}`, 'practice', () => this.startActivity(activity));
     }
-    consider(v3(57.1, 0.5, -3.6), 1.85, 'Board night post to Necropolis', 'board', () => {
+    consider(POSTAL_BOARD, 1.85, 'Board night post to Necropolis', 'board', () => {
       if (!this.bones.has('legs') || !this.flags.has('rail_unlocked')) { this.hint('Postal service resumes when Francis reopens the line.'); return; }
       this.board('stationA', 'seg_post');
     });
@@ -1178,7 +1183,7 @@ export class Game implements BossHost {
         onPick: i => {
           if (i === 0) this.board(id, 'seg_post');
           if (i === 1 && cleared) this.board(id, 'seg_crypt');
-          if (i === 1 && !cleared) this.hint('Mabel has the missing orders on file at the Dead Letter Office.');
+          if (i === 1 && !cleared) this.hint('Deliver the bridge and signal orders to Mabel at the Dead Letter Office.');
         },
       };
       this.mode = 'choice'; return;

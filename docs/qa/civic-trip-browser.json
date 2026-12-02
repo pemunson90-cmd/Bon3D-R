@@ -1,0 +1,562 @@
+{
+  "artifact": "build/Bon3D-R-Civic-Afterlife.html",
+  "sha256": "e164beaeae53ca8cf8347498b6e20a098537539a19c848cca5a94821eab447e3",
+  "method": "Fresh headless Chrome profile. Title screen New Game and Continue. Existing Bot sent fixed-step player inputs through stepRaw. No save fixtures, injected rewards or position warps.",
+  "renderer": {
+    "backend": "WebGPU",
+    "hasNavigatorGpu": true,
+    "secureContext": true,
+    "forcedWebGL": false,
+    "adapter": "nvidia turing",
+    "three": "187",
+    "note": ""
+  },
+  "samples": [
+    {
+      "step": "Earned Legs from Francis; the Dead End night-post board",
+      "mode": "play",
+      "cp": "cp_stationA",
+      "zone": "town",
+      "form": "upright",
+      "bones": [
+        "ribcage",
+        "pelvis",
+        "lumbar",
+        "sword",
+        "legs"
+      ],
+      "flags": [],
+      "pos": {
+        "x": 56.8076582547314,
+        "y": 0.9,
+        "z": -3.160871062308413
+      },
+      "prompt": {
+        "label": "Board night post to Necropolis",
+        "kind": "board"
+      },
+      "stations": [
+        "stationA"
+      ],
+      "crossing": 0,
+      "door": true,
+      "cart": "stationA",
+      "routes": []
+    },
+    {
+      "step": "First arrival and Mabel's job; closed crossing without Wing",
+      "mode": "play",
+      "cp": "cp_central",
+      "zone": "civic",
+      "form": "upright",
+      "bones": [
+        "ribcage",
+        "pelvis",
+        "lumbar",
+        "sword",
+        "legs"
+      ],
+      "flags": [
+        "civic_job"
+      ],
+      "pos": {
+        "x": 164.75480802062634,
+        "y": 0.5800000000000001,
+        "z": -70.98472251794571
+      },
+      "prompt": null,
+      "stations": [
+        "stationA",
+        "central"
+      ],
+      "crossing": 0,
+      "door": true,
+      "cart": "central",
+      "routes": []
+    },
+    {
+      "step": "Torso recovered the signal order beneath the canal bridge",
+      "mode": "play",
+      "cp": "cp_central",
+      "zone": "civic",
+      "form": "torso",
+      "bones": [
+        "ribcage",
+        "pelvis",
+        "lumbar",
+        "sword",
+        "legs"
+      ],
+      "flags": [
+        "civic_job",
+        "civic_canal"
+      ],
+      "pos": {
+        "x": 160.9997231597199,
+        "y": -1.5,
+        "z": -79.83966459404016
+      },
+      "prompt": {
+        "label": "Recover signal order",
+        "kind": "read"
+      },
+      "stations": [
+        "stationA",
+        "central"
+      ],
+      "crossing": 0,
+      "door": true,
+      "cart": "central",
+      "routes": []
+    },
+    {
+      "step": "Earned Wing from Nose Fur Alpha 2 after the first city visit",
+      "mode": "play",
+      "cp": "cp_bat",
+      "zone": "belfry",
+      "form": "upright",
+      "bones": [
+        "ribcage",
+        "pelvis",
+        "lumbar",
+        "sword",
+        "legs",
+        "wing"
+      ],
+      "flags": [
+        "civic_job",
+        "civic_canal"
+      ],
+      "pos": {
+        "x": -35.775205246956574,
+        "y": 20.4,
+        "z": -51.34451523766702
+      },
+      "prompt": null,
+      "stations": [
+        "stationA",
+        "central",
+        "stationB"
+      ],
+      "crossing": 0,
+      "door": true,
+      "cart": "stationB",
+      "routes": [
+        "rode:seg_scenic"
+      ]
+    },
+    {
+      "step": "Scenic A to B and direct B to A; original rail returned to Dead End",
+      "mode": "play",
+      "cp": "cp_stationA",
+      "zone": "town",
+      "form": "upright",
+      "bones": [
+        "ribcage",
+        "pelvis",
+        "lumbar",
+        "sword",
+        "legs",
+        "wing"
+      ],
+      "flags": [
+        "civic_job",
+        "civic_canal"
+      ],
+      "pos": {
+        "x": 58.2,
+        "y": 0.9,
+        "z": 0
+      },
+      "prompt": {
+        "label": "Board the Franken Line",
+        "kind": "board"
+      },
+      "stations": [
+        "stationA",
+        "central",
+        "stationB"
+      ],
+      "crossing": 0,
+      "door": true,
+      "cart": "stationA",
+      "routes": [
+        "rode:seg_scenic",
+        "rode:seg_direct"
+      ]
+    },
+    {
+      "step": "The early attic hatch refuses passage before postal clearance",
+      "mode": "play",
+      "cp": "cp_attic",
+      "zone": "attic",
+      "form": "upright",
+      "bones": [
+        "ribcage",
+        "pelvis",
+        "lumbar",
+        "sword",
+        "legs",
+        "wing"
+      ],
+      "flags": [
+        "civic_job",
+        "civic_canal"
+      ],
+      "pos": {
+        "x": 402.6168630881749,
+        "y": 0.4000000000000001,
+        "z": 343.72161640352095
+      },
+      "prompt": {
+        "label": "Take the night-post hatch",
+        "kind": "door"
+      },
+      "stations": [
+        "stationA",
+        "central",
+        "stationB"
+      ],
+      "crossing": 0,
+      "door": true,
+      "cart": "stationA",
+      "routes": [
+        "rode:seg_scenic",
+        "rode:seg_direct"
+      ]
+    },
+    {
+      "step": "Wing crossed the sorting yard to the receiving roof; both orders held",
+      "mode": "play",
+      "cp": "cp_receiving",
+      "zone": "civic",
+      "form": "upright",
+      "bones": [
+        "ribcage",
+        "pelvis",
+        "lumbar",
+        "sword",
+        "legs",
+        "wing"
+      ],
+      "flags": [
+        "civic_job",
+        "civic_canal",
+        "civic_roof"
+      ],
+      "pos": {
+        "x": 155.65021340491023,
+        "y": 4.6000000000000005,
+        "z": -86.00326945377445
+      },
+      "prompt": {
+        "label": "Recover bridge order",
+        "kind": "read"
+      },
+      "stations": [
+        "stationA",
+        "central",
+        "stationB"
+      ],
+      "crossing": 0,
+      "door": true,
+      "cart": "central",
+      "routes": [
+        "rode:seg_scenic",
+        "rode:seg_direct"
+      ]
+    },
+    {
+      "step": "Mabel stamped both orders and opened the crossing",
+      "mode": "dialogue",
+      "cp": "cp_dead_letter",
+      "zone": "office",
+      "form": "upright",
+      "bones": [
+        "ribcage",
+        "pelvis",
+        "lumbar",
+        "sword",
+        "legs",
+        "wing"
+      ],
+      "flags": [
+        "civic_job",
+        "civic_canal",
+        "civic_roof",
+        "civic_permit"
+      ],
+      "pos": {
+        "x": 459.0099783587026,
+        "y": 0.4000000000000001,
+        "z": 346.85204374983346
+      },
+      "prompt": {
+        "label": "Talk to Mabel",
+        "kind": "talk"
+      },
+      "stations": [
+        "stationA",
+        "central",
+        "stationB"
+      ],
+      "crossing": 1,
+      "door": false,
+      "dialogue": "Bridge clearance. Signal order. Two envelopes and half the city can get home.",
+      "cart": "central",
+      "routes": [
+        "rode:seg_scenic",
+        "rode:seg_direct"
+      ]
+    },
+    {
+      "step": "Page reload and Continue restored both orders, clearance and the opened crossing",
+      "mode": "play",
+      "cp": "cp_dead_letter",
+      "zone": "office",
+      "form": "upright",
+      "bones": [
+        "ribcage",
+        "pelvis",
+        "lumbar",
+        "sword",
+        "legs",
+        "wing"
+      ],
+      "flags": [
+        "civic_job",
+        "civic_canal",
+        "civic_roof",
+        "civic_permit"
+      ],
+      "pos": {
+        "x": 460,
+        "y": 0.4,
+        "z": 353.6
+      },
+      "prompt": null,
+      "stations": [
+        "stationA",
+        "central",
+        "stationB"
+      ],
+      "crossing": 1,
+      "door": false,
+      "cart": "stationA",
+      "routes": [
+        "rode:seg_scenic",
+        "rode:seg_direct"
+      ]
+    },
+    {
+      "step": "Crossed on foot and rode Crypt to Central and back on its reopened track",
+      "mode": "play",
+      "cp": "cp_crypt",
+      "zone": "financial",
+      "form": "upright",
+      "bones": [
+        "ribcage",
+        "pelvis",
+        "lumbar",
+        "sword",
+        "legs",
+        "wing"
+      ],
+      "flags": [
+        "civic_job",
+        "civic_canal",
+        "civic_roof",
+        "civic_permit"
+      ],
+      "pos": {
+        "x": 188,
+        "y": 0.88,
+        "z": -56.5
+      },
+      "prompt": {
+        "label": "Board the Franken Line",
+        "kind": "board"
+      },
+      "stations": [
+        "stationA",
+        "central",
+        "stationB",
+        "crypt"
+      ],
+      "crossing": 1,
+      "door": false,
+      "cart": "crypt",
+      "routes": [
+        "rode:seg_scenic",
+        "rode:seg_direct"
+      ]
+    },
+    {
+      "step": "Continue at Financial Crypt parked the car at the saved stop",
+      "mode": "play",
+      "cp": "cp_crypt",
+      "zone": "financial",
+      "form": "upright",
+      "bones": [
+        "ribcage",
+        "pelvis",
+        "lumbar",
+        "sword",
+        "legs",
+        "wing"
+      ],
+      "flags": [
+        "civic_job",
+        "civic_canal",
+        "civic_roof",
+        "civic_permit"
+      ],
+      "pos": {
+        "x": 185.4,
+        "y": 0.88,
+        "z": -57
+      },
+      "prompt": {
+        "label": "Board the Franken Line",
+        "kind": "board"
+      },
+      "stations": [
+        "stationA",
+        "central",
+        "stationB",
+        "crypt"
+      ],
+      "crossing": 1,
+      "door": false,
+      "cart": "crypt",
+      "routes": [
+        "rode:seg_scenic",
+        "rode:seg_direct"
+      ]
+    },
+    {
+      "step": "Office hatch returned to Dead End; the Lodger acknowledges regular deliveries",
+      "mode": "dialogue",
+      "cp": "cp_attic",
+      "zone": "attic",
+      "form": "upright",
+      "bones": [
+        "ribcage",
+        "pelvis",
+        "lumbar",
+        "sword",
+        "legs",
+        "wing"
+      ],
+      "flags": [
+        "civic_job",
+        "civic_canal",
+        "civic_roof",
+        "civic_permit"
+      ],
+      "pos": {
+        "x": 412.8221751264459,
+        "y": 0.4000000000000001,
+        "z": 354.8045542023802
+      },
+      "prompt": {
+        "label": "Talk to The Lodger",
+        "kind": "talk"
+      },
+      "stations": [
+        "stationA",
+        "central",
+        "stationB",
+        "crypt"
+      ],
+      "crossing": 1,
+      "door": false,
+      "dialogue": "My parcels used to come back marked deceased. Now Mabel drops them in the hatch herself. There is room to ride back with the empties.",
+      "cart": "central",
+      "routes": [
+        "rode:seg_scenic",
+        "rode:seg_direct"
+      ]
+    },
+    {
+      "step": "The formerly locked hatch now carries the player from the attic to the office",
+      "mode": "play",
+      "cp": "cp_dead_letter",
+      "zone": "office",
+      "form": "upright",
+      "bones": [
+        "ribcage",
+        "pelvis",
+        "lumbar",
+        "sword",
+        "legs",
+        "wing"
+      ],
+      "flags": [
+        "civic_job",
+        "civic_canal",
+        "civic_roof",
+        "civic_permit"
+      ],
+      "pos": {
+        "x": 465.6,
+        "y": 0.48,
+        "z": 344
+      },
+      "prompt": null,
+      "stations": [
+        "stationA",
+        "central",
+        "stationB",
+        "crypt"
+      ],
+      "crossing": 1,
+      "door": false,
+      "cart": "central",
+      "routes": [
+        "rode:seg_scenic",
+        "rode:seg_direct"
+      ]
+    },
+    {
+      "step": "Earned Wing reached the pub awning above the old well; the roof post landed at Receiving",
+      "mode": "play",
+      "cp": "cp_receiving",
+      "zone": "civic",
+      "form": "upright",
+      "bones": [
+        "ribcage",
+        "pelvis",
+        "lumbar",
+        "sword",
+        "legs",
+        "wing"
+      ],
+      "flags": [
+        "civic_job",
+        "civic_canal",
+        "civic_roof",
+        "civic_permit"
+      ],
+      "pos": {
+        "x": 155.3,
+        "y": 4.680000000000001,
+        "z": -84.2
+      },
+      "prompt": null,
+      "stations": [
+        "stationA",
+        "central",
+        "stationB",
+        "crypt"
+      ],
+      "crossing": 1,
+      "door": false,
+      "cart": "central",
+      "routes": [
+        "rode:seg_scenic",
+        "rode:seg_direct"
+      ]
+    }
+  ]
+}

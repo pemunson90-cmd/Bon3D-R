@@ -65,6 +65,33 @@ export function buildProp(ctx: PropCtx, p: PropDef) {
     at(box(part.w, part.h, part.d, part.color, part.shade), part.x, part.y, part.z, part.pitch, part.yaw));
   const fwd = (d: number, side = 0) => [p.x + Math.sin(p.yaw) * d + Math.cos(p.yaw) * side, p.z + Math.cos(p.yaw) * d - Math.sin(p.yaw) * side];
   switch (p.type) {
+    case 'civic_window': {
+      add([at(box(1.06, 1.38, 0.08, C.iron), 0, 0, 0),
+        at(box(0.82, 1.1, 0.04, 0xebcb8b), 0, 0, 0.06),
+        at(box(0.07, 1.16, 0.06, C.dwood), 0, 0, 0.1),
+        at(box(0.92, 0.07, 0.06, C.dwood), 0, 0.05, 0.1),
+        at(box(1.22, 0.16, 0.28, 0xa89683), 0, -0.73, 0.04)]);
+      break;
+    }
+    case 'civic_clock': {
+      const face = (r: number, z: number, color: number) => at(cyl(r, r, 0.09, 24, color), 0, 1.9, z, Math.PI / 2);
+      const ticks = Array.from({ length: 12 }, (_, i) => {
+        const a = i * Math.PI / 6;
+        return at(box(0.055, 0.18, 0.045, C.iron), 0.78 * Math.sin(a), 1.9 + 0.78 * Math.cos(a), 0.62, 0, 0, -a);
+      });
+      add([at(box(2.4, 3.3, 1, 0x6f626e), 0, 1.65, 0), at(cone(1.85, 1.2, 4, 0x5b857a), 0, 3.83, 0, 0, Math.PI / 4),
+        face(1.04, 0.51, C.copper), face(0.91, 0.56, C.paper), ...ticks,
+        at(box(0.07, 0.68, 0.06, C.iron), 0, 2.21, 0.67),
+        at(box(0.45, 0.095, 0.06, C.iron), -0.18, 2.01, 0.68, 0, 0, -0.52)]);
+      break;
+    }
+    case 'civic_water': {
+      const ripples = Array.from({ length: 34 }, (_, i) =>
+        at(box(0.45 + (i % 5) * 0.25, 0.016, 0.035, i % 3 ? 0x547e83 : 0x8f9a8c),
+          Math.sin(i * 3.81) * 3.9, 0.025, -15.5 + i * 0.93, 0, Math.sin(i) * 0.15));
+      add([box(9.96, 0.025, 32.96, 0x315662), ...ripples]);
+      break;
+    }
     case 'b1_bell': {
       // The hanger joins the survey beam above the legacy solid around the caliper body.
       add([at(cyl(0.10, 0.10, 0.88, 8, C.iron), 0, 1.4, 0),

@@ -114,7 +114,8 @@ export class ActivityView {
     }
     const p = game.player;
     for (const door of this.doors) {
-      const locked = !!door.def.needFlag && !game.flags.has(door.def.needFlag);
+      const locked = (!!door.def.needFlag && !game.flags.has(door.def.needFlag))
+        || (!!door.def.needCapability && !p.caps.has(door.def.needCapability));
       door.frame.material = locked ? this.colors.lockedDoor : this.colors[door.def.marker ?? 'entrance'];
       door.lock.visible = locked;
     }
