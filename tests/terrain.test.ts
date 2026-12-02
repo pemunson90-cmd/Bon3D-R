@@ -108,7 +108,7 @@ it.each([false, true])('navigates both loops and the quiet return from a town sa
   bot.brake();
   expect(game.prompt?.kind).toBe('read');
   bot.press('interact');
-  expect(game.dialogue?.lines[0].who).toBe('LAST BELL COMMON');
+  expect(game.dialogue?.lines[0].who).toBe('PLOT TWIST');
   bot.settle();
   if (!standing) {
     expect(bot.tryGo(64, 4, { timeout: 3, jumpIf: b => b.p.grounded, guard: false })).toBe(false);
