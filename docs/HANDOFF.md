@@ -1,3 +1,5 @@
+Active connected playtest: [integration checkpoint](checkpoints/connected-review-20261202.md).
+
 Active independent review: [five-feature checkpoint](checkpoints/feature-review-20261202.md).
 
 The [Mourning Wood tributary checkpoint](checkpoints/mourning-wood-20261202.md) covers the separate forest playable, its local branch, evidence and next playcheck.
