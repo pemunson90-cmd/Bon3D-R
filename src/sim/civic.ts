@@ -7,6 +7,19 @@ export const civicPoint = (x: number, y: number, z: number) => v3(155 + x, y, -7
 export const ROOF_ORDER = civicPoint(0.4, 4.2, -14);
 export const CANAL_ORDER = civicPoint(6, -2, -8);
 
+export const POSTAL_ORDERS = [
+  { flag: 'civic_roof', label: 'Recover bridge order', pos: ROOF_ORDER },
+  { flag: 'civic_canal', label: 'Recover signal order', pos: CANAL_ORDER },
+];
+
+export function civicStatus(flags: ReadonlySet<string>) {
+  if (flags.has('civic_permit')) return 'Financial Crypt is open. The parcel hatch links this counter with the residence attic in Dead End.';
+  if (flags.has('civic_roof') && flags.has('civic_canal')) return 'Both seals intact. Take the orders to Mabel at the Dead Letter Office.';
+  if (flags.has('civic_roof')) return 'Bridge order filed. The signal order is inside the low culvert, under the crossing.';
+  if (flags.has('civic_canal')) return 'Signal order filed. Bring the Bone Wing back to the west roof ramp and glide east to Receiving.';
+  return 'Bridge order on the receiving roof. Signal order down the canal towpath. Mabel takes both at the Dead Letter Office.';
+}
+
 export function appendCivic(level: Level, b: Builder) {
   const floor = (x0: number, z0: number, x1: number, z1: number, y: number, depth: number, mat: string) =>
     b.floor(155 + x0, -72 + z0, 155 + x1, -72 + z1, y, depth, mat);
@@ -77,6 +90,20 @@ export function appendCivic(level: Level, b: Builder) {
     b.box(x, 1.8, 340.8, 1.24, 1.8, 0.56, 'crate');
     b.prop('shopsign', x, 2.6, 341.45, 0, 0.8, { text: ['A-F', 'G-L', 'M-R', 'S-X', 'Y-Z'][Math.round((x - 454) / 3)] });
   }
+  level.npcs.push(
+    { id: 'mabel', kind: 'zombie', name: 'Mabel', pos: v3(459, 0, 344.8), yaw: 0 },
+    { id: 'nell', kind: 'ghost', name: 'Nell', pos: civicPoint(-3.5, 0, 8), yaw: 0.6 },
+    { id: 'ledger', kind: 'vampire', name: 'Count Ledger', pos: civicPoint(30, 0, -1.5), yaw: 0 },
+  );
+  // Match the window physically and visually at both ends of the night-post run.
+  b.prop('shopsign', 465.6, 2.5, 340.9, 0, 1, { text: 'DEAD END PARCELS' });
+  b.prop('shopsign', 402.5, 2.65, 338.5, 0, 1, { text: 'NIGHT POST' });
+  level.doors.push(
+    { id: 'attic_night_post', at: v3(402.5, 0, 342.5), to: v3(465.6, 0, 344), yaw: 0, checkpoint: 'cp_dead_letter',
+      label: 'Take the night-post hatch', needFlag: 'civic_permit', hint: 'The city stopped sorting Dead End parcels. The night clerk needs the bridge and signal orders.' },
+    { id: 'office_night_post', at: v3(465.6, 0, 342.6), to: v3(402.5, 0, 344.2), yaw: 0, checkpoint: 'cp_attic',
+      label: 'Ride the parcel run to Dead End', needFlag: 'civic_permit', hint: 'Return both orders to Mabel to restore the Dead End parcel run.' },
+  );
   b.prop('shopsign', 459, 2.9, 344.8, 0, 1, { text: 'NIGHT COLLECTION' });
   level.checkpoints.push({ id: 'cp_dead_letter', pos: v3(460, 0, 353.6), name: 'Dead Letter Office', yaw: Math.PI });
 }

@@ -9,6 +9,7 @@ import {
   Level, buildLevel, KILL_Y, zoneAt, CollectibleDef, GateDef, BlockDef, CheckpointDef, EnemyDef, OVERLOOK, YARD, BELFRY, HOLLOW, ZONE_NAMES,
 } from './level';
 import { Boss, BossHost, Francis, Bat, Lilith } from './bosses';
+import { civicStatus, POSTAL_ORDERS } from './civic';
 import { RailSeg, railPos, STATIONS } from './rail';
 import { CART_COLLISION_BOXES, cartRiderLocal, cartPoint, cartPose } from './cart';
 import { KV, MemoryKV, SaveData, SCHEMA, loadSave, writeSave, clearSave, LoadStatus } from './save';
@@ -259,6 +260,8 @@ export class Game implements BossHost {
 
   /** One-line nudge toward the next step, shown in the pause menu. Derived from progress, never stored. */
   objective(): string {
+    if (['civic', 'financial', 'office'].includes(this.zone)) return civicStatus(this.flags);
+    if (this.sliceComplete && !this.stations.has('central')) return 'The night post departs from the north end of the Dead End platform for Necropolis.';
     if (this.sliceComplete) return 'The opening act is done. Everything left is optional: fragments, Funny Bones, friends to pester.';
     if (!this.bones.has('lumbar')) return 'There is a piece of you up on the rubble in The Big Finish. Take the ramp and bounce the gap.';
     if (!this.flags.has('gong_arena')) return 'Rev up and smash the rubble by the east wall, then ring the bell behind it.';
@@ -1067,6 +1070,27 @@ export class Game implements BossHost {
   }
 
   private npcLines(id: string): Line[] {
+    if (id === 'mabel') {
+      const who = 'Mabel';
+      const first = !this.flags.has('civic_job');
+      this.flags.add('civic_job');
+      if (!this.flags.has('civic_permit') && this.flags.has('civic_roof') && this.flags.has('civic_canal')) {
+        this.flags.add('civic_permit');
+        this.save(); this.sfx('unlock');
+        return [{ who, text: 'Bridge clearance. Signal order. Two envelopes and half the city can get home.' },
+          { who, text: 'The crossing is open and Central can send a car to Financial Crypt. Try the parcel hatch behind my counter. It goes straight to the Lodger in Dead End.' }];
+      }
+      if (first) this.save();
+      return [{ who, text: first ? 'Sorting chute threw the night post across the square. I have a train sitting idle for want of two addresses.' : 'Night collection. What have you got?' },
+        { who, text: civicStatus(this.flags) }];
+    }
+    if (id === 'nell') return [{ who: 'Nell', text: this.flags.has('civic_permit')
+      ? 'My sister made the short crossing after her shift. First time in a week we ate at the same table.'
+      : 'My sister counts money on the far bank. I can see her window. By the time she walks home my dinner has gone cold.' }];
+    if (id === 'ledger') return [{ who: 'Count Ledger', text: this.flags.has('civic_permit')
+      ? 'I can hear the night car again. The tellers have put their walking shoes back under the counter.'
+      : 'You flew over? Lovely. Try getting a cash trolley to do that.' }];
+    if (id === 'lodger' && this.flags.has('civic_permit')) return [{ who: 'The Lodger', text: 'My parcels used to come back marked deceased. Now Mabel drops them in the hatch herself. There is room to ride back with the empties.' }, ...DIALOGUE[this.npcDialogueId(id)]];
     const lines = DIALOGUE[this.npcDialogueId(id)];
     const extra = LEGACY_JANK.filter(effect => effect.npcId === id && legacyJankEnabled(this.legacyJank, effect.id))
       .map(effect => effect.line);
@@ -1100,6 +1124,15 @@ export class Game implements BossHost {
       const d = Math.hypot(p.pos.x - pos.x, (p.pos.y - pos.y - 0.5) * 0.5, p.pos.z - pos.z);
       if (d < range && d < best) { best = d; act = fn; label = l; kind = k; }
     };
+    for (const order of POSTAL_ORDERS) {
+      if (this.flags.has(order.flag) || Math.abs(p.pos.y - p.r - order.pos.y) > 0.85) continue;
+      consider(order.pos, 1.5, order.label, 'read', () => {
+        if (order.flag === 'civic_roof' && !p.caps.has('glide')) { this.hint('Bring the Bone Wing to the receiving roof.'); return; }
+        if (order.flag === 'civic_canal' && p.form !== 'torso') { this.hint('Fold down to reach the signal post.'); return; }
+        this.flags.add(order.flag); this.sfx('frag'); this.save();
+        this.toast(civicStatus(this.flags));
+      });
+    }
     for (const door of this.level.doors) {
       if (Math.abs(p.pos.y - p.r - door.at.y) < 1.2) consider(door.at, 1.9, door.label, 'door', () => this.travelDoor(door));
     }
