@@ -1,3 +1,14 @@
+# Active continuation: Plot Twist source revision and subsequent design decisions
+
+- Branch `dev/plot-twist-20261201` derives from integrated Preview 4 `d83027c`; original integration branch and public deployment remain separate. Read this checkpoint before historical instructions below.
+- Source revision committed (four source files, two updated test expectations); see `docs/CREATIVE_REVISION_01.md`. Current names are Plot Twist, Repossession Grounds, Plot Inspector and Plot Inspection. Existing terrain/stages/save IDs and rewards remain. Prior packed HTML is unchanged Preview 4; do not distribute it as Plot Twist.
+- Owner direction since original PDD: P39 contextual combat, P40 Metroid + Sonic torso, P41 mandatory anti-generic creative constraint, P42 first creative revision. Read PDD section 19 and `docs/RUNNING_DESIGN_IDEAS.md`. Candidate move lists are not a blanket implementation order.
+- Next executable work, when authorized: inspect current source/branch and other active writers, review new calipers/inspector/mast/markers against existing collision envelopes and sightlines; run proportionate affected checks with owner permission, regenerate standalone build, verify actual browser/phone behavior as available, update build identity and evidence. Preserve Preview 4 exact artifact and all save compatibility. No merge or deployment until authorized. Do not silently expand into a new measurement system or rename other areas.
+- Future movement/combat design: inspect anatomy and encounter candidates in `docs/CODEX_BRANCH_INVENTORY_20261201.md`; prototype a small interconnected contextual moveset, moving charge and form-specific traversal before choosing architecture. Original arena bell and Belfry remain separate creative review candidates; Unfitness Centre and Lost Property remain proposals.
+- No new tests, build, runtime, merge, deployment, PC hooks or NOVA edits occurred during chat reconciliation. Current branch documents distinguish source from packaged baseline. Historical handoffs below remain provenance, not active instructions.
+
+---
+
 # Active integration checkpoint | Preview 4 | 2026-12-01
 
 - Branch/base: `codex/bon3d-expanded-world-20261201`, verified HEAD `64a5dd08041abc1e2f5d59aafd2c9f60b3b2ae20` (published Preview 3 supplied by Dot). Preview 4 is uncommitted in this checkout; Dot owns exact-candidate publication after terminal completion. No main/gh-pages or deployment.
