@@ -1,5 +1,9 @@
 # Bon3D/R
 
+## Private campaign candidate
+
+Open [Bon3D-R-Campaign.html](build/Bon3D-R-Campaign.html) from disk. Use a separate browser profile for a fresh run. The title and Options identify the build. Run `npm ci` and `npm run single` to rebuild it from this branch. See the [campaign checkpoint](docs/checkpoints/campaign-wave-20261202.md) for the route, evidence and review gaps.
+
 ## Plot Twist local playable
 
 Open [Bon3D-R-Plot-Twist.html](build/Bon3D-R-Plot-Twist.html) in a desktop browser. The title screen shows **v0.2B Plot Twist | 2026-12-02**. From Dead End, take the southeast opening, follow the giant calipers east to the Repossession Grounds and read the Plot Inspector's clipboard. After Francis returns your legs, complete Plot Inspection to open the return draft at the mast.
@@ -39,7 +43,7 @@ effects, UI art and text. There are no imported models, images, fonts or audio f
 - **Built files:** `npm run build` writes a static site to `dist/` (one HTML, one JS, one CSS; no
   network requests at runtime). Serve it with `npm run preview` (http://127.0.0.1:4173) or any static
   host.
-- **Standalone build.** `npm run single` regenerates `build/Bon3D-R-Plot-Twist.html`. Open it directly from disk. The title screen and Options show the build and active renderer.
+- **Standalone build.** `npm run single` regenerates `build/Bon3D-R-Campaign.html`. Open it directly from disk. The title screen and Options show the build and active renderer.
 
 ## What to try in the preview
 
@@ -102,7 +106,7 @@ the browser).
 | `npm run dev` | Dev server with hot reload |
 | `npm run build` | Production build to `dist/` |
 | `npm run preview` | Serve `dist/` locally |
-| `npm run single` | Build, then pack `build/Bon3D-R-Plot-Twist.html` |
+| `npm run single` | Build, then pack `build/Bon3D-R-Campaign.html` |
 | `npm test` | All automated tests (headless) |
 | `npm run typecheck` | TypeScript check |
 | `npm run check` | Type check + tests |
