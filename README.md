@@ -1,5 +1,9 @@
 # Bon3D/R
 
+## Opening polish local playable
+
+Open [Bon3D-R-Opening-Polish.html](build/Bon3D-R-Opening-Polish.html). The title identifies this branch as **v0.2B Opening Polish**. The [checkpoint and screenshots](docs/checkpoints/opening-polish-20261202.md) cover the town crossing, station, Old Flame conversation, touch controls and recovery.
+
 ## Plot Twist local playable
 
 Open [Bon3D-R-Plot-Twist.html](build/Bon3D-R-Plot-Twist.html) in a desktop browser. The title screen shows **v0.2B Plot Twist | 2026-12-02**. From Dead End, take the southeast opening, follow the giant calipers east to the Repossession Grounds and read the Plot Inspector's clipboard. After Francis returns your legs, complete Plot Inspection to open the return draft at the mast.
@@ -39,7 +43,7 @@ effects, UI art and text. There are no imported models, images, fonts or audio f
 - **Built files:** `npm run build` writes a static site to `dist/` (one HTML, one JS, one CSS; no
   network requests at runtime). Serve it with `npm run preview` (http://127.0.0.1:4173) or any static
   host.
-- **Standalone build.** `npm run single` regenerates `build/Bon3D-R-Plot-Twist.html`. Open it directly from disk. The title screen and Options show the build and active renderer.
+- **Standalone build.** `npm run single` regenerates `build/Bon3D-R-Opening-Polish.html`. Open it directly from disk. The title screen and Options show the build and active renderer.
 
 ## What to try in the preview
 
@@ -102,7 +106,7 @@ the browser).
 | `npm run dev` | Dev server with hot reload |
 | `npm run build` | Production build to `dist/` |
 | `npm run preview` | Serve `dist/` locally |
-| `npm run single` | Build, then pack `build/Bon3D-R-Plot-Twist.html` |
+| `npm run single` | Build, then pack `build/Bon3D-R-Opening-Polish.html` |
 | `npm test` | All automated tests (headless) |
 | `npm run typecheck` | TypeScript check |
 | `npm run check` | Type check + tests |

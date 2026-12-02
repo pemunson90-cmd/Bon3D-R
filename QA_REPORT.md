@@ -1,5 +1,9 @@
 # Bon3D/R: QA report
 
+## Opening polish local candidate, 2026-12-02
+
+The [opening checkpoint](docs/checkpoints/opening-polish-20261202.md) records the runnable SHA, title-to-town route, recovery, display sizes, renderer and remaining hardware checks.
+
 ## Plot Twist local candidate, 2026-12-02
 
 The [local QA checkpoint](docs/checkpoints/dot-plot-twist-20261202.md) records the standalone checksums, nine affected simulation checks, renderer coverage and the save/reload return. See the [locked draft](docs/qa/screens/plot-twist-locked-draft.jpg) and [high-road calipers](docs/qa/screens/plot-twist-calipers.jpg) captured from the packed HTML.

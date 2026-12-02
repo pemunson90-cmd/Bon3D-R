@@ -124,7 +124,7 @@ permanent kept and the current encounter reset.
 
 Checkpoint activation uses a 2.5 m grounded radius, feet-height and traversable-path checks. The
 active post remains selected in overlaps, excludes attacking pests from its 2.6 m shelter and gives
-1.5 s grace on recovery. All thirteen original checkpoint IDs remain. Station landings and the
+1.5 s grace on recovery. All thirteen original checkpoint IDs load. The old Causeway ID resolves to the one Dead End entrance post. Station landings and the
 World's Edge post were moved within their existing areas; old saves at a gated post without its
 prerequisite recover at an earlier safe post.
 

@@ -139,3 +139,7 @@ preview. Those remain future work subject to the existing product scope and owne
 On 2026-12-02 the local branch packaged X70 and X71. The [continuation note](docs/checkpoints/dot-plot-twist-20261202.md) records the geometry check and both draft states.
 
 See P39-P42 in the PDD and `docs/CREATIVE_REVISION_01.md` for authority, actual changes and outstanding acceptance. X61/X67/X68 remain historical Preview 4 facts, not current creative requirements. No new gameplay mechanics or owner acceptance are claimed.
+
+## Local opening polish, 2026-12-02
+
+Use one east-facing save post at the town entrance. The old Causeway ID resolves in memory on Continue. The World's Edge enemy homes sit outside initial detection range, while the existing encounter resumes beyond shelter. Default camera keeps its chosen pitch and yaw at walls. Raised station signs expose the parked cart. Dialogue favors a clear view of the speaking face. Touch Poke accepts one intentional tap near recovery and leaves the movement contact with its original owner. Implementation details and evidence are in the [branch checkpoint](docs/checkpoints/opening-polish-20261202.md).
