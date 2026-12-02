@@ -1,0 +1,11 @@
+# Gameplay footage review
+
+This companion to the source register records actual footage observations only. Dot reviewed visible playback through local Chrome on December 1, 2026. These are short visual samples, not whole-video watches or audio reviews. The earlier register stays intact; do not promote chapter labels or transcript text to viewed evidence.
+
+| Upload and sample | What was visible | What Bon3D/R can try |
+| --- | --- | --- |
+| [Super Mario Sunshine: Bianco Hills, around 11:45](https://www.youtube.com/watch?v=PDgIuFgFs0Q&t=705s) | The opening camera travels past moving brown hazards and frames a distant windmill between bright green walls. The playable start has a white path, a large arrow sign and characters near the path. | Show one recognizable object at the end of the Bell Gardens approach, then hand control back beside a simple fork sign. Do not make every return trip sit through the reveal. |
+| [Banjo-Kazooie: Mumbo's Mountain, 15:17 onward](https://www.youtube.com/watch?v=6gAUabB4glI&t=917s) | A black jigsaw-shaped transition opens onto green terrain. The character stands on a small stone arrival pad; a pale path curves away into a clearing. The HUD returns after the transition. | Give each rail arrival a visible footing and one readable exit before offering distractions. Test recognition from the default camera rather than adding another prompt. |
+| [Tears of the Kingdom: Ultrahand montage, around 9:14](https://www.youtube.com/watch?v=64Mt_78ENZg&t=554s) | A small board carries Link through the air on visible side fans. A later frame shows a sail rig on a board on the ground. These are different configurations in an edited demo; the sampled frames don't show how they were built. | Make what a movement ability is doing visible in the silhouette and contact points. For a first anatomy puzzle, show two materially different uses of one piece rather than imitate the construction system. |
+
+First pass, not full coverage. Next watch ordinary gameplay for Paper Mario and The Thousand-Year Door (town routines and recurring NPCs), Odyssey (city onboarding), then the other reference titles in owner-reference-coverage.csv. Log the exact upload and sampled time or range, visible sequence, Bon3D design implication and version/access limits. Mark playback failures as blocked, not watched. No game changes or deployment.
