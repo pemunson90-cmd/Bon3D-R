@@ -124,6 +124,8 @@ table.keys td:last-child { text-align: right; color: var(--gold); font-weight: 8
 /* ── touch controls ── */
 #touch { position: fixed; inset: 0; display: none; pointer-events: none; touch-action: none; --ts: 1; }
 #touch.on { display: block; }
+.toasts.reading .toast:not(.sys) { display: none; }
+#touch.reading .t-zone, #touch.reading .t-btn:not(.b-pause),
 #touch.off-play .t-zone, #touch.off-play .t-btn:not(.b-pause) { display: none !important; }
 .t-zone { position: absolute; top: 14%; bottom: 0; pointer-events: auto; touch-action: none; }
 .t-move { left: 0; width: 42%; }
@@ -165,7 +167,11 @@ table.keys td:last-child { text-align: right; color: var(--gold); font-weight: 8
 
 /* a phone held upright: the talk/read prompt sits above the thumb buttons instead of across them */
 @media (max-width: 560px) {
-  .prompt.touch { bottom: calc(296px * var(--ts, 1) + var(--safe-b)); }
+  .b-attack { right: calc(118px * var(--ts) + var(--safe-r)); }
+  .b-interact, .b-ability, .b-lock { right: calc(126px * var(--ts) + var(--safe-r)); }
+  .b-ability { bottom: calc(212px * var(--ts) + var(--safe-b)); }
+  .b-lock { bottom: calc(298px * var(--ts) + var(--safe-b)); }
+  .prompt.touch { bottom: calc(364px * var(--ts, 1) + var(--safe-b)); }
 }
 
 /* short screens (a folded phone in landscape): tighter menus, smaller logo */

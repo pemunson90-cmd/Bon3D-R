@@ -103,7 +103,10 @@ async function boot() {
 
   function resize() {
     const { w, h } = gfx.resize(); cam.setAspect(w / h);
-    const touchSize = Math.min(settings.touchScale, Math.max(0.7, (window.innerWidth - 28) / 316), Math.max(0.7, (window.innerHeight - 95) / 302));
+    const width = window.innerWidth;
+    // On the cover screen the compact action cluster must leave the entire left stick zone free.
+    const widthLimit = width <= 560 ? (width * 0.58 - 16) / 208 : (width - 28) / 316;
+    const touchSize = Math.min(settings.touchScale, Math.max(0.7, widthLimit), Math.max(0.7, (window.innerHeight - 95) / 302));
     touchRoot.style.setProperty('--ts', String(touchSize)); uiRoot.style.setProperty('--ts', String(touchSize));
   }
   window.addEventListener('resize', resize);
@@ -112,7 +115,7 @@ async function boot() {
   document.addEventListener('fullscreenchange', () => setTimeout(resize, 80));
   app.applySettings();
 
-  input.onDevice = () => ui.refreshLabels();
+  input.onDevice = () => { game.player.cancelPendingPoke(); ui.refreshLabels(); };
   input.onGesture = () => { void audio.unlock(); };
   input.onPad = (on, id) => ui.toast(on ? `Controller connected: ${id.split('(')[0].trim()}` : 'Controller disconnected.', 'sys');
   gfx.onLost = msg => {

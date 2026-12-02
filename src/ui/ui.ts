@@ -133,7 +133,11 @@ export class UI {
     if (this.menuDirty && !this.pointerDown) { this.menuDirty = false; if (this.menuOpen) this.render(); }
     for (let i = this.hints.length - 1; i >= 0; i--) { const h = this.hints[i]; h.t -= dt; if (h.t <= 0) { h.el.remove(); this.hints.splice(i, 1); } }
     if (this.zoneT > 0) { this.zoneT -= dt; if (this.zoneT <= 0) this.zone.classList.remove('on'); }
-    this.rotate.classList.toggle('hide', !(this.input.device === 'touch' && window.innerHeight > window.innerWidth * 1.15 && inGame));
+    const reading = inGame && (g.mode === 'dialogue' || g.mode === 'card' || g.mode === 'cutscene');
+    this.rotate.classList.toggle('hide', !(this.input.device === 'touch' && window.innerHeight > window.innerWidth * 1.15 && inGame && !reading));
+    this.input.touchRoot.classList.toggle('reading', reading);
+    this.zone.classList.toggle('hide', reading);
+    this.toasts.classList.toggle('reading', reading);
     if (!inGame) { this.dlg.classList.add('hide'); this.card.classList.add('hide'); this.skip.classList.add('hide'); return; }
     const p = g.player;
     const ready = Math.max(0, Math.min(1, 1 - p.thrustCd / TUNE.thrustCooldown));
@@ -143,7 +147,8 @@ export class UI {
     this.poke.classList.toggle('cooling', ready < 1);
     this.pokeHitT = Math.max(0, this.pokeHitT - dt);
     this.poke.classList.toggle('hit', this.pokeHitT > 0);
-    this.poke.textContent = this.pokeHitT > 0 ? 'HIT!' : p.pokeQueued ? 'POKE QUEUED' : ready >= 1 ? `${this.input.label('attack')} POKE READY` : `POKE ${Math.max(0, p.thrustCd).toFixed(1)}s`;
+    const readyLabel = this.input.device === 'touch' ? 'POKE READY' : `${this.input.label('attack')} POKE READY`;
+    this.poke.textContent = this.pokeHitT > 0 ? 'HIT!' : p.pokeQueued ? 'POKE QUEUED' : ready >= 1 ? readyLabel : `POKE ${Math.max(0, p.thrustCd).toFixed(1)}s`;
     const run = g.activity, trial = run && g.level.activities.find(a => a.id === run.id);
     this.activityHud.classList.toggle('hide', !trial || g.mode !== 'play');
     if (run && trial) {
@@ -286,7 +291,15 @@ export class UI {
         el.setAttribute('aria-valuemin', String(it.min)); el.setAttribute('aria-valuemax', String(it.max));
         el.setAttribute('aria-valuenow', String(it.get!())); el.setAttribute('aria-valuetext', it.fmt ? it.fmt(it.get!() as number) : pct(it.get!() as number));
       }
-      el.addEventListener('focus', () => { if (!it.disabled && m.focus !== i) { m.focus = i; this.render(); } });
+      el.addEventListener('focus', () => {
+        if (it.disabled || m.focus === i) return;
+        // Keep the focused node alive between pointerdown and click, including on the confirmation page.
+        const previous = panel.querySelector<HTMLElement>('.item.focus');
+        if (previous) { previous.classList.remove('focus'); previous.tabIndex = -1; }
+        m.focus = i;
+        el.classList.add('focus');
+        el.tabIndex = 0;
+      });
       if (it.kind === 'btn') el.textContent = it.label;
       else if (it.kind === 'slider') {
         const v = it.get!() as number, t = (v - it.min!) / (it.max! - it.min!);

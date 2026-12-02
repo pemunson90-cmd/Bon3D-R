@@ -5,7 +5,7 @@ import { Input } from '../src/input/input';
 import { touchButtons } from '../src/input/touch-layout';
 import { Game } from '../src/sim/game';
 import { MemoryKV } from '../src/sim/save';
-import { emptyInput } from '../src/sim/player';
+import { emptyInput, Player } from '../src/sim/player';
 
 class FakeEl {
   listeners: Record<string, ((e: any) => void)[]> = {};
@@ -141,6 +141,28 @@ describe('touch layout', () => {
 });
 
 describe('simultaneous touch gestures', () => {
+  it('spends a late touch tap once and drops it on interruption', () => {
+    const input = boot();
+    const root = input.touchRoot as unknown as FakeEl;
+    const button = root.children.find(x => x.className.includes('b-attack'))!;
+    const tap = () => {
+      button.fire('pointerdown', { pointerType: 'touch', pointerId: 2 });
+      button.fire('pointerup', { pointerId: 2 });
+    };
+    const player = new Player();
+    player.caps.add('thrust');
+    const starts: number[] = [];
+    for (let tick = 0; tick < 95; tick++) {
+      if (tick === 0 || tick === 25 || tick === 57) tap();
+      player.step(1 / 60, input.sim(0, 1), [], event => {
+        if (event === 'thrust') starts.push(tick);
+      });
+      if (tick === 25 || tick === 57) expect(player.pokeQueued).toBe(true);
+      if (tick === 58) player.knock(1, 0);
+    }
+    expect(starts).toEqual([0, 31]);
+  });
+
   it('keeps movement and camera active while poking, and releases only the matching pointer', () => {
     const input = boot();
     const root = input.touchRoot as unknown as FakeEl;

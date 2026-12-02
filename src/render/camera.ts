@@ -27,6 +27,7 @@ export class CameraRig {
   private curL = new THREE.Vector3();
   private lift = 0;   // extra pitch while something solid is right behind the hero
   private fwd = 0;    // how far in front of the hero the boom pivots while they are pressed against it
+  private extendDelay = 0;
   private cardYaw = 0;   // which side the bone-card shot is taken from
   private dialogueShot: { speaker: object; position: THREE.Vector3; look: THREE.Vector3; clear: boolean } | null = null;
 
@@ -144,6 +145,7 @@ export class CameraRig {
     const outsideArena = boss ? (x: number, z: number) => Math.hypot(x - boss.center.x, z - boss.center.z) > boss.arenaR : undefined;
     if (mode === 'card' && this.lastMode !== 'card') this.cardYaw = this.pickCardYaw(g, p.pos.x, p.pos.y, p.pos.z, p.yaw);
     if (mode !== this.lastMode) {
+      this.extendDelay = 0;
       // ease between camera modes instead of cutting
       this.fromP.copy(cam.position); this.fromL.copy(this.curL);
       this.blend = this.lastMode === 'title' || this.lastMode === '' || cam.position.distanceTo(hero) > 14 ? 1 : 0;
@@ -253,7 +255,11 @@ export class CameraRig {
       const free = Math.min(reach(this.fwd, ep), o.dist - Math.max(0, o.dist - 3.4) * clamp(this.lift / 0.9, 0, 1));
       const cp = Math.cos(ep), spv = Math.sin(ep);
       const dx = -sy0 * cp, dy = spv, dz = -cy0 * cp;
-      if (free < this.distCur) this.distCur = free; else this.distCur += (free - this.distCur) * Math.min(1, dt * 3.5);
+      // Retract immediately. Brief gaps between supports should not pump the view in and out.
+      if (free < this.distCur - 0.02) this.extendDelay = 0.14;
+      this.extendDelay = Math.max(0, this.extendDelay - dt);
+      if (free < this.distCur) this.distCur = free;
+      else if (this.extendDelay === 0) this.distCur += (free - this.distCur) * Math.min(1, dt * 3.5);
       const pvx = this.target.x + sy0 * this.fwd, pvz = this.target.z + cy0 * this.fwd;
       wantP.set(pvx + dx * this.distCur, this.target.y + dy * this.distCur, pvz + dz * this.distCur);
       // looking down from above, aim ahead of the hero rather than at their head: they sit low in the frame and the

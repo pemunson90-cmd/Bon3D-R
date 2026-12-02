@@ -114,6 +114,7 @@ export class Input {
 
   releaseAll() {
     this.navHold = true;
+    this.touchLook.dx = this.touchLook.dy = 0;
     this.keys.clear(); this.held = {}; this.touchHeld = {}; this.touchPointers.clear();
     this.touchMove.id = -1; this.touchMove.x = this.touchMove.y = 0; this.touchLook.id = -1;
     this.moveX = this.moveY = 0; this.mouseDX = this.mouseDY = 0;
