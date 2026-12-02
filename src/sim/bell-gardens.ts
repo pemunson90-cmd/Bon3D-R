@@ -31,23 +31,23 @@ export function appendBellGardens(level: Level, ground: Terrain) {
   };
 
   // One local checkpoint, outside the activity start and every prop's solid envelope.
-  level.checkpoints.push({ id: 'cp_bell_gardens', pos: at(110, 32), yaw: 1.1, name: 'Bell Gardens' });
+  level.checkpoints.push({ id: 'cp_bell_gardens', pos: at(110, 32), yaw: 1.1, name: 'Repossession Grounds' });
   const post = makeCyl('post_cp_bell_gardens', 110 + Math.cos(1.1) * 1.25, y(110, 32) + 1,
     32 - Math.sin(1.1) * 1.25, 0.2, 1, 'stone');
   post.hidden = true; post.noCam = true; level.colliders.push(post);
   prop('lamp', 110, 30.7, 0, 0.8);
-  sign('fork', 99, 33, 'BELL GARDENS', [
-    'Left: the long ridge, Bell Tender and wind harp. Right: the short meadow path to Quiet Corner.',
-    'Both ways are open. Follow the pale soil back to the copper bell and Dead End.']);
+  sign('fork', 99, 33, 'REPOSSESSION GROUNDS', [
+    'Left: the long ridge, surveyor and inspection mast. Right: the short meadow path to Quiet Corner.',
+    'Both ways are public. Follow the pale soil back to the giant calipers and Dead End.']);
 
   // A mechanical keeper and a readable route card, without introducing another NPC dialogue system.
   prop('bell_tender', 111, 36.5, -1.0);
   const tender = makeCyl('garden_tender_body', 111, y(111, 36.5) + 1.0, 36.5, 0.55, 1, 'copper');
   tender.hidden = true; level.colliders.push(tender);
-  sign('tender', 110, 37.7, 'BELL TENDER', [
-    'The mechanical gardener holds a route card: "Please walk on the grass. It has had very little company."',
-    'The start ring is just north of me. After Francis returns your legs, try the round: roll through the low pruning arch, stand at the wind harp, collapse for the seed beds, then stand to finish.',
-    'A completed round restores your ribs, earns a local favor and opens the wind-harp return draft to Dead End. Three local favors earn the guest badge.']);
+  sign('tender', 110, 37.7, 'PLOT INSPECTOR', [
+    'The municipal surveyor holds a clipboard: "We measure graves while the occupants are still available for fitting."',
+    'The start ring is just north of me. After Francis returns your legs, inspect the boundaries: roll under the low survey frame, stand at the inspection mast, collapse for the low plot markers, then stand to file your report.',
+    'A completed survey restores your ribs, earns a local favor and opens the inspection return draft to Dead End. Three local favors earn the guest badge.']);
 
   // Low pruning arch spans the crosswalk. The main ridge is a clear standing bypass.
   const archFloor = y(116, 38);
@@ -59,26 +59,26 @@ export function appendBellGardens(level: Level, ground: Terrain) {
   // Offset the target beyond the arch so the visible ceiling cannot obscure its ring.
   const stage = (x: number, z: number, form: 'torso' | 'upright') => ({ pos: at(x, z), radius: 1.6, form, grounded: true });
   level.activities.push({
-    id: 'bell_garden_round', name: "Bell Tender's Round", zone: 'town', flag: 'bell_garden_round_done', needCapability: 'stand', seconds: 85,
-    description: 'Roll under the pruning arch. Stand at the wind harp, collapse at the seed beds, then stand to finish. Follow the gold rings.',
-    reward: 'Local favor earned. Ribs restored; the wind-harp return draft to Dead End is open.',
+    id: 'bell_garden_round', name: "Plot Inspection", zone: 'town', flag: 'bell_garden_round_done', needCapability: 'stand', seconds: 85,
+    description: 'Roll under the survey frame. Stand at the inspection mast, collapse at the low plot markers, then stand to file the report. Follow the gold rings.',
+    reward: 'Local favor earned. Ribs restored; the inspection return draft to Dead End is open.',
     stages: [stage(113, 34, 'upright'), stage(116, 39.2, 'torso'), stage(126, 39, 'torso'),
       stage(136, 47, 'upright'), stage(132, 57, 'upright'), stage(121, 62, 'torso'),
       stage(109, 60, 'torso'), stage(102, 45, 'upright'), stage(113, 34, 'upright')],
   });
-  level.doors.push({ id: 'garden_return', label: 'Catch the garden return draft', at: at(136, 50.5), to: v3(32.4, 0, 0),
+  level.doors.push({ id: 'garden_return', label: 'Catch the inspection return draft', at: at(136, 50.5), to: v3(32.4, 0, 0),
     yaw: Math.PI / 2, checkpoint: 'cp_town', marker: 'draft', needFlag: 'bell_garden_round_done',
     hint: "Finish Bell Tender's Round to open this return to Dead End. The meadow path is always open." });
-  sign('lookout', 134, 48.5, 'WIND HARP LOOKOUT', [
-    'The copper bell is west. Quiet Corner is southwest, down the seed-bed ridge. The nearer meadow cuts the walk in half.',
-    'The harp catches wind. The return draft catches gardeners who have finished their round. No ticket, no new bones.']);
+  sign('lookout', 134, 48.5, 'INSPECTION MAST', [
+    'The giant calipers are west. Quiet Corner is southwest, down the allotment ridge. The nearer meadow cuts the walk in half.',
+    'The mast catches wind. Inspectors with completed paperwork may use the return draft. Everyone else can walk.']);
   prop('wind_harp', 139.5, 47, -0.6);
   const harp = makeCyl('garden_harp_base', 139.5, y(139.5, 47) + 3.8, 47, 0.5, 3.8, 'wood');
   harp.hidden = true; level.colliders.push(harp);
   prop('bench', 133.8, 44.5, -1.2);
-  sign('meadow', 98.8, 48, 'QUIET CORNER / COPPER BELL', [
-    'Southwest: the free bench at Quiet Corner. North: the copper bell. East: Bell Tender and the long ridge.',
-    'Short path, long view. The garden has declined to install a queue.'], Math.PI);
+  sign('meadow', 98.8, 48, 'QUIET CORNER / SURVEY FRAME', [
+    'Southwest: the free bench at Quiet Corner. North: the giant calipers. East: the plot inspector and the long ridge.',
+    'Short path, long view. Please do not sit on an occupied plot.'], Math.PI);
 
   for (const [x, z, s] of [[107, 28, 1], [122, 30, 1.2], [138, 38, 0.9], [138, 58, 1.1], [119, 67, 1.2], [103, 60, 0.9]]) {
     prop('tree', x, z, x, s);
