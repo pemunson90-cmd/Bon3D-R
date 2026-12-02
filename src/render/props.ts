@@ -66,10 +66,11 @@ export function buildProp(ctx: PropCtx, p: PropDef) {
   const fwd = (d: number, side = 0) => [p.x + Math.sin(p.yaw) * d + Math.cos(p.yaw) * side, p.z + Math.cos(p.yaw) * d - Math.sin(p.yaw) * side];
   switch (p.type) {
     case 'b1_bell': {
-      // Legacy prop key; oversized municipal measuring calipers in the existing solid envelope.
-      add([at(box(1.9, 0.24, 0.32, 0xc5aa78), 0, 0.9, 0),
+      // The hanger joins the survey beam above the legacy solid around the caliper body.
+      add([at(cyl(0.10, 0.10, 0.88, 8, C.iron), 0, 1.4, 0),
+        at(box(1.9, 0.24, 0.32, 0xc5aa78), 0, 0.9, 0),
         at(box(0.23, 2.0, 0.32, 0xc5aa78), -0.78, -0.05, 0),
-        at(box(0.23, 1.65, 0.32, 0xc5aa78), 0.78, 0.12, 0),
+        at(box(0.23, 1.8, 0.32, 0xc5aa78), 0.78, 0.08, 0),
         ...[-1, 1].map(side => at(box(0.47, 0.2, 0.32, 0xc5aa78), side * 0.56, -0.85, 0)),
         ...[-0.6, -0.3, 0, 0.3, 0.6].map(x => at(box(0.035, 0.16, 0.025, 0x302b28), x, 0.9, 0.18))]);
       break;
