@@ -13,3 +13,11 @@ Backup complete: normal atomic non-force branch-only push succeeded; ls-remote c
 Source assembly: Quay domain commits 43140ac, 8f1f5f9, 90cc12e, 48721b2, b5a37fe; Industrial 4492611, 56d868c, c5ddcef, da3b43c; storage 33f8da1. Runtime deltas applied cleanly. Combined private profile now tries valid source pairs in documented precedence, never merges lanes or replaces valid local progress. Region branch currently ends at f0980d4, with no buffered-jump delivery. No motor rewrite performed. Next: typecheck, ten focused storage tests, standalone build and scoped browser scenarios.
 
 Region delivered independently portable d7b0b54 with its jump-state checkpoint reporting focused verification. Read exact diff and note, then ported only its player guard and seven tests. Preserved proportional torso steering and Poke. Later viewport work 952159d is outside this selected package and was not ported. No parallel jump rewrite.
+
+## Integrated evidence checkpoint
+
+Source and first assembled artifact committed at 9275df20bcd80f2497d1ffbf633df71146f660b6. Bounded checks: 10 preview-storage tests, 14 jump/movement tests, 3 combined-level/save/music tests passed. Typecheck and 65-module build passed.
+
+Industrial WebGL2 entry, unfinished return, form gating, rotor partial reload, clutch, freight both directions and maintenance shortcut reload passed. Wing inspection no-Wing denial, safe failure/recovery, keyboard restart, success, permanent ascent and reload passed. Stair closed approach, roof lever, continuous descent/ascent, optional Wing pickup/return, main bank approach and reload passed. No page exceptions or HTTP requests in those receipts. Source slots remained unchanged. Forest/bank check is still running against this exact artifact.
+
+Observed source overlap: readable Poke HUD partly covers FOLD FOR FITTING in the wide Industrial arrival view. Preserve the readable HUD and lower only the machine label after the running receipts close. Portrait arrival crops the left machine at this camera angle; no claim that lowering the sign fixes every viewing angle. Region buffered jump source was integrated from its verified checkpoint; viewport and later storage work were not silently pulled.

@@ -1,0 +1,273 @@
+{
+  "artifact": "Bon3D-R-Connected-Playtest-20261202.html",
+  "sha256": "28cc31d9a18554c4a8f5a5f902d1b85245c6d51b09ac71792497f3fda218265f",
+  "bytes": 1275334,
+  "fixtures": "Isolated old industrial saves, without and with earned Wing. No grants or teleports after Continue.",
+  "observations": [
+    {
+      "name": "Natural first arrival through Yard doorway",
+      "pos": {
+        "x": 604,
+        "y": 0.46166666666666667,
+        "z": 8
+      },
+      "feet": 0.06166666666666665,
+      "health": 4,
+      "grounded": false,
+      "gliding": false,
+      "inUpdraft": false,
+      "flags": [
+        "rail_unlocked",
+        "gong_arena"
+      ],
+      "activity": null,
+      "checkpoint": "cp_industrial",
+      "zone": "industrial",
+      "favors": 0,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "First visit: no Wing, no challenge start",
+      "pos": {
+        "x": 631.191419414343,
+        "y": 4.4,
+        "z": 29.047854853585697
+      },
+      "feet": 4,
+      "health": 4,
+      "grounded": true,
+      "gliding": false,
+      "inUpdraft": false,
+      "flags": [
+        "rail_unlocked",
+        "gong_arena",
+        "industrial_rotor",
+        "industrial_clutch",
+        "industrial_service",
+        "industrial_yard_freight"
+      ],
+      "activity": null,
+      "checkpoint": "cp_industrial_press",
+      "zone": "industrial",
+      "favors": 0,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "First visit: fan inactive",
+      "pos": {
+        "x": 619.1878012894244,
+        "y": -2.6,
+        "z": 24.077759087609934
+      },
+      "feet": -3,
+      "health": 4,
+      "grounded": true,
+      "gliding": false,
+      "inUpdraft": false,
+      "flags": [
+        "rail_unlocked",
+        "gong_arena",
+        "industrial_rotor",
+        "industrial_clutch",
+        "industrial_service",
+        "industrial_yard_freight"
+      ],
+      "activity": null,
+      "checkpoint": "cp_industrial_press",
+      "zone": "industrial",
+      "favors": 0,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Revisit: failed glide lands safely and resets",
+      "pos": {
+        "x": 625.1749919756871,
+        "y": -2.5999999999999996,
+        "z": 26.086143436059793
+      },
+      "feet": -2.9999999999999996,
+      "health": 4,
+      "grounded": true,
+      "gliding": false,
+      "inUpdraft": false,
+      "flags": [
+        "rail_unlocked",
+        "gong_arena",
+        "industrial_rotor",
+        "industrial_clutch",
+        "industrial_service",
+        "industrial_yard_freight"
+      ],
+      "activity": null,
+      "checkpoint": "cp_industrial_press",
+      "zone": "industrial",
+      "favors": 0,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Revisit: inspection success starts fan",
+      "pos": {
+        "x": 617.4606175962265,
+        "y": 0.7013878426132774,
+        "z": 21.68021161487456
+      },
+      "feet": 0.30138784261327733,
+      "health": 4,
+      "grounded": false,
+      "gliding": true,
+      "inUpdraft": false,
+      "flags": [
+        "rail_unlocked",
+        "gong_arena",
+        "industrial_rotor",
+        "industrial_clutch",
+        "industrial_service",
+        "industrial_yard_freight",
+        "industrial_airflow"
+      ],
+      "activity": null,
+      "checkpoint": "cp_industrial_press",
+      "zone": "industrial",
+      "favors": 0,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Powered fan raises player from catch floor",
+      "pos": {
+        "x": 618.8025347108564,
+        "y": 7.172777777777766,
+        "z": 30.586673840845904
+      },
+      "feet": 6.772777777777765,
+      "health": 4,
+      "grounded": false,
+      "gliding": false,
+      "inUpdraft": false,
+      "flags": [
+        "rail_unlocked",
+        "gong_arena",
+        "industrial_rotor",
+        "industrial_clutch",
+        "industrial_service",
+        "industrial_yard_freight",
+        "industrial_airflow"
+      ],
+      "activity": null,
+      "checkpoint": "cp_industrial_press",
+      "zone": "industrial",
+      "favors": 0,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Ascent lands on existing upper belt",
+      "pos": {
+        "x": 618.7983048391293,
+        "y": 4.4,
+        "z": 32.74887775581049
+      },
+      "feet": 4,
+      "health": 4,
+      "grounded": true,
+      "gliding": false,
+      "inUpdraft": false,
+      "flags": [
+        "rail_unlocked",
+        "gong_arena",
+        "industrial_rotor",
+        "industrial_clutch",
+        "industrial_service",
+        "industrial_yard_freight",
+        "industrial_airflow"
+      ],
+      "activity": null,
+      "checkpoint": "cp_industrial_press",
+      "zone": "industrial",
+      "favors": 0,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Reload retains permanent fan",
+      "pos": {
+        "x": 639,
+        "y": 4.4,
+        "z": 31
+      },
+      "feet": 4,
+      "health": 4,
+      "grounded": true,
+      "gliding": false,
+      "inUpdraft": false,
+      "flags": [
+        "rail_unlocked",
+        "gong_arena",
+        "industrial_rotor",
+        "industrial_clutch",
+        "industrial_service",
+        "industrial_yard_freight",
+        "industrial_airflow"
+      ],
+      "activity": null,
+      "checkpoint": "cp_industrial_press",
+      "zone": "industrial",
+      "favors": 0,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Existing departure and arrival retained",
+      "pos": {
+        "x": 604,
+        "y": 0.46166666666666667,
+        "z": 8
+      },
+      "feet": 0.06166666666666665,
+      "health": 4,
+      "grounded": false,
+      "gliding": false,
+      "inUpdraft": false,
+      "flags": [
+        "rail_unlocked",
+        "gong_arena",
+        "industrial_rotor",
+        "industrial_clutch",
+        "industrial_service",
+        "industrial_yard_freight",
+        "industrial_airflow"
+      ],
+      "activity": null,
+      "checkpoint": "cp_industrial",
+      "zone": "industrial",
+      "favors": 0,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Reloaded fan still reaches upper belt",
+      "pos": {
+        "x": 618.7982126655158,
+        "y": 4.4,
+        "z": 32.73420104176186
+      },
+      "feet": 4,
+      "health": 4,
+      "grounded": true,
+      "gliding": false,
+      "inUpdraft": false,
+      "flags": [
+        "rail_unlocked",
+        "gong_arena",
+        "industrial_rotor",
+        "industrial_clutch",
+        "industrial_service",
+        "industrial_yard_freight",
+        "industrial_airflow"
+      ],
+      "activity": null,
+      "checkpoint": "cp_industrial",
+      "zone": "industrial",
+      "favors": 0,
+      "renderer": "WebGL2 (fallback)"
+    }
+  ],
+  "pageErrors": [],
+  "webRequests": [],
+  "oldSlotsUnchanged": true
+}

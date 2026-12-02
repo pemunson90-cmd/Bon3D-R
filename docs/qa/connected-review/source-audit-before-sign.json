@@ -1,0 +1,107 @@
+{
+  "src/render/camera.ts": {
+    "source": "48a9c8f",
+    "exactNormalizedMatch": true
+  },
+  "src/render/props.ts": {
+    "source": "48a9c8f",
+    "exactNormalizedMatch": true
+  },
+  "src/render/quay-stair.ts": {
+    "source": "48a9c8f",
+    "exactNormalizedMatch": true
+  },
+  "src/render/tributary.ts": {
+    "source": "48a9c8f",
+    "exactNormalizedMatch": true
+  },
+  "src/sim/civic.ts": {
+    "source": "48a9c8f",
+    "exactNormalizedMatch": true
+  },
+  "src/sim/counting-room.ts": {
+    "source": "48a9c8f",
+    "exactNormalizedMatch": true
+  },
+  "src/sim/quay-stair.ts": {
+    "source": "48a9c8f",
+    "exactNormalizedMatch": true
+  },
+  "src/sim/tributary.ts": {
+    "source": "48a9c8f",
+    "exactNormalizedMatch": true
+  },
+  "src/ui/style.css": {
+    "source": "48a9c8f",
+    "exactNormalizedMatch": true
+  },
+  "src/audio/mix.ts": {
+    "source": "937cac2",
+    "exactNormalizedMatch": true
+  },
+  "src/render/industrial.ts": {
+    "source": "937cac2",
+    "exactNormalizedMatch": true
+  },
+  "src/render/world.ts": {
+    "source": "937cac2",
+    "exactNormalizedMatch": true
+  },
+  "src/sim/expansion-types.ts": {
+    "source": "937cac2",
+    "exactNormalizedMatch": true
+  },
+  "src/sim/industrial.ts": {
+    "source": "937cac2",
+    "exactNormalizedMatch": true
+  },
+  "src/sim/level.ts": {
+    "source": "937cac2",
+    "exactNormalizedMatch": true
+  },
+  "src/ui/ui.ts": {
+    "source": "937cac2",
+    "exactNormalizedMatch": true
+  },
+  "src/sim/player.ts": {
+    "source": "d7b0b54",
+    "exactNormalizedMatch": true
+  },
+  "src/sim/game.ts": {
+    "source": "937cac2 plus exact Quay lever toast",
+    "exactComposition": true
+  },
+  "src/render/characters.ts": {
+    "source": "ff37220",
+    "preserved": true
+  },
+  "src/audio/audio.ts": {
+    "source": "ff37220",
+    "preserved": true
+  },
+  "src/audio/root-seat.ts": {
+    "source": "ff37220",
+    "preserved": true
+  },
+  "src/render/book-trolley.ts": {
+    "source": "ff37220",
+    "preserved": true
+  },
+  "src/input/input.ts": {
+    "source": "ff37220",
+    "preserved": true
+  },
+  "src/sim/last-bell-common.ts": {
+    "source": "ff37220",
+    "preserved": true
+  },
+  "src/sim/bell-gardens.ts": {
+    "source": "ff37220",
+    "preserved": true
+  },
+  "artifact": {
+    "sha256": "28cc31d9a18554c4a8f5a5f902d1b85245c6d51b09ac71792497f3fda218265f",
+    "exactDistJSAndCSSIncluded": true,
+    "singleJSBundle": true
+  }
+}
