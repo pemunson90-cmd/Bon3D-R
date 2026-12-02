@@ -199,3 +199,7 @@ The local candidate adds the Necropolis postal route and office-to-attic parcel 
 ## Local five-feature review candidate
 
 The separate review artifact combines proportional airborne torso steering, Counting Room trolley/wicket/lift, Timber Run destination loads, root-seating feedback and continuous Francis charge geometry. Existing progression, root routes and schema 1 remain. [Current candidate and limits](docs/checkpoints/feature-review-20261202.md). This does not redefine the public baseline or assert owner acceptance.
+
+## Connected playtest candidate
+
+The separate local build retains five-feature review and Plot Twist, adds a roof-latched Quay stair with one optional fragment (41 total), and Industrial fitting, clutch, freight, maintenance and Wing inspection routes. The inspection unlocks a permanent physical ascent and does not count as a Dead End favor. Existing main progression and schema 1 remain. [Actual state and evidence](docs/checkpoints/connected-review-20261202.md).

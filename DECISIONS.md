@@ -150,3 +150,7 @@ Keep the 21eed39 campaign HTML and receipts pinned. Reuse the original forest st
 ## Independent feature review, 2 December 2026
 
 Retain all five requested feature heads in an isolated review candidate. Compose private storage using feature-review-20261202. with copied forest/campaign import. Preserve original artifacts and branch refs. Recommend a quay composition follow-up; do not change geography or prompt priority from scripted navigation evidence alone. [Exact heads, causes and verdicts](docs/checkpoints/feature-review-20261202.md). No shared integration or release authorized.
+
+## Connected playtest integration, 2 December 2026
+
+Select domain source from Quay 48a9c8f, Industrial 937cac2, storage 33f8da1 and the subsequently verified Region jump checkpoint d7b0b54. Keep one private connected profile, import one validated source pair in explicit precedence and never merge independent lane saves. Lower the factory fitting label after observing overlap with readable Poke status. Only the two exact owner-authorized historical refs were pushed; connected candidate remains local. [Decision provenance](docs/checkpoints/connected-review-20261202.md).

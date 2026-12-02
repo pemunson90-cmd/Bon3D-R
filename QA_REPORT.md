@@ -519,3 +519,7 @@ The [campaign checkpoint](docs/checkpoints/campaign-wave-20261202.md) records th
 ## Independent integrated feature pass, 2 December 2026
 
 Source/artifact commit 1c487c50f429f349e5ce0ce47088028308575e5e. Typecheck and 61-module standalone build passed. One scoped offline browser pass covered both forest/bank orders on WebGPU/WebGL2, touch/simulated-pad air steering, compact touch wayfinding, Francis and Continue. All principal scenarios reported no page exceptions or HTTP requests. A frozen arrival screenshot was diagnosed as an invulnerability-blink harness artifact, not a gameplay camera defect. [Receipts, limits and verdict](docs/checkpoints/feature-review-20261202.md). No new full campaign replay, physical device or listening acceptance.
+
+## Connected candidate verification, 2 December 2026
+
+Final source/artifact 4fef99ab100fd40d75b0fb245b950cdc72364bf8. Typecheck, 65-module standalone build and 27 focused synthetic checks passed. Scoped browser evidence covers Industrial and freight/maintenance returns, Wing failure/success and saved airflow, closed/open Quay stair with Wing return, forest/bank continuity, and final packed-file late import/settings. Zero page errors or HTTP requests in the recorded scenarios. Final sign-only adjustment has a separate view/boot receipt; unchanged route evidence retains its earlier hash. [Exact report](docs/checkpoints/connected-review-20261202.md). No full suite or hardware acceptance.

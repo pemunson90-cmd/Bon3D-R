@@ -181,3 +181,7 @@ headless run.
 ## Local five-feature review, 2 December 2026
 
 [Open the combined standalone](build/Bon3D-R-Five-Feature-Review-20261202.html). [Independent review and exact provenance](docs/checkpoints/feature-review-20261202.md). All five features are integrated locally; both forest/bank orders and focused input, sign and encounter checks passed. Human device/listening acceptance remains open. Earlier playables and source branches are unchanged. No push or deployment.
+
+## Connected local playtest, 2 December 2026
+
+[Open Connected Playtest](build/Bon3D-R-Connected-Playtest-20261202.html). [Exact source, backup receipt and ready-for-Pat handoff](docs/checkpoints/connected-review-20261202.md). Adds the verified Quay stair and Industrial routes to the five-feature review, preserving Plot Twist. The two historical backup branches are public; this connected candidate is local only and awaits Pat's acceptance.
