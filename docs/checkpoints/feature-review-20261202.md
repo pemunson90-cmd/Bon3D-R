@@ -11,3 +11,5 @@ Sources: controls 92e923a1531e5abc589398aba465f4deb07c8abb; Counting Room 00986f
 Current finding: runtime additions are spatially and functionally compatible. Save-isolation wrappers require explicit composition, not branch preference. Use a new review namespace with copied tributary/campaign import. Preserve every original artifact. Prior keyboard, emulated touch, simulated gamepad and signal measurements are evidence, not physical device or blind-player acceptance.
 
 Next: assemble source, typecheck and package once, then exercise coupled forest/bank progression in both orders plus focused steering/Francis/sign observations in the packed file. Dependencies restored offline from existing npm cache with scripts disabled. No new dependency was added.
+
+Assembly checkpoint: all five runtime deltas applied. Counting Room generic storage wrapper supplies review namespace feature-review-20261202.; the timber-only mode wrapper is not selected because it is packaging isolation, not wayfinding gameplay. No semantic conflict discarded. Typecheck and 61-module standalone build passed. In-game identity and output filename now identify this review. Browser checks pending.

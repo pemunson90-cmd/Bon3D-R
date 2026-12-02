@@ -10,6 +10,7 @@ import {
 } from './level';
 import { Boss, BossHost, Francis, Bat, Lilith } from './bosses';
 import { CITY_WALK, SITES, SITE_LABEL, tendSite, tributaryObjective, type Site } from './tributary';
+import { countingRoomStatus, DOCK, DOCKED, tellerLine, TROLLEY } from './counting-room';
 import { civicStatus, POSTAL_BOARD, POSTAL_ORDERS } from './civic';
 import { RailSeg, railPos, STATIONS } from './rail';
 import { CART_COLLISION_BOXES, cartRiderLocal, cartPoint, cartPose } from './cart';
@@ -273,6 +274,7 @@ export class Game implements BossHost {
 
   /** One-line nudge toward the next step, shown in the pause menu. Derived from progress, never stored. */
   objective(): string {
+    if (this.zone === 'counting') return countingRoomStatus(this.flags);
     if (this.zone === 'tributary' || (this.zone === 'financial' && this.flags.has('wood_crown'))) return tributaryObjective(this.flags);
     if (this.zone === 'financial' && this.flags.has('civic_permit') && this.player.caps.has('heart')) return 'A timber run leaves from the Crypt platform for Mourning Wood. Look for the landing south of the bank steps.';
     if (['civic', 'financial', 'office'].includes(this.zone)) return civicStatus(this.flags);
@@ -572,6 +574,10 @@ export class Game implements BossHost {
     const p = this.player;
     for (const b of this.blocks) {
       const c = b.col.c, d = b.def;
+      if (d.id === TROLLEY && this.flags.has(DOCKED)) {
+        Object.assign(c, DOCK);
+        continue;
+      }
       if (b.pullT > 0) {
         b.pullT -= dt;
         const tx = clamp(p.pos.x, d.min.x, d.max.x), tz = clamp(p.pos.z, d.min.z, d.max.z);
@@ -1088,6 +1094,7 @@ export class Game implements BossHost {
   }
 
   private npcLines(id: string): Line[] {
+    if (id === 'counting_teller') return [{ who: 'Teller', text: tellerLine(this.flags) }];
     if (id === 'mabel') {
       const who = 'Mabel';
       const first = !this.flags.has('civic_job');
@@ -1107,7 +1114,7 @@ export class Game implements BossHost {
       : 'My sister counts money on the far bank. I can see her window. By the time she walks home my dinner has gone cold.' }];
     if (id === 'ledger' && this.flags.has(CITY_WALK)) return [{who: 'Count Ledger', text: 'They used to carry my ledgers up the west stairs one at a time. Today the porter rolled the whole trolley straight onto Receiving.'}];
     if (id === 'ledger') return [{ who: 'Count Ledger', text: this.flags.has('civic_permit')
-      ? 'I can hear the night car again. The tellers have put their walking shoes back under the counter.'
+      ? 'I can hear the night car again. The tellers have put their walking shoes back under the counter. Counting room is through the columns.'
       : 'You flew over? Lovely. Try getting a cash trolley to do that.' }];
     if (id === 'lodger' && this.flags.has('civic_permit')) return [{ who: 'The Lodger', text: 'My parcels used to come back marked deceased. Now Mabel drops them in the hatch herself. There is room to ride back with the empties.' }, ...DIALOGUE[this.npcDialogueId(id)]];
     const lines = DIALOGUE[this.npcDialogueId(id)];
@@ -1250,10 +1257,12 @@ export class Game implements BossHost {
       const message = tendSite(site, this.flags);
       this.toast(message);
       if (count !== this.flags.size) {
+        const growth = this.level.rootWalks.find(w => !w.col.on && this.flags.has(w.flag));
         this.refreshWorld(false);
         const at = SITES[site];
         this.fx('heartpop', at.x, at.y + 0.8, at.z);
-        this.sfx('unlock', at.x, at.y, at.z);
+        const soundAt = growth ? SITES[growth.flag === CITY_WALK ? 'quay' : 'bed'] : at;
+        this.sfx(growth ? 'root_seat' : 'unlock', soundAt.x, soundAt.y, soundAt.z);
         this.save();
       }
     }

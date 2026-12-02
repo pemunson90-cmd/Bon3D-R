@@ -362,7 +362,12 @@ export class FrancisView {
     let lean = 0, armX = [0.1, 0.1], armZ = [0.12, -0.12], foreX = [-0.15, -0.15], headX = 0, headZ = 0, bodyY = 1.1, legX = [0, 0], sitT = 0, face = 0;
     const breathe = Math.sin(time * 2) * 0.03;
     switch (st) {
-      case 'teleCharge': lean = 0.35; armX = [0.9, 0.9]; foreX = [-0.6, -0.6]; legX = [Math.sin(time * 16) * 0.4, 0]; headX = -0.2; face = 2; break;
+      case 'teleCharge':
+        lean = b.aimLocked ? 0.62 : 0.35;
+        armX = b.aimLocked ? [-0.9, 0.65] : [0.9, 0.9];
+        foreX = [-0.6, -0.6]; headX = -0.2; face = 2;
+        legX = b.aimLocked ? [0, -0.38] : [Math.sin(time * 16) * 0.4, 0];
+        break;
       case 'charge': lean = 0.6; armX = [-1.4, -1.4]; armZ = [0.5, -0.5]; this.walk += dt * 16; legX = [Math.sin(this.walk) * 0.9, -Math.sin(this.walk) * 0.9]; face = 2; break;
       case 'teleStomp': { const k = Math.sin(time * 20) * 0.05; lean = -0.2; armX = [-2.9 + k, -2.9 - k]; armZ = [0.3, -0.3]; legX = [-0.7, 0]; bodyY = 1.2; face = 2; break; }
       case 'tired': lean = 0.55; armX = [0.3, 0.3]; foreX = [-0.1, -0.1]; headX = 0.4 + Math.sin(time * 5) * 0.08; bodyY = 1.0 + Math.sin(time * 5) * 0.04; face = 1; break;

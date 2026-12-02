@@ -45,7 +45,7 @@ export function audioCue(s: AudioScene): { track: string; level: number } {
   else if (s.mode === 'rail') track = 'rail';
   else if (s.mode === 'complete') track = 'reunion';
   else switch (s.zone) {
-    case 'town': case 'yard': case 'pub': case 'civic': case 'financial': case 'office': track = 'town'; break;
+    case 'town': case 'yard': case 'pub': case 'civic': case 'financial': case 'counting': case 'office': track = 'town'; break;
     case 'commons': track = 'arena'; break;
     case 'tributary':
     case 'attic': track = 'hollow'; break;

@@ -198,6 +198,30 @@ export function buildProp(ctx: PropCtx, p: PropDef) {
       add([at(box(0.6, 1.5, 0.6, 0x5a3a34), a * 0.5, 1.5, -bb * 0.3), at(box(0.75, 0.16, 0.75, C.dstone), a * 0.5, 2.3, -bb * 0.3)]);
       break;
     }
+    case 'timber_load': {
+      // The pale crosscuts identify the same freight at both ends of the run.
+      const load: THREE.BufferGeometry[] = [];
+      for (let row = 0; row < 3; row++) {
+        for (let log = 0; log < 3 - row; log++) {
+          const x = (log - 1 + row / 2) * 1.06, y = 0.56 + row * 0.91;
+          const length = 2.32 + ((row + log) % 3) * 0.12;
+          load.push(at(cyl(0.55, 0.55, length, 9, 0x73533b), x, y, 0, Math.PI / 2));
+          for (const side of [-1, 1]) {
+            const end = side * length / 2;
+            load.push(at(cyl(0.48, 0.48, 0.025, 9, 0xe1b37c), x, y, end, Math.PI / 2),
+              at(cyl(0.28, 0.28, 0.025, 9, 0xcda16f), x + 0.04, y, end + side * 0.023, Math.PI / 2));
+          }
+        }
+      }
+      for (const side of [-1, 1]) {
+        load.push(at(box(0.17, 2.78, 0.2, C.wood), side * 1.48, 1.39, 1.24));
+      }
+      add([...load, at(box(4.5, 1.08, 0.12, C.dwood), 0, 2.68, 1.36)]);
+      const [fx, fz] = fwd(1.43);
+      textBoard(ctx, p.text ?? '', fx, p.y + 2.68, fz, p.yaw, 4.41, 1.0,
+        {both: false, tw: 512, th: 96, bg: '#f0d7a2', fg: '#33271c', border: '#986638'});
+      break;
+    }
     case 'shopsign': {
       const [fx, fz] = fwd(0.25);
       add([at(box(3.4, 0.7, 0.12, C.dwood), 0, 0, 0.2), at(cyl(0.04, 0.04, 0.5, 4, C.iron), -1.4, 0.55, 0.2), at(cyl(0.04, 0.04, 0.5, 4, C.iron), 1.4, 0.55, 0.2)]);

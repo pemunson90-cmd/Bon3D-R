@@ -10,6 +10,9 @@ import { moonTexture } from './textures';
 import { buildProp, textBoard, PropCtx, Glow, Spinner, Emitter, C } from './props';
 import { buildSkirts, dressWorld, scatterFoliage, hangVines, moodLights } from './scenery';
 import { Effects, Glows, Shadows } from './effects';
+import { bookScale, bookTrolley } from './book-trolley';
+import { DOCKED, TROLLEY } from '../sim/counting-room';
+import { CITY_WALK } from '../sim/tributary';
 import { ActivityView } from './activities';
 import { buildTurnouts, railSpan, RAIL_WIDTH } from './rail-turnouts';
 import { PlayerView, FrancisView, BatView, LilithView, EnemyView, Mats, Speech, npcModel, cartModel, villainModel, vulnerableStars, bossTop } from './characters';
@@ -31,6 +34,7 @@ const ZONES: Record<string, Zone> = {
   civic: { fog: 0x303047, tint: 0xdfbbc1, near: 40, far: 172 },
   financial: { fog: 0x303447, tint: 0xc8c9a6, near: 35, far: 160 },
   office: { fog: 0x30272c, tint: 0xffe4c8, near: 9, far: 42 },
+  counting: { fog: 0x302d30, tint: 0xffddb0, near: 11, far: 41 },
   attic: { fog: 0x222936, tint: 0xaac8e6, near: 8, far: 40 },
   yard: { fog: 0x1f3030, tint: 0xb4e4d4, near: 38, far: 190 },
   rail: { fog: 0x1e2446, tint: 0xbcc6f4, near: 46, far: 220 },
@@ -69,6 +73,8 @@ export class WorldView {
   private spinners: Spinner[] = []; private emitters: Emitter[] = [];
   private gates: { def: GateDef; obj: THREE.Object3D }[] = [];
   private crates: { id: string; obj: THREE.Object3D }[] = [];
+  private trolleyBooks?: THREE.Mesh;
+  private scalePointer: THREE.Mesh;
   private blocks: { i: number; obj: THREE.Object3D }[] = [];
   private plates: { id: string; btn: THREE.Mesh; mat: THREE.MeshLambertMaterial; y: number }[] = [];
   private gongs: { id: string; flag: string; disc: THREE.Object3D; swing: number }[] = [];
@@ -81,7 +87,11 @@ export class WorldView {
   private npcs: { obj: THREE.Group; baseY: number; yaw: number; x: number; z: number; kind: string; name: string }[] = [];
   private crushers: { id: string; obj: THREE.Object3D; axis: string; x: number; z: number }[] = [];
   private waves: THREE.Group[] = []; private sparkDecals: THREE.Mesh[] = []; private kisses: THREE.Mesh[] = [];
-  private target!: THREE.Mesh; private chargeArrow!: THREE.Mesh; private sweepArc!: THREE.Mesh;
+  private target!: THREE.Mesh; private sweepArc!: THREE.Mesh;
+  private chargePath = new THREE.Group();
+  private chargeLane!: THREE.Mesh;
+  private chargeEnd!: THREE.Mesh;
+  private chargeStop!: THREE.Mesh;
   private dropMeshes: THREE.Mesh[] = [];
   private updraftRings: THREE.Mesh[] = [];
   private acc = 0; private steamAcc = 0; private r = rng(4242);
@@ -169,7 +179,20 @@ export class WorldView {
       }
       obj.position.set(c.home.x, c.home.y, c.home.z); S.add(obj); this.crates.push({ id: c.id, obj });
     }
-    L.blocks.forEach((_bl, i) => { const obj = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 1.2), this.dynMat('block')); S.add(obj); this.blocks.push({ i, obj }); });
+    const scale = bookScale(vc);
+    scale.dial.position.set(498, 3.12, 344.35);
+    S.add(scale.dial);
+    this.scalePointer = scale.pointer;
+    L.blocks.forEach((block, i) => {
+      let obj: THREE.Mesh;
+      if (block.id === TROLLEY) {
+        const trolley = bookTrolley(vc);
+        obj = trolley.obj;
+        this.trolleyBooks = trolley.books;
+      } else obj = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 1.2), this.dynMat('block'));
+      S.add(obj);
+      this.blocks.push({ i, obj });
+    });
     for (const pl of L.plates) {
       S.add(this.place(mk([at(cyl(pl.r, pl.r + 0.12, 0.1, 16, 0x565a68), 0, 0.05, 0), at(torus(pl.r * 0.92, 0.05, 0xb26c3c, Math.PI * 2, 4, 16), 0, 0.1, 0, Math.PI / 2)], vc), pl.pos.x, pl.pos.y, pl.pos.z));
       const mat = new THREE.MeshLambertMaterial({ color: 0xc23a3a });
@@ -275,8 +298,15 @@ export class WorldView {
     }
     this.target = new THREE.Mesh(new THREE.RingGeometry(0.75, 1.0, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x7dffff, transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide }));
     this.target.visible = false; S.add(this.target);
-    this.chargeArrow = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 17).rotateX(-Math.PI / 2).translate(0, 0, 8.5), new THREE.MeshBasicMaterial({ color: 0xff5a3a, transparent: true, opacity: 0.4, depthWrite: false, side: THREE.DoubleSide }));
-    this.chargeArrow.visible = false; S.add(this.chargeArrow);
+    const chargePaint = new THREE.MeshBasicMaterial({ color: 0xec8652, transparent: true, opacity: 0.48, depthWrite: false });
+    this.chargeLane = new THREE.Mesh(new THREE.PlaneGeometry(2, 1).rotateX(-Math.PI / 2).translate(0, 0, 0.5), chargePaint);
+    this.chargeEnd = new THREE.Mesh(new THREE.CircleGeometry(1, 10, Math.PI, Math.PI).rotateX(-Math.PI / 2), chargePaint);
+    this.chargeStop = new THREE.Mesh(new THREE.PlaneGeometry(2, 0.18).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial({ color: 0xffe5a4 }));
+    const chargeHeel = new THREE.Mesh(new THREE.CircleGeometry(1, 10, 0, Math.PI).rotateX(-Math.PI / 2), chargePaint);
+    chargeHeel.scale.setScalar(game.bosses.francis.chargeReach);
+    this.chargePath.add(chargeHeel, this.chargeLane, this.chargeEnd, this.chargeStop);
+    this.chargePath.visible = false; S.add(this.chargePath);
     this.sweepArc = new THREE.Mesh(new THREE.RingGeometry(0.6, 3.8, 20, 1, Math.PI / 2 - 1.9, 3.8).rotateX(Math.PI / 2) /* centred on +Z, her forward: it used to lie behind her */, new THREE.MeshBasicMaterial({ color: 0xff5a8a, transparent: true, opacity: 0.4, depthWrite: false, side: THREE.DoubleSide }));
     this.sweepArc.visible = false; S.add(this.sweepArc);
 
@@ -496,6 +526,9 @@ export class WorldView {
     // gates, crates, blocks, plates
     for (const g of this.gates) g.obj.position.y = g.def.pos.y - game.gateAmt[g.def.id] * (g.def.h + 0.4);
     for (const c of this.crates) c.obj.visible = !game.broken.has(c.id);
+    const docked = game.flags.has(DOCKED), loaded = docked && game.flags.has(CITY_WALK);
+    if (this.trolleyBooks) this.trolleyBooks.visible = loaded;
+    this.scalePointer.rotation.z = damp(this.scalePointer.rotation.z, loaded ? -1.18 : docked ? 0 : 1.18, 9, dt);
     for (const bl of this.blocks) { const c = game.blocks[bl.i].col.c; bl.obj.position.set(c.x, c.y, c.z); }
     for (const pl of this.plates) { const d = game.plateDown[pl.id]; pl.btn.position.y = damp(pl.btn.position.y, pl.y + (d ? 0.05 : 0.14), 18, dt); pl.mat.color.setHex(d ? 0x4fd87a : 0xc23a3a); }
     for (const g of this.gongs) { if (g.swing > 0) g.swing = Math.max(0, g.swing - dt * 0.5); g.disc.rotation.z = Math.sin(time * 11) * 0.5 * g.swing; }
@@ -614,8 +647,17 @@ export class WorldView {
     this.target.visible = B.bat.state === 'sonar';
     if (this.target.visible) { const k = 0.9 + 1.4 * Math.max(0, B.bat.t / (B.bat.sonarT || 1)); this.target.position.set(B.bat.target.x, BELFRY.y + 0.09, B.bat.target.z); this.target.scale.set(k, 1, k); this.target.rotation.y = time * 4; }
     const fr = B.francis;
-    this.chargeArrow.visible = fr.state === 'teleCharge' && Math.floor(time * 10) % 2 === 0;
-    if (fr.state === 'teleCharge') { this.chargeArrow.position.set(fr.pos.x, YARD.y + 0.08, fr.pos.z); this.chargeArrow.rotation.y = fr.yaw; }
+    this.chargePath.visible = fr.state === 'teleCharge';
+    if (this.chargePath.visible) {
+      this.chargePath.position.set(fr.pos.x, YARD.y + 0.08, fr.pos.z);
+      this.chargePath.rotation.y = fr.yaw;
+      this.chargeLane.scale.set(fr.chargeReach, 1, fr.chargeTravel);
+      this.chargeEnd.position.z = fr.chargeTravel;
+      this.chargeEnd.scale.set(fr.chargeReach, 1, fr.chargeReach);
+      this.chargeStop.visible = fr.aimLocked;
+      this.chargeStop.position.set(0, 0.012, fr.chargeTravel);
+      this.chargeStop.scale.x = fr.chargeReach;
+    }
     const li = B.lilith;
     this.sweepArc.visible = li.state === 'sweepTele' || (li.state === 'blinkTele' && Math.floor(time * 10) % 2 === 0);
     if (this.sweepArc.visible) { this.sweepArc.position.set(li.pos.x, HOLLOW.y + 0.08, li.pos.z); this.sweepArc.rotation.y = li.yaw; }

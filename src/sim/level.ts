@@ -5,6 +5,7 @@ import { V3, v3 } from './math';
 import { buildRail, railPos, RailGraph } from './rail';
 import type { ActivityDef, DoorDef } from './expansion-types';
 import { appendTributary, type RootWalk } from './tributary';
+import { appendCountingRoom } from './counting-room';
 import { appendCivic } from './civic';
 import { appendInteriors } from './interiors';
 import { appendCommons } from './commons';
@@ -61,6 +62,7 @@ export const OVERLOOK = v3(-86, 8, 0);
 const HOLLOW_PORCH = { x0: -56.6, z0: -13.4, x1: -51.4, z1: -8, y: 8 };
 
 export const ZONE_NAMES: Record<string, string> = {
+  counting: 'Financial Crypt / Counting Room',
   tributary: 'Mourning Wood / Tributary',
   civic: 'Necropolis / Civic Afterlife', financial: 'Financial Crypt', office: 'Dead Letter Office',
   pub: 'The Stiff Upper Lip', attic: 'The Longest Attic', commons: 'Last Orders Green',
@@ -78,6 +80,7 @@ export const ZONE_NAMES: Record<string, string> = {
 
 export function zoneAt(p: V3, prev: string): string {
   if (p.x > 275 && p.z < -145) return 'tributary';
+  if (p.x > 488 && p.z > 330 && p.z < 365) return 'counting';
   if (p.x > 445 && p.z > 315) return 'office';
   if (p.x > 129 && p.z < -48) return p.x >= 175 ? 'financial' : 'civic';
   if (p.x > 320 && p.z > 310) return p.x < 380 ? 'pub' : 'attic';
@@ -635,5 +638,6 @@ export function buildLevel(): Level {
   appendLastBellCommon(level);
   appendCivic(level, B);
   appendTributary(level, B);
+  appendCountingRoom(level, B);
   return level;
 }
