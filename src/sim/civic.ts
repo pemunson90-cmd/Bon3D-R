@@ -4,8 +4,9 @@ import { v3 } from './math';
 // Civic Afterlife is a compact campaign fit of the Necropolis quays prototype.
 // Local x runs from the roof ramps in the west to the bank across the canal.
 export const civicPoint = (x: number, y: number, z: number) => v3(155 + x, y, -72 + z);
-export const ROOF_ORDER = civicPoint(0.4, 4.2, -14);
-export const CANAL_ORDER = civicPoint(6, -2, -8);
+export const POSTAL_BOARD = v3(57.1, 0.5, -3.6);
+const ROOF_ORDER = civicPoint(0.4, 4.2, -14);
+const CANAL_ORDER = civicPoint(6, -2, -8);
 
 export const POSTAL_ORDERS = [
   { flag: 'civic_roof', label: 'Recover bridge order', pos: ROOF_ORDER },
@@ -55,7 +56,13 @@ export function appendCivic(level: Level, b: Builder) {
   b.ramp(161, 0, -60, 161, -2, -69, 5.9, 'stone');
   floor(3, -11, 9, 3, -2, 1.2, 'stone');
   floor(3, -11.5, 9.45, -11, 0.6, 3.8, 'brick');
-  floor(9, -11, 9.45, 3, 0.65, 3.85, 'brick');
+  floor(9, -11, 9.45, -0.88, 0.65, 3.85, 'brick');
+  floor(9, 2.88, 9.45, 3, 0.65, 3.85, 'brick');
+  // A fall from the span puts the player on the tidal shelf. Steps rejoin the towpath.
+  floor(9, -18, 19, 15, -3.22, 0.55, 'stone');
+  prop('civic_water', 14, -3.19, -1.5);
+  floor(8.9, 3.1, 11.2, 5.4, -2.2, 1.2, 'stone');
+  floor(8.5, 5.4, 11.2, 7.7, -1.2, 2.1, 'stone');
   floor(3, -11, 9, -4.5, 0.25, 1.08, 'iron');
   prop('shopsign', 6, 0.17, -4.35, 0, 'SIGNAL POST');
   sign('civic_canal', 7.9, 0, 13.5, 'Canal walk', ['Signal post below. Follow the sloping towpath, then fold into the culvert. Long coats and long legs are both discouraged.']);
@@ -70,7 +77,15 @@ export function appendCivic(level: Level, b: Builder) {
   floor(24, -13, 35, -5, 9, 9, 'tower');
   for (const x of [24.5, 27.5, 31.5, 34.5]) b.cyl(155 + x, 6.9, -75.5, 0.48, 6.9, 'stone');
   floor(23.5, -5, 35.5, -2.8, 7.35, 0.45, 'stone');
-  prop('shopsign', 30, 5, -4.85, 0, 'FINANCIAL CRYPT');
+  prop('shopsign', 30, 6.84, -2.7, 0, 'FINANCIAL CRYPT');
+  for (const [x, z, w, depth, height] of [[22.3, -16.8, 4.4, 4.2, 6], [31.5, -16.7, 8.5, 4.1, 8.6],
+    [36.6, -10.5, 4.5, 8, 5.2], [-18.8, -19.5, 6, 2.8, 7.5], [-6.8, -19.3, 3.8, 3, 9.3]]) {
+    floor(x - w / 2, z - depth / 2, x + w / 2, z + depth / 2, height, height, 'gothic');
+    b.prop('roof', 155 + x, height, -72 + z, 0, 1, { a: w / 2 + 0.15, b: depth / 2 + 0.15 });
+    for (const side of [-1, 1]) prop('civic_window', x + side * w * 0.22, height - 2.1, z + depth / 2 + 0.05);
+  }
+  for (const height of [2.4, 5.8, 8]) for (const z of [-11, -7]) prop('civic_window', 23.95, height, z, -Math.PI / 2);
+  prop('civic_clock', -9, 4.6, 0);
   floor(-12.5, -2, -5.5, 2, 4.6, 4.6, 'plaster2');
   prop('shopsign', -9, 3.05, 2.04, 0, 'DEAD LETTER OFFICE');
   for (const [x, z] of [[-16, 9], [-4, 4], [1.8, -4], [21.5, 7], [31.5, 2]]) prop('lamp', x, 0, z);
@@ -95,6 +110,18 @@ export function appendCivic(level: Level, b: Builder) {
     { id: 'nell', kind: 'ghost', name: 'Nell', pos: civicPoint(-3.5, 0, 8), yaw: 0.6 },
     { id: 'ledger', kind: 'vampire', name: 'Count Ledger', pos: civicPoint(30, 0, -1.5), yaw: 0 },
   );
+  // The old town well and the publican's awning form a second approach to the roof order.
+  level.updrafts.push({ id: 'updraft_well_post', pos: v3(41, 0, -4.6), r: 2.65, height: 7 });
+  b.floor(36.7, -9.04, 40.2, -6.95, 4.12, 0.22, 'plank');
+  b.prop('shopsign', 38.4, 3.72, -6.9, 0, 1, { text: 'ROOF POST' });
+  level.signs.push({ id: 'well_dispatch', title: 'Roof post', pos: v3(39.8, 0, -2.65), yaw: 0,
+    text: ['See the ledge above the pub? The old well still blows air under it. A Bone Wing can catch that draft and ride the roof post straight to Receiving in Necropolis.'] });
+  b.prop('sign', 39.8, 0, -2.65, 0, 1, { text: 'ROOF POST' });
+  level.doors.push({ id: 'well_roof_post', at: v3(38.5, 4.12, -7.88), to: civicPoint(0.3, 4.2, -12.2),
+    yaw: Math.PI, checkpoint: 'cp_receiving', label: 'Ride the roof post to Necropolis', needCapability: 'glide',
+    hint: 'Catch the well draft with the Bone Wing.', marker: 'draft' });
+  level.checkpoints.push({ id: 'cp_receiving', pos: civicPoint(0.1, 4.2, -11.9), name: 'Receiving Roof', yaw: Math.PI });
+
   // Match the window physically and visually at both ends of the night-post run.
   b.prop('shopsign', 465.6, 2.5, 340.9, 0, 1, { text: 'DEAD END PARCELS' });
   b.prop('shopsign', 402.5, 2.65, 338.5, 0, 1, { text: 'NIGHT POST' });
