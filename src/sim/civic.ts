@@ -50,6 +50,12 @@ export function appendCivic(level: Level, b: Builder) {
   floor(-12, -15.3, -10.7, -12.7, 5.78, 0.12, 'copper');
   prop('shopsign', -16, 3.4, -8.9, 0, 'ROOF DISPATCH');
   prop('shopsign', 0.5, 2.5, -8.9, 0, 'RECEIVING');
+  // Three stepped copper sorting hoods distinguish the roof from the bank towers.
+  // Solid backs sit beyond the landing and keep the existing roof routes open.
+  for (const [x, height] of [[-1.3, 1.4], [.2, 1.9], [1.7, 2.4]]) {
+    floor(x - .55, -17.8, x + .55, -17.1, 4.2 + height, height, 'copper');
+  }
+  prop('shopsign', 3.04, 3.35, -13.1, Math.PI / 2, 'RECEIVING');
   sign('civic_roof', -20.5, 0, 5.2, 'Roof walk', ['The bridge order is across the sorting yard. Take the ramp up, then jump east from the copper lip and hold Jump as you fall with the Bone Wing. The yard below leads back here.']);
 
   // Steep canal sides surround a low sorting culvert. Standing bodies hit its lintel.

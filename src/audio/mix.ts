@@ -49,7 +49,7 @@ export function audioCue(s: AudioScene): { track: string; level: number } {
     case 'commons': track = 'arena'; break;
     case 'tributary':
     case 'attic': track = 'hollow'; break;
-    case 'works': case 'belfry': case 'terraces': track = 'works'; break;
+    case 'industrial': case 'works': case 'belfry': case 'terraces': track = 'works'; break;
     case 'hollow': case 'threshold': track = s.reunited ? 'reunion' : 'hollow'; break;
     case 'rail': track = 'rail'; break;
     default: track = 'arena';

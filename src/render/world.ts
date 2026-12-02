@@ -14,6 +14,7 @@ import { bookScale, bookTrolley } from './book-trolley';
 import { DOCKED, TROLLEY } from '../sim/counting-room';
 import { CITY_WALK } from '../sim/tributary';
 import { ActivityView } from './activities';
+import { IndustrialView } from './industrial';
 import { buildTurnouts, railSpan, RAIL_WIDTH } from './rail-turnouts';
 import { PlayerView, FrancisView, BatView, LilithView, EnemyView, Mats, Speech, npcModel, cartModel, villainModel, vulnerableStars, bossTop } from './characters';
 import { RAIL_HALF_GAUGE, RAIL_HEIGHT, cartRiderLocal, cartPoint, cartPose } from '../sim/cart';
@@ -26,6 +27,7 @@ import { rng, lerp, v3 } from '../sim/math';
 
 interface Zone { fog: number; tint: number; near: number; far: number }
 const ZONES: Record<string, Zone> = {
+  industrial: { fog: 0x403d36, tint: 0xf4dab3, near: 30, far: 115 },
   arena: { fog: 0x1b2a38, tint: 0xb4cfe6, near: 40, far: 200 },
   town: { fog: 0x2c2238, tint: 0xe6c0c8, near: 38, far: 190 },
   commons: { fog: 0x343729, tint: 0xe2d2a1, near: 33, far: 180 },
@@ -60,6 +62,7 @@ export class WorldView {
   cart: THREE.Group;
   private cartWheels: THREE.Mesh;
   private readonly activities: ActivityView;
+  private readonly industrial = new IndustrialView();
   private readonly farScenery = new THREE.Group();
   hemi: THREE.HemisphereLight; sun: THREE.DirectionalLight; key: THREE.PointLight;
   sky: THREE.Mesh; moon: THREE.Mesh; mist: THREE.Mesh[] = []; clouds: THREE.Mesh;
@@ -107,6 +110,7 @@ export class WorldView {
     const L = game.level, S = this.scene;
     this.activities = new ActivityView(game);
     S.add(this.activities.group, this.farScenery);
+    S.add(this.industrial.group);
     const t0 = performance.now();
 
     // lights for characters and moving objects only (the world itself is baked and unlit)
@@ -511,6 +515,8 @@ export class WorldView {
     this.atmosphere(game, dt, time, cam, title);
     this.activities.group.visible = !title;
     if (!title) this.activities.update(game, time);
+    this.industrial.group.visible = !title;
+    if (!title) this.industrial.update(game, time);
     for (const s of this.spinners) (s.obj.rotation as unknown as Record<string, number>)[s.axis] += s.speed * dt;
     for (const em of this.emitters) {
       if ((em.x - cam.position.x) ** 2 + (em.z - cam.position.z) ** 2 > 250 ** 2) continue;
@@ -585,6 +591,9 @@ export class WorldView {
     }
     for (const c of this.crushers) { const off = game.crusherOff[c.id] ?? 0; if (c.axis === 'x') c.obj.position.x = c.x + off; else c.obj.position.z = c.z + off; }
     L.updrafts.forEach((u, i) => {
+      const active = !u.needFlag || game.flags.has(u.needFlag);
+      this.updraftRings[i].visible = active;
+      if (!active) return;
       this.updraftRings[i].rotation.y = time * 2;
       if (tick) { const a = this.r() * 6.28, rr = this.r() * u.r; fx.spawn({ shape: 'soft', x: u.pos.x + Math.cos(a) * rr, y: u.pos.y + this.r() * 2, z: u.pos.z + Math.sin(a) * rr, vy: 7, life: 1.2, size: 0.5, size2: 0.15, color: 0x9fd8ff }); }
     });
@@ -626,6 +635,7 @@ export class WorldView {
     this.player.fadeNearCamera(cameraDistance, upright, legacyJankEnabled(game.legacyJank, 'closeHeroPop'));
     const B = game.bosses;
     if (title) this.player.root.visible = false;
+    this.industrial.followPlayer(this.player.root, game, cameraDistance);
     this.francis.update(B.francis, dt, time, speech, alpha); this.bat.update(B.bat, dt, time, speech, alpha); this.lilith.update(B.lilith, dt, time, speech, alpha);
     const ab = game.activeBoss();
     this.stars.visible = !!ab && ab.vulnerable;

@@ -22,6 +22,7 @@ export class CameraRig {
   cam = new THREE.PerspectiveCamera(62, 16 / 9, 0.15, 900);
   yaw = Math.PI; pitch = 0.36; distCur = 5;
   target = new THREE.Vector3(0, 1, 13);
+  private quayLookOverridden = false;
   private shake = 0; private sinceLook = 9;
   private blend = 1; private fromP = new THREE.Vector3(); private fromL = new THREE.Vector3(); private lastMode = '';
   private curL = new THREE.Vector3();
@@ -205,6 +206,9 @@ export class CameraRig {
       }
     } else {
       const inMenu = g.mode !== 'play';
+      const atQuay = p.pos.x > 174 && p.pos.x < 178.5 && p.pos.z < -77.5 && p.pos.z > -85 && p.pos.y < 2;
+      if (!atQuay) this.quayLookOverridden = false;
+      else if (recenter || Math.abs(lookX) > 1e-4 || Math.abs(lookY) > 1e-4) this.quayLookOverridden = true;
       const sx = (o.invertX ? -1 : 1) * lookX, sy = (o.invertY ? -1 : 1) * lookY;
       if (!inMenu && (Math.abs(sx) > 1e-4 || Math.abs(sy) > 1e-4)) { this.yaw = wrapAngle(this.yaw - sx * o.sens); this.pitch = clamp(this.pitch + sy * o.sens, -0.4, 1.3); this.sinceLook = 0; }
       else this.sinceLook += dt;
@@ -215,6 +219,11 @@ export class CameraRig {
         const dy = boss.pos.y - p.pos.y, dh = Math.hypot(boss.pos.x - p.pos.x, boss.pos.z - p.pos.z);
         const wp = clamp(0.42 - Math.atan2(dy, dh + 3) * 0.75, -0.2, 0.75);
         this.pitch += (wp - this.pitch) * Math.min(1, dt * 4);
+      } else if (o.auto && !inMenu && !recenter && this.sinceLook > 1.3
+        && atQuay && !this.quayLookOverridden && p.speedH() < 1.6) {
+        // Resting at the planter reveals the roof across the gap. Manual look still wins.
+        this.yaw += wrapAngle(-1.78 - this.yaw) * Math.min(1, dt * 1.8);
+        this.pitch += (0.12 - this.pitch) * Math.min(1, dt * 1.8);
       } else if (o.auto && !inMenu && this.sinceLook > 1.3 && p.speedH() > 1.6) {
         const d = wrapAngle(Math.atan2(p.vel.x, p.vel.z) - this.yaw);
         if (Math.abs(d) < 2.5) this.yaw = wrapAngle(this.yaw + Math.sin(d) * dt * 1.15);

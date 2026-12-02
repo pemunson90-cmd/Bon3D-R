@@ -7,3 +7,9 @@ Backup scope: 21eed393d7d0fe25ba6dbb431f1467c4ac63e978 to codex/dot-campaign-wav
 Integration scope: Quay source through 48a9c8f, Industrial source through 937cac2, storage fix 33f8da1. Preserve five review features and Plot Twist. No packaged branch HTML, archived traces or vendors imported. Region owns buffered jump. No parallel rewrite.
 
 Next: create integration branch, commit checkpoint, resolve normal remote availability and scan, then port domain source and bounded checks.
+
+Backup complete: normal atomic non-force branch-only push succeeded; ls-remote confirmed both exact requested commits. Scan covered 30 outgoing commits and 181 commit/blob objects, including 16 binary blobs. No credential pattern matched; only author metadata matched personal-text patterns, all already present in public ancestry. No matched values were printed. Initial sandbox DNS issue was resolved by the normal permission boundary, not alternate transport.
+
+Source assembly: Quay domain commits 43140ac, 8f1f5f9, 90cc12e, 48721b2, b5a37fe; Industrial 4492611, 56d868c, c5ddcef, da3b43c; storage 33f8da1. Runtime deltas applied cleanly. Combined private profile now tries valid source pairs in documented precedence, never merges lanes or replaces valid local progress. Region branch currently ends at f0980d4, with no buffered-jump delivery. No motor rewrite performed. Next: typecheck, ten focused storage tests, standalone build and scoped browser scenarios.
+
+Region delivered independently portable d7b0b54 with its jump-state checkpoint reporting focused verification. Read exact diff and note, then ported only its player guard and seven tests. Preserved proportional torso steering and Poke. Later viewport work 952159d is outside this selected package and was not ported. No parallel jump rewrite.

@@ -1,0 +1,258 @@
+{
+  "targets": [
+    "21eed393d7d0fe25ba6dbb431f1467c4ac63e978",
+    "33ed6a8e350e15b696607d4f57b45a5e574c39d2"
+  ],
+  "remoteRefCount": 38,
+  "knownRemoteTips": 20,
+  "outgoingCommits": [
+    "33ed6a8e350e15b696607d4f57b45a5e574c39d2",
+    "68c8efbd5ddf95b75cca13df037f5f01f5ba28cd",
+    "27bebc3c2b751ad5ca4d90b0a6a7525624156a13",
+    "7cbb20e3c3004479fd1832bc22be5cdcd6f73a13",
+    "9cbdb841db8b101b9151941bb01890200b9a451f",
+    "21eed393d7d0fe25ba6dbb431f1467c4ac63e978",
+    "03772ecca6a2e5530f991ed0797952ba9368e1b4",
+    "a545198ba9cfada56467a2d08978f234409a8557",
+    "9bd49140a35f4b6cd1b5611d553fc3f309916420",
+    "0078b5e266b24d56d0380ed5b55f073bf9c58faa",
+    "3d84505a79b15bf18c923fb28012819b494279d6",
+    "7212052925c6308326406d770f2210a706708d33",
+    "64e95e09b5607ce35c1a21591f9e239c52482327",
+    "d9aab2e07e17cc11cb299da8c369140c24056309",
+    "a2890376d242d9899f80519928e38d992a45246f",
+    "66726b7c525da4bfdcce443dc0d7eb4987c9a6c4",
+    "c2b7b4051d335206a8660ccfc08464d0431c2894",
+    "8041b863da42797b58d05420ba66b97904fffa67",
+    "92c8bd1bab541d1fd4ca8b2941f9b811b60f67e8",
+    "f372d8c78828a63656d7b5975c1fbba6adad679b",
+    "3b98f0985ba97dd9d1de6fbf9286c049a608f738",
+    "9626739c12a5caa3d0506db574226af6a4b4618f",
+    "1e84b6fc29bed1098f2985d32273477319e7a822",
+    "7c3e6cd4da8c27fe0c398893919d038f85f54366",
+    "18182db4dbd0f21cbbe8f663322ab909ae5d3610",
+    "53b74c580ad780ecc3c17da7d4ebb8a403bec9e0",
+    "5767ae89edb9d39b346d5a6b68d46a4833695a08",
+    "7047b8b59468863d095bdea6415a24383764cfc9",
+    "8487305f753dde8b36f7cf5ccd6e203462c018af",
+    "e5d75a2e0645f6d7aaf84ffa9100f16250570d99"
+  ],
+  "objectsScanned": 181,
+  "binaryBlobs": 16,
+  "credentialFindings": [],
+  "personalMetadataFindings": [
+    {
+      "object": "33ed6a8e350e15b696607d4f57b45a5e574c39d2",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "68c8efbd5ddf95b75cca13df037f5f01f5ba28cd",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "27bebc3c2b751ad5ca4d90b0a6a7525624156a13",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "7cbb20e3c3004479fd1832bc22be5cdcd6f73a13",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "9cbdb841db8b101b9151941bb01890200b9a451f",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "21eed393d7d0fe25ba6dbb431f1467c4ac63e978",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "03772ecca6a2e5530f991ed0797952ba9368e1b4",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "a545198ba9cfada56467a2d08978f234409a8557",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "9bd49140a35f4b6cd1b5611d553fc3f309916420",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "0078b5e266b24d56d0380ed5b55f073bf9c58faa",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "3d84505a79b15bf18c923fb28012819b494279d6",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "7212052925c6308326406d770f2210a706708d33",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "64e95e09b5607ce35c1a21591f9e239c52482327",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "d9aab2e07e17cc11cb299da8c369140c24056309",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "a2890376d242d9899f80519928e38d992a45246f",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "66726b7c525da4bfdcce443dc0d7eb4987c9a6c4",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "c2b7b4051d335206a8660ccfc08464d0431c2894",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "8041b863da42797b58d05420ba66b97904fffa67",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "92c8bd1bab541d1fd4ca8b2941f9b811b60f67e8",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "f372d8c78828a63656d7b5975c1fbba6adad679b",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "3b98f0985ba97dd9d1de6fbf9286c049a608f738",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "9626739c12a5caa3d0506db574226af6a4b4618f",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "1e84b6fc29bed1098f2985d32273477319e7a822",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "7c3e6cd4da8c27fe0c398893919d038f85f54366",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "18182db4dbd0f21cbbe8f663322ab909ae5d3610",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "53b74c580ad780ecc3c17da7d4ebb8a403bec9e0",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "5767ae89edb9d39b346d5a6b68d46a4833695a08",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "7047b8b59468863d095bdea6415a24383764cfc9",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "8487305f753dde8b36f7cf5ccd6e203462c018af",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    },
+    {
+      "object": "e5d75a2e0645f6d7aaf84ffa9100f16250570d99",
+      "path": "(commit metadata)",
+      "categories": [
+        "email-like metadata or text"
+      ]
+    }
+  ],
+  "method": "Reachability difference against all advertised origin tips available locally. Raw commit objects and blobs scanned without printing matched values. Binary contents scanned as bytes.",
+  "personalReview": "Only author/committer email metadata matched. All identities already occur in the existing public ancestor history. No personal text/path findings in outgoing blobs.",
+  "credentialReview": "No configured credential patterns matched; no guarantee of universal secret detection."
+}

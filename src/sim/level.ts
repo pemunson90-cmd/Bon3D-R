@@ -6,6 +6,7 @@ import { buildRail, railPos, RailGraph } from './rail';
 import type { ActivityDef, DoorDef } from './expansion-types';
 import { appendTributary, type RootWalk } from './tributary';
 import { appendCountingRoom } from './counting-room';
+import { appendIndustrial } from './industrial';
 import { appendCivic } from './civic';
 import { appendInteriors } from './interiors';
 import { appendCommons } from './commons';
@@ -26,7 +27,7 @@ export interface GongDef { id: string; pos: V3; flag: string; yaw: number }
 export interface LeverDef { id: string; pos: V3; flag: string; yaw: number }
 export interface BlockDef { id: string; col: Collider; home: V3; min: V3; max: V3; caged: boolean }
 export interface PadDef { id: string; pos: V3; r: number; power: number }
-export interface UpdraftDef { id: string; pos: V3; r: number; height: number }
+export interface UpdraftDef { id: string; pos: V3; r: number; height: number; needFlag?: string }
 export interface CheckpointDef { id: string; pos: V3; yaw: number; name: string; needFlag?: string }
 export interface LatchDef { id: string; pos: V3; flag: string; group: string }
 export interface SignDef { id: string; pos: V3; yaw: number; title: string; text: string[] }
@@ -62,6 +63,7 @@ export const OVERLOOK = v3(-86, 8, 0);
 const HOLLOW_PORCH = { x0: -56.6, z0: -13.4, x1: -51.4, z1: -8, y: 8 };
 
 export const ZONE_NAMES: Record<string, string> = {
+  industrial: 'Industrial Reanimation / Fitting Line',
   counting: 'Financial Crypt / Counting Room',
   tributary: 'Mourning Wood / Tributary',
   civic: 'Necropolis / Civic Afterlife', financial: 'Financial Crypt', office: 'Dead Letter Office',
@@ -79,6 +81,7 @@ export const ZONE_NAMES: Record<string, string> = {
 };
 
 export function zoneAt(p: V3, prev: string): string {
+  if (p.x > 590 && p.z > -5 && p.z < 45) return 'industrial';
   if (p.x > 275 && p.z < -145) return 'tributary';
   if (p.x > 488 && p.z > 330 && p.z < 365) return 'counting';
   if (p.x > 445 && p.z > 315) return 'office';
@@ -639,5 +642,6 @@ export function buildLevel(): Level {
   appendCivic(level, B);
   appendTributary(level, B);
   appendCountingRoom(level, B);
+  appendIndustrial(level, B);
   return level;
 }

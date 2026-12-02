@@ -22,22 +22,30 @@ export class MemoryKV implements KV {
 }
 
 /** The tributary may share an origin with the pinned campaign. Give it private progress slots. */
-export function tributaryStorage(source: KV, prefix = 'tributary.', importPrefix = ''): KV {
+export function tributaryStorage(source: KV, prefix = 'tributary.', importPrefix: string | readonly string[] = ''): KV {
   const local: KV = {
     getItem: key => source.getItem(prefix + key),
     setItem: (key, value) => source.setItem(prefix + key, value),
     removeItem: key => source.removeItem(prefix + key),
   };
-  const initialized = 'profile.ready';
   try {
-    if (!local.getItem(initialized)) {
-      // Import primary and backup from one profile, even if only one slot exists.
-      const origin = source.getItem(importPrefix + SAVE_KEY) || source.getItem(importPrefix + BACKUP_KEY) ? importPrefix : '';
+    // Old profile.ready markers may predate any save. Either valid local slot owns
+    // this profile; otherwise retry import on boot, even after an empty first visit.
+    if (!parse(local.getItem(SAVE_KEY)) && !parse(local.getItem(BACKUP_KEY))) {
+      const preferred = typeof importPrefix === 'string' ? [importPrefix] : importPrefix;
+      const origin = [...preferred, ''].find(p =>
+        parse(source.getItem(p + SAVE_KEY)) || parse(source.getItem(p + BACKUP_KEY)));
+      if (origin === undefined) return local;
+      // Keep damaged local bytes for recovery before replacing them. Never mix
+      // valid progress from different source profiles.
       for (const key of [SAVE_KEY, BACKUP_KEY]) {
         const legacy = source.getItem(origin + key);
-        if (legacy && local.getItem(key) === null) local.setItem(key, legacy);
+        if (!parse(legacy)) continue;
+        const previous = local.getItem(key);
+        const archive = 'profile.preimport.' + key;
+        if (previous && local.getItem(archive) === null) local.setItem(archive, previous);
+        local.setItem(key, legacy!);
       }
-      local.setItem(initialized, '1');
     }
   } catch { /* The usual save/load status still reports unavailable persistence. */ }
   return local;

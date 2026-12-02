@@ -31,7 +31,13 @@ async function boot() {
   const canvas = document.getElementById('game') as HTMLCanvasElement;
   const touchRoot = document.getElementById('touch')!, uiRoot = document.getElementById('ui')!, bootEl = document.getElementById('boot')!;
   const kv = storage();
-  const settings = loadSettings(kv);
+  const profile = tributaryStorage(kv, 'connected-playtest-20261202.', [
+    'quay-ledger-stair-20261202.', 'industrial-readability-20261202.', 'industrial-air-20261202.',
+    'quay-readable-poke-20261202.', 'quay-input-parity-20261202.', 'quay-return-20261202.',
+    'feature-review-20261202.', 'tributary.',
+  ]);
+  // Inherit common preferences until this candidate has its own settings.
+  const settings = loadSettings({ ...profile, getItem: key => profile.getItem(key) ?? kv.getItem(key) });
   const params = new URLSearchParams(location.search);
   const forceGL = params.get('gl') === '1';
 
@@ -43,7 +49,7 @@ async function boot() {
   }
   console.info(`[Bon3D/R] renderer backend: ${gfx.info.backend} | adapter: ${gfx.info.adapter} | three r${gfx.info.three}${gfx.info.note ? ' | ' + gfx.info.note : ''}`);
 
-  const game = new Game(tributaryStorage(kv, 'feature-review-20261202.', 'tributary.'));
+  const game = new Game(profile);
   const world = new WorldView(game);
   const cam = new CameraRig();
   const input = new Input(canvas, touchRoot);
@@ -83,7 +89,7 @@ async function boot() {
       game.textSpeed = 48 * settings.textSpeed;
       game.aimAssist = settings.aimAssist;
       game.legacyJank = settings.legacyJank;
-      saveSettings(kv, settings);
+      saveSettings(profile, settings);
       resize();
     },
     reloadWith(gl: boolean) { const u = new URL(location.href); if (gl) u.searchParams.set('gl', '1'); else u.searchParams.delete('gl'); location.href = u.toString(); },
@@ -115,7 +121,8 @@ async function boot() {
   document.addEventListener('fullscreenchange', () => setTimeout(resize, 80));
   app.applySettings();
 
-  input.onDevice = () => { game.player.cancelPendingPoke(); ui.refreshLabels(); };
+  // Device labels are presentation, not a gameplay interruption.
+  input.onDevice = () => { ui.refreshLabels(); };
   input.onGesture = () => { void audio.unlock(); };
   input.onPad = (on, id) => ui.toast(on ? `Controller connected: ${id.split('(')[0].trim()}` : 'Controller disconnected.', 'sys');
   gfx.onLost = msg => {
