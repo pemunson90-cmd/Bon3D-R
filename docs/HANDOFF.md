@@ -1,3 +1,5 @@
+Master campaign planning: [layout checkpoint](checkpoints/master-layout-20261202.md). The connected playable below remains the runtime baseline.
+
 Active connected playtest: [integration checkpoint](checkpoints/connected-review-20261202.md).
 
 Active independent review: [five-feature checkpoint](checkpoints/feature-review-20261202.md).

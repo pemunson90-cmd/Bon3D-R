@@ -1,3 +1,27 @@
+# Bon3D/R master campaign amendment | 2026-12-02
+
+Status: **planning checkpoint on the master layout branch**. This front amendment
+records new owner requirements. The map's selections and implementation assignments
+are not approved unless marked so. All earlier text below is preserved as provenance.
+
+| ID | Authority | Requirement |
+|---|---|---|
+| P43 | Pat, Dec 2 master campaign direction | Build a full, connected 3D adventure for Pat and friends to share privately at his discretion. No public publishing, marketing, release schedule, accounts, live services, or real personal/family details. Offline from first launch with all needed code/assets bundled locally. |
+| P44 | Pat, Dec 2 world and control direction | Modern playability with the character and density of a crafted N64 game, not linear corridors or open-world acreage. Design first-time access and rewarding revisits together. Smooth anatomy transitions are a primary feature; shape-specific actions should be responsive and clear across required inputs. |
+| P45 | Pat, Dec 2 approval | Aim at about 30 hours of meaningful first-time play for 100% completion; do not plan below 30. Going over is allowed when the content earns it. Do not use grind or travel padding. Separate direct, exploratory, and completionist clocks. |
+| P46 | Pat, Dec 2 build workflow | One approved master layout branch. Specialized branches reconcile their interfaces before integration. Every agent and subagent reads the current pinned PDD before work. Pat approves every assignment, its observable done criteria, and any change of design. Proposals, scripts and passing tests are not shipped game content. |
+| P47 | Pat, Dec 2 creative and quality direction | Build usable features and a coherent game first. Players should discover hidden things, remember useful routes and enjoy dialogue that serves the current scene. Verify the integrated game with the smallest useful set of checks. No unintended defects accepted as retro; optional harmless throwbacks must be deliberate. |
+| P48 | Pat, Dec 2 creative correction | The Bell-themed expansion was rejected. Preserve its historical build and useful mechanisms; do not treat it as a target area. The Plot Twist revision is the named candidate, not automatic approval of every theme, name, or remaining bell motif. |
+
+The [master world map](MASTER_WORLD_MAP_20261202.md) is the source of truth on this
+branch for the route graph, existing vs proposed regions, unlock sources and uses,
+provisional time budget, completion register, and open owner decisions. The approved
+planning item does not authorize game implementation, new sessions, pushes or deploys.
+This amendment does not replace the connected playtest's runtime or claim 30 hours
+are already built.
+
+---
+
 # Bon3D/R — PDD v0.4 continuation amendment
 Date: 2026-12-01. Owner: Pat. Synthesis: Marlow. This amendment supersedes conflicting scope/defaults in the preserved v0.3 below, which remains the historical vertical-slice contract. Game release milestones and PDD version numbers are separate.
 

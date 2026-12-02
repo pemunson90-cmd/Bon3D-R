@@ -1,3 +1,12 @@
+# Master campaign owner decisions | 2026-12-02
+
+The latest confirmed design rulings P43-P48 are in the front amendment of
+[the PDD](docs/Bon3D-R_PDD_v0.4.md). Candidate routes, numbers other than the 30-hour
+floor, finale and equipment choices are not rulings. See the
+[master world map](docs/MASTER_WORLD_MAP_20261202.md) for the open decisions.
+
+---
+
 # Bon3D/R: decision log
 
 Every default taken while building the slice, with the reason and how to undo it. IDs are stable.
