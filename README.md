@@ -4,6 +4,10 @@
 
 Open [Bon3D-R-Campaign.html](build/Bon3D-R-Campaign.html) from disk. Use a separate browser profile for a fresh run. The title and Options identify the build. Run `npm ci` and `npm run single` to rebuild it from this branch. See the [campaign checkpoint](docs/checkpoints/campaign-wave-20261202.md) for the route, evidence and review gaps.
 
+From Dead End, you can visit the residence and the well before you have everything you need. After Francis, look for the postal board at the north end of the station platform. Ride to Necropolis, find the Dead Letter Office and see how far your current body can take you. The Belfry train still boards at the original platform.
+
+For a movement comparison after earning Wing, start Last Flight on Bone Dial Crest. Try the standing takeoff first, then roll toward the lip, jump, unfold in the air and hold Jump on descent. The finish shows the time for each run. On keyboard use C and Space. On Xbox use LB and A.
+
 ## Plot Twist local playable
 
 Open [Bon3D-R-Plot-Twist.html](build/Bon3D-R-Plot-Twist.html) in a desktop browser. The title screen shows **v0.2B Plot Twist | 2026-12-02**. From Dead End, take the southeast opening, follow the giant calipers east to the Repossession Grounds and read the Plot Inspector's clipboard. After Francis returns your legs, complete Plot Inspection to open the return draft at the mast.
