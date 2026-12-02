@@ -1,5 +1,9 @@
 # Bon3D/R
 
+## Civic Afterlife local playable
+
+Open [Bon3D-R-Civic-Afterlife.html](build/Bon3D-R-Civic-Afterlife.html). Once Francis returns your legs, go to Dead End station and use the postal board at the north end of the platform. The regular boarding point still serves Belfry Works. The night train takes you to Mabel's Dead Letter Office. [Campaign checkpoint and play evidence](docs/checkpoints/civic-returns.md)
+
 ## Plot Twist local playable
 
 Open [Bon3D-R-Plot-Twist.html](build/Bon3D-R-Plot-Twist.html) in a desktop browser. The title screen shows **v0.2B Plot Twist | 2026-12-02**. From Dead End, take the southeast opening, follow the giant calipers east to the Repossession Grounds and read the Plot Inspector's clipboard. After Francis returns your legs, complete Plot Inspection to open the return draft at the mast.

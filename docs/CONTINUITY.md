@@ -86,3 +86,7 @@ C22-C25 above describe historical Preview 4. The local Plot Twist standalone con
 | C28 | Plot Inspection asks the hero to use both body forms along the established route, file a report, earn a favor, restore ribs and unlock the inspection return draft. | Activity description, reward and return prompt |
 
 No shifting-plot simulation, new Mortimer dialogue, actual measurement system or predecessor history is asserted. The existing Preview 4 standalone HTML still contains C22-C25.
+
+## Provisional on-screen Civic Afterlife material
+
+In this branch Mabel files the bridge and signal orders at the Dead Letter Office. Nell can share dinner with her sister after the crossing opens. The Lodger receives parcels in the Dead End residence when the mail run resumes. These are reviewable campaign fittings from the Necropolis discovery work. [Playable and provenance](checkpoints/civic-returns.md)

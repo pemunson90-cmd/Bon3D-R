@@ -139,3 +139,7 @@ preview. Those remain future work subject to the existing product scope and owne
 On 2026-12-02 the local branch packaged X70 and X71. The [continuation note](docs/checkpoints/dot-plot-twist-20261202.md) records the geometry check and both draft states.
 
 See P39-P42 in the PDD and `docs/CREATIVE_REVISION_01.md` for authority, actual changes and outstanding acceptance. X61/X67/X68 remain historical Preview 4 facts, not current creative requirements. No new gameplay mechanics or owner acceptance are claimed.
+
+## Civic Afterlife branch, 2026-12-02
+
+Use a separate postal boarding point on the existing Dead End platform. The original Belfry departure and fork keep their controls. Two orders issue one optional clearance for the crossing, Crypt train and residence hatch. A Wing-powered approach from the old well can reach the receiving roof independently. Provisional city fittings and points of integration are recorded in the [campaign checkpoint](docs/checkpoints/civic-returns.md).

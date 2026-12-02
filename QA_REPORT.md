@@ -1,5 +1,7 @@
 # Bon3D/R: QA report
 
+The [Civic Afterlife browser check](docs/checkpoints/civic-returns.md#playable-and-evidence) records an earned Legs/Wing journey, both original rail branches, clearance across reload, the open crossing, Crypt service and two distinct returns to old Dead End landmarks.
+
 ## Plot Twist local candidate, 2026-12-02
 
 The [local QA checkpoint](docs/checkpoints/dot-plot-twist-20261202.md) records the standalone checksums, nine affected simulation checks, renderer coverage and the save/reload return. See the [locked draft](docs/qa/screens/plot-twist-locked-draft.jpg) and [high-road calipers](docs/qa/screens/plot-twist-calipers.jpg) captured from the packed HTML.

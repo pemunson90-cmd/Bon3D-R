@@ -1,5 +1,7 @@
 # Bon3D/R: design baseline of the built slice
 
+Civic Afterlife branch baseline: postal trains, the Dead End well roof post and the two-order clearance share the campaign's anatomy, checkpoints and saved flags. [Playable and measurements](docs/checkpoints/civic-returns.md)
+
 ## Plot Twist local build, 2026-12-02
 
 The Repossession Grounds use the existing timed form course. Plot Inspection has an 85-second limit, a health refill, a favor and a return draft. The locked draft names the inspection. The separate local HTML includes the inspector, markers, mast and calipers. The branch retains the terrain, checkpoint, save IDs and the cylindrical caliper collider. The [continuation note](docs/checkpoints/dot-plot-twist-20261202.md) gives the measured geometry and playable evidence.
