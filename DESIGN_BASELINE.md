@@ -1,5 +1,9 @@
 # Bon3D/R: design baseline of the built slice
 
+## Provisional forest expedition
+
+The tributary uses the existing Heart On action to grow two persistent, walkable connections, first at the forest creek and then between the Financial Crypt bank and Receiving roof. [Playable scope](docs/checkpoints/mourning-wood-20261202.md)
+
 ## Plot Twist local build, 2026-12-02
 
 The Repossession Grounds use the existing timed form course. Plot Inspection has an 85-second limit, a health refill, a favor and a return draft. The locked draft names the inspection. The separate local HTML includes the inspector, markers, mast and calipers. The branch retains the terrain, checkpoint, save IDs and the cylindrical caliper collider. The [continuation note](docs/checkpoints/dot-plot-twist-20261202.md) gives the measured geometry and playable evidence.

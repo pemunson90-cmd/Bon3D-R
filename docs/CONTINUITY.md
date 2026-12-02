@@ -90,3 +90,6 @@ No shifting-plot simulation, new Mortimer dialogue, actual measurement system or
 ## Private campaign prototype | 2 December 2026
 
 Within this build, Mabel is the night clerk and the Dead Letter Office needs two postal orders. Filing them reopens the crossing, Crypt service and Dead End parcel hatch. Nell, Count Ledger and the Lodger react to the outcome. This is a local adaptation of the earlier quays prototype for creative review. The larger city, final game ending and Plot Twist names remain open.
+
+## Tributary candidate
+In this local experiment, Count Ledger can see his porter's trolley reach Receiving once a crown seed grows at the quay. This is conditional dialogue for a provisional route. [Expedition checkpoint](checkpoints/mourning-wood-20261202.md)

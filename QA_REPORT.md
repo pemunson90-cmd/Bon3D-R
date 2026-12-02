@@ -1,5 +1,9 @@
 # Bon3D/R: QA report
 
+## Mourning Wood tributary
+
+Both orders of the creek puzzle and the return to Receiving passed on the separate forest HTML, including a missed crossing, mid-puzzle Continue and a reload after planting in the city. [Browser evidence and hardware gaps](docs/checkpoints/mourning-wood-20261202.md)
+
 ## Plot Twist local candidate, 2026-12-02
 
 The [local QA checkpoint](docs/checkpoints/dot-plot-twist-20261202.md) records the standalone checksums, nine affected simulation checks, renderer coverage and the save/reload return. See the [locked draft](docs/qa/screens/plot-twist-locked-draft.jpg) and [high-road calipers](docs/qa/screens/plot-twist-calipers.jpg) captured from the packed HTML.

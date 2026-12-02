@@ -143,3 +143,6 @@ See P39-P42 in the PDD and `docs/CREATIVE_REVISION_01.md` for authority, actual 
 ## Local campaign candidate | 2 December 2026
 
 Keep one dedicated campaign standalone. Existing torso speed can carry into standing and glide when the player keeps moving forward. Last Flight accepts both launch forms. Add the optional postal departure beside the original Dead End service after Francis, with an early canal order and a later Wing return. The parcel permit changes routes in both towns. Face the player and camera toward the office on arrival. These defaults are for private play review. [Campaign review](docs/CAMPAIGN_REVIEW.md)
+
+### Mourning Wood expedition candidate
+Keep the 21eed39 campaign HTML and receipts pinned. Reuse the original forest study's crown seed for a walkable city shortcut. Use separate forest save slots and a standalone with its own name. Region layout and reward remain provisional. [Decision and playable evidence](docs/checkpoints/mourning-wood-20261202.md)

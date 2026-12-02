@@ -1,8 +1,12 @@
 # Bon3D/R
 
+## Mourning Wood expedition
+
+Open [Bon3D-R-Mourning-Wood.html](build/Bon3D-R-Mourning-Wood.html). With Heart On and the Crypt crossing permit, take the timber landing from Financial Crypt. The forest can change a route in Necropolis. Build this branch with `npm ci` and `npm run single`. [Expedition playcheck](docs/checkpoints/mourning-wood-20261202.md)
+
 ## Private campaign candidate
 
-Open [Bon3D-R-Campaign.html](build/Bon3D-R-Campaign.html) from disk. Use a separate browser profile for a fresh run. The title and Options identify the build. Run `npm ci` and `npm run single` to rebuild it from this branch. See the [campaign checkpoint](docs/checkpoints/campaign-wave-20261202.md) for the route, evidence and review gaps.
+Open [Bon3D-R-Campaign.html](build/Bon3D-R-Campaign.html) from disk. Use a separate browser profile for a fresh run. The title and Options identify the build. The pinned campaign branch at `21eed39` rebuilds this file. See the [campaign checkpoint](docs/checkpoints/campaign-wave-20261202.md) for the route, evidence and review gaps.
 
 From Dead End, you can visit the residence and the well before you have everything you need. After Francis, look for the postal board at the north end of the station platform. Ride to Necropolis, find the Dead Letter Office and see how far your current body can take you. The Belfry train still boards at the original platform.
 
