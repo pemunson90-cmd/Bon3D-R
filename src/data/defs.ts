@@ -32,13 +32,13 @@ export const SKILLS: Record<string, SkillDef> = {
   thrust: {
     id: 'thrust', name: 'Pelvic Thrust', requiredCapabilityIds: ['thrust'], forms: ['torso', 'upright'], actionId: 'attack',
     tooltip: 'Lunge sword-first. Cuts brambles, pops crates, pokes anything that deserves it.',
-    how: 'Press {attack}. Works in any shape. No hands required.',
+    how: 'Press {attack} in either shape. Tap just before the next Poke is ready to follow up. No hands required.',
     history: 'Your pelvis remembers: "lead with the hips" was the entire combat tutorial of the second game.',
   },
   stand: {
     id: 'stand', name: 'Stand-Up Routine', requiredCapabilityIds: ['stand'], forms: ['upright'], actionId: 'form',
     tooltip: 'Stand tall: higher jumps, levers, and dignity. Too tall for low pipes.',
-    how: 'Press {form} to stand up or fall to pieces.',
+    how: 'Press {form} to stand up or fall to pieces. Keep steering forward to carry a roll into a jump or glide.',
     history: 'Your knees remember: walking. You were fine at it. Not gifted. Fine.',
   },
   collapse: {

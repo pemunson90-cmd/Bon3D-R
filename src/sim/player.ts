@@ -53,6 +53,7 @@ export class Player {
   caps = new Set<string>(['roll', 'bounce']);
   rollPhase = 0;            // radians of visual rolling, driven by distance travelled
   private rollOnLanding = false;
+  private carryingRoll = false;
   airTime = 0;
   frozen = false;
   heartCd = 0;
@@ -62,6 +63,7 @@ export class Player {
   /** Clear everything that only makes sense in the middle of play. A new or loaded game starts clean: dying,
    *  quitting to the title inside the death timer and coming back used to leave the hero frozen for good. */
   resetTransient() {
+    this.carryingRoll = false;
     this.cancelPendingPoke();
     this.frozen = false; this.invuln = 0; this.knockT = 0; this.charging = false; this.charge = 0; this.boostT = 0;
     this.thrustT = 0; this.thrustCd = 0; this.thrustHit.clear(); this.gliding = false; this.glideT = 0; this.inUpdraft = false;
@@ -75,6 +77,7 @@ export class Player {
   headY(): number { return this.pos.y + TUNE.headUp; }
 
   teleport(x: number, y: number, z: number, yaw?: number) {
+    this.carryingRoll = false;
     this.cancelPendingPoke();
     this.pos.x = x; this.pos.y = y; this.pos.z = z;
     this.prev.x = x; this.prev.y = y; this.prev.z = z;
@@ -100,10 +103,12 @@ export class Player {
       this.gliding = false;
       this.rollOnLanding = !this.grounded && this.airTime > 0;
     }
+    this.carryingRoll = form === 'upright' && this.speedH() > TUNE.uprightSpeed;
     return true;
   }
 
   knock(fromX: number, fromZ: number, power = 6) {
+    this.carryingRoll = false;
     this.cancelPendingPoke();
     let dx = this.pos.x - fromX, dz = this.pos.z - fromZ;
     const l = hyp(dx, dz);
@@ -138,6 +143,10 @@ export class Player {
     const dirx = moving ? ix / im : 0, dirz = moving ? iz / im : 0;
     const v = this.vel;
     const sp = hyp(v.x, v.z);
+    const forwardSpeed = v.x * dirx + v.z * dirz;
+    if (this.carryingRoll && (sp <= T.uprightSpeed || inp.charge || im < 0.5 || forwardSpeed < sp * 0.75)) {
+      this.carryingRoll = false;
+    }
     const maxSp = upright ? T.uprightSpeed : T.torsoSpeed;
 
     if (moving) this.yaw = angleApproach(this.yaw, yawOf(ix, iz), (this.charging ? 14 : upright ? 16 : 9) * dt);
@@ -172,7 +181,7 @@ export class Player {
         }
       } else {
         // A rev keeps its carry after release. Less stick asks to slow a regular roll down.
-        const overspeedDrag = this.boostT > 0 ? 1.5 : upright ? 14 : 4;
+        const overspeedDrag = this.boostT > 0 ? 1.5 : upright && !this.carryingRoll ? 14 : 4;
         const excess = Math.max(0, speed - maxSp - overspeedDrag * dt);
         const target = excess > 0 && this.boostT > 0 ? maxSp + excess : maxSp * im + excess * im * im;
         const along = v.x * dirx + v.z * dirz;
@@ -227,6 +236,7 @@ export class Player {
     else if (inp.attack) this.pokeTicks = T.thrustBufferTicks;
     else if (this.pokeTicks > 0) this.pokeTicks--;
     if (startPoke) {
+      this.carryingRoll = false;
       const aimed = aim?.(this.yaw);
       if (aimed !== undefined) this.yaw = aimed;
       this.thrustT = T.thrustDuration; this.thrustCd = T.thrustCooldown; this.thrustHit.clear();
@@ -243,7 +253,9 @@ export class Player {
       if (!this.gliding) { this.gliding = true; emit('glide'); }
       if (!this.inUpdraft) this.glideT += dt;
       const gx = im > 0.05 ? dirx : Math.sin(this.yaw), gz = im > 0.05 ? dirz : Math.cos(this.yaw);
-      const tx = gx * T.glideSpeed, tz = gz * T.glideSpeed;
+      // Keep only velocity already travelling down the chosen line; banking or braking sheds it.
+      const glideSpeed = this.carryingRoll ? Math.max(T.glideSpeed, forwardSpeed - 4 * dt) : T.glideSpeed;
+      const tx = gx * glideSpeed, tz = gz * glideSpeed;
       const a = 10 * dt;
       const ddx = tx - v.x, ddz = tz - v.z;
       const dl = hyp(ddx, ddz);

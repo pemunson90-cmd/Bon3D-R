@@ -94,6 +94,9 @@ export class PlayerView {
   wings: { root: THREE.Group; fore: THREE.Group; side: number }[] = [];
   visRoll = 0; lastRoll = 0; walk = 0; flapT = 0; lastAir = 0; rb = 0; heading = 0; glideK = 0; standK = 0; lastForm = '';
   assembleT = 0; idleT = 0; showK = 0;
+  private assemblyPose = [this.torso, this.pelvis, this.swordPivot].map(part => ({
+    part, position: new THREE.Vector3(), rotation: new THREE.Quaternion(),
+  }));
   private fadeMaterials: THREE.Material[];
 
   constructor(m: Mats) {
@@ -165,7 +168,14 @@ export class PlayerView {
     this.root.visible = g.deadT <= 0 && !blink;
     const thrust = p.thrustT > 0 && !riding ? Math.sin((1 - p.thrustT / TUNE.thrustDuration) * Math.PI) : 0;
     this.sword.rotation.x = riding ? -1.1 : -0.16;
-    if (p.form !== this.lastForm) { this.assembleT = this.lastForm && !riding ? 0.3 : 0; this.lastForm = p.form; }
+    if (p.form !== this.lastForm) {
+      this.assembleT = this.lastForm && !riding ? 0.3 : 0;
+      this.lastForm = p.form;
+      for (const pose of this.assemblyPose) {
+        pose.position.copy(pose.part.position);
+        pose.rotation.copy(pose.part.quaternion);
+      }
+    }
     if (this.assembleT > 0) this.assembleT -= dt;
     const pop = this.assembleT > 0 ? 1 + Math.sin(this.assembleT / 0.3 * Math.PI) * 0.25 : 1;
     this.standK = damp(this.standK, upright ? 1 : 0, 16, dt);
@@ -179,8 +189,12 @@ export class PlayerView {
     this.lumbar.visible = has('lumbar');
     this.sword.visible = has('sword');
     this.kiss.visible = has('kissmark');
-    this.bundle.visible = has('legs') && !upright;
-    for (const l of this.legs) l.hip.visible = upright;
+    this.bundle.visible = has('legs') && this.standK < 0.99;
+    this.bundle.scale.setScalar(1 - this.standK);
+    for (const l of this.legs) {
+      l.hip.visible = has('legs') && this.standK > 0.01;
+      l.hip.scale.setScalar(this.standK);
+    }
     for (const w of this.wings) w.root.visible = has('wing');
 
     if (p.airJumps > this.lastAir) this.flapT = 0.36;
@@ -242,6 +256,14 @@ export class PlayerView {
       this.pelvis.rotation.set(this.visRoll - thrust * 0.5, 0, 0);
       this.swordPivot.rotation.y = this.rb * Math.PI / 2;
       this.lumbar.scale.y = 0.6;
+    }
+    if (this.assembleT > 0) {
+      const previousWeight = smooth(this.assembleT / 0.3);
+      for (const pose of this.assemblyPose) {
+        pose.part.position.lerp(pose.position, previousWeight);
+        pose.part.quaternion.slerp(pose.rotation, previousWeight);
+      }
+      for (const leg of this.legs) leg.hip.position.y = this.pelvis.position.y;
     }
   }
 }
