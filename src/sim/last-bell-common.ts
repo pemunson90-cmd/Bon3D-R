@@ -88,21 +88,21 @@ export function appendLastBellCommon(level: Level): void {
     level.signs.push({ id: `b1_${id}`, pos: v3(x, y(x, z), z), yaw, title, text });
     prop('sign', x, z, yaw, 1, title);
   };
-  sign('entry', 62.2, 8.6, 'LAST BELL COMMON', [
-    'An optional wander. The broad low path circles the practice bowl. The uphill path curls around the bell.',
+  sign('entry', 62.2, 8.6, 'PLOT TWIST', [
+    'Municipal burial allotments. Residents tend the plots they expect to occupy again. The low path circles the practice bowl; the high road leads to the survey frame.',
     'Both paths return to Dead End. Francis and the Franken Line are still in town.']);
   sign('bowl', 69, 20, 'ROLLING ROOM', [
     'A shallow bowl for rolling, braking and turning. Follow the pale dirt loop back to town whenever you like.',
-    'The bell marks the high road. The Finale Spire marks the way home.']);
+    'The giant calipers mark the high road. The Finale Spire marks the way home.']);
   sign('ridge', 87, 17, 'THE HIGH ROAD', [
-    'Follow the ridge around the bell, then down past the southern knoll. No wing required.',
-    'East beyond the bell: Bell Gardens. The long ridge and short meadow path both return to Quiet Corner.']);
+    'Follow the ridge around the giant calipers, then down past the southern knoll. No wing required.',
+    'East beyond the survey frame: the Repossession Grounds. The long ridge and short meadow path both return to Quiet Corner.']);
   sign('nook', 77, 41.7, 'QUIET CORNER', [
     'Someone put a bench behind the hill. For once, there is no admission charge.',
-    'West takes you back to town. East rejoins the bell loop.']);
+    'West takes you back to town. East rejoins the survey loop.']);
   sign('return', 58, 19.5, 'DEAD END / RETURN', ['Through the opening ahead: Dead End. Left through town: the Big Finish. South through town: Francis.'], Math.PI);
 
-  // The landmark is a copper bell hung in an open stone frame. No opaque roof over the walking path.
+  // Giant municipal measuring calipers hang inside the existing open survey frame.
   const by = y(89, 23);
   for (const x of [87.3, 90.7]) level.colliders.push(makeBox(`b1_bell_post_${x}`, x, by + 4.5, 23, 0.38, 4.8, 0.38, 'column'));
   level.colliders.push(makeBox('b1_bell_beam', 89, by + 9.1, 23, 2.2, 0.3, 0.55, 'copper'));
