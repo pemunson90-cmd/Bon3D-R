@@ -1,0 +1,53 @@
+{
+  "artifact": "Bon3D-R-Campaign.html",
+  "sha256": "b1df5c1a4b95f342e40333455cb8c7ec782b9ce9abcdb7fa11da9c0358e335ef",
+  "entry": "New Game in a fresh offline Chrome profile",
+  "input": "Existing Bot paths through the app fixed-step driver, title and rail menu clicks, no inventory grants or teleports",
+  "milestones": [
+    "New Game to first postal visit (55.02, 0.90, 0.05) mode=play zone=town form=upright hp=4 cp=cp_stationA",
+    "night post => (61.00, 1.61, 0.00) mode=rail zone=town form=upright hp=4 cp=cp_stationA",
+    "Dead Letter Office => (460.00, 0.48, 354.00) mode=play zone=office form=upright hp=4 cp=cp_dead_letter",
+    "Mabel => (459.01, 0.40, 347.12) mode=dialogue zone=office form=upright hp=4 cp=cp_dead_letter",
+    "Return to Civic => (146.00, 0.48, -67.80) mode=play zone=civic form=upright hp=4 cp=cp_central",
+    "signal order => (161.00, -1.50, -79.79) mode=play zone=civic form=torso hp=4 cp=cp_central",
+    "Board the Franken Line => (142.80, 0.88, -57.57) mode=choice zone=civic form=upright hp=4 cp=cp_central",
+    "Board the Franken Line => (61.00, 1.61, 0.03) mode=rail zone=town form=upright hp=4 cp=cp_stationA",
+    "roof post => (155.30, 4.68, -84.20) mode=play zone=civic form=upright hp=4 cp=cp_receiving",
+    "bridge order => (155.39, 4.60, -85.78) mode=play zone=civic form=upright hp=4 cp=cp_receiving",
+    "Dead Letter Office => (460.00, 0.48, 354.00) mode=play zone=office form=upright hp=4 cp=cp_dead_letter",
+    "Mabel => (459.03, 0.40, 347.13) mode=dialogue zone=office form=upright hp=4 cp=cp_dead_letter",
+    "parcel run => (402.50, 0.48, 344.20) mode=play zone=attic form=upright hp=4 cp=cp_attic",
+    "second visit complete {\"zone\":\"attic\",\"flags\":[\"civic_job\",\"civic_canal\",\"civic_roof\",\"civic_permit\"],\"friends\":[\"francis\",\"bat\"],\"bones\":[\"ribcage\",\"pelvis\",\"lumbar\",\"sword\",\"legs\",\"wing\"],\"cp\":\"cp_attic\"}",
+    "Return to Dead End => (32.60, 0.48, 7.90) mode=play zone=town form=upright hp=4 cp=cp_town",
+    "Board the Franken Line => (57.17, 0.90, 0.00) mode=choice zone=town form=upright hp=4 cp=cp_stationA",
+    "opening results {\"friends\":[\"francis\",\"bat\",\"lilith\"],\"objective\":\"The parcel run connects the Dead End residence to Mabel’s counter. Return through either hatch whenever you like.\",\"cp\":\"cp_threshold\",\"health\":4}"
+  ],
+  "afterFinalContinue": {
+    "complete": true,
+    "mode": "play",
+    "checkpoint": "cp_threshold",
+    "friends": [
+      "francis",
+      "bat",
+      "lilith"
+    ],
+    "bones": [
+      "ribcage",
+      "pelvis",
+      "lumbar",
+      "sword",
+      "legs",
+      "wing",
+      "kissmark"
+    ],
+    "postalFlags": [
+      "civic_job",
+      "civic_canal",
+      "civic_roof",
+      "civic_permit"
+    ],
+    "renderer": "WebGPU"
+  },
+  "pageErrors": [],
+  "webRequests": []
+}
