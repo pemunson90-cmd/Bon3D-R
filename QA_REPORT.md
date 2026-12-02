@@ -515,3 +515,7 @@ acted on was first reproduced by a test or confirmed in the source.
 ## Local campaign wave | 2 December 2026
 
 The [campaign checkpoint](docs/checkpoints/campaign-wave-20261202.md) records the exact packed-file checks, old-save journey through two visits, rendered dismount and hardware gaps. [Campaign review](docs/CAMPAIGN_REVIEW.md) describes how to repeat the player-facing checks.
+
+## Independent integrated feature pass, 2 December 2026
+
+Source/artifact commit 1c487c50f429f349e5ce0ce47088028308575e5e. Typecheck and 61-module standalone build passed. One scoped offline browser pass covered both forest/bank orders on WebGPU/WebGL2, touch/simulated-pad air steering, compact touch wayfinding, Francis and Continue. All principal scenarios reported no page exceptions or HTTP requests. A frozen arrival screenshot was diagnosed as an invulnerability-blink harness artifact, not a gameplay camera defect. [Receipts, limits and verdict](docs/checkpoints/feature-review-20261202.md). No new full campaign replay, physical device or listening acceptance.

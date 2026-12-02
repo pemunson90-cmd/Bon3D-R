@@ -1,0 +1,62 @@
+{
+  "base": "33ed6a8e350e15b696607d4f57b45a5e574c39d2",
+  "sourceCommit": "1c487c50f429f349e5ce0ce47088028308575e5e",
+  "branches": {
+    "controls": {
+      "ref": "refs/heads/codex/dot-feature-controls-20261202",
+      "sha": "92e923a1531e5abc589398aba465f4deb07c8abb",
+      "mergeBase": "33ed6a8e350e15b696607d4f57b45a5e574c39d2"
+    },
+    "counting": {
+      "ref": "refs/heads/codex/dot-feature-interior-20261202",
+      "sha": "00986f2ea141422d44591cd981f8e817aa4679c7",
+      "mergeBase": "33ed6a8e350e15b696607d4f57b45a5e574c39d2"
+    },
+    "wayfinding": {
+      "ref": "refs/heads/codex/dot-feature-wayfinding-20261202",
+      "sha": "d0b2a384174ddf12002a0a1e140d5a5484c07546",
+      "mergeBase": "33ed6a8e350e15b696607d4f57b45a5e574c39d2"
+    },
+    "audio": {
+      "ref": "refs/heads/codex/dot-feature-audio-20261202",
+      "sha": "bea93cad48f3fae2d694e4598c8e1b99a15c1b44",
+      "mergeBase": "33ed6a8e350e15b696607d4f57b45a5e574c39d2"
+    },
+    "encounter": {
+      "ref": "refs/heads/codex/dot-feature-encounter-20261202",
+      "sha": "9fd177e448897065446b051cb157776750f61345",
+      "mergeBase": "33ed6a8e350e15b696607d4f57b45a5e574c39d2"
+    }
+  },
+  "candidate": {
+    "path": "build\\Bon3D-R-Five-Feature-Review-20261202.html",
+    "bytes": 1256034,
+    "sha256": "67bc1a416d971289b2574bded35ebdfe65f8df8b6e00ab3e5277177a2bd2f970"
+  },
+  "preservedArtifacts": [
+    {
+      "path": "build/Bon3D-R-Campaign.html",
+      "bytes": 1237730,
+      "sha256": "8534e35043f686805e0334aa29e303bf3f38b657df1e5cf52ee717971350b519",
+      "unchanged": true
+    },
+    {
+      "path": "build/Bon3D-R-Mourning-Wood.html",
+      "bytes": 1247412,
+      "sha256": "852799dbfe29fb03d2183c607fe3e9671d71f81c610c01a450231b7e7d1687c3",
+      "unchanged": true
+    },
+    {
+      "path": "build/Bon3D-R-Plot-Twist.html",
+      "bytes": 1222245,
+      "sha256": "028ee9428a771ce676b0ccb1c0a554b3ae5db3023bc82e7cd9944e4863f440a2",
+      "unchanged": true
+    },
+    {
+      "path": "build/Bon3D-R.html",
+      "bytes": 1221890,
+      "sha256": "a0219708c98d2fb234842ffccd18edb5e6ee386619b3def889da1c36acf852b3",
+      "unchanged": true
+    }
+  ]
+}

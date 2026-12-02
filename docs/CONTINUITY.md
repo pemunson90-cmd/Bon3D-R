@@ -93,3 +93,7 @@ Within this build, Mabel is the night clerk and the Dead Letter Office needs two
 
 ## Tributary candidate
 In this local experiment, Count Ledger can see his porter's trolley reach Receiving once a crown seed grows at the quay. This is conditional dialogue for a provisional route. [Expedition checkpoint](checkpoints/mourning-wood-20261202.md)
+
+## Counting Room in the local review candidate
+
+The bank teller is Nell's sister and asks for the porter's book trolley to be pushed to the scale. The wicket opens onto the quay; after the grown quay route supplies the books, their weight allows a trip to the bank roof. These are authored local candidate facts inherited from the Counting Room source, not new predecessor canon or an animated porter/lift simulation. [Review provenance](checkpoints/feature-review-20261202.md). Other four features add no new lore.

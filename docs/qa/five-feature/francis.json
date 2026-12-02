@@ -1,0 +1,59 @@
+{
+  "start": {
+    "checkpoint": "cp_yard",
+    "form": "torso",
+    "bones": [
+      "ribcage",
+      "pelvis",
+      "lumbar",
+      "sword"
+    ],
+    "friends": []
+  },
+  "renderer": "WebGPU",
+  "ticks": 1136,
+  "warning": 117,
+  "visible": 117,
+  "locks": 36,
+  "charges": [
+    {
+      "origin": {
+        "x": 38,
+        "y": 0,
+        "z": 35
+      },
+      "predicted": 11.366666666666648,
+      "width": 3.4,
+      "steps": 62,
+      "actual": 11.366666666666667,
+      "stun": 2.7
+    },
+    {
+      "origin": {
+        "x": 37.29222197929225,
+        "y": 0,
+        "z": 23.73023275579034
+      },
+      "predicted": 15.033333333333342,
+      "width": 3.4,
+      "steps": 82,
+      "actual": 15.033333333333333,
+      "stun": 2.7
+    }
+  ],
+  "health": 4,
+  "form": "upright",
+  "friends": [
+    "francis"
+  ],
+  "rail": true,
+  "afterContinue": {
+    "friends": [
+      "francis"
+    ],
+    "form": "upright",
+    "rail": true
+  },
+  "errors": [],
+  "requests": []
+}

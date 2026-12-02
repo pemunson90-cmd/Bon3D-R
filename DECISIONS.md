@@ -146,3 +146,7 @@ Keep one dedicated campaign standalone. Existing torso speed can carry into stan
 
 ### Mourning Wood expedition candidate
 Keep the 21eed39 campaign HTML and receipts pinned. Reuse the original forest study's crown seed for a walkable city shortcut. Use separate forest save slots and a standalone with its own name. Region layout and reward remain provisional. [Decision and playable evidence](docs/checkpoints/mourning-wood-20261202.md)
+
+## Independent feature review, 2 December 2026
+
+Retain all five requested feature heads in an isolated review candidate. Compose private storage using feature-review-20261202. with copied forest/campaign import. Preserve original artifacts and branch refs. Recommend a quay composition follow-up; do not change geography or prompt priority from scripted navigation evidence alone. [Exact heads, causes and verdicts](docs/checkpoints/feature-review-20261202.md). No shared integration or release authorized.

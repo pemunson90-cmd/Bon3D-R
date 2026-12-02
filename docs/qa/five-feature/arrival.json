@@ -1,0 +1,14 @@
+{
+  "setup": "Debug placement at bank entrance only. Ordinary interaction and 150 normal simulation/render frames after arrival.",
+  "before": {
+    "invuln": 0.9000000000000015,
+    "visible": true,
+    "opacity": 1
+  },
+  "after": {
+    "invuln": -0.01666666666666634,
+    "visible": true,
+    "opacity": 1,
+    "zone": "counting"
+  }
+}

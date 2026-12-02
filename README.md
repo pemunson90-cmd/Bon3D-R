@@ -177,3 +177,7 @@ headless run.
 - [`LICENSES.md`](LICENSES.md): dependencies and asset provenance.
 - [`docs/CONTINUITY.md`](docs/CONTINUITY.md): the predecessor lore the slice has actually established.
 - [`docs/NATIVE_LANES.md`](docs/NATIVE_LANES.md): bounded independent session candidates and integration ownership.
+
+## Local five-feature review, 2 December 2026
+
+[Open the combined standalone](build/Bon3D-R-Five-Feature-Review-20261202.html). [Independent review and exact provenance](docs/checkpoints/feature-review-20261202.md). All five features are integrated locally; both forest/bank orders and focused input, sign and encounter checks passed. Human device/listening acceptance remains open. Earlier playables and source branches are unchanged. No push or deployment.

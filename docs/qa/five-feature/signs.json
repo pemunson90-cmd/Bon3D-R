@@ -1,0 +1,44 @@
+{
+  "artifact": "Bon3D-R-Five-Feature-Review-20261202.html",
+  "viewport": {
+    "width": 812,
+    "height": 375
+  },
+  "input": "emulated touch",
+  "samples": [
+    {
+      "name": "station",
+      "pos": [
+        190,
+        0.5606446585669644,
+        -60.249999999999886
+      ],
+      "distance": 6.329494450586193,
+      "prompt": "Board the Franken Line",
+      "zone": "financial",
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "nursery",
+      "pos": [
+        297.48888888889155,
+        0.4,
+        -168
+      ],
+      "distance": 6.790116273848352,
+      "prompt": null,
+      "zone": "tributary",
+      "renderer": "WebGL2 (fallback)"
+    }
+  ],
+  "returned": "cp_crypt",
+  "priorSlotsCompared": [
+    "bon3dr.save.v1",
+    "bon3dr.save.bak",
+    "tributary.bon3dr.save.v1",
+    "tributary.bon3dr.save.bak",
+    "tributary.profile.ready"
+  ],
+  "errors": [],
+  "requests": []
+}
