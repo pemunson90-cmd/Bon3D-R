@@ -149,8 +149,8 @@ export function buildTurnouts(graph: RailGraph): Turnout[] {
 
 export function railSpan(graph: RailGraph, turnouts: Turnout[], id: string): [number, number] {
   const seg = graph.segs[id];
-  let start = graph.nodes[seg.from].station ? -0.85 : 0;
-  let end = seg.length + (graph.nodes[seg.to].station ? 0.85 : 0);
+  let start = graph.nodes[seg.from].station && graph.nodes[seg.from].segs.length === 1 ? -0.85 : 0;
+  let end = seg.length + (graph.nodes[seg.to].station && graph.nodes[seg.to].segs.length === 1 ? 0.85 : 0);
   for (const t of turnouts) for (const p of t.ports) if (p.seg === id) {
     if (p.from) start = p.s; else end = p.s;
   }

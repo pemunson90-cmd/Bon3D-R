@@ -1107,6 +1107,10 @@ export class Game implements BossHost {
       const start = activity.stages[0];
       if (Math.abs(p.pos.y - p.r - start.pos.y) < 1.2) consider(start.pos, 1.8, `${this.flags.has(activity.flag) ? 'Replay' : 'Try'} ${activity.name}`, 'practice', () => this.startActivity(activity));
     }
+    consider(v3(57.1, 0.5, -3.6), 1.85, 'Board night post to Necropolis', 'board', () => {
+      if (!this.bones.has('legs') || !this.flags.has('rail_unlocked')) { this.hint('Postal service resumes when Francis reopens the line.'); return; }
+      this.board('stationA', 'seg_post');
+    });
     for (const n of this.level.npcs) consider(n.pos, 2.6, `Talk to ${n.name}`, 'talk', () => this.say(this.npcLines(n.id)));
     for (const s of this.level.signs) consider(s.pos, 2.1, 'Read', 'read', () => this.say(s.text.map(t => ({ who: s.title, text: t }))));
     for (const l of this.level.levers) {
@@ -1123,6 +1127,7 @@ export class Game implements BossHost {
     }
     if (this.flags.has('rail_unlocked')) {
       for (const st of Object.values(STATIONS)) {
+        if (st.id === 'crypt' && !this.flags.has('civic_permit')) continue;
         consider(st.platform, 3.0, `Board the Franken Line`, 'board', () => this.stationMenu(st.id));
       }
     }
@@ -1133,6 +1138,19 @@ export class Game implements BossHost {
   }
 
   private stationMenu(id: string) {
+    if (id === 'crypt') { this.board(id); return; }
+    if (id === 'central') {
+      const cleared = this.flags.has('civic_permit');
+      this.choice = { title: 'Last Stop Central', i: 0, cool: 0.3,
+        options: ['Ride to Dead End', cleared ? 'Ride to Financial Crypt' : 'Financial Crypt (awaiting orders)', 'Stay here'],
+        onPick: i => {
+          if (i === 0) this.board(id, 'seg_post');
+          if (i === 1 && cleared) this.board(id, 'seg_crypt');
+          if (i === 1 && !cleared) this.hint('Mabel has the missing orders on file at the Dead Letter Office.');
+        },
+      };
+      this.mode = 'choice'; return;
+    }
     const other = id === 'stationA' ? 'stationB' : 'stationA';
     if (this.stations.has(other) && this.stations.has(id)) {
       this.choice = {
@@ -1196,10 +1214,10 @@ export class Game implements BossHost {
   }
 
   // ───────────────────────── Franken Line ─────────────────────────
-  private parkCart() {
+  private parkCart(departure?: string) {
     const st = STATIONS[this.cart.at];
     const node = this.level.rail.nodes[st.node];
-    const seg = this.level.rail.segs[node.segs[0]];
+    const seg = this.level.rail.segs[departure ?? node.segs[0]];
     const dir = seg.from === node.id ? 1 : -1;
     railPos(seg, dir > 0 ? 0 : seg.length, this.cart.pos, this.cart.tan);
     this.cart.yaw = Math.atan2(this.cart.tan.x * dir, this.cart.tan.z * dir);
@@ -1227,10 +1245,10 @@ export class Game implements BossHost {
     p.grounded = floor !== null; p.gnx = normal.x; p.gny = normal.y; p.gnz = normal.z;
   }
 
-  board(stationId: string) {
+  board(stationId: string, departure?: string) {
     if (!this.flags.has('rail_unlocked')) return;
     const c = this.cart;
-    c.at = stationId; c.from = stationId; this.parkCart();
+    c.at = stationId; c.from = stationId; this.parkCart(departure);
     c.riding = true; c.hopHit.clear();
     for (const col of this.cartSolids) col.on = false;
     const seat = cartPoint(cartPose(c), cartRiderLocal(this.player.form === 'upright'), v3());
