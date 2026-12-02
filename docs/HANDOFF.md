@@ -1,3 +1,9 @@
+# Subsequent design and revision checkpoint (2026-12-01)
+
+The original handoff below remains historical execution context. Codex's published integration branch is `codex/bon3d-expanded-world-20261201` at `d83027c` (Preview 4); the original public baseline is unchanged at `d8f894b` on main. The separate `dev/plot-twist-20261201` branch contains an unbuilt creative revision; do not confuse it with the packaged Preview 4. See current PDD section 19, RUNNING_DESIGN_IDEAS.md, CREATIVE_CONVERGENCE.md, CREATIVE_REVISION_01.md and CODEX_BRANCH_INVENTORY_20261201.md. New owner direction P39-P42 covers contextual combat, Metroid + Sonic torso, anti-generic creative requirements and the first revision case. Before resuming, verify current heads and active work, then continue the authorized task rather than replaying the original kickoff. No tests/builds or gameplay changes performed by this documentation reconciliation.
+
+---
+
 # Astra / local Codex — Bon3D/R continuation handoff
 2026-12-01 | Owner Pat | Marlow | Start from design/expanded-world-20261201
 ## Mission
