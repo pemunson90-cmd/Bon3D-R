@@ -86,3 +86,7 @@ C22-C25 above describe historical Preview 4. The local Plot Twist standalone con
 | C28 | Plot Inspection asks the hero to use both body forms along the established route, file a report, earn a favor, restore ribs and unlock the inspection return draft. | Activity description, reward and return prompt |
 
 No shifting-plot simulation, new Mortimer dialogue, actual measurement system or predecessor history is asserted. The existing Preview 4 standalone HTML still contains C22-C25.
+
+## Private campaign prototype | 2 December 2026
+
+Within this build, Mabel is the night clerk and the Dead Letter Office needs two postal orders. Filing them reopens the crossing, Crypt service and Dead End parcel hatch. Nell, Count Ledger and the Lodger react to the outcome. This is a local adaptation of the earlier quays prototype for creative review. The larger city, final game ending and Plot Twist names remain open.

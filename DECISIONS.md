@@ -139,3 +139,7 @@ preview. Those remain future work subject to the existing product scope and owne
 On 2026-12-02 the local branch packaged X70 and X71. The [continuation note](docs/checkpoints/dot-plot-twist-20261202.md) records the geometry check and both draft states.
 
 See P39-P42 in the PDD and `docs/CREATIVE_REVISION_01.md` for authority, actual changes and outstanding acceptance. X61/X67/X68 remain historical Preview 4 facts, not current creative requirements. No new gameplay mechanics or owner acceptance are claimed.
+
+## Local campaign candidate | 2 December 2026
+
+Keep one dedicated campaign standalone. Existing torso speed can carry into standing and glide when the player keeps moving forward. Last Flight accepts both launch forms. Add the optional postal departure beside the original Dead End service after Francis, with an early canal order and a later Wing return. The parcel permit changes routes in both towns. Face the player and camera toward the office on arrival. These defaults are for private play review. [Campaign review](docs/CAMPAIGN_REVIEW.md)

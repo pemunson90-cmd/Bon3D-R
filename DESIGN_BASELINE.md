@@ -187,3 +187,7 @@ turns the effects off without changing other settings or progress.
 
 Predecessor lore is written only as scenes need it and recorded in
 [`docs/CONTINUITY.md`](docs/CONTINUITY.md) (P23). The villain has no name, face or motive (P/Q).
+
+## Connected campaign candidate | 2 December 2026
+
+The local candidate adds the Necropolis postal route and office-to-attic parcel run to the opening campaign. An earned Wing now pays off at a site the player can visit before the bat fight. Reassembling forward carries torso speed into the next move. The six-tick Poke buffer and clearance checks use the original controls. [Candidate and evidence](docs/checkpoints/campaign-wave-20261202.md)

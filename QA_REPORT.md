@@ -507,3 +507,7 @@ acted on was first reproduced by a test or confirmed in the source.
 - Signposts and decorative scenery (foliage, arches, trim) have no collision.
 - Progress is stored per browser and per address: the phone, the PC and `127.0.0.1` each keep their own save.
 - On a very slow device the simulation slows down rather than skipping time (at most five steps per frame).
+
+## Local campaign wave | 2 December 2026
+
+The [campaign checkpoint](docs/checkpoints/campaign-wave-20261202.md) records the exact packed-file checks, old-save journey through two visits, rendered dismount and hardware gaps. [Campaign review](docs/CAMPAIGN_REVIEW.md) describes how to repeat the player-facing checks.
