@@ -1240,7 +1240,7 @@ export class Game implements BossHost {
   private placeBesideCart(st: typeof STATIONS[string]) {
     const p = this.player, normal = v3(0, 1, 0);
     const floor = surfaceBelow(this.cols, st.platform.x, st.platform.y, st.platform.z, 2, normal);
-    p.teleport(st.platform.x, floor === null ? st.platform.y + 0.2 : floor + p.r, st.platform.z);
+    p.teleport(st.platform.x, floor === null ? st.platform.y + 0.2 : floor + p.r, st.platform.z, st.arrivalYaw);
     p.jumpBuf = 0; p.coyote = 0; p.airTime = 0; p.landSquash = 0;
     p.grounded = floor !== null; p.gnx = normal.x; p.gny = normal.y; p.gnz = normal.z;
   }
@@ -1365,6 +1365,6 @@ export class Game implements BossHost {
     this.mode = 'play';
     this.activateCheckpoint(st.checkpoint, false);
     this.sfx('arrive'); this.toast(`${st.name}. Mind the gap.${this.saveFailed ? '' : ' Saved.'}`);
-    this.emit({ t: 'arrive', id: stationId });
+    this.emit({ t: 'arrive', id: stationId, a: st.arrivalYaw });
   }
 }

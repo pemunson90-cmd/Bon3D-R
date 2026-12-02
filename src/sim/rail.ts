@@ -84,10 +84,10 @@ export function buildRail(): RailGraph {
   return { nodes, segs };
 }
 
-export const STATIONS: Record<string, { id: string; name: string; node: string; platform: V3; checkpoint: string }> = {
+export const STATIONS: Record<string, { id: string; name: string; node: string; platform: V3; checkpoint: string; arrivalYaw?: number }> = {
   stationA: { id: 'stationA', name: 'Dead End', node: 'stA', platform: v3(58.2, 1.1, 0), checkpoint: 'cp_stationA' },
-  central: { id: 'central', name: 'Last Stop Central', node: 'stCentral', platform: v3(141, 0.5, -56.5), checkpoint: 'cp_central' },
-  crypt: { id: 'crypt', name: 'Financial Crypt', node: 'stCrypt', platform: v3(188, 0.5, -56.5), checkpoint: 'cp_crypt' },
+  central: { id: 'central', name: 'Last Stop Central', node: 'stCentral', platform: v3(143, 0.5, -57.5), arrivalYaw: Math.PI, checkpoint: 'cp_central' },
+  crypt: { id: 'crypt', name: 'Financial Crypt', node: 'stCrypt', platform: v3(190, 0.5, -57.5), arrivalYaw: Math.PI, checkpoint: 'cp_crypt' },
   stationB: { id: 'stationB', name: 'Belfry Works', node: 'stB', platform: v3(18, 14.6, -47.2), checkpoint: 'cp_stationB' },
 };
 

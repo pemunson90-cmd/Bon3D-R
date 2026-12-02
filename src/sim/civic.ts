@@ -25,8 +25,8 @@ export function appendCivic(level: Level, b: Builder) {
   for (const [x, name, id] of [[-14, 'Last Stop Central', 'cp_central'], [33, 'Financial Crypt', 'cp_crypt']] as const) {
     floor(x - 4.5, 13, x + 4.5, 17, 0.48, 0.48, 'plank');
     b.ramp(155 + x, 0, -60.8, 155 + x, 0.48, -59, 5, 'plank');
-    prop('stationroof', x, 0.48, 15.5, Math.PI / 2, name.toUpperCase());
-    level.checkpoints.push({ id, name, pos: civicPoint(x - 2.6, 0.48, 15), yaw: Math.PI, needFlag: id === 'cp_crypt' ? 'civic_permit' : 'rail_unlocked' });
+    prop('stationroof', x - 2.35, 0.48, 15.5, Math.PI / 2, name.toUpperCase());
+    level.checkpoints.push({ id, name, pos: civicPoint(x + 2, 0.48, 14.5), yaw: Math.PI, needFlag: id === 'cp_crypt' ? 'civic_permit' : 'rail_unlocked' });
   }
 
   // The missed glide lands in the sorting yard. Its west ramp starts beside the office.

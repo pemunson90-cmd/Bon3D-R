@@ -152,6 +152,7 @@ async function boot() {
       case 'acquire': ui.flash(); break;
       case 'pokehit': ui.pokeHit(); break;
       case 'complete': ui.showComplete(game); break;
+      case 'arrive': if (e.a !== undefined) cam.snapBehind(e.a); break;
       case 'respawn': cam.snapBehind(game.player.yaw); break;
       case 'transition':
         input.releaseAll(); input.clearPresses(); cam.snapBehind(game.player.yaw);
