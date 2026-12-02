@@ -39,7 +39,7 @@ describe('Bell Gardens through normal world paths', () => {
     walk(bot, toBell); walk(bot, [[104, 32], [110, 32], [113, 34]]); bot.brake(); bot.press('interact');
     expect(game.activity).toBeNull();
     walk(bot, [[108.5, 36], [109.5, 38.2]]); bot.brake(); bot.press('interact');
-    expect(game.dialogue?.lines[0].who).toBe('BELL TENDER'); bot.settle();
+    expect(game.dialogue?.lines[0].who).toBe('PLOT INSPECTOR'); bot.settle();
     // Continue a legitimate post-Francis save at the new checkpoint; no teleports during the round.
     game.defeated.add('francis'); game.repairDerived(); game.save(); expect(game.continueGame()).toBe(true); bot.settle();
     bot.press('form'); walk(bot, [[113, 34]]); bot.brake(); bot.press('interact');
