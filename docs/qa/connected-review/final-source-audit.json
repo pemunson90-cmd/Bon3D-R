@@ -1,0 +1,164 @@
+{
+  "selectedSources": {
+    "src/render/camera.ts": {
+      "source": "48a9c8f",
+      "match": true,
+      "localAdjustment": null
+    },
+    "src/render/props.ts": {
+      "source": "48a9c8f",
+      "match": true,
+      "localAdjustment": null
+    },
+    "src/render/quay-stair.ts": {
+      "source": "48a9c8f",
+      "match": true,
+      "localAdjustment": null
+    },
+    "src/render/tributary.ts": {
+      "source": "48a9c8f",
+      "match": true,
+      "localAdjustment": null
+    },
+    "src/sim/civic.ts": {
+      "source": "48a9c8f",
+      "match": true,
+      "localAdjustment": null
+    },
+    "src/sim/counting-room.ts": {
+      "source": "48a9c8f",
+      "match": true,
+      "localAdjustment": null
+    },
+    "src/sim/quay-stair.ts": {
+      "source": "48a9c8f",
+      "match": true,
+      "localAdjustment": null
+    },
+    "src/sim/tributary.ts": {
+      "source": "48a9c8f",
+      "match": true,
+      "localAdjustment": null
+    },
+    "src/ui/style.css": {
+      "source": "48a9c8f",
+      "match": true,
+      "localAdjustment": null
+    },
+    "src/audio/mix.ts": {
+      "source": "937cac2",
+      "match": true,
+      "localAdjustment": null
+    },
+    "src/render/industrial.ts": {
+      "source": "937cac2",
+      "match": true,
+      "localAdjustment": null
+    },
+    "src/render/world.ts": {
+      "source": "937cac2",
+      "match": true,
+      "localAdjustment": null
+    },
+    "src/sim/expansion-types.ts": {
+      "source": "937cac2",
+      "match": true,
+      "localAdjustment": null
+    },
+    "src/sim/industrial.ts": {
+      "source": "937cac2",
+      "match": true,
+      "localAdjustment": "fitting sign height 2.7 to 1.85 only"
+    },
+    "src/sim/level.ts": {
+      "source": "937cac2",
+      "match": true,
+      "localAdjustment": null
+    },
+    "src/ui/ui.ts": {
+      "source": "937cac2",
+      "match": true,
+      "localAdjustment": null
+    },
+    "src/sim/player.ts": {
+      "source": "d7b0b54",
+      "match": true,
+      "localAdjustment": null
+    },
+    "src/sim/game.ts": {
+      "source": "937cac2 plus exact Quay lever toast",
+      "match": true,
+      "localAdjustment": null
+    },
+    "src/render/characters.ts": {
+      "source": "ff37220",
+      "match": true,
+      "localAdjustment": null
+    },
+    "src/audio/audio.ts": {
+      "source": "ff37220",
+      "match": true,
+      "localAdjustment": null
+    },
+    "src/audio/root-seat.ts": {
+      "source": "ff37220",
+      "match": true,
+      "localAdjustment": null
+    },
+    "src/render/book-trolley.ts": {
+      "source": "ff37220",
+      "match": true,
+      "localAdjustment": null
+    },
+    "src/input/input.ts": {
+      "source": "ff37220",
+      "match": true,
+      "localAdjustment": null
+    },
+    "src/sim/last-bell-common.ts": {
+      "source": "ff37220",
+      "match": true,
+      "localAdjustment": null
+    },
+    "src/sim/bell-gardens.ts": {
+      "source": "ff37220",
+      "match": true,
+      "localAdjustment": null
+    }
+  },
+  "artifact": {
+    "path": "C:\\Users\\Archi\\Documents\\Codex Homebase C\\Dot-Bon3D-Feature-Review-20261202\\build\\Bon3D-R-Connected-Playtest-20261202.html",
+    "bytes": 1275335,
+    "sha256": "b3a3596cd1b80b129d209e34ec3223644910beb477f454a652dddc4689cb7709",
+    "oneDistScriptAndStylesheetExactlyInlined": true
+  },
+  "preservedArtifacts": [
+    {
+      "path": "build/Bon3D-R-Campaign.html",
+      "sha256": "8534e35043f686805e0334aa29e303bf3f38b657df1e5cf52ee717971350b519"
+    },
+    {
+      "path": "build/Bon3D-R-Five-Feature-Review-20261202.html",
+      "sha256": "67bc1a416d971289b2574bded35ebdfe65f8df8b6e00ab3e5277177a2bd2f970"
+    },
+    {
+      "path": "build/Bon3D-R-Mourning-Wood.html",
+      "sha256": "852799dbfe29fb03d2183c607fe3e9671d71f81c610c01a450231b7e7d1687c3"
+    },
+    {
+      "path": "build/Bon3D-R-Plot-Twist.html",
+      "sha256": "028ee9428a771ce676b0ccb1c0a554b3ae5db3023bc82e7cd9944e4863f440a2"
+    },
+    {
+      "path": "build/Bon3D-R.html",
+      "sha256": "a0219708c98d2fb234842ffccd18edb5e6ee386619b3def889da1c36acf852b3"
+    }
+  ],
+  "dependencyManifestsUnchanged": true,
+  "handComposedSeams": [
+    "main: combined private profile, ordered validated source pairs, isolated settings, Quay mixed-device Poke preservation",
+    "save: verified 33f8da1 plus multiple preferred sources, no progress merge"
+  ],
+  "additionalTraceImports": false,
+  "fullSuiteRun": false
+}

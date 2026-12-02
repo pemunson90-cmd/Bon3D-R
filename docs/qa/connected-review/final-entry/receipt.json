@@ -1,0 +1,18 @@
+{
+  "sha256": "b3a3596cd1b80b129d209e34ec3223644910beb477f454a652dddc4689cb7709",
+  "lateImportAfterEmptyBoot": true,
+  "isolatedSettingsPersisted": true,
+  "restored": {
+    "music": 0.23,
+    "cp": "cp_yard",
+    "settings": "sentinel common settings"
+  },
+  "arrival": {
+    "zone": "industrial",
+    "source": "verified byte-identical",
+    "identity": "Bon3D/R | Connected Playtest 20261202",
+    "renderer": "WebGL2 (fallback)"
+  },
+  "errors": [],
+  "requests": []
+}

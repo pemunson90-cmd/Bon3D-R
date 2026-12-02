@@ -64,7 +64,7 @@ export function appendIndustrial(level: Level, b: Builder) {
   b.box(619.8, .65, 13, .2, .65, 1.7, 'iron');
   b.ramp(630.8, .015, 13, 634.8, .52, 13, 2.7, 'iron', .3);
   b.prop('shopsign', 632, 2.3, 13, Math.PI/2, .65, {text:'RETURNS / AGAINST FLOW'});
-  b.prop('shopsign', 615.7, 2.7, 8, -Math.PI / 2, .8, {text:'FOLD FOR FITTING'});
+  b.prop('shopsign', 615.7, 1.85, 8, -Math.PI / 2, .8, {text:'FOLD FOR FITTING'});
   const gate = b.box(635, 5.7, 28, 2.5, 1.7, .15, 'gate');
   gate.hidden = true; gate.tag = 'gate';
   level.gates.push({id:'industrial_drive_gate', cols:[gate], rule:{flag:ROTOR}, pos:v3(635,4,28), yaw:Math.PI/2, w:5, h:3.4, style:'bars'});
