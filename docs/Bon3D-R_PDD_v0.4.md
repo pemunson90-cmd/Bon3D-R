@@ -13,6 +13,8 @@ are not approved unless marked so. All earlier text below is preserved as proven
 | P47 | Pat, Dec 2 creative and quality direction | Build usable features and a coherent game first. Players should discover hidden things, remember useful routes and enjoy dialogue that serves the current scene. Verify the integrated game with the smallest useful set of checks. No unintended defects accepted as retro; optional harmless throwbacks must be deliberate. |
 | P48 | Pat, Dec 2 creative correction | The Bell-themed expansion was rejected. Preserve its historical build and useful mechanisms; do not treat it as a target area. The Plot Twist revision is the named candidate, not automatic approval of every theme, name, or remaining bell motif. |
 
+| P49 | Pat, Dec 2 paired-world ruling | Co-design later destinations in pairs so their routes and discoveries interact. This does not mandate a fixed order within each pair. Exact later pairs remain provisional. |
+
 The [master world map](MASTER_WORLD_MAP_20261202.md) is the source of truth on this
 branch for the route graph, existing vs proposed regions, unlock sources and uses,
 provisional time budget, completion register, and open owner decisions. The approved

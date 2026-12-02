@@ -123,7 +123,7 @@ acceptance rule, not a claim that testing proves the absence of all bugs.
 
 ## Pat's design choices, in dependency order
 
-1. **World order:** fixed teaching opening, then hub with pairs of destinations that feed
+1. **World order resolved (P49):** Pat approved co-designed destination pairs. The original alternatives were a fixed teaching opening, then hub with pairs of destinations that feed
    one another, or hub with most destinations accessible after the forest and order
    chosen by the player? The map sketches the first; the second costs more alternate
    gate/dialogue coverage and lets discovery set the pace.
