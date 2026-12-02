@@ -1,6 +1,6 @@
 {
   "artifact": "Bon3D-R-Campaign.html",
-  "sha256": "abb30a28741d4a9678fabc7c8068738d634b24bb53cd7d8aa3fc30ddb25bfa7f",
+  "sha256": "8534e35043f686805e0334aa29e303bf3f38b657df1e5cf52ee717971350b519",
   "entry": "New Game in a fresh offline Chrome profile",
   "input": "Existing Bot paths through the app fixed-step driver, title and rail menu clicks, no inventory grants or teleports",
   "milestones": [
@@ -12,8 +12,8 @@
     "signal order => (161.00, -1.50, -79.79) mode=play zone=civic form=torso hp=4 cp=cp_central",
     "Board the Franken Line => (142.80, 0.88, -57.57) mode=choice zone=civic form=upright hp=4 cp=cp_central",
     "Board the Franken Line => (61.00, 1.61, 0.03) mode=rail zone=town form=upright hp=4 cp=cp_stationA",
-    "roof post => (155.30, 4.68, -84.20) mode=play zone=civic form=upright hp=4 cp=cp_receiving",
-    "bridge order => (155.39, 4.60, -85.78) mode=play zone=civic form=upright hp=4 cp=cp_receiving",
+    "night post => (61.00, 1.61, 0.00) mode=rail zone=town form=upright hp=4 cp=cp_stationA",
+    "bridge order => (155.62, 4.60, -86.00) mode=play zone=civic form=upright hp=4 cp=cp_receiving",
     "Dead Letter Office => (460.00, 0.48, 354.00) mode=play zone=office form=upright hp=4 cp=cp_dead_letter",
     "Mabel => (459.03, 0.40, 347.13) mode=dialogue zone=office form=upright hp=4 cp=cp_dead_letter",
     "parcel run => (402.50, 0.48, 344.20) mode=play zone=attic form=upright hp=4 cp=cp_attic",
