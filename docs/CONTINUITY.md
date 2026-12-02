@@ -74,3 +74,15 @@ inferred from these technical improvements.
 | C25 | A completed garden round counts as a local favor and opens a return draft from the wind harp to Dead End. | Activity reward, saved flag and return marker |
 
 No new predecessor history, world-atlas claim or mandatory campaign beat is asserted.
+
+## Plot Twist source revision (candidate, not yet observed in a playable)
+
+C22-C25 above describe historical Preview 4. The following provisional replacements exist in the revision branch's source only; they are not evidence of an observed or accepted new playable.
+
+| ID | Candidate local fact | Source |
+|---|---|---|
+| C26 | Plot Twist consists of municipal burial allotments; residents tend the plots they expect to occupy again. Oversized measuring calipers mark the high road. | Common signs and landmark |
+| C27 | Repossession Grounds extends east of the survey frame. A mechanical municipal plot inspector measures graves while occupants are still available for fitting. | Inspector prop/card and fork signs |
+| C28 | Plot Inspection asks the hero to use both body forms along the established route, file a report, earn a favor, restore ribs and unlock the inspection return draft. | Activity description, reward and return prompt |
+
+No shifting-plot simulation, new Mortimer dialogue, actual measurement system or predecessor history is asserted. The existing Preview 4 standalone HTML still contains C22-C25.
