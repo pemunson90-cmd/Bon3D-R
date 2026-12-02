@@ -1,4 +1,5 @@
 import * as THREE from 'three/webgpu';
+import { POSTAL_ORDERS } from '../sim/civic';
 import type { Game } from '../sim/game';
 import type { ActivityDef, DoorDef } from '../sim/expansion-types';
 import { surfaceBelow } from '../sim/colliders';
@@ -13,6 +14,7 @@ const material = (color: number) => new THREE.MeshBasicMaterial({ color });
 
 export class ActivityView {
   readonly group = new THREE.Group();
+  private readonly envelopes: { flag: string; mesh: THREE.Mesh }[] = [];
   private readonly doors: DoorView[] = [];
   private readonly routes: RouteView[] = [];
   private readonly colors = {
@@ -23,6 +25,19 @@ export class ActivityView {
   };
 
   constructor(game: Game) {
+    const paper = material(0xffe7b6), ink = material(0x805157);
+    const envelope = box(0.94, 0.60, 0.11, 0xffffff);
+    const flap = merge([
+      at(box(0.57, 0.055, 0.035, 0xffffff), -0.23, 0.07, 0.065, 0, 0, -0.5),
+      at(box(0.57, 0.055, 0.035, 0xffffff), 0.23, 0.07, 0.065, 0, 0, 0.5),
+    ]);
+    for (const order of POSTAL_ORDERS) {
+      const mesh = new THREE.Mesh(envelope, paper);
+      mesh.add(new THREE.Mesh(flap, ink));
+      const back = new THREE.Mesh(flap, ink); back.rotation.y = Math.PI; mesh.add(back);
+      mesh.position.set(order.pos.x, order.pos.y + 0.60, order.pos.z);
+      this.group.add(mesh); this.envelopes.push({ flag: order.flag, mesh });
+    }
     const lockGeometry = merge([
       at(new THREE.TorusGeometry(0.15, 0.035, 4, 10), 0, 0.09, 0),
       box(0.40, 0.26, 0.13, 0xffffff),
@@ -93,6 +108,10 @@ export class ActivityView {
   }
 
   update(game: Game, time: number) {
+    for (const order of this.envelopes) {
+      order.mesh.visible = !game.flags.has(order.flag);
+      order.mesh.rotation.y = time * 0.7;
+    }
     const p = game.player;
     for (const door of this.doors) {
       const locked = !!door.def.needFlag && !game.flags.has(door.def.needFlag);
