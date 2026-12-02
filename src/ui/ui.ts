@@ -519,7 +519,7 @@ export class UI {
       <table class="keys"><tr><td>Friends won back</td><td>${st.bosses} / 3</td></tr><tr><td>Bone fragments</td><td>${st.fragments} / ${st.fragmentsTotal}</td></tr>
       <tr><td>Funny Bones</td><td>${st.funny} / ${st.funnyTotal}</td></tr><tr><td>Memorabilia</td><td>${st.memos} / ${st.memosTotal}</td></tr>
       <tr><td>Muscle Memories</td><td>${st.skills}</td></tr><tr><td>Time</td><td>${mm}:${String(ss).padStart(2, '0')}</td></tr></table>
-      <p style="text-align:center;font-style:italic;opacity:.85">This slice ends here. The world past the gate is not built yet; that is a promise, not a level.</p>`;
+      <p style="text-align:center;font-style:italic;opacity:.85">${esc(g.objective())}</p>`;
     this.stack.length = 0;
     this.push({
       title: 'Opening Act Complete', wide: true, focus: 1, back: () => { this.closeAll(); g.continueExploring(); }, items: [

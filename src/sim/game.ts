@@ -262,7 +262,8 @@ export class Game implements BossHost {
   objective(): string {
     if (['civic', 'financial', 'office'].includes(this.zone)) return civicStatus(this.flags);
     if (this.sliceComplete && !this.stations.has('central')) return 'The night post departs from the north end of the Dead End platform for Necropolis.';
-    if (this.sliceComplete) return 'The opening act is done. Everything left is optional: fragments, Funny Bones, friends to pester.';
+    if (this.sliceComplete && !this.flags.has('civic_permit')) return civicStatus(this.flags);
+    if (this.sliceComplete) return 'The parcel run connects the Dead End residence to Mabel’s counter. Return through either hatch whenever you like.';
     if (!this.bones.has('lumbar')) return 'There is a piece of you up on the rubble in The Big Finish. Take the ramp and bounce the gap.';
     if (!this.flags.has('gong_arena')) return 'Rev up and smash the rubble by the east wall, then ring the bell behind it.';
     if (!this.bones.has('sword')) return 'The east gate is open. Something pointy is stuck in a stone on the causeway.';
