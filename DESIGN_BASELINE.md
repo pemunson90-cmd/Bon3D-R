@@ -1,5 +1,10 @@
 # Bon3D/R: design baseline of the built slice
 
+## Branch-specific source amendment: Plot Twist
+
+The existing design baseline below describes Preview 4, preserved as the last packaged artifact. This branch has additional source-only changes: Plot Twist municipal burial allotments, Repossession Grounds, giant municipal calipers in the existing frame, a mechanical plot inspector and clipboard card, burial allotment markers and an inspection mast. Plot Inspection remains the previous form-dependent timed course, with the same stages, 85-second limit, health reward, favor, badge threshold and return draft. Checkpoint and saved completion IDs remain unchanged. No actual measurement mechanic or new Mortimer dialogue is implemented. Existing collision envelopes are unchanged and require a focused geometry review against the revised props. Runtime, visual and save compatibility acceptance have not been performed on the new source. See `docs/CREATIVE_REVISION_01.md` for exact provenance.
+
+
 Current implementation: **v0.2B preview 4**, 2026-12-01, governed by the amendment in
 [`docs/Bon3D-R_PDD_v0.4.md`](docs/Bon3D-R_PDD_v0.4.md) and its preserved v0.3 baseline. This describes what the slice
 actually contains. Labels follow the PDD: **P** = Pat's binding decisions, **D** = defaults taken
