@@ -1,5 +1,10 @@
 # Bon3D/R
 
+## Source revision status: Plot Twist
+
+This branch contains an unbuilt creative revision of Preview 4. Plot Twist replaces Last Bell Common; Repossession Grounds replaces Bell Gardens; the municipal Plot Inspection replaces Bell Tender's Round. New source geometry depicts measuring calipers, an inspector, burial allotment markers and an inspection mast. Route geometry, activity requirements, rewards and legacy save keys are retained. The existing `build/Bon3D-R.html` is still the historical Preview 4 artifact and does not contain this revision. The instructions and descriptions below document that baseline; do not mistake them for current packed output. See `docs/CREATIVE_REVISION_01.md` and `docs/HANDOFF.md` for the revision and next steps.
+
+
 The third game in a beloved series nobody has played. A late-1990s-style 3D platform adventure about a
 dismembered skeleton rolling around as a ribcage, getting his bones (and his friends) back, with a sword
 stuck hilt-first in his pelvis.
