@@ -29,14 +29,14 @@ const rally: ActivityDef = {
 const flight: ActivityDef = {
   id: 'commons_flight',
   name: 'Last Flight',
-  description: 'Stand up. At the west lip, jump twice, hold Jump to glide through the rings, then land.',
+  description: 'Run tall for height or roll for speed. Jump at the west lip. Stand and hold Jump to glide through the second ring.',
   zone: 'commons',
   flag: 'commons_wing_done',
   reward: 'Use the return draft to ride back to the Bone Dial.',
   needCapability: 'glide',
   stages: [
-    { pos: v3(15.1, CREST, 36.25), radius: 1.75, form: 'upright' },
-    { pos: v3(8.35, 5.85, 36.25), radius: 1.65, form: 'upright' },
+    { pos: v3(15.1, CREST, 36.25), radius: 1.75 },
+    { pos: v3(8.35, 5.85, 36.25), radius: 1.65 },
     { pos: v3(4.65, 4.9, 36.25), radius: 1.3, form: 'upright', gliding: true },
     { pos: v3(1.05, PERCH, 36.25), radius: 1.55, form: 'upright', grounded: true },
   ],
@@ -122,7 +122,7 @@ export function appendCommons(level: Level) {
   sign('rally_sign', 27.7, BOWL, 22.4, 0.55, 'Rib Rally',
     ['Start at the brass ring. Roll through the low arch and back around the Dial. Brake at the tight turns.', 'One lap gets the lift running. Limbs may be folded and stored in the usual place.']);
   sign('flight_sign', 16.6, CREST, 36.95, 1.6, 'Last Flight',
-    ['No jumping the gap without a Bone Wing. The far perch has a return draft.', 'Start in the ring and stand up. Run to the west edge, jump twice, and hold {jump} through the air rings. Let go above the perch to land.']);
+    ['No jumping the gap without a Bone Wing. The far perch has a return draft.', 'Jump twice from the west lip. Tall legs give you height. A rolling start gets you across faster: press {form} in the air to unfold. Hold {jump} for the glide ring, then let go above the perch.']);
   sign('lift_sign', 23.05, BOWL, 25.8, 1.4, 'Bone Dial lift',
     ['Rib Rally finishers ride straight up to the crest. Everyone else gets to appreciate the landscaping.']);
 
