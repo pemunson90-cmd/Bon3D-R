@@ -29,7 +29,11 @@ export function fingerprint(g: any): string {
 export async function load(name: string, restart = false): Promise<string> {
   const res = await fetch(`/tapes/${name}.json`);
   if (!res.ok) throw new Error(`no tape at /tapes/${name}.json (run "npm run tape" first)`);
-  const entries = await res.json() as Entry[];
+  return loadEntries(name, await res.json() as Entry[], restart);
+}
+
+/** Use the same replay from a packed, offline file when the host already has its tape. */
+export function loadEntries(name: string, entries: Entry[], restart = false): string {
   if (restart) sessionStorage.removeItem(KEY(name));
   const saved = JSON.parse(sessionStorage.getItem(KEY(name)) || 'null') as { i: number; steps: number; frames: number; errors: string[]; log: string[]; music: string[] } | null;
   const end = entries[entries.length - 1];
@@ -54,7 +58,8 @@ export async function load(name: string, restart = false): Promise<string> {
  * Frames are given simulated time (frameEvery / 60 s), so the camera, HUD timers and audio scheduling
  * behave as they would at normal speed even though the replay runs much faster than real time.
  */
-export function go(budgetMs = 15000, frameEvery = 6, untilStep = Infinity) {
+export function go(budgetMs = 15000, frameEvery = 6, untilStep = Infinity,
+  enter: (action: 'newGame' | 'continueGame') => void = action => H().app[action]()) {
   const st = (window as any).__replay as State, h = H(), g = h.game;
   const t0 = performance.now();
   const fail = (what: string, e: unknown) => { if (st.errors.length < 40) st.errors.push(`${what}: ${(e as Error)?.stack?.split('\n').slice(0, 3).join(' | ') ?? e} @step ${st.steps} mode=${g.mode} zone=${g.zone}`); };
@@ -81,8 +86,8 @@ export function go(budgetMs = 15000, frameEvery = 6, untilStep = Infinity) {
         if (st.i !== 0 && !(window as any).__replayFresh) { st.needReload = true; }
         (window as any).__replayFresh = false;
         break;
-      case 'G': h.app.newGame(); g.player.pos.y = g.player.prev.y = e[2] as number; break;   // the app drops the torso in from above; the taped run did not
-      case 'L': h.app.continueGame(); break;
+      case 'G': enter('newGame'); g.player.pos.y = g.player.prev.y = e[2] as number; break;   // the app drops the torso in from above; the taped run did not
+      case 'L': enter('continueGame'); break;
       case 'C': h.tick(); if (!h.ui.menuOpen) fail('choice menu did not open', ''); for (let k = 0; k < (e[1] as number); k++) h.ui.handle(press('down')); h.ui.handle(press('confirm')); if (g.mode === 'choice') { fail('choice menu did not pick', ''); g.pickChoice(e[1]); h.ui.closeAll(); } break;
       case 'X': h.tick(); if (!h.ui.menuOpen) fail('completion screen did not open', ''); h.ui.handle(press('confirm')); if (g.mode === 'complete') { fail('completion screen did not continue', ''); g.continueExploring(); h.ui.closeAll(); } break;
       case 'H': g.hurtPlayer(e[1], e[2], e[3]); break;

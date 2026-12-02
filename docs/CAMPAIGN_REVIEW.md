@@ -24,6 +24,19 @@ Evidence for the inventory is the level, interiors, commons, inspection definiti
 - **Presentation and saves.** From the default camera, distinguish the hero, traversable ground, arrival footing and next exit at phone scale. Reward, prompt, motion, audio and reduced-motion feedback should describe the same change. Interrupt after the reward, use Continue, and verify the new path, actor and checkpoint state. Judge audio balance by listening.
 - **Finish.** Start through the title, reach each reunion, use Heart On at the threshold and continue exploring. Separate ordinary inputs from seeded checkpoints or accelerated replay when reporting evidence.
 
+## Repeat the opening replay
+
+Use Node 24, the locked development dependencies, Chrome and a local installation of `playwright-core`. The review driver uses `LAB_PLAYWRIGHT` when the browser library is outside the checkout. It opens the packed file offline in a disposable browser profile. On this MetaWeave worktree use the following PowerShell commands. Generate the critical-path tape when it is missing or the route has changed.
+
+```powershell
+$env:BON_TAPE = '1'
+npm exec --offline -- vitest run tests/route.test.ts
+$env:LAB_PLAYWRIGHT = Join-Path $env:TEMP 'bon3d-wave-review/node_modules/playwright-core'
+npm run review:campaign
+```
+
+The receipt identifies the exact HTML by SHA-256, compares simulation fingerprints, uses the title actions, performs the mid-route reload, opens results, and checks Continue after the final reload. It samples full frames once per simulated second. The two-visit postal route has its own play record in the checkpoint.
+
 ## Beyond the threshold
 
 | Campaign position | Existing authority and dependency | Release work |

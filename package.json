@@ -14,7 +14,8 @@
     "deploy": "npm run build && node scripts/deploy-pages.mjs",
     "check": "tsc --noEmit && vitest run",
     "single": "npm run build && node scripts/single-file.mjs",
-    "tape": "node scripts/tape.mjs"
+    "tape": "node scripts/tape.mjs",
+    "review:campaign": "node scripts/review-campaign.mjs"
   },
   "repository": {
     "type": "git",
