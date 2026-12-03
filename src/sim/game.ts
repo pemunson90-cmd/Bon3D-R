@@ -18,6 +18,7 @@ import { armsObjective } from './arms-grove';
 import { forestSettle, forestObjective, forestLines, forestHeart, forestInteract } from './forest-society';
 import { civicStatus, POSTAL_BOARD, POSTAL_ORDERS } from './civic';
 import { coastKitchenObjective, coastKitchenLines, coastKitchenStageReady } from './coast-kitchen';
+import { coastHotelInteract } from './coast-hotel';
 import { hnObjective, hnInteract, hnHeart } from './heights-nile';
 import { gbObjective, gbInteract, gbHeart, gbStep, gbRestore } from './great-beyond';
 import { RailSeg, railPos, STATIONS } from './rail';
@@ -1231,6 +1232,7 @@ export class Game implements BossHost {
     hnInteract(this, consider);
     gbInteract(this, consider);
     forestInteract(this,consider);
+    coastHotelInteract(this, consider);
     const plantSite = this.nearbyPlantSite();
     const fitting = (pos: V3, label: string, fn: () => void) => {
       if (Math.abs(p.pos.y-p.r-pos.y)<.65) consider(pos,1.8,label,'lever',fn);

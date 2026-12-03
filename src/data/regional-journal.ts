@@ -6,10 +6,13 @@ import { DOCKED } from '../sim/counting-room';
 import { QUAY_STAIR } from '../sim/quay-stair';
 import { PARCEL_REWARD } from '../sim/quay-parcels';
 import { AC_PRACTICE, AC_RETURN } from '../sim/arms-grove';
+import { AC_NURSERY_WATER, AC_CANOPY_RETURN } from '../sim/forest-society';
 import { CK } from '../sim/coast-kitchen';
+import { CK_HOTEL } from '../sim/coast-hotel';
 import { HN_DONE } from '../sim/heights-nile';
 import { HN_LINEN_DONE } from '../sim/heights-nile-linen';
 import { GB_UPPER, GB_CANTEEN } from '../sim/great-beyond';
+import { GB_DEFEATED, GB_RECONCILED } from '../sim/great-beyond-finale';
 
 export type JournalRegionId = 'opening' | 'necropolis' | 'mourning-wood' | 'industrial' | 'resort-appetit' | 'heights' | 'de-nile' | 'great-beyond';
 type ProgressSet = 'collected' | 'flags' | 'defeated';
@@ -94,14 +97,19 @@ export function regionalRegistry(level: Level): readonly JournalEntry[] {
   add('industrial', 'flags', SERVICE, 'Maintenance passage opened');
   add('mourning-wood', 'flags', AC_PRACTICE, 'Graft-bed crossing pinned');
   add('mourning-wood', 'flags', AC_RETURN, 'Branch-store return opened');
+  add('mourning-wood', 'flags', AC_NURSERY_WATER, 'High nursery restored');
+  add('mourning-wood', 'flags', AC_CANOPY_RETURN, 'Old-fork return opened');
   add('resort-appetit', 'flags', CK.return, 'Hotel service road reopened');
   add('resort-appetit', 'flags', CK.cold, 'Cold-store receiving opened');
   add('resort-appetit', 'flags', CK.wreck, 'Luggage ferry net freed');
   add('resort-appetit', 'flags', CK.tow, 'Wreck towpath pinned');
+  add('resort-appetit', 'flags', CK_HOTEL.repaired, 'Hotel air services separated');
   add('de-nile', 'flags', HN_DONE, 'Cold storage reopened');
   add('de-nile', 'flags', HN_LINEN_DONE, 'Dry wrapping delivered');
   add('great-beyond', 'flags', GB_UPPER, 'Upper receiving return reached');
   add('great-beyond', 'flags', GB_CANTEEN, 'Canteen chimney working');
+  add('great-beyond', 'flags', GB_DEFEATED, 'Skull holder defeated');
+  add('great-beyond', 'flags', GB_RECONCILED, 'Friends reunited at the final terrace');
   return [...entries.values()];
 }
 
