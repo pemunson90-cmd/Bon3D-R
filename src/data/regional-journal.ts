@@ -7,6 +7,7 @@ import { QUAY_STAIR } from '../sim/quay-stair';
 import { PARCEL_REWARD } from '../sim/quay-parcels';
 import { AC_PRACTICE, AC_RETURN } from '../sim/arms-grove';
 import { AC_NURSERY_WATER, AC_CANOPY_RETURN } from '../sim/forest-society';
+import { ROOT_LOADED } from '../sim/forest-rootyard';
 import { CK } from '../sim/coast-kitchen';
 import { CK_HOTEL } from '../sim/coast-hotel';
 import { HN_DONE } from '../sim/heights-nile';
@@ -49,7 +50,7 @@ const REGION_BY_ZONE: Readonly<Record<string, JournalRegionId>> = {
   works: 'opening', belfry: 'opening', terraces: 'opening', hollow: 'opening', threshold: 'opening',
   pub: 'opening', attic: 'opening', commons: 'opening',
   civic: 'necropolis', financial: 'necropolis', office: 'necropolis', counting: 'necropolis',
-  tributary: 'mourning-wood', ac_grove: 'mourning-wood', industrial: 'industrial',
+  tributary: 'mourning-wood', ac_grove: 'mourning-wood', ac_rootyard: 'mourning-wood', industrial: 'industrial',
   ck_pair: 'resort-appetit', hn_heights: 'heights', hn_nile: 'de-nile', hn_linen: 'de-nile',
   gb_observatory: 'great-beyond', gb_final: 'great-beyond',
 };
@@ -99,6 +100,7 @@ export function regionalRegistry(level: Level): readonly JournalEntry[] {
   add('mourning-wood', 'flags', AC_RETURN, 'Branch-store return opened');
   add('mourning-wood', 'flags', AC_NURSERY_WATER, 'High nursery restored');
   add('mourning-wood', 'flags', AC_CANOPY_RETURN, 'Old-fork return opened');
+  add('mourning-wood', 'flags', ROOT_LOADED, 'Root ward grafting cart delivered');
   add('resort-appetit', 'flags', CK.return, 'Hotel service road reopened');
   add('resort-appetit', 'flags', CK.cold, 'Cold-store receiving opened');
   add('resort-appetit', 'flags', CK.wreck, 'Luggage ferry net freed');

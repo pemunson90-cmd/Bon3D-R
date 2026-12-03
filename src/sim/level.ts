@@ -6,6 +6,7 @@ import { buildRail, railPos, RailGraph } from './rail';
 import type { ActivityDef, DoorDef } from './expansion-types';
 import { appendArmsGrove } from './arms-grove';
 import { appendForestSociety } from './forest-society';
+import { appendRootyard } from './forest-rootyard';
 import type { GripTarget } from './grip';
 import { appendTributary, type RootWalk } from './tributary';
 import { appendCountingRoom } from './counting-room';
@@ -71,6 +72,7 @@ const HOLLOW_PORCH = { x0: -56.6, z0: -13.4, x1: -51.4, z1: -8, y: 8 };
 
 export const ZONE_NAMES: Record<string, string> = {
   ac_grove: 'Mourning Wood / Graft Beds',
+  ac_rootyard: 'Mourning Wood / Root Ward',
   ck_pair: 'Dead Sea Resort / Bone Appetit',
   gb_observatory: 'The Great Beyond / Night Observatory', gb_final: 'The Great Beyond / Appointment Deck',
   hn_heights: 'Bone Chilling Heights', hn_nile: 'De Nile / Cold Store', hn_linen: 'De Nile / Drying Rooms',
@@ -92,6 +94,7 @@ export const ZONE_NAMES: Record<string, string> = {
 };
 
 export function zoneAt(p: V3, prev: string): string {
+  if (p.x >= 394 && p.x <= 450 && p.z >= -378 && p.z <= -332) return 'ac_rootyard';
   const beyond = gbZone(p); if (beyond) return beyond;
   if (p.x > 1090 && p.x < 1400 && p.z > 200 && p.z < 450) return 'ck_pair';
   const heightsNile = hnZone(p); if (heightsNile) return heightsNile;
@@ -658,6 +661,7 @@ export function buildLevel(): Level {
   appendTributary(level, B);
   appendArmsGrove(level, B);
   appendForestSociety(level, B);
+  appendRootyard(level, B);
   appendCountingRoom(level, B);
   appendIndustrial(level, B);
   appendCoastKitchen(level, B);

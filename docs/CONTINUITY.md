@@ -165,3 +165,7 @@ not final creative signoff or proof of a complete game.
 ## Native forest society source assembled
 
 Mrs. Phipps occupies the landing bend, Alf is physically caught at the high intake, and Celia tends the medicinal crop. Heart frees the intake; the recovered arms draw the outlet. Their combined effect feeds the roots/crop and opens a Wing return to the old fork. The released brace can support a walking branch or a raised branch/draft, changed from the safe porch. These provisional native scenes were assembled from AC source013c25e, not imported from Forest Study02. No Widow Wicker, Rowan, bell theme or prototype runtime becomes canon. Combined native play and Pat creative acceptance remain open.
+
+## Root Ward source assembled
+
+Provisional Hettie tends the grafting ward and Len brings its cart. The settled front root admits a folded body; seating the cart on the scale secures the tall hatch and canopy delivery route. Their present dialogue/poses respond to the delivered cargo. This extends the native forest cast, preserves the original nursery and does not add predecessor history. Source d75541a, isolated conditional route/save evidence; new combined visual acceptance is pending.
