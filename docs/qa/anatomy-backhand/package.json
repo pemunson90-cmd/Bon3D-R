@@ -20,7 +20,7 @@
       "tests/anatomy-core.test.ts"
     ],
     "passed_tests": 12,
-    "native_backhand": "pending shared CUA slot",
+    "native_backhand": "Bounded cue, memory and folded anatomy observations committed at 78e6d9; executed pose/queue/hits remain simulation-only. See native/README.md.",
     "native_haul": "see ../anatomy-core/native/README.md",
     "physical_devices_and_listening": "not claimed"
   },

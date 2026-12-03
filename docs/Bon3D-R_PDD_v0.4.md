@@ -1,3 +1,5 @@
+Local AC implementation note, 2 December 2026: the [forest society checkpoint](checkpoints/forest-society-20261202.md) records the P50/P52 native-cast component, exact authority pins, provisional inhabitants, reversible branch/draft choice and acceptance state. It does not replace the master amendment or mark the full forest complete.
+
 # Bon3D/R master campaign amendment | 2026-12-02
 
 Status: **planning checkpoint on the master layout branch**. This front amendment

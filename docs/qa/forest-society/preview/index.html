@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Private forest society fixture</title>
+<style>body{max-width:52rem;margin:3rem auto;padding:1rem;background:#21362e;color:#fff4d6;font:18px system-ui}button,a{display:block;margin:1rem 0;padding:1rem;font:inherit}button{background:#e1c48c;color:#17271f;border:0;border-radius:6px}a{color:#fae0a5}small{line-height:1.6}</style>
+<h1>Forest society: private observation</h1>
+<p>This is an isolated local candidate with three native residents, a physical intake/outlet problem and a reversible walking branch or free-flight draft.</p>
+<p>These optional fixtures are synthetic prior progress, not a played opening or completed quest. Ordinary Continue loads them. If none is staged, the unchanged validated-pair helper can copy a prior anatomy/C0 save into this separate profile.</p>
+<button id="dry">Stage dry nursery with prior arms/haul progress</button>
+<button id="intake">Stage graft-bed approach to the intake</button>
+<button id="restored">Stage synthetic restored nursery and branch</button>
+<p id="status" role="status">No fixture staged. Existing saves are never replaced.</p>
+<a href="Bon3D-R-Forest-Society-20261202.html">Open the exact Forest Society candidate</a>
+<small>Temporary QA origin 127.0.0.1:5185. Profile forest-society-20261202. Existing E/B/context, Heart On, Wing and Form inputs are used. A restored fixture is only a state/visual comparison, not evidence of playing the quest. Original arms and Backhand artifacts remain unchanged.</small>
+<script>
+const prefix='forest-society-20261202.',key='bon3dr.save.v1',back='bon3dr.save.bak';
+function stage(which){
+ if(localStorage.getItem(prefix+key)||localStorage.getItem(prefix+back)){document.getElementById('status').textContent='A candidate save already exists. It was preserved. Use Continue.';return;}
+ const save={schemaVersion:1,checkpointId:which==='intake'?'ac_cp_graft':'ac_cp_landing',boneIds:['ribcage','pelvis','lumbar','sword','legs','wing','kissmark','arms'],skillIds:[],defeatedBossIds:['francis','bat','lilith'],unlockedStationIds:['stationA','stationB','central','crypt'],collectedIds:['ac_bone_arms'],loreIds:[],tutorialIds:[],flags:['rail_unlocked','civic_permit','wood_seed','wood_planted','wood_water','wood_root_walk','wood_crown','ac_drawbridge_open','ac_return_open',...(which==='restored'?['ac_upper_water','ac_nursery_drawn','ac_nursery_water','ac_canopy_return','ac_phipps_walk']:[])],sliceComplete:true,form:'upright',maxHealth:4,playTime:400};
+ for(const k of [key,back])localStorage.setItem(prefix+k,JSON.stringify(save));
+ document.getElementById('status').textContent='Synthetic '+which+' fixture staged. Open candidate and choose Continue.';
+}
+for(const id of ['dry','intake','restored'])document.getElementById(id).onclick=()=>stage(id);
+</script>

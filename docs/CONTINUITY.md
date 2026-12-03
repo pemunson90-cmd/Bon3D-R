@@ -110,3 +110,15 @@ ended. Recovering them restores a practical grip; hauled timber pins two routes
 open. These are provisional present-day local facts. The hero remains headless
 and silent; no new predecessor plot is established.
 [Source and evidence](checkpoints/anatomy-core-20261202.md).
+
+## AC forest society candidate
+
+Mrs. Phipps is a rooted widow tree beside the graft-bed path. Her late husband's
+cut trunk and old fork remain above the hollow. Alf, a woodpecker, has wedged
+his beak into a nursery intake; Celia grows medicinal spores beside the lower
+outlet. Water lets the widow drink through her roots and Celia's crop breathe.
+After the old fork's brace is freed, Mrs. Phipps can offer a walking branch past
+the clinic or raise it for quieter ground and an overhead draft. These are new,
+reversible local candidate facts derived from PDD roles, not prior-game canon
+or final Pat acceptance. Forest Study02's named characters were not imported.
+[Implementation and evidence](checkpoints/forest-society-20261202.md).

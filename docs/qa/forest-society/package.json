@@ -1,0 +1,26 @@
+{
+  "candidate": "Forest Society | 2026-12-02",
+  "source_commit": "013c25e229e24d870987cb7f8ce232bdd0d2c771",
+  "base": "2123698e042aa9bd2b5bd3d87a643e1aa19f661c",
+  "branch": "codex/bon3d-anatomy-core-20261202",
+  "artifact": "C:\\Users\\Archi\\.codex\\worktrees\\bon3d-anatomy-core-20261202\\Dot-Bon3D-Master-Layout-20261202\\build\\Bon3D-R-Forest-Society-20261202.html",
+  "bytes": 1310288,
+  "sha256": "3a2ccfdba33826d1c89646eacc951185d6a2b013386017ba474ca77a1af57988",
+  "build_modules": 71,
+  "inlined_assets": 2,
+  "profile": "forest-society-20261202.",
+  "schema": 1,
+  "checks": {
+    "typecheck": "passed",
+    "selected_files": [
+      "tests/forest-society.test.ts",
+      "tests/anatomy-core.test.ts"
+    ],
+    "passed_tests": 4,
+    "route_retry": "One authored talk waypoint tightened; only the unresolved route reran. No obsolete assertion ran.",
+    "native": "pending root browser slot",
+    "physical_devices_audio_feel": "not claimed"
+  },
+  "dependency": "Original arms/grip and Backhand source, no other region candidate",
+  "excludes": "C1, Quay WP-NR1, R1-R5, other region content, master profile/package"
+}

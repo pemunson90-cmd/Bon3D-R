@@ -201,3 +201,14 @@ Late presses simply Poke. There is no new global action, required combo gate,
 damage increase or bramble-cutting hand. Shared joints define both visible
 knuckles and collision. Forest source continues under Pat's latest reversible
 default confirmation; this is not final artwork or device acceptance.
+
+### AC03 | 2026-12-02 | Native forest society and reversible local terrain
+
+Under P50/P52 and the full console-quality assignment, adapt the PDD widow tree,
+woodpecker and medicinal mushroom roles into provisional Mrs. Phipps, Alf and
+Celia. Their linked physical intake/outlet problem restores roots and crop,
+then existing Wing reaches one finite canopy reward and a return brace. Adapt
+Forest Study02's reversible walking-branch versus free-flight choice to access
+past the clinic versus quieter ground. Do not import its prototype cast, bell
+challenge or runtime. Existing tributary/crown/city results remain solved prior
+content. [Current scope, evidence and acceptance](docs/checkpoints/forest-society-20261202.md).

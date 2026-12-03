@@ -1,3 +1,12 @@
+## AC forest society milestone, 2 December 2026
+
+Current manual preflight preceded typecheck and four selected progression/save
+checks. Typecheck passed; all four checks passed after one authored talk waypoint
+was tightened. The physical route includes both branch choices, actual Wing
+flights, catch-floor recovery, finite reward and Continue. New native observation
+is pending; full game duration, device/audio/feel and Pat acceptance stay open.
+[Exact source and evidence](docs/checkpoints/forest-society-20261202.md).
+
 ## AC Backhand milestone, 2 December 2026
 
 Manually preflighted current source, dependencies and three intended check files.

@@ -1,2 +1,2 @@
-// Local review identity, independent of the public deployment.
-export const BUILD_ID = 'Anatomy Backhand | 2026-12-02 | original arms, haul and Attack followup';
+// Isolated forest society candidate identity; source components are selectable separately.
+export const BUILD_ID = 'Forest Society | 2026-12-02 | residents, nursery and branch choice';

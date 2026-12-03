@@ -1,3 +1,11 @@
+## Native forest society component, 2 December 2026
+
+AC source 013c25e2 adds three provisional native residents, an intake/outlet
+problem with physical recipient changes, one optional canopy reward and a
+reversible branch/draft return. Existing forest/city and anatomy outcomes remain.
+[Exact current scope, provenance and limits](docs/checkpoints/forest-society-20261202.md).
+This is a usable district checkpoint toward the full forest, not region completion.
+
 ## Original-arm Attack followup, 2 December 2026
 
 AC source `0b8e7e2` adds one earned upright Backhand after the existing Poke.
