@@ -523,3 +523,7 @@ Source/artifact commit 1c487c50f429f349e5ce0ce47088028308575e5e. Typecheck and 6
 ## Connected candidate verification, 2 December 2026
 
 Final source/artifact 4fef99ab100fd40d75b0fb245b950cdc72364bf8. Typecheck, 65-module standalone build and 27 focused synthetic checks passed. Scoped browser evidence covers Industrial and freight/maintenance returns, Wing failure/success and saved airflow, closed/open Quay stair with Wing return, forest/bank continuity, and final packed-file late import/settings. Zero page errors or HTTP requests in the recorded scenarios. Final sign-only adjustment has a separate view/boot receipt; unchanged route evidence retains its earlier hash. [Exact report](docs/checkpoints/connected-review-20261202.md). No full suite or hardware acceptance.
+
+## WP-NR1 focused receiving pass, 2 December 2026
+
+Source/artifact 86dc641f709622bb739a1820f8749d4a709ada6b. Typecheck, 67-module standalone and three affected connected checks passed. Actual WebGPU candidate: fresh entry, wide/compact Crypt approach, Counting Room lift and stair descent/reload, early Heart denial, native Q earned opening, unique parcel pickup, both surrounding exits and reload. Synthetic C0 source slots unchanged. Exact domain/build preservation audit passed. No full suite or physical/human acceptance. [Receipt and capture limitations](docs/receipts/WP-NR1-C-20261202.md).

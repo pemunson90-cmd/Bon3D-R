@@ -1,0 +1,16 @@
+{
+  "base": "c87b2c937390965332be4193f11a4b2df3a5cc03",
+  "sourceCommit": "86dc641f709622bb739a1820f8749d4a709ada6b",
+  "q1": "667c750ac566ab0129cfecf7d025e95dc68995bd",
+  "q2": "abe2c64d4251921160ec2707869daf4e03dd8a81",
+  "sourceDomainExact": true,
+  "otherSourceUnchanged": true,
+  "c0SlotsPreservedInDisposableChecks": true,
+  "priorTrackedBuildsUnchanged": 6,
+  "packageMatchesDist": true,
+  "artifact": "C:\\Users\\Archi\\Documents\\Codex Homebase C\\Dot-Bon3D-Feature-Review-20261202\\build\\Bon3D-R-Connected-Necropolis-Return-20261202.html",
+  "bytes": 1277389,
+  "sha256": "cef99636b66889db701b33bf5ed5834ab4395a141fab56116736cf2f8b1ebb27",
+  "c0ArtifactSHA256": "b3a3596cd1b80b129d209e34ec3223644910beb477f454a652dddc4689cb7709",
+  "limits": "No physical Fold7/controller, audio listening, blind discovery or owner acceptance. No external network trace recorded; static packing has all runtime assets inlined."
+}

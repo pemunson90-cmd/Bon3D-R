@@ -101,3 +101,7 @@ The bank teller is Nell's sister and asks for the porter's book trolley to be pu
 ## Connected candidate local facts
 
 The bank porter stair opens from the roof side and its turn carries an open ledger. Industrial's Shift fitter uses the skeleton as the fitting-line test body. The clutch repairs Francis's freight route and permits upstream belt travel to an inside maintenance catch; a later Wing inspection enables permanent extraction airflow. These inherited source-package scenes remain provisional local facts, not new predecessor canon or owner acceptance. [Provenance](checkpoints/connected-review-20261202.md).
+
+## WP-NR1 local receiving candidate
+
+The Counting Room door now exposes its book-hoist silhouette outside. A separate parcel cage behind the Dead Letter Office holds an optional fragment and responds to the existing Heart On. These inherited Q scene facts add no dialogue, predecessor history or new quest. [Receiving provenance](receipts/WP-NR1-C-20261202.md).

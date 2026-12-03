@@ -154,3 +154,7 @@ Retain all five requested feature heads in an isolated review candidate. Compose
 ## Connected playtest integration, 2 December 2026
 
 Select domain source from Quay 48a9c8f, Industrial 937cac2, storage 33f8da1 and the subsequently verified Region jump checkpoint d7b0b54. Keep one private connected profile, import one validated source pair in explicit precedence and never merge independent lane saves. Lower the factory fitting label after observing overlap with readable Poke status. Only the two exact owner-authorized historical refs were pushed; connected candidate remains local. [Decision provenance](docs/checkpoints/connected-review-20261202.md).
+
+## Approved WP-NR1 receiving integration, 2 December 2026
+
+Port only the Q1/Q2 domain changes named by board 2123698 under Pat's current explicit approval. Keep each selectable, preserve C0, and use the approved connected-necropolis-return-20261202. namespace with C0 first in the validated import order. No old Q boot/save changes or additional region components. [Source mapping and evidence](docs/receipts/WP-NR1-C-20261202.md). No new art, lore or ability design ruling.

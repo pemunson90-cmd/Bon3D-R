@@ -203,3 +203,7 @@ The separate review artifact combines proportional airborne torso steering, Coun
 ## Connected playtest candidate
 
 The separate local build retains five-feature review and Plot Twist, adds a roof-latched Quay stair with one optional fragment (41 total), and Industrial fitting, clutch, freight, maintenance and Wing inspection routes. The inspection unlocks a permanent physical ascent and does not count as a Dead End favor. Existing main progression and schema 1 remain. [Actual state and evidence](docs/checkpoints/connected-review-20261202.md).
+
+## WP-NR1 connected Necropolis candidate
+
+Q1 adds exterior book-hoist and stair-entry cues to the existing Counting Room route. Q2 adds one optional Heart On parcel reward behind the Dead Letter Office, bringing fragments to 42. Existing mechanics and all C0 progress remain. [Exact candidate and receiving receipt](docs/receipts/WP-NR1-C-20261202.md). Local observed candidate, not final acceptance.
