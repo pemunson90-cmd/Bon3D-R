@@ -487,7 +487,7 @@ export class WorldView {
     this.fogC.lerp(tmp.setHex(z.fog), k); this.tintC.lerp(tmp.setHex(z.tint), k);
     this.near += (z.near - this.near) * k; this.far += (z.far - this.far) * k;
     const fog = this.scene.fog as THREE.Fog; fog.color.copy(this.fogC); fog.near = this.near; fog.far = this.far;
-    const exterior = title || (game.zone !== 'pub' && game.zone !== 'attic' && game.zone !== 'office');
+    const exterior = title || (game.zone !== 'pub' && game.zone !== 'attic' && game.zone !== 'office' && game.zone !== 'hn_nile');
     this.sky.visible = this.moon.visible = this.clouds.visible = this.farScenery.visible = exterior;
     (this.sky.material as THREE.MeshBasicMaterial).color.copy(this.tintC);
     // the sea of mist: the floor matches the fog, the drifting layers catch a little moonlight

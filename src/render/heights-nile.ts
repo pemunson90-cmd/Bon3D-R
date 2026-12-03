@@ -97,7 +97,6 @@ export class HeightsNileView {
   readonly group=new THREE.Group();
   private readonly bridge:THREE.Mesh;
   private readonly water:THREE.Mesh;
-  private readonly cage:THREE.Mesh;
   private readonly flow:THREE.Mesh[]=[];
   constructor() {
     const mat=new THREE.MeshBasicMaterial({vertexColors:true});
@@ -111,9 +110,6 @@ export class HeightsNileView {
     }
     this.bridge=new THREE.Mesh(merge(bridgeParts),mat);this.group.add(this.bridge);
     this.water=new THREE.Mesh(at(box(19,.055,10,0x568f9f),1817,.13,387),mat);this.group.add(this.water);
-    const cageParts=[at(box(2.8,.15,2.8,0x70818a),0,1.6,0)];
-    for(let i=-2;i<=2;i++) for(const s of [-1,1]) cageParts.push(at(box(.07,1.5,.07,0xb7c8c7),i*.6,.8,s*1.3),at(box(.07,1.5,.07,0xb7c8c7),s*1.3,.8,i*.6));
-    this.cage=new THREE.Mesh(merge(cageParts),mat);this.cage.position.set(1829,4,377);this.group.add(this.cage);
     for(let i=0;i<6;i++) {
       const mesh=new THREE.Mesh(box(.16,.04,.85,0xd0eee5),mat);mesh.position.set(1817+i*.18,.18,383+i*1.2);this.flow.push(mesh);this.group.add(mesh);
     }
@@ -125,7 +121,6 @@ export class HeightsNileView {
     const shifted=game.flags.has(HN_SHIFT);
     this.bridge.visible=shifted;
     this.water.visible=!shifted;
-    this.cage.position.y=shifted?6.25:4;
     for(const [i,mesh] of this.flow.entries()) {
       mesh.visible=!shifted;mesh.position.z=383+((time*.9+i*1.2)%8);
     }

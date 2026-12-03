@@ -226,6 +226,9 @@ export function appendHeightsNile(level:Level) {
   // A fixed low way back remains available even before shifting the store.
   b.prop('hn_coffin',1795.7,1.2,395,Math.PI/2,1.3);
   b.prop('hn_drain',HN_DRAIN.x,4,HN_DRAIN.z,0,1);
+  const drainCage=b.box(1829,5.1,377,1.1,1.1,1.1,'gate');
+  drainCage.hidden=true;drainCage.tag='gate';
+  level.gates.push({id:'hn_drain_cage',cols:[drainCage],rule:{flag:HN_SHIFT},pos:v3(1829,4,377),yaw:0,w:2.2,h:2.2,style:'cage'});
   b.prop('hn_mummy',HN_WRAPPER.x,0,HN_WRAPPER.z,Math.PI,1);
   b.cyl(HN_WRAPPER.x,1.9,HN_WRAPPER.z,.47,1.9,'hn_sandstone').hidden=true;
   b.prop('hn_tomb_mouth',1786,0,405,Math.PI,1);
@@ -261,6 +264,24 @@ export function appendHeightsNile(level:Level) {
     {id:'hn_cp_upper',name:'De Nile / Upper Outlet',pos:v3(1787,4,377),yaw:0,needFlag:HN_SHIFT},
     {id:'hn_cp_cave',name:'Bone Chilling Heights / Dry Cave',pos:v3(1662,19,243),yaw:Math.PI/2,needFlag:HN_SHIFT},
   );
+  // Match opaque entrance and shelter masses so the camera cannot pass through their art.
+  for(const p of b.props) {
+    const solid=(x:number,y:number,z:number,hx:number,hy:number,hz:number) => {
+      const sn=Math.sin(p.yaw),cs=Math.cos(p.yaw);
+      const col=b.box(p.x+(x*cs+z*sn)*p.s,p.y+y*p.s,p.z+(z*cs-x*sn)*p.s,hx*p.s,hy*p.s,hz*p.s,'rock',p.yaw);
+      col.hidden=true;
+    };
+    if(p.type==='hn_tomb_mouth') {
+      solid(-2.25,2,0,.55,2,1.4);solid(2.25,2,0,.55,2,1.4);solid(0,4.25,0,2.8,.5,1.4);
+    }
+    if(p.type==='hn_shelter') {
+      for(const x of [-2.1,2.1])for(const z of [-1.7,1.7])solid(x,1.6,z,.2,1.6,.2);
+      solid(0,3.25,0,2.35,.15,2.1);solid(0,1.25,-1.8,2.05,1.25,.1);
+    }
+    if(p.type==='hn_cave_mouth') {
+      solid(-2,1.6,0,.7,1.6,.9);solid(2,1.6,0,.7,1.6,.9);solid(0,3.2,0,2.5,.65,.9);
+    }
+  }
   for(const c of b.cols) if(!c.id.startsWith('hn_')) c.id='hn_'+c.id;
   level.colliders.push(...b.cols);level.props.push(...b.props);
 }
