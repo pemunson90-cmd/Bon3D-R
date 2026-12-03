@@ -180,3 +180,13 @@ owns the single current owner report and separately reviewable integration choic
 No production change, new assignment, worker restart, push, merge, deletion or
 deployment is authorized by this continuation. The prior exact-artifact denial
 remains in force; the sample does not override it. No artistic choice is settled.
+
+## AC anatomy candidate, 2 December 2026
+
+AC01: Under P50, use the reversible deeper-forest recovery source for original
+arms. Restore `ac_grip` via the existing bone transaction; grounded two-hand hauling
+is the first concrete use. Keep source placement in `arms-grove.ts` separate from
+`grip.ts` so Pat can move recovery to Industrial. Preserve existing skills, pelvis
+sword, torso, Wing, Heart and skull-last order. See the
+[AC checkpoint](docs/checkpoints/anatomy-core-20261202.md) for ordinary route,
+input/save contracts, alternatives, evidence and exact integration limits.

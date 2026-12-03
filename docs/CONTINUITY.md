@@ -101,3 +101,12 @@ The bank teller is Nell's sister and asks for the porter's book trolley to be pu
 ## Connected candidate local facts
 
 The bank porter stair opens from the roof side and its turn carries an open ledger. Industrial's Shift fitter uses the skeleton as the fitting-line test body. The clutch repairs Francis's freight route and permits upstream belt travel to an inside maintenance catch; a later Wing inspection enables permanent extraction airflow. These inherited source-package scenes remain provisional local facts, not new predecessor canon or owner acceptance. [Provenance](checkpoints/connected-review-20261202.md).
+
+## AC original-arms candidate
+
+In the isolated graft-bed source, the hero's original arms are holding nursery
+saplings in a frame. A notice says the props kept holding hands after the shift
+ended. Recovering them restores a practical grip; hauled timber pins two routes
+open. These are provisional present-day local facts. The hero remains headless
+and silent; no new predecessor plot is established.
+[Source and evidence](checkpoints/anatomy-core-20261202.md).

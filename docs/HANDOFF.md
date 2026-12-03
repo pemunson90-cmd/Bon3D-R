@@ -1,3 +1,5 @@
+Active AC lane: [anatomy core checkpoint](checkpoints/anatomy-core-20261202.md). Isolated arms/grip source and first route are implemented; browser proof and final package receipt are pending. Root M owns final assembly.
+
 Current coordination: [shared master team board](MASTER_TEAM_BOARD.md). It is the single dated lane/status/interface and owner-report checkpoint on `design/master-layout-20261202`. It includes the successful harmless interactive preview receipt, separately reviewable component choices and proposed WP-NR1 connected Quay return package. It distinguishes the connected baseline from separate candidates, records approval boundaries and gives stable cross-worktree read commands. No new package or worker is queued. Earlier "active" labels below are preserved checkpoint history, not permission to restart work.
 
 Master campaign planning: [layout checkpoint](checkpoints/master-layout-20261202.md). The connected playable below remains the runtime baseline.

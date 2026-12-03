@@ -1,3 +1,7 @@
+## Anatomy core local candidate, 2 December 2026
+
+Typecheck, two bounded anatomy checks and three affected C0 connected-state checks passed. The ordinary-input route exposed and resolved new ramp/return geometry issues. A further route-only recheck passed after hand-reach and overlap adjustments. [Checkpoint](docs/checkpoints/anatomy-core-20261202.md). Browser and physical-device acceptance remain pending.
+
 # Bon3D/R: QA report
 
 ## Mourning Wood tributary

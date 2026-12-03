@@ -4,6 +4,8 @@ import { Collider, makeBox, makeCyl } from './colliders';
 import { V3, v3 } from './math';
 import { buildRail, railPos, RailGraph } from './rail';
 import type { ActivityDef, DoorDef } from './expansion-types';
+import { appendArmsGrove } from './arms-grove';
+import type { GripTarget } from './grip';
 import { appendTributary, type RootWalk } from './tributary';
 import { appendCountingRoom } from './counting-room';
 import { appendIndustrial } from './industrial';
@@ -41,6 +43,7 @@ export interface PropDef { type: string; x: number; y: number; z: number; yaw: n
 export interface RailHopDef { id: string; seg: string; s: number; pos: V3; yaw: number }
 
 export interface Level {
+  gripTargets: GripTarget[];
   rootWalks: RootWalk[];
   doors: DoorDef[]; activities: ActivityDef[];
   colliders: Collider[];
@@ -63,6 +66,7 @@ export const OVERLOOK = v3(-86, 8, 0);
 const HOLLOW_PORCH = { x0: -56.6, z0: -13.4, x1: -51.4, z1: -8, y: 8 };
 
 export const ZONE_NAMES: Record<string, string> = {
+  ac_grove: 'Mourning Wood / Graft Beds',
   industrial: 'Industrial Reanimation / Fitting Line',
   counting: 'Financial Crypt / Counting Room',
   tributary: 'Mourning Wood / Tributary',
@@ -82,6 +86,7 @@ export const ZONE_NAMES: Record<string, string> = {
 
 export function zoneAt(p: V3, prev: string): string {
   if (p.x > 590 && p.z > -5 && p.z < 45) return 'industrial';
+  if (p.x >= 330 && p.x <= 450 && p.z < -198 && p.z >= -310) return 'ac_grove';
   if (p.x > 275 && p.z < -145) return 'tributary';
   if (p.x > 488 && p.z > 330 && p.z < 365) return 'counting';
   if (p.x > 445 && p.z > 315) return 'office';
@@ -634,13 +639,14 @@ export function buildLevel(): Level {
   const level: Level = {
     colliders: B.cols, props: B.props, collectibles, crates, plates, gates, gongs, levers, blocks, pads, updrafts,
     checkpoints, latches, signs, npcs, hazards, enemies, railHops, rail, spawn: v3(0, 0.6, 13), spawnYaw: Math.PI,
-    doors: [], activities: [], rootWalks: [],
+    doors: [], activities: [], rootWalks: [], gripTargets: [],
   };
   appendInteriors(level);
   appendCommons(level);
   appendLastBellCommon(level);
   appendCivic(level, B);
   appendTributary(level, B);
+  appendArmsGrove(level, B);
   appendCountingRoom(level, B);
   appendIndustrial(level, B);
   return level;

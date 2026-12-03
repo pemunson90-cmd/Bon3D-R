@@ -18,11 +18,18 @@ export const BONES: Record<string, BoneDef> = {
   lumbar: { id: 'lumbar', displayName: 'Lumbar Support', core: true, attachmentSlot: 'spine', grantsCapabilityIds: ['charge'], restoresSkillIds: ['rev'] },
   sword: { id: 'sword', displayName: 'The Heirloom (hilt-first)', core: false, attachmentSlot: 'pelvis', grantsCapabilityIds: ['thrust'], restoresSkillIds: ['thrust'] },
   legs: { id: 'legs', displayName: 'Legs (both, mostly)', core: true, attachmentSlot: 'hips', grantsCapabilityIds: ['stand'], restoresSkillIds: ['stand', 'collapse'], sourceEncounterId: 'francis' },
+  arms: { id: 'arms', displayName: 'Original Arms (still holding on)', core: true, attachmentSlot: 'shoulders', grantsCapabilityIds: ['ac_grip'], restoresSkillIds: ['ac_grip'] },
   wing: { id: 'wing', displayName: 'Bone Wing', core: false, attachmentSlot: 'back', grantsCapabilityIds: ['airjump', 'glide'], restoresSkillIds: ['wing'], sourceEncounterId: 'bat' },
   kissmark: { id: 'kissmark', displayName: 'Lilith\'s Kiss Mark', core: false, attachmentSlot: 'sternum', grantsCapabilityIds: ['heart'], restoresSkillIds: ['heart'], sourceEncounterId: 'lilith' },
 };
 
 export const SKILLS: Record<string, SkillDef> = {
+  ac_grip: {
+    id: 'ac_grip', name: 'Get a Grip', requiredCapabilityIds: ['ac_grip'], forms: ['upright'], actionId: 'interact',
+    tooltip: 'Take both handholds and move heavy timber along its runners. Finished pulls stay pinned.',
+    how: 'Standing: press {interact} beside a haul handle, then move along its runners. {interact}, {jump}, or {form} lets go.',
+    history: 'Your hands remember: when somebody says hold this, establish when they want it back.',
+  },
   rev: {
     id: 'rev', name: 'Rev Roll', requiredCapabilityIds: ['charge'], forms: ['torso'], actionId: 'charge',
     tooltip: 'Wind up on the spot, then launch. Smashes rubble and rings bells.',
@@ -84,6 +91,7 @@ export const TUTORIALS: Record<string, string> = {
   tut_wing: 'In the air, press {jump} again. Standing tall, HOLD {jump} to glide.',
   tut_updraft: 'Glide into the updraft to rise.',
   tut_heart: 'Press {ability} near heart locks and loose things. They come when you call.',
+  ac_tut_grip: 'Your arms are attached while standing. Use {interact} beside the striped timber handle, then {move} along its runners. Press {interact} or {form} to let go.',
   tut_rail: 'On the Franken Line: steer {move} left or right before a fork. {jump} hops the cart.',
   tut_lock: 'Hold {lock} to keep the camera on a boss.',
   tut_block: 'Roll into a block to push it. Buttons do not care who is heavy.',

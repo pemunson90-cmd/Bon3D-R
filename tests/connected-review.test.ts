@@ -18,7 +18,7 @@ it('restores factory and quay flags together without granting a town favor',()=>
  kv.setItem(SAVE_KEY,JSON.stringify({schemaVersion:1,checkpointId:'cp_counting_roof',boneIds:['ribcage','pelvis','sword','legs','wing','kissmark'],skillIds:[],defeatedBossIds:['francis','bat','lilith'],unlockedStationIds:['stationA','stationB','central','crypt'],collectedIds:['quay_bookrest_fragment'],loreIds:[],tutorialIds:[],flags,sliceComplete:true,form:'upright',maxHealth:4,playTime:400}));
  let g=new Game(kv);expect(g.continueGame()).toBe(true);expect(g.checkpointId).toBe('cp_counting_roof');
  for(const flag of flags)expect(g.flags.has(flag)).toBe(true);
- expect(g.level.rootWalks.every(x=>x.col.on)).toBe(true);expect(g.localFavors()).toBe(0);
+ expect(g.level.rootWalks.filter(x=>flags.includes(x.flag)).every(x=>x.col.on)).toBe(true);expect(g.localFavors()).toBe(0);
  g.save();g=new Game(kv);expect(g.continueGame()).toBe(true);expect(g.flags.has('industrial_airflow')).toBe(true);expect(g.collected.has('quay_bookrest_fragment')).toBe(true);
 });
 it('preserves boss and rail priority over the new factory music alias',()=>{

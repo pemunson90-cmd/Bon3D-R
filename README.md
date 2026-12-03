@@ -1,3 +1,5 @@
+Local anatomy candidate: [checkpoint and route](docs/checkpoints/anatomy-core-20261202.md). This isolated branch adds original arms and grounded haul handling. Master assembly and owner acceptance remain separate.
+
 # Bon3D/R
 
 ## Mourning Wood expedition

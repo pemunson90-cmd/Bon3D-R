@@ -1,3 +1,7 @@
+## Original arms and grounded haul candidate, 2 December 2026
+
+The isolated AC source restores original arms with Get a Grip, a safe two-handed timber draw and an earlier crossing return. [Exact scope and evidence](docs/checkpoints/anatomy-core-20261202.md). Grounded haul is implemented; swing and skull are not.
+
 # Bon3D/R: design baseline of the built slice
 
 ## Provisional forest expedition
