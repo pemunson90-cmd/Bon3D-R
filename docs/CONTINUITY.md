@@ -101,3 +101,7 @@ The bank teller is Nell's sister and asks for the porter's book trolley to be pu
 ## Connected candidate local facts
 
 The bank porter stair opens from the roof side and its turn carries an open ledger. Industrial's Shift fitter uses the skeleton as the fitting-line test body. The clutch repairs Francis's freight route and permits upstream belt travel to an inside maintenance catch; a later Wing inspection enables permanent extraction airflow. These inherited source-package scenes remain provisional local facts, not new predecessor canon or owner acceptance. [Provenance](checkpoints/connected-review-20261202.md).
+
+## Heights and De Nile local candidate
+
+The new source and HN-01 package place a thaw porter beside an alpine shelter and a wrapping attendant in De Nile's cold store. The mummies requested snowmelt for linen; a floating coffin rack obstructed the upper path until the drain cage was released with Heart On. The settled rack connects the dry upper mountain exit. Returning an empty tray reopens a separate tow. These are provisional local scenes, not past-adventure canon or owner acceptance. Browser observation remains separately recorded in the [HN checkpoint](checkpoints/heights-nile-20261202.md).

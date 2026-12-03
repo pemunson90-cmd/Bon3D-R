@@ -7,7 +7,7 @@ import {audioCue} from '../src/audio/mix';
 it('retains both expansions and unique progress identities in one level',()=>{
  const l=buildLevel();
  for(const group of [l.doors,l.checkpoints,l.collectibles,l.activities])expect(new Set(group.map(x=>x.id)).size).toBe(group.length);
- expect(l.collectibles.filter(x=>x.type==='fragment')).toHaveLength(41);
+ expect(l.collectibles.filter(x=>x.type==='fragment'&&!x.id.startsWith('hn_'))).toHaveLength(41);
  for(const id of ['bank_in','bank_lift','wood_in','wood_out','industrial_in','industrial_freight_back'])expect(l.doors.some(x=>x.id===id)).toBe(true);
  expect(l.gates.some(x=>x.id==='quay_stair_gate')).toBe(true);
  expect(l.activities.some(x=>x.name==='Plot Inspection')).toBe(true);
@@ -18,7 +18,7 @@ it('restores factory and quay flags together without granting a town favor',()=>
  kv.setItem(SAVE_KEY,JSON.stringify({schemaVersion:1,checkpointId:'cp_counting_roof',boneIds:['ribcage','pelvis','sword','legs','wing','kissmark'],skillIds:[],defeatedBossIds:['francis','bat','lilith'],unlockedStationIds:['stationA','stationB','central','crypt'],collectedIds:['quay_bookrest_fragment'],loreIds:[],tutorialIds:[],flags,sliceComplete:true,form:'upright',maxHealth:4,playTime:400}));
  let g=new Game(kv);expect(g.continueGame()).toBe(true);expect(g.checkpointId).toBe('cp_counting_roof');
  for(const flag of flags)expect(g.flags.has(flag)).toBe(true);
- expect(g.level.rootWalks.every(x=>x.col.on)).toBe(true);expect(g.localFavors()).toBe(0);
+ expect(g.level.rootWalks.filter(x=>!x.flag.startsWith('hn_')).every(x=>x.col.on)).toBe(true);expect(g.localFavors()).toBe(0);
  g.save();g=new Game(kv);expect(g.continueGame()).toBe(true);expect(g.flags.has('industrial_airflow')).toBe(true);expect(g.collected.has('quay_bookrest_fragment')).toBe(true);
 });
 it('preserves boss and rail priority over the new factory music alias',()=>{
