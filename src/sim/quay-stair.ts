@@ -1,6 +1,7 @@
 import type { Builder, Level } from './level';
 import { v3 } from './math';
 import { appendQuayWayfinding } from './quay-wayfinding';
+import { appendQuayParcels } from './quay-parcels';
 
 export const QUAY_STAIR = 'quay_stair_open';
 
@@ -45,4 +46,5 @@ export function appendQuayStair(level: Level, b: Builder) {
   for (const z of [-80.4, -78.6]) b.box(161.6, 2.25, z, 0.18, 5.3, 0.18, 'plank');
   b.prop('quay_ledger', 161.6, 7.8, -80.3, 0, 0.5);
   level.collectibles.push({ id: 'quay_bookrest_fragment', type: 'fragment', pos: v3(161.6, 8.45, -79.3), zone: 'financial', optional: true });
+  appendQuayParcels(level, b);
 }
