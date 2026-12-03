@@ -80,7 +80,7 @@ async function boot() {
       input.clearPresses(); acc = 0;
     },
     resume() { ui.closeAll(); input.clearPresses(); acc = 0; },
-    quitToTitle() { state = 'title'; ui.setHudVisible(false); ui.setCaption(''); ui.showTitle(); input.lockToggle = false; },
+    quitToTitle() { game.grips.release(); state = 'title'; ui.setHudVisible(false); ui.setCaption(''); ui.showTitle(); input.lockToggle = false; },
     restartCheckpoint() { ui.closeAll(); game.respawn(); cam.snapBehind(game.player.yaw); input.clearPresses(); },
     applySettings() {
       audio.setVolumes(settings.music, settings.sfx, settings.voice);
@@ -109,6 +109,7 @@ async function boot() {
   const ui = new UI(uiRoot, input, audio, app);
 
   function resize() {
+    game.grips.release();
     const { w, h } = gfx.resize(); cam.setAspect(w / h);
     const width = window.innerWidth;
     // On the cover screen the compact action cluster must leave the entire left stick zone free.
@@ -117,7 +118,7 @@ async function boot() {
     touchRoot.style.setProperty('--ts', String(touchSize)); uiRoot.style.setProperty('--ts', String(touchSize));
   }
   window.addEventListener('resize', resize);
-  window.addEventListener('orientationchange', () => setTimeout(resize, 120));
+  window.addEventListener('orientationchange', () => { game.grips.release(); setTimeout(resize, 120); });
   window.visualViewport?.addEventListener('resize', resize);
   document.addEventListener('fullscreenchange', () => setTimeout(resize, 80));
   app.applySettings();
@@ -137,7 +138,7 @@ async function boot() {
   window.addEventListener('keydown', unlock, { capture: true });
   window.addEventListener('touchend', unlock, { capture: true });
 
-  const pauseNow = () => { if (state === 'play' && !ui.menuOpen && (game.mode === 'play' || game.mode === 'rail')) { game.player.cancelPendingPoke(); input.releaseAll(); input.clearPresses(); ui.showPause(game); } };
+  const pauseNow = () => { if (state === 'play' && !ui.menuOpen && (game.mode === 'play' || game.mode === 'rail')) { game.grips.release(); game.player.cancelPendingPoke(); input.releaseAll(); input.clearPresses(); ui.showPause(game); } };
   document.addEventListener('visibilitychange', () => { if (document.hidden) { pauseNow(); audio.suspend(); } else audio.resume(); });
   window.addEventListener('blur', pauseNow);
   document.addEventListener('pointerlockchange', () => { if (document.pointerLockElement !== canvas && input.device === 'kbm') pauseNow(); });

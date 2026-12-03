@@ -402,6 +402,8 @@ export class AudioSys {
       case 'plate_down': this.tone(b, 'square', 200, t, 0.04, 0.25 * v, { lp: 900 }); this.tone(b, 'triangle', 660, t + 0.05, 0.05, 0.25 * v); break;
       case 'plate_up': this.tone(b, 'triangle', 500, t, 0.05, 0.2 * v, { f2: 300 }); break;
       case 'scrape': this.nz(b, t, 0.16, 0.3 * v, 'bandpass', 420, 2.5); break;
+      case 'ac_grab': this.rattle(b,t,3,.22*v,1900,.028); break;
+      case 'ac_haul': this.nz(b,t,.16,.16*v,'bandpass',520,3,340); this.tone(b,'triangle',105,t,.12,.11*v,{f2:85,lp:650}); break;
       case 'lever': this.tone(b, 'square', 240, t, 0.03, 0.3 * v, { lp: 1200 }); this.tone(b, 'square', 150, t + 0.09, 0.05, 0.3 * v, { lp: 1000 }); break;
       case 'latch': this.tone(b, 'sine', 990, t, 0.04, 0.3 * v, { f2: 1480, s: 0.3, d: 0.1 }); break;
       case 'unlock': this.seq(b, 'mallet', 'E5 G#5 B5 E6 - -', 0.07, 0.4 * v, t); break;

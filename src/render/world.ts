@@ -16,6 +16,7 @@ import { CITY_WALK } from '../sim/tributary';
 import { ActivityView } from './activities';
 import { IndustrialView } from './industrial';
 import { CoastKitchenView, coastTexture } from './coast-kitchen';
+import { ArmsGroveView, armsPickup } from './arms';
 import { buildTurnouts, railSpan, RAIL_WIDTH } from './rail-turnouts';
 import { PlayerView, FrancisView, BatView, LilithView, EnemyView, Mats, Speech, npcModel, cartModel, villainModel, vulnerableStars, bossTop } from './characters';
 import { RAIL_HALF_GAUGE, RAIL_HEIGHT, cartRiderLocal, cartPoint, cartPose } from '../sim/cart';
@@ -45,6 +46,7 @@ const ZONES: Record<string, Zone> = {
   works: { fog: 0x262046, tint: 0xc6baf4, near: 40, far: 200 },
   hollow: { fog: 0x3a1e32, tint: 0xf4b6c0, near: 36, far: 185 },
 };
+ZONES.ac_grove = ZONES.tributary;
 ZONES.causeway = ZONES.arena; ZONES.belfry = ZONES.works; ZONES.terraces = ZONES.works; ZONES.threshold = ZONES.hollow;
 
 const mk = (parts: THREE.BufferGeometry[], mat: THREE.Material) => new THREE.Mesh(merge(parts), mat);
@@ -66,6 +68,7 @@ export class WorldView {
   private readonly activities: ActivityView;
   private readonly industrial = new IndustrialView();
   private readonly coastKitchen = new CoastKitchenView();
+  private readonly armsGrove: ArmsGroveView;
   private readonly farScenery = new THREE.Group();
   hemi: THREE.HemisphereLight; sun: THREE.DirectionalLight; key: THREE.PointLight;
   sky: THREE.Mesh; moon: THREE.Mesh; mist: THREE.Mesh[] = []; clouds: THREE.Mesh;
@@ -114,6 +117,7 @@ export class WorldView {
     this.activities = new ActivityView(game);
     S.add(this.activities.group, this.farScenery);
     S.add(this.industrial.group, this.coastKitchen.group);
+    this.armsGrove = new ArmsGroveView(game); S.add(this.armsGrove.group);
     const t0 = performance.now();
 
     // lights for characters and moving objects only (the world itself is baked and unlit)
@@ -374,6 +378,7 @@ export class WorldView {
       if (id === 'memo_lunchbox') return mk([at(box(0.55, 0.34, 0.3, 0xb83a3a, 0x7a2222), 0, 0, 0), at(torus(0.12, 0.025, 0x9aa0a8, Math.PI, 4, 6), 0, 0.17, 0), at(box(0.3, 0.18, 0.02, 0xe6dcb8), 0, 0, 0.16), at(box(0.12, 0.08, 0.03, 0x8a5a3a), 0, 0, 0.17)], vc);
       return mk([at(box(0.5, 0.64, 0.03, C.paper, 0xc9bd92), 0, 0, 0, 0.2, 0, 0.1), at(box(0.34, 0.04, 0.04, 0x3a3340), 0, 0.18, 0.02, 0.2, 0, 0.1), at(box(0.34, 0.03, 0.04, 0x6a6a78), 0, 0.05, 0.02, 0.2, 0, 0.1), at(box(0.3, 0.03, 0.04, 0x6a6a78), -0.02, -0.06, 0.02, 0.2, 0, 0.1)], vc);
     }
+    if (ref === 'arms') return armsPickup(vc);
     if (ref === 'sword') {
       const steel = 0xd3dbe6;
       const m = mk([at(cone(0.075, 1.15, 4, steel, 0x8f9aab), 0, -0.4, 0, Math.PI, 0, 0, 1, 1, 0.28), at(box(0.38, 0.07, 0.08, C.gold, 0x8a6424), 0, 0.2, 0),
@@ -518,6 +523,8 @@ export class WorldView {
     this.atmosphere(game, dt, time, cam, title);
     this.activities.group.visible = !title;
     if (!title) this.activities.update(game, time);
+    this.armsGrove.group.visible = !title;
+    if (!title) this.armsGrove.update(game);
     this.industrial.group.visible = !title;
     if (!title) this.industrial.update(game, time);
     if (!title) this.coastKitchen.update(game, time);
