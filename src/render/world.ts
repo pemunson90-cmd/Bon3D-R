@@ -19,6 +19,7 @@ import { IndustrialView } from './industrial';
 import { ArmsGroveView, armsPickup } from './arms';
 import { CoastKitchenView, coastTexture } from './coast-kitchen';
 import { HeightsNileView, hnTexture } from './heights-nile';
+import { GreatBeyondView } from './great-beyond';
 import { buildTurnouts, railSpan, RAIL_WIDTH } from './rail-turnouts';
 import { PlayerView, FrancisView, BatView, LilithView, EnemyView, Mats, Speech, npcModel, cartModel, villainModel, vulnerableStars, bossTop } from './characters';
 import { RAIL_HALF_GAUGE, RAIL_HEIGHT, cartRiderLocal, cartPoint, cartPose } from '../sim/cart';
@@ -31,6 +32,8 @@ import { rng, lerp, v3 } from '../sim/math';
 
 interface Zone { fog: number; tint: number; near: number; far: number }
 const ZONES: Record<string, Zone> = {
+  gb_observatory: {fog:0x273b50,tint:0xe2d4b0,near:55,far:225},
+  gb_final: {fog:0x343348,tint:0xf0c5a6,near:50,far:200},
   ck_pair: { fog: 0x859fa8, tint: 0xf4e4ba, near: 70, far: 235 },
   hn_heights: { fog: 0x809aa6, tint: 0xf0f1d9, near: 58, far: 180 },
   hn_linen: { fog: 0x706754, tint: 0xf5e3ba, near: 16, far: 80 },
@@ -75,6 +78,7 @@ export class WorldView {
   private readonly armsGrove: ArmsGroveView;
   private readonly coastKitchen: CoastKitchenView;
   private readonly heightsNile = new HeightsNileView();
+  private readonly greatBeyond:GreatBeyondView;
   private readonly farScenery = new THREE.Group();
   hemi: THREE.HemisphereLight; sun: THREE.DirectionalLight; key: THREE.PointLight;
   sky: THREE.Mesh; moon: THREE.Mesh; mist: THREE.Mesh[] = []; clouds: THREE.Mesh;
@@ -122,6 +126,7 @@ export class WorldView {
     this.mats = { vc, vc2, glow };
     const L = game.level, S = this.scene;
     this.activities = new ActivityView(game);
+    this.greatBeyond=new GreatBeyondView(game);S.add(this.greatBeyond.group);
     S.add(this.activities.group, this.farScenery);
     this.coastKitchen = new CoastKitchenView(game);
     S.add(this.industrial.group, this.coastKitchen.group, this.heightsNile.group);
@@ -545,6 +550,8 @@ export class WorldView {
     this.industrial.group.visible = !title;
     if (!title) this.industrial.update(game, time);
     if (!title) this.coastKitchen.update(game, time);
+    this.greatBeyond.group.visible=!title;
+    if(!title)this.greatBeyond.update(game,time);
     this.heightsNile.group.visible = !title;
     if (!title) this.heightsNile.update(game, time);
     for (const s of this.spinners) (s.obj.rotation as unknown as Record<string, number>)[s.axis] += s.speed * dt;

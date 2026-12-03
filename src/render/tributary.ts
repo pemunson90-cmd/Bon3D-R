@@ -54,7 +54,8 @@ export class TributaryView {
       mesh.position.copy(pos); this.group.add(mesh); this.objects.push({mesh,shown}); return mesh;
     };
     for (const {flag,col} of game.level.rootWalks) {
-      if (flag.startsWith('hn_')) continue;
+      // Other regions own the visible decks matching their own walk colliders.
+      if (flag !== TREE_WALK && flag !== CITY_WALK) continue;
       const parts: THREE.BufferGeometry[] = [];
       for (let rib = -3; rib <= 3; rib++) {
         const points = Array.from({length: 11}, (_, i) => {

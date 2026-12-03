@@ -290,3 +290,14 @@ player speech. The pinned forest has no NPC; placement remains a scoped blocker.
 [Lane checkpoint](docs/checkpoints/npc-return-dialogue-20261202.md).
 
 Receiving clarification: that source-lane forest blocker is historical. P53 assigns new native forest cast to AC; no placement approval or N restart is pending. M selected the bounded Dead End source independently.
+
+## Great Beyond first observatory source, 2 December 2026
+
+The first route chooses a working night-transport observatory rather than a new
+cosmic mythology: real counterweight haul, telescope eyecup, launch/draft and an
+earned return above receiving. Other considered physical purposes were an
+obituary-photo studio and a planetarium performance; neither is canon. The
+optional cook's chimney changes a working resident service and a return route.
+Role labels and scene facts are provisional; no antagonist identity or predecessor
+plot is introduced. Real gravity remains AC-owned, while current pads/drafts make
+this source usable. [GB checkpoint](docs/checkpoints/great-beyond-20261202.md).

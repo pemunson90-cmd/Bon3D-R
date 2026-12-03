@@ -133,3 +133,12 @@ in the [lane checkpoint](checkpoints/npc-return-dialogue-20261202.md).
 Receiving evidence: N subsequently observed its exact isolated candidate per receipt 17c1d8a08c4bc7ba7b5363e2f1782aabb23fe421. Master source selection does not claim that older artifact proves the new assembly.
 
 HN guest staging follow-through: the established drying-room guest shivers before the roll arrives and relaxes under the delivered cloth, turning toward a nearby visitor. No new role, relationship or history is added. Source provenance 41c19e9f8cb4220f5a7b6f31bb625b3147ef972f; native acceptance of this pose remains pending.
+
+## Great Beyond local observatory candidate
+
+The observatory staff sight floating islands before night deliveries. A porter
+receives travelers, a junior astronomer operates the telescope and a cook works
+in the lower canteen. Moving the counterweight and seating the eyecup reopens
+the high receiving pad; the cook's blocked chimney becomes a Wing return after
+the stopper breaks. These are provisional current scenes, not predecessor lore
+or final design signoff. [GB source checkpoint](checkpoints/great-beyond-20261202.md).

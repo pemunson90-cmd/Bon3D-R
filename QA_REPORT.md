@@ -527,3 +527,13 @@ Source/artifact commit 1c487c50f429f349e5ce0ce47088028308575e5e. Typecheck and 6
 ## Connected candidate verification, 2 December 2026
 
 Final source/artifact 4fef99ab100fd40d75b0fb245b950cdc72364bf8. Typecheck, 65-module standalone build and 27 focused synthetic checks passed. Scoped browser evidence covers Industrial and freight/maintenance returns, Wing failure/success and saved airflow, closed/open Quay stair with Wing return, forest/bank continuity, and final packed-file late import/settings. Zero page errors or HTTP requests in the recorded scenarios. Final sign-only adjustment has a separate view/boot receipt; unchanged route evidence retains its earlier hash. [Exact report](docs/checkpoints/connected-review-20261202.md). No full suite or hardware acceptance.
+
+## GB-01 source checkpoint
+
+Current typecheck passes. Two inspected bounded checks pass: public seam through
+actual tube/launch/haul/Heart/Wing/earned return with persistence; optional torso
+Rev chimney outcome with reload plus all new arrival support/clearance. The real
+premature-pad defect was corrected. Invalid test input/order/steering assumptions
+are separately recorded, never presented as product failures or unearned greens.
+No old full suite, package, GB native view, hardware, audio, ending or duration
+acceptance. [Exact scope and remaining work](docs/checkpoints/great-beyond-20261202.md).

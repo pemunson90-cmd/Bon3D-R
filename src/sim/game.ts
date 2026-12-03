@@ -18,6 +18,7 @@ import { armsObjective } from './arms-grove';
 import { civicStatus, POSTAL_BOARD, POSTAL_ORDERS } from './civic';
 import { coastKitchenObjective, coastKitchenLines, coastKitchenStageReady } from './coast-kitchen';
 import { hnObjective, hnInteract, hnHeart } from './heights-nile';
+import { gbObjective, gbInteract, gbHeart, gbStep, gbRestore } from './great-beyond';
 import { RailSeg, railPos, STATIONS } from './rail';
 import { CART_COLLISION_BOXES, cartRiderLocal, cartPoint, cartPose } from './cart';
 import { KV, MemoryKV, SaveSession, SaveData, SCHEMA, loadSave, writeSave, clearSave, LoadStatus } from './save';
@@ -136,6 +137,7 @@ export class Game implements BossHost {
     this.deadT = 0; this.cart.riding = false; this.cart.at = 'stationA'; this.parkCart();
     this.player.resetTransient(); this.fleeT = 0;
     this.grips.reset(this.flags);
+    gbRestore(this,true);
     this.activity = null;
     this.events.length = 0;
   }
@@ -195,6 +197,7 @@ export class Game implements BossHost {
 
   /** Re-derives rewards from boss defeats so an interrupted victory can never strand the player (PDD §8.4). */
   repairDerived() {
+    gbRestore(this);
     if (this.defeated.has('francis')) { this.grantQuiet('legs'); this.flags.add('rail_unlocked'); this.stations.add('stationA'); }
     if (this.defeated.has('bat')) this.grantQuiet('wing');
     if (this.defeated.has('lilith')) this.grantQuiet('kissmark');
@@ -287,6 +290,7 @@ export class Game implements BossHost {
 
   /** One-line nudge toward the next step, shown in the pause menu. Derived from progress, never stored. */
   objective(): string {
+    const beyond = gbObjective(this); if (beyond) return beyond;
     if (this.zone === 'ac_grove') return armsObjective(this.bones,this.flags);
     if (this.zone === 'ck_pair') return coastKitchenObjective(this.flags, this.player.caps);
     const regional = hnObjective(this.zone, this.flags); if (regional) return regional;
@@ -541,6 +545,7 @@ export class Game implements BossHost {
     this.updateTriggers();
     this.updateInteract(inp);
     this.updateActivity(dt);
+    gbStep(this,dt);
 
     if (p.pos.y < KILL_Y) { this.sfx('fall'); this.respawn(); this.toast('Mind the gap.'); }
     const z = zoneAt(p.pos, this.zone);
@@ -1218,6 +1223,7 @@ export class Game implements BossHost {
       });
     }
     hnInteract(this, consider);
+    gbInteract(this, consider);
     const plantSite = this.nearbyPlantSite();
     const fitting = (pos: V3, label: string, fn: () => void) => {
       if (Math.abs(p.pos.y-p.r-pos.y)<.65) consider(pos,1.8,label,'lever',fn);
@@ -1342,6 +1348,7 @@ export class Game implements BossHost {
     this.sfx('heart', p.pos.x, p.pos.y, p.pos.z); this.fx('heartpulse', p.pos.x, p.pos.y + 0.3, p.pos.z);
     this.emit({ t: 'rumble', a: 0.35 });
     if (hnHeart(this)) return;
+    if (gbHeart(this)) return;
     const site = this.nearbyPlantSite();
     if (site) {
       const count = this.flags.size;
