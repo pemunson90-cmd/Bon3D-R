@@ -1,4 +1,5 @@
 import type { Builder, Level } from './level';
+import type { GripTarget } from './grip';
 import { makeTerrain, makeBox } from './colliders';
 import { createTerrain, terrainFace } from './terrain';
 import { v3 } from './math';
@@ -9,11 +10,17 @@ export const CK = {
   meal: 'ck_breakfast_delivered', return: 'ck_service_return',
   pantry: 'ck_pantry_open', shade: 'ck_guest_shade',
   latch: v3(1201, 23.4, 296), cold: 'latch:ck_cold_scale',
+  wreck: 'ck_wreck_net_open', tow: 'ck_wreck_towpath',
+};
+export const CK_WRECK_GRIP: GripTarget = {
+  id: 'ck_wreck_drawbar', label: 'Take the wreck-deck drawbar', start: v3(1339, 0, 319), axis: v3(0, 0, 1), length: 4,
+  flag: CK.tow, reward: 'The salvage deck is pinned across the basin. The wreck and the first landing now share a permanent towpath.',
 };
 export const CK_RESIDENTS = [
   { id: 'ck_crab', name: 'Mrs. Clack, long-stay guest', x: 1133, y: 0, z: 274, yaw: 0.8, kind: 'crab' },
   { id: 'ck_porter', name: 'Ludo, breakfast porter', x: 1127, y: 0, z: 262, yaw: 1.0, kind: 'porter' },
   { id: 'ck_souse', name: 'Souse, cold-store attendant', x: 1372, y: 0, z: 394, yaw: -.8, kind: 'pickle' },
+  { id: 'ck_salvager', name: 'Wreck salvager', x: 1332, y: 0, z: 326, yaw: .6, kind: 'eel' },
   { id: 'ck_cook', name: 'Chef Baste', x: 1284, y: 6, z: 296, yaw: -1.0, kind: 'cook' },
 ] as const;
 
@@ -25,12 +32,39 @@ export function coastHeight(x: number, z: number) {
 }
 
 export function coastKitchenObjective(flags: ReadonlySet<string>) {
-  if (flags.has(CK.return) && flags.has(CK.meal) && flags.has(CK.pantry) && flags.has(CK.shade) && flags.has(CK.cold)) return 'The coast and kitchen service routes are restored. The guest launch returns to Necropolis; finite shelf and tide rewards remain yours to find.';
+  if (flags.has(CK.return) && flags.has(CK.meal) && flags.has(CK.pantry) && flags.has(CK.shade) && flags.has(CK.cold) && flags.has(CK.wreck)) return 'The coast and kitchen services are restored. Original arms can still draw the wreck towpath across its basin. The guest launch returns to Necropolis; finite shelf and tide rewards remain yours to find.';
   if (!flags.has(CK.meal)) return 'Ludo waits beside the guest landing. Carry his covered breakfast along the public cliff road, through the kitchen dish rack and onto the serving counter to restart the guest lift.';
   if (!flags.has(CK.return)) return 'From the kitchen roof, catch the coast wind toward the hotel. Fold through its high gutter, then use Heart On at the pink catch to reopen the straight service road permanently.';
   if (!flags.has(CK.pantry)) return 'Chef Baste needs three cold burner plates checked between steam bursts. The inspection opens the pantry cage and its Funny Bone.';
   if (!flags.has(CK.cold)) return 'The tide-side hatch below the resort leads into the cold store. Push its sealed trolley onto the floor scale to reopen receiving and earn a second route into the kitchen court.';
-  return 'Mrs. Clack has a Wing route over the hotel shade cloth. Her private veranda hatch is the remaining local service reward.';
+  if (!flags.has(CK.shade)) return 'Mrs. Clack has a Wing route over the hotel shade cloth. Her private veranda hatch is another local service reward.';
+  return 'The wreck salvager waits through the low shore hatch east of the hotel. Fold through the hull, catch the vent across its broken deck, then pull the high pink ring to free the baggage net.';
+}
+
+// CK residents answer from the same durable flags that change their working routes.
+export function coastKitchenLines(id: string, flags: ReadonlySet<string>): string[] | undefined {
+  if (id === 'ck_porter_talk' && flags.has(CK.meal)) return [
+    'The guest lift is turning again. Breakfast can now arrive before the guests order dinner. I have put you down as a member of staff, which is how we avoid paying you.',
+    flags.has(CK.wreck) ? 'The salvage net is free too? Good. Some of those suitcases have been ordering room service.' : 'The shore hatch east of the hotel reaches our wrecked luggage ferry. Its salvager has been listening to complaints through a blocked net.',
+  ];
+  if (id === 'ck_crab_talk' && flags.has(CK.shade)) return [
+    'The shade cloth holds. My private veranda hatch is yours. Please ignore the room number on my shell; people keep knocking while I am in the bath.',
+    flags.has(CK.return) ? 'That straight service road is open as well. I can complain to the kitchen in person again.' : 'The kitchen roof overlooks this whole bay. Its gutter still holds the release for the straight service road.',
+  ];
+  if (id === 'ck_cook_talk' && (flags.has(CK.meal) || flags.has(CK.pantry))) return [
+    flags.has(CK.meal) ? 'Breakfast delivered and the guest lift running. I have stopped calling you stock. In front of the staff, at least.' : 'The pantry is open, but Ludo is still waiting with breakfast at the shore.',
+    flags.has(CK.pantry) ? 'Three burner plates checked. The pantry cage stays open, and the bone on its shelf is your gratuity.' : 'Now check the three cold burner plates between steam bursts. Wait at the front edge, never on a plate that is about to light.',
+    flags.has(CK.cold) ? 'Receiving is open too. Souse can send the chilled stock straight into this courtyard.' : 'Receiving is latched from the tide-side cold store. Its trolley and floor scale are the practical sort of paperwork.',
+  ];
+  if (id === 'ck_souse_talk' && flags.has(CK.cold)) return [
+    'The first weigh-in has latched receiving open. The trolley can move again; the doorway will not trap either of us.',
+    'Take the hatch straight to the kitchen court. The shelf gratuity is a one-off. I am cold, not made of money.',
+  ];
+  if (id === 'ck_salvager_talk' && flags.has(CK.wreck)) return [
+    'The net is clear. Three suitcases, a bent parasol, and a guest who insists he booked a submerged room. The shore hatch on the far landing is open for us both.',
+    flags.has(CK.tow) ? 'And the deck is pinned across the basin. That short line moves the salvage back to the landing without another trip through the hull.' : 'Those two handholds at this landing draw the old deck across the basin. Bring your original arms and we can stop taking the long way round.',
+  ];
+  return undefined;
 }
 
 export function appendCoastKitchen(level: Level, b: Builder) {
@@ -248,6 +282,62 @@ export function appendCoastKitchen(level: Level, b: Builder) {
   sign('souse_talk', 1370.3, 0, 394, 'Souse, cold-store attendant', ['We keep our staff chilled and our customers pickled. It used to be the other way round, but the complaints were unbearable.', 'Thank you for bringing the trolley onto the scale. Receiving leads straight up to the kitchen courtyard. The little shelf by the cases holds your gratuity.']);
   b.prop('shopsign', 1379, 3.1, 400, Math.PI, .95, { text: 'RECEIVING / KITCHEN COURT' });
   b.prop('shopsign', 1218, 8.6, 314.7, Math.PI, .8, { text: 'COLD STORE / RECEIVING' });
+  // A wrecked luggage ferry occupies a coastal cave. The low route exists before arms.
+  floor('wreck_entry', 1324, 312, 1348, 338, 0, 3, 'plank');
+  floor('wreck_basin', 1324, 214, 1392, 340, -3, 5, 'ck_cave');
+  box('wreck_west_wall', 1323.5, 7, 277, .5, 10, 63, 'rock');
+  box('wreck_east_wall', 1392.5, 7, 277, .5, 10, 63, 'rock');
+  box('wreck_back_wall', 1358, 7, 213.5, 34, 10, .5, 'rock');
+  box('wreck_front_wall', 1358, 7, 340.5, 34, 10, .5, 'rock');
+  floor('wreck_ceiling_stern', 1324, 214, 1392, 255, 18, 3, 'ck_cave');
+  floor('wreck_ceiling_entry', 1324, 300, 1392, 340, 16, 2, 'ck_cave');
+  floor('wreck_ceiling_west', 1324, 255, 1352, 300, 18, 2, 'ck_cave');
+  floor('wreck_ceiling_east', 1363, 255, 1392, 300, 18, 2, 'ck_cave');
+  floor('wreck_ceiling_vent_tail', 1352, 278, 1363, 300, 18, 2, 'ck_cave');
+  floor('wreck_ceiling_vent_head', 1352, 255, 1363, 259, 18, 2, 'ck_cave');
+  // Fold through the broken hull; a broad lower basin and walk-out catch missed flights.
+  floor('wreck_hull_floor', 1327, 279, 1336, 316, 0, 3, 'plank');
+  box('wreck_hull_hood', 1331.5, 2, 301, 4.5, .65, 13, 'plank');
+  for (const x of [1327.1, 1335.9]) box('wreck_hull_side_' + x, x, .7, 301, .2, .7, 13, 'iron');
+  ramp('wreck_bank_rise', 1331, .04, 280, 1338, 3.58, 274, 5, 'ck_cave');
+  floor('wreck_west_bank', 1335, 260, 1350, 274, 3.5, 5, 'ck_cave');
+  floor('wreck_vent_landing', 1364, 260, 1383, 277, 4.5, 5, 'plank');
+  level.updrafts.push({ id: 'ck_wreck_vent', pos: v3(1357, 1, 267), r: 4.8, height: 12 });
+  ramp('wreck_basin_walkout', 1353, -2.95, 287, 1331, .08, 287, 5, 'ck_cave');
+  ramp('wreck_stern_rise', 1380, 4.54, 271, 1380, 8.08, 247, 5, 'plank');
+  floor('wreck_stern', 1365, 231, 1386, 247, 8, 3, 'plank');
+  // The salvage net is a visible cage on the ferry, not a distant abstract switch.
+  gate('wreck_net', 1374, 8, 237.5, 10, 4.5, CK.wreck, true);
+  for (const z of [232.5, 242.5]) box('wreck_net_side_' + z, 1379, 10.25, z, 5, 2.25, .18, 'iron');
+  box('wreck_net_back', 1384, 10.25, 237.5, .2, 2.25, 5, 'iron');
+  level.latches.push({ id: 'ck_wreck_towring', pos: v3(1370, 11, 236), flag: 'ck_wreck_ring_pulled', group: CK.wreck });
+  pickup('wreck_funny', 1379, 9.1, 238, 'funny');
+  pickup('wreck_bow_fragment', 1346, 4.55, 264);
+  pickup('wreck_basin_fragment', 1385, -1.9, 281);
+  // The far shore hatch is earned by clearing the net; walking back remains possible.
+  ramp('wreck_far_walk', 1366, 8.04, 241, 1366, 4.58, 286, 5, 'plank');
+  floor('wreck_far_landing', 1362, 286, 1376, 300, 4.5, 5, 'plank');
+  level.checkpoints.push({ id: 'ck_cp_wreck', pos: v3(1330, 0, 332), yaw: Math.PI, name: 'Dead Sea Resort / Luggage Ferry Cave' });
+  level.doors.push(
+    { id: 'ck_wreck_in', at: v3(1172, 0, 251), to: v3(1330, 0, 332), yaw: Math.PI, checkpoint: 'ck_cp_wreck', label: 'Enter the luggage ferry cave' },
+    { id: 'ck_wreck_out', at: v3(1330, 0, 335), to: v3(1171, 0, 251), yaw: -Math.PI / 2, checkpoint: 'ck_cp_shore', label: 'Return through the low shore hatch' },
+    { id: 'ck_wreck_far_out', at: v3(1373, 4.5, 296), to: v3(1178, 0, 265), yaw: Math.PI / 2, checkpoint: 'ck_cp_shore', label: 'Use the cleared salvage shore hatch', needFlag: CK.wreck, hint: 'Free the net on the ferry stern with its high Heart ring.' },
+  );
+  // Optional later anatomy shortens the same occupied place. It never locks the first route.
+  const drawbar = box('wreck_drawbar_solid', CK_WRECK_GRIP.start.x, .75, CK_WRECK_GRIP.start.z, .825, .16, .19, 'copper');
+  drawbar.hidden = true; level.gripTargets.push({ ...CK_WRECK_GRIP, solid: drawbar });
+  const towpath = ramp('wreck_towpath', 1343, .04, 318, 1366, 4.58, 294, 4.5, 'plank');
+  towpath.on = false; towpath.hidden = true; level.rootWalks.push({ flag: CK.tow, col: towpath });
+  pickup('wreck_draw_fragment', 1354.5, 3.35, 306);
+  b.prop('shopsign', 1172, 2.6, 250, Math.PI, .85, { text: 'SALVAGE / LOW HATCH' });
+  sign('wreck_shore_sign', 1169, 0, 251, 'LUGGAGE FERRY / SALVAGE', ['The ferry was meant to move beds across the bay. Some guests refused to get out first.', 'The low hatch reaches an occupied cave. Its normal route uses your existing shapes, Wing and Heart. Two empty handholds at the first landing are a later short way across.']);
+  sign('salvager_talk', 1330.2, 0, 326, 'Wreck salvager', ['I handle shore claims. That lounge chair has listed itself as a passenger and asked for two rooms.', 'My baggage net is snagged around the ferry cage. Fold through the low hull, climb the pale bank, catch the vent across the broken deck, then pull the pink tow-ring at the stern. I can open the far shore hatch when the net is clear.']);
+  sign('wreck_haul_sign', 1336, 0, 320, 'TOWPATH / TWO HANDHOLDS', ['The rolled deck can span this basin. With your original arms, stand on the arrow side of the drawbar, take hold with {interact}, then walk along the runners.', 'Release with the same control or another action. A partial draw resets on Continue; a fully pinned deck stays open. The low hull route works without arms.']);
+  sign('wreck_vent_sign', 1345, 3.5, 269, 'BROKEN DECK / COAST VENT', ['The far wreck deck is across this gap. Stand, jump toward it and hold {jump} to catch the vent.', 'Miss the rim and the basin ramp returns to the low hull. The high pink ring is on the ferry stern beyond the far landing.']);
+  b.prop('shopsign', 1379, 12.6, 233, 0, .85, { text: 'GUEST LUGGAGE / KEEP DRY' });
+  for (const [i, x, z, r] of [[0, 1326, 254, 2.3], [1, 1331, 224, 3.5], [2, 1354, 218, 3.8], [3, 1389, 251, 2.7], [4, 1388, 314, 2.8], [5, 1362, 336, 3.5]]) {
+    const c = b.cyl(x, 11 + (i % 2) * 2, z, r, 15, 'rock', 'ck_wreck_crag_' + i); c.slab = .2;
+  }
   // Retain prefixed collision IDs even for helper-generated props and ramps.
   for (const c of b.cols.slice(begin)) if (!c.id.startsWith('ck_')) c.id = 'ck_' + c.id;
 }

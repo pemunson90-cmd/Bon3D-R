@@ -15,7 +15,7 @@ import { AIRFLOW, CLUTCH, ROTOR, FREIGHT, SERVICE, SERVICE_CATCH, SOCKET, PRESS,
 import { GripSystem } from './grip';
 import { armsObjective } from './arms-grove';
 import { civicStatus, POSTAL_BOARD, POSTAL_ORDERS } from './civic';
-import { coastKitchenObjective } from './coast-kitchen';
+import { coastKitchenObjective, coastKitchenLines } from './coast-kitchen';
 import { RailSeg, railPos, STATIONS } from './rail';
 import { CART_COLLISION_BOXES, cartRiderLocal, cartPoint, cartPose } from './cart';
 import { KV, MemoryKV, SaveData, SCHEMA, loadSave, writeSave, clearSave, LoadStatus } from './save';
@@ -1248,7 +1248,7 @@ export class Game implements BossHost {
       this.board('stationA', 'seg_post');
     });
     for (const n of this.level.npcs) consider(n.pos, 2.6, `Talk to ${n.name}`, 'talk', () => this.say(this.npcLines(n.id)));
-    for (const s of this.level.signs) consider(s.pos, 2.1, 'Read', 'read', () => this.say(s.text.map(t => ({ who: s.title, text: t }))));
+    for (const s of this.level.signs) consider(s.pos, 2.1, 'Read', 'read', () => this.say((coastKitchenLines(s.id, this.flags) ?? s.text).map(t => ({ who: s.title, text: t }))));
     for (const l of this.level.levers) {
       if (this.flags.has(l.flag)) continue;
       consider(l.pos, 2.2, 'Pull lever', 'lever', () => {

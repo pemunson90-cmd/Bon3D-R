@@ -1,5 +1,7 @@
 # Coast and kitchen production checkpoint | 2 December 2026
 
+Active continuation: [CK3 source and next actions](coast-kitchen-ck3-20261202.md).
+
 State: CK2 adds the cold-store interior and repairs observed seam/support issues, implemented on `codex/bon3d-coast-kitchen-20261202`,
 base `2123698e042aa9bd2b5bd3d87a643e1aa19f661c`. Worker `/root/coast_kitchen`,
 master receiver `/root` acknowledged. This is a bounded usable section, not the
@@ -111,4 +113,3 @@ installed dependencies and expected IDs/rules before each test. Do not execute s
 missing or unreviewed checks. No new test infrastructure is authorized or added.
 Next executable action: import approved AC source only, then build a distinct coast
 salvage/cave loop with a useful earlier visible optional arms return and finite outcome.
-
