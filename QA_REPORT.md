@@ -1,3 +1,7 @@
+## Current connected Campaign02, 3 December 2026
+
+Exact source/package membership and limitations are in the [single master board](docs/MASTER_TEAM_BOARD.md#compact-resume-checkpoint-p55p56) and [Resort/Appetit receipt](docs/checkpoints/connected-coast-cellar-20261203.md). Typecheck, 94-module build and one preflighted conditional cellar input/save/journal check passed. It includes both hatch directions and a single reward after Continue. Native Campaign01 reconnect is blocked by an unattached tab; normal death/respawn and one jump remain NOT RUN. Native Campaign02, physical Fold/controller/audio, measured duration and Pat acceptance remain open. Older evidence below belongs to its named candidate.
+
 ## Anatomy core local candidate, 2 December 2026
 
 Typecheck, two bounded anatomy checks and three affected C0 connected-state checks passed. The ordinary-input route exposed and resolved new ramp/return geometry issues. A further route-only recheck passed after hand-reach and overlap adjustments. [Checkpoint](docs/checkpoints/anatomy-core-20261202.md). Browser and physical-device acceptance remain pending.

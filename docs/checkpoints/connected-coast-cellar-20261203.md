@@ -10,7 +10,7 @@ CK owner's ready component, not a restarted worker or completed major region.
    `3bff2d11cda55dfa0194002711ceb54e0d943d9f`, atop corrected CK4 in Campaign01.
    Own galley simulation/rendering and additive CK delegates only. Source receipt
    `coast-kitchen-ck5-20261202.md` retains the worker's exact conditional proof.
-2. Separate M follow-through: register one `ck_galley_proofing_clear` completion,
+2. Separate M follow-through `5d7396d9633636440558fbc15c28a91db685d715`: register one `ck_galley_proofing_clear` completion,
    label the physical `ck_galley_funny` reward, and make the kitchen's receiving
    return legible before unlocking. Do not register bins-open or three kills as
    extra quests. The current route check revisits the cupboard and both earned
@@ -60,12 +60,30 @@ Prior campaign/forest/hotel checks are reused. Stale global counts and broad sui
 are NOT RUN. The native preview reconnect block is separate and does not fail the
 product or make simulation equivalent to rendered input.
 
-Current package/test results pending. Native Campaign01 death/respawn with one
-jump remains NOT RUN after Debugger unattached. Physical Fold/controller/audio,
+At 9:56 AM ET Dec3, typecheck and 94-module Vite build passed with prior outputs
+preserved (`--emptyOutDir=false`). The standalone package inlines both assets.
+`build/Bon3D-R-Connected-Campaign-02-20261203.html`: **1,451,142 bytes**,
+SHA256 `ad5759cad234f6473ba318d12b219ab5d179e2719930103ea543c43ae5869ea9`.
+Source is `5d7396d9633636440558fbc15c28a91db685d715` plus Campaign02 identity and
+profile. Includes all Campaign01 content plus CK5; excludes SI WIP and unbuilt
+CK6/companion/underwater/gravity. The new isolated profile imports one valid prior
+Campaign01 pair first, without unioning progress or overwriting the old pair.
+Campaign01's disk SHA remains `587da2dca8d30d44e62b55fa4408041a61915dcaeae2e94b1e38b539636978a7`.
+
+After the build, `node node_modules/vitest/vitest.mjs run tests/coast-galley.test.ts
+--reporter=verbose` passed its one current route at **9:56:58 AM ET** (2.212 s).
+It verifies actual clearing/reporting, original exit, two hatch directions,
+Continue, repeat cupboard/hatch traversal, one persistent reward and one journal
+completion. Its prior sword/legs kitchen fixture and simulation limits above
+remain explicit. No unrelated/broad checks or full campaign rerun were needed.
+
+Native Campaign01 death/respawn with one jump remains NOT RUN after the existing
+Chrome tab could not attach. Campaign02 native input is NOT RUN. Physical Fold/controller/audio,
 newcomer discovery, native combat feel and full-region acceptance are unverified.
 
 Rollback: omit M follow-through independently; omit CK5 component to retain CK4.
 Keep immutable Campaign01 and all old save pairs. Use a new package filename/profile,
 with one valid preceding pair imported, never unioned. No delete/reset/push/deploy.
-First resume action: build, run the one current route, then permitted native entry
-if available. Do not restart stopped workers without Pat's specific approval.
+First resume action: permitted exact Campaign01 native entry, then Campaign02
+regional input observation if available. Reuse the passing current check instead
+of rerunning it. Do not restart stopped workers without Pat's specific approval.
