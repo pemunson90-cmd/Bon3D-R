@@ -197,3 +197,12 @@ is not completion credit. The room and dry guest wrapping are provisional local
 scenes. Existing arms, inputs, save schema and movement rules are unchanged.
 The observed HN-01 cave camera issue is resolved through its authored arrival and
 terrain clearance, not a global camera change. [Current HN checkpoint](docs/checkpoints/heights-nile-HN02-20261202.md).
+
+## HN guest reaction after native observation
+
+The HN-02 guest was observed facing away from the arrival. The own render module
+now turns the body and delivered cloth together toward a nearby hero, shivers
+before delivery and settles afterward. The matching blocker remains. No shared
+NPC framework, state, save or input change. This follows the physical recipient
+reaction principle in the local Conker 25:48 and Dippy 0:58.4/1:12.2 reports, not a
+claim that our cast reaches their quality. The c1b4e2b7 artifact stays unchanged.

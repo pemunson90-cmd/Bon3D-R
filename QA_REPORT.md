@@ -543,3 +543,9 @@ fixture supplied the carried roll, native E earned delivery, reload retained it,
 and native E returned from the corrected cave. Guest facing and sparse staging
 remain observed quality gaps. Long traversal evidence is simulation only. See the
 current receipt for captures, precheck and exact limits.
+
+HN source-only guest reaction follow-through: inspected the exact two-file diff,
+matching blocker and installed TypeScript 7.0.2, then ran the existing typecheck;
+it passed. No route assertions or saved behavior changed, so their unchanged
+checks were not rerun. Dynamic facing and reaction remain unobserved until a new
+composed candidate is viewed. HN-02 artifact bytes and native evidence are intact.

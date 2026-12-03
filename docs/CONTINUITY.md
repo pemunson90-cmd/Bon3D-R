@@ -113,3 +113,6 @@ a dry roll responds to Heart On and can be delivered through the sheet slot. The
 guest exchanges damp wrapping for dry cloth and opens the drying flue. Its loft
 returns to the existing mountain chute. These are new provisional local scenes,
 with no predecessor or final creative-canon claim. [Source and evidence](checkpoints/heights-nile-HN02-20261202.md).
+
+The source-only HN follow-through makes that guest visibly shiver while cold and
+settle after delivery, facing the nearby hero. It adds no dialogue or new lore.

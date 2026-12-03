@@ -4,7 +4,9 @@
 
 HN-02 native delivery, reload and corrected cave return are now observed on the
 exact c1b4e2b7 artifact. See the [native receipt](../qa/heights-nile-HN02-20261202/README.md).
-Guest facing and sparse staging need source follow-through. HN depth, hardware,
+The separate source follow-through faces the guest toward a nearby hero and
+changes visible shivering to a settled wrapped pose after delivery. It has not
+been repackaged or natively observed. Sparse room staging remains open. HN depth, hardware,
 feel, audio and duration remain open. GB production continues in the separate
 `codex/bon3d-great-beyond-20261202` worktree from bad77a3; no technical blocker.
 The sections below retain the source/package checkpoint history.
