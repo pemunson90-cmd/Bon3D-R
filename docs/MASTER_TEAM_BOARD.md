@@ -1,7 +1,8 @@
 # Bon3D/R shared master team board
 
-Snapshot: **2 December 2026, 7:28:34 PM ET (UTC-05:00)**. Host verified as
-`METAWEAVE`. This is a finite coordination receipt, not a live monitor.
+Lane snapshot: **2 December 2026, 7:28:34 PM ET (UTC-05:00)**. Cross-worktree
+readback verified **7:33:23 PM ET**. Host verified as `METAWEAVE`. This is a finite
+coordination receipt, not a live monitor.
 Reporting route: **teams -> master coordinator -> Lilith Dot -> Pat**.
 
 ## Owner-ready report for Lilith to relay
@@ -47,8 +48,10 @@ The exact commit of this board is Git's receipt, resolved without branch switchi
 git log -1 --format=%H design/master-layout-20261202 -- docs/MASTER_TEAM_BOARD.md
 ```
 
-The delivery reply supplies that full SHA. This avoids a self-referential commit
-number inside its own contents. The verification section below records readback.
+The delivery reply supplies that full SHA. Initial board commit:
+`5d9c58a538e68b9b960f62b87fe45accffe345c5`; the final documentation receipt adds
+the completed access verification below. This avoids a self-referential commit
+number inside its own contents.
 
 ## Authority and stable access
 
@@ -386,11 +389,24 @@ Lilith. A proposed next action is not a production queue.
   Recomputed the five HTML blob sizes/hashes above and checked runtime source
   boundaries. Two existing C0 images were inspected. No game test, build, server,
   browser navigation, deployment or remote query was run for this docs item.
-- Cross-worktree direct-file and committed-branch readback: **pending the local
-  board commit**, to be recorded here before final delivery. No team session
-  needs starting to verify the shared repository read path.
-- Stop condition: board committed locally with
-  `272409536+pemunson90-cmd@users.noreply.github.com`, linked by master handoff,
-  readback verified, exact SHA supplied to Lilith in the reply. No worker or
-  continuous polling remains after this coordinator turn. Future assignments
-  and unresolved designer choices wait for Pat; no gameplay work is queued.
+- **Cross-worktree readback PASS**, 7:33:23 PM ET: launched read-only commands
+  with each of S, C, Q, R and T as the actual working directory. All five read
+  the exact absolute master path and `git show design/master-layout-20261202:docs/MASTER_TEAM_BOARD.md`
+  without a branch switch. Both methods returned identical bytes for initial
+  board commit `5d9c58a538e68b9b960f62b87fe45accffe345c5`: 38,642 bytes, SHA-256
+  `c4535c6e2162317de68bae0fe35f770d86626bd2ccb55a1007169676f9a5d799`.
+  The surrounding inventory also verified each branch, HEAD and status stayed
+  unchanged. This verifies local access from those worktrees, not that an idle
+  teammate has personally acknowledged the board. No team session was started.
+- Documentation validation: all 36 referenced full Git object IDs resolved,
+  local Markdown targets existed, and added text passed whitespace and no-em-dash
+  checks. Initial commit contains only this board, master handoff, layout
+  checkpoint pointer and coordination authority in DECISIONS. No runtime,
+  artifact, dependency, test or personal-save change.
+- **Coordinator stop state:** local documentation committed using author and
+  committer `pemunson90-cmd <272409536+pemunson90-cmd@users.noreply.github.com>`,
+  hooks disabled only for the commit command, board linked by master handoff.
+  Final receipt SHA and final readback are supplied to Lilith in the reply.
+  No worker or continuous polling remains after this coordinator turn. Future
+  assignments and unresolved designer choices wait for Pat; no gameplay work
+  is queued. No push, merge or deployment occurred in this item.
