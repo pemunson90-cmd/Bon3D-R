@@ -1,6 +1,7 @@
 // Characters, second pass (PDD §7.2 asset manifest, §7.3 animation). Everything is still built in code:
 // lathed and swept bodies, a painted texture atlas per character for clothing detail, and face plates
 // that swap for expressions and for talking. Poses are driven procedurally from simulation state.
+import { finalSkull } from './final-skull';
 import * as THREE from 'three/webgpu';
 import { box, cyl, sph, cone, torus, at, merge, shade, paint } from './geo';
 import { Atlas, Face, fit, skin, place, lathe, tube, blob, capsule, eye, brow, mouth, faceBase, spiral, arcEye } from './model';
@@ -95,6 +96,7 @@ export class PlayerView {
   legs: { hip: THREE.Group; knee: THREE.Group }[] = [];
   wings: { root: THREE.Group; fore: THREE.Group; side: number }[] = [];
   arms: ArmRig[] = [];
+  skull: THREE.Group;
   visRoll = 0; lastRoll = 0; walk = 0; flapT = 0; lastAir = 0; rb = 0; heading = 0; glideK = 0; standK = 0; lastForm = '';
   assembleT = 0; idleT = 0; showK = 0;
   private startStandK = 0;
@@ -115,6 +117,7 @@ export class PlayerView {
     const femur = () => bone(place(lathe([[0.001, 0], [0.058, 0.01], [0.07, 0.05], [0.045, 0.1], [0.035, 0.34], [0.05, 0.4], [0.066, 0.43], [0.03, 0.46], [0.001, 0.47]], 7), 0, 0, 0, Math.PI));
     this.bundle = mk([place(femur(), 0.17, 0.24, -0.31, 0, 0, 0.7), place(femur(), -0.17, 0.24, -0.33, 0, 0, -0.7)], m.vc);
     this.torso.add(this.ribs, this.kiss, this.bundle);
+    this.skull=finalSkull(m.vc);this.torso.add(this.skull);
     for (const side of [-1,1]) {
       const arm=originalArm(m.vc,side);arm.shoulder.position.set(side*.35,.29,.01);
       this.torso.add(arm.shoulder);this.arms.push(arm);
@@ -196,9 +199,14 @@ export class PlayerView {
     this.idleT = (sp < 0.25 && p.grounded && g.mode === 'play' && !p.charging && thrust === 0) ? this.idleT + dt : 0;
     const fid = this.idleT > 3 ? Math.min(1, (this.idleT - 3) / 0.6) : 0;
     // when it is his "line", he rattles: the only way he can talk
-    const rattle = sp0 && sp0.who === 'You' && sp0.open ? 1 : 0;
+    const rattle = !has('skull') && sp0 && sp0.who === 'You' && sp0.open ? 1 : 0;
     const look = fid * Math.sin(this.idleT * 1.7) * 0.55 + rattle * Math.sin(time * 40) * 0.12, hopF = fid * Math.max(0, Math.sin(this.idleT * 2.4 + 1) - 0.86) * 0.9 + rattle * Math.abs(Math.sin(time * 30)) * 0.03;
 
+    this.skull.visible=has('skull');
+    const skullAttach=g.mode==='card'&&g.card?.boneName==='Your Skull'?Math.max(0,1-g.card.t/1.2):0;
+    this.skull.position.set(0,lerp(.07,.66,this.standK)+skullAttach*1.2,lerp(-.1,-.15,this.standK));
+    this.skull.scale.setScalar(lerp(.66,1,this.standK));this.skull.rotation.y=skullAttach*Math.PI*2;
+    this.skull.getObjectByName('jaw')!.rotation.x=sp0?.who==='You'&&sp0.open ? .12+Math.abs(Math.sin(time*16))*.2 : 0;
     this.lumbar.visible = has('lumbar');
     this.sword.visible = has('sword');
     this.kiss.visible = has('kissmark');

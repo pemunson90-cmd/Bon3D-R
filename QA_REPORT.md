@@ -537,3 +537,13 @@ premature-pad defect was corrected. Invalid test input/order/steering assumption
 are separately recorded, never presented as product failures or unearned greens.
 No old full suite, package, GB native view, hardware, audio, ending or duration
 acceptance. [Exact scope and remaining work](docs/checkpoints/great-beyond-20261202.md).
+
+## GB-02 source ending boundary
+
+Two new inspected checks pass: actual conditional encounter inputs through all
+phases and skull/scene/credits/reload/free-play; reward prerequisite boundaries
+plus real marked damage and movement avoidance. The latter's exact-zero timer
+assertion was corrected and rerun alone. Current renderer typecheck passed.
+The full start-to-ending campaign was not run and is not implied. No GB native
+observation, package, hardware, audio/feel or owner acceptance yet. The immutable
+HN receipts remain separate. [Current GB source receipt](docs/checkpoints/great-beyond-20261202.md).

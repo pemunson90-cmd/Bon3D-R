@@ -151,3 +151,13 @@ and opens the far shore hatch. Original arms can draw the deck into a permanent
 towpath. The new inhabitant remains role-labeled to avoid reusing Necropolis's
 Nell. No prior-game relationship is inferred. CK3 source `8e49f65`, selected into
 Regions02, owns these current scene facts; further region depth remains work.
+
+## GB ending candidate scenes
+
+The figure that took the hero apart still holds his skull at the far appointment
+deck. The hero releases its anchor, guard and tether; the guard catches the figure
+and the skull drops. After taking the final bone, he speaks with Francis, Nose Fur
+Alpha2 and Lilith, then can return to The Big Finish together and continue exploring.
+Their present reconciliation promises a conversation tomorrow rather than restoring
+an invented full personal history. These are local candidate scenes pending Pat,
+not final creative signoff or proof of a complete game.

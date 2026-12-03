@@ -13,6 +13,7 @@ export interface LoreDef { id: string; title: string; text: string }
 export interface Line { who: string; text: string }
 
 export const BONES: Record<string, BoneDef> = {
+  skull: { id: 'skull', displayName: 'Your Skull', core: true, attachmentSlot: 'head', grantsCapabilityIds: ['speech'], restoresSkillIds: [] },
   ribcage: { id: 'ribcage', displayName: 'Ribcage', core: true, attachmentSlot: 'core', grantsCapabilityIds: ['roll', 'bounce'], restoresSkillIds: [] },
   pelvis: { id: 'pelvis', displayName: 'Pelvis', core: true, attachmentSlot: 'core', grantsCapabilityIds: [], restoresSkillIds: [] },
   lumbar: { id: 'lumbar', displayName: 'Lumbar Support', core: true, attachmentSlot: 'spine', grantsCapabilityIds: ['charge'], restoresSkillIds: ['rev'] },

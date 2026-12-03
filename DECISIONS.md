@@ -315,3 +315,14 @@ forest lane. AC judges the fit of a reversible character-driven terrain choice,
 with actual walking and flight alternatives, against current PDD and shipped
 tributary `33ed6a8`. This does not adopt prototype canon/runtime or revive its
 bell theme/gauntlet. The local adaptation remains a reversible default.
+
+## GB phased ending implementation default
+
+M confirmed shared bone ID `skull` as the common anatomy exception to region IDs.
+The implemented encounter recombines torso momentum, arms hauling, Wing, Heart
+and Poke with physical changing geometry and aimed strikes. Defeat, explicit skull
+claim, first speech/reconciliation and credits are distinct persisted outcomes.
+The protagonist remains silent before skull acquisition. The existing unnamed
+figure is overcome, without inventing its identity or predecessor history.
+Great Beyond confrontation and Big Finish epilogue remain reversible defaults.
+The late arena return has no opening-act prompt. [GB checkpoint](docs/checkpoints/great-beyond-20261202.md).

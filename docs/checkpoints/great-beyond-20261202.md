@@ -1,5 +1,75 @@
 # Great Beyond and finale | GB active checkpoint | 2 December 2026
 
+## Current GB-02 source receipt
+
+GB-01 source is `d3d910105ccd776dbeaf87d04723c0f43c104a9c`. The next source
+boundary now implements the real phased antagonist, skull-last transaction,
+visible skull assembly, first text speech, friend reconciliation, replayable
+credits and both-way free exploration through The Big Finish. The sections below
+retain the initial setup and GB-01 evidence. No GB package/native acceptance yet.
+
+GB-02 uses the original unnamed cloaked figure. A torso Rev breaks the anchor under
+a low lintel and lowers the west bridge. Actual arms hauling draws a solid guard
+aside and opens the eastern air draft. Wing reaches the high tether; Heart lowers
+the front ramp/ledge. A real directional Poke with the existing clear-thrust-path
+contract defeats the figure. Red aimed ground marks precede damaging strikes;
+movement, altitude and leaving the mark avoid damage. There is no long health bar.
+The figure is caught in the moved guard and drops the skull onto the ledge.
+
+The new common anatomy ID is `skull`, the namespace exception confirmed by M.
+Region flags keep `gb_`. The reward needs the actual `gb_antagonist_defeated` plus
+an explicit claim with all prior core bones. Claim is recorded before acquireBone
+writes its atomic save. Repair grants skull only with defeat plus claim and the
+prior core, never from the observatory route. Defeat restores its physical phase
+geometry; repair runs before shared grip reset so its persistent handle positions
+match. Skull returns visibly to the upright neck and packs inside the folded body;
+the collider/control vocabulary is unchanged. First text speech follows acquisition,
+with jaw movement. No recorded voice/audio acceptance is implied.
+
+A reload during the acquisition card returns to the friends terrace with the earned
+skull and an uncompleted conversation. Reconciliation and credits each have separate
+flags. Credits can be replayed with ordinary menu input. The return door and its
+solid chair at The Big Finish are added only after reconciliation and removed by
+New Game. They do not produce an opening-act prompt. The existing opening mode
+`complete` and sliceComplete meaning are unchanged.
+
+| State | Meaning / journal use |
+|---|---|
+| `gb_final_ready` | Derived body/ability/friend/upper-route gate, no credit |
+| `gb_encounter_started` | Intro acknowledged, no credit |
+| `gb_anchor_broken`, `gb_mantle_drawn`, `gb_tether_released` | Persisted physical phases, no duplicate encounter credit |
+| `gb_antagonist_defeated` | One earned antagonist outcome |
+| `gb_skull_claimed` | Explicit final core reward transaction, anatomical completion |
+| `gb_reconciled` | Current friend/Lilith scene completed |
+| `gb_credits_seen` | Credits closed, including deliberate skip; not proof every line was read |
+
+New zone `gb_final` uses `gb_cp_approach` and `gb_cp_resolution`. M acknowledged
+Big Finish receiving `(0,0,12)`/`cp_spawn` and return marker `(3,0,13)` conditional
+on exact support, standing clearance and prompt checks; all now pass in this
+candidate's scoped route. GB owns departure/arrival data; M owns the receiving
+opening arena. Only reconciliation enables the late return marker.
+
+The two new checks were inspected against exact phase source, current motor,
+shared grip/attack/save/door contracts and installed Vitest5.1.2/TypeScript7.0.2.
+No legacy count/suite was run. Typecheck passed at integrated renderer boundary.
+The first test passed actual ordinary simulation inputs through all phases,
+interrupted skull card/reload, first speech, reconciliation/credits, both-way home
+travel, repeated credits, all new receiving support/clearance and New Game cleanup.
+The second proved no skull from upper/claim alone or a missing prior arm, then
+proved a marked strike removes health and ordinary movement avoids the next one.
+Its first run had an invalid exact-zero timer expectation; the real terminal tick
+was a tiny negative float. Corrected to <=0, only that failed check was rerun and
+passed. The passed complete route was not repeated. No invulnerability fixture or
+phase flag injection was used in that route; the input save explicitly supplies
+the already-earned observatory and prior body/friends. It is conditional endpoint
+evidence, not a full opening-to-ending campaign or owner feel acceptance.
+
+Source-only inspection afterward matched the guard and late chair to solid
+colliders, and moved phase repair before grip reset. Their affected semantics
+were inspected; no unrelated route rerun. A distinct new package and bounded
+native playcheck remain next. Full regional depth, gravity, later routes, camera
+polish, audio, hardware, full offline campaign and meaningful30h remain open.
+
 ## State
 
 Worker `/root/heights_nile` is now GB source owner under M after the usable HN

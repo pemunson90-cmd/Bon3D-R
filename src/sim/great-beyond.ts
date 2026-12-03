@@ -2,6 +2,7 @@ import {Builder,type Level} from './level';
 import type {Game} from './game';
 import type {GripTarget} from './grip';
 import {v3,type V3} from './math';
+import {appendGbFinale,gbFinaleObjective,gbFinaleInteract,gbFinaleHeart,gbFinaleStep,gbFinaleRestore} from './great-beyond-finale';
 
 export const GB_CITY=v3(154,0,-60.5),GB_ENTRY=v3(2015,0,230);
 export const GB_HAUL='gb_counterweight_seated',GB_ALIGNED='gb_observatory_aligned',GB_UPPER='gb_upper_reached';
@@ -18,6 +19,7 @@ export function gbZone(p:V3):string|null {
   return null;
 }
 export function gbObjective(game:Game):string|null {
+  const finale=gbFinaleObjective(game);if(finale)return finale;
   if(!gbZone(game.player.pos))return null;
   if(game.flags.has(GB_UPPER))return 'The upper landing returns above the receiving terrace. The observer can point out the far appointment deck; the canteen still has a blocked chimney below the launch route.';
   if(game.flags.has(GB_ALIGNED))return 'The eyecup is seated. Walk to the open air bellows, jump, hold Wing and drift onto the striped upper receiving pad. The homeward chair is there.';
@@ -31,6 +33,7 @@ function outcome(game:Game,flag:string,text:string,at:V3) {
   game.save();game.toast(text);game.sfx('unlock',at.x,at.y,at.z);game.fx('heartpop',at.x,at.y+1,at.z);
 }
 export function gbInteract(game:Game,consider:GbConsider) {
+  gbFinaleInteract(game,consider);
   if(atFeet(game,GB_PORTER,3.4))consider(GB_PORTER,2.7,'Talk to night porter','talk',()=>game.say([
     {who:'Night porter',text:game.flags.has(GB_UPPER)?'There you are. Above the chair you arrived in. I keep telling people the return is overhead; they insist I mean heaven.':"We sight the islands before the night deliveries leave. The telescope is pointing at its own counterweight. Very accurate. Completely useless."},
     {who:'Night porter',text:'The inspector tube fits a ribcage. Beyond it, the sprung pad throws you toward the broad landing. Stand at the striped handles and pull the weight away from the bridge.'},
@@ -49,15 +52,18 @@ export function gbInteract(game:Game,consider:GbConsider) {
   if(atFeet(game,GB_LENS,3.8))consider(GB_LENS,2.5,game.flags.has(GB_ALIGNED)?'Inspect the working telescope':'Inspect the loose eyecup','read',()=>game.say([{who:'Telescope fitting',text:game.flags.has(GB_ALIGNED)?'The glass now sights the upper receiving pad. The bellows beside its approach are open.':'Its pink retaining cord answers Heart On. Seat the counterweight before pulling the glass back into the telescope.'}]));
 }
 export function gbHeart(game:Game):boolean {
+  if(gbFinaleHeart(game))return true;
   if(!atFeet(game,GB_LENS,3.2))return false;
   if(!game.flags.has(GB_HAUL)){game.toast('The counterweight must seat before the lens can turn.');return true;}
   outcome(game,GB_ALIGNED,'Eyecup seated. The telescope turns toward the upper pad and opens its viewing bellows.',GB_LENS);return true;
 }
 export function gbRestore(game:Game,_reset=false):void {
+  gbFinaleRestore(game,_reset);
   // Durable outcomes use the existing schema-1 flags. No transient motor state here.
   if(game.flags.has('broken:gb_oven_plug'))game.flags.add(GB_CANTEEN);
 }
 export function gbStep(game:Game,_dt:number):void {
+  gbFinaleStep(game,_dt);
   if(!gbZone(game.player.pos))return;
   if(game.flags.has(GB_ALIGNED)&&game.player.grounded&&atFeet(game,GB_UPPER_PAD,5.5))outcome(game,GB_UPPER,'Upper receiving pad reached. Its chair now returns above your first arrival; both directions stay open.',GB_UPPER_PAD);
   if(game.flags.has('broken:gb_oven_plug'))outcome(game,GB_CANTEEN,'The chimney breathes again. The cook has hot soup; its Wing draft returns to receiving.',v3(2040,-3,273));
@@ -139,4 +145,5 @@ export function appendGreatBeyond(level:Level) {
   frag('tube',v3(2043,2.65,246));frag('weight',v3(2066,5.65,247));frag('sighting',v3(2089,11.65,287));frag('return_vista',v3(2008,8.65,241));
   for(const c of b.cols)if(!c.id.startsWith('gb_'))c.id='gb_'+c.id;
   level.colliders.push(...b.cols);level.props.push(...b.props);
+  appendGbFinale(level);
 }
