@@ -1,3 +1,7 @@
+## Root Ward source checkpoint, 2 December 2026
+
+AC d75541a adds inhabited torso access, physical cart delivery, a tall return hatch and two-way canopy chute. [Current scope and acceptance](docs/checkpoints/forest-rootyard-20261202.md).
+
 ## Native forest society component, 2 December 2026
 
 AC source 013c25e2 adds three provisional native residents, an intake/outlet

@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Private Root Ward fixture</title>
+<style>body{max-width:52rem;margin:3rem auto;padding:1rem;background:#21362e;color:#fff4d6;font:18px system-ui}button,a{display:block;margin:1rem 0;padding:1rem;font:inherit}button{background:#e1c48c;color:#17271f;border:0;border-radius:6px}a{color:#fae0a5}</style>
+<h1>Root Ward: private observation</h1>
+<p>This local candidate contains Hettie's occupied root ward, Len's loaded cart, a low-body entrance and a permanent canopy delivery return.</p>
+<p>The optional fixture is synthetic earlier progress at the Root Ward entrance. It does not claim the opening, nursery quest or delivery was played. Ordinary Continue loads it. Existing target saves are never replaced.</p>
+<button id="stage">Stage undelivered Root Ward fixture</button><p id="status" role="status">No fixture staged.</p>
+<a href="Bon3D-R-Forest-Root-Ward-20261202.html">Open the exact Root Ward candidate</a>
+<p>Temporary QA origin 127.0.0.1:5185. Profile forest-society-20261202. Use existing Form, movement and Interact. The old nursery/canopy values in this fixture are explicitly synthetic.</p>
+<script>
+const prefix='forest-society-20261202.',keys=['bon3dr.save.v1','bon3dr.save.bak'];
+document.getElementById('stage').onclick=()=>{
+ if(keys.some(k=>localStorage.getItem(prefix+k))){document.getElementById('status').textContent='An existing candidate save was preserved. Use Continue.';return;}
+ const save={schemaVersion:1,checkpointId:'ac_cp_rootyard',boneIds:['ribcage','pelvis','lumbar','sword','legs','wing','kissmark','arms'],skillIds:[],defeatedBossIds:['francis','bat','lilith'],unlockedStationIds:['stationA','stationB','central','crypt'],collectedIds:['ac_bone_arms'],loreIds:[],tutorialIds:[],flags:['rail_unlocked','civic_permit','wood_seed','wood_planted','wood_water','wood_root_walk','wood_crown','ac_drawbridge_open','ac_return_open','ac_upper_water','ac_nursery_drawn','ac_nursery_water','ac_canopy_return','ac_phipps_walk'],sliceComplete:true,form:'upright',maxHealth:4,playTime:400};
+ for(const key of keys)localStorage.setItem(prefix+key,JSON.stringify(save));
+ document.getElementById('status').textContent='Synthetic undelivered fixture staged. Open candidate and choose Continue.';
+};
+</script>

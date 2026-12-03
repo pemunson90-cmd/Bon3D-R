@@ -1,3 +1,7 @@
+## Root Ward scoped verification, 2 December 2026
+
+Manual current preflight preceded typecheck and the single new ordinary-input delivery/return/save check; both passed first run. Separate Root Ward package built at 1,316,757 bytes / SHA256 b24baa225be6153881943c4609f5026caa45bcf7448ae95b166fcb735e665b54. Native/combined proof remains separate. [Exact checkpoint](docs/checkpoints/forest-rootyard-20261202.md). No unchanged or broad suite rerun.
+
 ## AC forest society milestone, 2 December 2026
 
 Current manual preflight preceded typecheck and four selected progression/save
@@ -545,3 +549,4 @@ Source/artifact commit 1c487c50f429f349e5ce0ce47088028308575e5e. Typecheck and 6
 ## Connected candidate verification, 2 December 2026
 
 Final source/artifact 4fef99ab100fd40d75b0fb245b950cdc72364bf8. Typecheck, 65-module standalone build and 27 focused synthetic checks passed. Scoped browser evidence covers Industrial and freight/maintenance returns, Wing failure/success and saved airflow, closed/open Quay stair with Wing return, forest/bank continuity, and final packed-file late import/settings. Zero page errors or HTTP requests in the recorded scenarios. Final sign-only adjustment has a separate view/boot receipt; unchanged route evidence retains its earlier hash. [Exact report](docs/checkpoints/connected-review-20261202.md). No full suite or hardware acceptance.
+

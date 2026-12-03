@@ -1,0 +1,22 @@
+{
+  "candidate": "Forest Root Ward | 2026-12-02",
+  "source_commit": "d75541a9963ee7d15d7fcce97423bc6f4285ee20",
+  "base": "2123698e042aa9bd2b5bd3d87a643e1aa19f661c",
+  "branch": "codex/bon3d-anatomy-core-20261202",
+  "artifact": "build/Bon3D-R-Forest-Root-Ward-20261202.html",
+  "bytes": 1316757,
+  "sha256": "b24baa225be6153881943c4609f5026caa45bcf7448ae95b166fcb735e665b54",
+  "profile": "forest-society-20261202.",
+  "schema": 1,
+  "checks": {
+    "typecheck": "passed",
+    "selected_file": "tests/forest-rootyard.test.ts",
+    "passed_tests": 1,
+    "retry": "none",
+    "native": "not observed",
+    "physical_devices_audio_feel": "not claimed"
+  },
+  "dependency": "Forest Society source 013c25e2, original arms/grip and Backhand shared source",
+  "assembly_report": "M selected source as 0689ff85e3bd601f7a30e1678ec2b2c2d91b0814 and reports combined typecheck/build; isolated evidence is not combined play evidence",
+  "excludes": "C1, Quay WP-NR1, R1-R5, other region candidates, master profile/package"
+}

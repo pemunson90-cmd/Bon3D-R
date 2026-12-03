@@ -212,3 +212,12 @@ Forest Study02's reversible walking-branch versus free-flight choice to access
 past the clinic versus quieter ground. Do not import its prototype cast, bell
 challenge or runtime. Existing tributary/crown/city results remain solved prior
 content. [Current scope, evidence and acceptance](docs/checkpoints/forest-society-20261202.md).
+
+### AC04 | 2026-12-02 | Inhabited root transport
+
+Under P53/P55, use M's reserved northern forest footprint for a distinct root
+ward. A low working root requires torso access; an actual loaded push cart
+keeps a scale/hatch open and secures a two-way canopy return. One delivery flag
+and one finite reward count, not each door. Hettie/Len and their roles remain
+provisional local content. Existing water, original arms, root/city and canopy
+choices are preserved. [Current exact receipt](docs/checkpoints/forest-rootyard-20261202.md).

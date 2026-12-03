@@ -122,3 +122,12 @@ the clinic or raise it for quieter ground and an overhead draft. These are new,
 reversible local candidate facts derived from PDD roles, not prior-game canon
 or final Pat acceptance. Forest Study02's named characters were not imported.
 [Implementation and evidence](checkpoints/forest-society-20261202.md).
+
+## AC Root Ward candidate
+
+Hettie is a ghost tending damaged cuttings in a root ward. Len is a beetle
+courier whose loaded cart was already inside when a working root settled over
+the entry. Delivering that cart opens the tall hatch and secures the canopy
+chute beside Mrs. Phipps's old fork. These are provisional present-day local
+facts, not imported prototype/predecessor canon or final Pat acceptance.
+[Source and evidence](checkpoints/forest-rootyard-20261202.md).
