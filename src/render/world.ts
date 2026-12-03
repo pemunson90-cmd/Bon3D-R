@@ -73,7 +73,7 @@ export class WorldView {
   private readonly activities: ActivityView;
   private readonly industrial = new IndustrialView();
   private readonly armsGrove: ArmsGroveView;
-  private readonly coastKitchen = new CoastKitchenView();
+  private readonly coastKitchen: CoastKitchenView;
   private readonly heightsNile = new HeightsNileView();
   private readonly farScenery = new THREE.Group();
   hemi: THREE.HemisphereLight; sun: THREE.DirectionalLight; key: THREE.PointLight;
@@ -123,6 +123,7 @@ export class WorldView {
     const L = game.level, S = this.scene;
     this.activities = new ActivityView(game);
     S.add(this.activities.group, this.farScenery);
+    this.coastKitchen = new CoastKitchenView(game);
     S.add(this.industrial.group, this.coastKitchen.group, this.heightsNile.group);
     this.armsGrove = new ArmsGroveView(game); S.add(this.armsGrove.group);
     const t0 = performance.now();

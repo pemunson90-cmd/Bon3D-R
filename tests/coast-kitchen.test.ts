@@ -1,13 +1,14 @@
 import { expect, it } from 'vitest';
 import { Game } from '../src/sim/game';
-import { CK } from '../src/sim/coast-kitchen';
+import { CK, CK_WRECK_GRIP } from '../src/sim/coast-kitchen';
 import { MemoryKV } from '../src/sim/save';
 import { Bot } from './bot';
 
-function ready(checkpoint = 'cp_central') {
+function ready(checkpoint = 'cp_central', arms = false) {
   const kv = new MemoryKV(), g = new Game(kv);
   g.newGame(); g.checkpointId = checkpoint;
   g.bones.add('lumbar').add('sword').add('legs').add('wing').add('kissmark');
+  if (arms) { g.bones.add('arms'); g.skills.add('ac_grip'); }
   g.defeated.add('francis').add('bat').add('lilith'); g.repairDerived(); g.save(); g.continueGame();
   const b = new Bot(g); b.idle(.3); return { g, b, kv };
 }
@@ -89,4 +90,50 @@ it('pushes the cold-store trolley onto its scale and uses the earned kitchen ret
   const loaded = new Game(kv); expect(loaded.continueGame()).toBe(true); expect(loaded.flags.has(CK.cold)).toBe(true);
   expect(loaded.level.gates.find(x => x.id === 'ck_cold_gate')!.cols[0].on).toBe(false);
   expect(b.deaths).toBe(0);
+});
+
+it('salvages the ferry through its low hull, Wing vent and Heart net before arms, then keeps the shore return', () => {
+  const { g, b, kv } = ready('ck_cp_shore');
+  go(b, 1140, 251); use(b, 1172, 251, 'luggage ferry'); expect(g.checkpointId).toBe('ck_cp_wreck');
+  go(b, 1339, 321); b.press('form'); b.go(1339, 319.72, { tol: .1, guard: false }); b.brake(); b.press('interact');
+  expect(g.grips.hold).toBeNull(); expect(g.flags.has(CK.tow)).toBe(false);
+  go(b, 1341, 321); go(b, 1341, 316); go(b, 1331.5, 316); expect(b.tryGo(1331.5, 309, { guard: false, timeout: 1 })).toBe(false);
+  b.brake(); b.press('form'); go(b, 1331.5, 290); go(b, 1331, 280); go(b, 1338, 273); go(b, 1347, 267);
+  b.press('form'); b.fly(1372, 267, { timeout: 16 }); go(b, 1380, 271); go(b, 1380, 245); go(b, 1371, 240);
+  b.press('ability'); b.idle(.25); expect(g.flags.has(CK.wreck)).toBe(true); expect(g.flags.has(CK.tow)).toBe(false);
+  go(b, 1379, 238); expect(g.collected.has('ck_wreck_funny')).toBe(true);
+  go(b, 1371, 240); go(b, 1366, 246); go(b, 1366, 293); use(b, 1373, 296, 'salvage shore hatch');
+  expect(g.checkpointId).toBe('ck_cp_shore'); expect(b.deaths).toBe(0);
+  const loaded = new Game(kv); expect(loaded.continueGame()).toBe(true);
+  expect(loaded.flags.has(CK.wreck)).toBe(true); expect(loaded.collected.has('ck_wreck_funny')).toBe(true);
+  expect(loaded.flags.has(CK.tow)).toBe(false); expect(loaded.bones.has('arms')).toBe(false);
+  const again = new Bot(loaded); again.idle(.3); go(again, 1140, 251); use(again, 1172, 251, 'luggage ferry');
+  go(again, 1330.2, 326); again.press('interact');
+  expect(loaded.dialogue?.lines.map(line => line.text).join(' ')).toContain('The net is clear');
+});
+
+it('releases a partial wreck draw, resets it on Continue, then pins and walks the optional arms towpath', () => {
+  const { g, b, kv } = ready('ck_cp_wreck', true);
+  const target = g.level.gripTargets.find(t => t.id === CK_WRECK_GRIP.id)!;
+  const crossing = g.level.rootWalks.find(w => w.flag === CK.tow)!.col;
+  expect(crossing.on).toBe(false);
+  go(b, 1339, 321); b.press('form'); b.go(1339, 319.72, { tol: .1, guard: false }); b.brake(); b.press('interact');
+  expect(g.grips.hold?.id).toBe(CK_WRECK_GRIP.id);
+  b.idle(.35, { mz: 1 }); const partial = g.grips.amount(target);
+  expect(partial).toBeGreaterThan(.1); expect(partial).toBeLessThan(4);
+  expect(target.solid!.c.z).toBeCloseTo(319 + partial, 4);
+  b.press('form'); expect(g.grips.hold).toBeNull(); expect(g.player.form).toBe('torso');
+  b.brake(); g.save(); const loaded = new Game(kv); expect(loaded.continueGame()).toBe(true);
+  const nextTarget = loaded.level.gripTargets.find(t => t.id === target.id)!;
+  expect(nextTarget.solid).not.toBe(target.solid); expect(loaded.grips.amount(nextTarget)).toBe(0);
+  expect(loaded.flags.has(CK.tow)).toBe(false);
+  const again = new Bot(loaded); again.idle(.3); go(again, 1339, 321); again.press('form');
+  again.go(1339, 319.72, { tol: .1, guard: false }); again.brake(); again.press('interact');
+  expect(loaded.grips.hold?.id).toBe(target.id); again.idle(2.8, { mz: 1 });
+  expect(loaded.flags.has(CK.tow)).toBe(true); expect(loaded.grips.hold).toBeNull();
+  go(again, 1343, 318); go(again, 1354.5, 306); go(again, 1366, 294);
+  expect(loaded.collected.has('ck_wreck_draw_fragment')).toBe(true); expect(again.deaths).toBe(0);
+  loaded.save(); const final = new Game(kv); expect(final.continueGame()).toBe(true);
+  expect(final.grips.amount(CK_WRECK_GRIP)).toBe(4);
+  expect(final.level.rootWalks.find(w => w.flag === CK.tow)!.col.on).toBe(true);
 });

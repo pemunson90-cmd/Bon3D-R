@@ -1,5 +1,7 @@
 # Coast and kitchen production checkpoint | 2 December 2026
 
+Active continuation: [CK3 source and next actions](coast-kitchen-ck3-20261202.md).
+
 State: CK2 adds the cold-store interior and repairs observed seam/support issues, implemented on `codex/bon3d-coast-kitchen-20261202`,
 base `2123698e042aa9bd2b5bd3d87a643e1aa19f661c`. Worker `/root/coast_kitchen`,
 master receiver `/root` acknowledged. This is a bounded usable section, not the
@@ -91,5 +93,27 @@ after AC integration, controllable underwater specialty after shared implementat
 expanded society/objective consequences and regional audio. The occupied interior
 and second exit now exist; neither implies the planned hours have been supplied.
 No deployment, push, owner acceptance or physical controller/Fold7/audio acceptance.
-Next executable action: record CK2 source identity, package it separately, then
+Historical next action at original source checkpoint: Next executable action: record CK2 source identity, package it separately, then
 request a bounded browser turn for revised seam/support views and the return route.
+
+Later source-lane update:
+CK2 source 4863529e9a1b3c16d9054658f2788759bc830c07 is packaged with SHA256
+7A33EAF4BE472CD7D959F58A09F36D174C0599EBFA5A9D490DAF84987D39F4A7. Bounded native
+CK2 proof observed revised prompt/arrival, supported hotel, form response, Heart
+opening, earned lift descent and Continue persistence after explicitly disclosed
+position-only setup. Full Wing/gutter traversal remains simulation-only. Both own
+tab and temporary server were closed. See the linked QA receipt for exact boundaries.
+
+M approved source-only AC imports 20e42362de23566913fbe6a098f098972078fa65,
+2940f22f330de48f8d8ecb9e3aac1b4d68499d00 and
+2153f00752572feda4d6b9dcfb856fe39267e291 after this immutable CK2 proof. AC and CK
+acknowledged the optional `ck_wreck_drawbar` / `ck_wreck_towpath` contract: existing
+upright ac_grip capability, context and movement; fresh translated collider and
+renderer, partial release/reload reset, permanent completed return, no new controls
+or save schema. M has the same AC source already, so keep dependency import separate.
+
+Pat's new verification rule applies going forward: manually review exact source,
+installed dependencies and expected IDs/rules before each test. Do not execute stale,
+missing or unreviewed checks. No new test infrastructure is authorized or added.
+Next executable action: import approved AC source only, then build a distinct coast
+salvage/cave loop with a useful earlier visible optional arms return and finite outcome.

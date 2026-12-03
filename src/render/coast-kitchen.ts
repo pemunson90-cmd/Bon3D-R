@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu';
 import { at, box, cyl, sph, torus, merge, plane } from './geo';
-import { CK, CK_RESIDENTS } from '../sim/coast-kitchen';
+import { CK, CK_RESIDENTS, CK_WRECK_GRIP } from '../sim/coast-kitchen';
 import type { Game } from '../sim/game';
 
 const textures = new Map<string, THREE.Texture>();
@@ -18,6 +18,13 @@ export function coastTexture(key: string): THREE.Texture | undefined {
       ctx.fillStyle = (x + y) % 64 ? '#789d96' : '#dddcca'; ctx.fillRect(x + 2, y + 2, 28, 28);
       ctx.fillStyle = '#ffffff35'; ctx.fillRect(x + 3, y + 3, 26, 2);
       ctx.fillStyle = '#273d3525'; ctx.fillRect(x + 3, y + 27, 26, 2);
+    }
+  } else if (key === 'ck_cave') {
+    ctx.fillStyle = '#53696a'; ctx.fillRect(0, 0, 128, 128);
+    for (let y = 0; y < 128; y += 8) {
+      ctx.fillStyle = y % 24 ? '#71838260' : '#314a5060';
+      ctx.fillRect(0, y, 128, 3 + random() * 4);
+      for (let i = 0; i < 12; i++) { ctx.fillStyle = '#c6c9aa35'; ctx.fillRect(random() * 128, y + random() * 7, 2, 1); }
     }
   } else {
     for (let i = 0; i < 2400; i++) {
@@ -47,7 +54,12 @@ export class CoastKitchenView {
   private readonly liftWheels: THREE.Group[] = [];
   private readonly cloths: THREE.Mesh[] = [];
   private readonly breakfast = new THREE.Group();
-  constructor() {
+  private readonly wreckDrawbar = new THREE.Group();
+  private readonly wreckTowpath: THREE.Mesh;
+  private readonly salvageNet = new THREE.Group();
+  private readonly salvageCable: THREE.Mesh;
+  private salvageArm: THREE.Group | null = null;
+  constructor(game: Game) {
     const add = (parts: THREE.BufferGeometry[], x: number, y: number, z: number, yaw = 0, s = 1) => {
       const obj = new THREE.Mesh(merge(parts), this.mat);
       obj.position.set(x, y, z); obj.rotation.y = yaw; obj.scale.setScalar(s); this.group.add(obj); return obj;
@@ -120,6 +132,50 @@ export class CoastKitchenView {
       add([at(cyl(.05, .06, 5, 5, 0xc2b293), 0, 2.5, 0)], x, 20, 286);
       const cloth = new THREE.Mesh(box(.7, 2.4, .06, 0xe2d6af), this.mat); cloth.position.set(x, 23.5, 286); this.group.add(cloth); this.cloths.push(cloth);
     }
+    // The ferry has a low ribbed hull, a torn deck and a net with visible suspension.
+    for (let z = 290; z <= 312; z += 4) {
+      add([at(box(.2, 2.5, .22, 0x76604c), -4.25, 1.25, 0, 0, 0, -.12), at(box(.2, 2.5, .22, 0x76604c), 4.25, 1.25, 0, 0, 0, .12), at(box(8.5, .18, .25, 0xb2a187), 0, 2.8, 0)], 1331.5, 0, z);
+    }
+    for (let z = 235; z <= 276; z += 5) {
+      const y = z < 247 ? 8 : 4.5;
+      for (const side of [-1, 1]) add([at(box(.22, 3.2, .24, 0x65564a), side * 9, 1.35, 0, 0, 0, -side * .18), at(box(.24, .3, 5, 0x94785a), side * 8.7, 2.7, 0)], 1374, y, z);
+    }
+    // Suspended luggage is lifted clear after the actual Heart flag changes.
+    for (const [x, y, z, color] of [[-1, 0, -.6, 0xa77451], [1, .25, .3, 0x748f8c], [0, 1.4, 0, 0xc0b18a]]) {
+      const bag = merge([box(1.6, 1.15, 1, color), at(box(1.65, .12, 1.05, 0x4a514b), 0, .15, 0), at(torus(.28, .06, 0x394e4d), 0, .7, 0)]);
+      const mesh = new THREE.Mesh(bag, this.mat); mesh.position.set(x, y, z); this.salvageNet.add(mesh);
+    }
+    for (const side of [-1, 1]) this.salvageNet.add(new THREE.Mesh(at(cyl(.035, .035, 2.7, 5, 0xd0bd94), side * 1.25, 1.2, 0, 0, 0, side * .35), this.mat));
+    this.salvageNet.position.set(1379, 10.2, 237.5); this.group.add(this.salvageNet);
+    this.salvageCable = new THREE.Mesh(cyl(.03, .03, 1, 5, 0xd0bd94), this.mat); this.group.add(this.salvageCable);
+    add([at(box(.25, 6.5, .25, 0x8d7459), 0, 3.25, 0), at(box(11, .25, .3, 0x8d7459), -4, 6.5, 0), at(torus(.55, .09, 0xb9a174), -7.5, 6.1, 0)], 1386, 8, 237.5);
+    for (const x of [1337.5, 1340.5]) add([box(.14, .15, 6, 0x8c9a91)], x, .12, 321);
+    for (let z = 320; z <= 323; z++) add([box(.12, .03, .55, 0xe3cca2), at(box(.12, .03, .35, 0xe3cca2), -.1, 0, .16, 0, -.7), at(box(.12, .03, .35, 0xe3cca2), .1, 0, .16, 0, .7)], 1339, .04, z);
+    this.wreckDrawbar.add(new THREE.Mesh(merge([
+      at(box(1.65, .32, .38, 0x75918a), 0, .75, 0),
+      ...[-.48, .48].map(x => at(cyl(.065, .065, .7, 6, 0xdcc69c), x, 1.12, 0, 0, 0, Math.PI / 2)),
+      ...[-.65, .65].map(x => at(box(.2, .95, .32, 0x617776), x, .47, 0)),
+    ]), this.mat));
+    this.group.add(this.wreckDrawbar);
+    const crossing = game.level.rootWalks.find(w => w.flag === CK.tow)!.col;
+    this.wreckTowpath = new THREE.Mesh(box(crossing.h.x * 2, crossing.h.y * 2, crossing.h.z * 2, 0xa78d66), this.mat);
+    this.wreckTowpath.position.set(crossing.c.x, crossing.c.y, crossing.c.z);
+    this.wreckTowpath.rotation.set(crossing.pitch, crossing.yaw, 0, 'YXZ'); this.group.add(this.wreckTowpath);
+    // The missing deck's rollers make its future crossing legible on first arrival.
+    for (const x of [1342, 1344]) add([at(cyl(.42, .42, 3.8, 10, 0xa58d68), 0, .6, 0, 0, 0, Math.PI / 2), at(cyl(.5, .5, .15, 10, 0x556c6a), -1.8, .6, 0, 0, 0, Math.PI / 2)], x, 0, 317);
+    for (const [x, z, h] of [[1326, 254, 7], [1331, 224, 9], [1354, 218, 8], [1389, 251, 6], [1388, 314, 8], [1362, 336, 7]]) {
+      add([at(cyl(.3, 2, h, 6, 0x80918b), 0, h / 2, 0)], x, 9, z);
+    }
+    // Broken facets sit against the solid perimeter, with the vent left visibly open.
+    for (let z = 222; z < 339; z += 9) for (const side of [-1, 1]) {
+      const x = side < 0 ? 1324.1 : 1391.7;
+      const color = z % 3 ? 0x617a77 : 0x7b8b82;
+      add([at(box(1.1, 13 + Math.sin(z) * 2, 8.8, color), 0, 4.5, 0, .07 * Math.sin(z), .08 * Math.cos(z), side * .06)], x, 0, z);
+    }
+    for (const [x, z, w, d] of [[1350, 295, 10, 12], [1382, 287, 12, 9], [1354, 242, 14, 20]]) {
+      const wash = new THREE.Mesh(plane(w, d, 0x578c8b), new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: .6, side: THREE.DoubleSide }));
+      wash.rotation.x = -Math.PI / 2; wash.position.set(x, -2.91, z); this.group.add(wash);
+    }
     for (const resident of CK_RESIDENTS) {
       const model = new THREE.Group();
       const parts: THREE.BufferGeometry[] = [];
@@ -128,6 +184,13 @@ export class CoastKitchenView {
         for (let i = 0; i < 3; i++) for (const side of [-1, 1]) parts.push(at(box(.9, .16, .16, 0xb6685e), side * .75, .35, -.5 + i * .45, 0, side * .6, side * .18));
         parts.push(at(box(1.2, 1.4, 1.2, 0xd1c3a0), 0, 1.65, -.2), at(cyl(0, 1, .6, 4, 0x687b78), 0, 2.6, -.2, 0, Math.PI / 4), at(box(.35, .5, .03, 0x455b65), -.3, 1.8, .41), at(box(.35, .5, .03, 0x455b65), .3, 1.8, .41));
         for (const side of [-1, 1]) parts.push(at(cyl(.08, .08, .5, 5, 0xc7856b), side * .4, 1.1, .6), at(sph(.18, 0xf0e2bd), side * .4, 1.4, .6), at(sph(.075, 0x253c46), side * .4, 1.4, .76));
+      } else if (resident.kind === 'eel') {
+        parts.push(at(sph(.7, 0x7a9b83), 0, 1.05, 0, 0, 0, 0, .7, 1.5, .7), at(sph(.53, 0x92ad8d), 0, 2.05, .15, 0, 0, 0, .8, .7, 1.5), at(torus(.59, .17, 0xc38d57), 0, 1.1, 0, Math.PI / 2));
+        for (const side of [-1, 1]) parts.push(at(sph(.15, 0xdfd4ac), side * .3, 2.2, .48), at(sph(.07, 0x2e4241), side * .3, 2.2, .6));
+        parts.push(at(box(.5, .1, .7, 0x576e67), 0, 1.95, .76), at(box(.6, .08, .7, 0xaebc93), 0, .18, -.55, .25));
+        this.salvageArm = new THREE.Group();
+        this.salvageArm.add(new THREE.Mesh(merge([at(box(.18, .9, .18, 0x7a9b83), 0, -.4, 0), at(box(.65, .8, .09, 0xd3c69f), 0, -.65, .1)]), this.mat));
+        this.salvageArm.position.set(.55, 1.6, .2); model.add(this.salvageArm);
       } else if (resident.kind === 'pickle') {
         parts.push(at(cyl(.47, .5, 1.7, 9, 0x7d9b52), 0, 1.2, 0), at(sph(.48, 0x93af62), 0, 2.05, 0));
         for (const side of [-1, 1]) parts.push(at(sph(.09, 0x283e36), side * .17, 1.98, .43), at(box(.28, .25, .5, 0x5e5b43), side * .25, .15, .14), at(cyl(.12, .12, .8, 6, 0xa9b885), side * .58, 1.15, 0, 0, 0, side * .4));
@@ -155,6 +218,14 @@ export class CoastKitchenView {
     const nearby = game.zone === CK.zone || game.player.pos.x > 1050;
     this.group.visible = nearby;
     if (!nearby) return;
+    const draw = game.grips.amount(CK_WRECK_GRIP);
+    this.wreckDrawbar.position.set(CK_WRECK_GRIP.start.x, CK_WRECK_GRIP.start.y, CK_WRECK_GRIP.start.z + draw);
+    this.wreckTowpath.visible = game.flags.has(CK.tow);
+    this.salvageNet.position.y = game.flags.has(CK.wreck) ? 11.8 : 10.2;
+    const cableBottom = this.salvageNet.position.y + 2.55;
+    this.salvageCable.scale.y = 14.5 - cableBottom;
+    this.salvageCable.position.set(1379, (14.5 + cableBottom) / 2, 237.5);
+    if (this.salvageArm) this.salvageArm.rotation.z = game.flags.has(CK.wreck) ? -.8 + Math.sin(time * 2) * .06 : -.12;
     this.waves.forEach((wave, i) => { wave.position.z = 218 + i * 3.1 + Math.sin(time * .6 + i * .7) * .65; });
     this.residents.forEach((model, i) => { model.rotation.z = Math.sin(time * 1.1 + i) * .025; });
     this.burnerMats.forEach((mat, i) => mat.color.setHex(game.hazardHot['ck_steam_' + i] ? 0xf2aa56 : 0x497e77));
