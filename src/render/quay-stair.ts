@@ -1,6 +1,21 @@
 import { at, box, cyl } from './geo';
 
 export function quayStairProp(type: string) {
+  if (type === 'quay_sheave') return [
+    at(cyl(0.65, 0.65, 0.18, 12, 0xb26c3c), 0, 0, 0, Math.PI / 2),
+    at(cyl(0.48, 0.48, 0.2, 12, 0x35343d), 0, 0, 0, Math.PI / 2),
+    at(box(0.12, 1.1, 0.24, 0xc99e55), 0, 0, 0),
+    at(box(1.1, 0.12, 0.24, 0xc99e55), 0, 0, 0),
+  ];
+  if (type === 'quay_books') {
+    const parts = [];
+    for (let i = 0; i < 3; i++) {
+      parts.push(at(box(1.1, 0.1, 0.64, i % 2 ? 0x426b5e : 0x7b3434), 0, i * 0.32, 0));
+      parts.push(at(box(1, 0.2, 0.58, 0xe6dcb8), 0, i * 0.32 + 0.15, 0));
+    }
+    parts.push(at(box(0.14, 1.02, 0.68, 0x34333a), 0, 0.4, 0));
+    return parts;
+  }
   if (type !== 'quay_ledger') return undefined;
   const parts = [at(cyl(0.12, 0.12, 1.7, 8, 0x7b3434), 0, 0.12, 0, Math.PI / 2)];
   for (const side of [-1, 1]) {

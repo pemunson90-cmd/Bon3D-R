@@ -1,10 +1,12 @@
 import type { Builder, Level } from './level';
 import { v3 } from './math';
+import { appendQuayWayfinding } from './quay-wayfinding';
 
 export const QUAY_STAIR = 'quay_stair_open';
 
 /** A supported bank-side switchback. No change to the canal's ground crossing. */
 export function appendQuayStair(level: Level, b: Builder) {
+  appendQuayWayfinding(b);
   b.floor(173.7, -78.6, 175.8, -76.8, 0, 0.4, 'plank');
   b.ramp(174.7, 0, -77, 174.7, 4.4, -66.5, 2, 'plank');
   b.floor(170.7, -66.5, 175.8, -64.8, 4.4, 0.45, 'plank');
