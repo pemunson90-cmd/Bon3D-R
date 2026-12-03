@@ -7,6 +7,8 @@
 - Created and integrated in this isolated candidate: sculpted ridge ascent, a separate torso tray chute, meltwater inlet to De Nile, high Wing and low linen-slot routes through one burial store, a Heart-operated drain and matching walkable coffin bridge, changed upper mountain return, two original inhabitants, eleven finite fragments and one Funny Bone on a distinct Wing ledge.
 - The first usable section is a component of the full assignment. It does not fulfill either region's 2.75-hour allocation or prove the 30-hour full-game requirement. No owner, physical-device, controller, listening, feel or deployment acceptance is claimed.
 
+Source milestone: `6e01971b38b6fe094d96c4f381a1646252e271a6`. Current artifact and bounded results: [HN QA receipt](../qa/heights-nile-20261202/README.md).
+
 ## Endpoint contract
 
 Master M accepted the city receiving side; HN owns the new source side. No Quay source altered.
@@ -51,3 +53,19 @@ No C1 source, denied HTML, derived C1 asset or alternate browser routing was use
 ## Next action
 
 Use the reserved port 5184 and documented CUA during HN's coordinated browser slot. The local fixture page identifies itself, preserves any existing HN save and prepares one synthetic primary/backup pair through a visible button. Start at Financial Crypt, enter normally, inspect routes and changed return, exit and reload. Correct actual geometry/camera problems. Then commit the source milestone and continue meaningful regional depth within the full assignment; do not present this short section as the full pair.
+
+## HN-01 observed checkpoint
+
+The native browser pass is complete and scoped in the QA receipt. Exact observed
+HTML SHA256 is `4f0caf606fa964ae9187478bd7623635a099053ec5f8008cfd415ff3ab61cb43`,
+1,294,306 bytes. Source milestone `6e01971` plus source correction `14b83ba`.
+Native entry, form, Heart state change, persisted bridge and dry-cave return were
+observed using explicitly labeled checkpoint fixtures. The long physical route
+has simulation evidence only. The own tab and server were closed; the shared slot
+was released. Cave camera/marker crowding and back-facing signs remain follow-ups.
+
+Next executable action: correct those local compositions, then build HN-02 as one
+resident linen delivery through an occupied drying annex. Its delivery opens a
+real drying draft to a visible loft and mid-chute return. Keep HN-01 bytes and
+receipt immutable. No additional shared motor or arms dependency is introduced.
+Regional duration and the full-game content gap remain open.

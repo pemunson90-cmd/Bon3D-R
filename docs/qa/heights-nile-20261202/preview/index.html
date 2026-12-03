@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HN-01 local route review</title>
+<style>body{font:20px system-ui;background:#1b2730;color:#e9e1c7;max-width:850px;margin:3rem auto;padding:1rem;line-height:1.5}button,a{font:inherit;padding:.7rem 1rem;margin:.5rem;display:inline-block;color:#192b37;background:#d6e9df;border:0;border-radius:6px}small{display:block}#status{white-space:pre-wrap}</style>
+<h1>Heights + De Nile HN-01</h1><p>Explicit synthetic review fixtures, not an earned campaign run. The immutable game artifact is SHA256 4f0caf606fa964ae9187478bd7623635a099053ec5f8008cfd415ff3ab61cb43.</p>
+<p>The first button starts a new fixture only when this HN-only profile is empty. Checkpoint buttons preserve the previous HN main and backup under a fresh review archive key, then reposition one validated save. They do not add abilities, rewards or drain flags. Other game profiles remain separate.</p>
+<button id="fixture">Install Crypt route fixture</button><button id="drain">Reposition review save to dry ledge</button><button id="upper">Reposition shifted save to upper exit</button><button id="cave">Reposition shifted save to mountain cave</button><a href="game.html">Open HN-01 playable</a><p id="status" role="status">No storage action taken.</p>
+<small>Bounded proof: native entry and form at Heights, real Heart on the dry ledge, then a labeled checkpoint reposition and native upper door return. The full physical route has separate simulation evidence.</small>
+<script>
+const prefix='hn-heights-nile-20261202.',main=prefix+'bon3dr.save.v1',backup=prefix+'bon3dr.save.bak';
+const strArr=x=>Array.isArray(x)&&x.every(v=>typeof v==='string');
+const parse=raw=>{try{const d=JSON.parse(raw);return d&&d.schemaVersion===1&&typeof d.checkpointId==='string'&&['boneIds','skillIds','defeatedBossIds','unlockedStationIds','collectedIds','loreIds','tutorialIds','flags'].every(k=>strArr(d[k]))&&typeof d.sliceComplete==='boolean'&&['upright','torso'].includes(d.form)&&typeof d.maxHealth==='number'&&d.maxHealth>=1&&d.maxHealth<=9&&(d.playTime===undefined||(Number.isFinite(d.playTime)&&d.playTime>=0))?d:null}catch{return null}};
+const status=document.getElementById('status');
+const write=d=>{const raw=JSON.stringify(d);localStorage.setItem(main,raw);localStorage.setItem(backup,raw)};
+document.getElementById('fixture').onclick=()=>{
+ if(parse(localStorage.getItem(main))||parse(localStorage.getItem(backup))){status.textContent='Existing HN progress preserved. Use Continue in the playable.';return;}
+ const data={schemaVersion:1,checkpointId:'cp_crypt',boneIds:['ribcage','pelvis','lumbar','sword','legs','wing','kissmark'],skillIds:[],defeatedBossIds:['francis','bat','lilith'],unlockedStationIds:['stationA','stationB','central','crypt'],collectedIds:['bone_lumbar','bone_sword','quay_bookrest_fragment'],loreIds:[],tutorialIds:[],flags:['rail_unlocked','civic_permit'],sliceComplete:true,form:'upright',maxHealth:4,playTime:500};write(data);status.textContent='One synthetic fixture pair installed in the HN-only profile. Open the playable and choose Continue.';
+};
+const reposition=(checkpoint,shifted)=>{const current=parse(localStorage.getItem(main))||parse(localStorage.getItem(backup));if(!current){status.textContent='No valid HN review save to reposition.';return}if(shifted&&!current.flags.includes('hn_tomb_shifted')){status.textContent='Drain flag absent. Earn it with Heart in the playable first.';return}const archive=prefix+'review.before-reposition.'+Date.now()+'.';for(const key of [main,backup]){const raw=localStorage.getItem(key);if(raw!==null)localStorage.setItem(archive+key.slice(prefix.length),raw)}write({...current,checkpointId:checkpoint,form:'upright'});status.textContent='Synthetic checkpoint reposition: '+checkpoint+'. Prior pair archived as '+archive+' . Existing flags and rewards preserved from one save. Open playable and Continue.'};
+document.getElementById('drain').onclick=()=>reposition('hn_cp_drain',false);
+document.getElementById('upper').onclick=()=>reposition('hn_cp_upper',true);
+document.getElementById('cave').onclick=()=>reposition('hn_cp_cave',true);
+</script></html>
+
