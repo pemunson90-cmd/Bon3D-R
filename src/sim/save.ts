@@ -21,6 +21,35 @@ export class MemoryKV implements KV {
   removeItem(k: string) { this.m.delete(k); }
 }
 
+/** One game's optimistic save ownership. Reads never adopt another tab's writes.
+ * A detected conflict stays read-only until a fresh page/session loads the save. */
+export class SaveSession implements KV {
+  conflicted = false;
+  private expected: (string | null)[] = [];
+  private unavailable = false;
+  constructor(private source: KV) {
+    try { this.expected = [source.getItem(SAVE_KEY), source.getItem(BACKUP_KEY)]; }
+    catch { this.unavailable = true; }
+  }
+  getItem(key: string) { return this.source.getItem(key); }
+  private check(key: string) {
+    if (key !== SAVE_KEY && key !== BACKUP_KEY) return;
+    if (this.unavailable) throw new Error('Save storage unavailable');
+    if (this.source.getItem(SAVE_KEY) !== this.expected[0] || this.source.getItem(BACKUP_KEY) !== this.expected[1]) this.conflicted = true;
+    if (this.conflicted) throw new Error('Save changed in another session');
+  }
+  setItem(key: string, value: string) {
+    this.check(key); this.source.setItem(key, value);
+    if (key === SAVE_KEY) this.expected[0] = value;
+    if (key === BACKUP_KEY) this.expected[1] = value;
+  }
+  removeItem(key: string) {
+    this.check(key); this.source.removeItem(key);
+    if (key === SAVE_KEY) this.expected[0] = null;
+    if (key === BACKUP_KEY) this.expected[1] = null;
+  }
+}
+
 /** The tributary may share an origin with the pinned campaign. Give it private progress slots. */
 export function tributaryStorage(source: KV, prefix = 'tributary.', importPrefix: string | readonly string[] = ''): KV {
   const local: KV = {

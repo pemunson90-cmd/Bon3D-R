@@ -15,7 +15,7 @@ import { AIRFLOW, CLUTCH, ROTOR, FREIGHT, SERVICE, SERVICE_CATCH, SOCKET, PRESS,
 import { civicStatus, POSTAL_BOARD, POSTAL_ORDERS } from './civic';
 import { RailSeg, railPos, STATIONS } from './rail';
 import { CART_COLLISION_BOXES, cartRiderLocal, cartPoint, cartPose } from './cart';
-import { KV, MemoryKV, SaveData, SCHEMA, loadSave, writeSave, clearSave, LoadStatus } from './save';
+import { KV, MemoryKV, SaveSession, SaveData, SCHEMA, loadSave, writeSave, clearSave, LoadStatus } from './save';
 import { BONES, SKILLS, DIALOGUE, LORE, TUTORIALS, Line, SkillDef } from '../data/defs';
 import { defaultLegacyJank, LEGACY_JANK, legacyJankEnabled } from '../data/legacy-jank';
 
@@ -94,7 +94,7 @@ export class Game implements BossHost {
   bannerZone = '';
 
   constructor(kv?: KV) {
-    this.kv = kv ?? new MemoryKV();
+    this.kv = new SaveSession(kv ?? new MemoryKV());
     this.level = buildLevel();
     this.cols = [...this.level.colliders, ...this.cartSolids];
     this.bosses = { francis: new Francis(), bat: new Bat(), lilith: new Lilith() };
@@ -240,7 +240,9 @@ export class Game implements BossHost {
   save(): boolean {
     const ok = writeSave(this.kv, this.serialize());
     this.saveFailed = !ok;
-    if (!ok) this.emit({ t: 'toast', text: 'Could not save (storage unavailable). Progress lasts until you close the game.' });
+    if (!ok) this.emit({ t: 'toast', text: this.kv instanceof SaveSession && this.kv.conflicted
+      ? 'Another tab changed this save. This tab cannot save. Reload to continue the saved progress; unsaved changes here will be lost.'
+      : 'Could not save (storage unavailable). Progress lasts until you close the game.' });
     return ok;
   }
   wipeSave() { clearSave(this.kv); }
