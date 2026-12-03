@@ -64,6 +64,13 @@ bounded areas are not full regions or accepted console-release quality.
 P53 requires a native forest cast and full regional depth; P54 reserves full
 game acceptance to Pat. The board assigns those actual content gaps.
 
+Regions02 adds the guest rooms, CK luggage-ferry cave with far shore exit and
+optional arms towpath, and the GB night observatory. The latter departs public
+Necropolis at `(154,0,-60.5)` and arrives at `(2015,0,230)`; its form/haul/Heart/Wing
+route earns an upper receiving return. The final encounter and Big Finish
+epilogue are not in Regions02. J's progress view and N's existing town greetings
+share this same candidate. Current evidence remains in the master board.
+
 The proposed Scareground maintenance line to Industrial remains unbuilt in this
 candidate. Resort/Appetit and Heights/De Nile now have the bounded pair links
 shown above. Further cross-links must shorten or transform a meaningful return,

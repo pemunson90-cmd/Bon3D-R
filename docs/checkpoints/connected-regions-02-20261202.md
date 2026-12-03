@@ -89,3 +89,16 @@ outcomes remain `gb_`. CK continues regional depth after its bounded CK3 view.
 Full world breadth, companions, underwater specialty, substantial optional
 content, console polish, offline complete run, measured 30-hour meaningful
 normal first-100% and Pat acceptance remain open. No side Dot lane restarted.
+
+## Exact Regions02 package
+
+Source `dba007f6f7cb0406644974de1d65c7dd10997474`, fixture correction `c899ba3`,
+then only the new profile/title/output identity. Built once with Vite
+`--emptyOutDir=false` (83 modules) and the existing single-file packer.
+`build/Bon3D-R-Connected-Regions-02-20261202.html`: 1,385,748 bytes, SHA-256
+`7506f79cf5183e977051b291952a197d78eb225ef3dc7263e155d4c432b9b75e`.
+Profile `connected-regions-02-20261202.` prefers one valid Regions01 save pair,
+then the existing foundation/WP-NR1/C0 list. It never unions regional profiles.
+Regions01 retained exact hash `3a9b4c98cbf5f1ea22ba1ba02f111d15c07b467cd99119555fe6ca601f75140d`.
+No new final encounter/forest cast is in this package. Native combined proof next.
+The commit containing this section and exact HTML is the package receipt identity.

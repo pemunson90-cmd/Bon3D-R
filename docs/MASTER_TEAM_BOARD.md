@@ -1,6 +1,6 @@
 # Bon3D/R shared master team board
 
-Full-game production snapshot: **2 December 2026, 9:27 PM ET (UTC-05:00)**.
+Full-game production snapshot: **2 December 2026, 9:39 PM ET (UTC-05:00)**.
 Earlier inventory/access receipts remain dated below. This session is continuing.
 Host verified as `METAWEAVE`. This is a finite coordination receipt, not a live monitor.
 Reporting route: **teams -> master coordinator -> Lilith Dot -> Pat**.
@@ -27,18 +27,21 @@ Created/integrated/packaged/observed on WebGPU; uncoached discovery, hardware,
 listening and owner acceptance remain unverified. C's tab/server stopped and
 checkout is clean. No duplicate Quay implementation occurred.
 
-**Usable source assembly checkpoint:** M composed Q1/Q2, R1-R5, AC arms/haul,
-CK1/CK2 coast/kitchen and HN1 with its physical drain correction into one runtime
-through separate selectable commits. [Regions 01 receipt](checkpoints/connected-regions-01-20261202.md)
-maps exact sources/dependencies. New HTML: 1,337,613 bytes, SHA-256
-`3a9b4c98cbf5f1ea22ba1ba02f111d15c07b467cd99119555fe6ca601f75140d`.
-Typecheck, fourteen distinct affected checks and 75-module package passed after
-correcting one obsolete test count. [Exact combined observation](qa/connected-regions-01-20261202/README.md)
-now shows WebGPU, native Q changing the HN drain/bridge, reload retaining that
-change, native C changing form and the CK shore rendered from the same save.
-Checkpoint fixtures were disclosed; natural inter-region travel was not proved.
-[Foundation](checkpoints/full-game-foundation-20261202.md) and C0 stay preserved.
-No full-game/duration/device acceptance is claimed.
+**Current combined candidate:** [Connected Regions02 receipt](checkpoints/connected-regions-02-20261202.md)
+records independently selectable sources: Q/R, AC arms/Backhand, CK3 salvage,
+HN2/guest reaction, GB01 observatory, J regional journal, N existing town dialogue
+and M's scoped recovery/discovery fixes. New standalone
+`build/Bon3D-R-Connected-Regions-02-20261202.html`, **1,385,748 bytes**, SHA-256
+`7506f79cf5183e977051b291952a197d78eb225ef3dc7263e155d4c432b9b75e`.
+Application source `dba007f6f7cb0406644974de1d65c7dd10997474`; corrected fixture
+`c899ba3`, plus separately recorded new package identity. Typecheck, six distinct
+current journal/recovery/discovery checks and the 83-module package passed.
+One discovery fixture had remained in the intro; only that corrected check was
+rerun. Exact new combined native observation is next. Earlier Regions01 native
+[drain/reload/form/coast evidence](qa/connected-regions-01-20261202/README.md)
+and its immutable bytes remain valid for that older candidate only.
+Created/assembled/packaged: yes. Full game, duration, physical device, owner
+acceptance: no. C1 remains excluded.
 
 **Worker starts:** three supported local subagents successfully created isolated
 managed worktrees from `2123698e042aa9bd2b5bd3d87a643e1aa19f661c` and their own
@@ -57,14 +60,17 @@ observed CK1 `9052fa5e...` is retained, not relabeled. CK2 evidence covers the
 corrected entrance/supports, native Heart, earned lift and reload. Full Wing
 traversal and cold-store play remain unobserved. CK3 source
 `8e49f654f3305440bf338622145c491575d7b286` adds cave salvage and optional arm haul,
-not yet assembled or natively observed at this snapshot.
+now assembled. CK3 isolated receipt `6878565ae8239db717aa2f81c09a1389aebd523c`
+observes cave arrival, E grip/small draw, C release, Q net change and saved
+resident response. Full routes remain simulation-only. Its exact package SHA-256
+is `31aa60ac910698e7e7eb3b18221dffddf9167ba7129cecb888a12bba7131e07c`.
 HN correction `14b83ba26255257258a40d6deca6e1b86c5d69f0` produced observed
 package `4f0caf606fa964ae9187478bd7623635a099053ec5f8008cfd415ff3ab61cb43`.
 Native E entered Heights, C changed form, Q visibly changed the drain/bridge,
 reload retained it and E used the upper exit. Return fixtures were labeled;
 the full route remains simulation evidence. HN2 corrected the cave camera/sign
 and has its own later receipt below. All earlier browser sessions stopped;
-CK now owns the next bounded CK3 observation slot.
+CK3 closed tab/server. M owns the next bounded combined observation slot.
 
 **One game and next action:** M owns full-game assembly and common-contract
 arbitration, C owns the current Quay package, CK/HN own their distinct paired
@@ -91,8 +97,8 @@ feedback. Bell Gardens stays rejected. C1 remains unused and unrerouted.
 regional progress journal, existing Dead End/Mourning Wood NPC dialogue and
 read-only Astra High current-code audit. One scoped app snapshot verified all
 three local turns and their completed stops; exact identities and deliveries
-are below. No new session was launched by M. J and N source are awaiting
-selective assembly. Audit findings have been routed to existing owners.
+are below. No new session was launched by M. J and N source are now selectively assembled, with J extended to actual
+regional IDs by M. Audit findings have been routed to existing owners.
 
 **Documentation/testing enforcement:** P52 is now recorded and sent to CK/HN/AC
 for their next checkpoints. M's stale HN count was mistakenly executed before
@@ -102,19 +108,19 @@ and current intended IDs/rules. Stale/missing/unreviewed checks are NOT RUN unti
 scoped repair. No broad rerun or separate de496cf tooling adoption. The matched
 source/hash, acceptance, real blockers and next action stay in each receipt.
 
-**Source ahead of Regions01:** HN2 occupied drying rooms source
+**Source included in Regions02, beyond preserved Regions01:** HN2 occupied drying rooms source
 `04c925b7b74c00f8b30e27d8caae29a9db10428f` is assembled as
 `63aa502b187bd340e92de96419f4d7433d0938d0`; AC observed missing-arms UI correction
 `068f470da2b9db1ecca691bb6207e8d0ecfdbd5d` is assembled as
 `bad77a343033f1a4135045c0e68745793083f6c4`. They are not in the preserved Regions01
-HTML. The next combined package remains pending.
+HTML. They are now in Regions02, whose new native observation is pending.
 
 HN2 now has bounded native evidence on its exact `c1b4e2b...` candidate: E
 delivered a labeled carried-roll fixture, the roll disappeared, the guest gained
 wrapping, reload retained the outcome and the corrected cave led to the upper
 tomb. Full delivery/draft traversal remains simulated. Its sparse staging and
 guest facing are quality gaps; source `41c19e9f8cb4220f5a7b6f31bb625b3147ef972f`
-corrects facing and before/after pose, awaiting assembly. AC Backhand source
+corrects facing and before/after pose, assembled as `a1728c9`. AC Backhand source
 `0b8e7e2fd6f3305038c98497a372d5d3d65e01c7` is separately assembled as
 `94df0cac2eb1ae371bd7adab2df1ccd0a2f650c1`. It is not in Regions01. Backhand
 receipt `78e6d900390171d02e5723f9c38657aaab4dd5e1` observes earned card, cooldown
@@ -130,11 +136,11 @@ M received its report and retained the following concrete gaps in active work:
 | Finding | Current owner and next action | Acceptance state |
 |---|---|---|
 | Full ending and meaningful 30-hour content absent | GB builds endpoint; every region owner deepens actual content; M assembles and records measured content | Open production gap, never inferred from planned hours |
-| Recovery overlay lacks independent controller polling before/after renderer failure | M repairs shared recovery lifecycle and targeted navigation proof | Source-confirmed missing input path, no physical reproduction |
-| Early coast guidance assumes unearned Wing/Heart | CK makes guidance capability-aware while preserving early local access | Routed to CK, not a claim breakfast is inaccessible |
-| J registry omits assembled AC/CK/HN zones/outcomes | M extends actual registry on selective J assembly; no J restart | Integration mismatch, no save loss |
-| Bones & Memories reveals undiscovered activities | M gates existing regional list by actual discovery or earned result | Source-confirmed spoiler path |
-| Cold-burner activity has no explicit cold predicate | CK aligns actual acceptance rule and instructions | Source-confirmed rule mismatch, hot completion not reproduced |
+| Recovery overlay lacks independent controller polling before/after renderer failure | M added independent polling, held-input neutral and overlay cleanup in `dba007f` | Targeted fixture passed; physical controller acceptance open |
+| Early coast guidance assumes unearned Wing/Heart | CK `c842fe5` composed with required M follow-through `d81af91` | Scoped early no-Wing route passed in worker; exact native full route open |
+| J registry omits assembled AC/CK/HN zones/outcomes | M mapped actual AC/CK/HN/GB in `dba007f`; no J restart | Four applicable checks pass; native combined view next |
+| Bones & Memories reveals undiscovered activities | M gates by actual marker interaction or earned result in `dba007f` | Corrected fixture passed; native combined view next |
+| Cold-burner activity has no explicit cold predicate | CK `c842fe5` uses actual hot/cold hazard state | Focused hot rejection/cold acceptance and complete route passed in worker |
 
 Later source and observation receipts supersede A's older HN2/Backhand pending
 states. Its forest placement question is superseded by P53: AC owns a native
@@ -178,7 +184,7 @@ M sent these exact paths and sample limits to AC, CK and GB.
 
 ### Major regions: actual content, gaps, owner and completion proof
 
-State is relative to Regions01 `50e4044` unless newer source is named. The
+State is relative to Regions02 unless an isolated artifact is explicitly named. The
 31.25-hour design allocation remains entirely unmeasured; no row has met its
 full planned content or polish bar.
 
@@ -189,20 +195,29 @@ full planned content or polish bar.
 | Mourning Wood, R2/R4/R5 | Tributary seed/water/crown/city-root route, deeper original arms, physical two-hand haul and changed crossing/low store. | Native cast and forest society, linked local problems, root/canopy interiors, later-ability quests and full depth missing. AC owns world/forest continuation after Backhand; existing Dead End work remains N's. | Native characters have different geographical jobs, real tasks/rewards, changed behavior and remembered later uses; a return changes what the player can do. Capture first/changed visits on exact combined build. One new NPC is only a checkpoint. |
 | Scareground, R1/R6/R7 | No permitted new Scareground content in master. Denied C1 remains excluded. | Entire independent authored region/pair still missing. M owns dispatch gap; production assignee explicitly unassigned while current local slots are occupied. No separate Dot restart. | Fresh source provenance from permitted baseline/design, real attraction/routing challenges, inhabitants, first/return pair link and optional secrets, all played on a permitted new artifact. Never copy or reroute C1. |
 | Industrial, R3/R6 | C0 fitting/clutch, freight, belt maintenance and Wing fan remain playable. | Full factory society/production spaces and independently authored Scareground link missing. M owns dispatch gap alongside Scareground. | Existing clutch stays useful in new authored work; machines/inhabitants change visibly; cross-pair route works both ways with old pocket preserved. |
-| Resort / Appetit, R2/R3/R4 | CK1/CK2 shore/cliff/kitchen, breakfast/guest lift, roof Wing/form/Heart return, burners/pantry, shade, cold-store weight task and second exit. | Native reactions, distinct cave salvage and optional arms handling in CK3 production. Underwater specialty, broader interiors/quests and final art/audio still missing. CK owns regions; AC shared physics producer with M dependency arbitration. | Several distinct problems, authored resident consequences, coast-to-kitchen changes, later underwater/arms uses of remembered places, safe recoveries and coherent first/return play. Cold-store native route remains unobserved at this checkpoint. |
+| Resort / Appetit, R2/R3/R4 | CK1/CK2 shore/cliff/kitchen, breakfast/guest lift, roof Wing/form/Heart return, burners/pantry, shade, cold-store weight task and second exit. | CK3 native reactions, distinct cave salvage and optional arms handling are now bounded playable content. Underwater specialty, broader interiors/quests and final art/audio still missing. CK owns regions; AC shared physics producer with M dependency arbitration. | Several distinct problems, authored resident consequences, coast-to-kitchen changes, later underwater/arms uses of remembered places, safe recoveries and coherent first/return play. Cold-store native route remains unobserved at this checkpoint. |
 | Heights / De Nile, R1/R4/R5 | HN1 ascent/tray descent, high/low tomb routes, drain/bridge and upper return in Regions01. HN2 carried linen/guest rooms/draft/mid-chute return in newer source. | Sparse cast/staging, varied regional work, wider interiors/secrets and actual ice/traction design remain. HN/GB owner retains depth gap while producing finale; M schedules next expansion checkpoint, not cancellation. | Real resident purposes and reactions across the mountain/water/tomb geography; changed return remains useful. Full delivery/draft and optional mastery outcomes observed; no paint-only ice claim. |
-| Great Beyond / ending, R3/R5/R7 | GB isolated setup from `bad77a3`, production underway; no assembled playable region or ending yet. | Authored observatory society/route, local gravity, physical antagonist, final skull/speech/credits/free exploration. GB owns source; AC owns shared gravity dependency; M receives. | Real phases using learned verbs, visible skull last, interrupted/reloaded reward repair, replayable credits and remaining regional content reachable. Full game still fails if only an ending prototype is complete. |
+| Great Beyond / ending, R3/R5/R7 | GB01 source `d3d9101` assembled as `61ffffd`: inhabited observatory, form tube, pad/haul/Heart/Wing route, earned return and optional cook chimney. Ending in production. | Authored observatory society/route, local gravity, physical antagonist, final skull/speech/credits/free exploration. GB owns source; AC owns shared gravity dependency; M receives. | Real phases using learned verbs, visible skull last, interrupted/reloaded reward repair, replayable credits and remaining regional content reachable. Full game still fails if only an ending prototype is complete. |
 
 ### Whole-game systems and acceptance gaps
 
 | Category | Actual state | Gap owner and required proof |
 |---|---|---|
-| Abilities/combat | Existing forms/Rev/Poke/Wing/Heart/clutch; arms/grip in Regions01; earned Backhand source `94df0ca` awaiting combined package. | AC owns shared anatomy/combat. Smooth legal chains and contextual choices must work across actual enemies, world tasks and all inputs; later underwater/companion abilities remain missing, not cut. |
+| Abilities/combat | Existing forms/Rev/Poke/Wing/Heart/clutch; arms/grip in Regions01; earned Backhand source `94df0ca` now in Regions02. | AC owns shared anatomy/combat. Smooth legal chains and contextual choices must work across actual enemies, world tasks and all inputs; later underwater/companion abilities remain missing, not cut. |
 | Companions / unlockables | Opening friends/rewards exist; no active traveling cooperative companion implementation. | M owns unassigned producer dependency until a local slot is available. Need common accessible selection/context action, a distinct visible function in multiple real regions, safe transitions and saved ownership. No follower-only completion claim. |
 | Quests / bosses / secrets | Three opening bosses, bounded later activities, finite fragments/Funny Bones and returns; no full later encounter roster or finished final boss. | Each region owner authors varied physical problems and finite meaningful secrets; GB final encounter. Source/IDs/reward/return must be traceable to one candidate, with no repeated solved work counted twice. |
-| Progress / persistence | Schema1 + SaveSession retained; J builds read-only regional journal from actual IDs. | J/M compose without inventing content or counting prerequisite flags twice. Save/reload preserves all independently earned work, opening completion remains distinct from full ending. |
+| Progress / persistence | Schema1 + SaveSession retained; J journal assembled and M maps actual AC/CK/HN/GB IDs with hidden unearned entries. | J/M compose without inventing content or counting prerequisite flags twice. Save/reload preserves all independently earned work, opening completion remains distinct from full ending. |
 | Art/audio/camera/input | Original procedural visuals and inherited audio, bounded native WebGPU observations. Many scenes remain sparse; device feel/performance not accepted. | Region owners own staging/character/environmental polish; AC common body/input; M whole-build composition. Actual moving gameplay must show readable actions/landings and coherent feedback; physical Fold7/controller/listening/feel and sustained performance remain required separate evidence. |
 | Offline full run / duration / Pat acceptance | Only opening completion and partial regional routes. No complete offline start-to-ending run, no measured 30-hour normal first100%, no final acceptance. | M assembles complete coherent build; Pat accepts it. Demonstrate cold offline start, ordered legal acquisitions, ending and post-ending reachability. Document actual first-time content/time with unique objectives and discoveries, separating direct/exploratory/100% time and excluding idle/grind/forced repeat travel. Estimates and simulation time never close this gate. |
+
+User's Forest Study02 reference is now routed to AC: exact
+`4c6e7f0a90f87f9429690987af88bd41a35c9d84:prototypes/forest/grove-content.mjs`,
+compared with shipped tributary receipt `33ed6a8:docs/checkpoints/mourning-wood-20261202.md`.
+AC's judgment is to adapt a reversible character-driven walking-branch versus
+raised-branch/draft configuration after actual canopy work. It preserves both
+ordinary access and one finite reward. Prototype runtime, Widow Wicker/Rowan
+canon, bell theme/names/gauntlet and duplicate nursery/crown/city tasks are excluded.
+New residents and their choice remain reversible defaults, not final signoff.
 
 Current production is continuing against these gaps. No independent world/forest
 scope was delegated to or restarted in a separate Dot lane. Routine content
@@ -218,8 +233,8 @@ branch; C owns the separate existing integration chat/worktree.
 
 | Owner / exact identity | Isolated branch / absolute worktree root | Immediate approved production objective | State and next action |
 |---|---|---|---|
-| CK, `/root/coast_kitchen` | `codex/bon3d-coast-kitchen-20261202`; `C:/Users/Archi/.codex/worktrees/bon3d-coast-kitchen-20261202` | Resort/Appetit depth, cave salvage and optional arms haul, persistent native reactions. | CK1/CK2 assembled and bounded CK2 native proof recorded. CK3 selectable source `8e49f65` awaits M assembly; isolated CK3 package/observation next, then routed guidance/burner fixes. |
-| HN, `/root/heights_nile` | `codex/bon3d-heights-nile-20261202`; `C:/Users/Archi/.codex/worktrees/bon3d-heights-nile-20261202` | Heights/De Nile depth retained; same worker now GB observatory/finale below. | HN2 assembled, exact native receipt `a41e75908d6c6a6953e2ff9484054ae9206fc36a`; guest pose source `41c19e9` awaits M. HN browser/server stopped. |
+| CK, `/root/coast_kitchen` | `codex/bon3d-coast-kitchen-20261202`; `C:/Users/Archi/.codex/worktrees/bon3d-coast-kitchen-20261202` | Resort/Appetit depth, cave salvage and optional arms haul, persistent native reactions. | CK1/CK2 assembled and bounded CK2 native proof recorded. CK3 `8e49f65` and scoped guidance/burner `c842fe5` assembled with M conflict follow-through. Isolated native receipt `6878565` recorded; occupied regional depth continues. |
+| HN, `/root/heights_nile` | `codex/bon3d-heights-nile-20261202`; `C:/Users/Archi/.codex/worktrees/bon3d-heights-nile-20261202` | Heights/De Nile depth retained; same worker now GB observatory/finale below. | HN2 assembled, exact native receipt `a41e75908d6c6a6953e2ff9484054ae9206fc36a`; guest pose source `41c19e9` assembled as `a1728c9`. HN browser/server stopped. |
 | AC, `/root/anatomy_core` | `codex/bon3d-anatomy-core-20261202`; `C:/Users/Archi/.codex/worktrees/bon3d-anatomy-core-20261202` | Shared anatomy/grip/Backhand, native Mourning Wood cast and meaningful linked quests. | Arms and Backhand assembled source; bounded native receipt `78e6d9` with timed combat unobserved. Native forest cast production continuing; browser/server stopped. |
 
 All start from C0 runtime via master `2123698`; none imports C1. Their launch
@@ -229,8 +244,8 @@ No global model/account/config settings changed. Only M updates this board.
 
 | Lilith-dispatched owner / exact local chat | Branch and worktree | Verified turn / scope |
 |---|---|---|
-| J, `Add regional progress journal`, `01a239a3-dfb4-76f1-8792-e75599bbf600` | `codex/bon3d-regional-journal-20261202`; `C:/Users/Archi/Documents/Codex Homebase C/Dot-Bon3D-Regional-Journal-20261202` | Turn `01a239a3-e28a-7aa3-beea-41dcd2380b85` completed 9:21:43 PM ET. Source `bbe0e302bbf05deaa8c560f795f48b232d53a95d`, package `198bad12bbaeec81b9e72de2bbd543f2c4d265b9`, receipt `540b82ca5196e4847de6a0ed6ee13a1c742616b8:docs/receipts/RJ-20261202.md`. M receives source and reconciles current IDs. No restart. |
-| N, `Add NPC memory dialogue`, `01a239a4-2557-7e82-8ad0-bb873328838c` | `codex/bon3d-npc-return-dialogue-20261202`; `C:/Users/Archi/.codex/worktrees/bon3d-npc-return-dialogue-20261202/Dot-Bon3D-Master-Layout-20261202` | Turn `01a239a4-2849-7743-89ae-66fcd312ca2a` completed 9:17:14 PM ET. Source `ab449b53701d1d70d8c54c5a724cf31ab74d7092`, package `9254e5178a44400e1faa16b71f628529c5039e03`, receipt `17c1d8a08c4bc7ba7b5363e2f1782aabb23fe421:docs/receipts/NPC-RETURN-DIALOGUE-20261202.md`. Five existing Dead End residents delivered; native forest content remains AC-owned, not delivered by N. |
+| J, `Add regional progress journal`, `01a239a3-dfb4-76f1-8792-e75599bbf600` | `codex/bon3d-regional-journal-20261202`; `C:/Users/Archi/Documents/Codex Homebase C/Dot-Bon3D-Regional-Journal-20261202` | Turn `01a239a3-e28a-7aa3-beea-41dcd2380b85` completed 9:21:43 PM ET. Source `bbe0e302bbf05deaa8c560f795f48b232d53a95d`, package `198bad12bbaeec81b9e72de2bbd543f2c4d265b9`, receipt `540b82ca5196e4847de6a0ed6ee13a1c742616b8:docs/receipts/RJ-20261202.md`. M received as `0b9c04a`, reconciled current IDs in `dba007f`. No restart. |
+| N, `Add NPC memory dialogue`, `01a239a4-2557-7e82-8ad0-bb873328838c` | `codex/bon3d-npc-return-dialogue-20261202`; `C:/Users/Archi/.codex/worktrees/bon3d-npc-return-dialogue-20261202/Dot-Bon3D-Master-Layout-20261202` | Turn `01a239a4-2849-7743-89ae-66fcd312ca2a` completed 9:17:14 PM ET. Source `ab449b53701d1d70d8c54c5a724cf31ab74d7092`, package `9254e5178a44400e1faa16b71f628529c5039e03`, receipt `17c1d8a08c4bc7ba7b5363e2f1782aabb23fe421:docs/receipts/NPC-RETURN-DIALOGUE-20261202.md`. Five existing Dead End residents selected as `bb89a2f`; native forest content remains AC-owned, not delivered by N. |
 | A, `Audit Bon3D/R production lanes`, `01a239a4-b283-75d2-bf4c-fb6dcc7f8b94` | Read-only current local worktrees, no write branch | Turn `01a239a4-b4d2-7d41-bd2f-d71119d7d0ab` completed 9:15:19 PM ET. M read final report; dispositions above. No tests or mutations, no continued monitoring. |
 
 J/N actual Git base readback: `3f1b4d5cf6f9e3a615ae416697928c4a88caf1ba`.
@@ -243,7 +258,7 @@ path `C:/Users/Archi/.codex/worktrees/bon3d-great-beyond-20261202/Dot-Bon3D-Mast
 from master source `bad77a343033f1a4135045c0e68745793083f6c4`. Exact worker remains
 `/root/heights_nile`, new production owner GB; HN2 native checkpoint is complete
 with the limitations above in its preserved worktree. Setup `57e1b14`, base and
-offline dependencies reported verified; GB source is in progress. Reserve
+offline dependencies reported verified; GB01 source `d3d9101` is assembled as `61ffffd`, with the final encounter/skull/credits in production. Reserve
 x2000..2380,z200..520; M acknowledged public city seam `(154,0,-60.5)` to
 `(2015,0,230)`, return `(154,0,-58.5)` east / `cp_central`, pending physical/prompt
 verification in the actual candidate. Scope: crafted observatory

@@ -301,3 +301,17 @@ optional cook's chimney changes a working resident service and a return route.
 Role labels and scene facts are provisional; no antagonist identity or predecessor
 plot is introduced. Real gravity remains AC-owned, while current pads/drafts make
 this source usable. [GB checkpoint](docs/checkpoints/great-beyond-20261202.md).
+
+## FG13 | Current assembly and forest reference | 2 December 2026
+
+M keeps each source independently selectable and records dependency bundles in
+the Regions02 receipt. Regional progress reads actual saved outcomes; marker
+discovery is remembered in existing flags but is not completion credit. Recovery
+navigation must work without a live renderer or gameplay poll. No save-schema,
+currency, story or input-action expansion follows from these assembly fixes.
+
+User supplied Forest Study02 `4c6e7f0` as a reference for the already active AC
+forest lane. AC judges the fit of a reversible character-driven terrain choice,
+with actual walking and flight alternatives, against current PDD and shipped
+tributary `33ed6a8`. This does not adopt prototype canon/runtime or revive its
+bell theme/gauntlet. The local adaptation remains a reversible default.

@@ -142,3 +142,12 @@ in the lower canteen. Moving the counterweight and seating the eyecup reopens
 the high receiving pad; the cook's blocked chimney becomes a Wing return after
 the stopper breaks. These are provisional current scenes, not predecessor lore
 or final design signoff. [GB source checkpoint](checkpoints/great-beyond-20261202.md).
+
+## Coast salvage current candidate
+
+The existing coast staff now respond to restored services. A provisional eel-like
+wreck salvager works at the luggage ferry; releasing its net raises the baggage
+and opens the far shore hatch. Original arms can draw the deck into a permanent
+towpath. The new inhabitant remains role-labeled to avoid reusing Necropolis's
+Nell. No prior-game relationship is inferred. CK3 source `8e49f65`, selected into
+Regions02, owns these current scene facts; further region depth remains work.
