@@ -1,0 +1,28 @@
+{
+  "candidate": "Anatomy Backhand | 2026-12-02",
+  "source_commit": "0b8e7e2fd6f3305038c98497a372d5d3d65e01c7",
+  "anatomy_display_source": "068f470",
+  "base": "2123698e042aa9bd2b5bd3d87a643e1aa19f661c",
+  "branch": "codex/bon3d-anatomy-core-20261202",
+  "artifact": "C:\\Users\\Archi\\.codex\\worktrees\\bon3d-anatomy-core-20261202\\Dot-Bon3D-Master-Layout-20261202\\build\\Bon3D-R-Anatomy-Backhand-20261202.html",
+  "bytes": 1291998,
+  "sha256": "14e08cf58c32a07fb5499d075920bb219b0e329b94d708b165e86ba54aea7ea5",
+  "build_modules": 69,
+  "inlined_assets": 2,
+  "profile": "anatomy-core-20261202.",
+  "schema": 1,
+  "preflight": "Exact source and selected assertions manually reviewed; installed pinned dependencies confirmed; no stale check ran.",
+  "checks": {
+    "typecheck": "passed",
+    "current_files": [
+      "tests/arms-combat.test.ts",
+      "tests/combat.test.ts",
+      "tests/anatomy-core.test.ts"
+    ],
+    "passed_tests": 12,
+    "native_backhand": "pending shared CUA slot",
+    "native_haul": "see ../anatomy-core/native/README.md",
+    "physical_devices_and_listening": "not claimed"
+  },
+  "preserved_haul_sha256": "01a6c33efb0d254d54c47f53ba09a017f726ad10724c560843e2fa3da8ee31c8"
+}

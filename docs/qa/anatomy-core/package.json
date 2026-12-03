@@ -16,7 +16,7 @@
     "initial_bounded_current_checks": 5,
     "after_hands_ground_and_solid_beam_changes": "affected ordinary-input route passed",
     "physical_devices": "not tested",
-    "browser": "pending root-assigned CUA slot"
+    "browser": "bounded native pickup/grip/release/Continue observed, see native/README.md; full draw/return simulation only"
   },
   "profile": "anatomy-core-20261202.",
   "schema": 1,

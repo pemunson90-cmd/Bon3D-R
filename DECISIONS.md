@@ -190,3 +190,14 @@ is the first concrete use. Keep source placement in `arms-grove.ts` separate fro
 sword, torso, Wing, Heart and skull-last order. See the
 [AC checkpoint](docs/checkpoints/anatomy-core-20261202.md) for ordinary route,
 input/save contracts, alternatives, evidence and exact integration limits.
+
+
+### AC02 | 2026-12-02 | Original-arm Attack followup
+
+Under Pat's P50 production authority and M's P39 component approval, original
+arms restore `ac_backhand` as well as `ac_grip`. Existing Attack first Pokes;
+a second accepted press in its next-ready period makes one short hand sweep.
+Late presses simply Poke. There is no new global action, required combo gate,
+damage increase or bramble-cutting hand. Shared joints define both visible
+knuckles and collision. Forest source continues under Pat's latest reversible
+default confirmation; this is not final artwork or device acceptance.

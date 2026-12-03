@@ -1,3 +1,10 @@
+## Original-arm Attack followup, 2 December 2026
+
+AC source `0b8e7e2` adds one earned upright Backhand after the existing Poke.
+The ordinary Attack and last-six-tick queue are reused; missed timing returns
+Poke. Hand pose and collision share joints, walls block it, and brambles still
+need the sword. [Current state and limits](docs/checkpoints/anatomy-core-20261202.md).
+
 ## Original arms and grounded haul candidate, 2 December 2026
 
 The isolated AC source restores original arms with Get a Grip, a safe two-handed timber draw and an earlier crossing return. [Exact scope and evidence](docs/checkpoints/anatomy-core-20261202.md). Grounded haul is implemented; swing and skull are not.

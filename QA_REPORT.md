@@ -1,3 +1,12 @@
+## AC Backhand milestone, 2 December 2026
+
+Manually preflighted current source, dependencies and three intended check files.
+Typecheck and 12 selected checks passed for `0b8e7e2`. The earlier haul candidate
+has [native pickup/grip/release/Continue evidence](docs/qa/anatomy-core/native/README.md).
+Backhand package and native observation follow separately. No physical device,
+audio-listening, final art, full-game-duration or owner-acceptance claim.
+[Active checkpoint](docs/checkpoints/anatomy-core-20261202.md).
+
 ## Anatomy core local candidate, 2 December 2026
 
 Typecheck, two bounded anatomy checks and three affected C0 connected-state checks passed. The ordinary-input route exposed and resolved new ramp/return geometry issues. A further route-only recheck passed after hand-reach and overlap adjustments. [Checkpoint](docs/checkpoints/anatomy-core-20261202.md). Browser and physical-device acceptance remain pending.
