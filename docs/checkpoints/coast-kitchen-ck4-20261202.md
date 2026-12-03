@@ -90,3 +90,14 @@ No push, main merge, deployment, deletion, cloud operation or denied C1 use.
 
 Rollback: omit this source component to return to c842fe54 gameplay; original CK3
 artifact/evidence stays immutable. No worktree reset or artifact deletion is required.
+
+## Immediate source preservation correction
+
+CK4 source landed at 26e37a0849f4dc5b002a3111fad4005f69d6f98d. Inspection caught
+Windows default decoding changing existing Unicode comments and one existing apostrophe
+in Game.ts. Restored its exact UTF-8 parent text and reapplied only the approved CK
+import/registration. Removing those two additions now produces byte-equivalent parent
+text. This correction changes no gameplay or test expectation and does not justify
+another gameplay run. Include the correction with CK4; do not retain the incidental
+encoding churn. Existing immutable CK3 HTML is unaffected. Worktree has no partial
+new content awaiting preservation after this correction.
