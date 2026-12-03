@@ -1,0 +1,33 @@
+{
+  "setup": "Synthetic before fixture for lodger",
+  "backend": {
+    "backend": "WebGPU",
+    "hasNavigatorGpu": true,
+    "secureContext": true,
+    "forcedWebGL": false,
+    "adapter": "nvidia turing",
+    "three": "187",
+    "note": ""
+  },
+  "mode": "dialogue",
+  "flags": [
+    "gong_arena"
+  ],
+  "prompt": "Talk to The Lodger",
+  "conversation": [
+    {
+      "who": "The Lodger",
+      "text": "Another person looking up at the shelves. I'd offer you a chair, but then we'd both be stuck up there."
+    },
+    {
+      "who": "The Lodger",
+      "text": "One room, says the landlord. He measured from outside."
+    },
+    {
+      "who": "The Lodger",
+      "text": "Bring your legs. Start by the shelves, jump up, then cross the catwalk. Miss and the floor will take you back."
+    }
+  ],
+  "line": 0,
+  "foreignRequests": []
+}

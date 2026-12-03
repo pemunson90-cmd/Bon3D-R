@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>NPC dialogue verification fixture</title>
+<style>
+  body { margin: 0; background: #17121c; color: #efe6c9; font: 16px system-ui; }
+  header { padding: 8px; } button, select { margin: 3px; padding: 6px; }
+  iframe { display: block; width: 100%; height: 720px; border: 0; }
+  pre { margin: 8px; white-space: pre-wrap; font-size: 12px; }
+</style>
+<header>
+  Synthetic milestone setup, exact offline candidate in frame. No played boss victories implied.
+  <select id="resident" aria-label="Resident">
+    <option value="tapster">Tapster</option><option value="mortimer">Mortimer</option>
+    <option value="barb">Barb</option><option value="gourdon">Gourdon</option>
+    <option value="lodger">The Lodger</option>
+  </select>
+  <button id="before">Place before local milestone</button>
+  <button id="return">Place after local milestone</button>
+  <button id="place">Approach saved resident</button>
+  <button id="reload">Reload candidate</button>
+  <button id="compact">Compact view</button>
+</header>
+<iframe id="candidate" title="Exact NPC Return Dialogue candidate" src="/candidate.html"></iframe>
+<pre id="evidence">Waiting for the candidate.</pre>
+<script type="module" src="/fixture.js"></script>
+</html>

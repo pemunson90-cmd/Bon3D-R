@@ -111,5 +111,6 @@ The Counting Room door now exposes its book-hoist silhouette outside. A separate
 New greetings reuse Mortimer's plot-six concern, Barb/Tapster's stock count,
 Gourdon's railway/post service and the Lodger's shelf/exit concerns from the
 existing scenes. They add reactions to current saved outcomes, no new
-predecessor event, relationship or lore ruling. Rendered observation is pending
-in the [lane checkpoint](checkpoints/npc-return-dialogue-20261202.md).
+predecessor event, relationship or lore ruling. Tapster and the Lodger's actual
+candidate conversations were observed on WebGPU; all five residents were
+checked in simulation. [Lane checkpoint](checkpoints/npc-return-dialogue-20261202.md).

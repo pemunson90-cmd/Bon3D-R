@@ -1,0 +1,20 @@
+{
+  "setup": "Synthetic after fixture for lodger",
+  "backend": {
+    "backend": "WebGPU",
+    "hasNavigatorGpu": true,
+    "secureContext": true,
+    "forcedWebGL": false,
+    "adapter": "nvidia turing",
+    "three": "187",
+    "note": ""
+  },
+  "mode": "play",
+  "flags": [
+    "gong_arena",
+    "attic_inventory_done",
+    "civic_permit"
+  ],
+  "prompt": "Talk to The Lodger",
+  "foreignRequests": []
+}

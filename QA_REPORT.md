@@ -1,5 +1,16 @@
 # Bon3D/R: QA report
 
+## Optional NPC dialogue candidate, 2 December 2026
+
+Source ab449b5, package 9254e51: typecheck, three targeted dialogue checks and
+68-module standalone packaging passed. Native METAWEAVE WebGPU observation
+confirmed first/return lines, original dialogue, Escape/pointer advance,
+compact text and real page reload plus Continue using labeled synthetic local
+milestones. The [receipt](docs/receipts/NPC-RETURN-DIALOGUE-20261202.md) pins
+hashes, captures, one unattributed browser message and hardware/owner limits.
+No broad suite, master integration, deployment or public Git. Forest NPC
+placement remains blocked; the required base has no forest character.
+
 ## Mourning Wood tributary
 
 Both orders of the creek puzzle and the return to Receiving passed on the separate forest HTML, including a missed crossing, mid-puzzle Continue and a reload after planting in the city. [Browser evidence and hardware gaps](docs/checkpoints/mourning-wood-20261202.md)

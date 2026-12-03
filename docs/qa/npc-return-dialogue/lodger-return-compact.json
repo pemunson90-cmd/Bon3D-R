@@ -1,0 +1,35 @@
+{
+  "setup": "Synthetic after fixture for lodger",
+  "backend": {
+    "backend": "WebGPU",
+    "hasNavigatorGpu": true,
+    "secureContext": true,
+    "forcedWebGL": false,
+    "adapter": "nvidia turing",
+    "three": "187",
+    "note": ""
+  },
+  "mode": "dialogue",
+  "flags": [
+    "gong_arena",
+    "attic_inventory_done",
+    "civic_permit"
+  ],
+  "prompt": "Talk to The Lodger",
+  "conversation": [
+    {
+      "who": "The Lodger",
+      "text": "You've counted the shelves. I keep counting the exits. We have different ideas of a good tenancy."
+    },
+    {
+      "who": "The Lodger",
+      "text": "My parcels used to come back marked deceased. Now Mabel drops them in the hatch herself. There is room to ride back with the empties."
+    },
+    {
+      "who": "The Lodger",
+      "text": "The parcel chute is open. It drops you beside the house. Look at that. Same rent, two exits."
+    }
+  ],
+  "line": 0,
+  "foreignRequests": []
+}

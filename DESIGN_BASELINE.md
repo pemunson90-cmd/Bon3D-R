@@ -1,5 +1,13 @@
 # Bon3D/R: design baseline of the built slice
 
+## Optional NPC dialogue candidate, 2 December 2026
+
+Five existing Dead End residents have optional local-outcome greetings before
+their original conversations. No quest, world, save or input contract changed.
+The [isolated receipt](docs/receipts/NPC-RETURN-DIALOGUE-20261202.md) owns exact
+state and evidence. The pinned Mourning Wood area has no NPC; that portion is
+blocked pending placement direction. Earlier baseline sections are history.
+
 ## Provisional forest expedition
 
 The tributary uses the existing Heart On action to grow two persistent, walkable connections, first at the forest creek and then between the Financial Crypt bank and Receiving roof. [Playable scope](docs/checkpoints/mourning-wood-20261202.md)

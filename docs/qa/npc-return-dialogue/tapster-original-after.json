@@ -1,0 +1,30 @@
+{
+  "setup": "Synthetic after fixture for tapster",
+  "backend": {
+    "backend": "WebGPU",
+    "hasNavigatorGpu": true,
+    "secureContext": true,
+    "forcedWebGL": false,
+    "adapter": "nvidia turing",
+    "three": "187",
+    "note": ""
+  },
+  "mode": "dialogue",
+  "flags": [
+    "gong_arena",
+    "pub_shift_done"
+  ],
+  "prompt": "Talk to Tapster",
+  "conversation": [
+    {
+      "who": "Tapster",
+      "text": "Same ribs, finished count. That's how I remember staff. Saves learning faces."
+    },
+    {
+      "who": "Tapster",
+      "text": "Counted and on the books. If anyone asks, the loading hatch always opened that smoothly."
+    }
+  ],
+  "line": 1,
+  "foreignRequests": []
+}

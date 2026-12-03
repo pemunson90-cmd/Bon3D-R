@@ -1,0 +1,77 @@
+[
+  {
+    "file": "after-skip.json",
+    "bytes": 405,
+    "sha256": "1b20494ef46f3ed7961cb7abb07828468255f734ffa9ffc34d75c98c36e4aaf0"
+  },
+  {
+    "file": "browser-messages.json",
+    "bytes": 201,
+    "sha256": "eccfcda1c953f19f1928d9b5796f1d2fc96624c17dca81a745d11c6db56d4732"
+  },
+  {
+    "file": "fixture.js",
+    "bytes": 2416,
+    "sha256": "0694b1a8f2aeaf274368db80c87cfa5885d83171d8551eb4f4f97b08eea3856a"
+  },
+  {
+    "file": "lodger-before-compact.jpg",
+    "bytes": 106690,
+    "sha256": "f018294f2ffa22237e8e4da1f07a42c3484dec46167d806df8b6a8241d5fc4c7"
+  },
+  {
+    "file": "lodger-before-compact.json",
+    "bytes": 836,
+    "sha256": "428b675411b740fc97ebcd7aa38d8e989d94a59016a1b337127e0f537af4da48"
+  },
+  {
+    "file": "lodger-parcel-response.json",
+    "bytes": 939,
+    "sha256": "2e0a2d10f094db2f82f6c4c8aeca8f88f74c3098860129bf9ac0f9790c6c1dee"
+  },
+  {
+    "file": "lodger-return-compact.jpg",
+    "bytes": 117304,
+    "sha256": "35014df00864bf811882de04ff3a584e400a8e613946b622568c8a717f905cb1"
+  },
+  {
+    "file": "lodger-return-compact.json",
+    "bytes": 939,
+    "sha256": "2939582c92cfab6591b875a7e765edfbc7b955bb450d32ed94dc52ba6a5d8fac"
+  },
+  {
+    "file": "review.html",
+    "bytes": 1270,
+    "sha256": "03b6f005779ad993eb472b56c7a70102e4c41f1a1f7cb23d0a7bd38f0e3bbd7d"
+  },
+  {
+    "file": "serve.mjs",
+    "bytes": 846,
+    "sha256": "0d752e8dff82d673c07a5cf0b5b8b2e9f2038d27f8f42a49d113d4944c4dc64b"
+  },
+  {
+    "file": "tapster-original-after.json",
+    "bytes": 691,
+    "sha256": "2ba699e1d24d64fc5f855e890b42562592ee185c6c2618a4809ea6885b2a971d"
+  },
+  {
+    "file": "tapster-reloaded.jpg",
+    "bytes": 148477,
+    "sha256": "c23468c2fd43865f8107dda103fb462f296994c1328b636e00dfa2ea543f1b31"
+  },
+  {
+    "file": "tapster-reloaded.json",
+    "bytes": 691,
+    "sha256": "cca5fa3436be0825c1774064f60b11db4a10a9a501d39208a24ca2d7ce347cf3"
+  },
+  {
+    "file": "tapster-return.jpg",
+    "bytes": 148183,
+    "sha256": "f46803fac3f275b94ef29b0f3fbd241c2b03d1f7960e0a9aa4dbb90ffb77aef1"
+  },
+  {
+    "file": "tapster-return.json",
+    "bytes": 691,
+    "sha256": "cca5fa3436be0825c1774064f60b11db4a10a9a501d39208a24ca2d7ce347cf3"
+  }
+]
