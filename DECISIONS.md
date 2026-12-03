@@ -231,6 +231,12 @@ sword, torso, Wing, Heart and skull-last order. See the
 input/save contracts, alternatives, evidence and exact integration limits.
 ## Heights and De Nile first paired section | 2 December 2026
 
+FG09: The later explicit owner relay reply confirms continued use of forest
+arms and Great Beyond finale/Big Finish epilogue as reversible defaults, not
+final design signoff. Lilith is dispatching separate regional progress journal,
+existing Dead End/Mourning Wood dialogue and read-only worker-code audit sessions.
+M reserves their scopes, informs CK/HN/AC and continues independent production.
+
 HN-01 chooses a thaw-sled route and a burial-store drain from three reversible physical directions: seasonal body storage with connected runoff; a funeral ski procession; or a drying-room equipment route. The first directly connects the owner-proposed Heights channel and De Nile return. Local names, occupations and dialogue remain provisional. No predecessor history is invented.
 
 Snow is an authored surface with the existing movement rules. Its packed blue chute communicates the descent but adds no ice friction claim. The high first-visit Wing route and low torso linen slot reach the same drain; Heart changes a real upper bridge and preserves both exits. A separate tray return unlocks a tow without counting as a Dead End favor. Exact flags, surfaces, import policy and source inclusion are in the [HN checkpoint](docs/checkpoints/heights-nile-20261202.md). Master M approved the three small Game domain delegates; shared anatomy remains AC's lane.

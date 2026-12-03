@@ -1,6 +1,6 @@
 Current full-game production: [shared master team board](MASTER_TEAM_BOARD.md), the single dated lane/status/interface and owner-report checkpoint on `design/master-layout-20261202`. P50/P51 now authorize the complete assignment and parallel isolated local workers. [Full-game working spec](FULL_GAME_SPEC_20261202.md) is the first checkpoint, not a stop condition. WP-NR1 belongs to C in the existing integration chat; CK, HN and AC have separate production lanes. Read the board for exact identities, branches, contracts, evidence and remaining work. Earlier "active" labels below are preserved checkpoint history.
 
-AC source provenance: [anatomy core checkpoint](checkpoints/anatomy-core-20261202.md). M is composing its source separately from the isolated candidate; the master board records current assembly and actual evidence.
+Current assembled package: [Connected regions 01 receipt](checkpoints/connected-regions-01-20261202.md). It contains Q/R, arms/haul, coast/kitchen and Heights/De Nile through separate source commits. The board owns current evidence and remaining work. Lilith's progress journal, existing town/forest dialogue and read-only audit sessions are reserved; do not duplicate them.
 
 Master campaign planning: [layout checkpoint](checkpoints/master-layout-20261202.md). The connected playable below remains the runtime baseline.
 

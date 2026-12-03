@@ -1,6 +1,6 @@
 # Bon3D/R shared master team board
 
-Full-game production snapshot: **2 December 2026, 8:49:41 PM ET (UTC-05:00)**.
+Full-game production snapshot: **2 December 2026, 9:05 PM ET (UTC-05:00)**.
 Earlier inventory/access receipts remain dated below. This session is continuing.
 Host verified as `METAWEAVE`. This is a finite coordination receipt, not a live monitor.
 Reporting route: **teams -> master coordinator -> Lilith Dot -> Pat**.
@@ -27,13 +27,15 @@ Created/integrated/packaged/observed on WebGPU; uncoached discovery, hardware,
 listening and owner acceptance remain unverified. C's tab/server stopped and
 checkout is clean. No duplicate Quay implementation occurred.
 
-**Usable source assembly checkpoint:** M composed Q1/Q2 and existing R1-R5 as
-seven independently selectable local commits. [Foundation receipt](checkpoints/full-game-foundation-20261202.md)
-records exact source mapping and the new 1,281,687-byte HTML, SHA-256
-`58b62cf53b4f39f0d723ee7a11d4b21b797f5bac380defa29cad6aaf51993820`.
-Typecheck, 34 changed-boundary checks and one package passed. The new combined
-runtime has not yet been observed. C0 stays preserved; master source has advanced
-beyond it. No full-game/duration/device acceptance is claimed.
+**Usable source assembly checkpoint:** M composed Q1/Q2, R1-R5, AC arms/haul,
+CK1/CK2 coast/kitchen and HN1 with its physical drain correction into one runtime
+through separate selectable commits. [Regions 01 receipt](checkpoints/connected-regions-01-20261202.md)
+maps exact sources/dependencies. New HTML: 1,337,613 bytes, SHA-256
+`3a9b4c98cbf5f1ea22ba1ba02f111d15c07b467cd99119555fe6ca601f75140d`.
+Typecheck, fourteen distinct affected checks and 75-module package passed after
+correcting one obsolete test count. This combined HTML has not yet been observed.
+[Foundation](checkpoints/full-game-foundation-20261202.md) and C0 stay preserved.
+No full-game/duration/device acceptance is claimed.
 
 **Worker starts:** three supported local subagents successfully created isolated
 managed worktrees from `2123698e042aa9bd2b5bd3d87a643e1aa19f661c` and their own
@@ -43,15 +45,17 @@ that succeeded. There is no worker-launch limitation. Exact identities, owners
 and immediate objectives are registered below. HN source `6e01971b38b6fe094d96c4f381a1646252e271a6` and AC source
 `20e42362de23566913fbe6a098f098972078fa65` plus interruption follow-through
 `2940f22f330de48f8d8ecb9e3aac1b4d68499d00` and solid-haul follow-through
-`2153f00752572feda4d6b9dcfb856fe39267e291` are committed. CK completed its first bounded rendered pass and released the browser;
-HN is observing next, then AC. CK source `4f1fe454b67cd3bdc2ffdfca7df230a87d4375fd`
-is committed; the observed package hash is
-`9052fa5e9b8adb45910b6da2d14702d38c1c0a696623b2b02f5e4c06a1716f4b`.
-Native keys reached shore/guest launch and demonstrated Form/Wing, but full
-changed-return native traversal remains unobserved. A recoverable paving-edge
-fall and floating-looking hotel roof were observed; CK is correcting the seam
-and adding matched structural support before assembly. Their actual observed delivery receipts
-remain pending; source/build checks are not promoted to play acceptance.
+`2153f00752572feda4d6b9dcfb856fe39267e291` are committed and assembled. CK2
+`4863529e9a1b3c16d9054658f2788759bc830c07` fixes the observed edge seam/hotel
+support and adds an occupied cold store with a persistent kitchen exit. Revised
+package SHA-256 `7a33eaf4be472cd7d959f58a09f36d174c0599ebfa5a9d490daf84987d39f4a7`
+awaits native proof; observed CK1 `9052fa5e...` is retained, not relabeled.
+HN correction `14b83ba26255257258a40d6deca6e1b86c5d69f0` produced observed
+package `4f0caf606fa964ae9187478bd7623635a099053ec5f8008cfd415ff3ab61cb43`.
+Native E entered Heights, C changed form, Q visibly changed the drain/bridge,
+reload retained it and E used the upper exit. Return fixtures were labeled;
+the full route remains simulation evidence. HN closed its tab/server and is
+correcting a crowded cave camera/sign before HN2. AC now has the browser slot.
 
 **One game and next action:** M owns full-game assembly and common-contract
 arbitration, C owns the current Quay package, CK/HN own their distinct paired
@@ -69,13 +73,17 @@ Scareground/Industrial expansion, underwater specialty, companions, combat,
 Great Beyond/finale, completion register and real device/duration acceptance
 remain production work. The 31.25-hour plan is not delivered or measured content.
 
-**Creative questions, asynchronous:** forest arms versus Industrial recovery,
-and Great Beyond finale with Big Finish epilogue versus Big Finish finale,
-were sent through this relay for Pat. Working defaults are forest arms and
-Great Beyond finale. Their source placement is reversible; known-interface
-production continues. Final art/names and additional choices remain distinguished
-from owner acceptance. Bell Gardens stays rejected. The denied C1 artifact stays
-unused, unrerouted and separate from future independent production.
+**Creative questions, asynchronous:** the latest reply explicitly says to
+continue forest arms and Great Beyond finale/Big Finish epilogue under Pat's
+run-with-defaults direction, not final design signoff. Lilith relays both for
+feedback. Bell Gardens stays rejected. C1 remains unused and unrerouted.
+
+**Additional owned sessions, do not duplicate or wait:** Lilith reports dispatch
+of the regional progress journal, existing Dead End/Mourning Wood NPC dialogue,
+and a read-only Astra High audit of current worker code. Those assignments are
+reserved to her native sessions. Exact chat/branch identities and receipts are
+not yet supplied here; this is dispatch testimony, not a verified running-state
+claim. All three local workers were notified. Independent production continues.
 
 ## Active production workers and interfaces
 
@@ -86,9 +94,9 @@ branch; C owns the separate existing integration chat/worktree.
 
 | Owner / exact identity | Isolated branch / absolute worktree root | Immediate approved production objective | State and next action |
 |---|---|---|---|
-| CK, `/root/coast_kitchen` | `codex/bon3d-coast-kitchen-20261202`; `C:/Users/Archi/.codex/worktrees/bon3d-coast-kitchen-20261202` | Crafted Resort shore/cliff/service court and Appetit kitchen route, linked physically, with legible first visit and Heart/Wing/form return plus permanent useful shortcut. | Source first pass reported, no committed playable claim yet. Bounded route/save and package next, then actual new-candidate preview on reserved port 5183. |
-| HN, `/root/heights_nile` | `codex/bon3d-heights-nile-20261202`; `C:/Users/Archi/.codex/worktrees/bon3d-heights-nile-20261202` | Sculpted Heights ascent/descent and De Nile channel/tomb with shifted physical route and upper earned return. Existing abilities first. | Source production; domain objective/interaction/Heart helpers approved to prevent inherited misleading text. New-candidate preview port 5184 reserved. |
-| AC, `/root/anatomy_core` | `codex/bon3d-anatomy-core-20261202`; `C:/Users/Archi/.codex/worktrees/bon3d-anatomy-core-20261202` | Original arms, visible grip/haul, safe first use and changed forest return with durable ownership; existing forms and abilities retained. | Source first integration typechecks per worker, motor route/save and package next. No new playable/visual claim yet. Port 5185 reserved. |
+| CK, `/root/coast_kitchen` | `codex/bon3d-coast-kitchen-20261202`; `C:/Users/Archi/.codex/worktrees/bon3d-coast-kitchen-20261202` | Resort shore/cliff/service court and Appetit kitchen; occupied cold store; next distinct salvage/cave loop. | CK1+CK2 source assembled. Five local routes/typecheck passed. Immutable CK2 revised play next on 5183; then optional AC grip consumer with M/AC acknowledged dependency. |
+| HN, `/root/heights_nile` | `codex/bon3d-heights-nile-20261202`; `C:/Users/Archi/.codex/worktrees/bon3d-heights-nile-20261202` | Heights ascent/descent, De Nile channel/tomb/upper return; next occupied drying annex and changed loft access. | HN1+collision correction assembled; bounded native observations recorded, tab/server stopped. Camera/sign correction and distinct HN2 source next. |
+| AC, `/root/anatomy_core` | `codex/bon3d-anatomy-core-20261202`; `C:/Users/Archi/.codex/worktrees/bon3d-anatomy-core-20261202` | Arms/grip and forest return; then contextual Backhand retaining starter Poke. | Three source commits assembled. Exact own package `01a6c33e...`, 1,288,243 bytes; bounded native proof now on 5185. Combat begins after browser release, no new action/save schema. |
 
 All start from C0 runtime via master `2123698`; none imports C1. Their launch
 PDD blob was `c2cf881f8fa9266fec543a1237a146da5009281f`. The current P50/P51
@@ -97,17 +105,17 @@ No global model/account/config settings changed. Only M updates this board.
 
 | Connection / shared boundary | Both parties and acknowledgment | Fixed first/return contract and ownership |
 |---|---|---|
-| Necropolis public paving <-> CK shore | CK source owner; M receiving/assembly owner acknowledged source-inspected seam | Source-inspected initial seam `(134,0,-61)` was too close to the edge in play; M approved moving entrance to `(135.5,0,-61)`, return `(135.7,0,-61)` / existing `cp_central`; shore arrival `(1120,0,260)` / `ck_cp_shore`. Final support/prompt checks pending. Ordinary exit always available. Region footprint x1100..1400,z200..450; no Quay edits. |
+| Necropolis public paving <-> CK shore | CK source owner; M receiving/assembly owner acknowledged corrected seam | Initial `(134,0,-61)` was too close to edge in play. CK2 entrance `(135.5,0,-61)`, return `(135.7,0,-61)` / `cp_central`; shore arrival `(1120,0,266)` east / `ck_cp_shore`. Support/prompt checked in simulation; revised native check pending. Ordinary exit always available. Footprint x1100..1400,z200..450; no Quay edits. |
 | Crypt public paving <-> HN arrival | HN source owner; M receiving/assembly owner acknowledged provisional seam | `hn_in` `(190,0,-61)` -> `(1628,0,260)`; return `(191,0,-62)` facing west. Keep old forest entrance and Quay bank work clear. Final support/spacing pending. Footprint x1600..1900,z200..500. |
 | Crown bank <-> AC forest source | AC source/shared-ability owner; M receiving/assembly owner acknowledged provisional seam | `(336,3.2,-180)` -> `(342,4,-208)`, arms source `(422,5,-282)`. Original crown/city return and outward exit work without arms. Footprint x330..450,z-310..-190. Exact geometry/play proof pending. |
 | Arms and all future consumers | AC producer; CK/HN consume existing actions initially; M arbitrates final assembly | Bone `arms`, capability and Muscle Memory `ac_grip`; existing Interact E/B/context. Grounded two-hand haul first, not promised swing. Core source placement separable, no schema bump, no new global action or premature mandatory grip gate. |
 | Shared Game guidance | AC owns anatomy/common hooks; CK and HN own explicit domain delegates; M composes | CK one `coastKitchenObjective` call. HN `hnObjective`, `hnInteract`, `hnHeart` calls. Helpers stay in region modules. No registry/framework or unrelated shared-rule changes; matching geometry/state/HUD feedback required. |
-| Candidate identity/saves | Each lane produces isolated package; M consumes source only at assembly | CK prefix `coast-kitchen-20261202.`, AC `anatomy-core-20261202.`, HN exact prefix pending receipt. Reuse validated C0 primary/backup import, no save union. Identity/boot packaging hunks remain separately selectable; no replacement of C0 helper. |
+| Candidate identity/saves | Each lane produces isolated package; M consumes source only at assembly | CK `coast-kitchen-20261202.`, AC `anatomy-core-20261202.`, HN `hn-heights-nile-20261202.`. Master `connected-regions-01-20261202.` imports one valid foundation/WP-NR1/C0 pair in order, never unions lanes. Boot/identity remains separately selectable. |
+| CK optional salvage grip | AC shared producer, CK regional consumer, M receiver; all acknowledged | CK may select AC's three source commits in its isolated branch after preserving CK2. Stable optional `ck_` target/flag, moving collider matches render, earlier first route stays usable without arms. No motor/save fork. |
 
-Browser work is serialized at coordinator boundaries. C has completed and closed
-its preview. CK has released its tab/server after first observations; HN now
-has the browser turn, then AC follows, with independent
-source work continuing.
+Browser work is serialized at coordinator boundaries. C and HN closed their
+current tabs/servers. AC has the turn, CK2 follows, then M observes Regions01.
+Independent source work continues; no side session is awaited.
 The successful harmless sample proves the supported loopback method only. Actual
 new game captures must name their own exact hash and use documented CUA actions.
 
