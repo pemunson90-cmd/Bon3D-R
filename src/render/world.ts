@@ -2,6 +2,7 @@
 // colours (see bake.ts); characters and moving objects are lit by three real lights that follow a
 // probe of the same baked data, so everything sits in the same light.
 import * as THREE from 'three/webgpu';
+import { LILITH_WAVE } from '../sim/bosses';
 import { box, cyl, sph, cone, torus, at, merge } from './geo';
 import { Batcher } from './batch';
 import { Baker, BakeLight, MOON_DIR } from './bake';
@@ -90,6 +91,7 @@ export class WorldView {
   private npcs: { obj: THREE.Group; baseY: number; yaw: number; x: number; z: number; kind: string; name: string }[] = [];
   private crushers: { id: string; obj: THREE.Object3D; axis: string; x: number; z: number }[] = [];
   private waves: THREE.Group[] = []; private sparkDecals: THREE.Mesh[] = []; private kisses: THREE.Mesh[] = [];
+  private waveCharge: THREE.Group[] = [];
   private target!: THREE.Mesh; private sweepArc!: THREE.Mesh;
   private chargePath = new THREE.Group();
   private chargeLane!: THREE.Mesh;
@@ -283,6 +285,15 @@ export class WorldView {
     const { cart, wheels } = cartModel(this.mats);
     this.cart = cart; this.cartWheels = wheels; S.add(this.cart);
 
+    // Two contracting charges announce the two pending pulses, not a safe zone.
+    for (let i = 0; i < 2; i++) {
+      const charge = new THREE.Group();
+      const outline = new THREE.Mesh(new THREE.RingGeometry(.76, 1.08, 48).rotateX(-Math.PI/2),
+        new THREE.MeshBasicMaterial({color:0x17121c,side:THREE.DoubleSide,depthWrite:false}));
+      const face = new THREE.Mesh(new THREE.RingGeometry(.83, 1, 48).rotateX(-Math.PI/2),
+        new THREE.MeshBasicMaterial({color:i===0?0xff7aa8:0xffe6cf,side:THREE.DoubleSide,depthWrite:false}));
+      face.position.y=.012;charge.add(outline,face);charge.visible=false;S.add(charge);this.waveCharge.push(charge);
+    }
     // boss telegraph helpers
     for (let i = 0; i < 6; i++) {
       const g = new THREE.Group();
@@ -669,6 +680,19 @@ export class WorldView {
       this.chargeStop.scale.x = fr.chargeReach;
     }
     const li = B.lilith;
+    const winding = li.active && li.state === 'waveTele';
+    for (let i=0;i<this.waveCharge.length;i++) {
+      const cue=this.waveCharge[i];
+      cue.visible=li.active && (winding || (i===1 && li.wave2>0));
+      if (!cue.visible) continue;
+      // Both cues share the emitted wave origin/floor. The second remains during
+      // recovery until its real delayed wave is emitted, despite vulnerability.
+      cue.position.set(li.pos.x,LILITH_WAVE.floorY+.07,li.pos.z);
+      const remaining=winding ? li.t+(i===1?LILITH_WAVE.followup:0) : li.wave2;
+      const radius=.6+1.4*Math.max(0,remaining)/LILITH_WAVE.windup;
+      cue.scale.set(radius,1,radius);
+    }
+
     this.sweepArc.visible = li.state === 'sweepTele' || (li.state === 'blinkTele' && Math.floor(time * 10) % 2 === 0);
     if (this.sweepArc.visible) { this.sweepArc.position.set(li.pos.x, HOLLOW.y + 0.08, li.pos.z); this.sweepArc.rotation.y = li.yaw; }
     for (let i = 0; i < this.kisses.length; i++) {
