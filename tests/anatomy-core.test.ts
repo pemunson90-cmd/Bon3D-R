@@ -16,14 +16,14 @@ it('walks from the known crown bank, recovers arms, hauls twice and keeps the re
  b.go(311,-168);b.go(333,-168);b.go(335.9,-179.6);b.brake();b.press('interact');b.idle(.2);
  expect(g.zone).toBe('ac_grove');
  b.go(348,-213);b.brake();b.press('interact');expect(g.grips.hold).toBeNull();expect(g.flags.has(AC_RETURN)).toBe(false);
- b.go(349,-230);b.go(365,-239);b.go(396,-258);b.go(408,-264);b.go(419,-276);b.go(422,-282);b.settle();
+ b.go(351,-213);b.go(351,-230);b.go(349,-230);b.go(365,-239);b.go(396,-258);b.go(408,-264);b.go(419,-276);b.go(422,-282);b.settle();
  expect(g.bones.has('arms')).toBe(true);expect(g.skills.has('ac_grip')).toBe(true);expect(g.effectiveCaps().has('ac_grip')).toBe(true);expect(g.bones.has('skull')).toBe(false);
- b.go(426,-279);b.go(417.35,-287,{tol:.16});b.brake();b.press('interact');expect(g.grips.hold?.id).toBe('ac_graft_haul');
+ b.go(426,-279);b.go(420,-285);b.go(417.35,-285);b.go(417.35,-287,{tol:.16});b.brake();b.press('interact');expect(g.grips.hold?.id).toBe('ac_graft_haul');
  b.idle(.7,{mx:-1});const speed=g.player.speedH();b.press('form',{mx:-1});
  expect(g.grips.hold).toBeNull();expect(g.player.form).toBe('torso');expect(g.player.speedH()).toBeGreaterThan(speed-.5);expect(g.skills.has('ac_grip')).toBe(true);expect(g.effectiveCaps().has('ac_grip')).toBe(false);
  b.brake();b.press('form');b.press('interact');expect(g.grips.hold?.id).toBe('ac_graft_haul');b.idle(2,{mx:-1});
  expect(g.flags.has(AC_PRACTICE)).toBe(true);
- b.go(409,-287);b.go(398,-287);b.go(395,-270);b.go(395,-259);b.go(399,-258);b.go(397,-258);b.go(365,-239);b.go(349,-230);b.go(348,-213.25,{tol:.12});b.brake();b.press('interact');
+ b.go(409,-287);b.go(398,-287);b.go(395,-270);b.go(395,-259);b.go(399,-258);b.go(397,-258);b.go(365,-239);b.go(349,-230);b.go(351,-213);b.go(348,-213.25,{tol:.12});b.brake();b.press('interact');
  expect(g.grips.hold?.id).toBe('ac_landing_haul');b.idle(2.2,{mz:1});expect(g.flags.has(AC_RETURN)).toBe(true);
  b.go(354,-216);b.go(381,-216);b.go(385,-218);expect(g.collected.has('ac_funny_store')).toBe(true);
  b.go(391,-222);b.press('form');b.go(397,-222);b.brake();b.press('form');expect(g.player.form).toBe('torso');

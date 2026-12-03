@@ -51,7 +51,10 @@ export function appendArmsGrove(level:Level,b:Builder) {
   // One reward reached by an earned physical route, not a second ability gate.
   level.collectibles.push({id:'ac_funny_store',type:'funny',pos:v3(385,4.85,-218),zone:'ac_grove',optional:true});
   level.collectibles.push({id:'ac_bone_arms',type:'bone',ref:'arms',pos:AC_ARMS,zone:'ac_grove',optional:false});
-  level.gripTargets.push(...AC_TARGETS);
+  for (const target of AC_TARGETS) {
+    const solid=b.box(target.start.x,target.start.y+.75,target.start.z,.825,.16,.19,'wood',Math.atan2(target.axis.x,target.axis.z),target.id+'_solid');
+    solid.hidden=true;level.gripTargets.push({...target,solid});
+  }
   level.checkpoints.push({id:'ac_cp_landing',name:'Mourning Wood / Graft Beds',pos:v3(342,4,-208),yaw:Math.PI});
   level.checkpoints.push({id:'ac_cp_graft',name:'Mourning Wood / Original Arms',pos:v3(426,5,-279),yaw:-Math.PI/2});
   level.doors.push(
