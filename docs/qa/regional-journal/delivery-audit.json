@@ -1,0 +1,50 @@
+{
+  "base": "3f1b4d5cf6f9e3a615ae416697928c4a88caf1ba",
+  "branch": "codex/bon3d-regional-journal-20261202",
+  "source": "bbe0e302bbf05deaa8c560f795f48b232d53a95d",
+  "package": "198bad12bbaeec81b9e72de2bbd543f2c4d265b9",
+  "artifact": {
+    "path": "C:\\Users\\Archi\\Documents\\Codex Homebase C\\Dot-Bon3D-Regional-Journal-20261202\\build\\Bon3D-R-Regional-Journal-20261202.html",
+    "bytes": 1281035,
+    "sha256": "091abf7a0f98cf7b9728797858d839638982feec7e95a66a07ff8f6197deaec7"
+  },
+  "unchangedCorePaths": true,
+  "priorArtifactsUnchanged": true,
+  "exactInlineJs": true,
+  "exactInlineCss": true,
+  "externalAssetTags": false,
+  "runtimeChanges": [
+    "src/build.ts",
+    "src/data/regional-journal.ts",
+    "src/ui/regional-journal.ts",
+    "src/ui/ui.ts"
+  ],
+  "evidence": {
+    "captures": 5,
+    "readOnly": true,
+    "noOverflow": true,
+    "rewardCopiesOnReload": 1,
+    "externalRequests": [],
+    "controller": {
+      "synthetic": true,
+      "opened": true,
+      "scrolledOrFits": true,
+      "back": true,
+      "resumed": true,
+      "saveUnchanged": true
+    },
+    "touch": {
+      "synthetic": true,
+      "device": "touch",
+      "opened": true,
+      "saveUnchanged": true
+    }
+  },
+  "verification": {
+    "typecheck": "PASS",
+    "journalChecks": "3 passed once",
+    "build": "69 modules, PASS",
+    "nativeKeyboard": "P, menu arrows, Enter and Esc observed; native Q opened grille",
+    "hardware": "Physical Fold7, Xbox and audio listening not tested"
+  }
+}

@@ -1,3 +1,11 @@
+# Regional journal local addition, 2 December 2026
+
+The isolated journal candidate adds one read-only pause-menu checklist derived
+from existing finite IDs and durable progress. Only earned entries are revealed;
+no full-game completion percentage, new save data or future-region totals.
+[Exact implementation and evidence](docs/receipts/RJ-20261202.md). Historical
+baseline below remains unchanged.
+
 # Bon3D/R: design baseline of the built slice
 
 ## Provisional forest expedition

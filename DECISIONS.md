@@ -158,3 +158,16 @@ Select domain source from Quay 48a9c8f, Industrial 937cac2, storage 33f8da1 and 
 ## Approved WP-NR1 receiving integration, 2 December 2026
 
 Port only the Q1/Q2 domain changes named by board 2123698 under Pat's current explicit approval. Keep each selectable, preserve C0, and use the approved connected-necropolis-return-20261202. namespace with C0 first in the validated import order. No old Q boot/save changes or additional region components. [Source mapping and evidence](docs/receipts/WP-NR1-C-20261202.md). No new art, lore or ability design ruling.
+## Regional Progress Journal, 2 December 2026
+
+RJ01: Pat's explicit item-1 approval in `Sentinel_828076ca2ac48191b9ffa72db6bc0940`
+authorizes only the read-only regional registry/view and narrow pause hook here.
+Use current authored collectible/activity IDs and existing completed-outcome flags;
+deduplicate by source collection and ID. No quest, movement, save-schema or master
+changes. Current region ownership and exact component commits are in the
+[journal receipt](docs/receipts/RJ-20261202.md).
+
+RJ02: Display earned entries and counts without a full-game denominator. Unfound
+discoveries never enter the view or DOM; no placeholder names or unfinished-region
+totals. This is a record of current earned work, not a promise of full-map content.
+Reuse existing log styling and input routes. No new canon or lore is established.

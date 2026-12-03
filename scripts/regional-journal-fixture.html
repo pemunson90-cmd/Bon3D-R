@@ -1,0 +1,63 @@
+<!doctype html><meta charset="utf-8"><title>Regional journal disposable acceptance fixture</title>
+<style>body{margin:0;background:#eee;color:#111;font:14px sans-serif}button{padding:6px;margin:3px}iframe{display:block;border:0;width:1280px;height:720px}pre{white-space:pre-wrap;max-height:150px;overflow:auto}</style>
+<strong>Synthetic return setup. Actual unchanged journal HTML below. No played boss victory or physical device claim.</strong>
+<div><button id="seed">Seed disposable return</button><button id="approach">Walk to parcel</button><button id="live">Enable ordinary input</button>
+<button id="collect">Walk through open grille</button><button id="capture">Record open journal</button><button id="reload">Reload candidate</button>
+<button id="verify">Verify repeat visit</button><button id="compact">Compact 390 x 720</button><button id="short">Short 812 x 375</button><button id="wide">Wide 1280 x 720</button>
+<button id="pad">Check simulated controller menu</button><button id="touch">Check synthetic touch menu</button><button id="export">Save evidence</button></div>
+<pre id="result">Use a fresh disposable loopback origin, then Continue in the actual game.</pre>
+<iframe title="Actual Regional Progress Journal candidate"></iframe>
+<script>
+const prefix='connected-necropolis-return-20261202.', reward='quay_parcel_fragment';
+const frame=document.querySelector('iframe'), output=document.querySelector('pre');
+let beforeJournal, sentinel;
+const report={method:'Labeled synthetic return save. Actual standalone, production motor movement, native Q and keyboard menus. Controller and touch checks are explicitly synthetic.', captures:[]};
+const assert=(ok,why)=>{if(!ok)throw Error(why);};
+const show=()=>output.textContent=JSON.stringify(report,null,2);
+const h=()=>{const value=frame.contentWindow.__bon3dr;assert(value,'Wait for candidate');return value;};
+const doc=()=>frame.contentDocument;
+const saved=()=>JSON.stringify(['bon3dr.save.v1','bon3dr.save.bak'].map(k=>localStorage.getItem(prefix+k)));
+const idle=(n=90)=>{for(let i=0;i<n;i++)h().stepRaw({mx:0,mz:0});h().tick(1/60);};
+const snap=()=>{const g=h().game;return {pos:{...g.player.pos},health:g.player.health,checkpoint:g.checkpointId,parcel:g.collected.has(reward),parcelCopies:g.serialize().collectedIds.filter(id=>id===reward).length,open:g.flags.has('quay_parcel_latch'),backend:h().gfx.info.backend};};
+function walk(x,z){for(let i=0;i<720;i++){const p=h().game.player,dx=x-p.pos.x,dz=z-p.pos.z,d=Math.hypot(dx,dz);if(d<.17&&p.grounded){idle(20);return;}h().stepRaw({mx:dx/Math.max(1,d),mz:dz/Math.max(1,d)});}throw Error('Walk blocked '+x+','+z);}
+function approach(){h().drive(true);for(const [x,z] of [[141,-63],[141,-68],[141,-77.1],[147,-77.1]])walk(x,z);h().cam.yaw=Math.PI/2;h().cam.pitch=.15;idle();report.approach=snap();beforeJournal=saved();show();}
+function capture(){const menu=doc().querySelector('#menu .panel');assert(menu?.getAttribute('aria-label')==='Regional Progress Journal','Open journal through pause first');
+ const text=menu.innerText;
+ for(const hidden of ['Bookrest fragment','Funny Bone','Damaged Lunchbox','Strategy Guide','Mourning Wood','Industrial Reanimation'])assert(!text.includes(hidden),'Spoiler '+hidden);
+ assert(saved()===beforeJournal,'Journal changed save bytes');
+ const count=h().game.collected.has(reward)?1:0;
+ assert(text.includes('Necropolis & Financial Crypt ('+count+' recorded)'),'Wrong regional increment');
+ assert(text.includes('Parcel nook fragment')===(count===1),'Parcel visibility mismatch');
+ const panel=menu.getBoundingClientRect();
+ report.captures.push({viewport:[frame.clientWidth,frame.clientHeight],text,saveUnchanged:true,sourceUnchanged:localStorage.getItem('connected-playtest-20261202.bon3dr.save.v1')===sentinel,panel:{width:panel.width,height:panel.height},horizontalOverflow:menu.scrollWidth>menu.clientWidth,...snap()});show();}
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+async function pad(){const win=frame.contentWindow,old=win.navigator.getGamepads;
+ const gamepad={id:'Journal acceptance simulated Xbox',index:0,connected:true,mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:16},()=>({pressed:false,touched:false,value:0}))};
+ win.navigator.getGamepads=()=>[gamepad];
+ const press=async index=>{gamepad.buttons[index]={pressed:true,touched:true,value:1};await delay(140);gamepad.buttons[index]={pressed:false,touched:false,value:0};await delay(140);};
+ try{await delay(160);let title=doc().querySelector('#menu .panel')?.getAttribute('aria-label');if(title==='Regional Progress Journal'){await press(1);title='Paused';}if(title!=='Paused')await press(9);
+  for(let i=0;i<15&&!doc().querySelector('#menu .focus')?.textContent.includes('Regional Progress Journal');i++)await press(13);
+  await press(0);assert(doc().querySelector('#menu .panel')?.getAttribute('aria-label')==='Regional Progress Journal','Pad cannot open journal');
+  const p=doc().querySelector('#menu .panel'),start=p.scrollTop;await press(13);const moved=p.scrollTop>start||p.scrollHeight<=p.clientHeight;
+  await press(1);assert(doc().querySelector('#menu .panel')?.getAttribute('aria-label')==='Paused','Pad Back failed');
+  await press(1);assert(!h().ui.menuOpen,'Pad Resume failed');report.controller={synthetic:true,opened:true,scrolledOrFits:moved,back:true,resumed:true,saveUnchanged:saved()===beforeJournal};show();
+ }finally{win.navigator.getGamepads=old;}
+}
+async function touch(){const win=frame.contentWindow;
+ const tap=async el=>{assert(el,'Missing touch target');el.dispatchEvent(new win.PointerEvent('pointerdown',{pointerId:73,pointerType:'touch',bubbles:true}));el.dispatchEvent(new win.PointerEvent('pointerup',{pointerId:73,pointerType:'touch',bubbles:true}));if(el.classList.contains('item'))el.click();await delay(160);};
+ const row=label=>[...doc().querySelectorAll('#menu .item.btn')].find(el=>el.textContent===label);
+ if(doc().querySelector('#menu .panel')?.getAttribute('aria-label')==='Regional Progress Journal')await tap(row('Back'));
+ if(!h().ui.menuOpen)await tap(doc().querySelector('.b-pause'));
+ await tap(row('Regional Progress Journal'));assert(doc().querySelector('#menu .panel')?.getAttribute('aria-label')==='Regional Progress Journal','Touch cannot open journal');
+ report.touch={synthetic:true,device:h().input.device,opened:true,saveUnchanged:saved()===beforeJournal};show();
+}
+const actions={seed:()=>{assert(!localStorage.getItem(prefix+'bon3dr.save.v1'),'Existing profile: use a fresh port');
+ const state={schemaVersion:1,checkpointId:'cp_central',boneIds:['ribcage','pelvis','lumbar','sword','legs','wing','kissmark'],skillIds:[],defeatedBossIds:['francis','bat','lilith'],unlockedStationIds:['stationA','stationB','central'],collectedIds:[],loreIds:[],tutorialIds:[],flags:['rail_unlocked'],sliceComplete:true,form:'upright',maxHealth:4,playTime:240};
+ localStorage.setItem(prefix+'bon3dr.save.v1',JSON.stringify(state));sentinel=JSON.stringify({...state,playTime:239});localStorage.setItem('connected-playtest-20261202.bon3dr.save.v1',sentinel);frame.src='/';report.syntheticSetup=true;show();},
+ approach,live:()=>{h().drive(false);report.ordinaryInput='Enabled. Resume the candidate, then use native Q at the grille.';show();},
+ collect:()=>{h().drive(true);assert(h().game.flags.has('quay_parcel_latch'),'Use native Q first');walk(151.8,-77.1);walk(147,-77.1);assert(h().game.collected.has(reward),'Reward not collected');report.earned=snap();beforeJournal=saved();show();},
+ capture,reload:()=>{frame.contentWindow.location.reload();},verify:()=>{approach();walk(151.8,-77.1);walk(147,-77.1);assert(snap().parcelCopies===1,'Reload duplicated reward');report.reload=snap();beforeJournal=saved();show();},
+ compact:()=>{frame.style.width='390px';frame.style.height='720px';},short:()=>{frame.style.width='812px';frame.style.height='375px';},wide:()=>{frame.style.width='1280px';frame.style.height='720px';},pad,touch,
+ export:async()=>{report.resources=frame.contentWindow.performance.getEntriesByType('resource').map(x=>x.name);report.externalRequests=report.resources.filter(x=>!x.startsWith(location.origin)&&!x.startsWith('data:')&&!x.startsWith('blob:'));report.origin=location.origin;report.savedAt=new Date().toISOString();await fetch('/evidence',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(report)});show();}};
+for(const [id,action] of Object.entries(actions))document.getElementById(id).onclick=async()=>{try{await action();}catch(e){report.error=e.message;show();}};
+</script>

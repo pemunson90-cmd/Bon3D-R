@@ -1,3 +1,11 @@
+# Regional Progress Journal candidate, 2 December 2026
+
+Typecheck, three focused journal checks and one standalone build passed. Native
+WebGPU observation showed Quay parcel progress 0 -> 1 -> 1 through page reload,
+unchanged save bytes during journal reads, and hidden unfound discoveries. Native
+keyboard plus synthetic touch/controller routes passed; physical device/audio
+acceptance remains unverified. [Exact receipt and images](docs/receipts/RJ-20261202.md).
+
 # Bon3D/R: QA report
 
 ## Mourning Wood tributary

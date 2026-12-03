@@ -1,3 +1,7 @@
+Current journal lane: [Regional Progress Journal checkpoint](checkpoints/regional-journal-20261202.md).
+This isolated branch owns only the read-only journal and narrow pause-menu hook.
+Earlier active labels below are preserved history.
+
 Active WP-NR1 receiving lane: [Necropolis return checkpoint](checkpoints/wp-nr1-20261202.md).
 
 Preserved C0 connected playtest: [integration checkpoint](checkpoints/connected-review-20261202.md).

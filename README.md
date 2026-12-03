@@ -1,3 +1,11 @@
+# Regional Progress Journal local candidate
+
+Pause -> Regional Progress Journal shows earned rewards by region, with unfound
+discoveries hidden. [Exact local artifact and acceptance receipt](docs/receipts/RJ-20261202.md).
+Verified native MetaWeave launch: `python scripts/preview-regional-journal.py 18762`,
+then `http://127.0.0.1:18762/`. Source, package and device-acceptance limits are
+recorded in the receipt. Historical documentation follows unchanged.
+
 # Bon3D/R
 
 ## Mourning Wood expedition

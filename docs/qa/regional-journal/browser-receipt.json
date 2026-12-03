@@ -1,0 +1,189 @@
+{
+  "method": "Labeled synthetic return save. Actual standalone, production motor movement, native Q and keyboard menus. Controller and touch checks are explicitly synthetic.",
+  "captures": [
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "text": "Regional Progress Journal\n\nYour earned rewards and completed work, by region. Entries appear as you find them. Revisits count once.\n\nOpening & Dead End (3 recorded)\n\u2713 Reunited with Francis\n\u2713 Reunited with Nose Fur Alpha 2\n\u2713 Reunited with Lilith\nNecropolis & Financial Crypt (0 recorded)\n\nNo completed entries here yet. Keep exploring.\n\nUnfound discoveries stay off these pages.\n\nBack\n\nUp / down: scroll. Enter / Space: choose. Esc: back.",
+      "saveUnchanged": true,
+      "sourceUnchanged": true,
+      "panel": {
+        "width": 601.90625,
+        "height": 412.96875
+      },
+      "horizontalOverflow": false,
+      "pos": {
+        "x": 146.84505958966855,
+        "y": 0.4000000000000002,
+        "z": -77.09599735334035
+      },
+      "health": 4,
+      "checkpoint": "cp_central",
+      "parcel": false,
+      "parcelCopies": 0,
+      "open": false,
+      "backend": "WebGPU"
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "text": "Regional Progress Journal\n\nYour earned rewards and completed work, by region. Entries appear as you find them. Revisits count once.\n\nOpening & Dead End (3 recorded)\n\u2713 Reunited with Francis\n\u2713 Reunited with Nose Fur Alpha 2\n\u2713 Reunited with Lilith\nNecropolis & Financial Crypt (1 recorded)\n\u2713 Parcel nook fragment\n\nUnfound discoveries stay off these pages.\n\nBack\n\nUp / down: scroll. Enter / Space: choose. Esc: back.",
+      "saveUnchanged": true,
+      "sourceUnchanged": true,
+      "panel": {
+        "width": 601.90625,
+        "height": 431.640625
+      },
+      "horizontalOverflow": false,
+      "pos": {
+        "x": 147.16353960031563,
+        "y": 0.4000000000000002,
+        "z": -77.09999542329729
+      },
+      "health": 4,
+      "checkpoint": "cp_central",
+      "parcel": true,
+      "parcelCopies": 1,
+      "open": true,
+      "backend": "WebGPU"
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "text": "Regional Progress Journal\n\nYour earned rewards and completed work, by region. Entries appear as you find them. Revisits count once.\n\nOpening & Dead End (3 recorded)\n\u2713 Reunited with Francis\n\u2713 Reunited with Nose Fur Alpha 2\n\u2713 Reunited with Lilith\nNecropolis & Financial Crypt (1 recorded)\n\u2713 Parcel nook fragment\n\nUnfound discoveries stay off these pages.\n\nBack\n\nUp / down: scroll. Enter / Space: choose. Esc: back.",
+      "saveUnchanged": true,
+      "sourceUnchanged": true,
+      "panel": {
+        "width": 601.90625,
+        "height": 431.640625
+      },
+      "horizontalOverflow": false,
+      "pos": {
+        "x": 147.16353960031563,
+        "y": 0.4000000000000002,
+        "z": -77.09999542329729
+      },
+      "health": 4,
+      "checkpoint": "cp_central",
+      "parcel": true,
+      "parcelCopies": 1,
+      "open": true,
+      "backend": "WebGPU"
+    },
+    {
+      "viewport": [
+        390,
+        720
+      ],
+      "text": "Regional Progress Journal\n\nYour earned rewards and completed work, by region. Entries appear as you find them. Revisits count once.\n\nOpening & Dead End (3 recorded)\n\u2713 Reunited with Francis\n\u2713 Reunited with Nose Fur Alpha 2\n\u2713 Reunited with Lilith\nNecropolis & Financial Crypt (1 recorded)\n\u2713 Parcel nook fragment\n\nUnfound discoveries stay off these pages.\n\nBack\n\nTap to choose. Swipe to scroll. Tap a slider track to set its value.",
+      "saveUnchanged": true,
+      "sourceUnchanged": true,
+      "panel": {
+        "width": 374.390625,
+        "height": 410.546875
+      },
+      "horizontalOverflow": false,
+      "pos": {
+        "x": 147.16353960031563,
+        "y": 0.4000000000000002,
+        "z": -77.09999542329729
+      },
+      "health": 4,
+      "checkpoint": "cp_central",
+      "parcel": true,
+      "parcelCopies": 1,
+      "open": true,
+      "backend": "WebGPU"
+    },
+    {
+      "viewport": [
+        812,
+        375
+      ],
+      "text": "Regional Progress Journal\n\nYour earned rewards and completed work, by region. Entries appear as you find them. Revisits count once.\n\nOpening & Dead End (3 recorded)\n\u2713 Reunited with Francis\n\u2713 Reunited with Nose Fur Alpha 2\n\u2713 Reunited with Lilith\nNecropolis & Financial Crypt (1 recorded)\n\u2713 Parcel nook fragment\n\nUnfound discoveries stay off these pages.\n\nBack\n\nTap to choose. Swipe to scroll. Tap a slider track to set its value.",
+      "saveUnchanged": true,
+      "sourceUnchanged": true,
+      "panel": {
+        "width": 572,
+        "height": 352.5
+      },
+      "horizontalOverflow": false,
+      "pos": {
+        "x": 147.16353960031563,
+        "y": 0.4000000000000002,
+        "z": -77.09999542329729
+      },
+      "health": 4,
+      "checkpoint": "cp_central",
+      "parcel": true,
+      "parcelCopies": 1,
+      "open": true,
+      "backend": "WebGPU"
+    }
+  ],
+  "syntheticSetup": true,
+  "approach": {
+    "pos": {
+      "x": 146.84505958966855,
+      "y": 0.4000000000000002,
+      "z": -77.09599735334035
+    },
+    "health": 4,
+    "checkpoint": "cp_central",
+    "parcel": true,
+    "parcelCopies": 1,
+    "open": true,
+    "backend": "WebGPU"
+  },
+  "ordinaryInput": "Enabled. Resume the candidate, then use native Q at the grille.",
+  "earned": {
+    "pos": {
+      "x": 147.16353960031563,
+      "y": 0.4000000000000002,
+      "z": -77.09999542329729
+    },
+    "health": 4,
+    "checkpoint": "cp_central",
+    "parcel": true,
+    "parcelCopies": 1,
+    "open": true,
+    "backend": "WebGPU"
+  },
+  "reload": {
+    "pos": {
+      "x": 147.16353960031563,
+      "y": 0.4000000000000002,
+      "z": -77.09999542329729
+    },
+    "health": 4,
+    "checkpoint": "cp_central",
+    "parcel": true,
+    "parcelCopies": 1,
+    "open": true,
+    "backend": "WebGPU"
+  },
+  "touch": {
+    "synthetic": true,
+    "device": "touch",
+    "opened": true,
+    "saveUnchanged": true
+  },
+  "controller": {
+    "synthetic": true,
+    "opened": true,
+    "scrolledOrFits": true,
+    "back": true,
+    "resumed": true,
+    "saveUnchanged": true
+  },
+  "resources": [],
+  "externalRequests": [],
+  "origin": "http://127.0.0.1:18762",
+  "savedAt": "2026-12-03T02:16:41.637Z"
+}
