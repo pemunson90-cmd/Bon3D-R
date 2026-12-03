@@ -1082,6 +1082,9 @@ export class Game implements BossHost {
   localFavors(): number { return this.level.activities.filter(a => a.localFavor !== false && this.flags.has(a.flag)).length; }
 
   private startActivity(def: ActivityDef) {
+    // An actual marker interaction remembers this activity, even if its move is not owned yet.
+    const discovery = 'seen:' + def.id;
+    if (!this.flags.has(discovery)) { this.flags.add(discovery); this.save(); }
     if (def.needCapability && !this.player.caps.has(def.needCapability)) {
       this.hint(def.needCapability === 'glide' ? 'That high route is waiting for the Bone Wing.'
         : def.needCapability === 'stand' ? 'Come back after Francis returns your legs. This round uses both shapes.' : 'Try again after remembering the right move.');

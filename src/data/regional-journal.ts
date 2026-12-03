@@ -1,12 +1,17 @@
 import { BONES, LORE } from './defs';
-import type { Level } from '../sim/level';
+import { zoneAt, type Level } from '../sim/level';
 import { CLUTCH, FREIGHT, SERVICE } from '../sim/industrial';
 import { CITY_WALK, TREE_WALK } from '../sim/tributary';
 import { DOCKED } from '../sim/counting-room';
 import { QUAY_STAIR } from '../sim/quay-stair';
 import { PARCEL_REWARD } from '../sim/quay-parcels';
+import { AC_PRACTICE, AC_RETURN } from '../sim/arms-grove';
+import { CK } from '../sim/coast-kitchen';
+import { HN_DONE } from '../sim/heights-nile';
+import { HN_LINEN_DONE } from '../sim/heights-nile-linen';
+import { GB_UPPER, GB_CANTEEN } from '../sim/great-beyond';
 
-export type JournalRegionId = 'opening' | 'necropolis' | 'mourning-wood' | 'industrial';
+export type JournalRegionId = 'opening' | 'necropolis' | 'mourning-wood' | 'industrial' | 'resort-appetit' | 'heights' | 'de-nile' | 'great-beyond';
 type ProgressSet = 'collected' | 'flags' | 'defeated';
 export interface JournalState {
   readonly collected: ReadonlySet<string>;
@@ -29,6 +34,10 @@ const REGIONS = [
   { id: 'necropolis', name: 'Necropolis & Financial Crypt' },
   { id: 'mourning-wood', name: 'Mourning Wood' },
   { id: 'industrial', name: 'Industrial Reanimation' },
+  { id: 'resort-appetit', name: 'Dead Sea Resort & Bone Appetit' },
+  { id: 'heights', name: 'Bone Chilling Heights' },
+  { id: 'de-nile', name: 'De Nile' },
+  { id: 'great-beyond', name: 'The Great Beyond' },
 ] as const;
 
 // Explicit existing zone membership. Unknown future zones are not opening content.
@@ -37,7 +46,9 @@ const REGION_BY_ZONE: Readonly<Record<string, JournalRegionId>> = {
   works: 'opening', belfry: 'opening', terraces: 'opening', hollow: 'opening', threshold: 'opening',
   pub: 'opening', attic: 'opening', commons: 'opening',
   civic: 'necropolis', financial: 'necropolis', office: 'necropolis', counting: 'necropolis',
-  tributary: 'mourning-wood', industrial: 'industrial',
+  tributary: 'mourning-wood', ac_grove: 'mourning-wood', industrial: 'industrial',
+  ck_pair: 'resort-appetit', hn_heights: 'heights', hn_nile: 'de-nile', hn_linen: 'de-nile',
+  gb_observatory: 'great-beyond', gb_final: 'great-beyond',
 };
 const FOUND_LABELS: Readonly<Record<string, string>> = {
   funny_ledge: 'Funny Bone: Big Finish ledge',
@@ -81,6 +92,16 @@ export function regionalRegistry(level: Level): readonly JournalEntry[] {
   add('mourning-wood', 'flags', TREE_WALK, 'Nursery root crossing grown');
   add('industrial', 'flags', CLUTCH, 'Magnetic clutch fitted');
   add('industrial', 'flags', SERVICE, 'Maintenance passage opened');
+  add('mourning-wood', 'flags', AC_PRACTICE, 'Graft-bed crossing pinned');
+  add('mourning-wood', 'flags', AC_RETURN, 'Branch-store return opened');
+  add('resort-appetit', 'flags', CK.return, 'Hotel service road reopened');
+  add('resort-appetit', 'flags', CK.cold, 'Cold-store receiving opened');
+  add('resort-appetit', 'flags', CK.wreck, 'Luggage ferry net freed');
+  add('resort-appetit', 'flags', CK.tow, 'Wreck towpath pinned');
+  add('de-nile', 'flags', HN_DONE, 'Cold storage reopened');
+  add('de-nile', 'flags', HN_LINEN_DONE, 'Dry wrapping delivered');
+  add('great-beyond', 'flags', GB_UPPER, 'Upper receiving return reached');
+  add('great-beyond', 'flags', GB_CANTEEN, 'Canteen chimney working');
   return [...entries.values()];
 }
 
@@ -94,9 +115,12 @@ export interface JournalRegion {
 /** Project current durable state. Unearned entries never reach the view or DOM. */
 export function regionalJournal(level: Level, state: JournalState): readonly JournalRegion[] {
   const registry = regionalRegistry(level);
+  const checkpoint = level.checkpoints.find(cp => cp.id === state.checkpointId);
+  const checkpointRegion = checkpoint && REGION_BY_ZONE[zoneAt(checkpoint.pos, '')];
   return REGIONS.flatMap(region => {
     const entries = registry.filter(entry => entry.region === region.id && state[entry.source].has(entry.id));
-    const known = region.id === 'opening' || entries.length > 0
+    const known = region.id === 'opening' || entries.length > 0 || checkpointRegion === region.id
+      || level.activities.some(a => REGION_BY_ZONE[a.zone] === region.id && state.flags.has('seen:' + a.id))
       || (region.id === 'necropolis' && (CITY_CHECKPOINTS.has(state.checkpointId) || state.stations.has('central') || state.stations.has('crypt') || state.flags.has('civic_job')))
       || (region.id === 'mourning-wood' && (state.checkpointId === 'cp_tributary' || state.flags.has('wood_seed') || state.flags.has('wood_water')))
       || (region.id === 'industrial' && (state.checkpointId === 'cp_industrial' || state.checkpointId === 'cp_industrial_press'));

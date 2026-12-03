@@ -534,7 +534,8 @@ export class UI {
     if (g.knowsNightPost()) h += `<h3>NECROPOLIS NIGHT POST</h3><div class="e">${esc(civicStatus(g.flags))}</div>`;
     h += `<h3>DEAD END FAVORS (${g.localFavors()} / ${g.level.activities.filter(a=>a.localFavor!==false).length})</h3><div class="e">Help around town for shortcut keys. Three favors earn a guest badge that returns you to Dead End from the pause menu. All optional.</div>`;
     h += g.level.activities.filter(a=>a.localFavor!==false).map(a => `<div class="e"><b>${esc(a.name)}</b><span class="tag ${g.flags.has(a.flag) ? '' : 'off'}">${g.flags.has(a.flag) ? 'done' : 'open'}</span><br>${esc(g.flags.has(a.flag) ? a.reward : a.description)}</div>`).join('');
-    h += `<h3>REGION INSPECTIONS</h3>` + g.level.activities.filter(a=>a.localFavor===false).map(a=>`<div class="e"><b>${esc(a.name)}</b><br>${esc(g.flags.has(a.flag)?a.reward:a.description)}</div>`).join('');
+    const knownActivities = g.level.activities.filter(a => a.localFavor === false && (g.flags.has(a.flag) || g.flags.has('seen:' + a.id)));
+    if (knownActivities.length) h += `<h3>REGION INSPECTIONS</h3>` + knownActivities.map(a=>`<div class="e"><b>${esc(a.name)}</b><br>${esc(g.flags.has(a.flag)?a.reward:a.description)}</div>`).join('');
     h += `<h3>COLLECTED</h3><div class="e">Bone fragments ${st.fragments} / ${st.fragmentsTotal} &middot; Funny Bones ${st.funny} / ${st.funnyTotal} &middot; Friends won back ${st.bosses} / 3</div></div>`;
     this.push({ title: 'Bones & Memories', wide: true, top: true, focus: 1, back: () => this.pop(), items: [{ kind: 'text', label: '', html: h }, { kind: 'btn', label: 'Back', act: () => this.pop() }] });
   }

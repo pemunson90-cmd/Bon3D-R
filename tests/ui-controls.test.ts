@@ -5,6 +5,9 @@ import { UI, type App } from '../src/ui/ui';
 import { defaultSettings, loadSettings, saveSettings } from '../src/ui/settings';
 import { MemoryKV } from '../src/sim/save';
 import type { AudioSys } from '../src/audio/audio';
+import { Game } from '../src/sim/game';
+import { emptyInput } from '../src/sim/player';
+import { showGraphicsRecovery } from '../src/ui/graphics-recovery';
 
 class El {
   className = ''; id = ''; tagName: string; tabIndex = -1; scrollTop = 0; clientHeight = 300;
@@ -27,7 +30,12 @@ class El {
   setAttribute(k: string, v: string) { this.attributes[k] = v; }
   getAttribute(k: string) { return this.attributes[k]; }
   appendChild(el: El) { this.children.push(el); return el; }
+  append(...els: El[]) { this.children.push(...els); }
+  replaceChildren(...els: El[]) { this.children = els; }
+  isConnected = true;
   addEventListener(t: string, fn: (e: any) => void) { (this.listeners[t] ??= []).push(fn); }
+  removeEventListener(t: string, fn: (e: any) => void) { this.listeners[t] = (this.listeners[t] ?? []).filter(f => f !== fn); }
+  click() { this.fire('click'); }
   fire(t: string, props: any = {}) { for (const fn of this.listeners[t] ?? []) fn({ target: this, preventDefault() {}, stopPropagation() {}, ...props }); }
   querySelectorAll(selector: string): El[] {
     const matches = (el: El) => selector.startsWith('.') ? el.classList.contains(selector.slice(1)) : el.tagName.toLowerCase() === selector;
@@ -49,6 +57,7 @@ class El {
 let win: El, doc: El & { activeElement: El | null }, root: El, input: Input, ui: UI;
 let settings: ReturnType<typeof defaultSettings>, kv: MemoryKV, applySettings: ReturnType<typeof vi.fn>;
 let pads: any[];
+let recoveryStop: (() => void) | undefined;
 const u = (press: Partial<UiPress>): UiPress => ({ up: false, down: false, left: false, right: false, confirm: false, back: false, pause: false, ...press });
 const key = (code: string, repeat = false) => { win.fire('keydown', { code, repeat }); ui.handle(input.takeUi()); win.fire('keyup', { code }); };
 const panel = () => root.querySelector('.panel')!;
@@ -71,7 +80,54 @@ beforeEach(() => {
   ui = new UI(root as unknown as HTMLElement, input, { sfx() {}, unlock: async () => {} } as unknown as AudioSys, app);
   input.onDevice = () => ui.refreshLabels();
 });
-afterEach(() => { vi.unstubAllGlobals(); });
+afterEach(() => { recoveryStop?.(); recoveryStop = undefined; vi.unstubAllGlobals(); });
+
+it('remembers a discovered regional marker after Continue without exposing other activity names', () => {
+  const game = new Game(kv); game.newGame();
+  game.step(1 / 60, { ...emptyInput(), skip: true }); game.step(1 / 60, { ...emptyInput(), skip: true });
+  const trial = game.level.activities.find(a => a.id === 'ck_stove_round')!;
+  const other = game.level.activities.find(a => a.zone === 'hn_heights')!;
+  ui.showLog(game); expect(panel().textContent).not.toContain(trial.name); expect(panel().textContent).not.toContain(other.name);
+  ui.closeAll();
+  const at = trial.stages[0].pos;
+  game.player.teleport(at.x, at.y + game.player.r + .02, at.z); game.zone = trial.zone;
+  game.step(1 / 60, emptyInput()); expect(game.prompt?.kind).toBe('practice');
+  game.step(1 / 60, { ...emptyInput(), interact: true });
+  expect(game.flags.has(trial.flag)).toBe(false);
+  const loaded = new Game(kv); expect(loaded.continueGame()).toBe(true);
+  ui.showLog(loaded); expect(panel().textContent).toContain(trial.name); expect(panel().textContent).not.toContain(other.name);
+});
+
+it('navigates graphics recovery without renderer polling and suppresses held or duplicate activation', () => {
+  const body = new El('body');
+  Object.assign(doc, { body, getElementById: (id: string) => body.children.find(el => el.id === id) ?? null });
+  const frames = new Map<number, FrameRequestCallback>(); let frameId = 0;
+  vi.stubGlobal('requestAnimationFrame', (fn: FrameRequestCallback) => { frames.set(++frameId, fn); return frameId; });
+  vi.stubGlobal('cancelAnimationFrame', (id: number) => frames.delete(id));
+  const tick = () => { const pending = [...frames.values()]; frames.clear(); pending.forEach(fn => fn(0)); };
+  const location = { href: 'http://127.0.0.1:5186/game.html', reload: vi.fn(), assign: vi.fn() };
+  vi.stubGlobal('location', location);
+  const pad = { index: 0, id: 'fixture', connected: true, axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })) };
+  pads = [pad]; pad.buttons[0].pressed = true;
+  recoveryStop = showGraphicsRecovery('fixture startup failure');
+  tick(); expect(location.reload).not.toHaveBeenCalled();
+  pad.buttons[0].pressed = false; tick(); pad.buttons[13].pressed = true; tick();
+  expect(doc.activeElement?.textContent).toBe('Retry with WebGL2');
+  tick(); expect(doc.activeElement?.textContent).toBe('Retry with WebGL2');
+  pad.buttons[13].pressed = false; tick(); pad.buttons[0].pressed = true; tick();
+  expect(location.assign).toHaveBeenCalledOnce(); expect(location.assign).toHaveBeenCalledWith(location.href + '?gl=1');
+  expect(frames.size).toBe(0);
+  recoveryStop = showGraphicsRecovery('fixture device loss');
+  recoveryStop = showGraphicsRecovery('replacement message');
+  expect(frames.size).toBe(1);
+  const overlay = body.children.find(el => el.id === 'boot')!;
+  const stopPropagation = vi.fn();
+  overlay.fire('keydown', { key: 'Tab', stopPropagation });
+  expect(stopPropagation).toHaveBeenCalledOnce(); expect(doc.activeElement?.textContent).toBe('Retry with WebGL2');
+  overlay.fire('keydown', { key: 'Tab', shiftKey: true });
+  overlay.fire('keydown', { key: 'Enter' });
+  expect(location.reload).toHaveBeenCalledOnce(); expect(frames.size).toBe(0);
+});
 
 describe('controls menus', () => {
   it('offers every device without requiring that device and keeps help stable while inputs change', () => {
