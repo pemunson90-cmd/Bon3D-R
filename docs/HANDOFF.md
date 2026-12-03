@@ -1,3 +1,5 @@
+Current GB lane: [Great Beyond and finale checkpoint](checkpoints/great-beyond-20261202.md) owns this isolated branch's source, contracts, authority and next action. Master remains assembly owner; HN artifacts stay in their preserved checkout.
+
 Current full-game production: [shared master team board](MASTER_TEAM_BOARD.md), the single dated lane/status/interface and owner-report checkpoint on `design/master-layout-20261202`. P50/P51 now authorize the complete assignment and parallel isolated local workers. [Full-game working spec](FULL_GAME_SPEC_20261202.md) is the first checkpoint, not a stop condition. WP-NR1 belongs to C in the existing integration chat; CK, HN and AC have separate production lanes. Read the board for exact identities, branches, contracts, evidence and remaining work. Earlier "active" labels below are preserved checkpoint history.
 
 Current assembled package: [Connected regions 01 receipt](checkpoints/connected-regions-01-20261202.md). It contains Q/R, arms/haul, coast/kitchen and Heights/De Nile through separate source commits. The board owns current evidence and remaining work. Lilith's progress journal, existing town/forest dialogue and read-only audit sessions are reserved; do not duplicate them.
@@ -69,4 +71,5 @@ Actual device performance/audio quality; precise camera repro revision and check
 ## HN isolated continuation
 
 The [Heights and De Nile checkpoint](checkpoints/heights-nile-HN02-20261202.md) owns this lane's current source, endpoints, evidence, integration boundaries and next action. It is a short first paired section under P50, not a finished full region or duration acceptance. Master board remains the shared coordination source.
+
 
