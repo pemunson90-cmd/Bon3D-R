@@ -5,6 +5,7 @@ import { V3, v3 } from './math';
 import { buildRail, railPos, RailGraph } from './rail';
 import type { ActivityDef, DoorDef } from './expansion-types';
 import { appendArmsGrove } from './arms-grove';
+import { appendForestSociety } from './forest-society';
 import type { GripTarget } from './grip';
 import { appendTributary, type RootWalk } from './tributary';
 import { appendCountingRoom } from './counting-room';
@@ -647,6 +648,7 @@ export function buildLevel(): Level {
   appendCivic(level, B);
   appendTributary(level, B);
   appendArmsGrove(level, B);
+  appendForestSociety(level, B);
   appendCountingRoom(level, B);
   appendIndustrial(level, B);
   return level;
