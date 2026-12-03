@@ -101,9 +101,20 @@ export class CoastKitchenView {
     const cable = new THREE.Mesh(cyl(.035, .035, cableA.distanceTo(cableB), 5, 0x687777), this.mat);
     cable.position.copy(cableA).lerp(cableB, .5); cable.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), cableB.clone().sub(cableA).normalize()); this.group.add(cable);
     // Shore-to-kitchen direction is conveyed in geometry, not only in an objective label.
-    for (const [x, y, z, yaw] of [[1161, .15, 293, .4], [1190, 3.9, 306, 1.57], [1220, 6.06, 304, 1.57], [1248, 6.06, 294, 1.57]]) {
+    for (const [x, y, z, yaw] of [[1161, .15, 293, .4], [1190, 3.9, 306, 1.57], [1220, 6.06, 308, 1.57], [1248, 6.06, 294, 1.57]]) {
       add([at(box(.25, .03, 1.7, 0xf5db9b), -.38, 0, 0, 0, -.6), at(box(.25, .03, 1.7, 0xf5db9b), .38, 0, 0, 0, .6)], x, y, z, yaw);
     }
+    // The high hotel service tower has windows, laundry rails and visible structural feet.
+    for (const y of [9, 13, 17]) {
+      for (const z of [289, 294, 299]) add([box(.08, 2.1, 1.15, 0x456b78), at(box(.11, .1, 1.2, 0xe0c8a2), -.04, 0, 0), at(box(.12, 2.2, .1, 0xe0c8a2), -.06, 0, 0)], 1212.72, y, z);
+    }
+    for (const x of [1200, 1205, 1210]) add([at(box(.15, 8, .15, 0xc4ab83), 0, 0, 0, 0, 0, .3)], x, 17, 296);
+    // Cold-store cases and frost stay outside the trolley lane and doorway landings.
+    for (const x of [1335, 1344, 1354, 1374]) {
+      const z = x === 1354 || x === 1374 ? 375 : 376;
+      add([at(cyl(1.3, 1.2, 2.5, 10, 0xb6c4a4), 0, 1.25, 0), at(cyl(1.38, 1.38, .2, 10, 0x6d938b), 0, 2.55, 0), at(box(1.2, .65, .03, 0xe2d7ac), 0, 1.3, 1.21)], x, 3.4, z);
+    }
+    for (const z of [374, 381, 388, 395]) add([box(.03, 4, .45, 0xb9d0ca)], 1330.4, 4.5, z);
     // Wind cloth flanks the Wing landing. It is beyond the walkable hotel gutter.
     for (const x of [1219, 1225]) {
       add([at(cyl(.05, .06, 5, 5, 0xc2b293), 0, 2.5, 0)], x, 20, 286);
@@ -117,6 +128,11 @@ export class CoastKitchenView {
         for (let i = 0; i < 3; i++) for (const side of [-1, 1]) parts.push(at(box(.9, .16, .16, 0xb6685e), side * .75, .35, -.5 + i * .45, 0, side * .6, side * .18));
         parts.push(at(box(1.2, 1.4, 1.2, 0xd1c3a0), 0, 1.65, -.2), at(cyl(0, 1, .6, 4, 0x687b78), 0, 2.6, -.2, 0, Math.PI / 4), at(box(.35, .5, .03, 0x455b65), -.3, 1.8, .41), at(box(.35, .5, .03, 0x455b65), .3, 1.8, .41));
         for (const side of [-1, 1]) parts.push(at(cyl(.08, .08, .5, 5, 0xc7856b), side * .4, 1.1, .6), at(sph(.18, 0xf0e2bd), side * .4, 1.4, .6), at(sph(.075, 0x253c46), side * .4, 1.4, .76));
+      } else if (resident.kind === 'pickle') {
+        parts.push(at(cyl(.47, .5, 1.7, 9, 0x7d9b52), 0, 1.2, 0), at(sph(.48, 0x93af62), 0, 2.05, 0));
+        for (const side of [-1, 1]) parts.push(at(sph(.09, 0x283e36), side * .17, 1.98, .43), at(box(.28, .25, .5, 0x5e5b43), side * .25, .15, .14), at(cyl(.12, .12, .8, 6, 0xa9b885), side * .58, 1.15, 0, 0, 0, side * .4));
+        for (let i = 0; i < 5; i++) parts.push(at(sph(.06, 0x567541), -.24 + i * .12, .9 + (i % 3) * .28, .45));
+        parts.push(at(box(.75, .45, .1, 0xe8d8ae), 0, 1.25, .5));
       } else {
         const cook = resident.kind === 'cook';
         parts.push(at(cyl(cook ? .6 : .34, cook ? .85 : .5, 1.4, 8, cook ? 0x8fa8a0 : 0x6d8d9d), 0, 1, 0));

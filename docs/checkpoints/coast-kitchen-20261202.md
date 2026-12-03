@@ -1,6 +1,6 @@
 # Coast and kitchen production checkpoint | 2 December 2026
 
-State: first CK section implemented on `codex/bon3d-coast-kitchen-20261202`,
+State: CK2 adds the cold-store interior and repairs observed seam/support issues, implemented on `codex/bon3d-coast-kitchen-20261202`,
 base `2123698e042aa9bd2b5bd3d87a643e1aa19f661c`. Worker `/root/coast_kitchen`,
 master receiver `/root` acknowledged. This is a bounded usable section, not the
 required 5.5 planned hours for the pair or a full-game completion claim.
@@ -13,7 +13,10 @@ base. No C1 source, artifact or renderer was used.
 
 ## Usable content and boundaries
 
-Public launch at `(134,0,-61)` returns safely to `(134.8,0,-61)` and cp_central.
+Public launch at `(135.5,0,-61)` returns to `(135.7,0,-61)` and cp_central.
+M acknowledged the revised seam. Ordinary-input simulation confirms both positions
+are supported and the launch prompt is accessible. Native observation of this revised
+position remains pending; the old 134 seam produced an overshoot fall in preview.
 It needs existing railway access. Resort arrival `(1120,0,266)`, facing east,
 checkpoint `ck_cp_shore`; kitchen court `(1246,6,292)`, checkpoint `ck_cp_kitchen`.
 The pair is continuous across shore, cliff road, service courtyard and kitchen.
@@ -29,9 +32,13 @@ available before any local objective. M accepted receiving ownership.
 - Three cold burners: physical heat cycles, safe stove edge, pantry cage and one
   finite Funny Bone. `ck_pantry_open` and `ck_pantry_funny` persist separately.
 - No sun, no problem: hotel platform and Wing route, `ck_guest_shade`, veranda
-  return. Five finite fragment placements supplement the region's one Funny Bone.
-- Three original inhabitants are rendered and have local readable conversation
-  cards: Mrs. Clack, Ludo and Chef Baste. No predecessor plot or final names ratified.
+  return. Six finite fragment placements supplement the region's two Funny Bones.
+- Tide-side cold store: reached from the shallow shelf without a swimming gate.
+  Souse occupies the interior. Push the sealed trolley onto the floor scale to latch
+  `latch:ck_cold_scale`, open the cage, collect `ck_cold_funny`, and earn a permanent
+  second exit into the kitchen court. The tide hatch stays usable before completion.
+- Four original inhabitants are rendered and have local readable conversation
+  cards: Mrs. Clack, Ludo, Souse and Chef Baste. No predecessor plot or final names ratified.
 
 Implementation only adds own modules and minimal level/world/zone/objective hooks.
 The common player, input, save helper/schema and progression rules are unchanged.
@@ -47,7 +54,10 @@ supplies the working service road and earned return. Three considered structures
 resort baggage ferry, stolen-sun power installation, and restaurant service route.
 Selected service route combines both places without inventing a new required bone,
 remote minigame or generic key collection. Stolen sun is one guest's local line,
-not an implemented main quest or new world canon.
+not an implemented main quest or new world canon. The cold store extends the selected
+service structure into an occupied physical-object task and two-exit interior. A
+roaming seafood delivery and a code-lock freezer were considered; the floor scale
+uses visible weight and existing push/Heart rules without another key or timer.
 
 Inspected actual C0 arrival/drive screenshots in
 `docs/qa/connected-review/final-entry/arrival-wide.png` and
@@ -58,20 +68,28 @@ utensils and cooking surfaces in code. No imported images/models/audio.
 
 ## Evidence and next action
 
-Four bounded ordinary-input simulation checks pass across their latest affected
-runs in `tests/coast-kitchen.test.ts`. Disclosed fixture supplies post-Lilith
-abilities/checkpoint before each local route; no local CK reward flags are seeded.
-The checks cover public entrance/breakfast/guest lift/city exit, high Wing/form/Heart
-return/save/reload, cold stove/pantry reward and shade/veranda return. Failures found
-and fixed ramp/slab seams, missing pantry shelf and an unintended ground ascent to
-the roof catch. Passing checks are reachability evidence, not human play duration.
-Typecheck passed at the first integration boundary. Renderer proof and exact package
-identity follow in the packaging receipt. No deployment, push or owner acceptance.
+Five bounded ordinary-input simulation checks passed together after CK2 in
+`tests/coast-kitchen.test.ts`; typecheck also passed. The disclosed fixture supplies
+post-Lilith abilities/checkpoint before each local route; no local CK reward flags
+are seeded. Checks cover revised public entrance/breakfast/guest lift/city exit,
+high Wing/form/Heart return/save/reload, stove/pantry reward, shade/veranda return,
+and shelf entrance/trolley/cold-store reward/receiving exit/save/reload. They answer
+reachability and persistence questions, not human play duration.
 
-Remaining full-region work: distinct cave/salvage loop, occupied interior with a
-second exit, arms equipment handling after AC integration, actual controllable
-underwater specialty after its shared implementation, expanded society/objective
-consequences and regional audio. Do not fill the duration gap with repeated deliveries.
-Next executable action: package under isolated `coast-kitchen-20261202.` profile,
-inspect actual first/return views through documented CUA on reserved port 5183,
-then continue authored non-underwater region depth after the first recoverable commit.
+The first source rollback point is 4f1fe454b67cd3bdc2ffdfca7df230a87d4375fd. Its
+exact package was observed via documented CUA on 127.0.0.1:5183: successful ordinary
+city launch and coast arrival, form response, and roof movement/jump response. The
+full native Wing/form/Heart return was not completed. The old city seam allowed an
+overshoot fall, and the hotel high roof read as unsupported. CK2 moves the seam
+inward and adds colliding hotel structure/supports, a delivery detour and arrow,
+plus the occupied cold store. The original observed package is preserved. See
+`docs/qa/coast-kitchen-20261202/README.md` for exact source/package identities,
+individual screenshot meanings and inclusion/exclusion instructions.
+
+Remaining full-region work: a distinct salvage/cave loop, arms equipment handling
+after AC integration, controllable underwater specialty after shared implementation,
+expanded society/objective consequences and regional audio. The occupied interior
+and second exit now exist; neither implies the planned hours have been supplied.
+No deployment, push, owner acceptance or physical controller/Fold7/audio acceptance.
+Next executable action: record CK2 source identity, package it separately, then
+request a bounded browser turn for revised seam/support views and the return route.
