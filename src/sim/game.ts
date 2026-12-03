@@ -13,6 +13,7 @@ import { CITY_WALK, SITES, SITE_LABEL, tendSite, tributaryObjective, type Site }
 import { countingRoomStatus, DOCK, DOCKED, tellerLine, TROLLEY } from './counting-room';
 import { AIRFLOW, CLUTCH, ROTOR, FREIGHT, SERVICE, SERVICE_CATCH, SOCKET, PRESS, WINCH, conveyor, industrialObjective } from './industrial';
 import { GripSystem } from './grip';
+import { backhandStrike } from './arms-combat';
 import { armsObjective } from './arms-grove';
 import { civicStatus, POSTAL_BOARD, POSTAL_ORDERS } from './civic';
 import { RailSeg, railPos, STATIONS } from './rail';
@@ -644,22 +645,25 @@ export class Game implements BossHost {
   private hitChecks() {
     const p = this.player;
     const fx = Math.sin(p.yaw), fz = Math.cos(p.yaw);
-    const thrust = p.thrustT > 0;
+    const hand = p.strikeKind === 'backhand' ? backhandStrike(p.pos, p.yaw, p.thrustT) : null;
+    const thrust = p.thrustT > 0 && (!hand || hand.active);
     const ram = p.isRamming();
     if (!thrust && !ram) {
       // a plain roll still rings a gong if you hit it with some speed
       if (p.speedH() > 3.5) for (const g of this.level.gongs) if (!this.flags.has(g.flag) && dist3(p.pos, g.pos) < p.r + 0.8) this.ringGong(g.id);
       return;
     }
-    const tx = p.pos.x + fx * 1.15, ty = p.pos.y + (p.form === 'upright' ? 0.5 : 0.1), tz = p.pos.z + fz * 1.15;
-    const tR = 1.0;
-    const origin = this.thrustOrigin();
+    const tx = hand ? hand.center.x : p.pos.x + fx * 1.15;
+    const ty = hand ? hand.center.y : p.pos.y + (p.form === 'upright' ? 0.5 : 0.1);
+    const tz = hand ? hand.center.z : p.pos.z + fz * 1.15;
+    const tR = hand ? hand.radius : 1.0;
+    const origin = hand ? hand.origin : this.thrustOrigin();
     const sp = p.speedH() || 1;
     const vx = p.vel.x / sp, vz = p.vel.z / sp;
 
     for (const cr of this.level.crates) {
       if (this.broken.has(cr.id)) continue;
-      const allowThrust = thrust;
+      const allowThrust = thrust && (!hand || cr.kind !== 'bramble');
       const allowRam = ram && cr.kind !== 'bramble';
       let hit = false;
       if (allowThrust && sphereVs(cr.col, tx, ty, tz, tR, _c) && clearThrustPath(this.cols, origin, cr.col.c, cr.col.id)) hit = true;
@@ -679,7 +683,15 @@ export class Game implements BossHost {
       if (hit) this.killEnemy(e);
     }
     const lil = this.bosses.lilith;
-    if (thrust && lil.kisses.length) lil.popKisses(tx, ty, tz, tR, this);
+    if (thrust && lil.kisses.length) {
+      if (!hand) lil.popKisses(tx, ty, tz, tR, this);
+      else for (let i = lil.kisses.length - 1; i >= 0; i--) {
+        const k = lil.kisses[i];
+        if (Math.hypot(k.x - tx, k.y - ty, k.z - tz) < tR + .5 && clearThrustPath(this.cols, origin, k)) {
+          this.fx('heartpop', k.x, k.y, k.z); this.sfx('pop', k.x, k.y, k.z); lil.kisses.splice(i, 1);
+        }
+      }
+    }
     for (const b of this.bossList) {
       if (!b.active || b.state === 'hurt') continue;
       if ((b as any).hidden) continue;

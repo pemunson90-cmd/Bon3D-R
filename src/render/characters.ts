@@ -10,6 +10,7 @@ import { Game } from '../sim/game';
 import { Francis, Bat, Lilith, Boss } from '../sim/bosses';
 import { lerp, clamp, smooth, wrapAngle } from '../sim/math';
 import { TUNE } from '../sim/player';
+import { backhandPose } from '../sim/arms-combat';
 import { CART_BODY_BOXES, RAIL_HALF_GAUGE } from '../sim/cart';
 export { CART_RIDER_HEIGHT, RAIL_HALF_GAUGE, RAIL_HEIGHT } from '../sim/cart';
 
@@ -171,10 +172,12 @@ export class PlayerView {
     }
     const rolling = !upright && !p.charging && p.thrustT <= 0 && sp > 0.65;
     this.heading = dampAngle(this.heading, rolling ? Math.atan2(p.vel.x, p.vel.z) : p.yaw, 18, dt);
+    const handStrike = p.strikeKind === 'backhand' && p.thrustT > 0 && upright && !riding;
+    if (handStrike) this.heading = p.yaw;
     this.root.rotation.set(0, this.heading, 0, 'YXZ');
     const blink = p.invuln > 0 && g.mode === 'play' && Math.floor(time * 18) % 2 === 0;
     this.root.visible = g.deadT <= 0 && !blink;
-    const thrust = p.thrustT > 0 && !riding ? Math.sin((1 - p.thrustT / TUNE.thrustDuration) * Math.PI) : 0;
+    const thrust = p.strikeKind === 'poke' && p.thrustT > 0 && !riding ? Math.sin((1 - p.thrustT / TUNE.thrustDuration) * Math.PI) : 0;
     this.sword.rotation.x = riding ? -1.1 : -0.16;
     if (p.form !== this.lastForm) {
       this.assembleT = this.lastForm && !riding ? 0.3 : 0;
@@ -283,6 +286,16 @@ export class PlayerView {
         pose.part.quaternion.slerp(pose.rotation, previousWeight);
       }
       for (const leg of this.legs) leg.hip.position.y = this.pelvis.position.y;
+    }
+    if (handStrike) {
+      const pose = backhandPose(p.thrustT);
+      this.torso.position.set(0, 1.03, 0); this.torso.rotation.set(0, 0, 0); this.torso.scale.setScalar(1);
+      for (const arm of this.arms) {
+        arm.shoulder.position.set(arm.side * .35, .29, .01);
+        arm.shoulder.rotation.set(arm.side > 0 ? pose.shoulderX : -.7, arm.side > 0 ? pose.yaw : -.25, 0, 'YXZ');
+        arm.elbow.rotation.x = arm.side > 0 ? pose.elbowX : -1.25;
+        arm.hand.rotation.x = 0;
+      }
     }
     if (g.grips.hold && upright) {
       const target=g.level.gripTargets.find(t=>t.id===g.grips.hold!.id)!;

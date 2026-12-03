@@ -18,12 +18,18 @@ export const BONES: Record<string, BoneDef> = {
   lumbar: { id: 'lumbar', displayName: 'Lumbar Support', core: true, attachmentSlot: 'spine', grantsCapabilityIds: ['charge'], restoresSkillIds: ['rev'] },
   sword: { id: 'sword', displayName: 'The Heirloom (hilt-first)', core: false, attachmentSlot: 'pelvis', grantsCapabilityIds: ['thrust'], restoresSkillIds: ['thrust'] },
   legs: { id: 'legs', displayName: 'Legs (both, mostly)', core: true, attachmentSlot: 'hips', grantsCapabilityIds: ['stand'], restoresSkillIds: ['stand', 'collapse'], sourceEncounterId: 'francis' },
-  arms: { id: 'arms', displayName: 'Original Arms (still holding on)', core: true, attachmentSlot: 'shoulders', grantsCapabilityIds: ['ac_grip'], restoresSkillIds: ['ac_grip'] },
+  arms: { id: 'arms', displayName: 'Original Arms (still holding on)', core: true, attachmentSlot: 'shoulders', grantsCapabilityIds: ['ac_grip', 'ac_backhand'], restoresSkillIds: ['ac_grip', 'ac_backhand'] },
   wing: { id: 'wing', displayName: 'Bone Wing', core: false, attachmentSlot: 'back', grantsCapabilityIds: ['airjump', 'glide'], restoresSkillIds: ['wing'], sourceEncounterId: 'bat' },
   kissmark: { id: 'kissmark', displayName: 'Lilith\'s Kiss Mark', core: false, attachmentSlot: 'sternum', grantsCapabilityIds: ['heart'], restoresSkillIds: ['heart'], sourceEncounterId: 'lilith' },
 };
 
 export const SKILLS: Record<string, SkillDef> = {
+  ac_backhand: {
+    id: 'ac_backhand', name: 'Backhand', requiredCapabilityIds: ['ac_backhand', 'thrust'], forms: ['upright'], actionId: 'attack',
+    tooltip: 'Follow a Poke with a short sweep of your original right hand. The sword still cuts brambles.',
+    how: 'Standing: Poke with {attack}, then press it again when BACKHAND is ready. A slightly early press queues it. Wait longer for another ordinary Poke.',
+    history: 'Your wrist remembers the return trip.',
+  },
   ac_grip: {
     id: 'ac_grip', name: 'Get a Grip', requiredCapabilityIds: ['ac_grip'], forms: ['upright'], actionId: 'interact',
     tooltip: 'Take both handholds and move heavy timber along its runners. Finished pulls stay pinned.',

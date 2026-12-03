@@ -68,6 +68,14 @@ export function appendArmsGrove(level:Level,b:Builder) {
   sign('ac_landing_sign',345,4,-209,'Haul crossing',['The two handholds draw the crossing over this channel. It stays pinned after the full pull.','No hands? The dirt track goes round by the graft beds. Miss the crossing and follow the channel ramp back.']);
   sign('ac_graft_sign',425,5,-284,'Graft bed',['Those props keep holding hands. We tried telling them the shift was over.','The timber handle beside the bed runs toward the far bank. Take both handholds, then walk along its runners.']);
   sign('ac_store_sign',383,4,-222,'Branch store',['Fresh grafts above. The short way to the beds goes under the low storage rack. Please fold yourself before entering.']);
+  sign('ac_backhand_sign',429,5,-279,'Packing offcuts',[
+    'Poke once, then press {attack} again when BACKHAND is ready. A slightly early press queues the hand sweep. Wait longer for another ordinary Poke.',
+    'These empty packing crates are for practice. Try the crate just beside your right arm. The sword still does the bramble cutting. The dirt track stays open either way.',
+  ]);
+  for (const [i, x, z] of [[0,431,-276],[1,433,-275]]) {
+    const id='ac_sweep_crate_'+i,col=b.box(x,5.6,z,.45,.6,.45,'crate',0,id);
+    col.hidden=true;col.tag='crate';level.crates.push({id,col,kind:'crate',home:v3(x,5.6,z)});
+  }
   // Familiar forest trunks frame the route without placing trunks in the walkable centre.
   for(const [i,[x,y,z,s]] of [[335,4,-220,1.7],[355,4,-237,2],[369,4,-245,2],
     [392,8,-270,2.1],[413,8,-254,1.8],[431,5,-287,2.1],[410,5,-291,1.6],

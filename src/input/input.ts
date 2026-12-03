@@ -326,10 +326,11 @@ export class Input {
     this.btns.lock?.classList.toggle('down', this.lockToggle);
   }
 
-  setAttackReady(fraction: number, queued: boolean) {
+  setAttackReady(fraction: number, queued: boolean, label = 'POKE') {
     const button = this.btns.attack;
     button.style.setProperty('--poke-ready', String(fraction));
     button.classList.toggle('cooling', fraction < 1);
-    button.setAttribute('aria-label', queued ? 'Poke queued' : fraction >= 1 ? 'Poke ready' : 'Poke recovering');
+    const name = label[0] + label.slice(1).toLowerCase();
+    button.setAttribute('aria-label', queued ? `${name} queued` : fraction >= 1 ? `${name} ready` : `${name} recovering`);
   }
 }
