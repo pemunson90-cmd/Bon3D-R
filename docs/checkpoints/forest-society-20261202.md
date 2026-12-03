@@ -22,6 +22,24 @@ M approved the physical chain and reversible choice seams. This is a first
 usable cast/quest checkpoint toward the full forest, not the whole four-hour
 region, full-game completion, device acceptance or final canon/art signoff.
 
+## Budget checkpoint and first continuation action
+
+Package/docs commit: `b2a2cf600d65a4f435bd79acc6a6691255359c38`. Source-only
+`013c25e229e24d870987cb7f8ce232bdd0d2c771` is now assembled by M as
+`f506a42673abb64493f05bea86ef1800f4979208`, per M's receipt. That reports source
+composition, not combined native play proof. The isolated package identity above
+remains unchanged. Working tree was clean at b2a2cf6 before this checkpoint-only
+edit; no gameplay work is currently uncommitted. No test/build repeats are needed.
+
+First concrete next action: author `src/sim/forest-rootyard.ts` and its domain
+renderer for an inhabited low root transport loop. M reserved x340..510,
+z-480..-320 for this same AC lane. Publish the tested graft-bed north-edge entry
+and ordinary outward exit with the module. Use existing torso/push/Interact,
+finite delivery outcome and a useful canopy return; do not repeat seed/water
+work. Native Society observation is optional if the browser slot is unavailable,
+and will not hold source production. Shared gravity and underwater capabilities
+remain separate future contracts, neither implemented nor promised here.
+
 ## Actual authored content and contracts
 
 PDD woodland archetypes have been adapted into three new provisional inhabitants:
