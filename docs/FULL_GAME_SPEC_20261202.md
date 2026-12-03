@@ -1,7 +1,7 @@
 # Bon3D/R full-game working specification | 2 December 2026
 
 **Production scope, first checkpoint. Not a finished game or measured duration.**
-Authority: P01-P56 in the [full PDD](Bon3D-R_PDD_v0.4.md), latest Pat instruction
+Authority: P01-P57 in the [full PDD](Bon3D-R_PDD_v0.4.md), latest Pat instruction
 citing `Sentinel_08b422480fc0819193d98661a09559f2`, [master map](MASTER_WORLD_MAP_20261202.md),
 [decisions](../DECISIONS.md), [continuity](CONTINUITY.md) and
 [live finite-session board](MASTER_TEAM_BOARD.md). P50 authorizes the full local

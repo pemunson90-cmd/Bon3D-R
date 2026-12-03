@@ -330,3 +330,7 @@ The late arena return has no opening-act prompt. [GB checkpoint](docs/checkpoint
 ## FG14 | Rapid connected campaign and reset-ready checkpoint | 2 December 2026
 
 P55 prioritizes one real offline New Game-to-finale/epilogue milestone while current owners expand content in parallel. P56 requires reversible source/WIP and exact evidence receipts now at the reported usage boundary, followed by continued work. No scope reduction, polish wait, broad retest, new session or release acceptance follows. The master board is the single resume source. AC retains the distinct root-district reservation x340..510,z-480..-320; exact first/return seams must accompany source. Forest arms, Great Beyond finale and Big Finish epilogue remain reversible defaults.
+
+## FG15 | Dec3 restart and regional comparison bar
+
+P57 authorizes this coordinator restart and the first connected-play checkpoint, with ready CK5 reception inside the existing Resort/Appetit scope. A single successful path is evidence for a seam or mechanic, not major-region completion. Compare inhabited choices, practical return loops, secrets and later ability uses against pinned research; do not expand empty acreage or reduce residents. Worker usage stops are real stops. New/separately restarted items need a concrete scoped packet for Pat through Lilith. Browser access failure does not block source assembly and does not authorize circumventing denied artifacts or controls.

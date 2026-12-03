@@ -1,11 +1,46 @@
 # Bon3D/R shared master team board
 
-Full-game production snapshot: **2 December 2026, 10:00 PM ET (UTC-05:00)**.
+Full-game production snapshot: **3 December 2026, 9:54 AM ET (UTC-05:00)**.
 Earlier inventory/access receipts remain dated below. This session is continuing.
 Host verified as `METAWEAVE`. This is a finite coordination receipt, not a live monitor.
 Reporting route: **teams -> master coordinator -> Lilith Dot -> Pat**.
 
 ## Compact resume checkpoint, P55/P56
+
+**Dec 3 current state, supersedes active labels below:** Pat authorized this
+coordinator restart in `Sentinel_3143cd798c148191965d40b18201dbd2`, recorded as P57.
+M resumed master exactly at `b2a86c82fa7f2a6376cae5dd5d937c9f8d88abb7`.
+The three worker turns returned platform usage-limit errors on this resume.
+They are **stopped**, not running in the background. No worker/session restarted.
+Read-only worktree inspection verified AC clean at
+`4343791d921e8fc098b84a1add826b8ef2f69996`, CK clean at
+`b7c83e7c9871b3b0384acbb96f40b2a871c087eb`. Fresh SI remains at
+`e2cbb305910c9b9573f5f013e1be9990092f877a` with uncommitted
+`src/render/world.ts`, `src/sim/game.ts`, `src/sim/level.ts`,
+`src/render/scareground-industrial.ts`, `src/sim/scareground-industrial.ts`.
+Those WIP files remain in its exact owned worktree below, untested/unintegrated;
+M has not changed them. CK6 has no committed or uncommitted implementation.
+No new companion/gravity/underwater foundation was delivered.
+
+**Native preview limit, promptly relayed:** Campaign01's prior native attempt
+loaded the exact title screen, showing WebGPU and correct build identity. It used
+a clearly labeled defeated/unclaimed-skull fixture but never entered gameplay.
+On Dec3 the existing Chrome tab547345471 could not attach: `Debugger unattached`.
+Thus native opening-to-ending play, death/respawn and the one-jump request are
+**NOT RUN**, not passed or product failures. The Dec2 full progression pass remains
+simulation evidence only. M continues authorized CK5 assembly independently.
+The existing approved private server/launcher is retained; no C1 or alternate
+surface workaround is used. No account, extension or security setting changed.
+
+**Current approved next component:** receive CK5 b7c83e7 atop assembled corrected
+CK4, with its original exit and both earned hatch directions; journal credits one
+actual completion and one finite reward after Continue. Reference comparison must
+change the build or identify an explicit gap, not decorate the receipt. A single
+path or small cellar is a component, not a whole major area. Existing content,
+residents, first visits and late returns stay intact. M owns this assembly within
+the approved restart. A separate worker restart or new assignment needs Pat's
+approval of a concrete packet through Lilith; no such restart is queued.
+
 
 **10:00 PM update, supersedes package/source state in the older table below:**
 New combined `build/Bon3D-R-Connected-Campaign-01-20261202.html`, **1,441,732 bytes**,
