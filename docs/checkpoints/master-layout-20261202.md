@@ -1,6 +1,6 @@
 # Master campaign layout checkpoint | 2026-12-02
 
-Current coordination and owner report: [shared master team board](../MASTER_TEAM_BOARD.md). This layout checkpoint remains planning provenance; its earlier next action does not authorize new assignments. The board records the later approved pair, separate exact candidates, interactive sample proof and a bounded proposed next playable package. Designer questions remain open; they do not block the package's existing-ability return route. No new assignment is authorized or queued.
+Current full-game production and owner report: [shared master team board](../MASTER_TEAM_BOARD.md). P50/P51 supersede this checkpoint's original planning-only scope and authorize isolated local production lanes. The [full-game spec](../FULL_GAME_SPEC_20261202.md) is the first checkpoint, not a stopping point. This original layout remains design provenance; current owners, branches, contracts and actual evidence live in the board.
 
 - Local planning branch: `design/master-layout-20261202`.
 - Exact base checkpoint: `c87b2c937390965332be4193f11a4b2df3a5cc03`. Its connected

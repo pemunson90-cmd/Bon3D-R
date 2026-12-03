@@ -180,3 +180,29 @@ owns the single current owner report and separately reviewable integration choic
 No production change, new assignment, worker restart, push, merge, deletion or
 deployment is authorized by this continuation. The prior exact-artifact denial
 remains in force; the sample does not override it. No artistic choice is settled.
+
+## Full-game production authority and reversible defaults, 2 December 2026
+
+P50/P51 record Pat's explicit full assignment approval, cited as
+`Sentinel_08b422480fc0819193d98661a09559f2`, including supported parallel local
+workers, reversible defaults and asynchronous creative questions. This supersedes
+the earlier coordinator-only/no-new-workers limit for this exact assignment.
+The complete [working spec](docs/FULL_GAME_SPEC_20261202.md) is a first checkpoint;
+the stopping condition remains a coherent offline full game and meaningful
+normal 100% content of at least 30 hours, with honest playable/device evidence.
+
+| ID | Reversible production decision | Provenance and change boundary |
+|---|---|---|
+| FG01 | C owns the approved WP-NR1 Q1 and Q2 integration; no duplicate worker. | Pat/Lilith dispatch, observed active turn `01a23987-3a2f-7373-9b43-75ae67c164dc` in existing chat `01a2388a-ccd1-72a1-9e6e-baeb3437d464`. |
+| FG02 | First additional lanes: CK Resort/Appetit, HN Heights/De Nile, AC shared arms/grip with separable forest acquisition. | P50 within the full map and common contracts. Isolated local branches, distinct domain ownership; exact starts and seams in board. |
+| FG03 | M owns final assembly and common contract arbitration; C owns its current Quay package, region workers own source modules, AC owns shared anatomy. | One final assembly owner. Small additive Game/Level/render hooks allowed with declared ownership, no parallel engine or registry project. |
+| FG04 | Arms source defaults to deeper Mourning Wood; bone `arms`, capability and Muscle Memory `ac_grip`, existing Interact action. | Root sent the forest-versus-Industrial choice asynchronously for Lilith/Pat. Placement stays separate from shared capability; no mandatory unavailable grip gate. Grounded haul is first, swing unpromised. |
+| FG05 | Finale defaults to Great Beyond confrontation and Big Finish epilogue; skull remains the final core bone. | Root sent alternative Big Finish finale asynchronously. Existing antagonist remains unnamed; no new motive or predecessor canon asserted by the spec. |
+| FG06 | Full folded-touch progression is the provisional acceptance target; existing default input/save contracts remain. | PDD prefers unfolded Fold7, exact folded expectation is open. No physical device claim is inferred from desktop input. |
+| FG07 | Keep 31.25-hour map allocation as an unmeasured content budget and register unique meaningful work once. | P45/P50 require at least 30 hours; no timers, repeats, grind or acreage are evidence of fulfilling it. |
+
+The denied exact Scareground artifact stays unused and unrerouted. New independent
+region source must declare its provenance; no renamed/rebuilt copy is permitted.
+No cloud, public push, main merge, deployment, account change or deletion is
+authorized. These production decisions are logged defaults, not silent PDD
+drift or final owner acceptance of art, region detail or story choices.

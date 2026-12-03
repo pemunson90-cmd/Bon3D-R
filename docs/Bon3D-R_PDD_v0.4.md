@@ -1,8 +1,9 @@
 # Bon3D/R master campaign amendment | 2026-12-02
 
-Status: **planning checkpoint on the master layout branch**. This front amendment
-records new owner requirements. The map's selections and implementation assignments
-are not approved unless marked so. All earlier text below is preserved as provenance.
+Status: **full-game production authorized by P50 below**. This front amendment
+records owner requirements and the explicit change from the earlier planning-only
+checkpoint. Reversible defaults are identified separately from Pat's creative
+decisions. All earlier historical text below is preserved as provenance.
 
 | ID | Authority | Requirement |
 |---|---|---|
@@ -15,12 +16,18 @@ are not approved unless marked so. All earlier text below is preserved as proven
 
 | P49 | Pat, Dec 2 paired-world ruling | Co-design later destinations in pairs so their routes and discoveries interact. This does not mandate a fixed order within each pair. Exact later pairs remain provisional. |
 
+| P50 | Pat, Dec 2 full-game assignment, citing `Sentinel_08b422480fc0819193d98661a09559f2` | Execute the complete coherent offline game across the full map, features, abilities, unlocks, meaningful revisits, audience, inputs and ending. The complete working spec is the first checkpoint, not the stopping point. Parallel supported local Codex workers on isolated branches, reversible defaults and asynchronous creative questions are approved for this full-game assignment, superseding the earlier no-new-workers limit. Start ready non-overlapping production while the spec evolves. Continue across usable milestones until the full opening-to-ending game and at least 30 hours of meaningful normal 100% play without padding are delivered, or concrete blockers/usage exhaust independent work. Preserve separately selectable changes and minimal real play proof. No cloud, public push, main merge, deletion, deployment or browser-policy circumvention; do not reuse the denied Scareground artifact. |
+| P51 | Pat, same instruction | WP-NR1 is explicitly approved for both Quay components and is being dispatched by Lilith in the existing integration chat. Register its owner and do not duplicate it. Report worker starts, identities, branches, objectives, stops, blockers, remaining work and next actions through Lilith. Unresolved genuine creative choices go to Lilith for Pat without blocking independent work. |
+
 The [master world map](MASTER_WORLD_MAP_20261202.md) is the source of truth on this
 branch for the route graph, existing vs proposed regions, unlock sources and uses,
-provisional time budget, completion register, and open owner decisions. The approved
-planning item does not authorize game implementation, new sessions, pushes or deploys.
-This amendment does not replace the connected playtest's runtime or claim 30 hours
-are already built.
+provisional time budget, completion register, and open owner decisions. The
+[full-game working specification](FULL_GAME_SPEC_20261202.md) makes the P50 scope,
+reversible defaults and production contracts concrete. The [master board](MASTER_TEAM_BOARD.md)
+records actual assignments, exact source/build evidence and integration state.
+P50 now authorizes local implementation and workers; the earlier planning-only
+restriction no longer governs this assignment. No document amendment itself
+replaces the connected runtime or proves that 30 hours are built.
 
 ---
 

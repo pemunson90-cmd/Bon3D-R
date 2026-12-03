@@ -1,6 +1,11 @@
 # Bon3D/R master world map | 2026-12-02
 
-**Status: world plan for Pat's sign-off, not a new playable or authorization to implement.**
+**Status: full-game production authorized by P50; this map is design, not a new playable.**
+The [full-game working specification](FULL_GAME_SPEC_20261202.md) gives each
+destination, ability, return, input and ending a production contract. The
+[master board](MASTER_TEAM_BOARD.md) owns current assignments and actual builds.
+Pat's approval of the full assignment supersedes the earlier planning-only
+limit. Unresolved creative selections remain logged reversible defaults.
 **Source:** connected playtest source 4fef99ab100fd40d75b0fb245b950cdc72364bf8;
 handoff c87b2c937390965332be4193f11a4b2df3a5cc03. The playable reaches the opening-act
 results and contains bounded districts beyond them. It does not contain a full campaign.
@@ -93,7 +98,7 @@ do not stretch routes, lower drop rates, or count retries as new content.
 | Airjump and glide | Existing Bone Wing from Nose Fur Alpha 2 | Terraces and Lilith's double wave. Well/Receiving and Industrial fan make early vistas meaningful later. |
 | Heart On | Existing mark from Lilith | Open the two World's Edge gates; later physically move forest objects. Permit alone is not enough to enter the existing timber expedition. |
 | Civic permit | Existing both orders filed with Mabel | Together with Heart opens the timber run. Wing supports the high paths but is not checked by the door. Alternate roof ingress is not an alternate permit requirement. |
-| Core arms / hand interaction | **Required only if Pat approves the new ability.** Proposed source: deeper Mourning Wood (grip and swing) or full Industrial (grip and tool handling). | Introduce on a safe route near the reward. First required gate comes later, with an early return payoff in the source region or hub. Don't ship a mandatory grip gate before the chosen source. |
+| Core arms / hand interaction | P50 full-game production now includes original arms. D default: deeper Mourning Wood, shared bone `arms` and capability/skill `ac_grip`; Industrial source remains an asynchronous Pat option. Initial implementation is grounded haul/handling, not a promise of swing. | Introduce on a safe route near the reward. First required gate comes later, with an early return payoff in the source region or hub. Don't ship a mandatory grip gate before the chosen source. |
 | Final skull and speech | Skull last is **owner direction**; proposed finale confrontation is the recovery source, method open. | Resolve amnesia/voice at the ending without requiring a skull-only move before acquisition. Free exploration can show optional responses. |
 | Other specialty equipment, companion commands, underwater travel | **Not required or defined yet.** Proposed quest sources belong to their own regions and PDD choices. | No critical path counts an undecided ability as implemented. Attach a distinct play payoff before making any an approved requirement. |
 
@@ -140,7 +145,7 @@ acceptance rule, not a claim that testing proves the absence of all bugs.
 5. **Time and accounting:** approve or change direct/exploratory targets and the
    checklist categories above. The 30-hour completionist floor is already approved.
 
-## Branching after approval
+## Branching under P50 approval
 
 The master branch owns route graph, PDD and common interface definitions. Future
 approved lanes own one region or one shared system, not both. Each reads the exact
@@ -153,5 +158,7 @@ consulting dependent lanes. Adjacent region owners confirm boundary changes in t
 handoff before integrating; questions of design go to Pat. A region cannot silently
 alter a shared interface, renumber a save ID, or add a global mechanic. Keep only
 runtime data and reproducible receipts, not repeated trace dumps or duplicate vendors.
-No build package, push, merge, deployment, new session or runtime change was part of
-this planning checkpoint.
+No build package, push, merge, deployment, new session or runtime change was part
+of the original planning checkpoint. P50 subsequently authorized local workers
+and full-game production; the board distinguishes their actual work from this
+map. No public push, main merge, cloud work or deployment is authorized.
