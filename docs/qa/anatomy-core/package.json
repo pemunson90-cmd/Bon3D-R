@@ -1,0 +1,26 @@
+{
+  "candidate": "Anatomy Core | 2026-12-02",
+  "source_commits": [
+    "20e42362de23566913fbe6a098f098972078fa65",
+    "2940f22f330de48f8d8ecb9e3aac1b4d68499d00",
+    "2153f00752572feda4d6b9dcfb856fe39267e291"
+  ],
+  "master_authority_pin": "d36bc47aad13aae5aa473230cdb7ed7a89026c1b",
+  "artifact": "C:\\Users\\Archi\\.codex\\worktrees\\bon3d-anatomy-core-20261202\\Dot-Bon3D-Master-Layout-20261202\\build\\Bon3D-R-Anatomy-Core-20261202.html",
+  "bytes": 1288243,
+  "sha256": "01a6c33efb0d254d54c47f53ba09a017f726ad10724c560843e2fa3da8ee31c8",
+  "new_runtime_modules": 3,
+  "build_modules": 68,
+  "checks": {
+    "typecheck": "passed",
+    "initial_bounded_current_checks": 5,
+    "after_hands_ground_and_solid_beam_changes": "affected ordinary-input route passed",
+    "physical_devices": "not tested",
+    "browser": "pending root-assigned CUA slot"
+  },
+  "profile": "anatomy-core-20261202.",
+  "schema": 1,
+  "offline_package": "JS and CSS inlined with no runtime asset path",
+  "preview_origin": "http://127.0.0.1:5185/",
+  "setup": "Explicit QA page, synthetic prior progression; no personal save or browser script injection"
+}

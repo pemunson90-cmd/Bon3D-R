@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Private anatomy preview fixture</title>
+<style>body{max-width:52rem;margin:3rem auto;padding:1rem;background:#21362e;color:#fff4d6;font:18px system-ui}button,a{display:block;margin:1rem 0;padding:1rem;font:inherit}button{background:#e1c48c;color:#17271f;border:0;border-radius:6px}a{color:#fae0a5}small{line-height:1.6}</style>
+<h1>Original arms: private route check</h1>
+<p>This local QA page stages a synthetic prior-progress save. It does not represent a played opening or personal save. The candidate uses ordinary Continue and controls.</p>
+<button id="crown">Stage crown-tree entry without arms</button>
+<button id="bed">Stage graft-bed arrival without arms</button>
+<button id="return">Stage earlier landing with recovered arms</button>
+<p id="status" role="status">No fixture staged.</p>
+<a href="Bon3D-R-Anatomy-Core-20261202.html">Open the exact anatomy candidate</a>
+<small>Only this temporary 127.0.0.1:5185 QA origin is used. Buttons refuse to replace a candidate save. To compare another fixture use a fresh origin/profile, or the in-game New Game confirmation. Keyboard E / Xbox B / context takes or releases a handle. Move along the timber runners. C / LB / FORM folds the arms away.</small>
+<script>
+const prefix='anatomy-core-20261202.',key='bon3dr.save.v1',back='bon3dr.save.bak';
+function stage(which){
+ if(localStorage.getItem(prefix+key)||localStorage.getItem(prefix+back)){document.getElementById('status').textContent='A candidate save already exists. It was preserved. Continue from that save.';return;}
+ const arms=which==='return';
+ const save={schemaVersion:1,checkpointId:which==='crown'?'cp_tributary':which==='bed'?'ac_cp_graft':'ac_cp_landing',boneIds:['ribcage','pelvis','lumbar','sword','legs','wing','kissmark',...(arms?['arms']:[])],skillIds:[],defeatedBossIds:['francis','bat','lilith'],unlockedStationIds:['stationA','stationB','central','crypt'],collectedIds:arms?['ac_bone_arms']:[],loreIds:[],tutorialIds:[],flags:['rail_unlocked','civic_permit','wood_seed','wood_planted','wood_water','wood_root_walk','wood_crown',...(arms?['ac_drawbridge_open']:[])],sliceComplete:true,form:'upright',maxHealth:4,playTime:400};
+ for(const k of [key,back])localStorage.setItem(prefix+k,JSON.stringify(save));
+ document.getElementById('status').textContent='Synthetic '+which+' fixture staged. Open candidate and choose Continue.';
+}
+for(const id of ['crown','bed','return'])document.getElementById(id).onclick=()=>stage(id);
+</script>

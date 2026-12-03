@@ -17,10 +17,17 @@ Memory `ac_grip`, animated attached/folded original arms, context haul targets,
 two changed crossings and a low store return. Existing pelvis sword, torso,
 legs, Wing, Heart, railway, forest/city root and schema 1 remain. No skull/speech.
 Typecheck passed. The current bounded motor route and five affected checks passed;
-one route recheck followed the render/ground coherence adjustment. First HTML
-was built; final package/evidence commit follows actual permitted browser review.
+one route recheck followed the render/ground coherence adjustment. The exact isolated HTML is packaged before browser review; rendered evidence
+follows in a separate receipt.
 Rendered gameplay, Fold7, physical controller, listening, feel and owner acceptance
 are not yet claimed. Master integration, push and deployment have not occurred.
+
+Source commits: `20e42362de23566913fbe6a098f098972078fa65`, interruption cleanup
+`2940f22f330de48f8d8ecb9e3aac1b4d68499d00`, solid haul beams
+`2153f00752572feda4d6b9dcfb856fe39267e291`. The current standalone is
+`build/Bon3D-R-Anatomy-Core-20261202.html`, 1,288,243 bytes, SHA-256
+`01a6c33efb0d254d54c47f53ba09a017f726ad10724c560843e2fa3da8ee31c8`.
+[Machine-readable package receipt](../qa/anatomy-core/package.json).
 
 ## Playable scope and contracts
 
@@ -35,7 +42,8 @@ are not yet claimed. Master integration, push and deployment have not occurred.
   `ac_cp_graft` is a safe local retry at `(426,5,-279)`.
 - Interact uses existing E / B / context. Standing beside a handle, take hold,
   move along its runners, then release with Interact, Jump, Attack, Heart or Form.
-  Existing motor collision controls real displacement. A partial pull stays where
+  The haul beam is solid and moves with the rendered handle; take the handholds
+  from the arrow-marked side. Existing motor collision controls real displacement. A partial pull stays where
   released in the session; Continue resets an unfinished draw safely. Completed
   `ac_drawbridge_open` and `ac_return_open` persist in the existing flags array.
 - First safe handle is `(418,5,-287)`, drawing west four metres. Return handle at
