@@ -64,6 +64,7 @@ At 9:56 AM ET Dec3, typecheck and 94-module Vite build passed with prior outputs
 preserved (`--emptyOutDir=false`). The standalone package inlines both assets.
 `build/Bon3D-R-Connected-Campaign-02-20261203.html`: **1,451,142 bytes**,
 SHA256 `ad5759cad234f6473ba318d12b219ab5d179e2719930103ea543c43ae5869ea9`.
+Package commit is `2c17e384e3f4c579b4d1a493b709dcae52af63a8`; Git blob equals disk.
 Source is `5d7396d9633636440558fbc15c28a91db685d715` plus Campaign02 identity and
 profile. Includes all Campaign01 content plus CK5; excludes SI WIP and unbuilt
 CK6/companion/underwater/gravity. The new isolated profile imports one valid prior
@@ -77,8 +78,10 @@ Continue, repeat cupboard/hatch traversal, one persistent reward and one journal
 completion. Its prior sword/legs kitchen fixture and simulation limits above
 remain explicit. No unrelated/broad checks or full campaign rerun were needed.
 
-Native Campaign01 death/respawn with one jump remains NOT RUN after the existing
-Chrome tab could not attach. Campaign02 native input is NOT RUN. Physical Fold/controller/audio,
+Native Campaign01 later reached normal New Game and keyboard movement through a
+fresh same-browser tab. Its single gameplay jump attempt lost control before
+observation; outcome unverified, death/respawn NOT RUN. [Exact native limits](../qa/connected-campaign-01-20261203/README.md).
+Campaign02 native input is NOT RUN. Physical Fold/controller/audio,
 newcomer discovery, native combat feel and full-region acceptance are unverified.
 
 Rollback: omit M follow-through independently; omit CK5 component to retain CK4.

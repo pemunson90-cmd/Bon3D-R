@@ -1,17 +1,28 @@
 # Bon3D/R shared master team board
 
-Full-game production snapshot: **3 December 2026, 10:02 AM ET (UTC-05:00)**.
-Earlier inventory/access receipts remain dated below. This session is continuing.
+Full-game production snapshot: **3 December 2026, 10:11 AM ET (UTC-05:00)**.
+Earlier inventory/access receipts remain dated below. Current stop is recorded here.
 Host verified as `METAWEAVE`. This is a finite coordination receipt, not a live monitor.
 Reporting route: **teams -> master coordinator -> Lilith Dot -> Pat**.
 
 ## Compact resume checkpoint, P55/P56
 
+**Actual stop, not game completion:** M completed the unblocked CK5 reception,
+connected package and evidence reconciliation. Native play control is unavailable
+after its interrupted jump command; all three existing workers are usage-stopped.
+P57 requires Pat's approval before a separate work-item restart, so none is queued.
+Private preview servers5186/5187 were stopped at10:11 AM ET; both process sessions
+returned exit. Native tab closure could not be verified after control detached.
+No continuous polling or background production is claimed. Preserve every package
+and save; the only unstaged application copy is byte-identical Campaign01
+`docs/qa/connected-campaign-01-20261202/preview/game.html`.
+
 **Latest usable combined candidate, Campaign02:**
 `build/Bon3D-R-Connected-Campaign-02-20261203.html`, **1,451,142 bytes**,
 SHA256 `ad5759cad234f6473ba318d12b219ab5d179e2719930103ea543c43ae5869ea9`.
-Application source `5d7396d9633636440558fbc15c28a91db685d715` plus candidate
-identity/profile changes. CK5 was received separately as
+Package commit **`2c17e384e3f4c579b4d1a493b709dcae52af63a8`**, local noreply identity.
+Git blob equals disk bytes. Application source `5d7396d9633636440558fbc15c28a91db685d715`
+plus candidate identity/profile changes. CK5 was received separately as
 `3bff2d11cda55dfa0194002711ceb54e0d943d9f`; journal/receiving-sign follow-through
 is `5d7396d`. Includes all Campaign01 content, corrected CK4 and CK5. Excludes
 fresh SI WIP, CK6, undelivered companion/underwater/gravity systems and denied C1.
@@ -26,7 +37,8 @@ Continue plus a reward revisit and both directions again retain exactly one
 completion and one reward in the journal. No local outcome/reward grant. This is
 conditional simulation proof, not native regional or New Game playthrough proof.
 [Current pair receipt and specific reference comparisons](checkpoints/connected-coast-cellar-20261203.md).
-Native Campaign01 play remains the next action; Campaign02 native proof is pending.
+Native Campaign01 opening/movement is now observed; the jump attempt was interrupted,
+normal death/respawn NOT RUN, Campaign02 native proof NOT RUN. Exact limits follow.
 Both major regions, console polish, meaningful measured 30+ hours and Pat's final
 acceptance remain unfinished. A working cellar is a component, not an area finish.
 
@@ -45,15 +57,18 @@ Those WIP files remain in its exact owned worktree below, untested/unintegrated;
 M has not changed them. CK6 has no committed or uncommitted implementation.
 No new companion/gravity/underwater foundation was delivered.
 
-**Native preview limit, promptly relayed:** Campaign01's prior native attempt
-loaded the exact title screen, showing WebGPU and correct build identity. It used
-a clearly labeled defeated/unclaimed-skull fixture but never entered gameplay.
-On Dec3 the existing Chrome tab547345471 could not attach: `Debugger unattached`.
-Thus native opening-to-ending play, death/respawn and the one-jump request are
-**NOT RUN**, not passed or product failures. The Dec2 full progression pass remains
-simulation evidence only. M continues authorized CK5 assembly independently.
-The existing approved private server/launcher is retained; no C1 or alternate
-surface workaround is used. No account, extension or security setting changed.
+**Native preview progress and actual block, promptly relayed:** the existing
+Campaign01 tab could not attach. A fresh tab in the same Chrome browser restored
+the approved private preview. M preserved the port5186 late fixture and used an
+empty port5187 origin for normal New Game, with unchanged exact Campaign01 bytes.
+New Game, rendered opening, torso/HUD, native W/D/A movement and P pause/resume
+were observed. Three screenshots and repeat instructions are committed in the
+[Dec3 native receipt](qa/connected-campaign-01-20261203/README.md).
+No first bone or later region was reached. One gameplay Space attempt timed out
+before observation; reconnect returned `Debugger unattached`. Its result is
+**attempted but unverified**, not NOT RUN or a product failure. Normal death/respawn
+is **NOT RUN**. Full native progression is unproved; the Dec2 complete route remains
+simulation evidence only. No account, extension, security setting or C1 changed.
 
 **Current approved component received:** CK5 b7c83e7 is now atop assembled corrected
 CK4, with its original exit and both earned hatch directions; journal credits one
@@ -63,6 +78,35 @@ path or small cellar is a component, not a whole major area. Existing content,
 residents, first visits and late returns stay intact. M owns this assembly within
 the approved restart. A separate worker restart or new assignment needs Pat's
 approval of a concrete packet through Lilith; no such restart is queued.
+
+**Owner-ready relay, Dec3:** CK5 source and M follow-through are independently
+selectable; Campaign02 is packaged at2c17e38 with exact current conditional
+hatch/reward/Continue proof. Same-branch board readback from the adjacent CK
+worktree and the stable master path succeeded without branch switching. The
+bounded CK5 Coherence Pass traced optional request, actual enemy clearance,
+report/save, rack collision/render, changed resident/lids, journal, two hatch
+directions and old exit; no additional defect was established. Native CK5 appearance,
+combat feel and first-time discovery remain unverified. Pat can accept/reject/edit
+the component, legibility/journal follow-through and packaged candidate separately.
+Current worker usage stops and native-control interruption prevent their remaining
+play/production steps; no new or restarted item has been queued. M has completed
+the unblocked approved CK5 reception and preserved the next executable actions.
+
+**Next production packet for Pat via Lilith, not dispatched:** resume existing
+SI owner `/root/heights_nile` on its exact fresh-SI worktree below after capacity
+and explicit restart approval. Scope: finish its five preserved WIP files into
+a branching shared-cart attraction with low covered-fright/high-drop choices,
+safe unload and public foot return, a resident consequence, plus the new factory
+carriage/jig and earned two-way service connection. Deliver separate source and
+package/receipt commits, fresh permitted provenance, no C1 use and no replacement
+of the old factory. Done: both attraction choices are playable; the resident/task
+changes persist; both service directions and original exits work; Continue keeps
+one earned reward; scoped current checks and actual input visuals identify exact
+proof limits. M owns city/factory receiving seams; SI owns its far ends; existing
+shared controls/save/cart are dependencies. No unbuilt specialty may be mandatory.
+This is a component milestone toward regional depth, not approval to call the
+major areas complete. CK/AC remain stopped; their independent resumes also need
+the P57 approval, not an automatic new session.
 
 
 **Historical Dec2 10:00 PM update, preserved Campaign01:**
@@ -326,7 +370,7 @@ M sent these exact paths and sample limits to AC, CK and GB.
 
 ### Major regions: actual content, gaps, owner and completion proof
 
-State is relative to Regions02 unless an isolated artifact is explicitly named. The
+State below is current for combined Campaign02 at2c17e38 unless an isolated artifact is explicitly named. The
 31.25-hour design allocation remains entirely unmeasured; no row has met its
 full planned content or polish bar.
 
@@ -334,12 +378,12 @@ full planned content or polish bar.
 |---|---|---|---|
 | Opening / Dead End, R1/R3/R7 | Existing lost battle, torso/Rev/Poke, three friend encounters, railway, pub/attic, Plot Twist and returns. | Full hometown density, richer optional problems and late-body return payoffs remain. N owns existing optional dialogue; M owns world-content gap and schedules a world producer when capacity permits. No Bell Gardens revival. | Distinct optional problems change rooms/services/routes; player recognizes home and still uses original activities/rail after later abilities and ending. Pat judges complete town quality, not a line count. |
 | Necropolis / Financial Crypt, R2/R6/R7 | Civic orders, Counting Room, Quay Q1/Q2, ledger stair, parcel nook, forest root and new pair entrances. | Full social hub, multiple useful inhabited interiors and non-postal quest variety missing. M owns content/assembly gap; J owns progress UI only, C's delivered Quay scope is stopped. | Readable neighborhoods with different services/quest outcomes; several purposeful returns and secret routes through the same geography; retained old routes and saves. A journal cannot substitute for this content. |
-| Mourning Wood, R2/R4/R5 | Tributary seed/water/crown/city-root route, deeper original arms, physical two-hand haul and changed crossing/low store. | Native cast and forest society, linked local problems, root/canopy interiors, later-ability quests and full depth missing. AC owns world/forest continuation after Backhand; existing Dead End work remains N's. | Native characters have different geographical jobs, real tasks/rewards, changed behavior and remembered later uses; a return changes what the player can do. Capture first/changed visits on exact combined build. One new NPC is only a checkpoint. |
-| Scareground, R1/R6/R7 | No permitted new Scareground content in master. Denied C1 remains excluded. | Entire independent authored region/pair still missing. M owns dispatch gap; production assignee explicitly unassigned while current local slots are occupied. No separate Dot restart. | Fresh source provenance from permitted baseline/design, real attraction/routing challenges, inhabitants, first/return pair link and optional secrets, all played on a permitted new artifact. Never copy or reroute C1. |
-| Industrial, R3/R6 | C0 fitting/clutch, freight, belt maintenance and Wing fan remain playable. | Full factory society/production spaces and independently authored Scareground link missing. M owns dispatch gap alongside Scareground. | Existing clutch stays useful in new authored work; machines/inhabitants change visibly; cross-pair route works both ways with old pocket preserved. |
-| Resort / Appetit, R2/R3/R4 | CK1/CK2 shore/cliff/kitchen, breakfast/guest lift, roof Wing/form/Heart return, burners/pantry, shade, cold-store weight task and second exit. | CK3 native reactions, distinct cave salvage and optional arms handling are now bounded playable content. Underwater specialty, broader interiors/quests and final art/audio still missing. CK owns regions; AC shared physics producer with M dependency arbitration. | Several distinct problems, authored resident consequences, coast-to-kitchen changes, later underwater/arms uses of remembered places, safe recoveries and coherent first/return play. Cold-store native route remains unobserved at this checkpoint. |
-| Heights / De Nile, R1/R4/R5 | HN1 ascent/tray descent, high/low tomb routes, drain/bridge and upper return in Regions01. HN2 carried linen/guest rooms/draft/mid-chute return in newer source. | Sparse cast/staging, varied regional work, wider interiors/secrets and actual ice/traction design remain. HN/GB owner retains depth gap while producing finale; M schedules next expansion checkpoint, not cancellation. | Real resident purposes and reactions across the mountain/water/tomb geography; changed return remains useful. Full delivery/draft and optional mastery outcomes observed; no paint-only ice claim. |
-| Great Beyond / ending, R3/R5/R7 | GB01 source `d3d9101` assembled as `61ffffd`: inhabited observatory, form tube, pad/haul/Heart/Wing route, earned return and optional cook chimney. Ending in production. | Authored observatory society/route, local gravity, physical antagonist, final skull/speech/credits/free exploration. GB owns source; AC owns shared gravity dependency; M receives. | Real phases using learned verbs, visible skull last, interrupted/reloaded reward repair, replayable credits and remaining regional content reachable. Full game still fails if only an ending prototype is complete. |
+| Mourning Wood, R2/R4/R5 | Tributary seed/water/crown/city route, original arms/haul, Forest Society Phipps/Alf/Celia with water/crop/canopy choice, Root Ward Hettie/Len cart/scale and two-way canopy. All source packaged in Campaign01/02; owner conditional checks, combined native forest NOT RUN. | Broader forest society, distinct root/canopy/swamp/logging problems and full regional depth/polish remain. AC owns the gap and is stopped on usage. N's existing Dead End work is separate. | Native characters have different geographical jobs, real tasks/rewards, changed behavior and remembered later uses; capture first/changed visits on exact combined build. Two new districts are checkpoints, not complete forest breadth. |
+| Scareground, R1/R6/R7 | No fresh Scareground in Campaign02. Existing SI owner's five WIP files are uncommitted/untested and excluded; denied C1 remains excluded. | Entire playable major region/pair still missing. SI owner `/root/heights_nile` stopped on usage; M owns receiving/integration. No separate Dot restart. | Fresh source provenance from permitted baseline/design, meaningful attraction choices, inhabitants, first/return pair link and optional secrets, all played on a permitted artifact. A fork alone does not finish a major area. |
+| Industrial, R3/R6 | C0 fitting/clutch, freight, belt maintenance and Wing fan preserved in Campaign02. Fresh SI WIP is not integrated. | Full factory society/production spaces and new Scareground link missing. SI owns stopped source; M owns receiving/integration. | Existing clutch stays useful in new authored work; machines/inhabitants change visibly; cross-pair route works both ways with old pocket preserved. |
+| Resort / Appetit, R2/R3/R4 | CK1/2 shore, kitchen, breakfast/guest lift, heat/pantry/cold store; CK3 salvage/towpath; corrected CK4 occupied hotel quiet-bed/Wing-loft task; CK5 Mother Starter bins, low/broad approaches, physical rack/cupboard/two-way receiving. All in Campaign02. CK3 isolated native proof remains separate. | Broad inhabited settlement, multi-region quest network, underwater specialty and remembered returns, major encounter depth and final art/audio remain missing. CK owns regions, AC shared physics, M assembly; CK/AC are stopped. No CK6 implementation exists. | Meaningful distinct problems with resident consequences and practical loops; old services/saves retained. Current CK5 simulation proves both hatches and one reward after Continue. Native CK4/5, full region depth and the planned5.5 meaningful hours remain unproved. |
+| Heights / De Nile, R1/R4/R5 | HN1 ascent/tray descent, high/low tomb/drain/bridge/upper return, HN2 linen/guest rooms/draft/mid-chute return are in Campaign02. Isolated HN2 native evidence covers a labeled late delivery/reload/cave exit, not the full route. | Sparse cast/staging, varied regional work, wider interiors/secrets and actual ice/traction design remain. HN/SI owner retains this depth gap and is stopped on usage. | Real resident purposes and reactions across mountain/water/tomb geography; changed return remains useful. Full delivery/draft and optional mastery outcomes observed on the combined build; no paint-only ice claim. |
+| Great Beyond / ending, R3/R5/R7 | GB01 observatory and GB02 physical phased confrontation, explicit skull, reconciliation/credits, Big Finish epilogue/free return are in Campaign01/02 with Poke compatibility. Full connected simulation passed before optional Root Ward. Native isolated GB arrival/telescope only; native finale NOT RUN. | Regional society/optional route breadth, shared gravity and full encounter/presentation polish remain. GB/SI owns region source, AC shared gravity, M assembly; workers stopped. | Real phases using learned verbs, visible skull last, interrupted/reloaded reward repair, credits and remaining regions reachable in actual play. A functional ending prototype does not close full-game acceptance. |
 
 ### Whole-game systems and acceptance gaps
 
@@ -347,10 +391,10 @@ full planned content or polish bar.
 |---|---|---|
 | Abilities/combat | Existing forms/Rev/Poke/Wing/Heart/clutch; arms/grip in Regions01; earned Backhand source `94df0ca` now in Regions02. | AC owns shared anatomy/combat. Smooth legal chains and contextual choices must work across actual enemies, world tasks and all inputs; later underwater/companion abilities remain missing, not cut. |
 | Companions / unlockables | Opening friends/rewards exist; no active traveling cooperative companion implementation. | M owns unassigned producer dependency until a local slot is available. Need common accessible selection/context action, a distinct visible function in multiple real regions, safe transitions and saved ownership. No follower-only completion claim. |
-| Quests / bosses / secrets | Three opening bosses, bounded later activities, finite fragments/Funny Bones and returns; no full later encounter roster or finished final boss. | Each region owner authors varied physical problems and finite meaningful secrets; GB final encounter. Source/IDs/reward/return must be traceable to one candidate, with no repeated solved work counted twice. |
+| Quests / bosses / secrets | Three opening bosses, regional physical activities and finite rewards/returns, plus GB's phased prototype finale in Campaign02. Full later encounter roster/depth remains missing. | Each region owner authors varied physical problems and finite meaningful secrets. Source/IDs/reward/return must be traceable to one candidate, with no repeated solved work counted twice. |
 | Progress / persistence | Schema1 + SaveSession retained; J journal assembled and M maps actual AC/CK/HN/GB IDs with hidden unearned entries. | J/M compose without inventing content or counting prerequisite flags twice. Save/reload preserves all independently earned work, opening completion remains distinct from full ending. |
 | Art/audio/camera/input | Original procedural visuals and inherited audio, bounded native WebGPU observations. Many scenes remain sparse; device feel/performance not accepted. | Region owners own staging/character/environmental polish; AC common body/input; M whole-build composition. Actual moving gameplay must show readable actions/landings and coherent feedback; physical Fold7/controller/listening/feel and sustained performance remain required separate evidence. |
-| Offline full run / duration / Pat acceptance | Only opening completion and partial regional routes. No complete offline start-to-ending run, no measured 30-hour normal first100%, no final acceptance. | M assembles complete coherent build; Pat accepts it. Demonstrate cold offline start, ordered legal acquisitions, ending and post-ending reachability. Document actual first-time content/time with unique objectives and discoveries, separating direct/exploratory/100% time and excluding idle/grind/forced repeat travel. Estimates and simulation time never close this gate. |
+| Offline full run / duration / Pat acceptance | One New Game-to-real-finale/epilogue simulation route passed at03aee2a before optional Root Ward; standalone Campaign01/02 packaged. Native New Game reached opening movement only. No full native run, measured30-hour first100% or final acceptance. | M owns connected proof; Pat accepts. Demonstrate offline start, legal acquisitions, ending and post-ending reachability in actual play. Document actual first-time content/time excluding idle/grind/forced repeat travel. Estimates and simulation duration never close this gate. |
 
 User's Forest Study02 reference is now routed to AC: exact
 `4c6e7f0a90f87f9429690987af88bd41a35c9d84:prototypes/forest/grove-content.mjs`,

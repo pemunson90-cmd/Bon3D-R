@@ -1,5 +1,10 @@
 # Connected Campaign01 private input observation
 
+Latest follow-through: [Dec3 normal New Game evidence](../connected-campaign-01-20261203/README.md).
+The prior late fixture below is preserved. Dec3 used an empty port5187 origin for
+normal New Game, captured opening/movement and was interrupted during a jump
+attempt. No native death/respawn or full campaign result is claimed.
+
 Exact immutable package: b2a86c82fa7f2a6376cae5dd5d937c9f8d88abb7,
 build/Bon3D-R-Connected-Campaign-01-20261202.html,1,441,732 bytes,
 SHA256587da2dca8d30d44e62b55fa4408041a61915dcaeae2e94b1e38b539636978a7.

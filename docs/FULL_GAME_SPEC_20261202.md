@@ -250,6 +250,14 @@ forest receives the early return payoff instead.
 
 ### Dead Sea Resort | 3.00 planned hours
 
+Dec3 evidence checkpoint: CK3 salvage/towpath, corrected CK4 occupied hotel
+and CK5 connected proofing cellar are together in Campaign02 at2c17e38. CK4 has
+quiet maintenance and Wing loft approaches; its real repair changes both residents
+and opens the kitchen service line. CK5 receiving signage makes the second exit
+recognizable on the first visit. These are implemented components of the pair,
+not proof of the planned duration or a finished resort. CK/AC owners are stopped
+on usage; see the master board for exact branches and remaining dependencies.
+
 CK owns the paired first section now: recognizable shore arrival, cliff path,
 service court and connected kitchen route. The larger region combines coast,
 caves, submerged routes and inhabited leisure/service spaces. The skeleton does
@@ -270,6 +278,17 @@ from the kitchen. No repeated fetch cargo on the same solved route. Water depth,
 hazards and safe surfaces must be visually distinguishable on touch screens.
 
 ### Bone Appetit | 2.50 planned hours
+
+Dec3 CK5 received at3bff2d1, M follow-through5d7396d, package2c17e38: provisional
+Mother Starter's actual crumb-bin task uses a low flour passage and broad high
+bench approach. Reporting real clearance changes her work, raises a colliding
+flour-rack return, opens both receiving-hatch directions and one physical cupboard
+reward. The original exit stays open. Journal credits one outcome and one reward;
+the scoped conditional route/Continue check passed. Native CK5 proof is pending.
+The pair still needs settlement and quest-network breadth, deeper encounters,
+underwater specialty returns and measured meaningful content. The task-specific
+layout/design/footage comparison and its actual signage change are recorded in
+[the connected pair receipt](checkpoints/connected-coast-cellar-20261203.md).
 
 Connected with Resort through supply/service spaces. Oversize kitchens create
 different body-scale paths: small torso service gap, standing prep surfaces,
