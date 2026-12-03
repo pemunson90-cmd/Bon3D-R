@@ -1,2 +1,2 @@
-// Local review identity, independent of the public deployment.
-export const BUILD_ID = 'Connected Playtest | 2026-12-02 | local candidate';
+// Isolated local coast and kitchen candidate.
+export const BUILD_ID = 'Coast + Kitchen | 2026-12-02 | source 4863529';
