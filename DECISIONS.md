@@ -240,3 +240,14 @@ M reserves their scopes, informs CK/HN/AC and continues independent production.
 HN-01 chooses a thaw-sled route and a burial-store drain from three reversible physical directions: seasonal body storage with connected runoff; a funeral ski procession; or a drying-room equipment route. The first directly connects the owner-proposed Heights channel and De Nile return. Local names, occupations and dialogue remain provisional. No predecessor history is invented.
 
 Snow is an authored surface with the existing movement rules. Its packed blue chute communicates the descent but adds no ice friction claim. The high first-visit Wing route and low torso linen slot reach the same drain; Heart changes a real upper bridge and preserves both exits. A separate tray return unlocks a tow without counting as a Dead End favor. Exact flags, surfaces, import policy and source inclusion are in the [HN checkpoint](docs/checkpoints/heights-nile-20261202.md). Master M approved the three small Game domain delegates; shared anatomy remains AC's lane.
+
+## HN resident delivery follow-through | 2 December 2026
+
+HN-02 uses the existing Heart to tuck a dry wrapping roll against the ribs. One
+upstairs guest receives it after a physical torso passage and a broad rack ascent;
+the guest opens the drying draft to a visible loft and a mid-chute return. This is
+one resident outcome, not a second drain or another key course. The carried flag
+is not completion credit. The room and dry guest wrapping are provisional local
+scenes. Existing arms, inputs, save schema and movement rules are unchanged.
+The observed HN-01 cave camera issue is resolved through its authored arrival and
+terrain clearance, not a global camera change. [Current HN checkpoint](docs/checkpoints/heights-nile-HN02-20261202.md).

@@ -70,7 +70,7 @@ const HOLLOW_PORCH = { x0: -56.6, z0: -13.4, x1: -51.4, z1: -8, y: 8 };
 export const ZONE_NAMES: Record<string, string> = {
   ac_grove: 'Mourning Wood / Graft Beds',
   ck_pair: 'Dead Sea Resort / Bone Appetit',
-  hn_heights: 'Bone Chilling Heights', hn_nile: 'De Nile / Cold Store',
+  hn_heights: 'Bone Chilling Heights', hn_nile: 'De Nile / Cold Store', hn_linen: 'De Nile / Drying Rooms',
   industrial: 'Industrial Reanimation / Fitting Line',
   counting: 'Financial Crypt / Counting Room',
   tributary: 'Mourning Wood / Tributary',

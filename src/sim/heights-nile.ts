@@ -3,6 +3,7 @@ import type { Game } from './game';
 import { makeTerrain } from './colliders';
 import { createTerrain, terrainFace, terrainHeight } from './terrain';
 import { v3, type V3 } from './math';
+import { appendHnLinen, hnLinenHeart, hnLinenInteract, hnLinenObjective, HN_LINEN_DONE } from './heights-nile-linen';
 
 export const HN_SHIFT = 'hn_tomb_shifted';
 export const HN_DESCENT = 'hn_tray_returned';
@@ -24,17 +25,19 @@ export const HN_CHUTE = [
 export const HN_BRIDGE = { from:v3(1813,4,380), to:v3(1791,4,380), width:3.2 };
 export const HN_PERCH = v3(1651,14,252);
 // The drain flag is an intermediate route state, not a second credit for the same task.
-export const HN_COMPLETION_IDS = [HN_DESCENT, HN_DONE, 'hn_funny_dry_ledge'];
+export const HN_COMPLETION_IDS = [HN_DESCENT, HN_DONE, 'hn_funny_dry_ledge', HN_LINEN_DONE];
 
 export function hnZone(p: V3): string | null {
+  if (p.x >= 1844 && p.x <= 1894 && p.z >= 360 && p.z <= 414) return 'hn_linen';
   if (p.x >= 1772 && p.x <= 1855 && p.z >= 353 && p.z <= 417) return 'hn_nile';
   if (p.x >= 1604 && p.x <= 1752 && p.z >= 214 && p.z <= 337) return 'hn_heights';
   return null;
 }
 
 export function hnObjective(zone: string, flags: ReadonlySet<string>): string | null {
+  if (zone === 'hn_linen') return hnLinenObjective(flags);
   if (zone === 'hn_nile') return flags.has(HN_SHIFT)
-    ? 'The coffin shelves now bridge the chamber. Follow the broad upper shelf west to daylight, or leave by the original inlet.'
+    ? (flags.has(HN_LINEN_DONE) ? 'The coffin bridge and guest-room drying loft both lead back to the mountain. The lower inlet remains open.' : 'The coffin shelves bridge the chamber. A dry roll with a pink tie waits on the high shelf; carry it to the guest rooms on the far dry ledge, or follow the bridge west to daylight.')
     : 'Follow the meltwater into the lower burial store. Fold under the coffin rack or take the high Wing route. Pull the drain heart from its dry ledge.';
   if (zone !== 'hn_heights') return null;
   if (flags.has(HN_DONE)) return 'The upper tomb exit joins the first ridge. Try the tray descent or glide from the dry cave to the little shelf below the summit.';
@@ -44,6 +47,7 @@ export function hnObjective(zone: string, flags: ReadonlySet<string>): string | 
 
 export type HnConsider = (pos:V3, range:number, label:string, kind:string, fn:()=>void) => void;
 export function hnInteract(game: Game, consider: HnConsider) {
+  hnLinenInteract(game,consider);
   const p = game.player;
   const nearLevel = (at:V3) => Math.abs(p.pos.y-p.r-at.y) < 1.25;
   if (nearLevel(HN_KEEPER)) consider(HN_KEEPER,2.6,'Talk to thaw porter','talk',() => {
@@ -58,7 +62,7 @@ export function hnInteract(game: Game, consider: HnConsider) {
   });
   if (nearLevel(HN_WRAPPER)) consider(HN_WRAPPER,2.6,'Talk to wrapping attendant','talk',() => game.say([
     {who:'Wrapping attendant',text:game.flags.has(HN_SHIFT)
-      ? 'The lower drawers drain again. The empty coffins have settled into a bridge upstairs. Take it west; daylight is the large bright thing.'
+      ? 'The lower drawers drain again. Take the coffin bridge west for daylight. A dry wrapping roll with a pink tie waits on the high shelf; our guest needs it through the door on the far ledge.'
       : 'Our customers asked for a moving experience. The coffin rack is on floats. Pull the drain heart from that dry ledge and it will settle across the chamber.'},
     {who:'Wrapping attendant',text:'Low inlet behind you, high outlet above it. Both stay open. If you fold down to use the linen slot, please unfold before applying for a room.'},
   ]));
@@ -70,6 +74,7 @@ export function hnInteract(game: Game, consider: HnConsider) {
 }
 
 export function hnHeart(game: Game): boolean {
+  if(hnLinenHeart(game)) return true;
   const p = game.player;
   if (Math.hypot(p.pos.x-HN_DRAIN.x,p.pos.z-HN_DRAIN.z)>3.3 || Math.abs(p.pos.y-p.r-HN_DRAIN.y)>1.25) return false;
   if (game.flags.has(HN_SHIFT)) { game.toast('The drain is already open. The upper coffin shelf leads west to daylight.'); return true; }
@@ -107,6 +112,8 @@ function sculptHeights(level:Level) {
       if(path.distance<3.3) y+=.035*Math.sin(x*.37+z*.19)*Math.min(1,path.distance/1.7);
       const basin=Math.hypot((x-HN_BASE.x)/11,(z-HN_BASE.z)/11);
       if(basin<1) y=Math.min(y,Math.max(0,(basin-.72)*2));
+      // Clear the whole shelf, including the arrival camera side, below its solid deck.
+      if(x>=1658&&x<=1668&&z>=238&&z<=248) y=Math.min(y,18.7);
       const perch=Math.hypot((x-1651)/6,(z-252)/6);
       if(perch<1.5) y=Math.min(y,6+Math.max(0,perch-1)*18);
       row.push(v3(x,y,z));
@@ -141,16 +148,16 @@ export function appendHeightsNile(level:Level) {
   const pathPost=(p:V3,label:string,yaw=0) => b.prop('shopsign',p.x,p.y+1.8,p.z,yaw,.7,{text:label});
   // A small, public pavement seam, south of the existing timber boarding marks.
   b.prop('hn_sled',192.5,0,-62,Math.PI/2,.7);
-  pathPost(v3(192.6,0,-63.2),'HEIGHTS / THAW RUN',Math.PI/2);
+  pathPost(v3(192.6,0,-63.2),'HEIGHTS / THAW RUN',0);
   level.doors.push(
     {id:'hn_in',label:'Take the thaw sled to Bone Chilling Heights',at:HN_CITY,to:HN_BASE,yaw:0,checkpoint:'hn_cp_shelter',needCapability:'heart',hint:'The thaw run needs Heart On from Lilith. The existing Wing opens the high return.'},
     {id:'hn_city_return',label:'Return to Financial Crypt',at:v3(1625,0,257),to:v3(191,0,-62),yaw:-Math.PI/2,checkpoint:'cp_crypt'},
     {id:'hn_tomb_in',label:'Follow the runoff into De Nile',at:v3(1730,0,320),to:v3(1786,0,399),yaw:Math.PI,checkpoint:'hn_cp_inlet'},
     {id:'hn_tomb_out',label:'Leave by the meltwater inlet',at:v3(1786,0,403),to:v3(1729,0,318),yaw:Math.PI,checkpoint:'hn_cp_channel'},
-    {id:'hn_upper_out',label:'Take the dry upper exit to the mountain',at:v3(1787,4,374),to:v3(1662,19,243),yaw:Math.PI/2,checkpoint:'hn_cp_cave',needFlag:HN_SHIFT,hint:'The drain settles the coffin rack into this upper route.'},
+    {id:'hn_upper_out',label:'Take the dry upper exit to the mountain',at:v3(1787,4,374),to:v3(1662,19,244),yaw:Math.PI,checkpoint:'hn_cp_cave',needFlag:HN_SHIFT,hint:'The drain settles the coffin rack into this upper route.'},
     {id:'hn_upper_in',label:'Return through the dry tomb exit',at:v3(1662,19,243),to:v3(1787,4,377),yaw:0,checkpoint:'hn_cp_upper',needFlag:HN_SHIFT,hint:'Find the dry upper exit from inside De Nile. It opens after the drain cage is released.'},
     {id:'hn_tray_tow',label:'Ride the empty tray tow to the summit',at:v3(1724,0,318),to:HN_SUMMIT,yaw:Math.PI/2,checkpoint:'hn_cp_summit',needFlag:HN_DESCENT,hint:'Return one tray down the chute to reopen the empty-tray tow.',marker:'lift'},
-    {id:'hn_shelter_tow',label:'Take the reopened shelter tow to the ridge',at:v3(1630,0,256),to:v3(1662,19,243),yaw:Math.PI/2,checkpoint:'hn_cp_cave',needFlag:HN_DONE,hint:'Report the working drain to the thaw porter.',marker:'lift'},
+    {id:'hn_shelter_tow',label:'Take the reopened shelter tow to the ridge',at:v3(1630,0,256),to:v3(1662,19,244),yaw:Math.PI,checkpoint:'hn_cp_cave',needFlag:HN_DONE,hint:'Report the working drain to the thaw porter.',marker:'lift'},
   );
   b.prop('hn_sled',1623,0,257,0,1);
   b.prop('hn_shelter',1624,0,268,Math.PI/2,1);
@@ -161,7 +168,7 @@ export function appendHeightsNile(level:Level) {
     'Use your current FORM control to fold and roll. Brake with REV. The mountain adds no new button or ice power.',
   ]);
   for(let i=1;i<HN_ASCENT.length-1;i++) {
-    const p=HN_ASCENT[i]; pathPost(v3(p.x-2,p.y,p.z+1),'RIDGE / UP',i%2?Math.PI/2:0);
+    const p=HN_ASCENT[i],previous=HN_ASCENT[i-1]; pathPost(v3(p.x-2,p.y,p.z+1),'RIDGE / UP',Math.atan2(previous.x-p.x,previous.z-p.z));
     if(i%2) frag('ridge_'+i,v3(p.x,p.y+.65,p.z));
   }
   sign('summit',v3(1673,23,239),'THAW TRAY DISPATCH',[
@@ -234,7 +241,7 @@ export function appendHeightsNile(level:Level) {
   b.prop('hn_tomb_mouth',1786,0,405,Math.PI,1);
   b.prop('hn_cave_mouth',1787,4,372,0,1);
   pathPost(v3(1785,0,401),'INLET / MOUNTAIN',Math.PI);
-  pathPost(v3(1789,4,378),'UPPER EXIT / RIDGE');
+  pathPost(v3(1789,4,378),'UPPER EXIT / RIDGE',Math.PI);
   pathPost(v3(1794,0,398),'LINEN SLOT / FOLD',-Math.PI/2);
   pathPost(v3(1825,4,374),'DRAIN / HEART ON');
   sign('tomb_entry',v3(1782,0,400),'DE NILE / COLD STORE',[
@@ -262,7 +269,7 @@ export function appendHeightsNile(level:Level) {
     {id:'hn_cp_inlet',name:'De Nile / Meltwater Inlet',pos:v3(1786,0,399),yaw:Math.PI},
     {id:'hn_cp_drain',name:'De Nile / Dry Ledge',pos:v3(1827,4,379),yaw:-Math.PI/2},
     {id:'hn_cp_upper',name:'De Nile / Upper Outlet',pos:v3(1787,4,377),yaw:0,needFlag:HN_SHIFT},
-    {id:'hn_cp_cave',name:'Bone Chilling Heights / Dry Cave',pos:v3(1662,19,243),yaw:Math.PI/2,needFlag:HN_SHIFT},
+    {id:'hn_cp_cave',name:'Bone Chilling Heights / Dry Cave',pos:v3(1662,19,244),yaw:Math.PI,needFlag:HN_SHIFT},
   );
   // Match opaque entrance and shelter masses so the camera cannot pass through their art.
   for(const p of b.props) {
@@ -284,4 +291,6 @@ export function appendHeightsNile(level:Level) {
   }
   for(const c of b.cols) if(!c.id.startsWith('hn_')) c.id='hn_'+c.id;
   level.colliders.push(...b.cols);level.props.push(...b.props);
+  appendHnLinen(level);
 }
+

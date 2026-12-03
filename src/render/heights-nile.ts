@@ -1,7 +1,9 @@
 import * as THREE from 'three/webgpu';
 import { at, box, cyl, sph, cone, torus, merge } from './geo';
 import type { Game } from '../sim/game';
-import { HN_SHIFT, HN_DRAIN, HN_BRIDGE } from '../sim/heights-nile';
+import { HN_SHIFT, HN_BRIDGE } from '../sim/heights-nile';
+
+import { HnLinenView, hnLinenProp } from './heights-nile-linen';
 
 const snow=0xe4e9e2,shade=0x98b5bd,ink=0x334f62,linen=0xe8d4a1,sand=0xc59058;
 const textures=new Map<string,THREE.Texture>();
@@ -28,6 +30,7 @@ export function hnTexture(key:string):THREE.Texture|undefined {
 }
 
 export function hnProp(type:string):THREE.BufferGeometry[]|undefined {
+  const extra=hnLinenProp(type);if(extra)return extra;
   switch(type) {
     case 'hn_snow_crag': return [
       at(cone(2.1,7,5,0x6b7381),0,3.4,0,0,.3,-.14,1,1,.8),
@@ -95,10 +98,12 @@ export function hnProp(type:string):THREE.BufferGeometry[]|undefined {
 
 export class HeightsNileView {
   readonly group=new THREE.Group();
+  private readonly linen=new HnLinenView();
   private readonly bridge:THREE.Mesh;
   private readonly water:THREE.Mesh;
   private readonly flow:THREE.Mesh[]=[];
   constructor() {
+    this.group.add(this.linen.group);
     const mat=new THREE.MeshBasicMaterial({vertexColors:true});
     const bridgeParts:THREE.BufferGeometry[]=[];
     const n=8,length=(HN_BRIDGE.from.x-HN_BRIDGE.to.x)/n;
@@ -124,7 +129,7 @@ export class HeightsNileView {
     for(const [i,mesh] of this.flow.entries()) {
       mesh.visible=!shifted;mesh.position.z=383+((time*.9+i*1.2)%8);
     }
-    this.group.visible=game.zone==='hn_nile'||game.zone==='hn_heights';
-    void HN_DRAIN;
+    this.linen.update(game,time);
   }
+  followPlayer(root:THREE.Object3D,game:Game,distance:number) {this.linen.followPlayer(root,game,distance);}
 }
