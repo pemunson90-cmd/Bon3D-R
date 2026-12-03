@@ -149,7 +149,7 @@ it('offers usable early coast work after rail-only entry and saves ability retur
   b.press('form'); go(b, 1268, 283.5); go(b, 1274, 283.5);
   go(b, 1274, 294); go(b, 1273, 314); go(b, 1297, 314); go(b, 1301, 312); go(b, 1301, 293); go(b, 1296, 293); go(b, 1296, 288);
   b.press('form'); go(b, 1291, 284); expect(g.flags.has(CK.meal)).toBe(true);
-  expect(g.objective()).toContain('cold burner'); expect(b.deaths).toBe(0);
+  expect(g.objective()).toContain('occupied hotel'); expect(b.deaths).toBe(0);
 });
 
 it('rejects hot burner inspection during a disclosed damage-grace fixture and accepts cooling', () => {

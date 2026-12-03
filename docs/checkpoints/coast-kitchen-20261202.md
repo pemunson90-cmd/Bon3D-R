@@ -1,6 +1,7 @@
 # Coast and kitchen production checkpoint | 2 December 2026
 
-Active continuation: [CK3 source and next actions](coast-kitchen-ck3-20261202.md).
+Active continuation: [CK4 occupied hotel source](coast-kitchen-ck4-20261202.md).
+Prior immutable evidence: [CK3 salvage checkpoint](coast-kitchen-ck3-20261202.md).
 
 State: CK2 adds the cold-store interior and repairs observed seam/support issues, implemented on `codex/bon3d-coast-kitchen-20261202`,
 base `2123698e042aa9bd2b5bd3d87a643e1aa19f661c`. Worker `/root/coast_kitchen`,

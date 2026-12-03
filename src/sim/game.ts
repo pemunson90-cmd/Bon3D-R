@@ -16,6 +16,7 @@ import { GripSystem } from './grip';
 import { armsObjective } from './arms-grove';
 import { civicStatus, POSTAL_BOARD, POSTAL_ORDERS } from './civic';
 import { coastKitchenObjective, coastKitchenLines, coastKitchenStageReady } from './coast-kitchen';
+import { coastHotelInteract } from './coast-hotel';
 import { RailSeg, railPos, STATIONS } from './rail';
 import { CART_COLLISION_BOXES, cartRiderLocal, cartPoint, cartPose } from './cart';
 import { KV, MemoryKV, SaveData, SCHEMA, loadSave, writeSave, clearSave, LoadStatus } from './save';
@@ -112,7 +113,7 @@ export class Game implements BossHost {
     this.resetRuntime();
   }
 
-  // ───────────────────────── setup / persistence ─────────────────────────
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ setup / persistence â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   private resetRuntime() {
     const L = this.level;
     // every session starts from the same random sequence, so a second New Game or Continue on the same page
@@ -190,7 +191,7 @@ export class Game implements BossHost {
     return true;
   }
 
-  /** Re-derives rewards from boss defeats so an interrupted victory can never strand the player (PDD §8.4). */
+  /** Re-derives rewards from boss defeats so an interrupted victory can never strand the player (PDD Â§8.4). */
   repairDerived() {
     if (this.defeated.has('francis')) { this.grantQuiet('legs'); this.flags.add('rail_unlocked'); this.stations.add('stationA'); }
     if (this.defeated.has('bat')) this.grantQuiet('wing');
@@ -252,7 +253,7 @@ export class Game implements BossHost {
   }
   wipeSave() { clearSave(this.kv); }
 
-  // ───────────────────────── small helpers (BossHost) ─────────────────────────
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ small helpers (BossHost) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   emit(e: SimEvent) { this.events.push(e); }
   sfx(id: string, x?: number, y?: number, z?: number) { this.events.push({ t: 'sfx', id, x, y, z }); }
   fx(id: string, x: number, y: number, z: number, a?: number) { this.events.push({ t: 'fx', id, x, y, z, a }); }
@@ -296,7 +297,7 @@ export class Game implements BossHost {
     if (this.sliceComplete && !this.knowsNightPost()) return 'The night post departs from the north end of the Dead End platform for Necropolis.';
     if (this.sliceComplete && !this.flags.has('civic_permit')) return civicStatus(this.flags);
     if (this.sliceComplete && this.flags.has('civic_permit') && !this.flags.has(CITY_WALK)) return 'The attic parcel run returns to Necropolis. Beyond the Crypt crossing, the timber landing serves Mourning Wood.';
-    if (this.sliceComplete) return 'The parcel run connects the Dead End residence to Mabel’s counter. Return through either hatch whenever you like.';
+    if (this.sliceComplete) return 'The parcel run connects the Dead End residence to Mabelâ€™s counter. Return through either hatch whenever you like.';
     if (!this.bones.has('lumbar')) return 'There is a piece of you up on the rubble in The Big Finish. Take the ramp and bounce the gap.';
     if (!this.flags.has('gong_arena')) return 'Rev up and smash the rubble by the east wall, then ring the bell behind it.';
     if (!this.bones.has('sword')) return 'The east gate is open. Something pointy is stuck in a stone on the causeway.';
@@ -406,7 +407,7 @@ export class Game implements BossHost {
     }
   }
 
-  // ───────────────────────── main step ─────────────────────────
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ main step â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   step(dt: number, inp: SimInput) {
     this.time += dt;
     // where moving things were before this step, so the renderer can draw between two steps (nothing reads these here)
@@ -489,7 +490,7 @@ export class Game implements BossHost {
   // (back to the ride if the results were opened from the pause menu while on the cart)
   continueExploring() { if (this.mode === 'complete') this.mode = this.cart.riding ? 'rail' : 'play'; }
 
-  // ───────────────────────── play ─────────────────────────
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ play â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   private stepPlay(dt: number, inp: SimInput) {
     const p = this.player;
     if (this.deadT > 0) {
@@ -551,7 +552,7 @@ export class Game implements BossHost {
   }
   private hint(text: string) { if (this.hintCool <= 0) { this.toast(text); this.hintCool = 2.5; } }
 
-  // ───────────────────────── gates / plates / blocks ─────────────────────────
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ gates / plates / blocks â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   gateWantsOpen(g: GateDef): boolean {
     const r = g.rule;
     if (r.flag) return this.flags.has(r.flag);
@@ -627,7 +628,7 @@ export class Game implements BossHost {
     }
   }
 
-  // ───────────────────────── attacks landing on things ─────────────────────────
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ attacks landing on things â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   private thrustOrigin(): V3 {
     const p = this.player;
     return v3(p.pos.x, p.pos.y + (p.form === 'upright' ? 0.5 : 0.1), p.pos.z);
@@ -786,7 +787,7 @@ export class Game implements BossHost {
     }
   }
 
-  // ───────────────────────── hazards ─────────────────────────
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ hazards â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   private updateHazardPhases() {
     for (const h of this.level.hazards) {
       if (h.kind === 'steam') {
@@ -819,7 +820,7 @@ export class Game implements BossHost {
     }
   }
 
-  // ───────────────────────── enemies ─────────────────────────
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ enemies â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   enemyActive(e: EnemyState): boolean { return !e.def.needFlag || this.flags.has(e.def.needFlag); }
 
   private resetEnemy(e: EnemyState) {
@@ -913,7 +914,7 @@ export class Game implements BossHost {
     pos.x += dx / d * st; pos.y += dy / d * st; pos.z += dz / d * st;
   }
 
-  // ───────────────────────── pickups / checkpoints ─────────────────────────
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ pickups / checkpoints â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   private updatePickups(dt: number) {
     const p = this.player;
     for (const pk of this.pickups) {
@@ -1014,7 +1015,7 @@ export class Game implements BossHost {
     }
   }
 
-  // ───────────────────────── triggers ─────────────────────────
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ triggers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   private bossTrigger(b: Boss, radius: number) {
     const p = this.player;
     if (this.defeated.has(b.id) || b.state !== 'dormant') return;
@@ -1056,7 +1057,7 @@ export class Game implements BossHost {
     void YARD; void BELFRY; void HOLLOW;
   }
 
-  // ───────────────────────── interact ─────────────────────────
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ interact â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   localFavors(): number { return this.level.activities.filter(a => a.localFavor !== false && this.flags.has(a.flag)).length; }
 
   private startActivity(def: ActivityDef) {
@@ -1200,6 +1201,7 @@ export class Game implements BossHost {
         else { this.sfx('ac_grab'); this.toast('Hands on. Move along the runners. Interact or a form change lets go.'); }
       });
     }
+    coastHotelInteract(this, consider);
     const plantSite = this.nearbyPlantSite();
     const fitting = (pos: V3, label: string, fn: () => void) => {
       if (Math.abs(p.pos.y-p.r-pos.y)<.65) consider(pos,1.8,label,'lever',fn);
@@ -1309,7 +1311,7 @@ export class Game implements BossHost {
     this.emit({ t: 'respawn' });
   }
 
-  // ───────────────────────── Heart On ─────────────────────────
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Heart On â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   private nearbyPlantSite(): Site | undefined {
     const p = this.player.pos;
     for (const id of Object.keys(SITES) as Site[]) {
@@ -1373,7 +1375,7 @@ export class Game implements BossHost {
     }
   }
 
-  // ───────────────────────── Franken Line ─────────────────────────
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Franken Line â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   private parkCart(departure?: string) {
     const st = STATIONS[this.cart.at];
     const node = this.level.rail.nodes[st.node];
