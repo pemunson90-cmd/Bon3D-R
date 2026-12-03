@@ -13,6 +13,7 @@ import { CITY_WALK, SITES, SITE_LABEL, tendSite, tributaryObjective, type Site }
 import { countingRoomStatus, DOCK, DOCKED, tellerLine, TROLLEY } from './counting-room';
 import { AIRFLOW, CLUTCH, ROTOR, FREIGHT, SERVICE, SERVICE_CATCH, SOCKET, PRESS, WINCH, conveyor, industrialObjective } from './industrial';
 import { civicStatus, POSTAL_BOARD, POSTAL_ORDERS } from './civic';
+import { coastKitchenObjective } from './coast-kitchen';
 import { RailSeg, railPos, STATIONS } from './rail';
 import { CART_COLLISION_BOXES, cartRiderLocal, cartPoint, cartPose } from './cart';
 import { KV, MemoryKV, SaveData, SCHEMA, loadSave, writeSave, clearSave, LoadStatus } from './save';
@@ -275,6 +276,7 @@ export class Game implements BossHost {
 
   /** One-line nudge toward the next step, shown in the pause menu. Derived from progress, never stored. */
   objective(): string {
+    if (this.zone === 'ck_pair') return coastKitchenObjective(this.flags);
     if (this.zone === 'industrial' && this.player.caps.has('glide') && this.flags.has(CLUTCH) && !this.flags.has(AIRFLOW)) return 'Optional: the Wing inspection on the upper edge starts the catch-bay extraction fan. Stay airborne through its three rings.';
     if (this.zone === 'industrial') return industrialObjective(this.flags);
     if (this.zone === 'yard' && this.flags.has('rail_unlocked')) return this.flags.has(FREIGHT)
@@ -1498,3 +1500,4 @@ export class Game implements BossHost {
     this.emit({ t: 'arrive', id: stationId, a: st.arrivalYaw });
   }
 }
+
