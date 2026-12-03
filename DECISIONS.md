@@ -273,3 +273,11 @@ The protagonist remains silent before skull acquisition. The existing unnamed
 figure is overcome, without inventing its identity or predecessor history.
 Great Beyond confrontation and Big Finish epilogue remain reversible defaults.
 The late arena return has no opening-act prompt. [GB checkpoint](docs/checkpoints/great-beyond-20261202.md).
+
+
+## GB final clasp and shared Backhand
+
+The final exposed clasp keeps its authored directional Poke requirement. Shared
+Backhand's active thrust timer alone does not satisfy it. `strikeKind` is checked
+where present, with Poke-only compatibility for the isolated older GB base.
+This source follow-through is separate from the observed GB02 artifact.

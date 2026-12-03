@@ -103,7 +103,7 @@ export function gbFinaleStep(game:Game,dt:number){
   if(!s.active)return;
   if(!game.flags.has(GB_ANCHOR)&&p.isRamming()&&near(game,GB_ANCHOR_POS,1.65))earn(game,GB_ANCHOR,'Anchor broken. The west bridge drops to the high guard handholds.',GB_ANCHOR_POS);
   const now=phase(game);if(now!==s.phase){s.phase=now;s.clock=0;s.warning=0;sync(game);}
-  if(game.flags.has(GB_TETHER)&&p.thrustT>0&&!p.thrustHit.has('gb_final_clasp')){
+  if(game.flags.has(GB_TETHER)&&p.thrustT>0&&(!('strikeKind' in p)||p.strikeKind==='poke')&&!p.thrustHit.has('gb_final_clasp')){
     const origin=v3(p.pos.x,p.pos.y+(p.form==='upright'?.5:.1),p.pos.z),tx=origin.x+Math.sin(p.yaw)*1.15,tz=origin.z+Math.cos(p.yaw)*1.15;
     if(Math.hypot(tx-GB_WEAK.x,origin.y-GB_WEAK.y,tz-GB_WEAK.z)<1.35&&clearThrustPath(game.cols,origin,GB_WEAK)){
       p.thrustHit.add('gb_final_clasp');earn(game,GB_DEFEATED,'The guard catches the figure. Your skull drops onto the front ledge.',GB_SKULL);s.active=false;s.warning=0;p.health=p.maxHealth;game.checkpointId='gb_cp_resolution';game.save();return;

@@ -24,12 +24,14 @@
   and the shared browser slot was released to M. Captured warning/error list: `[]`.
 - Uncommitted exclusion: `docs/qa/great-beyond-GB02-20261202/preview/game.html` is an
   identical preview copy only. No other source is intentionally left uncommitted.
-- Pending: source-only Poke discriminator for M's newer Backhand; true gravity is
-  AC-owned and unimplemented. Regional depth, later returns, visual/audio polish,
+- Source follow-through: finale clasp accepts only `strikeKind === 'poke'` when
+  the shared discriminator exists; this older base without Backhand retains Poke.
+  This single predicate is source-only and excluded from the observed GB02 bytes.
+- Pending: true gravity is AC-owned and unimplemented. Regional depth, later returns, visual/audio polish,
   full offline start-to-ending, hardware/feel and meaningful30h remain open. Only
   Pat can accept the full game. No blocker prevents authorized region production.
-- First resume action: commit the small `strikeKind` Poke discriminator separately,
-  then send M an independent Scareground/Industrial production packet and receive
+- First resume action: send M an independent Scareground/Industrial production
+  packet and receive
   exact base/scope coordination before managed worktree creation. Never read,
   derive from, import or rehost C1. Continue the approved full-game assignment.
 
@@ -287,3 +289,14 @@ profile/identity and labeled review fixture are separate from master. The
 [GB02 receipt](../qa/great-beyond-GB02-20261202/README.md) owns native observation.
 Only minimum native arrival/change/save proof remains at this boundary before
 continuing missing-region production. Regional depth and fullgame acceptance stay open.
+
+
+## Source-only shared Backhand follow-through
+
+Master's current Player was inspected: `strikeKind` is exactly `'poke' | 'backhand'`.
+GB's older isolated base has only Poke and no discriminator. The final clasp now
+requires Poke when that field exists, preserving its current-base behavior. No
+Player, control, shared save or observed artifact changed. Exact predicate and
+existing clear-thrust-path check were inspected manually. No broad or unaffected
+route test was run; existing GB tests contain no Backhand and cannot prove its
+master integration. M owns the current combined source/input boundary.
