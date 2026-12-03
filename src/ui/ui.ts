@@ -11,6 +11,7 @@ import { GfxInfo } from '../render/renderer';
 import { drawPortrait } from './portraits';
 import { TUNE } from '../sim/player';
 import { BUILD_ID } from '../build';
+import { showGraphicsRecovery } from './graphics-recovery';
 import { CONTROL_DEVICES, controlHelp, menuHelp, rebindKey } from './controls';
 
 export interface App {
@@ -110,10 +111,7 @@ export class UI {
     this.notice.onclick = onClick ? () => onClick() : null;
   }
   fatal(msg: string) {
-    const f = document.createElement('div'); f.id = 'fatal';
-    f.innerHTML = `<div><h1 class="title-font">Well, that's embarrassing.</h1><p>${esc(msg)}</p><p>Your progress is saved at the last checkpoint.</p><button>Reload</button></div>`;
-    f.querySelector('button')!.addEventListener('click', () => location.reload());
-    this.root.appendChild(f);
+    showGraphicsRecovery(msg, 'Graphics interrupted');
   }
 
   toast(text: string, kind = '', sec = 3.6) {

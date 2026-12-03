@@ -9,6 +9,14 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317121c'/%3E%3Cg fill='%23efe6c9'%3E%3Crect x='6' y='13' width='20' height='6' rx='2' transform='rotate(-45 16 16)'/%3E%3Ccircle cx='7' cy='22' r='4'/%3E%3Ccircle cx='10' cy='25' r='4'/%3E%3Ccircle cx='22' cy='7' r='4'/%3E%3Ccircle cx='25' cy='10' r='4'/%3E%3C/g%3E%3C/svg%3E" />
   <style>
     #boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #07060c; color: #efe6c9; font: italic 900 22px Georgia, serif; text-align: center; padding: 2em; z-index: 10; }
+    #boot.recovery { z-index: 1000; overflow: auto; display: block; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); font: 400 18px/1.5 system-ui, sans-serif; text-align: left; }
+    #boot.recovery section { max-width: 38rem; margin: 5vh auto; padding: 1.25rem; border: 2px solid #efe6c9; border-radius: 12px; background: #241a2c; }
+    #boot.recovery h1 { font-size: 1.6rem; margin-top: 0; color: #ffe27a; }
+    #boot .recovery-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 1.25rem 0; }
+    #boot.recovery button { min-height: 48px; padding: 12px 18px; border: 2px solid #efe6c9; border-radius: 8px; background: #efe6c9; color: #17121c; font: 700 1rem/1.4 system-ui, sans-serif; cursor: pointer; }
+    #boot.recovery :focus-visible { outline: 3px solid #ffe27a; outline-offset: 4px; }
+    #boot.recovery summary { cursor: pointer; padding: 12px 0; }
+    #boot.recovery pre { white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; font-size: .85rem; }
   </style>
 </head>
 <body>

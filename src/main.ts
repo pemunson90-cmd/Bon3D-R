@@ -12,6 +12,7 @@ import { AudioSys } from './audio/audio';
 import { audioCue } from './audio/mix';
 import { UI, App } from './ui/ui';
 import { loadSettings, saveSettings } from './ui/settings';
+import { showGraphicsRecovery } from './ui/graphics-recovery';
 
 const STEP = 1 / 60;
 
@@ -41,12 +42,7 @@ async function boot() {
   const params = new URLSearchParams(location.search);
   const forceGL = params.get('gl') === '1';
 
-  let gfx: Gfx;
-  try { gfx = await createGfx(canvas, forceGL); }
-  catch (e) {
-    bootEl.innerHTML = `Could not start a 3D renderer on this browser.<br><small style="font:400 14px sans-serif">${(e as Error).message}</small>`;
-    throw e;
-  }
+  const gfx: Gfx = await createGfx(canvas, forceGL);
   console.info(`[Bon3D/R] renderer backend: ${gfx.info.backend} | adapter: ${gfx.info.adapter} | three r${gfx.info.three}${gfx.info.note ? ' | ' + gfx.info.note : ''}`);
 
   const game = new Game(profile);
@@ -307,4 +303,4 @@ async function boot() {
   };
 }
 
-boot().catch(err => { console.error(err); });
+boot().catch(err => { console.error(err); showGraphicsRecovery(err instanceof Error ? err.message : String(err)); });
