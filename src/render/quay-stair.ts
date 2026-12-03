@@ -1,6 +1,14 @@
 import { at, box, cyl } from './geo';
 
 export function quayStairProp(type: string) {
+  if (type === 'quay_parcels') return [
+    at(box(1.24, 0.55, 0.9, 0x9e7853), 0, 0.275, 0),
+    at(box(0.13, 0.57, 0.92, 0xded3aa), -0.25, 0.275, 0),
+    at(box(1.26, 0.57, 0.1, 0xded3aa), 0, 0.275, 0.12),
+    at(box(0.78, 0.45, 0.64, 0x85694e), 0.12, 0.775, 0.05),
+    at(box(0.1, 0.47, 0.66, 0xded3aa), 0.12, 0.775, 0.05),
+    at(box(0.3, 0.21, 0.02, 0xe6dcb8), -0.26, 0.3, 0.46),
+  ];
   if (type === 'quay_sheave') return [
     at(cyl(0.65, 0.65, 0.18, 12, 0xb26c3c), 0, 0, 0, Math.PI / 2),
     at(cyl(0.48, 0.48, 0.2, 12, 0x35343d), 0, 0, 0, Math.PI / 2),
