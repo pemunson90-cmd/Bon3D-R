@@ -1,0 +1,305 @@
+{
+  "method": "Actual unchanged standalone in iframe, synthetic C0 fixture, production fixed-step motor walks. Native menu and ability inputs supplied separately.",
+  "scenario": "early",
+  "synthetic": true,
+  "importedCheckpoint": "cp_central",
+  "approach": {
+    "pos": {
+      "x": 146.84505958966855,
+      "y": 0.4000000000000002,
+      "z": -77.09599735334035
+    },
+    "feet": 1.6653345369377348e-16,
+    "health": 4,
+    "grounded": true,
+    "open": false,
+    "reward": false,
+    "backend": {
+      "backend": "WebGPU",
+      "hasNavigatorGpu": true,
+      "secureContext": true,
+      "forcedWebGL": false,
+      "adapter": "nvidia turing",
+      "three": "187",
+      "note": ""
+    }
+  },
+  "sourceSlotsUntouched": true,
+  "barrier": {
+    "pos": {
+      "x": 149.28,
+      "y": 0.40000000000000024,
+      "z": -77.09599735334035
+    },
+    "feet": 2.220446049250313e-16,
+    "health": 4,
+    "grounded": true,
+    "open": false,
+    "reward": false,
+    "backend": {
+      "backend": "WebGPU",
+      "hasNavigatorGpu": true,
+      "secureContext": true,
+      "forcedWebGL": false,
+      "adapter": "nvidia turing",
+      "three": "187",
+      "note": ""
+    }
+  },
+  "input": "Ordinary input enabled. Focus candidate and use Q.",
+  "ability": {
+    "pos": {
+      "x": 149.28,
+      "y": 0.40000000000000024,
+      "z": -77.09599735334035
+    },
+    "feet": 2.220446049250313e-16,
+    "health": 4,
+    "grounded": true,
+    "open": false,
+    "reward": false,
+    "backend": {
+      "backend": "WebGPU",
+      "hasNavigatorGpu": true,
+      "secureContext": true,
+      "forcedWebGL": false,
+      "adapter": "nvidia turing",
+      "three": "187",
+      "note": ""
+    }
+  },
+  "exits": [
+    {
+      "pos": {
+        "x": 147.00839337695734,
+        "y": 0.4000000000000002,
+        "z": -79.84728343453483
+      },
+      "feet": 1.6653345369377348e-16,
+      "health": 4,
+      "grounded": true,
+      "open": false,
+      "reward": false,
+      "backend": {
+        "backend": "WebGPU",
+        "hasNavigatorGpu": true,
+        "secureContext": true,
+        "forcedWebGL": false,
+        "adapter": "nvidia turing",
+        "three": "187",
+        "note": ""
+      }
+    },
+    {
+      "pos": {
+        "x": 153.8463169050385,
+        "y": 0.40000000000000024,
+        "z": -79.996643124292
+      },
+      "feet": 2.220446049250313e-16,
+      "health": 4,
+      "grounded": true,
+      "open": false,
+      "reward": false,
+      "backend": {
+        "backend": "WebGPU",
+        "hasNavigatorGpu": true,
+        "secureContext": true,
+        "forcedWebGL": false,
+        "adapter": "nvidia turing",
+        "three": "187",
+        "note": ""
+      }
+    },
+    {
+      "pos": {
+        "x": 154.9671562432035,
+        "y": 0.4000000000000002,
+        "z": -74.65648180229064
+      },
+      "feet": 1.6653345369377348e-16,
+      "health": 4,
+      "grounded": true,
+      "open": false,
+      "reward": false,
+      "backend": {
+        "backend": "WebGPU",
+        "hasNavigatorGpu": true,
+        "secureContext": true,
+        "forcedWebGL": false,
+        "adapter": "nvidia turing",
+        "three": "187",
+        "note": ""
+      }
+    },
+    {
+      "pos": {
+        "x": 155.9558216877272,
+        "y": 0.4000000000000002,
+        "z": -71.15640041760267
+      },
+      "feet": 1.6653345369377348e-16,
+      "health": 4,
+      "grounded": true,
+      "prompt": "Read",
+      "open": false,
+      "reward": false,
+      "backend": {
+        "backend": "WebGPU",
+        "hasNavigatorGpu": true,
+        "secureContext": true,
+        "forcedWebGL": false,
+        "adapter": "nvidia turing",
+        "three": "187",
+        "note": ""
+      }
+    },
+    {
+      "pos": {
+        "x": 155.04161821178567,
+        "y": 0.4000000000000002,
+        "z": -74.35441360315042
+      },
+      "feet": 1.6653345369377348e-16,
+      "health": 4,
+      "grounded": true,
+      "open": false,
+      "reward": false,
+      "backend": {
+        "backend": "WebGPU",
+        "hasNavigatorGpu": true,
+        "secureContext": true,
+        "forcedWebGL": false,
+        "adapter": "nvidia turing",
+        "three": "187",
+        "note": ""
+      }
+    },
+    {
+      "pos": {
+        "x": 154.02782702819323,
+        "y": 0.4000000000000002,
+        "z": -79.84917708805924
+      },
+      "feet": 1.6653345369377348e-16,
+      "health": 4,
+      "grounded": true,
+      "open": false,
+      "reward": false,
+      "backend": {
+        "backend": "WebGPU",
+        "hasNavigatorGpu": true,
+        "secureContext": true,
+        "forcedWebGL": false,
+        "adapter": "nvidia turing",
+        "three": "187",
+        "note": ""
+      }
+    },
+    {
+      "pos": {
+        "x": 147.15927530525445,
+        "y": 0.4000000000000002,
+        "z": -79.99658182177191
+      },
+      "feet": 1.6653345369377348e-16,
+      "health": 4,
+      "grounded": true,
+      "open": false,
+      "reward": false,
+      "backend": {
+        "backend": "WebGPU",
+        "hasNavigatorGpu": true,
+        "secureContext": true,
+        "forcedWebGL": false,
+        "adapter": "nvidia turing",
+        "three": "187",
+        "note": ""
+      }
+    },
+    {
+      "pos": {
+        "x": 147.0083677626516,
+        "y": 0.40000000000000024,
+        "z": -77.252176190445
+      },
+      "feet": 2.220446049250313e-16,
+      "health": 4,
+      "grounded": true,
+      "open": false,
+      "reward": false,
+      "backend": {
+        "backend": "WebGPU",
+        "hasNavigatorGpu": true,
+        "secureContext": true,
+        "forcedWebGL": false,
+        "adapter": "nvidia turing",
+        "three": "187",
+        "note": ""
+      }
+    },
+    {
+      "pos": {
+        "x": 141.15620682410034,
+        "y": 0.4000000000000002,
+        "z": -77.10395630899305
+      },
+      "feet": 1.6653345369377348e-16,
+      "health": 4,
+      "grounded": true,
+      "open": false,
+      "reward": false,
+      "backend": {
+        "backend": "WebGPU",
+        "hasNavigatorGpu": true,
+        "secureContext": true,
+        "forcedWebGL": false,
+        "adapter": "nvidia turing",
+        "three": "187",
+        "note": ""
+      }
+    },
+    {
+      "pos": {
+        "x": 141.0027126152727,
+        "y": 0.40000000000000024,
+        "z": -68.15809508367093
+      },
+      "feet": 2.220446049250313e-16,
+      "health": 4,
+      "grounded": true,
+      "open": false,
+      "reward": false,
+      "backend": {
+        "backend": "WebGPU",
+        "hasNavigatorGpu": true,
+        "secureContext": true,
+        "forcedWebGL": false,
+        "adapter": "nvidia turing",
+        "three": "187",
+        "note": ""
+      }
+    },
+    {
+      "pos": {
+        "x": 141.00008069850347,
+        "y": 0.40000000000000024,
+        "z": -63.153449904291016
+      },
+      "feet": 2.220446049250313e-16,
+      "health": 4,
+      "grounded": true,
+      "open": false,
+      "reward": false,
+      "backend": {
+        "backend": "WebGPU",
+        "hasNavigatorGpu": true,
+        "secureContext": true,
+        "forcedWebGL": false,
+        "adapter": "nvidia turing",
+        "three": "187",
+        "note": ""
+      }
+    }
+  ]
+}
