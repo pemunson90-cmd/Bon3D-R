@@ -87,3 +87,12 @@ Commit this source boundary, package HN-02 under a distinct identity, then obtai
 M's next bounded browser slot to inspect carried roll, resident outcome and fixed
 cave composition. Hand the usable HN checkpoint to M for Great Beyond/finale lane
 coordination. Remaining regional depth stays open on the master board.
+
+## HN-02 package boundary
+
+Source `04c925b7b74c00f8b30e27d8caae29a9db10428f` now has a distinct 69-module
+standalone: 1,303,382 bytes, SHA256
+`c1b4e2b7d7f4663cded4a2e1fe54c74bb87a75f230c56cbce7be68de6a38e03d`.
+[HN-02 QA receipt](../qa/heights-nile-HN02-20261202/README.md) owns pending native
+observation. M received the source for composition and assigned the next production
+lane to Great Beyond/finale after this usable checkpoint. HN depth stays open.

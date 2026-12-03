@@ -293,4 +293,3 @@ export function appendHeightsNile(level:Level) {
   level.colliders.push(...b.cols);level.props.push(...b.props);
   appendHnLinen(level);
 }
-
