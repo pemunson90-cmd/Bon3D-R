@@ -17,6 +17,7 @@ import { CITY_WALK } from '../sim/tributary';
 import { ActivityView } from './activities';
 import { IndustrialView } from './industrial';
 import { ArmsGroveView, armsPickup } from './arms';
+import { CoastKitchenView, coastTexture } from './coast-kitchen';
 import { buildTurnouts, railSpan, RAIL_WIDTH } from './rail-turnouts';
 import { PlayerView, FrancisView, BatView, LilithView, EnemyView, Mats, Speech, npcModel, cartModel, villainModel, vulnerableStars, bossTop } from './characters';
 import { RAIL_HALF_GAUGE, RAIL_HEIGHT, cartRiderLocal, cartPoint, cartPose } from '../sim/cart';
@@ -29,6 +30,7 @@ import { rng, lerp, v3 } from '../sim/math';
 
 interface Zone { fog: number; tint: number; near: number; far: number }
 const ZONES: Record<string, Zone> = {
+  ck_pair: { fog: 0x859fa8, tint: 0xf4e4ba, near: 70, far: 235 },
   industrial: { fog: 0x403d36, tint: 0xf4dab3, near: 30, far: 115 },
   arena: { fog: 0x1b2a38, tint: 0xb4cfe6, near: 40, far: 200 },
   town: { fog: 0x2c2238, tint: 0xe6c0c8, near: 38, far: 190 },
@@ -67,6 +69,7 @@ export class WorldView {
   private readonly activities: ActivityView;
   private readonly industrial = new IndustrialView();
   private readonly armsGrove: ArmsGroveView;
+  private readonly coastKitchen = new CoastKitchenView();
   private readonly farScenery = new THREE.Group();
   hemi: THREE.HemisphereLight; sun: THREE.DirectionalLight; key: THREE.PointLight;
   sky: THREE.Mesh; moon: THREE.Mesh; mist: THREE.Mesh[] = []; clouds: THREE.Mesh;
@@ -115,7 +118,7 @@ export class WorldView {
     const L = game.level, S = this.scene;
     this.activities = new ActivityView(game);
     S.add(this.activities.group, this.farScenery);
-    S.add(this.industrial.group);
+    S.add(this.industrial.group, this.coastKitchen.group);
     this.armsGrove = new ArmsGroveView(game); S.add(this.armsGrove.group);
     const t0 = performance.now();
 
@@ -340,7 +343,7 @@ export class WorldView {
     if (!m) {
       if (key === 'vc' || key === 'glow') m = new THREE.MeshBasicMaterial({ vertexColors: true });
       else if (key === 'foliage') m = new THREE.MeshBasicMaterial({ map: foliageTexture(), vertexColors: true, alphaTest: 0.5, side: THREE.DoubleSide });
-      else m = new THREE.MeshBasicMaterial({ map: worldTexture(key), vertexColors: true });
+      else m = new THREE.MeshBasicMaterial({ map: coastTexture(key) ?? worldTexture(key), vertexColors: true });
       this.statMats.set(key, m);
     }
     return m;
@@ -535,6 +538,7 @@ export class WorldView {
     if (!title) this.armsGrove.update(game);
     this.industrial.group.visible = !title;
     if (!title) this.industrial.update(game, time);
+    if (!title) this.coastKitchen.update(game, time);
     for (const s of this.spinners) (s.obj.rotation as unknown as Record<string, number>)[s.axis] += s.speed * dt;
     for (const em of this.emitters) {
       if ((em.x - cam.position.x) ** 2 + (em.z - cam.position.z) ** 2 > 250 ** 2) continue;
