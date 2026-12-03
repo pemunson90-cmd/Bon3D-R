@@ -1,7 +1,7 @@
 # HN-01 bounded evidence | 2 December 2026
 
 Current source checkpoint: [Heights and De Nile](../../checkpoints/heights-nile-20261202.md).
-Source milestone `6e01971b38b6fe094d96c4f381a1646252e271a6`; subsequent architecture/cage correction remains in this same lane until the visual pass finishes.
+Observed runtime source: `6e01971b38b6fe094d96c4f381a1646252e271a6` plus `14b83ba26255257258a40d6deca6e1b86c5d69f0`. Package and evidence receipt: `a74c896fb7c591284ee6377f5b381aa0fb4f98bc`.
 
 Current standalone: `build/Bon3D-R-Heights-Nile-HN01-20261202.html`, 1,294,306 bytes,
 SHA256 `4f0caf606fa964ae9187478bd7623635a099053ec5f8008cfd415ff3ab61cb43`.
@@ -45,8 +45,7 @@ thaw-sled doorway. All subsequent control actions use the existing input layer.
 python -u -m http.server 5184 --bind 127.0.0.1 --directory 'C:/Users/Archi/.codex/worktrees/bon3d-heights-nile-20261202/Dot-Bon3D-Master-Layout-20261202/docs/qa/heights-nile-20261202/preview'
 ```
 
-Browser activity is coordinated by M. Screenshots, actual input observations,
-renderer identity and final stop receipt will be appended after that bounded pass.
+Browser activity was coordinated by M. The completed bounded observation and stop receipt follow below.
 No C1 source or denied artifact appears in this folder. No CDP, Playwright,
 synthetic browser events, cloud origin or policy workaround is part of the route.
 Physical Fold7, Xbox, listening, feel, owner acceptance and duration remain unverified.

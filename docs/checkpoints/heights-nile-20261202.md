@@ -50,9 +50,13 @@ Select new HN sim/render modules plus their small level/props/world/Game hooks, 
 
 No C1 source, denied HTML, derived C1 asset or alternate browser routing was used. No cloud, push, merge, deletion, external artwork, global configuration, hooks or new agent was used. Rollback removes HN hook imports/calls and files; old saves ignore retained hn flags. Reenter a retained checkpoint before removing this optional region from a profile.
 
-## Next action
+## Current continuation
 
-Use the reserved port 5184 and documented CUA during HN's coordinated browser slot. The local fixture page identifies itself, preserves any existing HN save and prepares one synthetic primary/backup pair through a visible button. Start at Financial Crypt, enter normally, inspect routes and changed return, exit and reload. Correct actual geometry/camera problems. Then commit the source milestone and continue meaningful regional depth within the full assignment; do not present this short section as the full pair.
+HN-01 browser observation is complete. Its exact package remains retained. The
+[HN-02 checkpoint](heights-nile-HN02-20261202.md) now owns current production state,
+source, artifact, remaining native proof and the handoff toward Great Beyond.
+Regional content depth remains unfinished.
+
 
 ## HN-01 observed checkpoint
 

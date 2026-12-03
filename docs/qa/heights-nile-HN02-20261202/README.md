@@ -41,3 +41,21 @@ baseline and AC/CK hooks. The package commit contains only candidate packaging,
 this receipt/fixture, and whitespace cleanup of two HN-touched files. The own
 profile remains `hn-heights-nile-20261202.` and imports one existing valid C0 pair
 only if both local HN slots are invalid. Rollback is in the source checkpoint.
+
+## Precheck scope and authority receipt
+
+The two HN-02 checks were authored after inspecting the exact HN source, existing
+input/Heart/checkpoint/gravity-updraft code and camera collision implementation.
+Their assertions name new HN IDs and the prior Quay fragment identity; they do not
+assert the stale global fragment total. Dependencies were already installed from
+the pinned lockfile with offline npm and ignored hooks (three 0.187.0, TypeScript
+7.0.2, Vite 8.4.0, Vitest 5.1.2). The root's later old aggregate-count mismatch is
+recorded by root and is not evidence of a failed HN traversal. No extra run is
+needed for that fixture correction here. No unreviewed old suite was executed.
+Pat's next-checkpoint enforcement was received after these bounded runs and is
+now the standing precondition for any further check. The separate `de496cf`
+executable gate is not replaced by tooling or a generic checklist in this lane.
+
+Package receipt `3664f79494aeeb8da5e4c6838e498149b4fd6852`; exact artifact hash
+remains above. Master source includes HN-02 as of stable pin
+`bad77a343033f1a4135045c0e68745793083f6c4`. No master native acceptance is inferred.

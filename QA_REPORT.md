@@ -523,3 +523,17 @@ Source/artifact commit 1c487c50f429f349e5ce0ce47088028308575e5e. Typecheck and 6
 ## Connected candidate verification, 2 December 2026
 
 Final source/artifact 4fef99ab100fd40d75b0fb245b950cdc72364bf8. Typecheck, 65-module standalone build and 27 focused synthetic checks passed. Scoped browser evidence covers Industrial and freight/maintenance returns, Wing failure/success and saved airflow, closed/open Quay stair with Wing return, forest/bank continuity, and final packed-file late import/settings. Zero page errors or HTTP requests in the recorded scenarios. Final sign-only adjustment has a separate view/boot receipt; unchanged route evidence retains its earlier hash. [Exact report](docs/checkpoints/connected-review-20261202.md). No full suite or hardware acceptance.
+
+## HN-02 isolated checkpoint | 2 December 2026
+
+Source `04c925b7b74c00f8b30e27d8caae29a9db10428f`; package receipt
+`3664f79494aeeb8da5e4c6838e498149b4fd6852`. Distinct 1,303,382-byte HN-02 HTML
+SHA256 `c1b4e2b7d7f4663cded4a2e1fe54c74bb87a75f230c56cbce7be68de6a38e03d`.
+Resident delivery and physical draft/loft/return route pass current scoped
+simulation checks; corrected cave camera clears at two aspect ratios. Typecheck
+and 69-module package pass. The two checks were inspected/authored for the current
+source and pinned installed dependencies. No stale global count is asserted by
+them. Native HN-02 remains pending its coordinated slot. HN-01 observed bytes and
+captures remain separate. [Current receipt](docs/qa/heights-nile-HN02-20261202/README.md).
+Hardware, listening, feel, owner acceptance, complete regions and duration remain
+unverified. Shared documentation and PDD authority remain master-owned.
