@@ -40,6 +40,7 @@ export class Input {
   /** Called once for every fresh controller button press (used to start sound: some browsers count it as a gesture). */
   onGesture: (() => void) | null = null;
   private padHad = false;      // a pad was being read last poll
+  private viewportPadHold = false;
   private navHold = false;     // a menu has just opened: ignore a stick that is still held until it is let go
   private pressed = new Set<string>();
   private keys = new Set<string>();
@@ -61,7 +62,14 @@ export class Input {
     window.addEventListener('keyup', e => this.onKey(e, false));
     window.addEventListener('blur', () => this.releaseAll());
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.releaseAll(); });
-    window.addEventListener('orientationchange', () => this.releaseAll());
+    const viewportChanged = () => {
+      this.releaseAll(); this.clearPresses(); this.dropPad();
+      this.lookX = this.lookY = 0;
+      this.viewportPadHold = true;
+    };
+    window.addEventListener('resize', viewportChanged);
+    window.visualViewport?.addEventListener('resize', viewportChanged);
+    window.addEventListener('orientationchange', viewportChanged);
     // Mouse only. A finger tap on bare canvas also produces a synthesised mousedown a moment later; listening
     // for that used to flip the game to keyboard prompts, hide the touch controls and queue a poke.
     canvas.addEventListener('pointerdown', e => {
@@ -162,6 +170,12 @@ export class Input {
     let gp: Gamepad | null = null;
     if (this.padIndex >= 0 && pads[this.padIndex] && pads[this.padIndex]!.connected !== false) gp = pads[this.padIndex];
     else { this.padIndex = -1; for (let i = 0; i < pads.length; i++) if (pads[i] && pads[i]!.connected) { gp = pads[i]; this.padIndex = i; break; } }
+    // A fold can leave a live controller held. Require neutral before accepting
+    // it again instead of reintroducing the interrupted gesture on the next poll.
+    if (this.viewportPadHold) {
+      if (!gp || (gp.axes.every(a => Math.abs(a) < 0.2) && gp.buttons.every(b => !b.pressed && b.value <= 0.4))) this.viewportPadHold = false;
+      else { this.dropPad(); gp = null; }
+    }
     this.padMove.x = this.padMove.y = this.padLook.x = this.padLook.y = 0;
     // a pad that has gone, with or without a disconnect event, must not leave its buttons held
     if (!gp && this.padHad) this.dropPad();

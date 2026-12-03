@@ -22,7 +22,7 @@ function fakePad() { return { id: 'Fake pad', index: 0, connected: true, mapping
 
 let win: FakeEl, doc: FakeEl & { createElement: () => FakeEl; hidden: boolean; pointerLockElement: unknown }, pads: (ReturnType<typeof fakePad> | null)[];
 function boot(): Input {
-  win = new FakeEl();
+  win = Object.assign(new FakeEl(), {visualViewport:new FakeEl()});
   doc = Object.assign(new FakeEl(), { createElement: () => new FakeEl(), hidden: false, pointerLockElement: null });
   pads = [];
   Object.defineProperty(globalThis, 'window', { value: win, configurable: true, writable: true });
@@ -184,4 +184,28 @@ describe('simultaneous touch gestures', () => {
     move.fire('lostpointercapture', { pointerId: 1 }); input.poll(1 / 60, 1);
     expect(input.moveX).toBe(0);
   });
+});
+
+describe('viewport interruption',()=>{
+ for(const event of ['resize','orientationchange','visualViewport']) it(`drops old gestures and queued presses on ${event}`,()=>{
+  const input=boot();
+  // boot installs a viewport listener when supported; window resize remains the common fallback.
+  const root=input.touchRoot as unknown as FakeEl;
+  const move=root.children.find(x=>x.className==='t-zone t-move')!;
+  const jump=root.children.find(x=>x.className.includes('b-jump'))!;
+  move.fire('pointerdown',{pointerType:'touch',pointerId:1,clientX:50,clientY:300});
+  move.fire('pointermove',{pointerId:1,clientX:90,clientY:280});
+  jump.fire('pointerdown',{pointerType:'touch',pointerId:2});key('KeyW',true);
+  input.poll(1/60,1);expect(input.moveY).not.toBe(0);
+  (event==='visualViewport'?(win as any).visualViewport:win).fire(event==='visualViewport'?'resize':event);
+  input.poll(1/60,1);expect(input.moveY).toBe(0);expect(input.sim(0,1)).toMatchObject({jump:false,jumpHeld:false});
+  move.fire('pointermove',{pointerId:1,clientX:100,clientY:250});input.poll(1/60,1);expect(input.moveX).toBe(0);
+  key('KeyW',false);key('KeyW',true);input.poll(1/60,1);expect(input.moveY).toBe(1);
+ });
+ it('requires a held pad to return neutral before resuming after resize',()=>{
+  const input=boot(),pad=fakePad();pads=[pad];pad.axes[1]=-1;pad.buttons[0]=btn(true);input.poll(1/60,1);
+  win.fire('resize');input.poll(1/60,1);expect(input.moveY).toBe(0);expect(input.sim(0,1)).toMatchObject({jump:false,jumpHeld:false});
+  pad.axes[1]=0;pad.buttons[0]=btn(false);input.poll(1/60,1);
+  pad.axes[1]=-1;pad.buttons[0]=btn(true);input.poll(1/60,1);expect(input.moveY).toBe(1);expect(input.sim(0,1).jump).toBe(true);
+ });
 });
