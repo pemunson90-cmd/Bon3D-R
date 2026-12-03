@@ -5,8 +5,8 @@ worktree `C:/Users/Archi/.codex/worktrees/bon3d-coast-kitchen-20261202/Dot-Bon3D
 Master receiver M (`/root`) acknowledged. CK2 source rollback point is
 4863529e9a1b3c16d9054658f2788759bc830c07; its immutable observed artifact is
 SHA256 7A33EAF4BE472CD7D959F58A09F36D174C0599EBFA5A9D490DAF84987D39F4A7.
-CK3 source identity will be pinned in the separate package receipt after this source
-commit. CK3 is a further playable section, far below the paired region's intended
+CK3 salvage source is 8e49f654f3305440bf338622145c491575d7b286. The following
+scoped audit corrections have their own source commit and package receipt. CK3 is a further playable section, far below the paired region's intended
 depth/duration. Full console quality, all major regions, offline opening-to-ending,
 30+ meaningful normal first-100% hours and Pat's acceptance remain project gates.
 
@@ -109,3 +109,32 @@ Next executable action: commit CK3 source, package it under the separately appro
 identity without overwriting CK2, then coordinate a bounded CUA view/action turn.
 Continue toward full region depth after that milestone; do not substitute the
 checkpoint for the release gate.
+
+## Scoped audit correction after CK3
+
+M's current audit identified source gaps in capability guidance and the burner
+inspection predicate. These were source-confirmed findings, not reproduced failures
+of the earlier candidate. M approved two CK-only helpers. Objective selection now
+uses owned capabilities: the first delivery has an explicit lower-floor/pantry-ramp
+route before Wing, available stove/cold-store work takes priority over unavailable
+returns, and the guest-launch/global-reunion hint remains after early work. The high
+hotel and wreck routes require both owned glide and Heart before being suggested.
+
+`coastKitchenStageReady` requires the rendered active burner's `hazardHot` entry to
+be explicitly false for stove stages 1 through 3. Every unrelated/unknown activity
+and non-burner stage is unchanged. The phase table is updated before activity checks;
+its `ck_steam_0..2` identity is the same table the burner colors use. No global stage
+schema, progression or input was changed.
+
+Before verification, manually reviewed current source, hazard phases, rendered IDs,
+exact expected stage numbers and installed dependencies again. Three selected checks
+passed: a real rail-only city/shore/breakfast route using the far pantry ramp without
+Wing or Heart, the complete timed stove/pantry outcome, and hot-stage rejection then
+cool acceptance during a disclosed three-second damage-grace fixture. The latter
+isolates the inspection rule from knockback and is absent from packaged gameplay.
+No CK stage/reward is seeded. Typecheck passed. Other routes were not repeated.
+
+Approved next package: `Bon3D-R-Coast-Kitchen-CK3-20261202.html`, isolated profile
+`coast-kitchen-ck3-20261202.`, same validated C0-first fallback order, no CK2 profile
+import or union. Preserve CK2 exact bytes. Next step is the granted bounded CUA slot
+on 5183 after source/candidate preflight, then close own tab/server and report limits.

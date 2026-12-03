@@ -15,7 +15,7 @@ import { AIRFLOW, CLUTCH, ROTOR, FREIGHT, SERVICE, SERVICE_CATCH, SOCKET, PRESS,
 import { GripSystem } from './grip';
 import { armsObjective } from './arms-grove';
 import { civicStatus, POSTAL_BOARD, POSTAL_ORDERS } from './civic';
-import { coastKitchenObjective, coastKitchenLines } from './coast-kitchen';
+import { coastKitchenObjective, coastKitchenLines, coastKitchenStageReady } from './coast-kitchen';
 import { RailSeg, railPos, STATIONS } from './rail';
 import { CART_COLLISION_BOXES, cartRiderLocal, cartPoint, cartPose } from './cart';
 import { KV, MemoryKV, SaveData, SCHEMA, loadSave, writeSave, clearSave, LoadStatus } from './save';
@@ -282,7 +282,7 @@ export class Game implements BossHost {
 
   /** One-line nudge toward the next step, shown in the pause menu. Derived from progress, never stored. */
   objective(): string {
-    if (this.zone === 'ck_pair') return coastKitchenObjective(this.flags);
+    if (this.zone === 'ck_pair') return coastKitchenObjective(this.flags, this.player.caps);
     if (this.zone === 'ac_grove') return armsObjective(this.bones,this.flags);
     if (this.zone === 'industrial' && this.player.caps.has('glide') && this.flags.has(CLUTCH) && !this.flags.has(AIRFLOW)) return 'Optional: the Wing inspection on the upper edge starts the catch-bay extraction fan. Stay airborne through its three rings.';
     if (this.zone === 'industrial') return industrialObjective(this.flags);
@@ -1082,6 +1082,7 @@ export class Game implements BossHost {
     if ((def.seconds && run.elapsed > def.seconds) || this.activeBoss() || zoneAt(this.player.pos, this.zone) !== def.zone) {
       this.activity = null; this.toast('Practice paused. Start at the first marker whenever you like.'); return;
     }
+    if (!coastKitchenStageReady(def.id, run.stage, this.hazardHot)) return;
     const target = def.stages[run.stage], p = this.player;
     const feet = p.pos.y - p.r;
     if (!target || Math.hypot(p.pos.x - target.pos.x, p.pos.z - target.pos.z) > target.radius
