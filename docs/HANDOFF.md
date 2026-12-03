@@ -1,3 +1,5 @@
+Current coordination: [shared master team board](MASTER_TEAM_BOARD.md). It is the single dated lane/status/interface and owner-report checkpoint on `design/master-layout-20261202`. It distinguishes the connected baseline from separate candidates, records approval boundaries and gives stable cross-worktree read commands. Earlier "active" labels below are preserved checkpoint history, not permission to restart work.
+
 Master campaign planning: [layout checkpoint](checkpoints/master-layout-20261202.md). The connected playable below remains the runtime baseline.
 
 Active connected playtest: [integration checkpoint](checkpoints/connected-review-20261202.md).

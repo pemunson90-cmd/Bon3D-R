@@ -163,3 +163,7 @@ Retain all five requested feature heads in an isolated review candidate. Compose
 ## Connected playtest integration, 2 December 2026
 
 Select domain source from Quay 48a9c8f, Industrial 937cac2, storage 33f8da1 and the subsequently verified Region jump checkpoint d7b0b54. Keep one private connected profile, import one validated source pair in explicit precedence and never merge independent lane saves. Lower the factory fitting label after observing overlap with readable Poke status. Only the two exact owner-authorized historical refs were pushed; connected candidate remains local. [Decision provenance](docs/checkpoints/connected-review-20261202.md).
+
+## Master coordination authority, 2 December 2026
+
+Pat approved the local master coordinator item and the reporting route teams -> coordinator -> Lilith Dot -> Pat. Use one [shared team board](docs/MASTER_TEAM_BOARD.md) and existing committed checkpoint receipts. Every additional assignment needs Pat's explicit owner/scope/deliverable/done approval before setup, start, queue, restart, fork or expansion. This item authorizes documentation and a local noreply commit only; no new worker, gameplay change, push, merge, deployment, account change, browser-policy workaround or deletion. Clerical resolutions and current lane states live in the board. No artistic ruling or new lore is introduced.

@@ -1,5 +1,7 @@
 # Master campaign layout checkpoint | 2026-12-02
 
+Current coordination and owner report: [shared master team board](../MASTER_TEAM_BOARD.md). This layout checkpoint remains planning provenance; its earlier next action does not authorize new assignments. The board records the later approved pair, separate exact candidates and outstanding Pat decisions.
+
 - Local planning branch: `design/master-layout-20261202`.
 - Exact base checkpoint: `c87b2c937390965332be4193f11a4b2df3a5cc03`. Its connected
   executable comes from `4fef99ab100fd40d75b0fb245b950cdc72364bf8`.
