@@ -278,3 +278,15 @@ is not completion credit. The room and dry guest wrapping are provisional local
 scenes. Existing arms, inputs, save schema and movement rules are unchanged.
 The observed HN-01 cave camera issue is resolved through its authored arrival and
 terrain clearance, not a global camera change. [Current HN checkpoint](docs/checkpoints/heights-nile-HN02-20261202.md).
+
+## Optional NPC memory dialogue, 2 December 2026
+
+Under Pat's item 2 approval in Sentinel_828076ca2ac48191b9ffa72db6bc0940,
+prepend one optional line to five existing Dead End residents' talk actions.
+Use existing rail, shift, attic and civic flags; never record a conversation or
+invent a visit milestone. Original conversations and skip remain intact. These
+are pre/post local-outcome lines, not once-only greetings. No new canon or
+player speech. The pinned forest has no NPC; placement remains a scoped blocker.
+[Lane checkpoint](docs/checkpoints/npc-return-dialogue-20261202.md).
+
+Receiving clarification: that source-lane forest blocker is historical. P53 assigns new native forest cast to AC; no placement approval or N restart is pending. M selected the bounded Dead End source independently.

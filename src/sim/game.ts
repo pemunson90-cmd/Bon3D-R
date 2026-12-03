@@ -22,6 +22,7 @@ import { RailSeg, railPos, STATIONS } from './rail';
 import { CART_COLLISION_BOXES, cartRiderLocal, cartPoint, cartPose } from './cart';
 import { KV, MemoryKV, SaveSession, SaveData, SCHEMA, loadSave, writeSave, clearSave, LoadStatus } from './save';
 import { BONES, SKILLS, DIALOGUE, LORE, TUTORIALS, Line, SkillDef } from '../data/defs';
+import { npcReturnDialogue } from '../data/npc-return-dialogue';
 import { defaultLegacyJank, LEGACY_JANK, legacyJankEnabled } from '../data/legacy-jank';
 
 export type Mode = 'play' | 'dialogue' | 'card' | 'cutscene' | 'rail' | 'choice' | 'complete';
@@ -1264,7 +1265,7 @@ export class Game implements BossHost {
       if (!this.bones.has('legs') || !this.flags.has('rail_unlocked')) { this.hint('Postal service resumes when Francis reopens the line.'); return; }
       this.board('stationA', 'seg_post');
     });
-    for (const n of this.level.npcs) consider(n.pos, 2.6, `Talk to ${n.name}`, 'talk', () => this.say(this.npcLines(n.id)));
+    for (const n of this.level.npcs) consider(n.pos, 2.6, `Talk to ${n.name}`, 'talk', () => this.say([...npcReturnDialogue(n.id, this.flags), ...this.npcLines(n.id)]));
     for (const s of this.level.signs) consider(s.pos, 2.1, 'Read', 'read', () => this.say(s.text.map(t => ({ who: s.title, text: t }))));
     for (const l of this.level.levers) {
       if (this.flags.has(l.flag)) continue;

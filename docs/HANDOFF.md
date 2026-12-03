@@ -2,6 +2,8 @@ Current full-game production: [shared master team board](MASTER_TEAM_BOARD.md), 
 
 Current assembled package: [Connected regions 01 receipt](checkpoints/connected-regions-01-20261202.md). It contains Q/R, arms/haul, coast/kitchen and Heights/De Nile through separate source commits. The board owns current evidence and source-ahead changes. P53/P54 require full console-quality breadth and depth, native forest cast, actual meaningful duration and Pat's final acceptance. The board compares every major region against pinned reference research and assigns open content gaps. Lilith's journal, existing Dead End dialogue and read-only audit sessions have completed; M receives their results without restarting or expanding those side lanes. Production continues through AC, CK and HN/GB.
 
+Selected existing Dead End dialogue: [component checkpoint](checkpoints/npc-return-dialogue-20261202.md). The board records receiving commit and current acceptance; the component receipt preserves its originating base. Native forest cast is AC-owned under P53.
+
 Master campaign planning: [layout checkpoint](checkpoints/master-layout-20261202.md). The connected playable below remains the runtime baseline.
 
 Active connected playtest: [integration checkpoint](checkpoints/connected-review-20261202.md).

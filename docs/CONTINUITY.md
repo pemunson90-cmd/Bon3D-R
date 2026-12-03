@@ -121,3 +121,13 @@ a dry roll responds to Heart On and can be delivered through the sheet slot. The
 guest exchanges damp wrapping for dry cloth and opens the drying flue. Its loft
 returns to the existing mountain chute. These are new provisional local scenes,
 with no predecessor or final creative-canon claim. [Source and evidence](checkpoints/heights-nile-HN02-20261202.md).
+
+## Optional NPC dialogue candidate, 2 December 2026
+
+New greetings reuse Mortimer's plot-six concern, Barb/Tapster's stock count,
+Gourdon's railway/post service and the Lodger's shelf/exit concerns from the
+existing scenes. They add reactions to current saved outcomes, no new
+predecessor event, relationship or lore ruling. Rendered observation is pending
+in the [lane checkpoint](checkpoints/npc-return-dialogue-20261202.md).
+
+Receiving evidence: N subsequently observed its exact isolated candidate per receipt 17c1d8a08c4bc7ba7b5363e2f1782aabb23fe421. Master source selection does not claim that older artifact proves the new assembly.
