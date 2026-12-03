@@ -105,3 +105,11 @@ The bank porter stair opens from the roof side and its turn carries an open ledg
 ## Heights and De Nile local candidate
 
 The new source and HN-01 package place a thaw porter beside an alpine shelter and a wrapping attendant in De Nile's cold store. The mummies requested snowmelt for linen; a floating coffin rack obstructed the upper path until the drain cage was released with Heart On. The settled rack connects the dry upper mountain exit. Returning an empty tray reopens a separate tow. These are provisional local scenes, not past-adventure canon or owner acceptance. Browser observation remains separately recorded in the [HN checkpoint](checkpoints/heights-nile-20261202.md).
+
+## Drying-room guest in the HN local candidate
+
+HN-02 places a shivering mummy guest above the drying racks. After the store drains,
+a dry roll responds to Heart On and can be delivered through the sheet slot. The
+guest exchanges damp wrapping for dry cloth and opens the drying flue. Its loft
+returns to the existing mountain chute. These are new provisional local scenes,
+with no predecessor or final creative-canon claim. [Source and evidence](checkpoints/heights-nile-HN02-20261202.md).

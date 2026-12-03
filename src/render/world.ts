@@ -29,6 +29,7 @@ import { rng, lerp, v3 } from '../sim/math';
 interface Zone { fog: number; tint: number; near: number; far: number }
 const ZONES: Record<string, Zone> = {
   hn_heights: { fog: 0x809aa6, tint: 0xf0f1d9, near: 58, far: 180 },
+  hn_linen: { fog: 0x706754, tint: 0xf5e3ba, near: 16, far: 80 },
   hn_nile: { fog: 0x58463d, tint: 0xf9dba5, near: 13, far: 70 },
   industrial: { fog: 0x403d36, tint: 0xf4dab3, near: 30, far: 115 },
   arena: { fog: 0x1b2a38, tint: 0xb4cfe6, near: 40, far: 200 },
@@ -487,7 +488,7 @@ export class WorldView {
     this.fogC.lerp(tmp.setHex(z.fog), k); this.tintC.lerp(tmp.setHex(z.tint), k);
     this.near += (z.near - this.near) * k; this.far += (z.far - this.far) * k;
     const fog = this.scene.fog as THREE.Fog; fog.color.copy(this.fogC); fog.near = this.near; fog.far = this.far;
-    const exterior = title || (game.zone !== 'pub' && game.zone !== 'attic' && game.zone !== 'office' && game.zone !== 'hn_nile');
+    const exterior = title || (game.zone !== 'pub' && game.zone !== 'attic' && game.zone !== 'office' && game.zone !== 'hn_nile' && game.zone !== 'hn_linen');
     this.sky.visible = this.moon.visible = this.clouds.visible = this.farScenery.visible = exterior;
     (this.sky.material as THREE.MeshBasicMaterial).color.copy(this.tintC);
     // the sea of mist: the floor matches the fog, the drifting layers catch a little moonlight
@@ -642,6 +643,7 @@ export class WorldView {
     const B = game.bosses;
     if (title) this.player.root.visible = false;
     this.industrial.followPlayer(this.player.root, game, cameraDistance);
+    this.heightsNile.followPlayer(this.player.root, game, cameraDistance);
     this.francis.update(B.francis, dt, time, speech, alpha); this.bat.update(B.bat, dt, time, speech, alpha); this.lilith.update(B.lilith, dt, time, speech, alpha);
     const ab = game.activeBoss();
     this.stars.visible = !!ab && ab.vulnerable;

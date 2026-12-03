@@ -66,4 +66,5 @@ Actual device performance/audio quality; precise camera repro revision and check
 
 ## HN isolated continuation
 
-The [Heights and De Nile checkpoint](checkpoints/heights-nile-20261202.md) owns this lane's current source, endpoints, evidence, integration boundaries and next action. It is a short first paired section under P50, not a finished full region or duration acceptance. Master board remains the shared coordination source.
+The [Heights and De Nile checkpoint](checkpoints/heights-nile-HN02-20261202.md) owns this lane's current source, endpoints, evidence, integration boundaries and next action. It is a short first paired section under P50, not a finished full region or duration acceptance. Master board remains the shared coordination source.
+
