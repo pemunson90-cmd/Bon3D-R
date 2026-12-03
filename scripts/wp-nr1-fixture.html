@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><title>WP-NR1 disposable scenario harness</title>
+<style>body{margin:0;background:#eee;color:#111;font:14px sans-serif}button{margin:4px;padding:6px}iframe{display:block;border:0;width:1280px;height:720px}pre{white-space:pre-wrap;max-height:220px;overflow:auto}</style>
+<strong>WP-NR1 synthetic setup only. No played boss victory. Fresh loopback origin only.</strong>
+<div><button id="early">Seed early parcel</button><button id="later">Seed earned parcel</button><button id="nav">Seed Crypt lift</button>
+<button id="approach">Walk approach</button><button id="barrier">Check closed grille</button><button id="resume">Enable ordinary input</button>
+<button id="payoff">Check ability and reward</button><button id="exits">Walk both exits</button><button id="lift">Use lift and descend stair</button>
+<button id="reload">Reload candidate</button><button id="verify">Verify return after Continue</button><button id="compact">Compact view</button><button id="wide">Wide view</button></div>
+<pre id="result">Choose one scenario in a fresh origin. Continue uses the actual candidate menu.</pre><iframe id="game" title="Actual WP-NR1 candidate"></iframe>
+<script>
+const prefix='connected-necropolis-return-20261202.', source='connected-playtest-20261202.';
+const frame=document.querySelector('iframe'), output=document.querySelector('pre');
+let mode, prior, report={method:'Actual unchanged standalone in iframe, synthetic C0 fixture, production fixed-step motor walks. Native menu and ability inputs supplied separately.'};
+const assert=(v,m)=>{if(!v)throw Error(m);};
+const show=()=>output.textContent=JSON.stringify(report,null,2);
+const h=()=>{const x=frame.contentWindow.__bon3dr;assert(x,'Candidate not ready');return x;};
+const idle=(n=150)=>{for(let i=0;i<n;i++)h().stepRaw({mx:0,mz:0});h().tick(1/60);};
+const snap=()=>{const g=h().game,p=g.player;return {pos:{...p.pos},feet:p.pos.y-p.r,health:p.health,grounded:p.grounded,prompt:g.prompt?.label,open:g.flags.has('quay_parcel_latch'),reward:g.collected.has('quay_parcel_fragment'),backend:h().gfx.info};};
+function walk(x,z){const p=h().game.player;for(let i=0;i<720;i++){const dx=x-p.pos.x,dz=z-p.pos.z,d=Math.hypot(dx,dz);if(d<.17&&p.grounded){idle(30);return snap();}h().stepRaw({mx:dx/Math.max(1,d),mz:dz/Math.max(1,d)});if(i%20===0)h().tick(1/60);}throw Error('Walk blocked '+x+','+z+' '+JSON.stringify(snap()));}
+const route=points=>points.map(([x,z])=>walk(x,z));
+function seed(kind){
+ assert(!localStorage.getItem(prefix+'bon3dr.save.v1')&&!localStorage.getItem(source+'bon3dr.save.v1'),'Use a fresh disposable origin. Existing slots will not be overwritten.');
+ mode=kind;
+ const later=kind!=='early';
+ const s={schemaVersion:1,checkpointId:kind==='nav'?'cp_crypt':'cp_central',boneIds:['ribcage','pelvis','lumbar','sword','legs',...(later?['wing','kissmark']:[])],skillIds:[],defeatedBossIds:later?['francis','bat','lilith']:['francis'],unlockedStationIds:['stationA','stationB','central','crypt'],collectedIds:later?['quay_bookrest_fragment']:[],loreIds:[],tutorialIds:[],flags:['rail_unlocked',...(later?['civic_roof','civic_canal','civic_permit','wood_seed','wood_planted','wood_water','wood_root_walk','wood_crown','wood_quay_walk','latch:crypt_book_scale','industrial_rotor','industrial_clutch','industrial_yard_freight','industrial_service','industrial_airflow']:[]),...(kind==='later'?['quay_stair_open']:[])],sliceComplete:later,form:'upright',maxHealth:4,playTime:240};
+ prior={[source+'bon3dr.save.v1']:JSON.stringify(s),[source+'bon3dr.save.bak']:JSON.stringify({...s,playTime:239}),'bon3dr.save.v1':'disposable campaign sentinel'};
+ for(const [k,v] of Object.entries(prior))localStorage.setItem(k,v);
+ report.scenario=kind;report.synthetic=true;frame.src='/';show();
+}
+function preserve(){assert(Object.entries(prior).every(([k,v])=>localStorage.getItem(k)===v),'Source slots changed');report.sourceSlotsUntouched=true;}
+function approach(){h().drive(true);report.importedCheckpoint=h().game.checkpointId;
+ if(mode==='nav'){route([[188,-61],[179,-60.5]]);h().cam.yaw=Math.PI;h().cam.pitch=.04;}
+ else {route([[141,-63],[141,-68],[141,-77.1],[147,-77.1]]);h().cam.yaw=Math.PI/2;h().cam.pitch=.15;}
+ idle();report.approach=snap();preserve();show();}
+function barrier(){h().drive(true);for(let i=0;i<100;i++)h().stepRaw({mx:1,mz:0});idle();report.barrier=snap();assert(!report.barrier.open&&!report.barrier.reward&&report.barrier.pos.x<149.8,'Early gate bypass');show();}
+function payoff(){h().drive(true);report.ability=snap();assert(report.ability.open===(mode!=='early'),'Ability result mismatch');if(mode!=='early'){report.payoff=walk(151.8,-77.1);assert(report.payoff.reward,'Missing reward');report.exit=walk(147,-77.1);}else{assert(!report.ability.reward,'Early reward granted');}preserve();show();}
+function exits(){h().drive(true);walk(147,-77.1);report.exits=route([[147,-80],[154,-80],[155,-74.5],[156,-71],[155,-74.5],[154,-80],[147,-80],[147,-77.1],[141,-77.1],[141,-68],[141,-63]]);preserve();show();}
+function lift(){h().drive(true);route([[176.5,-68],[176.5,-78],[174.7,-78],[174.7,-66],[171.8,-66],[171.8,-79.5],[176.5,-79.5]]);report.closedStair=snap();
+ route([[171.8,-79.5],[171.8,-66],[174.7,-66],[174.7,-78],[176.5,-78],[176.5,-68.6],[184.6,-68.6],[184.6,-75.7]]);
+ assert(h().game.prompt?.label.includes('counting'),'Missing public door');h().stepRaw({mx:0,mz:0,interact:true});idle(60);route([[505,354],[505,340.8]]);assert(h().game.prompt?.label.includes('book lift'),'Missing lift');h().stepRaw({mx:0,mz:0,interact:true});idle();report.roof=snap();assert(Math.abs(report.roof.feet-9)<.02,'Wrong roof landing');
+ walk(181.2,-79.5);h().stepRaw({mx:0,mz:0,interact:true});idle();report.stairReturn=route([[171.8,-79.5],[171.8,-66],[174.7,-66],[174.7,-78],[176.5,-78],[176.5,-68],[179,-60.5]]);assert(h().game.flags.has('quay_stair_open'),'Stair did not latch');preserve();show();}
+function verify(){h().drive(true);if(mode==='nav'){report.reload={stair:h().game.flags.has('quay_stair_open'),...snap()};assert(report.reload.stair,'Stair lost');}
+ else{route([[141,-63],[141,-68],[141,-77.1],[147,-77.1],[151.8,-77.1]]);const g=h().game;report.reload={...snap(),count:[...g.collected].filter(x=>x==='quay_parcel_fragment').length,oldReward:g.collected.has('quay_bookrest_fragment'),flags:[...g.flags]};assert(report.reload.open&&report.reload.count===1&&report.reload.oldReward,'Return reward persistence failed');walk(147,-77.1);h().cam.yaw=Math.PI/2;h().cam.pitch=.15;idle();}preserve();show();}
+const actions={early:()=>seed('early'),later:()=>seed('later'),nav:()=>seed('nav'),approach,barrier,resume:()=>{h().drive(false);report.input='Ordinary input enabled. Focus candidate and use Q.';show();},payoff,exits,lift,reload:()=>{frame.contentWindow.location.reload();},verify,compact:()=>{frame.style.width='812px';frame.style.height='375px';},wide:()=>{frame.style.width='1280px';frame.style.height='720px';}};
+for(const [id,action] of Object.entries(actions))document.getElementById(id).onclick=()=>{try{action();}catch(e){report.error=e.message;show();}};
+</script>
