@@ -31,14 +31,24 @@ export function coastHeight(x: number, z: number) {
   return 6 * east * bank;
 }
 
-export function coastKitchenObjective(flags: ReadonlySet<string>) {
-  if (flags.has(CK.return) && flags.has(CK.meal) && flags.has(CK.pantry) && flags.has(CK.shade) && flags.has(CK.cold) && flags.has(CK.wreck)) return 'The coast and kitchen services are restored. Original arms can still draw the wreck towpath across its basin. The guest launch returns to Necropolis; finite shelf and tide rewards remain yours to find.';
-  if (!flags.has(CK.meal)) return 'Ludo waits beside the guest landing. Carry his covered breakfast along the public cliff road, through the kitchen dish rack and onto the serving counter to restart the guest lift.';
-  if (!flags.has(CK.return)) return 'From the kitchen roof, catch the coast wind toward the hotel. Fold through its high gutter, then use Heart On at the pink catch to reopen the straight service road permanently.';
+export function coastKitchenObjective(flags: ReadonlySet<string>, caps: ReadonlySet<string>) {
+  const wing = caps.has('glide'), heart = caps.has('heart');
+  if (!flags.has(CK.meal)) return wing
+    ? 'Ludo waits beside the guest landing. Carry his covered breakfast along the public cliff road, through the kitchen dish rack and onto the serving counter to restart the guest lift.'
+    : 'Ludo has a covered breakfast beside the guest landing. Take the public cliff road and fold through the kitchen dish rack. The lower kitchen floor and far pantry ramp reach the serving counter before you have the Wing. The guest launch always returns to Necropolis.';
+  if (!flags.has(CK.return) && wing && heart) return 'From the kitchen roof, catch the coast wind toward the hotel. Fold through its high gutter, then use Heart On at the pink catch to reopen the straight service road permanently.';
   if (!flags.has(CK.pantry)) return 'Chef Baste needs three cold burner plates checked between steam bursts. The inspection opens the pantry cage and its Funny Bone.';
   if (!flags.has(CK.cold)) return 'The tide-side hatch below the resort leads into the cold store. Push its sealed trolley onto the floor scale to reopen receiving and earn a second route into the kitchen court.';
-  if (!flags.has(CK.shade)) return 'Mrs. Clack has a Wing route over the hotel shade cloth. Her private veranda hatch is another local service reward.';
-  return 'The wreck salvager waits through the low shore hatch east of the hotel. Fold through the hull, catch the vent across its broken deck, then pull the high pink ring to free the baggage net.';
+  if (!flags.has(CK.shade) && wing) return 'Mrs. Clack has a Wing route over the hotel shade cloth. Her private veranda hatch is another local service reward.';
+  if (!flags.has(CK.wreck) && wing && heart) return 'The wreck salvager waits through the low shore hatch east of the hotel. Fold through the hull, catch the vent across its broken deck, then pull the high pink ring to free the baggage net.';
+  if (!wing || !heart) return 'The coast work available to your current body is done. Take the guest launch to Necropolis and continue the Franken Line reunions. Return with the Bone Wing and Heart On for the high hotel road and ferry salvage.';
+  if (!flags.has(CK.tow)) return 'The coast and kitchen services are restored. Original arms can still draw the wreck towpath across its basin. The guest launch returns to Necropolis; finite shelf and tide rewards remain yours to find.';
+  return 'The working coast routes stay open. The guest launch returns to Necropolis; any remaining shelf, tide and cave rewards are yours to find.';
+}
+
+export function coastKitchenStageReady(id: string, stage: number, hazardHot: Readonly<Record<string, boolean>>) {
+  if (id !== 'ck_stove_round' || stage < 1 || stage > 3) return true;
+  return hazardHot['ck_steam_' + (stage - 1)] === false;
 }
 
 // CK residents answer from the same durable flags that change their working routes.
@@ -236,7 +246,7 @@ export function appendCoastKitchen(level: Level, b: Builder) {
   sign('crab_talk', 1131.2, 0, 274, 'Mrs. Clack', ['My old shell had a sea view. This one has room service. The housing market has finally done something for crustaceans.', 'Someone stole the artificial sun. Good. Check my shade cloth along those hotel steps and I will lend you the private veranda hatch.']);
   sign('cook_talk', 1282.3, 6, 296, 'Chef Baste', ['A skeleton carrying breakfast? Please keep the lid on. The soup staff are already taking measurements.', 'The broad board is prep. Fold through the dish rack, then stand at the far serving counter. The burner plates need a separate inspection between steam bursts.']);
   sign('cliff_way', 1160, 0, 290, 'PUBLIC CLIFF ROAD', ['The wide ramp climbs east to the service courtyard. The kitchen roof and coast wind are above it.', 'No specialist swimming bone is needed here. The pale tide shelf has a walk-out ramp back to this shore.']);
-  sign('kitchen_way', 1246, 6, 295, 'STAFF / STOCK / GUESTS', ['The bread ramp climbs to prep and the dish rack. The floor catches missed counter jumps. The long ramp against the west wall reaches the roof.', 'Every route returns to the service courtyard. The guest lift and lower service cage become permanent shortcuts when earned.']);
+  sign('kitchen_way', 1246, 6, 295, 'STAFF / STOCK / GUESTS', ['The bread ramp climbs to prep and the dish rack. The floor catches missed counter jumps. Before the Wing, take the far pantry ramp back to the serving counter. The long ramp against the west wall reaches the roof.', 'Every route returns to the service courtyard. The guest lift and lower service cage become permanent shortcuts when earned.']);
   for (const [i, x] of [1280, 1285, 1290].entries()) {
     const c = b.cyl(x, 10.2, 307.5, 1.55, 2.7, 'iron', 'ck_pot_' + i); c.hidden = true;
   }

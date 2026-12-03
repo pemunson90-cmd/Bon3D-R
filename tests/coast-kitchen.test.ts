@@ -137,3 +137,29 @@ it('releases a partial wreck draw, resets it on Continue, then pins and walks th
   expect(final.grips.amount(CK_WRECK_GRIP)).toBe(4);
   expect(final.level.rootWalks.find(w => w.flag === CK.tow)!.col.on).toBe(true);
 });
+
+it('offers usable early coast work after rail-only entry and saves ability returns for later', () => {
+  const kv = new MemoryKV(), g = new Game(kv); g.newGame(); g.checkpointId = 'cp_central';
+  g.bones.add('lumbar').add('sword').add('legs'); g.defeated.add('francis'); g.repairDerived(); g.save(); g.continueGame();
+  const b = new Bot(g); b.idle(.3); go(b, 135.8, -60.5); use(b, 135.5, -61, 'guest launch');
+  expect(g.player.caps.has('glide')).toBe(false); expect(g.player.caps.has('heart')).toBe(false);
+  expect(g.objective()).toContain('before you have the Wing');
+  use(b, 1128, 266, 'Breakfast'); go(b, 1146, 255); go(b, 1166, 275); go(b, 1166, 285); go(b, 1159, 293); go(b, 1160, 293);
+  go(b, 1190, 306); b.press('form'); go(b, 1220, 308); go(b, 1240, 303); go(b, 1257, 299); go(b, 1257, 284);
+  b.press('form'); go(b, 1268, 283.5); go(b, 1274, 283.5);
+  go(b, 1274, 294); go(b, 1273, 314); go(b, 1297, 314); go(b, 1301, 312); go(b, 1301, 293); go(b, 1296, 293); go(b, 1296, 288);
+  b.press('form'); go(b, 1291, 284); expect(g.flags.has(CK.meal)).toBe(true);
+  expect(g.objective()).toContain('cold burner'); expect(b.deaths).toBe(0);
+});
+
+it('rejects hot burner inspection during a disclosed damage-grace fixture and accepts cooling', () => {
+  const { g, b } = ready('ck_cp_kitchen'); use(b, 1274, 310, 'Three cold burners');
+  go(b, 1273, 304); go(b, 1280, 300.5);
+  while (g.hazardHot.ck_steam_0) b.idle(.05);
+  while (!g.hazardHot.ck_steam_0) b.idle(.05);
+  // Controlled grace isolates inspection from knockback. It grants no stage or reward.
+  g.player.invuln = 3;
+  go(b, 1280, 304); expect(g.hazardHot.ck_steam_0).toBe(true); expect(g.activity?.stage).toBe(1);
+  while (g.hazardHot.ck_steam_0) b.idle(.05);
+  b.idle(.05); expect(g.activity?.stage).toBe(2); expect(g.flags.has(CK.pantry)).toBe(false);
+});
