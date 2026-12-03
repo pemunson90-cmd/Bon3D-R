@@ -16,12 +16,8 @@ import { GripSystem } from './grip';
 import { backhandStrike } from './arms-combat';
 import { armsObjective } from './arms-grove';
 import { civicStatus, POSTAL_BOARD, POSTAL_ORDERS } from './civic';
-<<<<<<< HEAD
-import { coastKitchenObjective, coastKitchenLines } from './coast-kitchen';
-import { hnObjective, hnInteract, hnHeart } from './heights-nile';
-=======
 import { coastKitchenObjective, coastKitchenLines, coastKitchenStageReady } from './coast-kitchen';
->>>>>>> c842fe5 (Respect earned coast abilities and cold burner inspections)
+import { hnObjective, hnInteract, hnHeart } from './heights-nile';
 import { RailSeg, railPos, STATIONS } from './rail';
 import { CART_COLLISION_BOXES, cartRiderLocal, cartPoint, cartPose } from './cart';
 import { KV, MemoryKV, SaveSession, SaveData, SCHEMA, loadSave, writeSave, clearSave, LoadStatus } from './save';
@@ -291,12 +287,8 @@ export class Game implements BossHost {
 
   /** One-line nudge toward the next step, shown in the pause menu. Derived from progress, never stored. */
   objective(): string {
-<<<<<<< HEAD
-=======
-    if (this.zone === 'ck_pair') return coastKitchenObjective(this.flags, this.player.caps);
->>>>>>> c842fe5 (Respect earned coast abilities and cold burner inspections)
     if (this.zone === 'ac_grove') return armsObjective(this.bones,this.flags);
-    if (this.zone === 'ck_pair') return coastKitchenObjective(this.flags);
+    if (this.zone === 'ck_pair') return coastKitchenObjective(this.flags, this.player.caps);
     const regional = hnObjective(this.zone, this.flags); if (regional) return regional;
     if (this.zone === 'industrial' && this.player.caps.has('glide') && this.flags.has(CLUTCH) && !this.flags.has(AIRFLOW)) return 'Optional: the Wing inspection on the upper edge starts the catch-bay extraction fan. Stay airborne through its three rings.';
     if (this.zone === 'industrial') return industrialObjective(this.flags);

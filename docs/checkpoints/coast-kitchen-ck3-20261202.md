@@ -110,6 +110,15 @@ identity without overwriting CK2, then coordinate a bounded CUA view/action turn
 Continue toward full region depth after that milestone; do not substitute the
 checkpoint for the release gate.
 
+Master receiving note: CK3 source `8e49f654f3305440bf338622145c491575d7b286`
+was composed as `ef40dfa`, retaining N dialogue and HN rendering. The separate
+guidance/burner source `c842fe54a7254ed726747fdbf58f6f62614c6591` was selected next.
+M mistakenly committed unresolved shared-Game conflict markers in intermediate
+`c5ca17b`; pre-build inspection found them and this immediate follow-through
+retains both imports and the capability-aware objective. No build or test used
+that intermediate source. Select the correction together with it; do not package
+`c5ca17b` alone. Master combined validation remains pending.
+
 ## Scoped audit correction after CK3
 
 M's current audit identified source gaps in capability guidance and the burner
