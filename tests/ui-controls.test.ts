@@ -84,7 +84,8 @@ afterEach(() => { recoveryStop?.(); recoveryStop = undefined; vi.unstubAllGlobal
 
 it('remembers a discovered regional marker after Continue without exposing other activity names', () => {
   const game = new Game(kv); game.newGame();
-  game.step(1 / 60, { ...emptyInput(), skip: true }); game.step(1 / 60, { ...emptyInput(), skip: true });
+  // Start ordinary play from the fresh saved checkpoint before the position-only fixture.
+  expect(game.continueGame()).toBe(true); expect(game.mode).toBe('play');
   const trial = game.level.activities.find(a => a.id === 'ck_stove_round')!;
   const other = game.level.activities.find(a => a.zone === 'hn_heights')!;
   ui.showLog(game); expect(panel().textContent).not.toContain(trial.name); expect(panel().textContent).not.toContain(other.name);

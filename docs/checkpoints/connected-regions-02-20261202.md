@@ -62,6 +62,18 @@ Status before execution: these current checks and the new combined build are
 pending. No acceptance claimed from unrun checks. Root's Regions01 native record
 is retained separately at `../qa/connected-regions-01-20261202/README.md`.
 
+At source `dba007f6f7cb0406644974de1d65c7dd10997474`, typecheck passed. The selected
+six checks ran at 9:37:59 PM ET: all four journal checks and recovery passed;
+activity discovery's fixture had left the game in its opening cutscene and
+therefore had no gameplay prompt. That is an executed fixture mistake, not a
+product failure or NOT RUN result. After inspecting the actual mode/skip rules,
+the fixture now uses ordinary Continue before its disclosed position setup.
+Only that unresolved UI check is rerun next; the five passing checks are reused.
+
+The corrected discovery-only check passed at 9:38:22 PM ET. Six distinct current
+checks now pass across their applicable runs; skipped controls checks are not
+reported as passed. No application source changed after the passed typecheck.
+
 ## Production still continuing
 
 AC builds the native forest cast and a safe reversible character-driven terrain
