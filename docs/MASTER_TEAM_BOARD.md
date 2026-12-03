@@ -1,9 +1,15 @@
 # Bon3D/R shared master team board
 
-Lane snapshot: **2 December 2026, 7:28:34 PM ET (UTC-05:00)**. Cross-worktree
-readback verified **7:33:23 PM ET**. Host verified as `METAWEAVE`. This is a finite
-coordination receipt, not a live monitor.
+Coordinator continuation: **2 December 2026, 8:14:29 PM ET (UTC-05:00)**.
+Lane activity snapshot: **7:28:34 PM ET**; cross-worktree readback **7:33:23 PM ET**.
+Host verified as `METAWEAVE`. This is a finite coordination receipt, not a live monitor.
 Reporting route: **teams -> master coordinator -> Lilith Dot -> Pat**.
+
+**New checkpoint:** [private interactive sample proof](qa/private-preview-20261202/README.md)
+passed at 8:10:46 PM ET: trusted Right Arrow moved the rendered square from cell
+0 to cell 1. Before/after screenshots and repeatable instructions are saved.
+Sample tab closed; temporary server stopped. This does not authorize the denied
+C1 artifact. Component reconciliation follows in this same authorized item.
 
 ## Owner-ready report for Lilith to relay
 

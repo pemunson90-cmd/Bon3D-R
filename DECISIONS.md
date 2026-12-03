@@ -167,3 +167,16 @@ Select domain source from Quay 48a9c8f, Industrial 937cac2, storage 33f8da1 and 
 ## Master coordination authority, 2 December 2026
 
 Pat approved the local master coordinator item and the reporting route teams -> coordinator -> Lilith Dot -> Pat. Use one [shared team board](docs/MASTER_TEAM_BOARD.md) and existing committed checkpoint receipts. Every additional assignment needs Pat's explicit owner/scope/deliverable/done approval before setup, start, queue, restart, fork or expansion. This item authorizes documentation and a local noreply commit only; no new worker, gameplay change, push, merge, deployment, account change, browser-policy workaround or deletion. Clerical resolutions and current lane states live in the board. No artistic ruling or new lore is introduced.
+
+### Coordinator continuation, 2 December 2026, 8:14 PM ET
+
+Pat explicitly extended this same item to a fresh harmless private interactive
+sample, local screenshot proof and repeatable instructions, followed immediately
+by component reconciliation and a proposed next playable package. The instruction
+cites item-1 approval in `Sentinel_02b376bca9308191a4bbb3d498118462` and project
+confirmation in `Sentinel_376a9023200081918ac3e7eedaaa8115`. The [sample receipt](docs/qa/private-preview-20261202/README.md)
+records the observed input/render result. The [master board](docs/MASTER_TEAM_BOARD.md)
+owns the single current owner report and separately reviewable integration choices.
+No production change, new assignment, worker restart, push, merge, deletion or
+deployment is authorized by this continuation. The prior exact-artifact denial
+remains in force; the sample does not override it. No artistic choice is settled.

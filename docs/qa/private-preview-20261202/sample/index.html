@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Disposable private input sample</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px; background: #172b32; color: #f4ebd7; font: 18px system-ui, sans-serif; }
+  main { max-width: 760px; margin: auto; }
+  h1 { font-size: 28px; }
+  p { line-height: 1.5; }
+  canvas { display: block; width: 100%; height: auto; border: 4px solid #dbc9a6; border-radius: 8px; background: #ecdfc4; outline-offset: 5px; }
+  canvas:focus-visible { outline: 4px solid #ffce66; }
+  button { margin: 16px 8px 0 0; min-height: 48px; padding: 8px 24px; font: inherit; }
+  output { display: block; padding: 14px 0; font-weight: bold; }
+  small { display: block; color: #d2dfe1; }
+</style>
+<main>
+  <h1>Disposable private input sample</h1>
+  <p>Focus the drawing, then press Right Arrow. Each press moves the square one cell. Space changes its color. The buttons provide the same local actions.</p>
+  <canvas width="720" height="280" tabindex="0" role="application" aria-label="Input sample drawing"></canvas>
+  <output aria-live="polite">Cell 0; changes 0; last input none</output>
+  <button id="move" type="button">Move right</button>
+  <button id="reset" type="button">Reset sample</button>
+  <p><small>Fresh sample only. No game code, game assets, saves, imports, accounts, external requests or persistence.</small></p>
+</main>
+<script>
+  const canvas = document.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const output = document.querySelector('output');
+  let cell = 0, changes = 0, alternate = false, last = 'none';
+  function draw() {
+    ctx.fillStyle = '#ecdfc4'; ctx.fillRect(0, 0, 720, 280);
+    for (let i = 0; i < 6; i++) {
+      ctx.strokeStyle = '#9d917b'; ctx.lineWidth = 2; ctx.strokeRect(40 + 108 * i, 76, 96, 120);
+      ctx.fillStyle = '#172b32'; ctx.font = '20px system-ui'; ctx.fillText(String(i), 80 + 108 * i, 226);
+    }
+    ctx.fillStyle = alternate ? '#346f98' : '#b74636'; ctx.fillRect(56 + 108 * cell, 96, 64, 80);
+    ctx.fillStyle = '#172b32'; ctx.font = 'bold 22px system-ui'; ctx.fillText('Keyboard or button input moves this square', 40, 42);
+    output.textContent = `Cell ${cell}; changes ${changes}; last input ${last}`;
+  }
+  canvas.addEventListener('keydown', event => {
+    if (!['ArrowRight', 'ArrowLeft', ' '].includes(event.key)) return;
+    event.preventDefault();
+    if (event.key === 'ArrowRight') cell = (cell + 1) % 6;
+    if (event.key === 'ArrowLeft') cell = (cell + 5) % 6;
+    if (event.key === ' ') alternate = !alternate;
+    changes++; last = `keyboard ${event.key === ' ' ? 'Space' : event.key}; trusted ${event.isTrusted}`; draw();
+  });
+  document.querySelector('#move').addEventListener('click', event => {
+    cell = (cell + 1) % 6; changes++; last = `button; trusted ${event.isTrusted}`; draw();
+  });
+  document.querySelector('#reset').addEventListener('click', () => {
+    cell = 0; changes = 0; alternate = false; last = 'reset'; draw();
+  });
+  draw();
+</script>
+</html>
