@@ -1,5 +1,6 @@
 import type { Builder, Level } from './level';
 import type { Game } from './game';
+import { coastGalleyInteract } from './coast-galley';
 import { v3, type V3 } from './math';
 
 export const CK_HOTEL = {
@@ -12,6 +13,7 @@ type Consider = (pos: V3, range: number, label: string, kind: string, action: ()
 
 // The selector only changes this room's bed and drying air. It uses the shared choice UI.
 export function coastHotelInteract(game: Game, consider: Consider) {
+  coastGalleyInteract(game, consider);
   const p = game.player, flags = game.flags;
   if (p.pos.x < 1109 || p.pos.x > 1249 || p.pos.z < 349 || p.pos.z > 436) return;
   const foldedBed = game.level.colliders.find(c => c.id === 'ck_hotel_bed_folded')!;

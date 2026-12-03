@@ -3,6 +3,7 @@ import { at, box, cyl, sph, torus, merge, plane } from './geo';
 import { CK, CK_RESIDENTS, CK_WRECK_GRIP } from '../sim/coast-kitchen';
 import type { Game } from '../sim/game';
 import { CoastHotelView } from './coast-hotel';
+import { CoastGalleyView } from './coast-galley';
 
 const textures = new Map<string, THREE.Texture>();
 // Small painted surfaces are generated here, never fetched from an asset service.
@@ -61,8 +62,10 @@ export class CoastKitchenView {
   private readonly salvageCable: THREE.Mesh;
   private salvageArm: THREE.Group | null = null;
   private readonly hotel = new CoastHotelView();
+  private readonly galley: CoastGalleyView;
   constructor(game: Game) {
-    this.group.add(this.hotel.group);
+    this.galley = new CoastGalleyView(game);
+    this.group.add(this.hotel.group, this.galley.group);
     const add = (parts: THREE.BufferGeometry[], x: number, y: number, z: number, yaw = 0, s = 1) => {
       const obj = new THREE.Mesh(merge(parts), this.mat);
       obj.position.set(x, y, z); obj.rotation.y = yaw; obj.scale.setScalar(s); this.group.add(obj); return obj;
@@ -222,6 +225,7 @@ export class CoastKitchenView {
     this.group.visible = nearby;
     if (!nearby) return;
     this.hotel.update(game, time);
+    this.galley.update(game, time);
     const draw = game.grips.amount(CK_WRECK_GRIP);
     this.wreckDrawbar.position.set(CK_WRECK_GRIP.start.x, CK_WRECK_GRIP.start.y, CK_WRECK_GRIP.start.z + draw);
     this.wreckTowpath.visible = game.flags.has(CK.tow);
