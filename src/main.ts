@@ -32,7 +32,8 @@ async function boot() {
   const canvas = document.getElementById('game') as HTMLCanvasElement;
   const touchRoot = document.getElementById('touch')!, uiRoot = document.getElementById('ui')!, bootEl = document.getElementById('boot')!;
   const kv = storage();
-  const profile = tributaryStorage(kv, 'connected-playtest-20261202.', [
+  const profile = tributaryStorage(kv, 'full-game-foundation-20261202.', [
+    'connected-necropolis-return-20261202.', 'connected-playtest-20261202.',
     'quay-ledger-stair-20261202.', 'industrial-readability-20261202.', 'industrial-air-20261202.',
     'quay-readable-poke-20261202.', 'quay-input-parity-20261202.', 'quay-return-20261202.',
     'feature-review-20261202.', 'tributary.',

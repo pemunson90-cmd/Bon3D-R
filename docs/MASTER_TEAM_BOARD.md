@@ -1,6 +1,6 @@
 # Bon3D/R shared master team board
 
-Full-game production snapshot: **2 December 2026, 8:40:05 PM ET (UTC-05:00)**.
+Full-game production snapshot: **2 December 2026, 8:49:41 PM ET (UTC-05:00)**.
 Earlier inventory/access receipts remain dated below. This session is continuing.
 Host verified as `METAWEAVE`. This is a finite coordination receipt, not a live monitor.
 Reporting route: **teams -> master coordinator -> Lilith Dot -> Pat**.
@@ -16,22 +16,42 @@ supersede the earlier no-worker/coordinator-only limit for this assignment.
 not a stopping point. M is continuing through usable production and assembly.
 No cloud, public push, main merge, deployment, deletion or C1 workaround.
 
-**Owned Quay work:** WP-NR1 Q1 and Q2 are APPROVED and owned by C in existing
-chat `01a2388a-ccd1-72a1-9e6e-baeb3437d464`, title `Review Bon3D feature integration`.
-Lilith dispatched it; turn `01a23987-3a2f-7373-9b43-75ae67c164dc` is in progress.
-Observed branch `codex/dot-necropolis-return-20261202`, current source tip
-`214df3bf9ea0835b32ee8fea23f008e6d4a8af59` at this snapshot. Its reported first
-route/lift/stair/reload and wide/compact views passed on its new candidate;
-final source/artifact receipt remains pending. No duplicate Quay lane started.
+**Owned Quay work, completed:** WP-NR1 Q1/Q2 were delivered by C in existing
+chat `01a2388a-ccd1-72a1-9e6e-baeb3437d464`, `Review Bon3D feature integration`.
+Turn `01a23987-3a2f-7373-9b43-75ae67c164dc` stopped completed at **8:44:04 PM ET**.
+Branch `codex/dot-necropolis-return-20261202`; final receipt
+`3f1b4d5cf6f9e3a615ae416697928c4a88caf1ba:docs/receipts/WP-NR1-C-20261202.md`.
+Exact source/package `86dc641f709622bb739a1820f8749d4a709ada6b`, 1,277,389 bytes,
+SHA-256 `cef99636b66889db701b33bf5ed5834ab4395a141fab56116736cf2f8b1ebb27`.
+Created/integrated/packaged/observed on WebGPU; uncoached discovery, hardware,
+listening and owner acceptance remain unverified. C's tab/server stopped and
+checkout is clean. No duplicate Quay implementation occurred.
+
+**Usable source assembly checkpoint:** M composed Q1/Q2 and existing R1-R5 as
+seven independently selectable local commits. [Foundation receipt](checkpoints/full-game-foundation-20261202.md)
+records exact source mapping and the new 1,281,687-byte HTML, SHA-256
+`58b62cf53b4f39f0d723ee7a11d4b21b797f5bac380defa29cad6aaf51993820`.
+Typecheck, 34 changed-boundary checks and one package passed. The new combined
+runtime has not yet been observed. C0 stays preserved; master source has advanced
+beyond it. No full-game/duration/device acceptance is claimed.
 
 **Worker starts:** three supported local subagents successfully created isolated
 managed worktrees from `2123698e042aa9bd2b5bd3d87a643e1aa19f661c` and their own
 branches. All reported reading the full pinned PDD before production. Normal
 filesystem escalation was needed for new worktrees outside inherited sandbox;
 that succeeded. There is no worker-launch limitation. Exact identities, owners
-and immediate objectives are registered below. They have not yet delivered a
-committed observed candidate at this snapshot; reported source progress is not
-promoted to playable acceptance.
+and immediate objectives are registered below. HN source `6e01971b38b6fe094d96c4f381a1646252e271a6` and AC source
+`20e42362de23566913fbe6a098f098972078fa65` plus interruption follow-through
+`2940f22f330de48f8d8ecb9e3aac1b4d68499d00` and solid-haul follow-through
+`2153f00752572feda4d6b9dcfb856fe39267e291` are committed. CK completed its first bounded rendered pass and released the browser;
+HN is observing next, then AC. CK source `4f1fe454b67cd3bdc2ffdfca7df230a87d4375fd`
+is committed; the observed package hash is
+`9052fa5e9b8adb45910b6da2d14702d38c1c0a696623b2b02f5e4c06a1716f4b`.
+Native keys reached shore/guest launch and demonstrated Form/Wing, but full
+changed-return native traversal remains unobserved. A recoverable paving-edge
+fall and floating-looking hotel roof were observed; CK is correcting the seam
+and adding matched structural support before assembly. Their actual observed delivery receipts
+remain pending; source/build checks are not promoted to play acceptance.
 
 **One game and next action:** M owns full-game assembly and common-contract
 arbitration, C owns the current Quay package, CK/HN own their distinct paired
@@ -42,7 +62,8 @@ abilities, unlocks, returns, companions, audience, input, saves and ending.
 It logs source defaults instead of silently changing the PDD.
 
 **Remaining:** no current package contains a complete full campaign or proves
-30 hours. C0 `4fef99a` remains master runtime until actual assembly. CK, HN and
+30 hours. C0 `4fef99a` remains the preserved baseline, with Q/R foundation now
+assembled separately. CK, HN and
 AC first checkpoints are bounded work; remaining regional depth, independent
 Scareground/Industrial expansion, underwater specialty, companions, combat,
 Great Beyond/finale, completion register and real device/duration acceptance
@@ -76,15 +97,17 @@ No global model/account/config settings changed. Only M updates this board.
 
 | Connection / shared boundary | Both parties and acknowledgment | Fixed first/return contract and ownership |
 |---|---|---|
-| Necropolis public paving <-> CK shore | CK source owner; M receiving/assembly owner acknowledged source-inspected seam | Entrance `(134,0,-61)`, return `(134.8,0,-61)` / existing `cp_central`; shore arrival `(1120,0,260)` / `ck_cp_shore`. Final support/prompt checks pending. Ordinary exit always available. Region footprint x1100..1400,z200..450; no Quay edits. |
+| Necropolis public paving <-> CK shore | CK source owner; M receiving/assembly owner acknowledged source-inspected seam | Source-inspected initial seam `(134,0,-61)` was too close to the edge in play; M approved moving entrance to `(135.5,0,-61)`, return `(135.7,0,-61)` / existing `cp_central`; shore arrival `(1120,0,260)` / `ck_cp_shore`. Final support/prompt checks pending. Ordinary exit always available. Region footprint x1100..1400,z200..450; no Quay edits. |
 | Crypt public paving <-> HN arrival | HN source owner; M receiving/assembly owner acknowledged provisional seam | `hn_in` `(190,0,-61)` -> `(1628,0,260)`; return `(191,0,-62)` facing west. Keep old forest entrance and Quay bank work clear. Final support/spacing pending. Footprint x1600..1900,z200..500. |
 | Crown bank <-> AC forest source | AC source/shared-ability owner; M receiving/assembly owner acknowledged provisional seam | `(336,3.2,-180)` -> `(342,4,-208)`, arms source `(422,5,-282)`. Original crown/city return and outward exit work without arms. Footprint x330..450,z-310..-190. Exact geometry/play proof pending. |
 | Arms and all future consumers | AC producer; CK/HN consume existing actions initially; M arbitrates final assembly | Bone `arms`, capability and Muscle Memory `ac_grip`; existing Interact E/B/context. Grounded two-hand haul first, not promised swing. Core source placement separable, no schema bump, no new global action or premature mandatory grip gate. |
 | Shared Game guidance | AC owns anatomy/common hooks; CK and HN own explicit domain delegates; M composes | CK one `coastKitchenObjective` call. HN `hnObjective`, `hnInteract`, `hnHeart` calls. Helpers stay in region modules. No registry/framework or unrelated shared-rule changes; matching geometry/state/HUD feedback required. |
 | Candidate identity/saves | Each lane produces isolated package; M consumes source only at assembly | CK prefix `coast-kitchen-20261202.`, AC `anatomy-core-20261202.`, HN exact prefix pending receipt. Reuse validated C0 primary/backup import, no save union. Identity/boot packaging hunks remain separately selectable; no replacement of C0 helper. |
 
-Browser work is serialized at coordinator boundaries. C's current Quay playcheck
-is in progress; CK/HN/AC continue source/package work before their browser turn.
+Browser work is serialized at coordinator boundaries. C has completed and closed
+its preview. CK has released its tab/server after first observations; HN now
+has the browser turn, then AC follows, with independent
+source work continuing.
 The successful harmless sample proves the supported loopback method only. Actual
 new game captures must name their own exact hash and use documented CUA actions.
 
@@ -202,9 +225,9 @@ That package is retained evidence, not a fifth current integration target.
 | Industrial floor, rotor/clutch, freight, maintenance catch, Wing inspection/fan and readability | C0, selected from R checkpoint `937cac232ed0e48d43eeb7be656fec195adb62a5` | `4492611`, `56d868c`, `c5ddcef`, `da3b43c`; first, earned return, Wing return and reload evidence. |
 | Late profile import/settings isolation and illegal queued-jump cancellation | C0 | `33f8da17419454c4545b094acc8ac4bd311ee1dd`, `d7b0b54768732e274a2d873af101340b4f7a74a7`; selectively ported, not whole-branch merged. |
 | Scareground court, original seat/ride art, public/working branches, clutch service link and memorandum | C1 only; **not integrated in C0/master runtime** | `89dc5b1`, `24fd058`, final `243adab`. Source/packing and six checks; no actual candidate visuals. |
-| Exterior book hoist/paired stair view and Heart On parcel cage/reward | C2 source; C4 integration active under C, **not yet in master or C1** | `87f45cbcfd94bbce9e7843ab52a8e15eba524ceb`, `436d34a0ca087f4e994080712ac1f6c13948234a`; final `d6e7ab7`. C2 has 42 fragments; C0/C1 have 41. Do not lose or double-count the extra ID at a future integration. |
-| Viewport interruption and stale-session write guard | C3 lineage only; **not integrated in C0 or C1** | `952159d0899cd30a7dd5691323bb9e3af21362e3`, `afb381c278f7805c94502e7a362a89fac1ffeb58`; runtime evidence belongs to prior `5245684` package. Guard is optimistic, not an atomic simultaneous-writer lock. |
-| Graphics recovery, Lilith double-wave cue, menu footer | C3 only; **not integrated in C0 or C1** | `116ceba5dc6e8acd6f1acf3d49ccf0ac7d733197`, `36bc77ae8ff5c1c7d4f254c7a869be84b23c94e8`, `dcb1fe599d6bb0300fc1dbe2c5010685a3424c67`; static/typecheck/build evidence only for this tranche. |
+| Exterior book hoist/paired stair view and Heart On parcel cage/reward | C2 source; observed C4 from C; now in M foundation, not C1 | `87f45cbcfd94bbce9e7843ab52a8e15eba524ceb`, `436d34a0ca087f4e994080712ac1f6c13948234a`; final `d6e7ab7`. C2 has 42 fragments; C0/C1 have 41. Do not lose or double-count the extra ID at a future integration. |
+| Viewport interruption and stale-session write guard | C3 source lineage; now M foundation; original C0/C1 unchanged | `952159d0899cd30a7dd5691323bb9e3af21362e3`, `afb381c278f7805c94502e7a362a89fac1ffeb58`; runtime evidence belongs to prior `5245684` package. Guard is optimistic, not an atomic simultaneous-writer lock. |
+| Graphics recovery, Lilith double-wave cue, menu footer | C3 source; now M foundation; original C0/C1 unchanged | `116ceba5dc6e8acd6f1acf3d49ccf0ac7d733197`, `36bc77ae8ff5c1c7d4f254c7a869be84b23c94e8`, `dcb1fe599d6bb0300fc1dbe2c5010685a3424c67`; static/typecheck/build evidence only for this tranche. |
 | Test-applicability wrapper/catalog/storage profile | T `de496cf`, **no gameplay candidate and not integrated into master** | Existing tooling receipt only. No new infrastructure copied here and no test mandate added. |
 
 Master `src`, `build` and dependency manifests have no differences from C0 at the
@@ -216,8 +239,10 @@ performed to make this table true.
 ## Separate component decisions for Pat
 
 **Independent selection remains required. Q1/Q2 are now APPROVED and owned by C.**
-P50 authorizes selection/assembly work within the complete assignment; R1-R5 remain
-unselected until a concrete integration need is addressed, and T stays separate.
+P50 authorizes selection/assembly work within the complete assignment. M selected
+R1-R5 to preserve interruption/save safety and coherent graphics/combat/UI feedback
+as new regions enter the game; exact source commits are in the foundation receipt.
+T stays separate.
 Pat can still accept, reject or edit components independently. Source branches/worktrees C, Q, R, S and T
 are pinned in the owner table. Q1/Q2 are being composed on C's new
 `codex/dot-necropolis-return-20261202`; other selected source will be assembled
@@ -339,7 +364,7 @@ integration. A future approved change needs both ends acknowledged in receipts.
 | Francis's Yard / Works <-> Industrial | Historical campaign/opening owner and R factory owner; C assembled source. | Existing Yard entrance, torso fitting hood/rotor, standing release/clutch; saved Yard/Works freight, inside maintenance catch; later Wing inspection unlocks permanent fan. | Clutch alters upstream travel; Wing makes a later return useful. Preserve ordinary opening rail and safe recovery. C0. |
 | Last Stop Central <-> Scareground public court | Q/campaign city surface owner; S Scareground owner. **Future city-side acknowledgment and integrator UNASSIGNED.** | `sg_in` at `(148,0,-65)` needs `rail_unlocked`, arrives `(721,0,21)` / `cp_scareground`; `sg_out` returns to Central / `cp_central`. Public exit stays available. | First clear needs no clutch, Wing, Heart or new power; use Working side, then walk the public return. C1 only. Existing receipt is S's implementation account, not new Q sign-off. |
 | Scareground <-> Industrial maintenance | S owns both new link endpoints within the approved pair; R owns the pre-existing factory contract. **Future bilateral integration review UNASSIGNED.** | `scareground_ride_clear` from Working-side unload; torso coupling at `(754,0,-41)` plus fitted Industrial clutch grants `scareground_service_open`. `sg_service_out` to `(638,0,5)` / `cp_industrial`; `sg_service_in` from `(639,0,4.5)` to `(758,0,-46)` / `cp_sg_unload`. | Permanent two-way link and parts shutter; `memo_sg_seat` / `lore_sg_seat` is a finite return payoff. Old factory maintenance/freight remain. Save/reload simulation covered; rendered transitions unverified. |
-| Bank roof/stair/bookrest and office parcels | Q city/return owner; historical Counting Room owner `00986f2` and campaign office owner are the other surfaces. **C owns active WP-NR1 receiving acknowledgment; M owns later full assembly.** | Roof latch/stair/Wing bookrest already C0. C2 changes hoist/stair composition and adds separate `quay_parcel_latch` / `quay_parcel_fragment` using existing Heart On. | Closed early cage, later earned opening/reward, persistent exit and both surrounding approaches. C now owns their approved separate C4 candidate; exact receipt is pending above. Do not infer integration into master or C1. |
+| Bank roof/stair/bookrest and office parcels | Q city/return owner; historical Counting Room owner `00986f2` and campaign office owner are the other surfaces. **C owns active WP-NR1 receiving acknowledgment; M owns later full assembly.** | Roof latch/stair/Wing bookrest already C0. C2 changes hoist/stair composition and adds separate `quay_parcel_latch` / `quay_parcel_fragment` using existing Heart On. | Closed early cage, later earned opening/reward, persistent exit and both surrounding approaches. C delivered observed C4; M composed Q1/Q2 into the foundation. Neither receipt implies integration into C1. |
 | Shared input/camera/HUD/rail | Historical controls owner `92e923a`, Q mixed-input/HUD owner, R viewport/jump owner, S ride consumer; C is prior assembly owner. **AC owns current anatomy/runtime work; M owns final assembly and future shared scope.** | One action layer and existing cart motor. Preserve manual look, simultaneous inputs, legal buffered actions and all entrance/exit camera resets. New ride framing cannot silently change the opening. | First arrival, fork choice, unload, return and interruption each need input/state/visible-outcome agreement on the actual candidate. Separate geometry, rendered and physical evidence. |
 | Shared persistence/replay | R storage source owner; C, Q and S are consuming package owners; T only inspected bounded tooling. **M owns assembly/save-contract arbitration; AC and region workers preserve the existing helper/schema.** | Schema 1, stable IDs, one validated primary/backup source pair, no lane-save union. Each package identifies prefix and exact import order. Replay/build evidence must name the same artifact or explicitly justify reuse. | Cold Continue, partial puzzle state, earned return and optional reward deduplication. Do not assume R's later stale-tab guard exists in C0/C1. |
 | Later destination pairs / finale | CK owns Resort/Appetit, HN owns Heights/De Nile, M receiving assembly; Great Beyond/finale source owner remains UNASSIGNED for the next production wave. | P50 authorizes the full game; exact pair/art defaults remain reversible. AC owns current arms interface; underwater/companion implementation owner is not yet assigned. | Both first arrival and earned return are active production requirements. No unavailable capability may become a mandatory gate. Continue allocating ready work inside P50 as capacity frees. |

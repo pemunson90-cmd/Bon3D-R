@@ -206,3 +206,16 @@ region source must declare its provenance; no renamed/rebuilt copy is permitted.
 No cloud, public push, main merge, deployment, account change or deletion is
 authorized. These production decisions are logged defaults, not silent PDD
 drift or final owner acceptance of art, region detail or story choices.
+
+### FG08: first shared foundation assembled
+
+M selected completed Q1/Q2 source and R1-R5 into separate recoverable local
+commits under P50. Preserve viewport input release, stale-session save feedback,
+graphics recovery, authored double-wave cues and legible footer while new
+regions enter the shared runtime. [Exact foundation receipt](docs/checkpoints/full-game-foundation-20261202.md)
+maps each source to its receiving commit and preserves each original candidate.
+The new `full-game-foundation-20261202.` profile imports one validated WP-NR1
+pair first, then C0 and its existing fallback order, without merging saves.
+Typecheck, focused common-boundary checks and a unique package passed; new
+assembly visual/hardware/owner acceptance remains pending. This is an ongoing
+production milestone, not the finished full game or a duration claim.
