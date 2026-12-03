@@ -32,3 +32,5 @@ campaign filename/profile. Preserve Regions02 and all older save pairs. Only
 bounded native input proof follows; physical Fold/controller/audio, quality,
 content depth, meaningful duration and Pat acceptance remain open. Do not stop
 production at this milestone or expand into a broad test campaign.
+
+Preflight completed for the new single connected route: current IDs read directly from arms-grove, civic, tributary, GB and finale source; AC door IDs corrected before execution. Local dependencies verified: TypeScript7.0.2, Vite8.4.0, Vitest5.1.2, three/@types0.187.0. GB follow-through0ee3f10 is adapted to the existing master strikeKind field directly. The old isolated artifact is unchanged. Execute only connected-campaign.test.ts, then one integration typecheck/build.
