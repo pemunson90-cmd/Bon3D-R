@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>CK3 disclosed cave fixture</title>
+<style>html,body{margin:0;height:100%;background:#edf0e5;color:#173c43;font:14px system-ui}header{padding:7px}button{font:13px system-ui;margin:2px;padding:5px}iframe{width:100%;height:calc(100% - 112px);border:0}p{margin:2px}</style>
+<header><b>CK3 QA fixture. Source c842fe5, package SHA256 31AA60AC910698E7E7EB3B18221DFFDDF9167BA7129CECB888A12BBA7131E07C.</b>
+<p>Prepare buttons disclose post-Lilith bones and optional arms at the first cave checkpoint. Position buttons grant no CK flags/rewards. Reposition is not traversal.</p>
+<button id="visitor">Prepare visitor without arms</button><button id="arms">Prepare arms return visitor</button><button data-place="draw">Drawbar arrow side</button><button data-place="net">Before Heart net</button><button data-place="worker">Salvager conversation</button>
+<p id="status">Choose a disclosed profile fixture, then Continue inside the exact unchanged candidate.</p></header>
+<iframe id="candidate" title="Exact unchanged CK3 candidate" src="Bon3D-R-Coast-Kitchen-CK3-20261202.html"></iframe>
+<script>
+const frame=document.getElementById('candidate'),profile='coast-kitchen-ck3-20261202.';
+function prepare(arms){
+ const now=Date.now();for(const key of ['bon3dr.save.v1','bon3dr.save.bak']){const old=localStorage.getItem(profile+key);if(old)localStorage.setItem(profile+'review.previous.'+now+'.'+key,old);}
+ const data={schemaVersion:1,checkpointId:'ck_cp_wreck',boneIds:['lumbar','sword','legs','wing','kissmark',...(arms?['arms']:[])],skillIds:arms?['ac_grip']:[],defeatedBossIds:['francis','bat','lilith'],unlockedStationIds:['stationA','stationB'],collectedIds:[],loreIds:[],tutorialIds:[],flags:['rail_unlocked','gong_arena','latch_gate','latch:plate_world'],sliceComplete:true,form:arms?'upright':'torso',maxHealth:4,playTime:0};
+ for(const key of ['bon3dr.save.v1','bon3dr.save.bak'])localStorage.setItem(profile+key,JSON.stringify(data));
+ document.getElementById('status').textContent='Prepared disclosed '+(arms?'arms return':'no-arms')+' visitor at ck_cp_wreck. No CK completions granted. Continue below.';
+ frame.src='Bon3D-R-Coast-Kitchen-CK3-20261202.html';
+}
+document.getElementById('visitor').onclick=()=>prepare(false);document.getElementById('arms').onclick=()=>prepare(true);
+const places={draw:[1339,1,319.72,Math.PI,.36],net:[1371,9,240,Math.PI/2,.36],worker:[1330.2,1,327,Math.PI,.36]};
+for(const button of document.querySelectorAll('[data-place]'))button.onclick=()=>{
+ const api=frame.contentWindow.__bon3dr;if(!api||api.game.mode!=='play'){document.getElementById('status').textContent='Continue the candidate first.';return;}
+ const before=JSON.stringify([...api.game.flags].sort());api.tp(...places[button.dataset.place]);
+ document.getElementById('status').textContent='Disclosed position: '+button.textContent+'. Flags '+(before===JSON.stringify([...api.game.flags].sort())?'unchanged':'changed during settling; inspect result')+'. This is not traversal evidence.';
+ frame.contentWindow.focus();
+};
+</script>

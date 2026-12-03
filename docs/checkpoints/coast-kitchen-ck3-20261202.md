@@ -5,8 +5,11 @@ worktree `C:/Users/Archi/.codex/worktrees/bon3d-coast-kitchen-20261202/Dot-Bon3D
 Master receiver M (`/root`) acknowledged. CK2 source rollback point is
 4863529e9a1b3c16d9054658f2788759bc830c07; its immutable observed artifact is
 SHA256 7A33EAF4BE472CD7D959F58A09F36D174C0599EBFA5A9D490DAF84987D39F4A7.
-CK3 salvage source is 8e49f654f3305440bf338622145c491575d7b286. The following
-scoped audit corrections have their own source commit and package receipt. CK3 is a further playable section, far below the paired region's intended
+CK3 salvage source is 8e49f654f3305440bf338622145c491575d7b286. The scoped audit correction is
+c842fe54a7254ed726747fdbf58f6f62614c6591. The exact package SHA256 is
+31AA60AC910698E7E7EB3B18221DFFDDF9167BA7129CECB888A12BBA7131E07C; see its
+[native evidence receipt](../qa/coast-kitchen-ck3-20261202/README.md). CK3 is a
+further playable section, far below the paired region's intended
 depth/duration. Full console quality, all major regions, offline opening-to-ending,
 30+ meaningful normal first-100% hours and Pat's acceptance remain project gates.
 
@@ -100,15 +103,18 @@ towpath, fragment and persistence. A later ceiling change justified rerunning on
 the cave flight route, which passed. Final typecheck passed. The prior five CK2
 checks were not repeated without a new concern. No full suite or hook tests.
 
-CK3 is not yet natively observed or owner accepted. The distinct source and package
-must receive a bounded new-content view/action check. Physical Fold7, controller,
-audio, feel and measured session duration remain unverified. No push, merge to main,
+CK3 received a bounded native new-content view/action check on its exact package.
+Native E took the drawbar, S moved it a small distance and C released into torso.
+Native Q opened the actual cage and raised luggage. Quit/Continue then E produced the
+salvager's saved cleared-net response. Disclosed position setup was not traversal.
+Full cave flight/return and completed haul crossing remain simulation evidence.
+Physical Fold7, controller, audio, feel and measured session duration are unverified. No push, merge to main,
 cloud operation or deployment. The denied C1 source/artifact was never used.
 
-Next executable action: commit CK3 source, package it under the separately approved
-identity without overwriting CK2, then coordinate a bounded CUA view/action turn.
-Continue toward full region depth after that milestone; do not substitute the
-checkpoint for the release gate.
+Next executable action: send the separate package/evidence checkpoint to M, then
+continue occupied resort/interior consequences toward full region depth. The bounded
+new-content preview is finished and its own tab/server are closed. Do not substitute
+this checkpoint for the release gate.
 
 ## Scoped audit correction after CK3
 
@@ -136,5 +142,6 @@ No CK stage/reward is seeded. Typecheck passed. Other routes were not repeated.
 
 Approved next package: `Bon3D-R-Coast-Kitchen-CK3-20261202.html`, isolated profile
 `coast-kitchen-ck3-20261202.`, same validated C0-first fallback order, no CK2 profile
-import or union. Preserve CK2 exact bytes. Next step is the granted bounded CUA slot
-on 5183 after source/candidate preflight, then close own tab/server and report limits.
+import or union. CK2 exact bytes were preserved. The new 70-module build passed; the
+bounded native slot on 5183 is complete and released. Source, package, observed
+actions, setup limits, screenshots and exclusion rules are in the linked QA receipt.

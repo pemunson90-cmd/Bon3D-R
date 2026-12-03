@@ -135,4 +135,3 @@ Screenshots are the unchanged JPEG Uint8Array bytes returned by documented
 filesystem-approved Copy-Item copied them into this QA directory. This was file I/O
 on captured bytes, not another capture method. The exact CK2 artifact hash stayed
 7A33EAF4BE472CD7D959F58A09F36D174C0599EBFA5A9D490DAF84987D39F4A7.
-
