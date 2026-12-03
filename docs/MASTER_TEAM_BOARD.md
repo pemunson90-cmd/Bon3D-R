@@ -78,12 +78,26 @@ continue forest arms and Great Beyond finale/Big Finish epilogue under Pat's
 run-with-defaults direction, not final design signoff. Lilith relays both for
 feedback. Bell Gardens stays rejected. C1 remains unused and unrerouted.
 
-**Additional owned sessions, do not duplicate or wait:** Lilith reports dispatch
-of the regional progress journal, existing Dead End/Mourning Wood NPC dialogue,
-and a read-only Astra High audit of current worker code. Those assignments are
-reserved to her native sessions. Exact chat/branch identities and receipts are
-not yet supplied here; this is dispatch testimony, not a verified running-state
-claim. All three local workers were notified. Independent production continues.
+**Additional owned sessions, do not duplicate or wait:** Lilith dispatched the
+regional progress journal, existing Dead End/Mourning Wood NPC dialogue and
+read-only Astra High current-code audit. One scoped app snapshot verified all
+three local turns in progress; their exact identities are below. No new session
+was launched by M. All local workers were notified and production continues.
+
+**Documentation/testing enforcement:** P52 is now recorded and sent to CK/HN/AC
+for their next checkpoints. M's stale HN count was mistakenly executed before
+review; it is an invalid expectation, not a gameplay defect. Actual run history
+stays visible. Before further checks, inspect exact source/package, dependencies
+and current intended IDs/rules. Stale/missing/unreviewed checks are NOT RUN until
+scoped repair. No broad rerun or separate de496cf tooling adoption. The matched
+source/hash, acceptance, real blockers and next action stay in each receipt.
+
+**Source ahead of Regions01:** HN2 occupied drying rooms source
+`04c925b7b74c00f8b30e27d8caae29a9db10428f` is assembled as
+`63aa502b187bd340e92de96419f4d7433d0938d0`; AC observed missing-arms UI correction
+`068f470da2b9db1ecca691bb6207e8d0ecfdbd5d` is assembled as
+`bad77a343033f1a4135045c0e68745793083f6c4`. They are not in the preserved Regions01
+HTML. HN2 actual candidate proof and the next combined package remain pending.
 
 ## Active production workers and interfaces
 
@@ -102,6 +116,35 @@ All start from C0 runtime via master `2123698`; none imports C1. Their launch
 PDD blob was `c2cf881f8fa9266fec543a1237a146da5009281f`. The current P50/P51
 amendment and spec pin below must be acknowledged before receipt delivery.
 No global model/account/config settings changed. Only M updates this board.
+
+| Lilith-dispatched owner / exact local chat | Branch and worktree | Verified turn / scope |
+|---|---|---|
+| J, `Add regional progress journal`, `01a239a3-dfb4-76f1-8792-e75599bbf600` | `codex/bon3d-regional-journal-20261202`; `C:/Users/Archi/Documents/Codex Homebase C/Dot-Bon3D-Regional-Journal-20261202` | Turn `01a239a3-e28a-7aa3-beea-41dcd2380b85` in progress. Read-only regional checklist from saved IDs, existing pause navigation. M receives source; no parallel journal by CK/HN/AC. |
+| N, `Add NPC memory dialogue`, `01a239a4-2557-7e82-8ad0-bb873328838c` | `codex/bon3d-npc-return-dialogue-20261202`; `C:/Users/Archi/.codex/worktrees/bon3d-npc-return-dialogue-20261202/Dot-Bon3D-Master-Layout-20261202` | Turn `01a239a4-2849-7743-89ae-66fcd312ca2a` in progress. Optional first/return dialogue for existing Dead End/Mourning Wood inhabitants, retain existing services. M receives; regional new NPCs remain their source owners. |
+| A, `Audit Bon3D/R production lanes`, `01a239a4-b283-75d2-bf4c-fb6dcc7f8b94` | Read-only current local worktrees, no assigned write branch | Turn `01a239a4-b4d2-7d41-bd2f-d71119d7d0ab` in progress. Reports actionable current code/evidence findings; M routes fixes to owners. No duplicated review worker. |
+
+J/N actual Git base readback: `3f1b4d5cf6f9e3a615ae416697928c4a88caf1ba`.
+App metadata initially named a different journal cwd; the table uses actual
+`git worktree list` path. This clerical correction changes no assignment.
+
+Next production lane transition: HN has prepared Great Beyond/finale using the
+managed worktree tool on isolated `codex/bon3d-great-beyond-20261202`, absolute
+path `C:/Users/Archi/.codex/worktrees/bon3d-great-beyond-20261202/Dot-Bon3D-Master-Layout-20261202`,
+from master source `bad77a343033f1a4135045c0e68745793083f6c4`. Exact worker remains
+`/root/heights_nile`, new production owner GB; HN2 native checkpoint is still
+pending in its preserved worktree. Setup/base/offline dependencies reported
+verified; no GB source yet at this snapshot. Reserve x2000..2380,z200..520; GB proposes supported city seam, M
+acknowledges receiving side before source commit. Scope: crafted observatory
+first route and earned return, physical antagonist phases using existing forms,
+arms/Wing/Heart, final skull transaction/speech, repeat-safe credits and free
+exploration. Observable done: ordinary input reaches/changes/exits the region,
+real encounter outcome earns skull last, interrupted/reloaded ending does not
+duplicate rewards or strand the player, remaining world stays reachable.
+`gb_` IDs and small domain delegates use the common engine/save/actions. Opening
+`complete` stays an opening milestone. Existing grip/pads/updrafts permit work
+now; true local gravity factor is an AC producer dependency, not implemented or
+advertised. No traveling companion/journal duplication. Full regional depth and
+30-hour requirement remain unfinished even after this bounded endpoint exists.
 
 | Connection / shared boundary | Both parties and acknowledgment | Fixed first/return contract and ownership |
 |---|---|---|

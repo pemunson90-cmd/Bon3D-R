@@ -53,6 +53,11 @@ older fallbacks. No union of independent lanes and no source-save overwrite.
   only that failed check, passed. Fourteen distinct relevant checks answered.
   Routes use disclosed prior-progress fixtures and ordinary simulated inputs;
   they are not a fresh manual campaign or duration observation.
+  **Preflight omission:** the obsolete count should have been identified before
+  execution and marked NOT RUN pending correction. Its recorded failure is an
+  invalid expectation, not a product failure. Pat's P52 now requires the manual
+  candidate/dependency/expectation review before every subsequent test. The
+  accidental run is preserved; it is not retroactively relabeled NOT RUN.
 - One 75-module production/single-file build passed. Assets are inlined; this
   is not a runtime network trace or hardware acceptance.
 - Previous foundation/C0 disk bytes matched committed blobs. The new artifact
