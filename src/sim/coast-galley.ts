@@ -86,7 +86,12 @@ export function appendCoastGalley(level: Level, b: Builder) {
     { id: 'ck_galley_return_in', at: v3(1288, 6, 314), to: v3(1290, 6, 362), yaw: Math.PI, checkpoint: 'ck_cp_galley', label: 'Return to the proofing balcony', needFlag: CK_GALLEY.done, hint: 'Mother Starter opens this receiving line after the cellar is clear.' },
   );
   b.prop('shopsign', 1264, 8.5, 316.8, Math.PI, .8, { text: 'PROOFING CELLAR / LIVE STARTER' });
+  b.prop('shopsign', 1288, 8.5, 316.8, Math.PI, .8, { text: 'CELLAR RECEIVING / OPENS INSIDE' });
   b.prop('shopsign', 1260, 3.4, 423, Math.PI, .8, { text: 'MOTHER STARTER / DO NOT FEED' });
+  sign('kitchen_junction', 1274, 6, 310, 'CELLAR / RECEIVING', [
+    'The proofing cellar is through the west hatch. Mother Starter opens the crumb bins only when you ask. The same hatch always returns to this kitchen.',
+    'The east receiving hatch is the high return. Clear her actual bins and report back to fix the flour rack across the cellar; that hatch then works both ways.',
+  ]);
   sign('flour_route', 1267, 0, 404.5, 'FLOUR RACK / FOLD', ['The flour sacks leave a low working gap. Fold to reach the next crumb bin. The far dough bench has a broad ramp.', 'Mother Starter opens the bins only when you ask. Report back after all three rats are clear. The entrance always stays open.']);
   sign('dough_route', 1304, 0, 393, 'DOUGH BENCH', ['The last crumb bin is on this proofing bench. Poke after its lunge, or roll hard through a clear line.', 'After reporting to Mother Starter, the flour rack rises toward the high kitchen return.']);
   for (const c of b.cols.slice(start)) if (!c.id.startsWith('ck_')) c.id = 'ck_galley_' + c.id;

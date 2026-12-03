@@ -334,3 +334,7 @@ P55 prioritizes one real offline New Game-to-finale/epilogue milestone while cur
 ## FG15 | Dec3 restart and regional comparison bar
 
 P57 authorizes this coordinator restart and the first connected-play checkpoint, with ready CK5 reception inside the existing Resort/Appetit scope. A single successful path is evidence for a seam or mechanic, not major-region completion. Compare inhabited choices, practical return loops, secrets and later ability uses against pinned research; do not expand empty acreage or reduce residents. Worker usage stops are real stops. New/separately restarted items need a concrete scoped packet for Pat through Lilith. Browser access failure does not block source assembly and does not authorize circumventing denied artifacts or controls.
+
+## FG16 | Resort/Appetit receiving-loop legibility
+
+Within P57 CK5 reception, expose the receiving destination on the kitchen side before it opens. Retain the ordinary cellar exit and two body-scale approaches; actual reported clearance raises the rack, changes the inhabitant and opens the two-way service connection. Journal counts one outcome and one physical reward. Specific layout/design/footage comparisons and their limits are in docs/checkpoints/connected-coast-cellar-20261203.md. This functional legibility choice is reversible; it does not ratify new canon or declare the two major regions complete.

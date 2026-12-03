@@ -4,6 +4,7 @@ import { CK_GALLEY, CK_GALLEY_RATS } from '../src/sim/coast-galley';
 import { MemoryKV } from '../src/sim/save';
 import { emptyInput } from '../src/sim/player';
 import { Bot, DT } from './bot';
+import { regionalJournal } from '../src/data/regional-journal';
 
 function go(b: Bot, x: number, z: number) { b.go(x, z, { tol: .3, guard: false, timeout: 22 }); b.brake(); }
 function use(b: Bot, x: number, z: number, label: string) { go(b, x, z); expect(b.g.prompt?.label).toContain(label); b.press('interact'); }
@@ -44,6 +45,17 @@ it('clears the requested proofing bins through the food-storage route, reports t
   expect(loaded.flags.has(CK_GALLEY.done)).toBe(true); expect(loaded.collected.has('ck_galley_funny')).toBe(true);
   expect(loaded.enemies.filter(e => CK_GALLEY_RATS.includes(e.def.id)).every(e => !loaded.enemyActive(e))).toBe(true);
   expect(loaded.level.rootWalks.find(w => w.flag === CK_GALLEY.done)!.col.on).toBe(true);
-  use(again, 1260, 420, 'Mother Starter'); expect(loaded.dialogue!.lines[0].text).toContain('No more footprints');
+  use(again, 1260, 420, 'Mother Starter'); expect(loaded.dialogue!.lines[0].text).toContain('No more footprints'); again.settle();
+  const records = () => regionalJournal(loaded.level, loaded).flatMap(r => r.entries);
+  expect(records().filter(e => e.id === CK_GALLEY.done)).toHaveLength(1);
+  expect(records().filter(e => e.id === 'ck_galley_funny')).toHaveLength(1);
+  expect(records().some(e => e.id === CK_GALLEY.active || CK_GALLEY_RATS.includes(e.id))).toBe(false);
+  // Revisit the real cupboard and both earned hatches after Continue, without granting a second reward.
+  go(again, 1267, 412); go(again, 1290, 412); go(again, 1308, 395); go(again, 1308, 382);
+  go(again, 1300, 382); go(again, 1287, 369); go(again, 1285, 360); go(again, 1285, 356);
+  expect([...loaded.collected].filter(id => id === 'ck_galley_funny')).toHaveLength(1);
+  go(again, 1290, 360); use(again, 1290, 362, 'flour-rack'); again.idle(.3);
+  use(again, 1288, 314, 'proofing balcony'); again.idle(.3);
+  expect(records().filter(e => e.id === CK_GALLEY.done || e.id === 'ck_galley_funny')).toHaveLength(2);
   expect(b.deaths + again.deaths).toBe(0); expect(g.player.caps.has('glide')).toBe(false); expect(g.localFavors()).toBe(0);
 });

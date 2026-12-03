@@ -6,7 +6,7 @@ destination, ability, return, input and ending a production contract. The
 [master board](MASTER_TEAM_BOARD.md) owns current assignments and actual builds.
 Pat's approval of the full assignment supersedes the earlier planning-only
 limit. Unresolved creative selections remain logged reversible defaults.
-**Source:** connected playtest source 4fef99ab100fd40d75b0fb245b950cdc72364bf8;
+**Historical baseline source:** connected playtest source 4fef99ab100fd40d75b0fb245b950cdc72364bf8;
 handoff c87b2c937390965332be4193f11a4b2df3a5cc03. The playable reaches the opening-act
 results and contains bounded districts beyond them. It does not contain a full campaign.
 See [connected evidence](checkpoints/connected-review-20261202.md),
@@ -70,6 +70,32 @@ Necropolis at `(154,0,-60.5)` and arrives at `(2015,0,230)`; its form/haul/Heart
 route earns an upper receiving return. The final encounter and Big Finish
 epilogue are not in Regions02. J's progress view and N's existing town greetings
 share this same candidate. Current evidence remains in the master board.
+
+Campaign01 `b2a86c8` additionally connects the actual GB encounter, explicit skull,
+reconciliation/credits and Big Finish epilogue, plus Forest Society/Root Ward and
+the occupied hotel. One normal-input simulation route from New Game reached the
+ending; native complete-route and duration acceptance remain open. Dec3 CK5 is
+a separately received source component, with exact package membership on the board:
+
+```text
+Resort veranda <-> occupied hotel: lowered-bed maintenance / Wing laundry loft
+                         \-> repaired service hatch <-> Appetit kitchen
+Appetit kitchen <-> proofing cellar entrance <-> Mother Starter / quiet refuge
+                                                  |           |
+                                     low flour route     broad bench approach
+                                                  \           /
+                                                   three bins
+                                                       |
+                              report -> physical flour rack -> high receiving
+                                                   <-> Appetit kitchen
+```
+
+The ordinary cellar exit stays available before accepting or completing work.
+Two body-scale approaches and the earned kitchen loop are a component of the
+pair, not complete major regions. The early kitchen junction advertises both
+cellar entry and locked receiving destination; actual clearance changes the
+resident, bins, rack, journal and return together. P57 compares the usefulness
+of these choices with actual reference layouts, never their count or acreage.
 
 The proposed Scareground maintenance line to Industrial remains unbuilt in this
 candidate. Resort/Appetit and Heights/De Nile now have the bounded pair links

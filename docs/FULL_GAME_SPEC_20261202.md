@@ -357,7 +357,7 @@ friends a current scene; no second postgame continent or mandatory grind.
 | Original arms, `ac_grip` | D forest source; AC safe visible haul lesson | Changed crossing, handling and later contextual combat | Source placement separable; actual candidate/evidence in board |
 | Ballast/underwater specialty | D Resort shallow course after shared control implementation | Seabed/salvage and flooded kitchen service route | Specified default, not yet implemented |
 | Companion cooperation | Post-opening story arrivals, contextual command lesson | Different regional physical opportunities, companions retain independent lives | Required later full-game feature, unimplemented |
-| Final skull/speech | Final antagonist resolution after other core body | Epilogue/free-play responses; no earlier skull-only gate | Required ending, unimplemented |
+| Final skull/speech | Final antagonist resolution after other core body | Epilogue/free-play responses; no earlier skull-only gate | Implemented GB02 candidate in Campaign01; connected simulation proof, native whole-ending and Pat acceptance open |
 
 D combat progression: keep responsive starter Poke, add an arms-enabled short
 followup chain and a directional/contextual handling attack, then use these in
