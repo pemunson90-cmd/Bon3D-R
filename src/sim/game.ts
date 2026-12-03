@@ -15,6 +15,7 @@ import { AIRFLOW, CLUTCH, ROTOR, FREIGHT, SERVICE, SERVICE_CATCH, SOCKET, PRESS,
 import { GripSystem } from './grip';
 import { backhandStrike } from './arms-combat';
 import { armsObjective } from './arms-grove';
+import { forestSettle, forestObjective, forestLines, forestHeart, forestInteract } from './forest-society';
 import { civicStatus, POSTAL_BOARD, POSTAL_ORDERS } from './civic';
 import { coastKitchenObjective, coastKitchenLines, coastKitchenStageReady } from './coast-kitchen';
 import { hnObjective, hnInteract, hnHeart } from './heights-nile';
@@ -233,6 +234,7 @@ export class Game implements BossHost {
   }
 
   private refreshWorld(snap: boolean) {
+    forestSettle(this);
     for (const c of this.level.crates) {
       if (this.flags.has('broken:' + c.id)) { this.broken.add(c.id); c.col.on = false; }
     }
@@ -291,7 +293,7 @@ export class Game implements BossHost {
   /** One-line nudge toward the next step, shown in the pause menu. Derived from progress, never stored. */
   objective(): string {
     const beyond = gbObjective(this); if (beyond) return beyond;
-    if (this.zone === 'ac_grove') return armsObjective(this.bones,this.flags);
+    if (this.zone === 'ac_grove') return forestObjective(this.bones,this.flags,this.collected) ?? armsObjective(this.bones,this.flags);
     if (this.zone === 'ck_pair') return coastKitchenObjective(this.flags, this.player.caps);
     const regional = hnObjective(this.zone, this.flags); if (regional) return regional;
     if (this.zone === 'industrial' && this.player.caps.has('glide') && this.flags.has(CLUTCH) && !this.flags.has(AIRFLOW)) return 'Optional: the Wing inspection on the upper edge starts the catch-bay extraction fan. Stay airborne through its three rings.';
@@ -1150,6 +1152,7 @@ export class Game implements BossHost {
   }
 
   private npcLines(id: string): Line[] {
+    const local=forestLines(id,this);if(local) return local;
     if (id === 'industrial_fitter' && this.flags.has(AIRFLOW)) return [{who:'Shift fitter',text:'Extraction is running. From the marked south lip of the grate, jump and hold Jump toward the upper belt. No more walking the whole ramp after a dropped part. Or a dropped customer.'}];
     if (id === 'industrial_fitter' && this.player.caps.has('glide')) return [{who:'Shift fitter',text:'You brought wings back. The inspection starts on the upper edge: three airborne gauges, no landings between them. Clear it and I can leave extraction running. Miss it and the catch floor will take you safely.'}];
     if (id === 'industrial_fitter') return [{who:'Shift fitter',text:this.flags.has(SERVICE)
@@ -1227,6 +1230,7 @@ export class Game implements BossHost {
     }
     hnInteract(this, consider);
     gbInteract(this, consider);
+    forestInteract(this,consider);
     const plantSite = this.nearbyPlantSite();
     const fitting = (pos: V3, label: string, fn: () => void) => {
       if (Math.abs(p.pos.y-p.r-pos.y)<.65) consider(pos,1.8,label,'lever',fn);
@@ -1352,6 +1356,7 @@ export class Game implements BossHost {
     this.emit({ t: 'rumble', a: 0.35 });
     if (hnHeart(this)) return;
     if (gbHeart(this)) return;
+    if (forestHeart(this)) { this.refreshWorld(false); this.save(); return; }
     const site = this.nearbyPlantSite();
     if (site) {
       const count = this.flags.size;

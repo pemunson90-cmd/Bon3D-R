@@ -20,6 +20,7 @@ import { ArmsGroveView, armsPickup } from './arms';
 import { CoastKitchenView, coastTexture } from './coast-kitchen';
 import { HeightsNileView, hnTexture } from './heights-nile';
 import { GreatBeyondView } from './great-beyond';
+import { ForestSocietyView } from './forest-society';
 import { buildTurnouts, railSpan, RAIL_WIDTH } from './rail-turnouts';
 import { PlayerView, FrancisView, BatView, LilithView, EnemyView, Mats, Speech, npcModel, cartModel, villainModel, vulnerableStars, bossTop } from './characters';
 import { RAIL_HALF_GAUGE, RAIL_HEIGHT, cartRiderLocal, cartPoint, cartPose } from '../sim/cart';
@@ -79,6 +80,7 @@ export class WorldView {
   private readonly coastKitchen: CoastKitchenView;
   private readonly heightsNile = new HeightsNileView();
   private readonly greatBeyond:GreatBeyondView;
+  private readonly forestSociety: ForestSocietyView;
   private readonly farScenery = new THREE.Group();
   hemi: THREE.HemisphereLight; sun: THREE.DirectionalLight; key: THREE.PointLight;
   sky: THREE.Mesh; moon: THREE.Mesh; mist: THREE.Mesh[] = []; clouds: THREE.Mesh;
@@ -131,6 +133,7 @@ export class WorldView {
     this.coastKitchen = new CoastKitchenView(game);
     S.add(this.industrial.group, this.coastKitchen.group, this.heightsNile.group);
     this.armsGrove = new ArmsGroveView(game); S.add(this.armsGrove.group);
+    this.forestSociety = new ForestSocietyView(game); S.add(this.forestSociety.group);
     const t0 = performance.now();
 
     // lights for characters and moving objects only (the world itself is baked and unlit)
@@ -274,6 +277,7 @@ export class WorldView {
     for (let i = 0; i < 6; i++) { const m = mk([at(torus(0.22, 0.05, 0xfff4d0, Math.PI * 1.2, 4, 8), 0, 0, 0)], glow); m.visible = false; S.add(m); this.dropMeshes.push(m); }
     for (const e of game.enemies) { const v = new EnemyView(e.def.kind, this.mats); S.add(v.root); this.enemies.push(v); }
     for (const n of L.npcs) {
+      if (ForestSocietyView.ownsNpc(n.id)) continue;
       const obj = npcModel(n.kind, this.mats);
       const baseY = n.pos.y + (n.kind === 'vampire' ? 0.12 : 0);
       obj.position.set(n.pos.x, baseY, n.pos.z); obj.rotation.y = n.yaw; S.add(obj);
@@ -547,6 +551,8 @@ export class WorldView {
     if (!title) this.activities.update(game, time);
     this.armsGrove.group.visible = !title;
     if (!title) this.armsGrove.update(game);
+    this.forestSociety.group.visible = !title;
+    if (!title) this.forestSociety.update(game,time);
     this.industrial.group.visible = !title;
     if (!title) this.industrial.update(game, time);
     if (!title) this.coastKitchen.update(game, time);
