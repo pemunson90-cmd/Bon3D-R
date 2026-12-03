@@ -121,3 +121,12 @@ a dry roll responds to Heart On and can be delivered through the sheet slot. The
 guest exchanges damp wrapping for dry cloth and opens the drying flue. Its loft
 returns to the existing mountain chute. These are new provisional local scenes,
 with no predecessor or final creative-canon claim. [Source and evidence](checkpoints/heights-nile-HN02-20261202.md).
+
+## Great Beyond local observatory candidate
+
+The observatory staff sight floating islands before night deliveries. A porter
+receives travelers, a junior astronomer operates the telescope and a cook works
+in the lower canteen. Moving the counterweight and seating the eyecup reopens
+the high receiving pad; the cook's blocked chimney becomes a Wing return after
+the stopper breaks. These are provisional current scenes, not predecessor lore
+or final design signoff. [GB source checkpoint](checkpoints/great-beyond-20261202.md).

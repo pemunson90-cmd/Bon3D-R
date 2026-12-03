@@ -3,8 +3,9 @@
 ## State
 
 Worker `/root/heights_nile` is now GB source owner under M after the usable HN
-source checkpoints. HN-02 native proof is still queued in its preserved HN
-worktree; no finished-region or duration claim. This new worktree was created by
+source checkpoints. HN-02 native delivery, reload and cave return are recorded in its preserved HN
+worktree at a41e759; guest reaction correction is separate source41c19e9. No
+finished-region or duration claim. This new worktree was created by
 the supported managed tool, then its exact detached base was checked before a
 branch was created. No other checkout was switched or edited.
 
@@ -14,7 +15,9 @@ branch was created. No other checkout was switched or edited.
 - Dependencies: pinned cache installation through `npm ci --offline --ignore-scripts` completed, 46 packages. No hooks or account/global changes.
 - Authority: Pat P50/P51 full-game assignment, P52 enforcement read from master
   `ef52bea` before any new check; prior full PDD/spec reading remains acknowledged.
-- No GB runtime implementation, package, test or native proof yet at this setup receipt.
+- GB-01 observatory source is created and integrated in this worktree. Current
+  typecheck and two inspected scoped simulation checks pass. No GB package or
+  native proof yet. The source boundary below supersedes the initial setup state.
 
 ## Approved production objective
 
@@ -70,8 +73,101 @@ unreviewed checks are NOT RUN. Only fix/run the affected question. The separate
 `de496cf` tooling is not imported. Native input remains documented CUA at a
 coordinated private loopback slot; physical Fold/controller/audio are separate.
 
-Complete the queued short HN-02 native checkpoint when M releases the slot. In
-parallel, author GB observatory geometry and its real first/return route in this
-new worktree. Then integrate the already approved small hooks and continue to the
-antagonist/skull/credits transaction. No blocker prevents independent source work.
+Continue the antagonist/skull/credits transaction after this usable GB-01 source
+boundary. Package a distinct isolated GB candidate and coordinate a short native
+slot with M. Do not rerun unaffected HN or common suites. No blocker prevents independent source work.
 Full regional depth and meaningful 30-hour completion remain open master work.
+
+## GB-01 source boundary
+
+The first region now has three provisional local inhabitants: a four-footed night
+porter, long-necked junior astronomer with an oversized eyepiece and a canteen
+cook. Each has a distinct rendered silhouette, faces nearby arrivals and responds
+to actual local outcomes. The observatory sights floating islands for night
+transport. Its jammed counterweight holds up the viewing bridge. Hauling the real
+shared grip target lowers that bridge; Heart seats the loose eyecup, turns the
+instrument and opens a real Wing draft. Landing on the high pad earns its return
+chair above the original receiving terrace, with a physical descent and two-way
+return. Missed first launches land in a walkable recovery bowl.
+
+Optional route: the cook's chimney has a stone stopper in a low service passage.
+Torso Rev breaks the existing rubble collider. Hot steam and the cook's reaction
+match the persisted open chimney, which lifts Wing to a receiving return. A single
+Funny Bone waits beyond the obstruction; four fragments mark distinct routes.
+No arbitrary collection quota, repeated switches or new input action.
+
+The exact Game signatures reported to M are implemented: `gbObjective(game)`,
+`gbInteract(game,consider)`, `gbHeart(game)`, `gbStep(game,dt)`, and
+`gbRestore(game,reset=false)`. Restore runs at runtime reset and reward repair.
+Own level append, zone, renderer and prop dispatch are additive. The Tributary
+renderer skips `gb_` bridges because the own view matches their collider. Preserve
+M's existing `ac_` treatment when composing this single-line extension.
+
+### Current IDs for the master journal
+
+| Durable outcome | Meaning | Counting treatment |
+|---|---|---|
+| `gb_counterweight_seated` | Actual arms haul lowered bridge | Intermediate, do not count again |
+| `gb_observatory_aligned` | Heart seated eyecup and opened draft | Intermediate, do not count again |
+| `gb_upper_reached` | Actual grounded upper pad reached | One completed observatory route |
+| `gb_canteen_vented` | Real stopper broken, cook and chimney work | One completed resident task |
+| `gb_funny_oven` in collectedIds | Finite optional Funny Bone | Existing collectible category |
+| `broken:gb_oven_plug` | Shared crate engine persistence | Derived source of canteen outcome, no extra credit |
+
+Zone `gb_observatory`: checkpoints `gb_cp_receiving`, `gb_cp_weight`,
+`gb_cp_instrument` (haul required), `gb_cp_upper` and `gb_cp_home_high` (upper
+required), `gb_cp_canteen`. Reserved `gb_final` is not yet an implemented finale.
+No finale credit, skull, credits or speech exists in GB-01.
+
+### Scoped precheck and actual evidence
+
+Before execution, read the exact domain source, small core diff, current motor,
+GripSystem, pad/draft, checkpoint/door code, tests and installed versions:
+TypeScript7.0.2, Vitest5.1.2, three0.187.0. Current typecheck passed. The initially
+authored test used `chargeHeld`; inspection caught it before execution and corrected
+it to the existing `charge` input. No stale global collection-count test was run.
+
+Two relevant checks answer physical route/persistence and canteen/landing support.
+The first run found a real pad placement defect: it fired while the body was still
+under the inspection roof. Move the pad beyond the roof; the next run traversed
+the launch, haul, bridge and Heart outcome. Its remaining failed Wing attempt was
+a test controller error: zero direction still glides forward in the current motor.
+Correct the check to steer above the draft until high enough, then to the landing.
+Only that failed route was rerun and passed, including saved upper return both ways.
+
+The canteen check first tried to walk upright into the authored low lintel. Correct
+its input order to fold before the obstruction as the dialogue directs. The next
+run broke the stopper through actual Rev, saved/reloaded the draft state, and
+checked every new door destination/checkpoint for support and upright clearance.
+It passed and was not rerun. These invalid harness assumptions are separate from
+the real premature launch defect. Old Quay collectible identity survives the route.
+The public source seam has actual expected prompt and support in that same check;
+all receiving points include `(154,0,-58.5)` safely west of the canal.
+
+### Quality comparison and remaining gap
+
+Read the full supplied footage report plus full Tooie/hardware, shortcuts and
+Metroid reports. Their recorded samples, not personal full-video claims, inform
+this authored work: Mario64 3:25-3:27 keeps next footing readable after a hazard;
+SonicAdventure7:50 motivates a broad landing after speed; BOTW2:30-2:32 motivates
+safe foreground at a vista; Conker25:48 and Dippy0:58.4/1:12.2 motivate physical
+recipient reactions. Prime4:35/4:44 and the sourced Tallon return distinguish form
+clearance from the reward of recognizing home from above. None proves GB's camera,
+feel or console quality. Real GB browser composition and character performances
+remain unobserved; only HN's own package has native evidence.
+
+The region is still a short first route and one optional resident task. It lacks
+full society depth, authored later returns, real gravity integration and the entire
+antagonist/reconciliation/free-play ending. Planned2.75h and full30h are not measured
+or satisfied. Physical Fold/controller/audio remain unaccepted. Next is actual
+phased encounter implementation, not a proposal-only handoff.
+
+### Selection and rollback
+
+Select `src/sim/great-beyond.ts`, `src/render/great-beyond.ts` and their small Game,
+level, props, World and own bridge exclusion hooks; scoped test/docs accompany the
+source. Preserve master profile/build, journal, other lane hooks and IDs. No GB
+candidate boot or artifact exists at this source boundary. Omit these additions to
+roll back; move any GB checkpoint save to `cp_central` before omitting its region.
+Stored unknown `gb_` flags can remain. No cloud, push, deletion, deployment, C1,
+new schema, Player change or new framework.

@@ -10,6 +10,7 @@ import { appendTributary, type RootWalk } from './tributary';
 import { appendCountingRoom } from './counting-room';
 import { appendIndustrial } from './industrial';
 import { appendHeightsNile, hnZone } from './heights-nile';
+import { appendGreatBeyond, gbZone } from './great-beyond';
 import { appendCivic } from './civic';
 import { appendCoastKitchen } from './coast-kitchen';
 import { appendInteriors } from './interiors';
@@ -70,6 +71,7 @@ const HOLLOW_PORCH = { x0: -56.6, z0: -13.4, x1: -51.4, z1: -8, y: 8 };
 export const ZONE_NAMES: Record<string, string> = {
   ac_grove: 'Mourning Wood / Graft Beds',
   ck_pair: 'Dead Sea Resort / Bone Appetit',
+  gb_observatory: 'The Great Beyond / Night Observatory', gb_final: 'The Great Beyond / Appointment Deck',
   hn_heights: 'Bone Chilling Heights', hn_nile: 'De Nile / Cold Store', hn_linen: 'De Nile / Drying Rooms',
   industrial: 'Industrial Reanimation / Fitting Line',
   counting: 'Financial Crypt / Counting Room',
@@ -89,6 +91,7 @@ export const ZONE_NAMES: Record<string, string> = {
 };
 
 export function zoneAt(p: V3, prev: string): string {
+  const beyond = gbZone(p); if (beyond) return beyond;
   if (p.x > 1090 && p.x < 1400 && p.z > 200 && p.z < 450) return 'ck_pair';
   const heightsNile = hnZone(p); if (heightsNile) return heightsNile;
   if (p.x > 590 && p.z > -5 && p.z < 45) return 'industrial';
@@ -657,5 +660,6 @@ export function buildLevel(): Level {
   appendIndustrial(level, B);
   appendCoastKitchen(level, B);
   appendHeightsNile(level);
+  appendGreatBeyond(level);
   return level;
 }

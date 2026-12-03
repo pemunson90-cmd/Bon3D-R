@@ -54,7 +54,7 @@ export class TributaryView {
       mesh.position.copy(pos); this.group.add(mesh); this.objects.push({mesh,shown}); return mesh;
     };
     for (const {flag,col} of game.level.rootWalks) {
-      if (flag.startsWith('hn_')) continue;
+      if (flag.startsWith('hn_') || flag.startsWith('gb_')) continue;
       const parts: THREE.BufferGeometry[] = [];
       for (let rib = -3; rib <= 3; rib++) {
         const points = Array.from({length: 11}, (_, i) => {

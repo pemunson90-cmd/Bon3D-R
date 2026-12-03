@@ -251,3 +251,14 @@ is not completion credit. The room and dry guest wrapping are provisional local
 scenes. Existing arms, inputs, save schema and movement rules are unchanged.
 The observed HN-01 cave camera issue is resolved through its authored arrival and
 terrain clearance, not a global camera change. [Current HN checkpoint](docs/checkpoints/heights-nile-HN02-20261202.md).
+
+## Great Beyond first observatory source, 2 December 2026
+
+The first route chooses a working night-transport observatory rather than a new
+cosmic mythology: real counterweight haul, telescope eyecup, launch/draft and an
+earned return above receiving. Other considered physical purposes were an
+obituary-photo studio and a planetarium performance; neither is canon. The
+optional cook's chimney changes a working resident service and a return route.
+Role labels and scene facts are provisional; no antagonist identity or predecessor
+plot is introduced. Real gravity remains AC-owned, while current pads/drafts make
+this source usable. [GB checkpoint](docs/checkpoints/great-beyond-20261202.md).
