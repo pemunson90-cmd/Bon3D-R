@@ -40,9 +40,9 @@ it('plays from New Game through the recovered skull and epilogue, with earned sa
   b.idle(.5);b.go(-65.6,.4);pulse();b.idle(1);b.go(-71.4,1.4,{tol:1.2});b.go(-77.9,-1.4,{timeout:16});pulse();b.idle(2.2);
   b.go(-81.5,0);b.go(-86.6,0,{tol:1.5,until:p=>p.g.mode==='complete'||p.g.sliceComplete});b.settle();expect(g.sliceComplete).toBe(true);g.continueExploring();
   b.go(-81,0);b.go(-72,.5);b.go(-66.4,-1.2,{tol:1.2});b.go(-58,0);b.go(-50.4,0);b.go(-24,0);b.go(-21,1.9);b.brake();b.press('interact');b.idle(1);
-  expect(g.flags.has('lever_west')).toBe(true);b.go(-15,0);b.go(0,0);b.go(15,0);b.go(22,0);b.go(32,0);b.go(50,0);b.go(57.1,-3.6,{tol:.35});b.brake();
+  expect(g.flags.has('lever_west')).toBe(true);b.go(-15,0);b.go(0,0);b.go(15,0);b.go(20,2.4);b.go(23,2.4);b.go(24.2,.4);b.go(28.4,0);b.go(32,0);b.go(50,0);b.go(55.5,0);b.go(57.4,0);b.go(57.1,-3.6,{tol:.35});b.brake();
   expect(g.prompt?.label).toBe('Board night post to Necropolis');b.press('interact');b.ride('left');mark('Night post');
-  b.go(137,-60);b.go(137,-66);b.go(137,-83);b.go(142,-86);b.fly(155.4,-86,{tol:.8});b.brake();b.press('interact');expect(g.flags.has('civic_roof')).toBe(true);
+  b.go(137,-60);b.go(137,-66);b.go(137,-83);b.go(142,-86);b.fly(155.4,-86,{tol:.8});b.brake();b.go(155.4,-86,{tol:.2});b.brake();b.press('interact');expect(g.flags.has('civic_roof'),b.where()).toBe(true);
   b.go(155,-78);b.go(155,-60);b.go(161,-60);b.go(161,-69);b.press('form');b.go(161,-80,{tol:.3});b.brake();b.press('interact');expect(g.flags.has('civic_canal')).toBe(true);
   b.go(161,-69);b.go(161,-60);b.press('form');b.go(146,-60);b.go(146,-69.15);use('civic_office_in');b.go(459,347.1,{tol:.3});b.brake();b.press('interact');b.settle();expect(g.flags.has('civic_permit')).toBe(true);
   b.go(460,355.9);use('civic_office_out');b.go(156,-67);b.go(161,-71);b.go(176.6,-71);b.go(176.6,-66.5);b.go(189,-66.5);use('wood_in');mark('Mourning Wood');
@@ -50,7 +50,7 @@ it('plays from New Game through the recovered skull and epilogue, with earned sa
   b.go(311,-168);b.go(333,-168);b.go(335.9,-179.6);use('ac_wood_in');
   b.go(351,-213);b.go(351,-230);b.go(349,-230);b.go(365,-239);b.go(396,-258);b.go(408,-264);b.go(419,-276);b.go(422,-282);b.settle();expect(g.bones.has('arms')).toBe(true);mark('Original arms');
   b.go(419,-276);b.go(408,-264);b.go(396,-258);b.go(365,-239);b.go(349,-230);b.go(351,-213);b.go(342,-204);use('ac_wood_out');
-  b.go(333,-168);b.go(311,-168);b.go(298,-168);b.go(291,-170);use('wood_out');b.go(176.6,-66.5);b.go(176.6,-71);b.go(160,-71);b.go(154,-60.5);use('gb_in');
+  b.go(333,-168);b.go(311,-168);b.go(298,-168);b.go(291,-170);use('wood_out');b.go(176.6,-66.5);b.go(176.6,-71);b.go(160,-71);b.go(155,-71);b.go(155,-65);b.go(154,-60.5);use('gb_in');
   move(2021,235);move(2033,244);move(2036,246);step({form:true});move(2046,246);step({form:true});
   for(let i=0;i<700;i++){const p=g.player,dx=2056-p.pos.x,dz=250-p.pos.z,d=Math.hypot(dx,dz);if(p.grounded&&p.pos.y-p.r>4.8&&d<1.1)break;step({mx:dx/Math.max(1,d),mz:dz/Math.max(1,d),jumpHeld:true});}
   expect(g.player.pos.y-g.player.r).toBeCloseTo(5,1);move(2061,252.75);step({interact:true});expect(g.grips.hold?.id).toBe('gb_counterweight');
