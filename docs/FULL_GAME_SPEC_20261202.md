@@ -1,7 +1,7 @@
 # Bon3D/R full-game working specification | 2 December 2026
 
 **Production scope, first checkpoint. Not a finished game or measured duration.**
-Authority: P01-P54 in the [full PDD](Bon3D-R_PDD_v0.4.md), latest Pat instruction
+Authority: P01-P56 in the [full PDD](Bon3D-R_PDD_v0.4.md), latest Pat instruction
 citing `Sentinel_08b422480fc0819193d98661a09559f2`, [master map](MASTER_WORLD_MAP_20261202.md),
 [decisions](../DECISIONS.md), [continuity](CONTINUITY.md) and
 [live finite-session board](MASTER_TEAM_BOARD.md). P50 authorizes the full local
@@ -14,6 +14,13 @@ artistic approval. The original PDD's brainstorm pool is preserved, not silently
 converted into a requirement to implement every reference mechanic. Changes to
 direction are recorded explicitly and relayed through Lilith. Actual scene lore
 enters CONTINUITY only when implemented, not because it appears in this spec.
+
+P55 sets the immediate production order: connect New Game, the real finale and
+epilogue with the current systems, then keep increasing regional depth in parallel.
+P56 preserves usable and mostly completed components at the current usage boundary.
+Neither direction reduces the content or acceptance criteria below. The board's
+compact resume checkpoint is the starting point after any interruption; reuse its
+current evidence and immutable packages instead of broad retesting or rebuilding.
 
 ## 1. Player promise, audience and completion
 

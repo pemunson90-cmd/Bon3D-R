@@ -326,3 +326,7 @@ The protagonist remains silent before skull acquisition. The existing unnamed
 figure is overcome, without inventing its identity or predecessor history.
 Great Beyond confrontation and Big Finish epilogue remain reversible defaults.
 The late arena return has no opening-act prompt. [GB checkpoint](docs/checkpoints/great-beyond-20261202.md).
+
+## FG14 | Rapid connected campaign and reset-ready checkpoint | 2 December 2026
+
+P55 prioritizes one real offline New Game-to-finale/epilogue milestone while current owners expand content in parallel. P56 requires reversible source/WIP and exact evidence receipts now at the reported usage boundary, followed by continued work. No scope reduction, polish wait, broad retest, new session or release acceptance follows. The master board is the single resume source. AC retains the distinct root-district reservation x340..510,z-480..-320; exact first/return seams must accompany source. Forest arms, Great Beyond finale and Big Finish epilogue remain reversible defaults.

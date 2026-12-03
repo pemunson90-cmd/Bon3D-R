@@ -1,11 +1,70 @@
 # Bon3D/R shared master team board
 
-Full-game production snapshot: **2 December 2026, 9:39 PM ET (UTC-05:00)**.
+Full-game production snapshot: **2 December 2026, 9:51 PM ET (UTC-05:00)**.
 Earlier inventory/access receipts remain dated below. This session is continuing.
 Host verified as `METAWEAVE`. This is a finite coordination receipt, not a live monitor.
 Reporting route: **teams -> master coordinator -> Lilith Dot -> Pat**.
 
-## Owner-ready report for Lilith to relay
+## Compact resume checkpoint, P55/P56
+
+**Resume here. Work continues.** P55 rapid prototyping and P56 reset-readiness
+were cascaded to all three current owners. No new session, pause, reset or public
+action. First connect offline New Game to the real finale and epilogue while
+regional inhabitants, quests, secrets and returns grow in parallel. Use reversible
+defaults and minimum current boot/progression/save/integration checks. The full
+PDD, comparable depth, measured meaningful 30 hours and Pat's acceptance remain
+open. Earlier dated snapshots below are history, not instructions to rerun work.
+
+Master worktree: `C:/Users/Archi/Documents/Codex Homebase C/Dot-Bon3D-Master-Layout-20261202`.
+Branch: `design/master-layout-20261202`. Current application source:
+`f506a42673abb64493f05bea86ef1800f4979208`. Source was clean before this docs
+checkpoint. GB02 finale was received as `449004af5eb52a869ed5309387e536e07703313e`;
+native forest was received as `f506a42673abb64493f05bea86ef1800f4979208`.
+Shared Game/World hooks preserve all existing domain delegates, Backhand, J/N
+and the dedicated region renderers. Neither new component is in Regions02 HTML.
+
+| Lane / recoverable state | What works and evidence | Pending and first concrete resume action |
+|---|---|---|
+| M combined package `ff7b17bd005c2ece6f754f53efb99c7d56bd7122` | `build/Bon3D-R-Connected-Regions-02-20261202.html`, 1,385,748 bytes, SHA256 `7506f79cf5183e977051b291952a197d78eb225ef3dc7263e155d4c432b9b75e`. Contains Q/R, arms/Backhand, CK3, HN2/reaction, GB01 observatory, J/N, recovery/discovery fixes. Typecheck, six distinct current scoped checks and build passed. Native combined observation NOT RUN; Regions01 proof belongs to its older bytes. | GB02 and forest are source ahead. First register their finite earned journal outcomes, select CK4 plus its correction, then one reviewed connected progression/save check and a new campaign package filename/profile. Do not overwrite Regions02 or call an endpoint fixture New Game proof. |
+| AC source `013c25e229e24d870987cb7f8ce232bdd0d2c771`; package/docs `b2a2cf600d65a4f435bd79acc6a6691255359c38` | Isolated `build/Bon3D-R-Forest-Society-20261202.html`, 1,310,288 bytes, SHA256 `3a2ccfdba33826d1c89646eacc951185d6a2b013386017ba474ca77a1af57988`. Three native rigs, Heart intake plus real arms haul, visible recipient changes, Wing/reward/brace and reversible walk/draft return. Four scoped checks, typecheck/build. Clean reported; native forest proof pending. | Master has source only. Continue distinct inhabited root-space torso transport in reserved x340..510,z-480..-320. Publish exact graft-bed north entry/return and keep ordinary outward exit. No seed/water duplicate. Gravity/underwater are separate shared AC dependencies, not yet implemented. |
+| CK source-only `26e37a0849f4dc5b002a3111fad4005f69d6f98d` | New occupied hotel bed/laundry route: no-Wing maintenance and Wing loft routes, both service-hatch directions, finite reward, repeat-safe repair and Continue. Two current route checks, typecheck and 72-module build passed. No CK4 standalone/native proof. Owner is correcting incidental Windows-decoding changes in Game.ts; include that correction or only the two intended additive hook lines. | First assemble CK4 with correction and register one `ck_hotel_air_separated` outcome plus physical `ck_hotel_tip`. Quiet/draft are configurations, not extra quests. CK3 remains the known-good isolated artifact/native proof below. Continue regional content; mandatory underwater route waits AC motor contract. |
+| GB source `480418a4aaa8cc521eb4c157a34fa3f718d02d0e`; package `32b1b8c3b0333a55d7ca32e9aced3d0ccd82899d` | Isolated GB02 HTML, 1,379,120 bytes, SHA256 `8fa2db9b17845562ed622d99fa759e086b0ec75f093eb2d3294b677f62fbece0`. Physical phased finale, explicit skull, speech/reconciliation, credits and Big Finish return. Two conditional simulation checks passed. Native WebGPU arrival/movement, Q telescope change and reload observed from labeled fixtures; rendered defeated terrace does not prove native fight/skull/credits. | First receive exact native receipt and tiny Poke discriminator (`player.strikeKind === 'poke'`) for shared Backhand compatibility. Then send independent permitted Scareground/Industrial packet to M for exact base/seam arbitration. No C1 read/import/derivation. HN regional depth stays owned and unfinished. |
+
+Exact continuing owner locations, without branch switching:
+
+- AC `/root/anatomy_core`, branch `codex/bon3d-anatomy-core-20261202`, worktree `C:/Users/Archi/.codex/worktrees/bon3d-anatomy-core-20261202/Dot-Bon3D-Master-Layout-20261202`; linked `docs/checkpoints/forest-society-20261202.md`.
+- CK `/root/coast_kitchen`, branch `codex/bon3d-coast-kitchen-20261202`, worktree `C:/Users/Archi/.codex/worktrees/bon3d-coast-kitchen-20261202/Dot-Bon3D-Master-Layout-20261202`; linked `docs/checkpoints/coast-kitchen-ck4-20261202.md`. Preserved CK3 package `build/Bon3D-R-Coast-Kitchen-CK3-20261202.html`, SHA256 `31aa60ac910698e7e7eb3b18221dffddf9167ba7129cecb888a12bba7131e07c`, native receipt `6878565ae8239db717aa2f81c09a1389aebd523c`.
+- GB/HN `/root/heights_nile`, branch `codex/bon3d-great-beyond-20261202`, worktree `C:/Users/Archi/.codex/worktrees/bon3d-great-beyond-20261202/Dot-Bon3D-Master-Layout-20261202`; linked `docs/checkpoints/great-beyond-20261202.md`. HN remains preserved on `codex/bon3d-heights-nile-20261202` at the analogous `bon3d-heights-nile-20261202` worktree; native HN2 receipt `a41e75908d6c6a6953e2ff9484054ae9206fc36a`.
+
+CK4 text-preservation correction is now committed as
+`f3347f082cdf636cea9dc6b51b4f010089375767`. Select it together with `26e37a0`;
+the two intended Game additions are byte-equivalent to the old source when
+removed. No gameplay change or redundant rerun. CK reports a clean worktree.
+
+GB closed its native tab/server. The new forest isolated observation may use the
+next bounded slot; it does not block M assembly. C, J, N and audit A are completed
+and retain exact stops/receipts below. Do not restart or duplicate those sessions.
+M owns journal memberships and assembly; AC owns native forest cast.
+
+Preserve Regions02, Regions01, Foundation, C0 and all isolated packages/save
+profiles. Current source is not automatically current HTML. Existing c5ca17b
+must always be paired with corrective d81af91, both already in master history.
+Reuse current receipts. Stale totals, missing dependencies and unavailable
+hardware checks are NOT RUN with reason; executed mistakes stay in history.
+No whole-game, duration, Fold/controller/audio or Pat acceptance claim.
+
+**Resume access:** read this exact absolute master path or run `git show
+design/master-layout-20261202:docs/MASTER_TEAM_BOARD.md` from an adjacent
+worktree. Resolve this board's commit with `git log -1 --format=%H
+design/master-layout-20261202 -- docs/MASTER_TEAM_BOARD.md`. No branch switch.
+
+**Lilith relay:** recoverable source and known-good packages are checkpointed.
+Finale and forest source are assembled; the combined HTML predates them; new
+coast depth is separately committed and awaiting its narrow correction. Continue
+the connected end-to-end milestone now. This is a finite state receipt, not a
+promise of background work after the session ends.
+
+## Owner-ready report for Lilith to relay, earlier Regions02 snapshot
 
 **Authority and state:** Pat explicitly approved the complete full-game assignment
 and done criteria in the current instruction, citing

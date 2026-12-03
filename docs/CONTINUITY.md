@@ -161,3 +161,7 @@ Alpha2 and Lilith, then can return to The Big Finish together and continue explo
 Their present reconciliation promises a conversation tomorrow rather than restoring
 an invented full personal history. These are local candidate scenes pending Pat,
 not final creative signoff or proof of a complete game.
+
+## Native forest society source assembled
+
+Mrs. Phipps occupies the landing bend, Alf is physically caught at the high intake, and Celia tends the medicinal crop. Heart frees the intake; the recovered arms draw the outlet. Their combined effect feeds the roots/crop and opens a Wing return to the old fork. The released brace can support a walking branch or a raised branch/draft, changed from the safe porch. These provisional native scenes were assembled from AC source013c25e, not imported from Forest Study02. No Widow Wicker, Rowan, bell theme or prototype runtime becomes canon. Combined native play and Pat creative acceptance remain open.
