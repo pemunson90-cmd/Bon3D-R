@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>CK2 disclosed near-boundary fixture</title>
+<style>html,body{margin:0;height:100%;background:#edf0e5;color:#173c43;font:15px system-ui}header{padding:8px}button{font:14px system-ui;margin:3px;padding:6px}iframe{width:100%;height:calc(100% - 126px);border:0}p{margin:3px}</style>
+<header><b>CK2 position-only fixture. Source 4863529; exact package 7A33EAF4...F4A7.</b>
+<p>Continue inside the unchanged candidate first. Buttons use its existing debug teleport to set a disclosed near-boundary position. They grant no CK flags, rewards or capabilities. These are not traversal completions.</p>
+<button data-place="city">City launch approach</button><button data-place="hotel">Hotel supports view</button><button data-place="catch">Before high Heart catch</button><button data-place="road">Lower service cage view</button>
+<p id="status">No position applied. Existing isolated CK2 save is used.</p></header>
+<iframe id="candidate" src="Bon3D-R-Coast-Kitchen-20261202.html" title="Exact unchanged CK2 candidate"></iframe>
+<script>
+const places={city:[137.2,1,-61,-Math.PI/2,.36],hotel:[1195,7,307,2.04,.2],catch:[1201,22,300,Math.PI,.36],road:[1185,1,258,Math.PI/2,.36]};
+for(const button of document.querySelectorAll('button'))button.onclick=()=>{
+ const win=document.getElementById('candidate').contentWindow,api=win.__bon3dr;
+ if(!api||api.game.mode!=='play'){document.getElementById('status').textContent='Continue the exact candidate first, then choose the position.';return;}
+ const before=JSON.stringify([...api.game.flags].sort());api.tp(...places[button.dataset.place]);
+ const changed=before!==JSON.stringify([...api.game.flags].sort());
+ document.getElementById('status').textContent='Disclosed position: '+button.textContent+'. Flags '+(changed?'changed during settling; inspect result':'unchanged')+'. Full route traversal is not established.';
+ win.focus();
+};
+</script>

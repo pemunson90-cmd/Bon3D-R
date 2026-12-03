@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>CK local route fixtures</title>
+<style>body{font:20px system-ui;max-width:850px;margin:50px auto;background:#edf0e5;color:#173c43}button{padding:18px;margin:12px;font-size:20px}p{line-height:1.5}</style>
+<h1>CK2 local route fixtures</h1><p>Exact source 4863529. Exact package SHA256 7A33EAF4BE472CD7D959F58A09F36D174C0599EBFA5A9D490DAF84987D39F4A7.</p>
+<p>These disclosed post-Lilith fixtures write only the isolated coast-kitchen-20261202 profile. They do not prove an end-to-end campaign. No CK objective or return reward is granted.</p>
+<button id="city">Prepare public city arrival</button><button id="roof">Prepare public roof return</button>
+<p id="status">Choose a fixture, then continue the exact candidate.</p><a href="Bon3D-R-Coast-Kitchen-20261202.html">Open exact CK candidate</a>
+<script>
+const profile='coast-kitchen-20261202.';
+function prepare(checkpointId){
+ const data={schemaVersion:1,checkpointId,boneIds:['lumbar','sword','legs','wing','kissmark'],skillIds:[],defeatedBossIds:['francis','bat','lilith'],unlockedStationIds:['stationA','stationB'],collectedIds:[],loreIds:[],tutorialIds:[],flags:['rail_unlocked','gong_arena','latch_gate','latch:plate_world'],sliceComplete:true,form:'torso',maxHealth:4,playTime:0};
+ const previous=localStorage.getItem(profile+'bon3dr.save.v1');
+ if(previous)localStorage.setItem(profile+'review.previous.'+Date.now(),previous);
+ localStorage.setItem(profile+'bon3dr.save.v1',JSON.stringify(data));
+ localStorage.setItem(profile+'bon3dr.save.bak',JSON.stringify(data));
+ document.getElementById('status').textContent='Prepared '+checkpointId+'. CK objectives remain uncompleted. Open the exact candidate and choose Continue.';
+}
+document.getElementById('city').onclick=()=>prepare('cp_central');
+document.getElementById('roof').onclick=()=>prepare('ck_cp_roof');
+</script>

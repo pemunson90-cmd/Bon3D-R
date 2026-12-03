@@ -10,7 +10,7 @@ receiving assembly owner M (`/root`). No cloud, push, merge or deployment occurr
 | Checkpoint | Source SHA | Package | SHA256 | Status |
 | --- | --- | --- | --- | --- |
 | CK1 | 4f1fe454b67cd3bdc2ffdfca7df230a87d4375fd | `build/Bon3D-R-Coast-Kitchen-20261202-observed-4f1fe45.html` | 9052FA5E9B8ADB45910B6DA2D14702D38C1C0A696623B2B02F5E4C06A1716F4B | Observed, superseded by source fixes; retained intact |
-| CK2 | 4863529e9a1b3c16d9054658f2788759bc830c07 | `build/Bon3D-R-Coast-Kitchen-20261202.html` | 7A33EAF4BE472CD7D959F58A09F36D174C0599EBFA5A9D490DAF84987D39F4A7 | Built after repairs, native visual/return check pending |
+| CK2 | 4863529e9a1b3c16d9054658f2788759bc830c07 | `build/Bon3D-R-Coast-Kitchen-20261202.html` | 7A33EAF4BE472CD7D959F58A09F36D174C0599EBFA5A9D490DAF84987D39F4A7 | Observed repaired seam/supports and native Heart/lift/Continue after disclosed position-only setup |
 
 Both are NEW locally generated candidates from C0 ancestry. No denied C1 source,
 artifact or derivative was used. The preserved CK1 package is still the copy in
@@ -43,7 +43,8 @@ colliding tower walls and supports reaching the local terrain under the high hot
 route. Breakfast now takes the open courtyard detour, with its ground arrow moved
 accordingly. The new occupied cold-store interior has a tide entrance, push-scale
 task, finite reward and earned permanent receiving exit into the kitchen court.
-None of those CK2 visuals has yet been observed through CUA.
+The repaired seam and hotel supports were subsequently observed in CK2. The cold-store
+interior visuals remain unobserved. See the separate CK2 observation below.
 
 ## Bounded source verification
 
@@ -81,6 +82,57 @@ multi-hour finish and not the required 30+ hour complete game. Rollback source t
 or the base through a separate integration worktree/commit, never a destructive reset
 of active work. The preserved CK1 artifact is the exact visual comparison point.
 
-Next action: coordinate a new browser turn after other workers, serve only CK2 in
-its own directory on port 5183, observe revised seam/supports and the full return
-with ordinary inputs, then continue region work with the agreed anatomy interface.
+Next action: consume the approved AC source-only dependencies, then author the
+separate coast salvage/cave loop with optional arms return. Keep CK2 immutable.
+
+## CK2 bounded native observation
+
+On 2 December, beginning at 21:06 local time, the exact CK2 copy under
+`build/coast-kitchen-ck2-preview/` was served only on 127.0.0.1:5183. Documented CUA
+used new Chrome tab 547345459. The tab was closed and server session 28405 stopped.
+Only this new candidate was opened. No browser evaluation, console, CDP, Playwright,
+synthetic input or alternate browser route was used.
+
+An initial ordinary held-key approach from the city checkpoint produced only small
+movement, with visible samples between 10 and 41 fps across this bounded session.
+This is not a frame-time benchmark or a diagnosis of its cause. Camera follows
+movement was turned off and Show frame rate on through the candidate's ordinary
+Options UI, stored only in its isolated profile. No long repeated movement loop
+was used to force a traversal claim.
+
+M explicitly approved a labeled position-only fixture for the remaining boundary
+observations. `boundary.html` is a visible local QA wrapper around the unchanged
+single-file candidate. Its buttons call the candidate's existing debug teleport
+from authored fixture code, set only a disclosed position/camera, and report whether
+flags changed during settling. The browser tool never called that handle directly.
+Every setup reported flags unchanged. No CK reward/capability/completion was granted
+by setup. Moving from a fixture position is not evidence of reaching it naturally.
+
+- `ck2-fixture.jpg` discloses the initial save fixture and exact package identity.
+- `ck2-city-held-input.jpg` records the bounded original city approach.
+- `ck2-inward-seam.jpg` shows the launch prompt and paving after position setup.
+  Native E then reached the resort, shown in `ck2-native-arrival.jpg`.
+- `ck2-hotel-supports.jpg` shows the colliding tower and vertical supports reaching
+  the sloped ground. Camera framing remained usable at this view.
+- `ck2-catch-before.jpg` shows the pink high catch before native Q. Native C changed
+  the form HUD during this sequence. `ck2-catch-after-q.jpg` shows the gold catch
+  and the actual opening toast. This does not prove the Wing crossing or gutter.
+- Native S approached the return marker and native E took the earned service lift.
+  `ck2-native-lift-return.jpg` shows its actual shore landing by the opened road.
+  The nearby roof fragment was collected during this native sequence; its exact
+  collecting frame is not asserted because screenshots sometimes lagged AX state.
+- Ordinary Quit to title and Continue restored the shore and one collected fragment
+  (`ck2-continue-shore.jpg`). A final position-only road view reported flags unchanged
+  and visibly retained the open service cage (`ck2-road-after-continue.jpg`).
+
+CK2 now has native evidence for revised prompt/arrival, support appearance, form
+response, Heart effect, earned lift descent and persistence. Full Wing/gutter route
+traversal and cold-store/other activities remain bounded simulation evidence.
+Physical Fold7, controller, audio, subjective feel and owner acceptance are not claimed.
+
+Screenshots are the unchanged JPEG Uint8Array bytes returned by documented
+`getScreenshot()`. Standard Node fs.writeFile saved them to OS temp; a normal
+filesystem-approved Copy-Item copied them into this QA directory. This was file I/O
+on captured bytes, not another capture method. The exact CK2 artifact hash stayed
+7A33EAF4BE472CD7D959F58A09F36D174C0599EBFA5A9D490DAF84987D39F4A7.
+
