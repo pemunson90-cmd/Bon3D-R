@@ -1,7 +1,7 @@
 # Private anatomy candidate evidence
 
-Package: [exact bytes and source IDs](package.json). Browser proof is pending the
-root-assigned shared CUA slot. This is a local source/package milestone, not
+Package: [exact bytes and source IDs](package.json). The bounded [native observation](native/README.md) records pickup, grip, release
+and Continue ownership, including the observed wording defect. This is a local source/package milestone, not
 owner acceptance or a measured full-game duration.
 
 Reproduce the exact isolated preview:

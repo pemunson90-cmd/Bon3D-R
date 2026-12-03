@@ -1,0 +1,22 @@
+{
+  "fixture.jpg": {
+    "bytes": 45804,
+    "sha256": "6c16d7fab2e5a1d7b1ccec71bdccb64563d7b359ff7521bf5b4f700118c26fa9"
+  },
+  "grip.jpg": {
+    "bytes": 64026,
+    "sha256": "f0aca30e10d97af180d641105310a0b86375045c575fa4be4586134609ce5282"
+  },
+  "memory.jpg": {
+    "bytes": 73231,
+    "sha256": "7b63041816788c4c554f7f0556027551a7e80a7ce717ba471584b6d3e9890c39"
+  },
+  "pickup.jpg": {
+    "bytes": 66806,
+    "sha256": "e14bd94beed1547e4b1949cc9d7b704a036b1150f796f3d5c5a601b90d867c7e"
+  },
+  "release.jpg": {
+    "bytes": 59157,
+    "sha256": "904b23ebdd3ca892bb63893258cb4b058d9f75f8a1dbaa8a4ef1e71455454336"
+  }
+}

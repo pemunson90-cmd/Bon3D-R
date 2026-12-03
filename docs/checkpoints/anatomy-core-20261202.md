@@ -19,8 +19,11 @@ legs, Wing, Heart, railway, forest/city root and schema 1 remain. No skull/speec
 Typecheck passed. The current bounded motor route and five affected checks passed;
 one route recheck followed the render/ground coherence adjustment. The exact isolated HTML is packaged before browser review; rendered evidence
 follows in a separate receipt.
-Rendered gameplay, Fold7, physical controller, listening, feel and owner acceptance
-are not yet claimed. Master integration, push and deployment have not occurred.
+Bounded [native gameplay observation](../qa/anatomy-core/native/README.md) confirmed
+pickup, attached arms, holding, small timber movement, form release and Continue
+ownership. Full draw/return remains simulation-only. Fold7, physical controller,
+listening, feel and owner acceptance are not claimed. M reports integration of
+the first three source commits; this lane has not pushed or deployed.
 
 Source commits: `20e42362de23566913fbe6a098f098972078fa65`, interruption cleanup
 `2940f22f330de48f8d8ecb9e3aac1b4d68499d00`, solid haul beams
@@ -52,8 +55,8 @@ Source commits: `20e42362de23566913fbe6a098f098972078fa65`, interruption cleanup
   a low storage rack leads to an always-available outward walk.
 - Optional consumer API is `GripTarget` / `GripSystem` in `src/sim/grip.ts` and
   `Level.gripTargets`. Regions need no new input. No later mandatory grip gate is
-  introduced by this package. Source placement remains separable for Pat's
-  asynchronous forest-versus-Industrial decision. Swing is not implemented.
+  introduced by this package. Source placement remains separable. Pat subsequently confirmed continuing the
+  forest default, without final art signoff. Swing is not implemented.
 
 ## Evidence and provenance
 
@@ -107,8 +110,9 @@ or player-facing progression feature.
 
 ## Next executable action
 
-Wait for the root's documented CUA slot after CK and HN, serve only the fresh
-QA preview directory at reserved `127.0.0.1:5185`, open the exact new candidate,
-observe ordinary acquisition/haul/return and capture with the documented API.
-Then fix any observed issue, record exact bytes/hash/source and stop the temporary
-server/tab. Continue related shared anatomy coherence under the full assignment.
+Source-only anatomy display correction `068f470` follows the native observation.
+The exact observed 49c2787 package is preserved. The isolated browser title has
+been corrected for the next bundle. M now owns shared composition; CK has the
+released browser slot. Continue the approved `ac_backhand` followup on existing
+Attack, keeping Poke first, torso behavior and optional routes intact. Package
+its source separately from profile and evidence. No new global input or schema.
