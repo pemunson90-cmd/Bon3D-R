@@ -1,5 +1,5 @@
 import type { Builder, Level } from './level';
-import { makeTerrain } from './colliders';
+import { makeTerrain, makeBox } from './colliders';
 import { createTerrain, terrainFace } from './terrain';
 import { v3 } from './math';
 
@@ -8,11 +8,12 @@ export const CK = {
   zone: 'ck_pair', shore: v3(1120, 0, 266), kitchen: v3(1246, 6, 292),
   meal: 'ck_breakfast_delivered', return: 'ck_service_return',
   pantry: 'ck_pantry_open', shade: 'ck_guest_shade',
-  latch: v3(1201, 23.4, 296),
+  latch: v3(1201, 23.4, 296), cold: 'latch:ck_cold_scale',
 };
 export const CK_RESIDENTS = [
   { id: 'ck_crab', name: 'Mrs. Clack, long-stay guest', x: 1133, y: 0, z: 274, yaw: 0.8, kind: 'crab' },
   { id: 'ck_porter', name: 'Ludo, breakfast porter', x: 1127, y: 0, z: 262, yaw: 1.0, kind: 'porter' },
+  { id: 'ck_souse', name: 'Souse, cold-store attendant', x: 1372, y: 0, z: 394, yaw: -.8, kind: 'pickle' },
   { id: 'ck_cook', name: 'Chef Baste', x: 1284, y: 6, z: 296, yaw: -1.0, kind: 'cook' },
 ] as const;
 
@@ -24,10 +25,11 @@ export function coastHeight(x: number, z: number) {
 }
 
 export function coastKitchenObjective(flags: ReadonlySet<string>) {
-  if (flags.has(CK.return) && flags.has(CK.meal) && flags.has(CK.pantry) && flags.has(CK.shade)) return 'The coast and kitchen service routes are restored. The guest launch returns to Necropolis; finite shelf and tide rewards remain yours to find.';
+  if (flags.has(CK.return) && flags.has(CK.meal) && flags.has(CK.pantry) && flags.has(CK.shade) && flags.has(CK.cold)) return 'The coast and kitchen service routes are restored. The guest launch returns to Necropolis; finite shelf and tide rewards remain yours to find.';
   if (!flags.has(CK.meal)) return 'Ludo waits beside the guest landing. Carry his covered breakfast along the public cliff road, through the kitchen dish rack and onto the serving counter to restart the guest lift.';
   if (!flags.has(CK.return)) return 'From the kitchen roof, catch the coast wind toward the hotel. Fold through its high gutter, then use Heart On at the pink catch to reopen the straight service road permanently.';
   if (!flags.has(CK.pantry)) return 'Chef Baste needs three cold burner plates checked between steam bursts. The inspection opens the pantry cage and its Funny Bone.';
+  if (!flags.has(CK.cold)) return 'The tide-side hatch below the resort leads into the cold store. Push its sealed trolley onto the floor scale to reopen receiving and earn a second route into the kitchen court.';
   return 'Mrs. Clack has a Wing route over the hotel shade cloth. Her private veranda hatch is the remaining local service reward.';
 }
 
@@ -131,6 +133,11 @@ export function appendCoastKitchen(level: Level, b: Builder) {
   // Public roof ramp, meaningful Wing gap, then a compact gutter to the Heart catch.
   ramp('roof_climb', 1249, 6.04, 312, 1249, 22.08, 282, 5, 'plank');
   floor('roof_launch', 1228, 273, 1253, 282, 22, 1.1, 'plaster2');
+  floor('hotel_service_tower', 1212.8, 286, 1218.2, 304, 21, 15, 'plaster2');
+  for (const x of [1200, 1205, 1210]) for (const z of [294.25, 297.75]) {
+    const foot = coastHeight(x, z) - .2;
+    box('hotel_support_' + x + '_' + z, x, (21 + foot) / 2, z, .22, (21 - foot) / 2, .22, 'copper');
+  }
   floor('hotel_high', 1213, 286, 1218, 304, 21, 1.5, 'plaster2');
   floor('hotel_gutter', 1203, 294, 1214, 298, 21, 1.5, 'plaster2');
   floor('hotel_catch', 1199, 294, 1203.5, 304, 21, 1.5, 'plaster2');
@@ -151,7 +158,7 @@ export function appendCoastKitchen(level: Level, b: Builder) {
       stages: [
         { pos: v3(1128, 0, 266), radius: 1.5 }, { pos: v3(1146, 0, 255), radius: 2.2, grounded: true },
         { pos: v3(1160, 0, 293), radius: 2.2, form: 'torso' }, { pos: v3(1190, 3.7, 306), radius: 2.3 },
-        { pos: v3(1220, 6, 303), radius: 2.3, form: 'upright' }, { pos: v3(1257, 10, 284), radius: 2 },
+        { pos: v3(1220, 6, 308), radius: 2.3, form: 'upright' }, { pos: v3(1257, 10, 284), radius: 2 },
         { pos: v3(1268, 10, 283.5), radius: 1.3, form: 'torso', grounded: true },
         { pos: v3(1291, 10, 284), radius: 1.8, form: 'upright', grounded: true },
       ] },
@@ -182,14 +189,14 @@ export function appendCoastKitchen(level: Level, b: Builder) {
     { id: 'ck_cp_roof', pos: v3(1247, 22, 278), yaw: -Math.PI / 2, name: 'Bone Appetit / Coast Wind' },
   );
   level.doors.push(
-    { id: 'ck_arrive', at: v3(134, 0, -61), to: CK.shore, yaw: Math.PI / 2, checkpoint: 'ck_cp_shore', label: 'Take the Dead Sea guest launch', needFlag: 'rail_unlocked', hint: 'Francis reopens passenger travel after your reunion.' },
-    { id: 'ck_depart', at: v3(1116, .05, 264), to: v3(134.8, 0, -61), yaw: Math.PI / 2, checkpoint: 'cp_central', label: 'Return to Necropolis' },
+    { id: 'ck_arrive', at: v3(135.5, 0, -61), to: CK.shore, yaw: Math.PI / 2, checkpoint: 'ck_cp_shore', label: 'Take the Dead Sea guest launch', needFlag: 'rail_unlocked', hint: 'Francis reopens passenger travel after your reunion.' },
+    { id: 'ck_depart', at: v3(1116, .05, 264), to: v3(135.7, 0, -61), yaw: Math.PI / 2, checkpoint: 'cp_central', label: 'Return to Necropolis' },
     { id: 'ck_guest_up', at: v3(1140, 0, 270), to: CK.kitchen, yaw: Math.PI / 2, checkpoint: 'ck_cp_kitchen', label: 'Ride the guest lift to Bone Appetit', needFlag: CK.meal, marker: 'lift', hint: 'Deliver Ludo\'s covered breakfast to Chef Baste to restore the guest lift.' },
     { id: 'ck_guest_down', at: v3(1228, 6, 310), to: v3(1140, 0, 270), yaw: Math.PI, checkpoint: 'ck_cp_shore', label: 'Ride the guest lift to the shore', needFlag: CK.meal, marker: 'lift', hint: 'The breakfast delivery earns this guest service.' },
     { id: 'ck_roof_down', at: v3(1201, 21, 302), to: v3(1178, 0, 264), yaw: Math.PI / 2, checkpoint: 'ck_cp_shore', label: 'Take the service lift down to the reopened road', needFlag: CK.return, marker: 'lift', hint: 'Pull the nearby pink Heart catch first.' },
     { id: 'ck_veranda', at: v3(1162, 3.1, 280), to: v3(1144, 0, 250), yaw: Math.PI, checkpoint: 'ck_cp_shore', label: 'Use Mrs. Clack\'s veranda hatch', needFlag: CK.shade, hint: 'Check the shade cloth first.' },
   );
-  b.prop('shopsign', 133.35, 2.25, -61, Math.PI / 2, .7, { text: 'DEAD SEA / GUEST LAUNCH' });
+  b.prop('shopsign', 134.8, 2.25, -61, Math.PI / 2, .7, { text: 'DEAD SEA / GUEST LAUNCH' });
   sign('guest_board', 1123, 0, 270, 'DEAD SEA RESORT', ['Guest landing. Necropolis is always one launch ride home. The shore bends east to the hotel and the public cliff road.', 'The giant roof beyond the cliff belongs to Bone Appetit. Its kitchens serve this resort. Ludo has a breakfast to take there, and the locked straight road offers a later return.']);
   sign('porter_talk', 1125.3, 0, 262, 'Ludo, breakfast porter', ['The guests ordered breakfast in bed. Then they took the beds into the sea. We have stopped asking.', 'Try the covered-tray marker beside me. Get it past the hotel, up the cliff road, through the kitchen dish rack and onto the serving counter. The chef will restart our guest lift.']);
   sign('crab_talk', 1131.2, 0, 274, 'Mrs. Clack', ['My old shell had a sea view. This one has room service. The housing market has finally done something for crustaceans.', 'Someone stole the artificial sun. Good. Check my shade cloth along those hotel steps and I will lend you the private veranda hatch.']);
@@ -202,12 +209,45 @@ export function appendCoastKitchen(level: Level, b: Builder) {
   for (const resident of CK_RESIDENTS) {
     const c = b.cyl(resident.x, resident.y + 2.7, resident.z, resident.kind === 'crab' ? .85 : .65, 2.7, 'stone', resident.id + '_body'); c.hidden = true; c.noCam = true;
   }
+  // The tide-side cold store is a classic authored interior, with a physical object task.
+  floor('cold_entry_landing', 1168, 236, 1174, 241, -.9, 1, 'stone');
+  ramp('cold_entry_rise', 1163, -1.98, 239, 1168, -.84, 239, 4, 'stone');
+  box('cold_entry_back', 1174, 1.4, 237.8, .4, 2.5, 3.2, 'rock');
+  floor('cold_floor', 1330, 370, 1384, 402, 0, 3, 'ck_tile');
+  box('cold_west', 1330, 4.5, 386, .35, 4.5, 16, 'plaster2');
+  box('cold_east', 1384, 4.5, 386, .35, 4.5, 16, 'plaster2');
+  box('cold_north', 1357, 4.5, 370, 27, 4.5, .35, 'plaster');
+  box('cold_south', 1357, 4.5, 402, 27, 4.5, .35, 'plaster');
+  floor('cold_ceiling', 1330, 370, 1384, 402, 9.3, .3, 'plaster2');
+  box('cold_divider_north', 1360, 4.5, 376.4, .3, 4.5, 6.6, 'iron');
+  box('cold_divider_south', 1360, 4.5, 395.6, .3, 4.5, 6.6, 'iron');
+  for (const [i, x, z] of [[0, 1335, 376], [1, 1344, 376], [2, 1354, 375], [3, 1374, 375]]) {
+    box('cold_crate_' + i, x, 1.7, z, 2.6, 1.7, 2.6, 'crate');
+    const jar = b.cyl(x, 6.1, z, 1.38, 2.7, 'iron', 'ck_cold_jar_' + i); jar.hidden = true;
+  }
+  const trolley = makeBox('ck_cold_trolley', 1341, .6, 387, .6, .6, .6, 'block');
+  trolley.hidden = true; trolley.tag = 'block'; level.colliders.push(trolley);
+  level.blocks.push({ id: 'ck_cold_trolley', col: trolley, home: v3(1341, .6, 387), min: v3(1333, 0, 380), max: v3(1358, 0, 399), caged: false });
+  level.plates.push({ id: 'ck_cold_scale', pos: v3(1355, 0, 387), r: 1.5 });
+  const coldGate = box('cold_gate_solid', 1360, 3, 386, .2, 3, 3, 'gate');
+  coldGate.hidden = true; coldGate.tag = 'gate';
+  level.gates.push({ id: 'ck_cold_gate', cols: [coldGate], pos: v3(1360, 0, 386), yaw: 0, w: 6, h: 6, style: 'bars', rule: { plate: 'ck_cold_scale' } });
+  floor('cold_reward_shelf', 1376, 375, 1382, 381, 2.2, 2.2, 'plank');
+  ramp('cold_shelf_rise', 1378, .04, 387, 1378, 2.28, 381, 3, 'plank');
+  pickup('cold_funny', 1379, 3.2, 378, 'funny');
+  pickup('cold_fragment', 1335, 4.4, 378);
+  level.checkpoints.push({ id: 'ck_cp_cold', pos: v3(1336, 0, 395), yaw: Math.PI, name: 'Bone Appetit / Tide-side Cold Store' });
+  level.doors.push(
+    { id: 'ck_cold_in', at: v3(1171, -.9, 238), to: v3(1336, 0, 395), yaw: Math.PI, checkpoint: 'ck_cp_cold', label: 'Enter the tide-side cold store' },
+    { id: 'ck_cold_out', at: v3(1336, 0, 399), to: v3(1170, -.9, 239), yaw: -Math.PI / 2, checkpoint: 'ck_cp_shore', label: 'Return to the tide shelf' },
+    { id: 'ck_receiving_out', at: v3(1380, 0, 396), to: v3(1218, 6, 312), yaw: Math.PI / 2, checkpoint: 'ck_cp_kitchen', label: 'Take the cold-store receiving hatch', needFlag: CK.cold, hint: 'Leave the sealed trolley on the floor scale to latch the receiving gate.' },
+    { id: 'ck_receiving_in', at: v3(1218, 6, 312), to: v3(1378, 0, 395), yaw: -Math.PI / 2, checkpoint: 'ck_cp_cold', label: 'Return to the reopened cold store', needFlag: CK.cold, hint: 'Open receiving from the tide-side cold store. The entrance is on the shallow shelf below the resort.' },
+  );
+  sign('cold_shore_sign', 1166, -2, 242, 'COLD STORE / LOW TIDE', ['A delivery hatch beneath the cliff leads into Bone Appetit. The shallow shelf and pale ramp return to the hotel shore.', 'Receiving has been shut from the inside. Its attendant still needs a crate moved, rather than another delivery form.']);
+  sign('cold_task', 1338, 0, 393, 'SEALED TROLLEY', ['The sealed trolley runs east to the round floor scale. Push from its west side. The first weigh-in latches the receiving cage open permanently.', 'You can tug the trolley with Heart On if it gets awkward. The front hatch always returns to the tide shelf.']);
+  sign('souse_talk', 1370.3, 0, 394, 'Souse, cold-store attendant', ['We keep our staff chilled and our customers pickled. It used to be the other way round, but the complaints were unbearable.', 'Thank you for bringing the trolley onto the scale. Receiving leads straight up to the kitchen courtyard. The little shelf by the cases holds your gratuity.']);
+  b.prop('shopsign', 1379, 3.1, 400, Math.PI, .95, { text: 'RECEIVING / KITCHEN COURT' });
+  b.prop('shopsign', 1218, 8.6, 314.7, Math.PI, .8, { text: 'COLD STORE / RECEIVING' });
   // Retain prefixed collision IDs even for helper-generated props and ramps.
   for (const c of b.cols.slice(begin)) if (!c.id.startsWith('ck_')) c.id = 'ck_' + c.id;
 }
-
-
-
-
-
-
