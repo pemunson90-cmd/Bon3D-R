@@ -12,6 +12,8 @@ import { drawPortrait } from './portraits';
 import { TUNE } from '../sim/player';
 import { BUILD_ID } from '../build';
 import { CONTROL_DEVICES, controlHelp, menuHelp, rebindKey } from './controls';
+import { regionalJournal } from '../data/regional-journal';
+import { regionalJournalHtml } from './regional-journal';
 
 export interface App {
   settings: Settings;
@@ -391,6 +393,7 @@ export class UI {
       { kind: 'text', label: '', html: `<small style="opacity:.75;letter-spacing:.1em">WHAT NOW</small><br>${esc(g.objective())}` },
       { kind: 'btn', label: 'Resume', act: () => a.resume() },
       { kind: 'btn', label: 'Bones & Memories', act: () => this.showLog(g) },
+      { kind: 'btn', label: 'Regional Progress Journal', act: () => this.showRegionalJournal(g) },
       { kind: 'btn', label: 'Controls', act: () => this.showControls() },
       { kind: 'btn', label: 'Options', act: () => this.showOptions() },
       { kind: 'btn', label: 'Restart from checkpoint', act: () => this.confirm('Back to the checkpoint?', 'You keep every bone, memory and collectible. You only lose your position.', 'Restart from checkpoint', () => a.restartCheckpoint()) },
@@ -506,6 +509,13 @@ export class UI {
       ],
     });
     this.announcement.textContent = `Waiting for a new key for ${ACTION_NAMES[action]}.`;
+  }
+
+  private showRegionalJournal(g: Game) {
+    this.push({ title: 'Regional Progress Journal', wide: true, top: true, focus: 1, back: () => this.pop(), items: [
+      { kind: 'text', label: '', html: regionalJournalHtml(regionalJournal(g.level, g)) },
+      { kind: 'btn', label: 'Back', act: () => this.pop() },
+    ] });
   }
 
   showLog(g: Game) {
