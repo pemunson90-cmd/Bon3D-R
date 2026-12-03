@@ -5,6 +5,7 @@ import * as THREE from 'three/webgpu';
 import { box, cyl, sph, cone, torus, at, merge, shade, paint } from './geo';
 import { Atlas, Face, fit, skin, place, lathe, tube, blob, capsule, eye, brow, mouth, faceBase, spiral, arcEye } from './model';
 import { C } from './props';
+import { originalArm, type ArmRig } from './arms';
 import { Game } from '../sim/game';
 import { Francis, Bat, Lilith, Boss } from '../sim/bosses';
 import { lerp, clamp, smooth, wrapAngle } from '../sim/math';
@@ -92,9 +93,11 @@ export class PlayerView {
   ribs: THREE.Mesh; lumbar: THREE.Mesh; pelvisMesh: THREE.Mesh; sword: THREE.Mesh; kiss: THREE.Mesh; bundle: THREE.Mesh;
   legs: { hip: THREE.Group; knee: THREE.Group }[] = [];
   wings: { root: THREE.Group; fore: THREE.Group; side: number }[] = [];
+  arms: ArmRig[] = [];
   visRoll = 0; lastRoll = 0; walk = 0; flapT = 0; lastAir = 0; rb = 0; heading = 0; glideK = 0; standK = 0; lastForm = '';
   assembleT = 0; idleT = 0; showK = 0;
   private startStandK = 0;
+  private readonly gripPoint = new THREE.Vector3();
   private assemblyPose = [this.torso, this.pelvis, this.swordPivot].map(part => ({
     part, position: new THREE.Vector3(), rotation: new THREE.Quaternion(),
   }));
@@ -111,6 +114,10 @@ export class PlayerView {
     const femur = () => bone(place(lathe([[0.001, 0], [0.058, 0.01], [0.07, 0.05], [0.045, 0.1], [0.035, 0.34], [0.05, 0.4], [0.066, 0.43], [0.03, 0.46], [0.001, 0.47]], 7), 0, 0, 0, Math.PI));
     this.bundle = mk([place(femur(), 0.17, 0.24, -0.31, 0, 0, 0.7), place(femur(), -0.17, 0.24, -0.33, 0, 0, -0.7)], m.vc);
     this.torso.add(this.ribs, this.kiss, this.bundle);
+    for (const side of [-1,1]) {
+      const arm=originalArm(m.vc,side);arm.shoulder.position.set(side*.35,.29,.01);
+      this.torso.add(arm.shoulder);this.arms.push(arm);
+    }
     const wg = heroWing();
     for (const side of [1, -1]) {
       const fore = grp(new THREE.Mesh(wg.fore, m.vc2)); fore.position.x = 0.5;
@@ -199,6 +206,16 @@ export class PlayerView {
       l.hip.scale.setScalar(this.standK);
     }
     for (const w of this.wings) w.root.visible = has('wing');
+    for (const arm of this.arms) {
+      arm.shoulder.visible=has('arms');
+      const standing=this.standK, holding=!!g.grips.hold;
+      const show=g.mode==='card' && !!g.card && /Original Arms/.test(g.card.boneName);
+      arm.shoulder.position.set(arm.side*lerp(.2,.35,standing),lerp(-.1,.29,standing),lerp(-.34,.01,standing));
+      const swing=Math.sin(this.walk+(arm.side>0?Math.PI:0))*.45*clamp(sp/5,0,1);
+      arm.shoulder.rotation.set(lerp(-2.7,holding?-1.05:show?-.8:swing,standing),0,arm.side*lerp(.3,show?.65:.1,standing));
+      arm.elbow.rotation.x=lerp(-2.4,holding?-.65:show?-.9:-.18,standing);
+      arm.hand.rotation.x=holding?.45:0;
+    }
 
     if (p.airJumps > this.lastAir) this.flapT = 0.36;
     this.lastAir = p.airJumps;
@@ -266,6 +283,22 @@ export class PlayerView {
         pose.part.quaternion.slerp(pose.rotation, previousWeight);
       }
       for (const leg of this.legs) leg.hip.position.y = this.pelvis.position.y;
+    }
+    if (g.grips.hold && upright) {
+      const target=g.level.gripTargets.find(t=>t.id===g.grips.hold!.id)!;
+      const handle=g.grips.handle(target);
+      this.root.updateMatrixWorld(true);
+      for (const arm of this.arms) {
+        this.gripPoint.set(handle.x+Math.cos(this.heading)*arm.side*.35,handle.y,
+          handle.z-Math.sin(this.heading)*arm.side*.35);
+        this.torso.worldToLocal(this.gripPoint).sub(arm.shoulder.position);
+        const dy=this.gripPoint.y,dz=this.gripPoint.z;
+        const upper=.4,lower=.49,d=Math.min(upper+lower-.001,Math.hypot(dy,dz));
+        const bend=Math.acos(clamp((upper*upper+lower*lower-d*d)/(2*upper*lower),-1,1));
+        const elbow=Math.PI-bend;
+        const shoulder=-Math.atan2(dz,-dy)-Math.atan2(lower*Math.sin(elbow),upper+lower*Math.cos(elbow));
+        arm.shoulder.rotation.set(shoulder,0,0);arm.elbow.rotation.x=elbow;arm.hand.rotation.x=0;
+      }
     }
   }
 }

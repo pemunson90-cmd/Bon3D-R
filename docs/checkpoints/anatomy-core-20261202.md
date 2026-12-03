@@ -1,0 +1,106 @@
+# Anatomy core candidate | 2 December 2026
+
+## State
+
+Worker `/root/anatomy_core` owns this isolated AC lane. Branch
+`codex/bon3d-anatomy-core-20261202`, base
+`2123698e042aa9bd2b5bd3d87a643e1aa19f661c`, worktree
+`C:/Users/Archi/.codex/worktrees/bon3d-anatomy-core-20261202/Dot-Bon3D-Master-Layout-20261202`.
+Authority: Pat's full assignment `Sentinel_08b422480fc0819193d98661a09559f2`, current
+master pin `d36bc47aad13aae5aa473230cdb7ed7a89026c1b`, PDD P50/P51 blob
+`493a4a25b98509455f06b96c9c56c052f9cd89c3`, full spec blob
+`b5d9d94533dc209e22647d8f0ac69656964851ce`. Full historical PDD was read at
+`4d32620a51d1cad9f9768612a479969e26c2adcf` before implementation.
+
+Created and locally integrated: original arms, normal bone acquisition, Muscle
+Memory `ac_grip`, animated attached/folded original arms, context haul targets,
+two changed crossings and a low store return. Existing pelvis sword, torso,
+legs, Wing, Heart, railway, forest/city root and schema 1 remain. No skull/speech.
+Typecheck passed. The current bounded motor route and five affected checks passed;
+one route recheck followed the render/ground coherence adjustment. First HTML
+was built; final package/evidence commit follows actual permitted browser review.
+Rendered gameplay, Fold7, physical controller, listening, feel and owner acceptance
+are not yet claimed. Master integration, push and deployment have not occurred.
+
+## Playable scope and contracts
+
+- Stable core bone: `arms`. Capability and Muscle Memory: `ac_grip` / Get a Grip.
+  Every other new object, checkpoint, collectible and flag uses `ac_`.
+- AC source endpoint `(336,3.2,-180)` on the existing crown bank enters the graft
+  beds at `(342,4,-208)`, facing north, checkpoint `ac_cp_landing`. Exit at
+  `(342,4,-204)` returns to the crown bank and `cp_tributary`. M acknowledged the
+  receiving seam. Both crown and exit routes remain available without arms.
+- Arms pickup `ac_bone_arms` at `(422,5.85,-282)` grants ownership, skill, capability,
+  original-arm geometry, card and acquisition sound through the existing transaction.
+  `ac_cp_graft` is a safe local retry at `(426,5,-279)`.
+- Interact uses existing E / B / context. Standing beside a handle, take hold,
+  move along its runners, then release with Interact, Jump, Attack, Heart or Form.
+  Existing motor collision controls real displacement. A partial pull stays where
+  released in the session; Continue resets an unfinished draw safely. Completed
+  `ac_drawbridge_open` and `ac_return_open` persist in the existing flags array.
+- First safe handle is `(418,5,-287)`, drawing west four metres. Return handle at
+  `(348,4,-214)` draws south four metres. Both completed crossing meshes use their
+  actual collider transform. The earlier crossing reaches `ac_funny_store`, then
+  a low storage rack leads to an always-available outward walk.
+- Optional consumer API is `GripTarget` / `GripSystem` in `src/sim/grip.ts` and
+  `Level.gripTargets`. Regions need no new input. No later mandatory grip gate is
+  introduced by this package. Source placement remains separable for Pat's
+  asynchronous forest-versus-Industrial decision. Swing is not implemented.
+
+## Evidence and provenance
+
+`tests/anatomy-core.test.ts` starts with a labeled synthetic prior-forest save.
+It walks from the old timber checkpoint, uses the grown root and normal doorway,
+gets denied without arms, physically reaches and collects the real arms pickup,
+draws the practice handle, releases by Form with momentum retained, reassembles,
+finishes the draw, crosses it, returns to the earlier handle, opens and walks the
+new crossing, collects the store reward, rejects cramped standing, exits the low
+rack, walks back to the graft checkpoint and cold-loads durable progress.
+No post-fixture teleport or grant is used in that route. A separate configuration
+check isolates momentum and retained Poke/Rev/Heart/Wing; it is synthetic evidence.
+
+The affected C0 connected-state assertion now checks only the old requested
+root flags instead of assuming all future optional crossings are already open.
+No broad suite or automatic hook ran. Detected and fixed during the route: ramp
+lips, handle interference with a descent, return-deck overlap, and coplanar tops.
+The whole-level collider-ID assertion encountered an existing duplicate; the
+new check is correctly scoped to AC colliders and all progress identities.
+
+Direct design receipts: full PDD sections 4.1/4.1.1, 6, 7 and master full spec
+forest/anatomy/input contracts. Existing actual `tributary-arrival.jpg` and
+`tributary-crossing.jpg` were inspected before art authoring. The forest's visible
+white limb silhouette and existing grown timber route informed an ordinary
+nursery-handling lesson. Alternatives considered: arms used as branch-swing grips,
+logging tongs, or sapling braces. Sapling braces were selected provisionally because
+the hands already holding a nursery frame explain pickup placement and the two-hand
+haul without a new mythology. No prior-game fact or imported asset is invented.
+
+Original source geometry: `src/render/arms.ts` builds humerus, paired forearm bones,
+palm, fingers, thumb, handle runners and nursery frame in code. `PlayerView` uses
+the same limb geometry with shoulder/elbow articulation, gait, folding, acquisition
+pose and grip-point targeting. Original synthesized grab/wood-creak events use
+the existing sound/mix path. No audio listening acceptance is inferred.
+
+## Include, exclude and recovery
+
+Include AC domain modules, scoped Level/Game/defs/PlayerView/world/audio/prompt
+hooks and affected checks. Include new profile/build identity only when selecting
+this isolated candidate. The profile is `anatomy-core-20261202.`, importing one
+validated C0 pair first via the unchanged helper. Never union lane saves.
+Exclude Quay WP-NR1, R1-R5, other region source and all denied C1 material. Root M
+composes shared hunks; no worker rebases or overwrites another lane's Game.
+
+The old C0 artifact and source remain unchanged. Source and package are committed
+separately; rollback can omit this AC source package and use the preserved C0.
+No reset, deletion, main merge, push or deploy is needed. The QA launcher lives
+under `docs/qa/anatomy-core/preview`; it explicitly stages a disposable synthetic
+save and refuses to overwrite an existing candidate save. It is not a game menu
+or player-facing progression feature.
+
+## Next executable action
+
+Wait for the root's documented CUA slot after CK and HN, serve only the fresh
+QA preview directory at reserved `127.0.0.1:5185`, open the exact new candidate,
+observe ordinary acquisition/haul/return and capture with the documented API.
+Then fix any observed issue, record exact bytes/hash/source and stop the temporary
+server/tab. Continue related shared anatomy coherence under the full assignment.

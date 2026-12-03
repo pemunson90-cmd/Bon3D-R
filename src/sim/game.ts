@@ -12,6 +12,8 @@ import { Boss, BossHost, Francis, Bat, Lilith } from './bosses';
 import { CITY_WALK, SITES, SITE_LABEL, tendSite, tributaryObjective, type Site } from './tributary';
 import { countingRoomStatus, DOCK, DOCKED, tellerLine, TROLLEY } from './counting-room';
 import { AIRFLOW, CLUTCH, ROTOR, FREIGHT, SERVICE, SERVICE_CATCH, SOCKET, PRESS, WINCH, conveyor, industrialObjective } from './industrial';
+import { GripSystem } from './grip';
+import { armsObjective } from './arms-grove';
 import { civicStatus, POSTAL_BOARD, POSTAL_ORDERS } from './civic';
 import { RailSeg, railPos, STATIONS } from './rail';
 import { CART_COLLISION_BOXES, cartRiderLocal, cartPoint, cartPose } from './cart';
@@ -48,6 +50,7 @@ export class Game implements BossHost {
   level: Level;
   cols: Collider[];
   player = new Player();
+  grips: GripSystem;
   mode: Mode = 'play';
   time = 0; playTime = 0;
   events: SimEvent[] = [];
@@ -96,6 +99,7 @@ export class Game implements BossHost {
   constructor(kv?: KV) {
     this.kv = new SaveSession(kv ?? new MemoryKV());
     this.level = buildLevel();
+    this.grips = new GripSystem(this.level.gripTargets);
     this.cols = [...this.level.colliders, ...this.cartSolids];
     this.bosses = { francis: new Francis(), bat: new Bat(), lilith: new Lilith() };
     this.bossList = [this.bosses.francis, this.bosses.bat, this.bosses.lilith];
@@ -127,6 +131,7 @@ export class Game implements BossHost {
     this.dialogue = null; this.card = null; this.choice = null; this.cutscene = null;
     this.deadT = 0; this.cart.riding = false; this.cart.at = 'stationA'; this.parkCart();
     this.player.resetTransient(); this.fleeT = 0;
+    this.grips.reset(this.flags);
     this.activity = null;
     this.events.length = 0;
   }
@@ -199,6 +204,7 @@ export class Game implements BossHost {
     if (this.collected.has('upgrade_rib')) this.player.maxHealth = Math.max(this.player.maxHealth, 5);
     if (this.collected.has('bone_lumbar')) this.grantQuiet('lumbar');
     if (this.collected.has('bone_sword')) this.grantQuiet('sword');
+    if (this.collected.has('ac_bone_arms')) this.grantQuiet('arms');
   }
   private grantQuiet(id: string) {
     if (!BONES[id]) return;
@@ -277,6 +283,7 @@ export class Game implements BossHost {
 
   /** One-line nudge toward the next step, shown in the pause menu. Derived from progress, never stored. */
   objective(): string {
+    if (this.zone === 'ac_grove') return armsObjective(this.bones,this.flags);
     if (this.zone === 'industrial' && this.player.caps.has('glide') && this.flags.has(CLUTCH) && !this.flags.has(AIRFLOW)) return 'Optional: the Wing inspection on the upper edge starts the catch-bay extraction fan. Stay airborne through its three rings.';
     if (this.zone === 'industrial') return industrialObjective(this.flags);
     if (this.zone === 'yard' && this.flags.has('rail_unlocked')) return this.flags.has(FREIGHT)
@@ -312,10 +319,11 @@ export class Game implements BossHost {
   acquireBone(id: string, onDone?: () => void): boolean {
     const def = BONES[id];
     if (!def || this.bones.has(id)) { onDone?.(); return false; }
+    this.grips.release();
     this.bones.add(id);
     for (const s of def.restoresSkillIds) this.skills.add(s);
     this.recomputeCaps();
-    if (id === 'legs') this.player.setForm('upright', this.cols);
+    if (id === 'legs' || id === 'arms') this.player.setForm('upright', this.cols);
     this.save();
     this.sfx('acquire');
     this.emit({ t: 'acquire', id });
@@ -357,6 +365,7 @@ export class Game implements BossHost {
     p.teleport(spawn.x, spawn.y, spawn.z, spawnYaw);
   }
   respawn() {
+    this.grips.release();
     const p = this.player;
     this.activity = null;
     this.deadT = 0;
@@ -498,6 +507,7 @@ export class Game implements BossHost {
       }
     }
     // body configuration
+    inp = this.grips.input(p, inp);
     if (inp.form && this.bones.has('legs') && p.knockT <= 0) {
       const next: Form = p.form === 'torso' ? 'upright' : 'torso';
       if (p.setForm(next, this.cols)) { this.sfx(next === 'upright' ? 'assemble' : 'collapse'); this.fx('bonehit', p.pos.x, p.pos.y, p.pos.z); }
@@ -505,6 +515,8 @@ export class Game implements BossHost {
     }
     const before = p.health;
     p.step(dt, inp, this.cols, id => this.onPlayerSfx(id), yaw => this.aimThrust(yaw));
+    const hauled = this.grips.step(p,dt,this.flags,id=>this.onPlayerSfx(id));
+    if (hauled) { this.refreshWorld(false); this.save(); this.toast(hauled.reward); this.emit({t:'rumble',a:.3}); }
     const belt = conveyor(p, inp, this.flags);
     if (belt) this.shove(Math.sign(belt), 0, Math.abs(belt) * dt);
     void before;
@@ -944,6 +956,7 @@ export class Game implements BossHost {
     this.save();
   }
   private afterBone(id: string) {
+    if (id === 'arms') { this.tut('ac_tut_grip'); return; }
     if (id === 'lumbar') this.tut('tut_rev');
     if (id === 'sword') this.tut('tut_thrust');
   }
@@ -1092,6 +1105,7 @@ export class Game implements BossHost {
     if ((door.needFlag && !this.flags.has(door.needFlag)) || (door.needCapability && !this.player.caps.has(door.needCapability))) { this.hint(door.hint ?? 'Open this shortcut from the other side.'); this.sfx('deny'); return false; }
     if (this.checkpointLanding(door.to) === null) { this.hint('The landing is blocked. Try again once it is clear.'); this.sfx('deny'); return false; }
     const p = this.player, wasStanding = p.form === 'upright';
+    this.grips.release();
     this.activity = null; this.prompt = null; p.resetTransient(); p.form = 'torso'; p.r = TUNE.torsoR;
     this.checkpointId = door.checkpoint;
     p.teleport(door.to.x, door.to.y + p.r + LANDING_MARGIN, door.to.z, door.yaw);
@@ -1172,6 +1186,19 @@ export class Game implements BossHost {
       const d = Math.hypot(p.pos.x - pos.x, (p.pos.y - pos.y - 0.5) * 0.5, p.pos.z - pos.z);
       if (d < range && d < best) { best = d; act = fn; label = l; kind = k; }
     };
+    if (this.grips.hold) {
+      this.prompt={label:'Hauling: move along the runners; release handholds',kind:'release'};
+      return;
+    }
+    if (!this.grips.consumedInteract) for (const target of this.level.gripTargets) {
+      if (this.flags.has(target.flag)) continue;
+      const h=this.grips.handle(target);
+      if (Math.abs(p.pos.y-p.r-target.start.y)<.55) consider(v3(h.x,target.start.y,h.z),1.5,target.label,'grip',()=>{
+        const reason=this.grips.take(target,p,this.flags);
+        if (reason) { this.hint(reason); this.sfx('deny'); }
+        else { this.sfx('ac_grab'); this.toast('Hands on. Move along the runners. Interact or a form change lets go.'); }
+      });
+    }
     const plantSite = this.nearbyPlantSite();
     const fitting = (pos: V3, label: string, fn: () => void) => {
       if (Math.abs(p.pos.y-p.r-pos.y)<.65) consider(pos,1.8,label,'lever',fn);

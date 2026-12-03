@@ -219,3 +219,13 @@ pair first, then C0 and its existing fallback order, without merging saves.
 Typecheck, focused common-boundary checks and a unique package passed; new
 assembly visual/hardware/owner acceptance remains pending. This is an ongoing
 production milestone, not the finished full game or a duration claim.
+
+## AC anatomy candidate, 2 December 2026
+
+AC01: Under P50, use the reversible deeper-forest recovery source for original
+arms. Restore `ac_grip` via the existing bone transaction; grounded two-hand hauling
+is the first concrete use. Keep source placement in `arms-grove.ts` separate from
+`grip.ts` so Pat can move recovery to Industrial. Preserve existing skills, pelvis
+sword, torso, Wing, Heart and skull-last order. See the
+[AC checkpoint](docs/checkpoints/anatomy-core-20261202.md) for ordinary route,
+input/save contracts, alternatives, evidence and exact integration limits.
