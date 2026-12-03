@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connected regions 01 private observation</title>
+<style>body{max-width:56rem;margin:2rem auto;padding:1rem;background:#1a2730;color:#f3e7cc;font:19px/1.5 system-ui}button,a{display:inline-block;margin:.4rem;padding:.7rem;font:inherit;background:#e7cf9b;color:#17232b;border:0;border-radius:6px}small{display:block}#status{white-space:pre-wrap}</style>
+<h1>Connected regions 01: private assembly observation</h1>
+<p>This QA launcher uses labeled synthetic prior progress, not a completed campaign. The game is the unmodified committed Regions01 HTML: SHA256 3a9b4c98cbf5f1ea22ba1ba02f111d15c07b467cd99119555fe6ca601f75140d.</p>
+<button id="stage">Stage one post-opening fixture without arms</button>
+<button id="arms">Reposition same save to graft bed</button>
+<button id="drain">Reposition same save to De Nile drain</button>
+<button id="coast">Reposition same save to coast landing</button>
+<button id="cold">Reposition same save to cold-store entrance</button>
+<button id="city">Reposition same save to central station</button>
+<a href="game.html">Open exact Regions01 playable</a>
+<p id="status" role="status">No storage action taken.</p>
+<small>Staging refuses to replace any existing candidate save. Reposition buttons archive the current pair before changing only checkpoint/form. They never add abilities, rewards or regional flags. Use ordinary Continue and keyboard/touch controls in the game. The fixture is not a full travel or duration proof.</small>
+<script>
+const prefix='connected-regions-01-20261202.',main=prefix+'bon3dr.save.v1',backup=prefix+'bon3dr.save.bak',status=document.getElementById('status');
+const fields=['boneIds','skillIds','defeatedBossIds','unlockedStationIds','collectedIds','loreIds','tutorialIds','flags'];
+const parse=raw=>{try{const d=JSON.parse(raw);return d?.schemaVersion===1&&typeof d.checkpointId==='string'&&fields.every(k=>Array.isArray(d[k])&&d[k].every(v=>typeof v==='string'))&&typeof d.sliceComplete==='boolean'&&['upright','torso'].includes(d.form)&&Number.isFinite(d.maxHealth)?d:null}catch{return null}};
+const write=d=>{for(const k of [main,backup])localStorage.setItem(k,JSON.stringify(d))};
+document.getElementById('stage').onclick=()=>{if(localStorage.getItem(main)!==null||localStorage.getItem(backup)!==null){status.textContent='Existing progress preserved. Use Continue or reposition this one save.';return}write({schemaVersion:1,checkpointId:'cp_central',boneIds:['ribcage','pelvis','lumbar','sword','legs','wing','kissmark'],skillIds:[],defeatedBossIds:['francis','bat','lilith'],unlockedStationIds:['stationA','stationB','central','crypt'],collectedIds:[],loreIds:[],tutorialIds:[],flags:['rail_unlocked','civic_permit','wood_seed','wood_planted','wood_water','wood_root_walk','wood_crown'],sliceComplete:true,form:'upright',maxHealth:4,playTime:400});status.textContent='Synthetic post-opening fixture installed. No arms or new region rewards supplied.'};
+function reposition(checkpoint){const d=parse(localStorage.getItem(main))??parse(localStorage.getItem(backup));if(!d){status.textContent='No valid review save; nothing changed.';return}const archive=prefix+'qa.before-reposition.'+Date.now()+'.';for(const k of [main,backup]){const raw=localStorage.getItem(k);if(raw!==null)localStorage.setItem(archive+k.slice(prefix.length),raw)}write({...d,checkpointId:checkpoint,form:'upright'});status.textContent='Synthetic checkpoint reposition to '+checkpoint+'. Existing rewards retained from one save; prior pair archived as '+archive;}
+for(const [id,cp] of Object.entries({arms:'ac_cp_graft',drain:'hn_cp_drain',coast:'ck_cp_shore',cold:'ck_cp_cold',city:'cp_central'}))document.getElementById(id).onclick=()=>reposition(cp);
+</script></html>

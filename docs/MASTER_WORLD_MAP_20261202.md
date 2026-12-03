@@ -14,9 +14,10 @@ See [connected evidence](checkpoints/connected-review-20261202.md),
 
 ## Route diagram
 
-Reading key: solid arrows show a route in the connected candidate; dotted arrows show
-a planning proposal. This is a route map, not a scale drawing. The order between
-late destinations is not yet canon.
+Reading key: the first graph preserves the C0 route baseline; dotted arrows show
+the original planning proposal. Current assembled additions follow immediately
+after it. This is a route map, not a scale drawing. Later region order is still
+a reversible default. Exact packages and source-ahead state belong to the board.
 
 ```text
 The Big Finish -> Causeway -> Dead End -> Francis's Yard (legs + railway)
@@ -44,12 +45,30 @@ Necropolis ...> Mourning Wood ...> Scareground / Industrial full region
                                 ...> The Great Beyond ...> original antagonist / skull resolution
 ```
 
-Proposed cross-links, separately open for sign-off: Scareground maintenance line
-to Industrial; Resort supply exit to Bone Appetit; Heights thaw channel to a De Nile
-upper route. Start with the hub route and add a cross-link only when it doubles as a
-meaningful earned return, not just a second loading door. None of these links exist
-in the connected build. Don't use geography or generic keys to turn the campaign
-into a fixed chain of eight boss rooms.
+Current Regions01 `50e4044` additions, with separate source receipts in the board:
+
+```text
+Necropolis guest launch <-> Resort shore <-> cliff/service court <-> Appetit kitchen
+                              |                         |
+                         tide cold store <-> earned receiving hatch
+                              +-> earned roof/service-road return
+Financial Crypt thaw sled <-> Heights ridge/descent <-> De Nile lower inlet
+                                      ^                  |
+                                      +-- earned upper --+
+Mourning Wood crown <-> deeper graft beds -> original arms -> hauled return crossing
+```
+
+HN2 guest-room/linen/drying-loft and mid-chute return source is now composed
+beyond Regions01, with a separate exact candidate/evidence receipt. These
+bounded areas are not full regions or accepted console-release quality.
+P53 requires a native forest cast and full regional depth; P54 reserves full
+game acceptance to Pat. The board assigns those actual content gaps.
+
+The proposed Scareground maintenance line to Industrial remains unbuilt in this
+candidate. Resort/Appetit and Heights/De Nile now have the bounded pair links
+shown above. Further cross-links must shorten or transform a meaningful return,
+not merely add a second loading door. Geography and generic keys must not turn
+the campaign into a fixed chain of eight boss rooms.
 
 ## First visit, return, and what fills the time
 

@@ -246,6 +246,24 @@ the executed check NOT RUN or hide the mistake. Going forward stale/missing/
 unreviewed checks are NOT RUN with a reason until scoped correction. No broad
 suite, automatic hook, duplicate audit or de496cf tooling adoption follows.
 
+FG11 / P53: Pat explicitly raises breadth/depth/polish to full console-release
+quality for the private game. Sparse regions and missing native inhabitants
+are gaps to build, not scope reductions. AC owns a native Mourning Wood cast
+with real geographical jobs, puzzles/rewards, changed responses and later-tool
+returns after its combat checkpoint. Existing Dead End dialogue stays with N;
+no separate Dot lane expansion/restart is requested. CK and GB/HN apply the same
+content bar to their places. Exact existing reference documentation and prior
+witnessed footage samples are pinned in the master board; their historical
+small-experiment recommendations and rejected bell dressing are not current
+scope authority. Specific new characters/tasks remain reversible defaults.
+
+FG12 / P54: The board now compares actual connected content, prototypes and
+missing work by region/system with the reference mechanics. It names owners
+or explicit unassigned dependencies, and evidence required to close each gap.
+Only Pat accepts the full game. A beta region, full-route prototype, passing
+checks, estimated time or an ending alone cannot meet the full offline,
+coherent progression, post-ending and measured meaningful 30-hour contract.
+
 HN-01 chooses a thaw-sled route and a burial-store drain from three reversible physical directions: seasonal body storage with connected runoff; a funeral ski procession; or a drying-room equipment route. The first directly connects the owner-proposed Heights channel and De Nile return. Local names, occupations and dialogue remain provisional. No predecessor history is invented.
 
 Snow is an authored surface with the existing movement rules. Its packed blue chute communicates the descent but adds no ice friction claim. The high first-visit Wing route and low torso linen slot reach the same drain; Heart changes a real upper bridge and preserves both exits. A separate tray return unlocks a tow without counting as a Dead End favor. Exact flags, surfaces, import policy and source inclusion are in the [HN checkpoint](docs/checkpoints/heights-nile-20261202.md). Master M approved the three small Game domain delegates; shared anatomy remains AC's lane.

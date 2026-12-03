@@ -1,7 +1,7 @@
 # Bon3D/R full-game working specification | 2 December 2026
 
 **Production scope, first checkpoint. Not a finished game or measured duration.**
-Authority: P01-P51 in the [full PDD](Bon3D-R_PDD_v0.4.md), latest Pat instruction
+Authority: P01-P54 in the [full PDD](Bon3D-R_PDD_v0.4.md), latest Pat instruction
 citing `Sentinel_08b422480fc0819193d98661a09559f2`, [master map](MASTER_WORLD_MAP_20261202.md),
 [decisions](../DECISIONS.md), [continuity](CONTINUITY.md) and
 [live finite-session board](MASTER_TEAM_BOARD.md). P50 authorizes the full local
@@ -42,6 +42,16 @@ all counted optional work attainable after the ending, meaningful normal first
 paths, original cohesive art/audio, minimal actual play evidence, and honest
 remaining hardware/owner acceptance reporting. A source patch, spec, many checks,
 long coordinate distance or a displayed timer cannot satisfy this contract.
+
+P53/P54 make **full console-release quality** the breadth/depth/polish bar for
+this private offline game. They do not authorize public release or a console
+port. Focused tests do not imply a small game. A sparse prototype, one upgraded
+region or several beta levels are usable checkpoints, never final delivery.
+Only Pat can accept the full game. The board compares current content against
+the actual reference games by category and names each gap's production owner.
+Use existing documented mechanics and witnessed footage with exact timestamps
+and edition limits; a chapter label is not watched play and short samples do
+not establish a whole-game or duration comparison.
 
 ## 2. Whole-game route and unlock graph
 
@@ -166,6 +176,19 @@ Wing-supported high paths and persistent city return. Expand from a known
 landing through distinct water, root and canopy spaces with inhabited purpose.
 Local work concerns living-with-the-forest and physical transport, not an
 unrelated ancient ruin or generic glowing forest cure.
+
+Native forest inhabitants are required content under P53. AC owns this world/
+forest continuation after the usable arms/combat checkpoint. The cast has
+different physical roles in nursery, water/root transport, canopy and inhabited
+root spaces; the approved atlas's sentient trees, mushrooms, woodpecker and
+woodland society are source directions, not a fixed final cast. Each substantial
+character connects to an actual local problem, usable reward/route and visible
+or conversational change after the player acts. Later arms, Wing or a shared
+specialty should reframe a remembered problem or reveal a distinct return,
+without undoing first-visit progress. A line dispenser is not a completed
+character. Existing Dead End dialogue remains its current owner's work and
+does not substitute for forest society. New names and plot choices remain
+reversible until Pat accepts them.
 
 D: original arms are found in the deeper forest. AC owns a separable source
 placement, visible arms, `ac_grip` capability/Muscle Memory and first haul use.
@@ -324,7 +347,7 @@ friends a current scene; no second postgame continent or mandatory grind.
 | Wing | Bat reunion; second jump/glide then necessary use | Roofs, inspection, canopy, cliffs, high optional routes | Existing, preserve legal buffered actions |
 | Heart On | Lilith; two real world gates and useful attraction | Parcel latch, forest objects and region-specific physical interactions | Existing, one shared action/vocabulary |
 | Magnetic clutch | Industrial fitting, resist moving belt while folded | Existing freight and maintenance; later compatible surfaces | Existing; extensions explicitly scoped |
-| Original arms, `ac_grip` | D forest source; AC safe visible haul lesson | Changed crossing, handling and later contextual combat | In active production, not yet integrated |
+| Original arms, `ac_grip` | D forest source; AC safe visible haul lesson | Changed crossing, handling and later contextual combat | Source placement separable; actual candidate/evidence in board |
 | Ballast/underwater specialty | D Resort shallow course after shared control implementation | Seabed/salvage and flooded kitchen service route | Specified default, not yet implemented |
 | Companion cooperation | Post-opening story arrivals, contextual command lesson | Different regional physical opportunities, companions retain independent lives | Required later full-game feature, unimplemented |
 | Final skull/speech | Final antagonist resolution after other core body | Epilogue/free-play responses; no earlier skull-only gate | Required ending, unimplemented |

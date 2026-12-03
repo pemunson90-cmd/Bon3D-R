@@ -1,3 +1,4 @@
 * text=auto eol=lf
 *.png binary
 build/Bon3D-R-Connected-Regions-01-20261202.html -text
+docs/qa/connected-regions-01-20261202/preview/game.html -text
