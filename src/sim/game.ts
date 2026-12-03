@@ -16,6 +16,7 @@ import { GripSystem } from './grip';
 import { backhandStrike } from './arms-combat';
 import { armsObjective } from './arms-grove';
 import { forestSettle, forestObjective, forestLines, forestHeart, forestInteract } from './forest-society';
+import { rootyardSync, rootyardLines, rootyardObjective } from './forest-rootyard';
 import { civicStatus, POSTAL_BOARD, POSTAL_ORDERS } from './civic';
 import { RailSeg, railPos, STATIONS } from './rail';
 import { CART_COLLISION_BOXES, cartRiderLocal, cartPoint, cartPose } from './cart';
@@ -228,7 +229,7 @@ export class Game implements BossHost {
   }
 
   private refreshWorld(snap: boolean) {
-    forestSettle(this);
+    forestSettle(this);rootyardSync(this);
     for (const c of this.level.crates) {
       if (this.flags.has('broken:' + c.id)) { this.broken.add(c.id); c.col.on = false; }
     }
@@ -284,6 +285,7 @@ export class Game implements BossHost {
 
   /** One-line nudge toward the next step, shown in the pause menu. Derived from progress, never stored. */
   objective(): string {
+    if(this.zone==='ac_rootyard')return rootyardObjective(this.flags);
     if (this.zone === 'ac_grove') return forestObjective(this.bones,this.flags,this.collected) ?? armsObjective(this.bones,this.flags);
     if (this.zone === 'industrial' && this.player.caps.has('glide') && this.flags.has(CLUTCH) && !this.flags.has(AIRFLOW)) return 'Optional: the Wing inspection on the upper edge starts the catch-bay extraction fan. Stay airborne through its three rings.';
     if (this.zone === 'industrial') return industrialObjective(this.flags);
@@ -524,7 +526,7 @@ export class Game implements BossHost {
 
     if (inp.ability && p.caps.has('heart') && p.heartCd <= 0) this.doHeart();
     this.updateBlocks(dt, inp);
-    this.updatePlates();
+    this.updatePlates();rootyardSync(this);
     this.hitChecks();
     this.updatePads();
     this.updateHazards();
@@ -1136,6 +1138,7 @@ export class Game implements BossHost {
   }
 
   private npcLines(id: string): Line[] {
+    const ward=rootyardLines(id,this);if(ward)return ward;
     const local=forestLines(id,this);if(local) return local;
     if (id === 'industrial_fitter' && this.flags.has(AIRFLOW)) return [{who:'Shift fitter',text:'Extraction is running. From the marked south lip of the grate, jump and hold Jump toward the upper belt. No more walking the whole ramp after a dropped part. Or a dropped customer.'}];
     if (id === 'industrial_fitter' && this.player.caps.has('glide')) return [{who:'Shift fitter',text:'You brought wings back. The inspection starts on the upper edge: three airborne gauges, no landings between them. Clear it and I can leave extraction running. Miss it and the catch floor will take you safely.'}];

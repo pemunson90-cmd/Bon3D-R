@@ -17,6 +17,8 @@ import { ActivityView } from './activities';
 import { IndustrialView } from './industrial';
 import { ArmsGroveView, armsPickup } from './arms';
 import { ForestSocietyView } from './forest-society';
+import { RootyardView } from './forest-rootyard';
+import { ROOT_CART } from '../sim/forest-rootyard';
 import { buildTurnouts, railSpan, RAIL_WIDTH } from './rail-turnouts';
 import { PlayerView, FrancisView, BatView, LilithView, EnemyView, Mats, Speech, npcModel, cartModel, villainModel, vulnerableStars, bossTop } from './characters';
 import { RAIL_HALF_GAUGE, RAIL_HEIGHT, cartRiderLocal, cartPoint, cartPose } from '../sim/cart';
@@ -45,7 +47,7 @@ const ZONES: Record<string, Zone> = {
   works: { fog: 0x262046, tint: 0xc6baf4, near: 40, far: 200 },
   hollow: { fog: 0x3a1e32, tint: 0xf4b6c0, near: 36, far: 185 },
 };
-ZONES.ac_grove = ZONES.tributary;
+ZONES.ac_grove = ZONES.tributary;ZONES.ac_rootyard=ZONES.tributary;
 ZONES.causeway = ZONES.arena; ZONES.belfry = ZONES.works; ZONES.terraces = ZONES.works; ZONES.threshold = ZONES.hollow;
 
 const mk = (parts: THREE.BufferGeometry[], mat: THREE.Material) => new THREE.Mesh(merge(parts), mat);
@@ -68,6 +70,7 @@ export class WorldView {
   private readonly industrial = new IndustrialView();
   private readonly armsGrove: ArmsGroveView;
   private readonly forestSociety: ForestSocietyView;
+  private readonly rootyard=new RootyardView();
   private readonly farScenery = new THREE.Group();
   hemi: THREE.HemisphereLight; sun: THREE.DirectionalLight; key: THREE.PointLight;
   sky: THREE.Mesh; moon: THREE.Mesh; mist: THREE.Mesh[] = []; clouds: THREE.Mesh;
@@ -117,7 +120,7 @@ export class WorldView {
     S.add(this.activities.group, this.farScenery);
     S.add(this.industrial.group);
     this.armsGrove = new ArmsGroveView(game); S.add(this.armsGrove.group);
-    this.forestSociety = new ForestSocietyView(game); S.add(this.forestSociety.group);
+    this.forestSociety = new ForestSocietyView(game); S.add(this.forestSociety.group,this.rootyard.group);
     const t0 = performance.now();
 
     // lights for characters and moving objects only (the world itself is baked and unlit)
@@ -195,6 +198,7 @@ export class WorldView {
     S.add(scale.dial);
     this.scalePointer = scale.pointer;
     L.blocks.forEach((block, i) => {
+      if(block.id===ROOT_CART)return;
       let obj: THREE.Mesh;
       if (block.id === TROLLEY) {
         const trolley = bookTrolley(vc);
@@ -261,7 +265,7 @@ export class WorldView {
     for (let i = 0; i < 6; i++) { const m = mk([at(torus(0.22, 0.05, 0xfff4d0, Math.PI * 1.2, 4, 8), 0, 0, 0)], glow); m.visible = false; S.add(m); this.dropMeshes.push(m); }
     for (const e of game.enemies) { const v = new EnemyView(e.def.kind, this.mats); S.add(v.root); this.enemies.push(v); }
     for (const n of L.npcs) {
-      if (ForestSocietyView.ownsNpc(n.id)) continue;
+      if (ForestSocietyView.ownsNpc(n.id)||RootyardView.ownsNpc(n.id)) continue;
       const obj = npcModel(n.kind, this.mats);
       const baseY = n.pos.y + (n.kind === 'vampire' ? 0.12 : 0);
       obj.position.set(n.pos.x, baseY, n.pos.z); obj.rotation.y = n.yaw; S.add(obj);
@@ -528,6 +532,7 @@ export class WorldView {
     if (!title) this.armsGrove.update(game);
     this.forestSociety.group.visible = !title;
     if (!title) this.forestSociety.update(game,time);
+    this.rootyard.group.visible=!title;if(!title)this.rootyard.update(game,time);
     this.industrial.group.visible = !title;
     if (!title) this.industrial.update(game, time);
     for (const s of this.spinners) (s.obj.rotation as unknown as Record<string, number>)[s.axis] += s.speed * dt;

@@ -6,6 +6,7 @@ import { buildRail, railPos, RailGraph } from './rail';
 import type { ActivityDef, DoorDef } from './expansion-types';
 import { appendArmsGrove } from './arms-grove';
 import { appendForestSociety } from './forest-society';
+import { appendRootyard } from './forest-rootyard';
 import type { GripTarget } from './grip';
 import { appendTributary, type RootWalk } from './tributary';
 import { appendCountingRoom } from './counting-room';
@@ -68,6 +69,7 @@ const HOLLOW_PORCH = { x0: -56.6, z0: -13.4, x1: -51.4, z1: -8, y: 8 };
 
 export const ZONE_NAMES: Record<string, string> = {
   ac_grove: 'Mourning Wood / Graft Beds',
+  ac_rootyard: 'Mourning Wood / Root Ward',
   industrial: 'Industrial Reanimation / Fitting Line',
   counting: 'Financial Crypt / Counting Room',
   tributary: 'Mourning Wood / Tributary',
@@ -86,6 +88,7 @@ export const ZONE_NAMES: Record<string, string> = {
 };
 
 export function zoneAt(p: V3, prev: string): string {
+  if(p.x>=394 && p.x<=450 && p.z>=-378 && p.z<=-332)return 'ac_rootyard';
   if (p.x > 590 && p.z > -5 && p.z < 45) return 'industrial';
   if (p.x >= 330 && p.x <= 450 && p.z < -198 && p.z >= -310) return 'ac_grove';
   if (p.x > 275 && p.z < -145) return 'tributary';
@@ -649,6 +652,7 @@ export function buildLevel(): Level {
   appendTributary(level, B);
   appendArmsGrove(level, B);
   appendForestSociety(level, B);
+  appendRootyard(level, B);
   appendCountingRoom(level, B);
   appendIndustrial(level, B);
   return level;
