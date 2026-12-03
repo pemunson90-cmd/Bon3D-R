@@ -129,7 +129,11 @@ describe('Dead End interiors', () => {
         expect(game.prompt?.label).toBe(`Talk to ${room.guide}`);
         bot.press('interact');
         expect(game.mode).toBe('dialogue');
-        expect(game.dialogue?.lines).toEqual(DIALOGUE[key]);
+        expect(game.dialogue?.lines.slice(1)).toEqual(DIALOGUE[key]);
+        expect(game.dialogue?.lines[0].who).toBe(room.guide);
+        expect(game.dialogue?.lines[0].text).toContain(room.guide === 'Tapster'
+          ? (game.flags.has(room.flag) ? 'finished count' : 'stock list')
+          : (game.flags.has(room.flag) ? 'counted the shelves' : 'looking up at the shelves'));
         bot.settle();
       };
       talk(room.before);

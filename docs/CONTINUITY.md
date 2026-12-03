@@ -105,3 +105,11 @@ The bank porter stair opens from the roof side and its turn carries an open ledg
 ## WP-NR1 local receiving candidate
 
 The Counting Room door now exposes its book-hoist silhouette outside. A separate parcel cage behind the Dead Letter Office holds an optional fragment and responds to the existing Heart On. These inherited Q scene facts add no dialogue, predecessor history or new quest. [Receiving provenance](receipts/WP-NR1-C-20261202.md).
+
+## Optional NPC dialogue candidate, 2 December 2026
+
+New greetings reuse Mortimer's plot-six concern, Barb/Tapster's stock count,
+Gourdon's railway/post service and the Lodger's shelf/exit concerns from the
+existing scenes. They add reactions to current saved outcomes, no new
+predecessor event, relationship or lore ruling. Rendered observation is pending
+in the [lane checkpoint](checkpoints/npc-return-dialogue-20261202.md).

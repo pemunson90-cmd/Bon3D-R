@@ -1,3 +1,5 @@
+Active optional NPC dialogue lane: [NPC memory checkpoint](checkpoints/npc-return-dialogue-20261202.md). Earlier handoffs below are preserved history for this worktree.
+
 Active WP-NR1 receiving lane: [Necropolis return checkpoint](checkpoints/wp-nr1-20261202.md).
 
 Preserved C0 connected playtest: [integration checkpoint](checkpoints/connected-review-20261202.md).

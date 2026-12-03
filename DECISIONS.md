@@ -158,3 +158,13 @@ Select domain source from Quay 48a9c8f, Industrial 937cac2, storage 33f8da1 and 
 ## Approved WP-NR1 receiving integration, 2 December 2026
 
 Port only the Q1/Q2 domain changes named by board 2123698 under Pat's current explicit approval. Keep each selectable, preserve C0, and use the approved connected-necropolis-return-20261202. namespace with C0 first in the validated import order. No old Q boot/save changes or additional region components. [Source mapping and evidence](docs/receipts/WP-NR1-C-20261202.md). No new art, lore or ability design ruling.
+
+## Optional NPC memory dialogue, 2 December 2026
+
+Under Pat's item 2 approval in Sentinel_828076ca2ac48191b9ffa72db6bc0940,
+prepend one optional line to five existing Dead End residents' talk actions.
+Use existing rail, shift, attic and civic flags; never record a conversation or
+invent a visit milestone. Original conversations and skip remain intact. These
+are pre/post local-outcome lines, not once-only greetings. No new canon or
+player speech. The pinned forest has no NPC; placement remains a scoped blocker.
+[Lane checkpoint](docs/checkpoints/npc-return-dialogue-20261202.md).
