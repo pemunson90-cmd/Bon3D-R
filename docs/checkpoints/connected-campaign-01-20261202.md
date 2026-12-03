@@ -48,3 +48,7 @@ Preflight completed for the new single connected route: current IDs read directl
 ## Root Ward additive source after the campaign pass
 
 Selected AC d75541a9963ee7d15d7fcce97423bc6f4285ee20 into the common source: native Hettie/Len, low torso delivery bay, physical cart/scale, tall hatch, finite shelf reward and two-way old-fork return. The owner's one exact progression/save check and typecheck passed. M inspected shared hooks; rootyardSync is gated by its own completed latch and touches only its own block. Generic rendering retains actual block indices. Added ac_rootyard journal membership and one latch:ac_root_scale outcome. The preceding complete campaign proof predates this optional district; do not relabel it as an observed Root Ward route. Next one integration typecheck/build, reusing AC's scoped evidence.
+
+## Packaged candidate, 10:00 PM ET
+
+Source0689ff85e3bd601f7a30e1678ec2b2c2d91b0814 plus identity only. New immutable build/Bon3D-R-Connected-Campaign-01-20261202.html,1,441,732 bytes, SHA256587da2dca8d30d44e62b55fa4408041a61915dcaeae2e94b1e38b539636978a7. Typecheck and92-module Vite build passed; two assets inlined, old dist outputs preserved. New profile connected-campaign-01-20261202. imports one prior Regions02 pair first; old HTML/save profiles unchanged. Includes Root Ward and CK4; excludes later CK5/SI. Native combined observation pending.

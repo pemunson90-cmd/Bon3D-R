@@ -1,11 +1,36 @@
 # Bon3D/R shared master team board
 
-Full-game production snapshot: **2 December 2026, 9:51 PM ET (UTC-05:00)**.
+Full-game production snapshot: **2 December 2026, 10:00 PM ET (UTC-05:00)**.
 Earlier inventory/access receipts remain dated below. This session is continuing.
 Host verified as `METAWEAVE`. This is a finite coordination receipt, not a live monitor.
 Reporting route: **teams -> master coordinator -> Lilith Dot -> Pat**.
 
 ## Compact resume checkpoint, P55/P56
+
+**10:00 PM update, supersedes package/source state in the older table below:**
+New combined `build/Bon3D-R-Connected-Campaign-01-20261202.html`, **1,441,732 bytes**,
+SHA256 `587da2dca8d30d44e62b55fa4408041a61915dcaeae2e94b1e38b539636978a7`.
+Application source `0689ff85e3bd601f7a30e1678ec2b2c2d91b0814` plus new identity;
+profile `connected-campaign-01-20261202.` imports one valid prior Regions02 pair
+first, never unions lanes. Contains GB02/Poke correction, Forest Society,
+Root Ward, CK4 and all Regions02 membership. **Excludes new CK5 and fresh SI.**
+Typecheck and 92-module build passed. At receipt `03aee2a`, one reviewed ordinary
+input route from New Game earned every opening reward, postal orders/permit,
+nursery, original arms, observatory, real phased final defeat, explicit skull,
+reconciliation/credits and Big Finish epilogue. Continue retained ending and
+free return. No progress/health/position fixture was granted. The optional Root
+Ward landed afterward; its owner's one route/save check is separate evidence.
+This is simulation, not native whole-campaign or duration/owner acceptance.
+M next observes this exact new package through the permitted private method.
+[Exact current assembly receipt](checkpoints/connected-campaign-01-20261202.md).
+
+Reset-ready lane additions:
+
+- AC Root Ward source `d75541a9963ee7d15d7fcce97423bc6f4285ee20` is in this package as `0689ff8`: Hettie/Len, actual cart delivery, low torso bay, tall exit, reward and two-way canopy route. Forest Society native proof remains pending. Same AC branch/worktree. Continue current forest content; count `latch:ac_root_scale` once in `ac_rootyard`, not both return doors.
+- CK4 source is assembled as `e8c5562` with UTF-8 correction applied. **CK5 source only**, `b7c83e7c9871b3b0384acbb96f40b2a871c087eb`, is clean in the same CK branch/worktree, not in Campaign01. Actual optional three-rat proofing-cellar clear, resident/bin consequence, physical rack and two-way kitchen return; one current route/save check/typecheck/build passed. Next M action select source after frozen Campaign01 observation; journal `ck_galley_proofing_clear` once, finite `ck_galley_funny`, no bins-open quest credit.
+- GB02 native receipt `0b036b37298b5b46bf4600aab79911f1897bebf4`, source Poke follow-through `0ee3f10cdea2b96ee82b8744270d26824ae71fcb` received in master `e2cbb30`. Exact isolated path is `build/Bon3D-R-Great-Beyond-GB02-20261202.html`; prior hash/evidence limits below stand. Only byte-identical untracked `docs/qa/great-beyond-GB02-20261202/preview/game.html` remained in that checkout. Native tab/server stopped.
+- **Existing worker transition, not a new session:** `/root/heights_nile` now owns fresh SI on `codex/bon3d-scareground-industrial-fresh-20261202`, managed worktree `C:/Users/Archi/.codex/worktrees/bon3d-scareground-industrial-fresh-20261202/Dot-Bon3D-Master-Layout-20261202`, exact base `e2cbb305910c9b9573f5f013e1be9990092f877a`; start verified clean, offline dependencies available. No source receipt yet. First objective: working shared-cart fork with low fright/high drop routes, safe unload/public foot return, resident consequence, new factory production carriage and earned service link. Reserve x2500..2880,z200..520; M receives city `(178,0,-60.5)`, return `(177.5,0,-58.5)`, factory `(638,0,4.5)`. SI owns other ends, additive `si_` station/route data and own modules. Check exact support/prompt spacing in source. Old factory, HN and GB work preserved. C1 never read, opened or derived. First resume action finish and commit this usable source, not another setup or duplicate worker.
+
 
 **Resume here. Work continues.** P55 rapid prototyping and P56 reset-readiness
 were cascaded to all three current owners. No new session, pause, reset or public
