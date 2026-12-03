@@ -4,6 +4,15 @@ Owner M, `design/master-layout-20261202`, master worktree named in the shared bo
 Authority P57 / Sentinel_3143cd798c148191965d40b18201dbd2. This receives the existing
 CK owner's ready component, not a restarted worker or completed major region.
 
+Latest evidence, **Dec3 11:08 AM ET, P58**: the unchanged Campaign02 package below
+now has [separate native connected-cellar proof](../qa/connected-campaign-02-20261203/README.md).
+Normal Continue earned Francis/legs and city/Resort travel, then the request,
+three rat encounters, report, raised rack and physical reward. Both upper hatch
+directions and the original exit work. Reload/Continue and an actual cupboard
+revisit retain one reward and one journal completion. Camera occlusion and
+newcomer/feel acceptance remain open. No game edits or test/build reruns occurred.
+Earlier native NOT RUN statements below describe the9:56-10:11 AM checkpoint.
+
 ## Selectable change and contracts
 
 1. Source `b7c83e7c9871b3b0384acbb96f40b2a871c087eb` received as
@@ -78,7 +87,7 @@ Continue, repeat cupboard/hatch traversal, one persistent reward and one journal
 completion. Its prior sword/legs kitchen fixture and simulation limits above
 remain explicit. No unrelated/broad checks or full campaign rerun were needed.
 
-Native Campaign01 later reached normal New Game and keyboard movement through a
+Historical 10:11 AM state: native Campaign01 reached normal New Game and keyboard movement through a
 fresh same-browser tab. Its single gameplay jump attempt lost control before
 observation; outcome unverified, death/respawn NOT RUN. [Exact native limits](../qa/connected-campaign-01-20261203/README.md).
 Campaign02 native input is NOT RUN. Physical Fold/controller/audio,
@@ -87,6 +96,11 @@ newcomer discovery, native combat feel and full-region acceptance are unverified
 Rollback: omit M follow-through independently; omit CK5 component to retain CK4.
 Keep immutable Campaign01 and all old save pairs. Use a new package filename/profile,
 with one valid preceding pair imported, never unioned. No delete/reset/push/deploy.
-First resume action: permitted exact Campaign01 native entry, then Campaign02
+Historical first resume action, completed under P58: exact Campaign01 native entry, then Campaign02
 regional input observation if available. Reuse the passing current check instead
 of rerunning it. Do not restart stopped workers without Pat's specific approval.
+
+Current next action: preserve the completed cellar save on the same5187 origin
+and advance a separately authorized unproved campaign segment. Do not rebuild
+CK5 or rerun its passing check. Native forest/finale, broad region depth,
+hardware/audio, duration and Pat's final acceptance remain open in the board.

@@ -1,21 +1,23 @@
 # Bon3D/R shared master team board
 
-Full-game production snapshot: **3 December 2026, 10:11 AM ET (UTC-05:00)**.
+Full-game evidence snapshot: **3 December 2026, 11:08 AM ET (UTC-05:00)**.
 Earlier inventory/access receipts remain dated below. Current stop is recorded here.
 Host verified as `METAWEAVE`. This is a finite coordination receipt, not a live monitor.
 Reporting route: **teams -> master coordinator -> Lilith Dot -> Pat**.
 
 ## Compact resume checkpoint, P55/P56
 
-**Actual stop, not game completion:** M completed the unblocked CK5 reception,
-connected package and evidence reconciliation. Native play control is unavailable
-after its interrupted jump command; all three existing workers are usage-stopped.
-P57 requires Pat's approval before a separate work-item restart, so none is queued.
-Private preview servers5186/5187 were stopped at10:11 AM ET; both process sessions
-returned exit. Native tab closure could not be verified after control detached.
-No continuous polling or background production is claimed. Preserve every package
-and save; the only unstaged application copy is byte-identical Campaign01
-`docs/qa/connected-campaign-01-20261202/preview/game.html`.
+**Bounded playcheck complete, full game unfinished:** P58 authorized Continue
+from `e9d7cf71aa9b4e29a40368e60b3e187e3dd47c3f` on the preserved private
+`http://127.0.0.1:5187/` origin. Normal Campaign01 death/automatic respawn and a
+single torso jump are observed. Campaign02's cellar now has native earned-route,
+both-hatch and reward/Continue proof. No game source, build or test changed.
+Own Chrome tab closed at 11:08:02.660 AM ET; server session75645 was stopped
+at 11:08 AM and returned exit1 after Ctrl+C, with no remaining 5187 listener.
+Saves and packages remain. Byte-identical `preview/game.html` and
+`preview/campaign02.html` copies are intentionally untracked under
+`docs/qa/connected-campaign-01-20261202/`. No worker restart or new item was
+started/queued. No background play, monitoring or production is claimed.
 
 **Latest usable combined candidate, Campaign02:**
 `build/Bon3D-R-Connected-Campaign-02-20261203.html`, **1,451,142 bytes**,
@@ -37,17 +39,19 @@ Continue plus a reward revisit and both directions again retain exactly one
 completion and one reward in the journal. No local outcome/reward grant. This is
 conditional simulation proof, not native regional or New Game playthrough proof.
 [Current pair receipt and specific reference comparisons](checkpoints/connected-coast-cellar-20261203.md).
-Native Campaign01 opening/movement is now observed; the jump attempt was interrupted,
-normal death/respawn NOT RUN, Campaign02 native proof NOT RUN. Exact limits follow.
+New native evidence below is separate from that conditional simulation check.
+No automated check or build was repeated for this documentation-only checkpoint.
 Both major regions, console polish, meaningful measured 30+ hours and Pat's final
 acceptance remain unfinished. A working cellar is a component, not an area finish.
 
-**Dec 3 current state, supersedes active labels below:** Pat authorized this
-coordinator restart in `Sentinel_3143cd798c148191965d40b18201dbd2`, recorded as P57.
-M resumed master exactly at `b2a86c82fa7f2a6376cae5dd5d937c9f8d88abb7`.
-The three worker turns returned platform usage-limit errors on this resume.
-They are **stopped**, not running in the background. No worker/session restarted.
-Read-only worktree inspection verified AC clean at
+**Worker-status correction:** Dec3 surfaced existing terminal errors from Dec2,
+not fresh failed launches. AC stopped **Dec2 10:02:33 PM ET**, CK **10:03:15 PM**,
+HN/SI **10:03:31 PM**. Exact chat/turn IDs, timestamps and error are in the
+[read-only worker audit](checkpoints/worker-stop-audit-20261203.md).
+The earlier statement that they failed "on this resume" was inaccurate.
+These receipts do not establish current capacity exhaustion or explain Pat's
+reported fresh 100% weekly meter. No capacity probe or restart was attempted.
+They remain stopped. Dec3 read-only worktree inspection recorded AC clean at
 `4343791d921e8fc098b84a1add826b8ef2f69996`, CK clean at
 `b7c83e7c9871b3b0384acbb96f40b2a871c087eb`. Fresh SI remains at
 `e2cbb305910c9b9573f5f013e1be9990092f877a` with uncommitted
@@ -57,18 +61,31 @@ Those WIP files remain in its exact owned worktree below, untested/unintegrated;
 M has not changed them. CK6 has no committed or uncommitted implementation.
 No new companion/gravity/underwater foundation was delivered.
 
-**Native preview progress and actual block, promptly relayed:** the existing
-Campaign01 tab could not attach. A fresh tab in the same Chrome browser restored
-the approved private preview. M preserved the port5186 late fixture and used an
-empty port5187 origin for normal New Game, with unchanged exact Campaign01 bytes.
-New Game, rendered opening, torso/HUD, native W/D/A movement and P pause/resume
-were observed. Three screenshots and repeat instructions are committed in the
-[Dec3 native receipt](qa/connected-campaign-01-20261203/README.md).
-No first bone or later region was reached. One gameplay Space attempt timed out
-before observation; reconnect returned `Debugger unattached`. Its result is
-**attempted but unverified**, not NOT RUN or a product failure. Normal death/respawn
-is **NOT RUN**. Full native progression is unproved; the Dec2 complete route remains
-simulation evidence only. No account, extension, security setting or C1 changed.
+**Campaign01 native proof, 10:28-10:42 AM ET:** connection/title captured before
+Continue and gameplay. Earned Lumbar Support, cleared the opening gate, recovered
+the sword and reached Dead End. Ordinary road-biter damage reached health0 at
+10:41:50.163; automatic respawn at 10:41:54.431 restored health4 at `cp_arena`,
+retaining lumbar/sword and 3 fragments. One 30ms Space press at 10:37:14 produced
+an airborne torso and subsequent landing. Post-respawn jump commands returned,
+but those captures missed the airborne phase; do not claim a witnessed immediate
+post-respawn jump. [Screenshots, exact connection record and limits](qa/connected-campaign-01-20261203/README.md).
+
+**Campaign02 native proof, 10:43-11:07 AM ET:** Continue imported the normally
+earned Campaign01 progress through the production profile. Earned Francis/legs,
+boarded the night post to Necropolis and guest launch to Resort, reached the
+kitchen and cellar. Mother Starter's optional request, three live rat encounters,
+report, raised rack, physical Funny Bone, original exit and both upper hatch
+directions were played. Reload + Continue retained **one completion and one
+reward** in the journal; cupboard revisit remained empty with Funny Bones1/13.
+[Separate Campaign02 evidence](qa/connected-campaign-02-20261203/README.md).
+No injected state, fixture, New Game replacement, storage clear or settings edit.
+Returning to Campaign01 still showed its own 3/70 fragments and 0/12 Funny Bones.
+
+The Campaign02 navigation returned `Timed out after 10000ms waiting for CDP command Page.getFrameTree.`
+after 18.1285s. Visible Chrome showed the loaded page at 10:43:46.697; the same
+tab's supported state read succeeded at 10:43:53.195. No persistent detachment,
+denial or alternate route followed. Initial stale-tab recovery and this transient
+timeout are documented separately. No denied C1 artifact or NOVA QA was touched.
 
 **Current approved component received:** CK5 b7c83e7 is now atop assembled corrected
 CK4, with its original exit and both earned hatch directions; journal credits one
@@ -79,18 +96,19 @@ residents, first visits and late returns stay intact. M owns this assembly withi
 the approved restart. A separate worker restart or new assignment needs Pat's
 approval of a concrete packet through Lilith; no such restart is queued.
 
-**Owner-ready relay, Dec3:** CK5 source and M follow-through are independently
-selectable; Campaign02 is packaged at2c17e38 with exact current conditional
-hatch/reward/Continue proof. Same-branch board readback from the adjacent CK
-worktree and the stable master path succeeded without branch switching. The
-bounded CK5 Coherence Pass traced optional request, actual enemy clearance,
-report/save, rack collision/render, changed resident/lids, journal, two hatch
-directions and old exit; no additional defect was established. Native CK5 appearance,
-combat feel and first-time discovery remain unverified. Pat can accept/reject/edit
-the component, legibility/journal follow-through and packaged candidate separately.
-Current worker usage stops and native-control interruption prevent their remaining
-play/production steps; no new or restarted item has been queued. M has completed
-the unblocked approved CK5 reception and preserved the next executable actions.
+**Owner-ready relay for Lilith:** usable CK5 is integrated and now observed on
+exact Campaign02 package `2c17e38`; component `3bff2d1` and M journal/sign work
+`5d7396d` remain separately selectable. Native connection reaches from the saved
+opening through Francis, city transport and the cellar, not the real finale.
+Camera occlusion under the kitchen signs/low rack and during close combat remains
+a concrete polish limitation. Navigation used source guidance and combat pauses;
+this is not a newcomer/feel acceptance. Native forest/finale, other regional depth,
+physical Fold/controller/audio, measured meaningful 30+ hours and Pat acceptance
+remain open. The workers are old Dec2 stops; no fresh usage failure was observed.
+P58's bounded task is complete. First coordinator resume action: preserve these
+same-origin Continue saves and select the next unproved connected progression
+segment with Pat/Lilith; do not repeat completed cellar checks or rebuild it.
+The already prepared SI production packet below remains undispatched.
 
 **Next production packet for Pat via Lilith, not dispatched:** resume existing
 SI owner `/root/heights_nile` on its exact fresh-SI worktree below after capacity
@@ -381,7 +399,7 @@ full planned content or polish bar.
 | Mourning Wood, R2/R4/R5 | Tributary seed/water/crown/city route, original arms/haul, Forest Society Phipps/Alf/Celia with water/crop/canopy choice, Root Ward Hettie/Len cart/scale and two-way canopy. All source packaged in Campaign01/02; owner conditional checks, combined native forest NOT RUN. | Broader forest society, distinct root/canopy/swamp/logging problems and full regional depth/polish remain. AC owns the gap and is stopped on usage. N's existing Dead End work is separate. | Native characters have different geographical jobs, real tasks/rewards, changed behavior and remembered later uses; capture first/changed visits on exact combined build. Two new districts are checkpoints, not complete forest breadth. |
 | Scareground, R1/R6/R7 | No fresh Scareground in Campaign02. Existing SI owner's five WIP files are uncommitted/untested and excluded; denied C1 remains excluded. | Entire playable major region/pair still missing. SI owner `/root/heights_nile` stopped on usage; M owns receiving/integration. No separate Dot restart. | Fresh source provenance from permitted baseline/design, meaningful attraction choices, inhabitants, first/return pair link and optional secrets, all played on a permitted artifact. A fork alone does not finish a major area. |
 | Industrial, R3/R6 | C0 fitting/clutch, freight, belt maintenance and Wing fan preserved in Campaign02. Fresh SI WIP is not integrated. | Full factory society/production spaces and new Scareground link missing. SI owns stopped source; M owns receiving/integration. | Existing clutch stays useful in new authored work; machines/inhabitants change visibly; cross-pair route works both ways with old pocket preserved. |
-| Resort / Appetit, R2/R3/R4 | CK1/2 shore, kitchen, breakfast/guest lift, heat/pantry/cold store; CK3 salvage/towpath; corrected CK4 occupied hotel quiet-bed/Wing-loft task; CK5 Mother Starter bins, low/broad approaches, physical rack/cupboard/two-way receiving. All in Campaign02. CK3 isolated native proof remains separate. | Broad inhabited settlement, multi-region quest network, underwater specialty and remembered returns, major encounter depth and final art/audio remain missing. CK owns regions, AC shared physics, M assembly; CK/AC are stopped. No CK6 implementation exists. | Meaningful distinct problems with resident consequences and practical loops; old services/saves retained. Current CK5 simulation proves both hatches and one reward after Continue. Native CK4/5, full region depth and the planned5.5 meaningful hours remain unproved. |
+| Resort / Appetit, R2/R3/R4 | CK1/2 shore, kitchen, breakfast/guest lift, heat/pantry/cold store; CK3 salvage/towpath; corrected CK4 occupied hotel quiet-bed/Wing-loft task; CK5 Mother Starter bins, low/broad approaches, physical rack/cupboard/two-way receiving. All in Campaign02. P58 native proof reaches Resort/kitchen/cellar through earned Francis/city travel, then completes CK5 and saved revisit. CK3 isolated proof remains separate. | Broad inhabited settlement, multi-region quest network, underwater specialty and remembered returns, major encounter depth and final art/audio remain missing. CK owns regions, AC shared physics, M assembly; CK/AC remain at their Dec2 stops. No CK6 implementation exists. | Meaningful distinct problems with resident consequences and practical loops; old services/saves retained. Both CK5 hatches, original exit and one reward/completion after reload/Continue now have native proof. Native CK4 task, newcomer/feel acceptance, camera polish, full regional depth and planned5.5 meaningful hours remain unproved. |
 | Heights / De Nile, R1/R4/R5 | HN1 ascent/tray descent, high/low tomb/drain/bridge/upper return, HN2 linen/guest rooms/draft/mid-chute return are in Campaign02. Isolated HN2 native evidence covers a labeled late delivery/reload/cave exit, not the full route. | Sparse cast/staging, varied regional work, wider interiors/secrets and actual ice/traction design remain. HN/SI owner retains this depth gap and is stopped on usage. | Real resident purposes and reactions across mountain/water/tomb geography; changed return remains useful. Full delivery/draft and optional mastery outcomes observed on the combined build; no paint-only ice claim. |
 | Great Beyond / ending, R3/R5/R7 | GB01 observatory and GB02 physical phased confrontation, explicit skull, reconciliation/credits, Big Finish epilogue/free return are in Campaign01/02 with Poke compatibility. Full connected simulation passed before optional Root Ward. Native isolated GB arrival/telescope only; native finale NOT RUN. | Regional society/optional route breadth, shared gravity and full encounter/presentation polish remain. GB/SI owns region source, AC shared gravity, M assembly; workers stopped. | Real phases using learned verbs, visible skull last, interrupted/reloaded reward repair, credits and remaining regions reachable in actual play. A functional ending prototype does not close full-game acceptance. |
 
@@ -394,7 +412,7 @@ full planned content or polish bar.
 | Quests / bosses / secrets | Three opening bosses, regional physical activities and finite rewards/returns, plus GB's phased prototype finale in Campaign02. Full later encounter roster/depth remains missing. | Each region owner authors varied physical problems and finite meaningful secrets. Source/IDs/reward/return must be traceable to one candidate, with no repeated solved work counted twice. |
 | Progress / persistence | Schema1 + SaveSession retained; J journal assembled and M maps actual AC/CK/HN/GB IDs with hidden unearned entries. | J/M compose without inventing content or counting prerequisite flags twice. Save/reload preserves all independently earned work, opening completion remains distinct from full ending. |
 | Art/audio/camera/input | Original procedural visuals and inherited audio, bounded native WebGPU observations. Many scenes remain sparse; device feel/performance not accepted. | Region owners own staging/character/environmental polish; AC common body/input; M whole-build composition. Actual moving gameplay must show readable actions/landings and coherent feedback; physical Fold7/controller/listening/feel and sustained performance remain required separate evidence. |
-| Offline full run / duration / Pat acceptance | One New Game-to-real-finale/epilogue simulation route passed at03aee2a before optional Root Ward; standalone Campaign01/02 packaged. Native New Game reached opening movement only. No full native run, measured30-hour first100% or final acceptance. | M owns connected proof; Pat accepts. Demonstrate offline start, legal acquisitions, ending and post-ending reachability in actual play. Document actual first-time content/time excluding idle/grind/forced repeat travel. Estimates and simulation duration never close this gate. |
+| Offline full run / duration / Pat acceptance | One New Game-to-real-finale/epilogue simulation route passed at03aee2a before optional Root Ward; standalone Campaign01/02 packaged. Campaign01 native opening save reached Dead End/death/respawn; Campaign02 Continue earned Francis/legs and transport to the completed cellar. No full native finale/epilogue, measured30-hour first100% or final acceptance. | M owns connected proof; Pat accepts. Demonstrate offline start, legal acquisitions, ending and post-ending reachability in actual play. Document actual first-time content/time excluding idle/grind/forced repeat travel. Estimates and simulation duration never close this gate. |
 
 User's Forest Study02 reference is now routed to AC: exact
 `4c6e7f0a90f87f9429690987af88bd41a35c9d84:prototypes/forest/grove-content.mjs`,
@@ -405,10 +423,11 @@ ordinary access and one finite reward. Prototype runtime, Widow Wicker/Rowan
 canon, bell theme/names/gauntlet and duplicate nursery/crown/city tasks are excluded.
 New residents and their choice remain reversible defaults, not final signoff.
 
-Current production is continuing against these gaps. No independent world/forest
-scope was delegated to or restarted in a separate Dot lane. Routine content
-defaults remain reversible; consequential creative alternatives go through
-Lilith for Pat while unrelated production proceeds.
+The full assignment remains open against these gaps. Current workers remain at
+their dated Dec2 stops; P58 did not restart them or authorize side production.
+No independent world/forest scope was delegated to a separate Dot lane.
+Routine content defaults remain reversible; consequential creative alternatives
+go through Lilith for Pat when authorized production resumes.
 
 ## Active production workers and interfaces
 

@@ -338,3 +338,20 @@ P57 authorizes this coordinator restart and the first connected-play checkpoint,
 ## FG16 | Resort/Appetit receiving-loop legibility
 
 Within P57 CK5 reception, expose the receiving destination on the kitchen side before it opens. Retain the ordinary cellar exit and two body-scale approaches; actual reported clearance raises the rack, changes the inhabitant and opens the two-way service connection. Journal counts one outcome and one physical reward. Specific layout/design/footage comparisons and their limits are in docs/checkpoints/connected-coast-cellar-20261203.md. This functional legibility choice is reversible; it does not ratify new canon or declare the two major regions complete.
+
+## FG17 | P58 preserved-save playcheck and worker chronology | 3 December 2026
+
+P58 permits the existing native Chrome5187 Continue playcheck and a read-only
+audit of existing Bon3D worker stops. No production scope or artistic decision
+changes. Keep the Campaign01 and Campaign02 results separate and retain their
+exact immutable hashes. Normal gameplay now proves the bounded cellar task,
+physical reward, two hatch directions and saved non-duplication; it does not
+accept the region, full ending or30-hour target. Camera occlusion remains open.
+The [current board](docs/MASTER_TEAM_BOARD.md) links actual screenshots and limits.
+
+Correct the earlier "on this resume" worker-error wording: exact local receipts
+date all three failures to Dec2,10:02:33-10:03:31 PM ET. Dec3 surfaced old stopped
+state; it did not attempt a new launch. No conclusion about the user's refreshed
+weekly meter or current capacity follows. P58 forbids side workers, and the
+undispatched P57 restart packet remains a separate approval item. No new lore
+was authored; the existing proofing-cellar continuity entry remains accurate.
