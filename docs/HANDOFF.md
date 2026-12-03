@@ -1,4 +1,6 @@
-Active connected playtest: [integration checkpoint](checkpoints/connected-review-20261202.md).
+Active WP-NR1 receiving lane: [Necropolis return checkpoint](checkpoints/wp-nr1-20261202.md).
+
+Preserved C0 connected playtest: [integration checkpoint](checkpoints/connected-review-20261202.md).
 
 Active independent review: [five-feature checkpoint](checkpoints/feature-review-20261202.md).
 
