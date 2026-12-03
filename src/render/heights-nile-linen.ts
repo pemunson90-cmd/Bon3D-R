@@ -20,6 +20,8 @@ export function hnLinenProp(type:string):THREE.BufferGeometry[]|undefined {
 }
 export class HnLinenView {
   readonly group=new THREE.Group();
+  private readonly guest=new THREE.Group();
+  private readonly guestBody:THREE.Mesh;
   private readonly waiting:THREE.Mesh;
   private readonly carried:THREE.Mesh;
   private readonly delivered:THREE.Mesh;
@@ -27,12 +29,15 @@ export class HnLinenView {
   private readonly flap:THREE.Mesh;
   constructor() {
     const mat=new THREE.MeshBasicMaterial({vertexColors:true});
+    this.guestBody=new THREE.Mesh(merge(hnLinenProp('hn_linen_guest')!),mat);
+    this.guest.position.set(HN_LINEN_GUEST.x,HN_LINEN_GUEST.y,HN_LINEN_GUEST.z);
+    this.guest.add(this.guestBody);this.group.add(this.guest);
     this.waiting=new THREE.Mesh(roll(),mat);this.waiting.position.set(HN_LINEN_RACK.x,4.99,HN_LINEN_RACK.z);
     this.carried=new THREE.Mesh(roll(),new THREE.MeshBasicMaterial({vertexColors:true,alphaHash:true}));
     this.delivered=new THREE.Mesh(merge([at(box(.96,.8,.08,linen),0,1.4,.5),at(box(.96,.16,.66,linen),0,1.83,.15)]),mat);
-    this.delivered.position.set(HN_LINEN_GUEST.x,6,HN_LINEN_GUEST.z);this.delivered.rotation.y=Math.PI;
+    this.guest.add(this.delivered);
     this.flap=new THREE.Mesh(box(2,.12,1.7,ink),mat);this.flap.position.set(HN_LINEN_VENT.x,.34,HN_LINEN_VENT.z);
-    this.group.add(this.waiting,this.carried,this.delivered,this.flap);
+    this.group.add(this.waiting,this.carried,this.flap);
     for(let i=0;i<5;i++) {
       const vane=new THREE.Mesh(box(.15,.85,.035,linen),mat);vane.position.set(HN_LINEN_VENT.x+(i%2?2.7:-2.7),1.3+i*1.55,HN_LINEN_VENT.z);
       this.vanes.push(vane);this.group.add(vane);
@@ -42,6 +47,14 @@ export class HnLinenView {
     const done=game.flags.has(HN_LINEN_DONE);
     this.waiting.visible=!game.flags.has(HN_LINEN_TAKEN)&&!done;
     this.delivered.visible=done;
+    const dx=game.player.pos.x-HN_LINEN_GUEST.x,dz=game.player.pos.z-HN_LINEN_GUEST.z;
+    this.guest.rotation.y=Math.hypot(dx,dz)<8?Math.atan2(dx,dz):0;
+    // Before the roll, the cold guest visibly shivers. Dry cloth settles the pose.
+    this.guestBody.position.x=done?0:Math.sin(time*24)*.024;
+    this.guestBody.rotation.z=done?Math.sin(time*1.6)*.012:Math.sin(time*24)*.024;
+    this.guestBody.position.y=done?Math.sin(time*1.6)*.018:0;
+    this.delivered.position.y=this.guestBody.position.y;
+    this.delivered.rotation.z=this.guestBody.rotation.z;
     this.flap.rotation.x=done?Math.PI*.46:0;
     for(const [i,v] of this.vanes.entries())v.rotation.x=done?.35+Math.sin(time*7+i)*.38:0;
   }

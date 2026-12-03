@@ -87,3 +87,5 @@ Commit this source boundary, package HN-02 under a distinct identity, then obtai
 M's next bounded browser slot to inspect carried roll, resident outcome and fixed
 cave composition. Hand the usable HN checkpoint to M for Great Beyond/finale lane
 coordination. Remaining regional depth stays open on the master board.
+
+Master source follow-through: selected the two linen source files from 41c19e9f8cb4220f5a7b6f31bb625b3147ef972f. The existing guest now faces a nearby arrival, shivers before delivery and settles under the cloth afterward. Original HN2 observed bytes remain unchanged; this pose change awaits the next combined package/observation. Worker typecheck passed; no redundant master test run at this source-only selection.

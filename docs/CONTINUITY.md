@@ -131,3 +131,5 @@ predecessor event, relationship or lore ruling. Rendered observation is pending
 in the [lane checkpoint](checkpoints/npc-return-dialogue-20261202.md).
 
 Receiving evidence: N subsequently observed its exact isolated candidate per receipt 17c1d8a08c4bc7ba7b5363e2f1782aabb23fe421. Master source selection does not claim that older artifact proves the new assembly.
+
+HN guest staging follow-through: the established drying-room guest shivers before the roll arrives and relaxes under the delivered cloth, turning toward a nearby visitor. No new role, relationship or history is added. Source provenance 41c19e9f8cb4220f5a7b6f31bb625b3147ef972f; native acceptance of this pose remains pending.

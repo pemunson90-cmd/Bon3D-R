@@ -64,7 +64,6 @@ export function appendHnLinen(level:Level) {
   b.floor(1873,383.5,1884,388.5,4,.65,'hn_sandstone');
   b.ramp(1875,4,386,1875,6.03,377,3.6,'hn_sandstone');
   b.floor(1873,368,1887,377,6,.7,'hn_sandstone');
-  b.prop('hn_linen_guest',HN_LINEN_GUEST.x,6,HN_LINEN_GUEST.z,Math.PI,1);
   b.cyl(HN_LINEN_GUEST.x,7.95,HN_LINEN_GUEST.z,.5,1.95,'hn_sandstone').hidden=true;
   b.prop('hn_linen_bed',1884.2,6,371,0,1);
   b.box(1884.2,6.6,371,1.05,.6,1.8,'hn_sandstone').hidden=true;
