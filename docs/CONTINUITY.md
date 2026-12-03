@@ -110,3 +110,6 @@ ended. Recovering them restores a practical grip; hauled timber pins two routes
 open. These are provisional present-day local facts. The hero remains headless
 and silent; no new predecessor plot is established.
 [Source and evidence](checkpoints/anatomy-core-20261202.md).
+## Heights and De Nile local candidate
+
+The new source and HN-01 package place a thaw porter beside an alpine shelter and a wrapping attendant in De Nile's cold store. The mummies requested snowmelt for linen; a floating coffin rack obstructed the upper path until the drain cage was released with Heart On. The settled rack connects the dry upper mountain exit. Returning an empty tray reopens a separate tow. These are provisional local scenes, not past-adventure canon or owner acceptance. Browser observation remains separately recorded in the [HN checkpoint](checkpoints/heights-nile-20261202.md).

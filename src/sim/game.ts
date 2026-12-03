@@ -16,6 +16,7 @@ import { GripSystem } from './grip';
 import { armsObjective } from './arms-grove';
 import { civicStatus, POSTAL_BOARD, POSTAL_ORDERS } from './civic';
 import { coastKitchenObjective } from './coast-kitchen';
+import { hnObjective, hnInteract, hnHeart } from './heights-nile';
 import { RailSeg, railPos, STATIONS } from './rail';
 import { CART_COLLISION_BOXES, cartRiderLocal, cartPoint, cartPose } from './cart';
 import { KV, MemoryKV, SaveSession, SaveData, SCHEMA, loadSave, writeSave, clearSave, LoadStatus } from './save';
@@ -286,6 +287,7 @@ export class Game implements BossHost {
   objective(): string {
     if (this.zone === 'ac_grove') return armsObjective(this.bones,this.flags);
     if (this.zone === 'ck_pair') return coastKitchenObjective(this.flags);
+    const regional = hnObjective(this.zone, this.flags); if (regional) return regional;
     if (this.zone === 'industrial' && this.player.caps.has('glide') && this.flags.has(CLUTCH) && !this.flags.has(AIRFLOW)) return 'Optional: the Wing inspection on the upper edge starts the catch-bay extraction fan. Stay airborne through its three rings.';
     if (this.zone === 'industrial') return industrialObjective(this.flags);
     if (this.zone === 'yard' && this.flags.has('rail_unlocked')) return this.flags.has(FREIGHT)
@@ -1201,6 +1203,7 @@ export class Game implements BossHost {
         else { this.sfx('ac_grab'); this.toast('Hands on. Move along the runners. Interact or a form change lets go.'); }
       });
     }
+    hnInteract(this, consider);
     const plantSite = this.nearbyPlantSite();
     const fitting = (pos: V3, label: string, fn: () => void) => {
       if (Math.abs(p.pos.y-p.r-pos.y)<.65) consider(pos,1.8,label,'lever',fn);
@@ -1324,6 +1327,7 @@ export class Game implements BossHost {
     p.heartCd = 1.2;
     this.sfx('heart', p.pos.x, p.pos.y, p.pos.z); this.fx('heartpulse', p.pos.x, p.pos.y + 0.3, p.pos.z);
     this.emit({ t: 'rumble', a: 0.35 });
+    if (hnHeart(this)) return;
     const site = this.nearbyPlantSite();
     if (site) {
       const count = this.flags.size;

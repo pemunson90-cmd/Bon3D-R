@@ -9,6 +9,7 @@ import { interiorFurnishing } from './interior-furnishings';
 import { tributaryProp } from './tributary';
 import { gardenProp } from './garden-props';
 import { quayStairProp } from './quay-stair';
+import { hnProp } from './heights-nile';
 
 export const C = {
   bone: 0xe9e2c8, wood: 0x6b4a2a, dwood: 0x3d2a18, iron: 0x3a3d46, stone: 0x8a8c82, dstone: 0x55574f,
@@ -59,6 +60,8 @@ function gearGeo(r: number, color: number): THREE.BufferGeometry {
 export function buildProp(ctx: PropCtx, p: PropDef) {
   const { b } = ctx;
   const add = (parts: THREE.BufferGeometry[], mat = 'vc') => b.add(mat, merge(parts), p.x, p.y, p.z, p.yaw, p.s);
+  const heightsNile = hnProp(p.type);
+  if (heightsNile) { add(heightsNile); return; }
   const woods = tributaryProp(p.type);
   if (woods) { add(woods); return; }
   const furnishing = interiorFurnishing(p.type);
