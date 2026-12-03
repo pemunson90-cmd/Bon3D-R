@@ -1,5 +1,14 @@
 # Heights and De Nile | HN-02 source checkpoint | 2 December 2026
 
+## Current receipt
+
+HN-02 native delivery, reload and corrected cave return are now observed on the
+exact c1b4e2b7 artifact. See the [native receipt](../qa/heights-nile-HN02-20261202/README.md).
+Guest facing and sparse staging need source follow-through. HN depth, hardware,
+feel, audio and duration remain open. GB production continues in the separate
+`codex/bon3d-great-beyond-20261202` worktree from bad77a3; no technical blocker.
+The sections below retain the source/package checkpoint history.
+
 ## State
 
 Active lane HN, branch `codex/bon3d-heights-nile-20261202`, worktree
@@ -62,8 +71,8 @@ the first HN-02 integrated boundary. HN-02 packaging and native rendered evidenc
 are the next boundary; HN-01 captures do not establish HN-02 observation.
 
 Created, integrated and conditionally traversable in simulation are established.
-Native HN-02 observation, hardware, listening, feel, owner acceptance and duration
-are not established. HN remains two short authored sections, far short of the
+Native delivery/reload and cave return are established by the later receipt.
+Hardware, listening, feel, owner acceptance and duration are not established. HN remains two short authored sections, far short of the
 region allocations or full 30-hour requirement. No claim of complete regions.
 
 ## Select, exclude and rollback
@@ -83,11 +92,10 @@ private loopback-only activity coordinated with M.
 
 ## Next action
 
-Complete the queued, coordinated short native HN-02 proof, then commit its actual
-captures and limits. Source and distinct package are already retained. M assigned
-Great Beyond/finale next; supported isolated setup from stable master
-`bad77a343033f1a4135045c0e68745793083f6c4` is in progress, with shared hooks and
-receiving seam still being coordinated before their implementation. This is
+Retain the completed short native proof and source-only guest reaction correction.
+Continue Great Beyond/finale in its supported isolated worktree from stable master
+`bad77a343033f1a4135045c0e68745793083f6c4`; shared hooks and receiving seam are
+acknowledged by M, with current source checks before implementation. This is
 continuing authorized work, not a claim of finished HN regions or measured hours.
 
 
@@ -96,13 +104,13 @@ continuing authorized work, not a claim of finished HN regions or measured hours
 Source `04c925b7b74c00f8b30e27d8caae29a9db10428f` now has a distinct 69-module
 standalone: 1,303,382 bytes, SHA256
 `c1b4e2b7d7f4663cded4a2e1fe54c74bb87a75f230c56cbce7be68de6a38e03d`.
-[HN-02 QA receipt](../qa/heights-nile-HN02-20261202/README.md) owns pending native
+[HN-02 QA receipt](../qa/heights-nile-HN02-20261202/README.md) owns bounded native
 observation. M received the source for composition and assigned the next production
 lane to Great Beyond/finale after this usable checkpoint. HN depth stays open.
 
 HN-02 package receipt commit: `3664f79494aeeb8da5e4c6838e498149b4fd6852`.
 Current acceptance: source created and integrated locally, conditional simulation
-route and camera checks passed, standalone packaged. Native HN-02, owner,
+route and camera checks passed, standalone packaged. Bounded native HN-02 is observed. Owner,
 physical Fold/controller, audio/feel and duration acceptance remain open.
 The browser queue is coordination, not a technical or permission blocker.
 Master owns PDD/current common progress updates; this lane records the authority

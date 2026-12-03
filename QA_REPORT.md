@@ -533,7 +533,13 @@ Resident delivery and physical draft/loft/return route pass current scoped
 simulation checks; corrected cave camera clears at two aspect ratios. Typecheck
 and 69-module package pass. The two checks were inspected/authored for the current
 source and pinned installed dependencies. No stale global count is asserted by
-them. Native HN-02 remains pending its coordinated slot. HN-01 observed bytes and
+them. Native HN-02 delivery, reload and corrected cave return are now observed. HN-01 observed bytes and
 captures remain separate. [Current receipt](docs/qa/heights-nile-HN02-20261202/README.md).
 Hardware, listening, feel, owner acceptance, complete regions and duration remain
 unverified. Shared documentation and PDD authority remain master-owned.
+
+HN-02 native evidence is tied to the unchanged c1b4e2b7 artifact. Its labeled
+fixture supplied the carried roll, native E earned delivery, reload retained it,
+and native E returned from the corrected cave. Guest facing and sparse staging
+remain observed quality gaps. Long traversal evidence is simulation only. See the
+current receipt for captures, precheck and exact limits.

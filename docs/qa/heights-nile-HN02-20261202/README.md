@@ -19,7 +19,7 @@ The delivery test initially found three ramp/landing joins; after correction onl
 that failed test was rerun. Typecheck passes. A distinct standalone build passes,
 69 modules. Unaffected HN-01 routes and the full old suite were not repeated.
 
-Native HN-02 observation is pending the coordinated browser slot after CK and M.
+Native HN-02 observation is recorded below after the coordinated CK and M slots.
 Its visible local fixture supplies a carried-roll state at the guest and identifies
 itself as synthetic. The previous HN main/backup bytes are archived before writing
 one pair; no other profile is changed or merged. The cave fixture repositions one
@@ -59,3 +59,38 @@ executable gate is not replaced by tooling or a generic checklist in this lane.
 Package receipt `3664f79494aeeb8da5e4c6838e498149b4fd6852`; exact artifact hash
 remains above. Master source includes HN-02 as of stable pin
 `bad77a343033f1a4135045c0e68745793083f6c4`. No master native acceptance is inferred.
+
+## Observed HN-02 outcome, 2 December 2026
+
+Native Chrome input on the exact HN-02 bytes above, WebGPU, private loopback 5184.
+Before input, the exact source, artifact hash, fixture validation and installed
+pinned dependencies were inspected. The fixture's missing numeric maxHealth
+validation was repaired before use. No product source or artifact changed.
+The labeled synthetic fixture archived the prior local HN pair, supplied one
+carried-roll save at the guest and did not supply the delivery outcome.
+
+- Continue showed the roll against the ribs and `E Deliver dry wrapping`.
+- Native E removed the carried roll, dressed the guest in dry cloth, showed the
+  delivery dialogue and changed the prompt to `E Talk to shivering guest`.
+- Reload and Continue retained the dry cloth, changed prompt and absence of the
+  carried roll. This is observed delivery persistence, not a simulated click.
+- The labeled cave fixture then repositioned that same earned pair without
+  changing flags. Continue showed a clear body, readable `LOW SHELF / WING` sign
+  and the immediate dry-tomb return. Native E reached the supported upper shelf,
+  readable `UPPER EXIT / RIDGE` sign and changed coffin bridge.
+- Warning/error log returned an empty array. Created tab 547345463 was closed;
+  server 5184 stopped and the browser slot was explicitly released to M.
+
+Unedited captures: [carried roll](hn02-carried-roll.jpg),
+[delivery](hn02-delivered-wrapping.jpg), [reload](hn02-delivery-reloaded.jpg),
+[cave arrival](hn02-cave-arrival.jpg), [native return](hn02-native-upper-return.jpg).
+The reload capture can include the existing respawn blink; no camera failure is
+inferred from a blink frame. No full native pickup/rack/draft/loft traversal was
+run. Those routes retain their separate simulation evidence only.
+
+Observed limitation: the guest faces away from the approaching hero; the square
+room and static performance remain sparse. This is a usable resident checkpoint,
+not the required full region, cast quality, duration or owner acceptance. A source
+follow-through will correct facing and give the guest a physical reaction. It
+will not relabel this immutable observed artifact. Physical Fold, controller,
+audio and feel remain unaccepted. No new full suite was run.
