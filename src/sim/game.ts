@@ -134,8 +134,8 @@ export class Game implements BossHost {
     this.dialogue = null; this.card = null; this.choice = null; this.cutscene = null;
     this.deadT = 0; this.cart.riding = false; this.cart.at = 'stationA'; this.parkCart();
     this.player.resetTransient(); this.fleeT = 0;
-    this.grips.reset(this.flags);
     gbRestore(this,true);
+    this.grips.reset(this.flags);
     this.activity = null;
     this.events.length = 0;
   }

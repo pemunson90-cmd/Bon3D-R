@@ -2,6 +2,7 @@ import * as THREE from 'three/webgpu';
 import type {Game} from '../sim/game';
 import {GB_HAUL,GB_ALIGNED,GB_CANTEEN,GB_WEIGHT,GB_PORTER,GB_OBSERVER,GB_COOK} from '../sim/great-beyond';
 import {at,box,cyl,sph,torus,cone,merge} from './geo';
+import {GbFinaleView} from './great-beyond-finale';
 const ivory=0xf0e4c5,ink=0x353847,copper=0xb27a49,blue=0x607e8d;
 export function gbProp(type:string):THREE.BufferGeometry[]|undefined {
   if(type==='gb_island_base')return [at(cone(1,1.2,7,0x515266),0,-.5,0,Math.PI,0,.08),at(cone(.6,1.9,5,0x353b4b),.1,-.9,.03,Math.PI,0,-.1)];
@@ -32,6 +33,7 @@ function resident(kind:number) {
 }
 export class GreatBeyondView {
   readonly group=new THREE.Group();
+  private readonly finale:GbFinaleView;
   private readonly hauler=new THREE.Group();
   private readonly telescope=new THREE.Group();
   private readonly lens:THREE.Mesh;
@@ -40,6 +42,7 @@ export class GreatBeyondView {
   private readonly steam:THREE.Mesh[]=[];
   private readonly floatVanes:THREE.Mesh[]=[];
   constructor(game:Game) {
+    this.finale=new GbFinaleView(game);this.group.add(this.finale.group);
     const mat=new THREE.MeshBasicMaterial({vertexColors:true});
     const parts:THREE.BufferGeometry[]=[];
     for(const side of [-1,1]) {
@@ -58,6 +61,7 @@ export class GreatBeyondView {
     for(let i=0;i<7;i++){const v=new THREE.Mesh(box(.14,.8,.05,ivory),mat);v.position.set(2111+(i%2?2.6:-2.6),12+i*1.3,292);this.floatVanes.push(v);this.group.add(v);}
   }
   update(game:Game,time:number) {
+    this.finale.update(game,time);
     const aligned=game.flags.has(GB_ALIGNED),hauled=game.flags.has(GB_HAUL),hot=game.flags.has(GB_CANTEEN);
     this.hauler.position.set(GB_WEIGHT.start.x,5,GB_WEIGHT.start.z+game.grips.amount(GB_WEIGHT));
     this.bridge.visible=hauled;

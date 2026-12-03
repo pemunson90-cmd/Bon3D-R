@@ -130,3 +130,13 @@ in the lower canteen. Moving the counterweight and seating the eyecup reopens
 the high receiving pad; the cook's blocked chimney becomes a Wing return after
 the stopper breaks. These are provisional current scenes, not predecessor lore
 or final design signoff. [GB source checkpoint](checkpoints/great-beyond-20261202.md).
+
+## GB ending candidate scenes
+
+The figure that took the hero apart still holds his skull at the far appointment
+deck. The hero releases its anchor, guard and tether; the guard catches the figure
+and the skull drops. After taking the final bone, he speaks with Francis, Nose Fur
+Alpha2 and Lilith, then can return to The Big Finish together and continue exploring.
+Their present reconciliation promises a conversation tomorrow rather than restoring
+an invented full personal history. These are local candidate scenes pending Pat,
+not final creative signoff or proof of a complete game.
