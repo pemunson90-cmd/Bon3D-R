@@ -1,2 +1,2 @@
-// Local review identity, independent of the public deployment.
-export const BUILD_ID = 'Connected regions 01 | 2026-12-02 | local assembly';
+// Distinct isolated GB review candidate.
+export const BUILD_ID = 'Great Beyond GB02 | 2026-12-02 | source480418a | local candidate';

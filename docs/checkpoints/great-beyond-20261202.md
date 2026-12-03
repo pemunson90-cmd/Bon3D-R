@@ -241,3 +241,13 @@ candidate boot or artifact exists at this source boundary. Omit these additions 
 roll back; move any GB checkpoint save to `cp_central` before omitting its region.
 Stored unknown `gb_` flags can remain. No cloud, push, deletion, deployment, C1,
 new schema, Player change or new framework.
+
+## GB02 distinct package
+
+Source480418a now has an82-module,1,379,120-byte standalone with SHA256
+`8fa2db9b17845562ed622d99fa759e086b0ec75f093eb2d3294b677f62fbece0`.
+Typecheck and packaging passed after the final source inspection. The own GB02
+profile/identity and labeled review fixture are separate from master. The
+[GB02 receipt](../qa/great-beyond-GB02-20261202/README.md) owns native observation.
+Only minimum native arrival/change/save proof remains at this boundary before
+continuing missing-region production. Regional depth and fullgame acceptance stay open.

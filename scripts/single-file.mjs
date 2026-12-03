@@ -17,6 +17,6 @@ html = html.replace(/<script type="module"[^>]*src="\.\/([^"]+)"[^>]*><\/script>
 });
 if (inlined < 2 || /(src|href)="\.\/assets\//.test(html)) throw new Error('single-file packing failed: an asset reference was left behind');
 mkdirSync(join(root, 'build'), { recursive: true });
-const out = join(root, 'build', 'Bon3D-R-Connected-Regions-01-20261202.html');
+const out = join(root, 'build', 'Bon3D-R-Great-Beyond-GB02-20261202.html');
 writeFileSync(out, html);
 console.log(`Wrote ${out} (${(html.length / 1024).toFixed(0)} kB, ${inlined} assets inlined).`);
