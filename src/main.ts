@@ -2,6 +2,7 @@
 import './ui/style.css';
 import { Game, SimEvent } from './sim/game';
 import { emptyInput, SimInput, TUNE } from './sim/player';
+import { backhandStrike } from './sim/arms-combat';
 import { KV, MemoryKV, tributaryStorage } from './sim/save';
 import { createGfx, Gfx } from './render/renderer';
 import { WorldView } from './render/world';
@@ -77,7 +78,7 @@ async function boot() {
       input.clearPresses(); acc = 0;
     },
     resume() { ui.closeAll(); input.clearPresses(); acc = 0; },
-    quitToTitle() { game.grips.release(); state = 'title'; ui.setHudVisible(false); ui.setCaption(''); ui.showTitle(); input.lockToggle = false; },
+    quitToTitle() { game.grips.release(); game.player.cancelPendingPoke(); state = 'title'; ui.setHudVisible(false); ui.setCaption(''); ui.showTitle(); input.lockToggle = false; },
     restartCheckpoint() { ui.closeAll(); game.respawn(); cam.snapBehind(game.player.yaw); input.clearPresses(); },
     applySettings() {
       audio.setVolumes(settings.music, settings.sfx, settings.voice);
@@ -106,7 +107,7 @@ async function boot() {
   const ui = new UI(uiRoot, input, audio, app);
 
   function resize() {
-    game.grips.release();
+    game.grips.release(); game.player.cancelPendingPoke();
     const { w, h } = gfx.resize(); cam.setAspect(w / h);
     const width = window.innerWidth;
     // On the cover screen the compact action cluster must leave the entire left stick zone free.
@@ -115,7 +116,7 @@ async function boot() {
     touchRoot.style.setProperty('--ts', String(touchSize)); uiRoot.style.setProperty('--ts', String(touchSize));
   }
   window.addEventListener('resize', resize);
-  window.addEventListener('orientationchange', () => { game.grips.release(); setTimeout(resize, 120); });
+  window.addEventListener('orientationchange', () => { game.grips.release(); game.player.cancelPendingPoke(); setTimeout(resize, 120); });
   window.visualViewport?.addEventListener('resize', resize);
   document.addEventListener('fullscreenchange', () => setTimeout(resize, 80));
   app.applySettings();
@@ -247,7 +248,10 @@ async function boot() {
     // A short line of sparks follows the real hit direction, independent of frame rate.
     if (inGame && !ui.menuOpen && game.player.thrustT > 0 && Math.floor(time * 45) !== Math.floor((time - dt) * 45)) {
       const p = game.player, reach = 0.7 + 1.1 * (1 - p.thrustT / TUNE.thrustDuration);
-      world.fx.spawn({ shape: 'star', x: p.pos.x + Math.sin(p.yaw) * reach, y: p.pos.y + (p.form === 'upright' ? 0.5 : 0.1), z: p.pos.z + Math.cos(p.yaw) * reach, life: 0.13, size: 0.32, size2: 0.02, color: 0xffe6a0 });
+      const hand = p.strikeKind === 'backhand' ? backhandStrike(p.pos, p.yaw, p.thrustT) : null;
+      if (!hand || hand.active) world.fx.spawn({ shape: 'star', x: hand ? hand.center.x : p.pos.x + Math.sin(p.yaw) * reach,
+        y: hand ? hand.center.y : p.pos.y + (p.form === 'upright' ? 0.5 : 0.1), z: hand ? hand.center.z : p.pos.z + Math.cos(p.yaw) * reach,
+        life: 0.13, size: hand ? .18 : .32, size2: 0.02, color: hand ? 0xd6f0df : 0xffe6a0 });
     }
     if (!inGame) { world.player.root.visible = false; world.cart.visible = false; world.villain.visible = false; }
     ui.update(game, dt, inGame);

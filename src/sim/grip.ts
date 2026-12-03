@@ -38,6 +38,7 @@ export class GripSystem {
     const h = this.handle(t);
     if (hyp(h.x - p.pos.x, h.z - p.pos.z) > .95 || Math.abs(p.pos.y - p.r - t.start.y) > .4) return 'Move beside the timber handle.';
     if ((p.pos.x-h.x)*t.axis.x+(p.pos.z-h.z)*t.axis.z < .45) return 'Take the handholds from the arrow-marked side of the runners.';
+    p.cancelPendingPoke();
     this.hold = {id:t.id, offset:v3(p.pos.x-h.x,0,p.pos.z-h.z), before:{...p.pos}};
     // Taking a fixed handle projects existing movement onto its physical track.
     const speed = p.vel.x*t.axis.x+p.vel.z*t.axis.z;

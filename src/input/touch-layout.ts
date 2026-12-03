@@ -17,6 +17,7 @@ export function touchButtons(g: Game): { show: Record<string, boolean>; labels: 
       interact: !!g.prompt || g.mode === 'dialogue',
     },
     labels: {
+      attack: p.attackLabel,
       interact: g.prompt ? PROMPT[g.prompt.kind] ?? 'ACT' : 'NEXT',
       charge: p.form === 'torso' && p.caps.has('charge') ? 'REV' : 'BRAKE',
     },

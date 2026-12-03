@@ -1,6 +1,7 @@
 // Character motor: deterministic kinematic sphere(s) against the level colliders (PDD §4.3).
 // Torso = one rolling sphere. Upright = feet sphere + head sphere (so low pipes block it).
 import { Collider, Contact, sphereVs, sphereBlocked } from './colliders';
+import { AC_BACKHAND } from './arms-combat';
 import { V3, v3, hyp, angleApproach, yawOf, lerp, approach } from './math';
 
 export interface SimInput {
@@ -46,9 +47,18 @@ export class Player {
   gliding = false; glideT = 0; inUpdraft = false;
   charge = 0; charging = false; boostT = 0;
   thrustT = 0; thrustCd = 0; thrustHit = new Set<string>();
+  strikeKind: 'poke' | 'backhand' = 'poke';
+  private backhandWindow = 0;
   private pokeTicks = 0;
   get pokeQueued() { return this.pokeTicks > 0; }
-  cancelPendingPoke() { this.pokeTicks = 0; }
+  get backhandReady() { return this.backhandWindow > 0 && this.form === 'upright' && this.caps.has('ac_backhand'); }
+  get attackLabel() {
+    return this.backhandReady || !this.pokeQueued && this.strikeKind === 'backhand' && this.thrustCd > 0 ? 'BACKHAND' : 'POKE';
+  }
+  cancelPendingPoke() {
+    this.pokeTicks = 0; this.backhandWindow = 0;
+    if (this.strikeKind === 'backhand') { this.thrustT = 0; this.strikeKind = 'poke'; }
+  }
   invuln = 0; knockT = 0;
   health = 4; maxHealth = 4;
   caps = new Set<string>(['roll', 'bounce']);
@@ -111,6 +121,7 @@ export class Player {
       this.gliding = false;
       this.rollOnLanding = !this.grounded && this.airTime > 0;
     }
+    if (this.backhandWindow > 0 || this.strikeKind === 'backhand') this.cancelPendingPoke();
     this.carryingRoll = form === 'upright' && this.speedH() > TUNE.uprightSpeed;
     return true;
   }
@@ -136,6 +147,8 @@ export class Player {
     if (this.boostT > 0) this.boostT -= dt;
     if (this.thrustT > 0) this.thrustT -= dt;
     if (this.thrustCd > 0) this.thrustCd -= dt;
+    if (this.backhandWindow > 0) this.backhandWindow = Math.max(0, this.backhandWindow - dt);
+    if (!upright || !this.caps.has('ac_backhand')) this.backhandWindow = 0;
     if (this.heartCd > 0) this.heartCd -= dt;
     if (this.hurtFlash > 0) this.hurtFlash -= dt;
     if (this.landSquash > 0) this.landSquash -= dt * 4;
@@ -245,17 +258,27 @@ export class Player {
     const canPoke = this.caps.has('thrust') && this.knockT <= 0 && !this.frozen;
     const startPoke = canPoke && this.thrustCd <= 0 && (inp.attack || this.pokeTicks > 0);
     // Remember only a press. Facing, form, targets and occlusion are sampled when the strike starts.
-    if (!canPoke || startPoke) this.cancelPendingPoke();
+    if (!canPoke) this.cancelPendingPoke();
+    else if (startPoke) this.pokeTicks = 0;
     else if (inp.attack && this.thrustCd <= T.thrustBufferTicks * dt) this.pokeTicks = T.thrustBufferTicks;
     else if (this.pokeTicks > 0) this.pokeTicks--;
     if (startPoke) {
       this.carryingRoll = false;
-      const aimed = aim?.(this.yaw);
-      if (aimed !== undefined) this.yaw = aimed;
-      this.thrustT = T.thrustDuration; this.thrustCd = T.thrustCooldown; this.thrustHit.clear();
-      const s = Math.max(sp, this.grounded ? (upright ? 7 : 8) : sp + 1.5);
-      v.x = Math.sin(this.yaw) * s; v.z = Math.cos(this.yaw) * s;
-      emit('thrust');
+      this.strikeKind = this.backhandReady ? 'backhand' : 'poke';
+      this.thrustHit.clear();
+      if (this.strikeKind === 'backhand') {
+        this.backhandWindow = 0;
+        this.thrustT = AC_BACKHAND.duration; this.thrustCd = AC_BACKHAND.cooldown;
+        emit('ac_backhand');
+      } else {
+        const aimed = aim?.(this.yaw);
+        if (aimed !== undefined) this.yaw = aimed;
+        this.thrustT = T.thrustDuration; this.thrustCd = T.thrustCooldown;
+        this.backhandWindow = upright && this.caps.has('ac_backhand') ? AC_BACKHAND.window : 0;
+        const s = Math.max(sp, this.grounded ? (upright ? 7 : 8) : sp + 1.5);
+        v.x = Math.sin(this.yaw) * s; v.z = Math.cos(this.yaw) * s;
+        emit('thrust');
+      }
     }
 
     // ── glide ──
