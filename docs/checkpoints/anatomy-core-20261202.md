@@ -108,22 +108,16 @@ under `docs/qa/anatomy-core/preview`; it explicitly stages a disposable syntheti
 save and refuses to overwrite an existing candidate save. It is not a game menu
 or player-facing progression feature.
 
-## Next executable action
+## Current Backhand checkpoint
 
-Source-only anatomy display correction `068f470` follows the native observation.
-The exact observed 49c2787 package is preserved. The isolated browser title has
-been corrected for the next bundle. M now owns shared composition; CK has the
-released browser slot. Continue the approved `ac_backhand` followup on existing
-Attack, keeping Poke first, torso behavior and optional routes intact. Package
-its source separately from profile and evidence. No new global input or schema.
-
-## Backhand implementation checkpoint before verification
-
-Backhand source is committed as `0b8e7e2fd6f3305038c98497a372d5d3d65e01c7`; it adds `src/sim/arms-combat.ts`
-and the scoped Player/Game/PlayerView/feedback hooks. The immutable observed haul
-package remains the 49c2787 bytes/hash above. Typecheck and the 12 selected current checks passed after the manual preflight
-below. Backhand has not yet been bundled, natively observed or accepted. No shared gravity change is included; M reserves
-that future contract after this component.
+Source-only Backhand: `0b8e7e2fd6f3305038c98497a372d5d3d65e01c7`.
+Source-only anatomy wording correction: `068f470`.
+Package commit: `0d4dde487e9a65701388bb9eca574f17f48cfff4`.
+Standalone: `build/Bon3D-R-Anatomy-Backhand-20261202.html`, 1,291,998 bytes,
+SHA-256 `14e08cf58c32a07fb5499d075920bb219b0e329b94d708b165e86ba54aea7ea5`.
+[Package receipt](../qa/anatomy-backhand/package.json),
+[bounded native receipt](../qa/anatomy-backhand/native/README.md).
+M reports source composition underway. No push/deployment or owner acceptance.
 
 Existing Attack starts the unchanged Poke. Owned arms make one upright Backhand
 available through 0.85s after Poke starts, including the existing final six-tick
@@ -132,38 +126,38 @@ the middle 20-80% of the visible right-hand sweep strikes. Rendered knuckles and
 hit centre share the same analytical joints. It adds no lunge or damage value.
 The sword still cuts brambles. Pausing, knock, travel, folding and taking a haul
 handle cancel the transient chain. Two ordinary empty packing crates beside the
-graft bed are optional practice; both the route and previous handling remain.
+graft bed are optional practice; both route and previous handling remain.
 
-Bounded verification plan, subject to manual preflight: typecheck and the current
-`tests/arms-combat.test.ts`, `tests/combat.test.ts`, `tests/anatomy-core.test.ts`.
-Questions: earned/late/cancelled timing, saved availability and touch label;
-actual side hit versus thin wall/bramble; shared geometry; preserved old Poke
-queue and completed arms/haul route after adding practice props. Do not run
-unreviewed suites, legacy browser drivers or unchanged physical claims.
+Before the first checks, exact changed source and all assertions in
+`tests/arms-combat.test.ts`, `tests/combat.test.ts`, `tests/anatomy-core.test.ts`
+were manually inspected against current bones, capability and object IDs.
+Installed lock-pinned versions: TypeScript 7.0.2, Vitest 5.1.2, Vite 8.4.0,
+Three 0.187.0. An impossible synthetic active strike on an already folded player
+was repaired before execution. No stale check ran. Typecheck and all 12 selected
+checks passed. They resolve earned/late/cancelled timing, touch label and saved
+availability, shared visual/hit geometry, side hit/wall/bramble rules, original
+Poke queue and the existing full synthetic prior-forest arms/haul route.
+All other suites and legacy browser drivers were NOT RUN: unreviewed or unrelated.
 
-Manual preflight before the first Backhand checks: read the exact changed source
-and all assertions in the three selected files against current `arms`, `ac_grip`,
-`ac_backhand`, practice and return IDs. Installed versions match the lock/pinned
-package: TypeScript 7.0.2, Vitest 5.1.2, Vite 8.4.0, Three 0.187.0. The existing
-combat file tests no-arms Poke timing and walls, which remain intentional. The
-anatomy route has no fixed collectible total and still follows current geometry.
-The new cancellation fixture was corrected before running: active hand strikes
-now start from actual ordinary-input sequences, rather than fabricating an
-impossible active upright strike on an already folded player. No stale check ran.
-All other suites and browser drivers are NOT RUN: unneeded for this bounded
-question or not reviewed. PDD authority remains the pinned P39/P50 spec already
-read; no new design ruling or lore event requires another amendment.
+Before native observation, the exact candidate hash and intended cue/pose/queue
+assertions were compared to this source. Ordinary Continue retained the native
+picked-up arms and derived Backhand. Recovery/readiness HUD and corrected Bones
+wording were observed, as was torso Poke availability. Short input pulses did
+not reliably capture the executed followup pose or queued attack. Those results
+remain simulation-only. The native receipt preserves that limit and actual
+screenshots. Tab/server are closed. No application source changed during proof,
+so unchanged checks were not repeated. Original haul bytes remain preserved.
 
-At the first Backhand checkpoint, typecheck passed and all 12 assertions/tests across the three named
-current files passed. The new source has a recoverable local commit. The next
-command builds a new, separately named `Bon3D-R-Anatomy-Backhand-20261202.html`;
-its title/footer identify Backhand and its existing AC profile retains the
-normal native-earned arms save. The old haul bundle is not overwritten. No
-further test rerun is justified by these presentation/package changes.
+## Next executable action
 
-Backhand standalone built successfully: 1291998 bytes, SHA-256
-`14e08cf58c32a07fb5499d075920bb219b0e329b94d708b165e86ba54aea7ea5`. [Exact package](../qa/anatomy-backhand/package.json).
-The old haul hash was compared and remains unchanged. Next is the assigned
-native Backhand observation, then the authorized forest-cast expansion using
-observed source references. No new test run is needed before the native attempt;
-the package source and intended input/pose assertions are already inspected.
+Continue the authorized native Mourning Wood cast and physical quest chain in
+the owned forest footprint. Use the pinned observed reference reports for
+geographically grounded residents, visible cause/recipient feedback, meaningful
+later-ability return and finite rewards. This first cast checkpoint will not
+claim the full four-hour forest or console-release completion. New AC residents
+will not rewrite the separate existing-NPC dialogue/journal lanes. Root M owns
+assembly. Shared gravity is reserved for a later exact contract from M.
+
+No current source blocker. Remaining acceptance: executed native Backhand pose/
+queue/hits, full manual combat feel, physical Fold7/controller/audio, final art
+and Pat acceptance. Preserve those gaps while continuing authorized production.

@@ -1,0 +1,22 @@
+{
+  "body.jpg": {
+    "bytes": 73308,
+    "sha256": "7dea86486f1f8238a4e99c0441acafb90398b38826d429303f2685a8601a023f"
+  },
+  "memory.jpg": {
+    "bytes": 84061,
+    "sha256": "1d3b4e14d6cbaaae5bb3c70d7c6c40f10d1edab60d51ab0d6839587c9b80eb64"
+  },
+  "ready.jpg": {
+    "bytes": 64473,
+    "sha256": "fd2d2d5ccf42fa74c4baf213b435e80b443263cb19f4c13613838cd129ad0768"
+  },
+  "recovery.jpg": {
+    "bytes": 63620,
+    "sha256": "393b281ec466897323552f1c28a0f317132771a2895e45e742f7bb967de30f08"
+  },
+  "title.jpg": {
+    "bytes": 83982,
+    "sha256": "6ae58c29a91992c6637774d727d054ff13d88f65fb2aef90b24d0d5287b5b692"
+  }
+}

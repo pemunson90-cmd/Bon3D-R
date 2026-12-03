@@ -8,18 +8,16 @@ arms sentence. Keep this isolated profile, title, footer, package and fixtures
 out of M's source composition.
 
 Twelve manually reviewed current checks and typecheck passed. The single build
-inlined JavaScript and CSS, 69 modules. This proves source/package mechanics;
-Backhand has not yet been natively observed. Physical controls, listening and
-owner acceptance remain separate. The prior observed haul bundle is unchanged.
+inlined JavaScript and CSS, 69 modules. The [bounded native receipt](native/README.md)
+records retained arms, derived Backhand memory, HUD readiness/recovery and folded
+anatomy wording. Executed Backhand pose/queue/hits remain simulation-only because
+the short native input attempts did not reliably capture the followup window.
+Physical controls, listening, full combat feel and owner acceptance remain open.
+The prior observed haul bundle is unchanged. The temporary preview is closed.
 
-Next: when M assigns the browser slot, serve only `preview` at 127.0.0.1:5185,
-open its visible QA launcher with documented CUA, then choose normal Continue.
-The AC origin's existing save contains arms earned by the preceding native
-pickup. Its launcher identifies the original synthetic prior progress and
-refuses to replace existing saves. Use existing Attack to observe Poke, ready/
-queued Backhand, its arm sweep and recovery. Use Form or pause to interrupt.
-Do not relabel the independent simulation route as native proof. Close the
-created tab/server at the end.
+Next: continue the authorized forest cast and physical quest chain in the AC
+footprint, with this source selectable separately by M. No repeat of unchanged
+checks or broad suite is planned.
 
 Rollback: omit the source commit to keep the earlier arms/haul component. No
 schema migration or save union is required; skill ownership is derived from
