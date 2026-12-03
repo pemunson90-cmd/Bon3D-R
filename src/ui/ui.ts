@@ -509,11 +509,12 @@ export class UI {
   showLog(g: Game) {
     const eff = g.effectiveCaps(), st = g.stats();
     const bones = Object.values(BONES).filter(b => g.bones.has(b.id));
-    const missing = ['Arms (both)', 'Skull'].concat(g.bones.has('legs') ? [] : ['Legs']).concat(g.bones.has('lumbar') ? [] : ['Lumbar Support']);
-    const attached = (id: string) => (id === 'legs' ? g.player.form === 'upright' : true);
+    const missing = [['arms', 'Arms (both)'], ['skull', 'Skull'], ['legs', 'Legs'], ['lumbar', 'Lumbar Support']]
+      .filter(([id]) => !g.bones.has(id)).map(([, name]) => name);
+    const attached = (id: string) => (id === 'legs' || id === 'arms' ? g.player.form === 'upright' : true);
     let h = '<div class="log">';
     h += `<h3>THE BODY SO FAR</h3>` + bones.map(b => `<div class="e"><b>${esc(b.displayName)}</b><span class="tag">${b.core ? 'core bone' : 'attachment'}</span><span class="tag ${attached(b.id) ? '' : 'off'}">${attached(b.id) ? 'attached' : 'set down'}</span></div>`).join('');
-    h += `<div class="e">Still missing: ${esc(missing.join(', '))}.</div>`;
+    h += `<div class="e">${missing.length ? `Still missing: ${esc(missing.join(', '))}.` : 'All original bones recovered.'}</div>`;
     if (g.flags.has(CLUTCH)) h += `<h3>FITTED EQUIPMENT</h3><div class="e"><b>Magnetic clutch</b><br>Fold and steer against a conveyor to grip its moving steel. No extra button. The clutch stays fitted when you stand.<br>${g.flags.has(FREIGHT) ? 'Yard freight repaired: travel between Francis and the Works.' : 'Fit it to the freight winch on the east side of Francis\'s Yard.'}<br>${g.flags.has(SERVICE) ? 'Maintenance passage open in both directions.' : esc(industrialObjective(g.flags))}</div>`;
     h += `<h3>MUSCLE MEMORY (what the bones remember)</h3>`;
     h += [...g.skills].map(id => SKILLS[id]).filter(Boolean).map(s => `<div class="e"><b>${esc(s.name)}</b><span class="tag ${eff.has(s.id) ? '' : 'off'}">${eff.has(s.id) ? 'usable now' : 'needs the other shape'}</span><br>${this.fmt(esc(s.how))}<small>${esc(s.history)}</small></div>`).join('') || '<div class="e">Nothing yet. The gut is working on it.</div>';
