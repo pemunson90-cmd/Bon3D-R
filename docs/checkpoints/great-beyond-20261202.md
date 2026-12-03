@@ -1,6 +1,42 @@
 # Great Beyond and finale | GB active checkpoint | 2 December 2026
 
-## Current GB-02 source receipt
+## Current usable checkpoint
+
+- Branch: `codex/bon3d-great-beyond-20261202`.
+- Worktree: `C:/Users/Archi/.codex/worktrees/bon3d-great-beyond-20261202/Dot-Bon3D-Master-Layout-20261202`.
+- Base: `bad77a343033f1a4135045c0e68745793083f6c4`.
+- Source: GB01 `d3d910105ccd776dbeaf87d04723c0f43c104a9c`, GB02 `480418a4aaa8cc521eb4c157a34fa3f718d02d0e`.
+- Package/profile commit: `32b1b8c3b0333a55d7ca32e9aced3d0ccd82899d`.
+- Artifact: `build/Bon3D-R-Great-Beyond-GB02-20261202.html`, 1,379,120 bytes,
+  SHA256 `8fa2db9b17845562ed622d99fa759e086b0ec75f093eb2d3294b677f62fbece0`.
+- Usable: inhabited observatory route and optional chimney; physical four-phase
+  antagonist, skull-last transaction, speech, credits and both-way free exploration.
+  Current scoped simulation proves the conditional endpoint; it does not prove a
+  fresh whole campaign. M reports GB02 assembled as `449004a`; Regions02 excludes it.
+- Native observation: exact artifact booted on WebGPU. Native movement showed the
+  body at receiving. A labeled hauled-only fixture then used real Q to seat the
+  eyecup, turn the telescope and show the changed-state toast. Reload/Continue
+  retained that change. A separately labeled defeated/unclaimed fixture rendered
+  the loose skull; the bounded native attempt did not claim it. No native fight,
+  skull acquisition, speech, credits or epilogue travel is claimed. Five unedited
+  captures and the exact limits are in the [GB02 receipt](../qa/great-beyond-GB02-20261202/README.md).
+- The created browser tab `547345469` is closed; server5184/session37746 is stopped
+  and the shared browser slot was released to M. Captured warning/error list: `[]`.
+- Uncommitted exclusion: `docs/qa/great-beyond-GB02-20261202/preview/game.html` is an
+  identical preview copy only. No other source is intentionally left uncommitted.
+- Pending: source-only Poke discriminator for M's newer Backhand; true gravity is
+  AC-owned and unimplemented. Regional depth, later returns, visual/audio polish,
+  full offline start-to-ending, hardware/feel and meaningful30h remain open. Only
+  Pat can accept the full game. No blocker prevents authorized region production.
+- First resume action: commit the small `strikeKind` Poke discriminator separately,
+  then send M an independent Scareground/Industrial production packet and receive
+  exact base/scope coordination before managed worktree creation. Never read,
+  derive from, import or rehost C1. Continue the approved full-game assignment.
+
+The dated source sections below preserve prior boundaries. This current checkpoint
+supersedes their earlier pending-package/native/ending statements.
+
+## GB-02 source history
 
 GB-01 source is `d3d910105ccd776dbeaf87d04723c0f43c104a9c`. The next source
 boundary now implements the real phased antagonist, skull-last transaction,

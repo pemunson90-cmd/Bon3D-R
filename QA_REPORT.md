@@ -547,3 +547,17 @@ assertion was corrected and rerun alone. Current renderer typecheck passed.
 The full start-to-ending campaign was not run and is not implied. No GB native
 observation, package, hardware, audio/feel or owner acceptance yet. The immutable
 HN receipts remain separate. [Current GB source receipt](docs/checkpoints/great-beyond-20261202.md).
+
+
+## GB02 bounded native checkpoint, 2 December 2026
+
+Exact source480418a and artifact SHA256
+`8fa2db9b17845562ed622d99fa759e086b0ec75f093eb2d3294b677f62fbece0` booted WebGPU.
+Native movement showed the receiving body; a labeled hauled-only fixture then
+used actual Q to change the telescope and toast. Reload retained it. A distinct
+labeled defeated/unclaimed fixture rendered the loose skull; no successful native
+claim or ending sequence was observed. Warning/error list `[]`. Created tab closed,
+server stopped and shared slot released. Five unedited captures and the fixture
+limits are in the [GB02 receipt](docs/qa/great-beyond-GB02-20261202/README.md).
+No application checks rerun for this evidence-only checkpoint. Full campaign,
+hardware, audio/feel, duration, regional completion and owner acceptance stay open.
