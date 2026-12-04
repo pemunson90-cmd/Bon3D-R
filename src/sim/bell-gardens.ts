@@ -82,7 +82,7 @@ export function appendBellGardens(level: Level, ground: Terrain) {
 
   for (const [x, z, s] of [[107, 28, 1], [122, 30, 1.2], [138, 38, 0.9], [138, 58, 1.1], [119, 67, 1.2], [103, 60, 0.9]]) {
     prop('tree', x, z, x, s);
-    const tree = makeCyl(`garden_tree_${x}`, x, y(x, z) + 1.7 * s, z, 0.34 * s, 1.7 * s, 'wood');
+    const tree = makeCyl(`garden_tree_${x}_${z}`, x, y(x, z) + 1.7 * s, z, 0.34 * s, 1.7 * s, 'wood');
     tree.hidden = true; tree.noCam = true; level.colliders.push(tree);
   }
   for (const [x, z] of [[106, 34], [123, 37], [134, 52], [126, 61], [107, 56], [100, 41]]) prop('lamp', x, z, 0, 0.75);
