@@ -23,7 +23,8 @@ export class MemoryKV implements KV {
 
 /** The tributary may share an origin with the pinned campaign. Give it private progress slots. */
 export function tributaryStorage(source: KV): KV {
-  const prefix = 'tributary.';
+  const review = import.meta.env?.MODE === 'timber-run';
+  const prefix = review ? 'timber-run.' : 'tributary.';
   const local: KV = {
     getItem: key => source.getItem(prefix + key),
     setItem: (key, value) => source.setItem(prefix + key, value),
@@ -32,8 +33,9 @@ export function tributaryStorage(source: KV): KV {
   const initialized = 'profile.ready';
   try {
     if (!local.getItem(initialized)) {
+      const previous = review && source.getItem('tributary.profile.ready') ? 'tributary.' : '';
       for (const key of [SAVE_KEY, BACKUP_KEY]) {
-        const legacy = source.getItem(key);
+        const legacy = source.getItem(previous + key);
         if (legacy && local.getItem(key) === null) local.setItem(key, legacy);
       }
       local.setItem(initialized, '1');

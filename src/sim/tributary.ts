@@ -114,9 +114,17 @@ export function appendTributary(level: Level, b: Builder) {
     col.hidden = true; col.on = false; level.rootWalks.push({flag, col});
   }
   level.checkpoints.push({id:'cp_tributary', name:'Mourning Wood / Timber Landing', pos:v3(293,0,-168), yaw:Math.PI/2});
-  b.prop('shopsign', 189, 2.45, -67.5, 0, 1, {text:'TIMBER LANDING'});
+  // The freight sits behind the boarding marks. Step the collision in with each row of logs.
+  for (const [x, z, yaw, destination] of [
+    [189, -70.15, -0.17, 'TO MOURNING WOOD'],
+    [287.5, -170.65, Math.PI / 2, 'TO FINANCIAL CRYPT'],
+  ] as const) {
+    b.prop('timber_load', x, 0, z, yaw, 1, { text: destination });
+    for (let row = 0; row < 3; row++) {
+      b.box(x, 0.51 + row * 0.91, z, 1.56 - row * 0.53, 0.5, 1.18, 'wood', yaw).hidden = true;
+    }
+  }
   b.prop('shopsign', 176.5, 1.3, -84, 0, .75, {text:'RECEIVING / QUAY'});
-  b.prop('shopsign', 291, 2.1, -170.8, 0, 1, {text:'NECROPOLIS'});
   level.doors.push(
     {id:'wood_in', label:'Take the timber run to Mourning Wood', at:v3(189,0,-66.5), to:v3(293,0,-168),
       checkpoint:'cp_tributary', yaw:Math.PI/2, needFlag:'civic_permit', needCapability:'heart',
