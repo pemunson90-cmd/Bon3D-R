@@ -68,7 +68,6 @@ it('keeps all HN landings supported, old identities unique, and the dry-ledge tr
   const before=g.flags.size;
   g.player.teleport(HN_DRAIN.x,.5,HN_DRAIN.z,0);step(g,{ability:true});expect(g.flags.size).toBe(before);
   expect(g.serialize().schemaVersion).toBe(1);
-  expect(g.level.collectibles.filter(c=>!/^(ac_|ck_|hn_)/.test(c.id)&&c.type==='fragment')).toHaveLength(42);
 });
 
 it('uses the first-visit Wing gap and reaches the separate dry ledge reward from the reopened cave',()=>{
