@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11191e">
+  <title>Bon3D/R | Encounter Lab</title>
+  <script type="module" crossorigin src="./assets/index-fKiPNLxF.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BHnbSVok.css">
+</head>
+<body>
+  <canvas id="world" aria-label="Bon3D/R 3D encounter playground"></canvas>
+  <div id="touch"></div>
+  <div id="hud">
+    <header><div class="brand">BON<span>3D</span>/R <small>ENCOUNTER LAB</small></div><div id="run-track" aria-label="Run progress"></div><div class="header-actions"><button id="sound" title="Toggle sound">SOUND ON</button><button id="pause" title="Pause / options">II</button></div></header>
+    <section id="brief"><span id="eyebrow">CANDIDATE 01</span><h1 id="encounter-title">Three ways to make a point.</h1><p id="instruction"></p><div class="phase-line"><span id="phase"></span><span id="phase-time"></span></div><div class="phase-track"><i id="phase-fill"></i></div></section>
+    <div id="objective"><b id="objective-title"></b><span id="objective-detail"></span></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="meters"><span id="form-state">STANDING</span><span id="poke-state">POKE READY</span><div class="poke-track"><i id="poke-fill"></i></div><span id="grace"></span></div>
+    <footer><div id="controls"></div><div class="identity"><span id="backend">Starting renderer</span><span id="stats"></span><span id="storage"></span></div></footer>
+  </div>
+  <div id="damage-flash"></div>
+  <div id="overlay" class="visible">
+    <section class="menu" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+      <div class="menu-top"><span class="kicker">BON3D/R / INDEPENDENT CANDIDATE</span><span class="edition">01</span></div>
+      <h2 id="menu-title">Make your<br><em>point.</em></h2>
+      <p id="menu-description">Three compact encounters. One familiar pelvis. Read the warning, find the opening, then Poke.</p>
+      <div class="encounter-list"><div><b>01</b><span><strong>Dead Weight</strong><small>Bait. Sidestep. Poke.</small></span></div><div><b>02</b><span><strong>Low Blow</strong><small>Collapse. Cross. Latch.</small></span></div><div><b>03</b><span><strong>Aftershock</strong><small>Jump. Glide. Commit.</small></span></div></div>
+      <button id="start" class="primary" disabled>Preparing the lab...</button>
+      <div class="menu-row"><button id="resume" hidden>Continue saved run</button><button id="retry" hidden>Rescue to safe pad</button><button id="leave" hidden>Leave encounter</button></div>
+      <div class="practice"><label for="practice-select">Practice any encounter</label><select id="practice-select"><option value="0">01 / Dead Weight</option><option value="1">02 / Low Blow</option><option value="2">03 / Aftershock</option></select><button id="practice-go" disabled>GO</button></div>
+      <details><summary>Controls &amp; fair exits</summary><p>WASD: move. Space: jump, press again for extra jump, hold while standing to glide. F or click: Poke. C: stand/collapse. Shift: hold to rev as a torso, release to roll; brake while standing. E: interact. Hold right mouse and drag: camera. V: recenter. Tab: frame the objective. Esc: pause.</p><p>Xbox: left stick move, right stick camera, A jump/glide, X Poke, B interact, LB form, RT rev/brake, LT frame objective, R3 recenter, Menu pause. Touch has separate move, camera and action zones.</p><p>Amber means warning, red means danger, mint means Poke opening. Falls or hits return you to a safe pad with grace. Latched objectives stay latched. Pause at any time to rescue, leave or practice another encounter.</p></details>
+      <p class="candidate-note">Existing moves are supplied for this lab. Candidate encounter design only. No campaign save is read or changed.</p>
+      <div id="boot-error" role="alert"></div>
+    </section>
+  </div>
+</body>
+</html>

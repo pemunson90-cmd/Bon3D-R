@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11191e">
+  <title>Bon3D/R | The Connected Gauntlet</title>
+  <script type="module" crossorigin src="./assets/index-B9ilbp4Z.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DCmcTUDs.css">
+</head>
+<body>
+  <canvas id="world" aria-label="Bon3D/R 3D encounter playground"></canvas>
+  <div id="touch"></div>
+  <div id="hud">
+    <header><div class="brand">BON<span>3D</span>/R <small>THE CONNECTED GAUNTLET</small></div><div id="run-track" aria-label="Run progress"></div><div class="header-actions"><button id="sound" title="Toggle sound">SOUND ON</button><button id="pause" title="Pause / options">II</button></div></header>
+    <section id="brief"><span id="eyebrow">CANDIDATE 01</span><h1 id="encounter-title">Three ways to make a point.</h1><p id="instruction"></p><div class="phase-line"><span id="phase"></span><span id="phase-time"></span></div><div class="phase-track"><i id="phase-fill"></i></div></section>
+    <div id="objective"><b id="objective-title"></b><span id="objective-detail"></span><div id="objective-bearing"><i id="objective-arrow" aria-hidden="true">↑</i><small id="objective-distance"></small></div><div id="route-status"><span id="route-badge-0"></span><span id="route-badge-1"></span></div></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="meters"><span id="form-state">STANDING</span><span id="poke-state">POKE READY</span><div class="poke-track"><i id="poke-fill"></i></div><span id="grace"></span></div>
+    <footer><div id="controls"></div><div class="identity"><span id="backend">Starting renderer</span><span id="stats"></span><span id="storage"></span></div></footer>
+  </div>
+  <div id="damage-flash"></div>
+  <div id="overlay" class="visible">
+    <section class="menu" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+      <div class="menu-top"><span class="kicker">BON3D/R / INDEPENDENT CANDIDATE</span><span class="edition">02</span></div>
+      <h2 id="menu-title">Make your<br><em>point.</em></h2>
+      <p id="menu-description">Three courts, two forks. Take the quick bridges or repair the outer works for an easier return. Read the warning, find the opening, then Poke.</p>
+      <div class="encounter-list"><div><b>01</b><span><strong>Clapper Yard</strong><small>Bait. Sidestep. Poke.</small></span></div><div><b>02</b><span><strong>Squeeze Play</strong><small>Collapse. Cross. Latch.</small></span></div><div><b>03</b><span><strong>Double Take</strong><small>Jump. Glide. Commit.</small></span></div></div>
+      <button id="start" class="primary" disabled>Preparing the lab...</button>
+      <div class="menu-row"><button id="resume" hidden disabled>Continue saved run</button><button id="retry" hidden>Rescue to safe pad</button><button id="leave" hidden>Leave encounter</button></div>
+      <div class="practice"><label for="practice-select">Practice (restarts only the selected court)</label><select id="practice-select"><option value="0">01 / Clapper Yard</option><option value="1">02 / Squeeze Play</option><option value="2">03 / Double Take</option></select><button id="practice-go" disabled>GO</button></div>
+      <details id="route-guide"><summary>Route board &amp; saved retry</summary>
+        <svg id="route-map" viewBox="0 0 350 130" role="img" aria-label="Three courts linked by a direct service path, with two optional outer works branches">
+          <path d="M61.4 65.5H279" stroke="#b6c9c3" stroke-width="5" fill="none"/>
+          <polyline id="map-route-0" points="" stroke="#ffce7b" stroke-width="3" fill="none"/>
+          <polyline id="map-route-1" points="" stroke="#a4bcff" stroke-width="3" fill="none"/>
+          <g fill="#17252b" stroke="#b6c9c3" stroke-width="2"><circle cx="61.4" cy="65.5" r="9"/><circle cx="170.2" cy="65.5" r="9"/><circle cx="279" cy="65.5" r="9"/></g>
+          <g fill="#e5eee7" font-family="system-ui" font-size="10" text-anchor="middle"><text x="61.4" y="45">01 CLAPPER</text><text x="170.2" y="45">02 SQUEEZE</text><text x="279" y="45">03 DOUBLE</text><text x="170" y="20">STRAIGHT BRIDGES = QUICK ROUTE</text></g>
+          <circle id="map-player" r="4" cx="61.4" cy="65.5" fill="#a8f0c9" stroke="#0c191e" stroke-width="2"/>
+        </svg>
+        <div class="route-note"><strong id="route-title-0">Maintenance detour</strong><p id="route-detail-0"></p></div>
+        <div class="route-note"><strong id="route-title-1">Scaffold detour</strong><p id="route-detail-1"></p></div>
+        <p id="retry-label"></p><p>ACT at a retry beacon to save your return. R or Pause &gt; Rescue uses the current safe point. Both paths stay open, and repairs stay repaired after a fall.</p>
+      </details>
+      <details><summary>Controls &amp; fair exits</summary><p>WASD: move. Space: jump, press again for extra jump, hold while standing to glide. F or click: Poke. C: stand/collapse. Shift: hold to rev as a torso, release to roll; brake while standing. E: interact. Hold right mouse and drag: camera. V: recenter. Tab: frame the objective. Esc: pause.</p><p>Xbox: left stick move, right stick camera, A jump/glide, X Poke, B interact, LB form, RT rev/brake, LT frame objective, R3 recenter, Menu pause. Touch has separate move, camera and action zones.</p><p>Menus: Tab or arrows/D-pad select a choice; Enter/A activates it; B resumes. On the practice selector, left/right changes the encounter and A advances to GO.</p><p>Amber means warning, red means danger, mint means Poke opening. Falls or hits return you to a safe pad with grace. Latched objectives stay latched. Pause at any time to rescue, leave or practice another encounter.</p></details>
+      <p class="candidate-note">Existing moves are supplied for this lab. Candidate encounter design only. No campaign save is read or changed.</p>
+      <div id="boot-error" role="alert"></div>
+    </section>
+  </div>
+</body>
+</html>

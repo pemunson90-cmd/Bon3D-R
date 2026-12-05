@@ -1,0 +1,162 @@
+[
+  {
+    "input": "prototypes/atlas35/checkpoints/atlas35-final-source.zip",
+    "origin": "atlas35",
+    "blob": "7938fb8cf614387d0ebf50862ee5bcb6893ef8a0",
+    "status": "archived",
+    "recovery_path": "recovery/metaweave-20261205/ignored-output/bon3d-atlas35-20261201/prototypes/atlas35/checkpoints/atlas35-final-source.zip",
+    "bytes": 49387
+  },
+  {
+    "input": "prototypes/atlas35/checkpoints/atlas35-final-tree.zip",
+    "origin": "atlas35",
+    "blob": "f5e665254222d5266d788e59b692b98a8fe11c20",
+    "status": "archived",
+    "recovery_path": "recovery/metaweave-20261205/ignored-output/bon3d-atlas35-20261201/prototypes/atlas35/checkpoints/atlas35-final-tree.zip",
+    "bytes": 400542
+  },
+  {
+    "input": "prototypes/atlas35/checkpoints/atlas35-first-playable.html",
+    "origin": "atlas35",
+    "blob": "43749414c03f2024f5f8b761d208283be8fc348d",
+    "status": "archived",
+    "recovery_path": "recovery/metaweave-20261205/ignored-output/bon3d-atlas35-20261201/prototypes/atlas35/checkpoints/atlas35-first-playable.html",
+    "bytes": 867957
+  },
+  {
+    "input": "prototypes/atlas35/checkpoints/atlas35.2-before-route-expansion-20261201/source-and-evidence.zip",
+    "origin": "atlas35",
+    "blob": "d9ea1bd444ec8c1b63217474c3e4ba5d640b9c53",
+    "status": "archived",
+    "recovery_path": "recovery/metaweave-20261205/ignored-output/bon3d-atlas35-20261201/prototypes/atlas35/checkpoints/atlas35.2-before-route-expansion-20261201/source-and-evidence.zip",
+    "bytes": 400542
+  },
+  {
+    "input": "prototypes/atlas35/checkpoints/atlas35.3-expanded-first-build-20261201/Bon3D-R-Atlas35.html",
+    "origin": "atlas35",
+    "blob": "5e5ee6b531d3732d83c6f8715b1faeee42ba9bdd",
+    "status": "archived",
+    "recovery_path": "recovery/metaweave-20261205/ignored-output/bon3d-atlas35-20261201/prototypes/atlas35/checkpoints/atlas35.3-expanded-first-build-20261201/Bon3D-R-Atlas35.html",
+    "bytes": 892760
+  },
+  {
+    "input": "prototypes/atlas35/checkpoints/atlas35.3-expanded-first-build-20261201/source-and-evidence.zip",
+    "origin": "atlas35",
+    "blob": "5ffdcc51ad1a9938c634a35b113f4f9792ff29ed",
+    "status": "archived",
+    "recovery_path": "recovery/metaweave-20261205/ignored-output/bon3d-atlas35-20261201/prototypes/atlas35/checkpoints/atlas35.3-expanded-first-build-20261201/source-and-evidence.zip",
+    "bytes": 426731
+  },
+  {
+    "input": "prototypes/atlas35/checkpoints/atlas35.3-expanded-verified-20261201/source-and-evidence.zip",
+    "origin": "atlas35",
+    "blob": "fcc8fe558e9d65375fe9ee74b2169c70c3857593",
+    "status": "archived",
+    "recovery_path": "recovery/metaweave-20261205/ignored-output/bon3d-atlas35-20261201/prototypes/atlas35/checkpoints/atlas35.3-expanded-verified-20261201/source-and-evidence.zip",
+    "bytes": 1028569
+  },
+  {
+    "input": "prototypes/encounter-lab/output/m01-checkpoint/index.html",
+    "origin": "encounter-lab",
+    "blob": "07787d951f40b8433817178d5a3125a9c89074e9",
+    "status": "archived",
+    "recovery_path": "recovery/metaweave-20261205/ignored-output/bon3d-encounter-lab-20261201/prototypes/encounter-lab/output/m01-checkpoint/index.html",
+    "bytes": 4018
+  },
+  {
+    "input": "prototypes/encounter-lab/output/m01-offline/Bon3D-R-Encounter-Lab.html",
+    "origin": "encounter-lab",
+    "blob": "9cf9353cacd961ccbae79f162d985f415e445d61",
+    "status": "archived",
+    "recovery_path": "recovery/metaweave-20261205/ignored-output/bon3d-encounter-lab-20261201/prototypes/encounter-lab/output/m01-offline/Bon3D-R-Encounter-Lab.html",
+    "bytes": 896699
+  },
+  {
+    "input": "prototypes/encounter-lab/output/m01-offline/index.html",
+    "origin": "encounter-lab",
+    "blob": "c05a7e9def6bc0622e0f1c6036b8542a3bbe40b5",
+    "status": "archived",
+    "recovery_path": "recovery/metaweave-20261205/ignored-output/bon3d-encounter-lab-20261201/prototypes/encounter-lab/output/m01-offline/index.html",
+    "bytes": 4018
+  },
+  {
+    "input": "prototypes/encounter-lab/output/m02-candidate/index.html",
+    "origin": "encounter-lab",
+    "blob": "24deafd5dc1b2867ec8f3324b6feab17fde7e50d",
+    "status": "archived",
+    "recovery_path": "recovery/metaweave-20261205/ignored-output/bon3d-encounter-lab-20261201/prototypes/encounter-lab/output/m02-candidate/index.html",
+    "bytes": 4314
+  },
+  {
+    "input": "prototypes/encounter-lab/output/m04-gauntlet-first/index.html",
+    "origin": "encounter-lab",
+    "blob": "a9458e3a8aa022efc611cc13b0fc64e190c8cce2",
+    "status": "archived",
+    "recovery_path": "recovery/metaweave-20261205/ignored-output/bon3d-encounter-lab-20261201/prototypes/encounter-lab/output/m04-gauntlet-first/index.html",
+    "bytes": 6036
+  },
+  {
+    "input": "prototypes/encounter-lab/output/m05-gauntlet-candidate/index.html",
+    "origin": "encounter-lab",
+    "blob": "7a42dacaa8408899ab458ab26f5698f9fcd69f4a",
+    "status": "archived",
+    "recovery_path": "recovery/metaweave-20261205/ignored-output/bon3d-encounter-lab-20261201/prototypes/encounter-lab/output/m05-gauntlet-candidate/index.html",
+    "bytes": 6036
+  },
+  {
+    "input": "prototypes/forest/output/index.html",
+    "origin": "forest",
+    "blob": "319047d6d2f78ec4fdd513485b251663d12a5d0b",
+    "status": "archived",
+    "recovery_path": "recovery/metaweave-20261205/ignored-output/bon3d-forest-20261201/prototypes/forest/output/index.html",
+    "bytes": 7153
+  },
+  {
+    "input": "02-complete-research.zip/08-paper-mario-checkpoint.md",
+    "origin": "inspiration-research",
+    "blob": "bd41d785c835dbad45f8a91df075e2216964e26d",
+    "status": "archived",
+    "recovery_path": "recovery/metaweave-20261205/inspiration-research-milestone-02/08-paper-mario-checkpoint.md",
+    "bytes": 2185
+  },
+  {
+    "input": "02-complete-research.zip/08-paper-mario-sources.csv",
+    "origin": "inspiration-research",
+    "blob": "a66877ebb5777fae15ba6ea332052400cf96d30a",
+    "status": "archived",
+    "recovery_path": "recovery/metaweave-20261205/inspiration-research-milestone-02/08-paper-mario-sources.csv",
+    "bytes": 7218
+  },
+  {
+    "input": "02-complete-research.zip/08-paper-mario.md",
+    "origin": "inspiration-research",
+    "blob": "04e3fac1a7c36f3a556d7c3d523bf54146f12bf0",
+    "status": "archived",
+    "recovery_path": "recovery/metaweave-20261205/inspiration-research-milestone-02/08-paper-mario.md",
+    "bytes": 18654
+  },
+  {
+    "input": "02-complete-research.zip/footage-locators.csv",
+    "origin": "inspiration-research",
+    "blob": "7395cd5ca3afe78573115c390b26755d06fb45c6",
+    "status": "archived",
+    "recovery_path": "recovery/metaweave-20261205/inspiration-research-milestone-02/footage-locators.csv",
+    "bytes": 3233
+  },
+  {
+    "input": "02-complete-research.zip/media-reference-register.csv",
+    "origin": "inspiration-research",
+    "blob": "3e3061ec26502e078148db7a451e52af1d3ed3cd",
+    "status": "archived",
+    "recovery_path": "recovery/metaweave-20261205/inspiration-research-milestone-02/media-reference-register.csv",
+    "bytes": 15861
+  },
+  {
+    "input": "02-complete-research.zip/source-register.csv",
+    "origin": "inspiration-research",
+    "blob": "f88ea8321843edeba9313ac3e5e9f4a19ea13a84",
+    "status": "archived",
+    "recovery_path": "recovery/metaweave-20261205/inspiration-research-milestone-02/source-register.csv",
+    "bytes": 111698
+  }
+]
