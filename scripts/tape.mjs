@@ -1,6 +1,12 @@
-// Records the two scripted playthroughs (critical path and 100% run) to tapes/*.json, for replaying
-// inside the real app in a browser: see tests/replay-browser.ts.
+// Record only the explicitly selected, owner-approved playthrough.
 import { spawnSync } from 'node:child_process';
-
-const r = spawnSync('npx vitest run tests/route.test.ts tests/hundred.test.ts', { stdio: 'inherit', shell: true, env: { ...process.env, BON_TAPE: '1' } });
-process.exit(r.status ?? 1);
+import { fileURLToPath } from 'node:url';
+const names = process.argv.slice(2);
+if (!names.length || names.some(name => !['route', 'hundred'].includes(name))) {
+  throw new Error('Choose an existing current playthrough explicitly: npm run tape -- route. Retired playthroughs are not available.');
+}
+const result = spawnSync(process.execPath, [fileURLToPath(new URL('./run-approved.mjs', import.meta.url)), ...names.map(name => `tests/${name}.test.ts`)], {
+  stdio: 'inherit', env: { ...process.env, BON_TAPE: '1' },
+});
+if (result.error) console.error(result.error.message);
+process.exitCode = result.status ?? 1;

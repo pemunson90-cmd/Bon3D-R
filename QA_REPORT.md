@@ -1,3 +1,5 @@
+Current testing directive, 4 December 2026: see [delivery test inventory](docs/TEST_INVENTORY.md). All earlier check/build receipts below remain historical evidence. They do not require reruns or override actual owner approval. Local owners should adopt the scoped policy commit on their own branch while preserving ongoing product work.
+
 ## Root Ward scoped verification, 2 December 2026
 
 Manual current preflight preceded typecheck and the single new ordinary-input delivery/return/save check; both passed first run. Separate Root Ward package built at 1,316,757 bytes / SHA256 b24baa225be6153881943c4609f5026caa45bcf7448ae95b166fcb735e665b54. Native/combined proof remains separate. [Exact checkpoint](docs/checkpoints/forest-rootyard-20261202.md). No unchanged or broad suite rerun.
