@@ -1,7 +1,7 @@
 # Bon3D/R full-game working specification | 2 December 2026
 
 **Production scope, first checkpoint. Not a finished game or measured duration.**
-Authority: P01-P56 in the [full PDD](Bon3D-R_PDD_v0.4.md), latest Pat instruction
+Authority: P01-P57 in the [full PDD](Bon3D-R_PDD_v0.4.md), latest Pat instruction
 citing `Sentinel_08b422480fc0819193d98661a09559f2`, [master map](MASTER_WORLD_MAP_20261202.md),
 [decisions](../DECISIONS.md), [continuity](CONTINUITY.md) and
 [live finite-session board](MASTER_TEAM_BOARD.md). P50 authorizes the full local
@@ -357,7 +357,7 @@ friends a current scene; no second postgame continent or mandatory grind.
 | Original arms, `ac_grip` | D forest source; AC safe visible haul lesson | Changed crossing, handling and later contextual combat | Source placement separable; actual candidate/evidence in board |
 | Ballast/underwater specialty | D Resort shallow course after shared control implementation | Seabed/salvage and flooded kitchen service route | Specified default, not yet implemented |
 | Companion cooperation | Post-opening story arrivals, contextual command lesson | Different regional physical opportunities, companions retain independent lives | Required later full-game feature, unimplemented |
-| Final skull/speech | Final antagonist resolution after other core body | Epilogue/free-play responses; no earlier skull-only gate | Required ending, unimplemented |
+| Final skull/speech | Final antagonist resolution after other core body | Epilogue/free-play responses; no earlier skull-only gate | Implemented GB02 candidate in Campaign01; connected simulation proof, native whole-ending and Pat acceptance open |
 
 D combat progression: keep responsive starter Poke, add an arms-enabled short
 followup chain and a directional/contextual handling attack, then use these in

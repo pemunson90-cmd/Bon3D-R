@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Campaign01 private input observation</title>
+<style>body{max-width:52rem;margin:2rem auto;padding:1rem;background:#19252b;color:#eee2c4;font:19px/1.5 system-ui}button,a{display:inline-block;padding:.8rem;margin:.5rem;background:#dec393;color:#182229;font:inherit}#status{white-space:pre-wrap}</style>
+<h1>Campaign01 private observation</h1><p>Exact immutable connected artifact, SHA256 587da2dca8d30d44e62b55fa4408041a61915dcaeae2e94b1e38b539636978a7.</p>
+<p>The optional fixture below supplies prior anatomy and a defeated antagonist. It does not prove the fight or a full New Game playthrough. The skull remains unclaimed. Use normal Continue, movement and Interact to observe the actual final acquisition and epilogue. Existing candidate progress is never replaced.</p>
+<button id="fixture">Stage labeled defeated, unclaimed-skull fixture</button><a href="game.html">Open exact Campaign01</a><p id="status" role="status">No storage action taken.</p>
+<script>
+const prefix='connected-campaign-01-20261202.', main=prefix+'bon3dr.save.v1',bak=prefix+'bon3dr.save.bak';
+document.getElementById('fixture').onclick=()=>{const out=document.getElementById('status');if(localStorage.getItem(main)!==null||localStorage.getItem(bak)!==null){out.textContent='Existing candidate pair preserved. Use Continue.';return;}
+const d={schemaVersion:1,checkpointId:'gb_cp_resolution',boneIds:['ribcage','pelvis','lumbar','sword','legs','arms','wing','kissmark'],skillIds:[],defeatedBossIds:['francis','bat','lilith'],unlockedStationIds:['stationA','stationB','central','crypt'],collectedIds:[],loreIds:[],tutorialIds:[],flags:['rail_unlocked','civic_permit','gb_counterweight_seated','gb_observatory_aligned','gb_upper_reached','gb_antagonist_defeated'],sliceComplete:true,form:'upright',maxHealth:4,playTime:500};for(const k of [main,bak])localStorage.setItem(k,JSON.stringify(d));out.textContent='Labeled prior-state fixture installed. No skull claim, reconciliation or credits supplied.';};
+</script></html>

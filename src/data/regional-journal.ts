@@ -10,6 +10,7 @@ import { AC_NURSERY_WATER, AC_CANOPY_RETURN } from '../sim/forest-society';
 import { ROOT_LOADED } from '../sim/forest-rootyard';
 import { CK } from '../sim/coast-kitchen';
 import { CK_HOTEL } from '../sim/coast-hotel';
+import { CK_GALLEY } from '../sim/coast-galley';
 import { HN_DONE } from '../sim/heights-nile';
 import { HN_LINEN_DONE } from '../sim/heights-nile-linen';
 import { GB_UPPER, GB_CANTEEN } from '../sim/great-beyond';
@@ -61,6 +62,7 @@ const FOUND_LABELS: Readonly<Record<string, string>> = {
   upgrade_rib: 'The Spare Spare Rib',
   quay_bookrest_fragment: 'Bookrest fragment',
   [PARCEL_REWARD]: 'Parcel nook fragment',
+  ck_galley_funny: 'Funny Bone: proofing cupboard',
 };
 const CITY_CHECKPOINTS = new Set(['cp_central', 'cp_crypt', 'cp_receiving', 'cp_dead_letter', 'cp_counting', 'cp_counting_roof']);
 
@@ -106,6 +108,7 @@ export function regionalRegistry(level: Level): readonly JournalEntry[] {
   add('resort-appetit', 'flags', CK.wreck, 'Luggage ferry net freed');
   add('resort-appetit', 'flags', CK.tow, 'Wreck towpath pinned');
   add('resort-appetit', 'flags', CK_HOTEL.repaired, 'Hotel air services separated');
+  add('resort-appetit', 'flags', CK_GALLEY.done, 'Proofing cellar restored');
   add('de-nile', 'flags', HN_DONE, 'Cold storage reopened');
   add('de-nile', 'flags', HN_LINEN_DONE, 'Dry wrapping delivered');
   add('great-beyond', 'flags', GB_UPPER, 'Upper receiving return reached');

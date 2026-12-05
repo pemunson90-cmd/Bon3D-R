@@ -169,3 +169,7 @@ Mrs. Phipps occupies the landing bend, Alf is physically caught at the high inta
 ## Root Ward source assembled
 
 Provisional Hettie tends the grafting ward and Len brings its cart. The settled front root admits a folded body; seating the cart on the scale secures the tall hatch and canopy delivery route. Their present dialogue/poses respond to the delivered cargo. This extends the native forest cast, preserves the original nursery and does not add predecessor history. Source d75541a, isolated conditional route/save evidence; new combined visual acceptance is pending.
+
+## Proofing cellar component received, 3 December 2026
+
+Provisional Mother Starter works in Bone Appetit's proofing cellar. She opens crumb bins only when asked; the hero can leave through the original kitchen hatch. Reporting the actual cleared bins closes them, resumes her work and fixes the flour rack to upper receiving. Her bread cupboard contains one finite Funny Bone. These are current CK5 scenes, not predecessor history or final character approval.

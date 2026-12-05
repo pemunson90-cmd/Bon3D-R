@@ -1,6 +1,7 @@
 import type { Builder, Level } from './level';
 import { appendCoastHotel, coastHotelLines, CK_HOTEL } from './coast-hotel';
 import type { GripTarget } from './grip';
+import { appendCoastGalley, CK_GALLEY } from './coast-galley';
 import { makeTerrain, makeBox } from './colliders';
 import { createTerrain, terrainFace } from './terrain';
 import { v3 } from './math';
@@ -38,6 +39,7 @@ export function coastKitchenObjective(flags: ReadonlySet<string>, caps: Readonly
     ? 'Ludo waits beside the guest landing. Carry his covered breakfast along the public cliff road, through the kitchen dish rack and onto the serving counter to restart the guest lift.'
     : 'Ludo has a covered breakfast beside the guest landing. Take the public cliff road and fold through the kitchen dish rack. The lower kitchen floor and far pantry ramp reach the serving counter before you have the Wing. The guest launch always returns to Necropolis.';
   if (!flags.has(CK_HOTEL.repaired)) return 'The occupied hotel opens from the veranda. Hem and Mr. Blott share one faulty air duct. Lay the bed for a compact maintenance route, or send drying air to the Wing loft, then separate their services at the inside sleeve.';
+  if (!flags.has(CK_GALLEY.done) && caps.has('thrust')) return 'Mother Starter waits in the proofing cellar behind the kitchen floor. Ask to open the crumb bins, clear their three rats through the flour rack and dough bench, then report back for the permanent upper return.';
   if (!flags.has(CK.return) && wing && heart) return 'From the kitchen roof, catch the coast wind toward the hotel. Fold through its high gutter, then use Heart On at the pink catch to reopen the straight service road permanently.';
   if (!flags.has(CK.pantry)) return 'Chef Baste needs three cold burner plates checked between steam bursts. The inspection opens the pantry cage and its Funny Bone.';
   if (!flags.has(CK.cold)) return 'The tide-side hatch below the resort leads into the cold store. Push its sealed trolley onto the floor scale to reopen receiving and earn a second route into the kitchen court.';
@@ -351,6 +353,7 @@ export function appendCoastKitchen(level: Level, b: Builder) {
     const c = b.cyl(x, 11 + (i % 2) * 2, z, r, 15, 'rock', 'ck_wreck_crag_' + i); c.slab = .2;
   }
   appendCoastHotel(level, b);
+  appendCoastGalley(level, b);
   // Retain prefixed collision IDs even for helper-generated props and ramps.
   for (const c of b.cols.slice(begin)) if (!c.id.startsWith('ck_')) c.id = 'ck_' + c.id;
 }

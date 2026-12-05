@@ -2,14 +2,72 @@ Current testing directive, 4 December 2026: see [delivery test inventory](TEST_I
 
 # Bon3D/R shared master team board
 
-Full-game production snapshot: **2 December 2026, 10:00 PM ET (UTC-05:00)**.
+Full-game production snapshot: **3 December 2026, 10:02 AM ET (UTC-05:00)**.
 Earlier inventory/access receipts remain dated below. This session is continuing.
 Host verified as `METAWEAVE`. This is a finite coordination receipt, not a live monitor.
 Reporting route: **teams -> master coordinator -> Lilith Dot -> Pat**.
 
 ## Compact resume checkpoint, P55/P56
 
-**10:00 PM update, supersedes package/source state in the older table below:**
+**Latest usable combined candidate, Campaign02:**
+`build/Bon3D-R-Connected-Campaign-02-20261203.html`, **1,451,142 bytes**,
+SHA256 `ad5759cad234f6473ba318d12b219ab5d179e2719930103ea543c43ae5869ea9`.
+Application source `5d7396d9633636440558fbc15c28a91db685d715` plus candidate
+identity/profile changes. CK5 was received separately as
+`3bff2d11cda55dfa0194002711ceb54e0d943d9f`; journal/receiving-sign follow-through
+is `5d7396d`. Includes all Campaign01 content, corrected CK4 and CK5. Excludes
+fresh SI WIP, CK6, undelivered companion/underwater/gravity systems and denied C1.
+The new `connected-campaign-02-20261203.` profile imports one valid Campaign01
+save pair first, never unions lanes. Campaign01 bytes and old profiles remain.
+
+Typecheck and 94-module offline build passed. After building, the one reviewed
+`tests/coast-galley.test.ts` check passed at **9:56:58 AM ET, Dec3**. It uses a
+labeled prior-sword/legs kitchen save, then ordinary inputs for the actual bins,
+three rats, report, physical rack, reward, original exit and both hatch directions.
+Continue plus a reward revisit and both directions again retain exactly one
+completion and one reward in the journal. No local outcome/reward grant. This is
+conditional simulation proof, not native regional or New Game playthrough proof.
+[Current pair receipt and specific reference comparisons](checkpoints/connected-coast-cellar-20261203.md).
+Native Campaign01 play remains the next action; Campaign02 native proof is pending.
+Both major regions, console polish, meaningful measured 30+ hours and Pat's final
+acceptance remain unfinished. A working cellar is a component, not an area finish.
+
+**Dec 3 current state, supersedes active labels below:** Pat authorized this
+coordinator restart in `Sentinel_3143cd798c148191965d40b18201dbd2`, recorded as P57.
+M resumed master exactly at `b2a86c82fa7f2a6376cae5dd5d937c9f8d88abb7`.
+The three worker turns returned platform usage-limit errors on this resume.
+They are **stopped**, not running in the background. No worker/session restarted.
+Read-only worktree inspection verified AC clean at
+`4343791d921e8fc098b84a1add826b8ef2f69996`, CK clean at
+`b7c83e7c9871b3b0384acbb96f40b2a871c087eb`. Fresh SI remains at
+`e2cbb305910c9b9573f5f013e1be9990092f877a` with uncommitted
+`src/render/world.ts`, `src/sim/game.ts`, `src/sim/level.ts`,
+`src/render/scareground-industrial.ts`, `src/sim/scareground-industrial.ts`.
+Those WIP files remain in its exact owned worktree below, untested/unintegrated;
+M has not changed them. CK6 has no committed or uncommitted implementation.
+No new companion/gravity/underwater foundation was delivered.
+
+**Native preview limit, promptly relayed:** Campaign01's prior native attempt
+loaded the exact title screen, showing WebGPU and correct build identity. It used
+a clearly labeled defeated/unclaimed-skull fixture but never entered gameplay.
+On Dec3 the existing Chrome tab547345471 could not attach: `Debugger unattached`.
+Thus native opening-to-ending play, death/respawn and the one-jump request are
+**NOT RUN**, not passed or product failures. The Dec2 full progression pass remains
+simulation evidence only. M continues authorized CK5 assembly independently.
+The existing approved private server/launcher is retained; no C1 or alternate
+surface workaround is used. No account, extension or security setting changed.
+
+**Current approved component received:** CK5 b7c83e7 is now atop assembled corrected
+CK4, with its original exit and both earned hatch directions; journal credits one
+actual completion and one finite reward after Continue. The research comparison
+changed first-visit receiving-hatch signage and safe-exit guidance. A single
+path or small cellar is a component, not a whole major area. Existing content,
+residents, first visits and late returns stay intact. M owns this assembly within
+the approved restart. A separate worker restart or new assignment needs Pat's
+approval of a concrete packet through Lilith; no such restart is queued.
+
+
+**Historical Dec2 10:00 PM update, preserved Campaign01:**
 New combined `build/Bon3D-R-Connected-Campaign-01-20261202.html`, **1,441,732 bytes**,
 SHA256 `587da2dca8d30d44e62b55fa4408041a61915dcaeae2e94b1e38b539636978a7`.
 Application source `0689ff85e3bd601f7a30e1678ec2b2c2d91b0814` plus new identity;
