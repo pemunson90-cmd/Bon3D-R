@@ -20,12 +20,16 @@ export function siObjective(g:Game):string|null {
   const zone=siZone(g.player.pos);if(!zone)return null;
   if(zone==='si_factory'){
     if(g.flags.has(SI_WORKS))return 'The loading bridge and park service corridor stay open. Wing can use the extraction draft to inspect the high walk and return above the first attraction entrance.';
+    if(!g.flags.has(SI_JIG)&&!g.player.caps.has('ac_grip'))return 'The seat jig needs your original arms from Mourning Wood. Both public exits are still open.';
     if(!g.flags.has(SI_JIG))return 'The seat jig is blocking dispatch. Stand on the striped east side, take both handholds and haul it along the runners. The original fitting line still supplies the clutch.';
     return 'The jig is seated. Fold into the west end of the low RETURNS belt, steer against it with the fitted clutch, then use the drive catch inside.';
   }
   if(!g.flags.has(SI_RIDE))return 'Board the attraction at the striped platform. Choose the covered fright route or the exposed drop at the real track fork. Both unload beside the human fright worker.';
   if(!g.flags.has(SI_WORKS))return 'The worker needs a seat dispatch repaired. The public factory door beside the unloading shelter leads to the new production floor; the ordinary footpath still returns to the city.';
   return 'The forward-facing seats are arriving. The factory service corridor and high return stay open; the baggage run below the public path is optional.';
+}
+export function siArrive(g:Game,id:string,from:string){
+  if(id==='si_unload'&&from==='si_entry')earn(g,SI_RIDE,'Ride unloaded. The human fright worker is beside the shelter; the public return path is always open.');
 }
 export function siStation(g:Game,id:string):boolean {if(!id.startsWith('si_'))return false;g.board(id);return true;}
 export function siInteract(g:Game,c:SiConsider){
@@ -53,7 +57,6 @@ export function siInteract(g:Game,c:SiConsider){
 }
 export function siStep(g:Game,_dt:number){
   if(!siZone(g.player.pos))return;
-  if(g.stations.has('si_unload'))earn(g,SI_RIDE,'Ride unloaded. The human fright worker is beside the shelter; the public return path is always open.');
   sync(g);
   if(g.flags.has(SI_WORKS)&&g.player.grounded&&near(g,v3(2762,10,376),4))earn(g,SI_HIGH,'Inspection walk reached. Its overhead passage returns above the first park entrance.');
 }
@@ -106,7 +109,10 @@ export function appendScaregroundIndustrial(level:Level){
   level.activities.push({id:'si_baggage',name:'Baggage run',zone:'si_scareground',flag:SI_SPEED,localFavor:false,description:'Fold before the low chute, Rev downhill and follow the bend into the broad catch yard. Return by the west ramp.',reward:'Baggage delivered in one piece. The worker has stopped using lunch as a test parcel.',stages:[{pos:v3(2517,0,249),radius:1.6,form:'torso'},{pos:v3(2517,-3,273),radius:2.3,form:'torso'},{pos:v3(2528,-3,275),radius:2.3,form:'torso'},{pos:v3(2543,-3,288),radius:3,form:'torso'}]});
   for(const z of [331,334])b.box(2587,.5,z,1.1,.5,.65,'metal').hidden=true;
   // New production floor uses the existing conveyor/clutch contract as authored data.
-  b.floor(2704,340,2768,388,0,2,'yard');
+  b.floor(2704,340,2768,348,0,2,'yard');
+  b.floor(2704,352,2768,388,0,2,'yard');
+  b.floor(2704,348,2718,352,0,2,'yard');
+  b.floor(2738,348,2768,352,0,2,'yard');
   b.box(2736,3.5,340,32,.35,.4,'iron');b.box(2768,3,364,.4,3,24,'plaster2');
   // The shared conveyor registry owns the belt and its floor.
   b.box(2728,1.95,350,10,.65,2.15,'iron');
