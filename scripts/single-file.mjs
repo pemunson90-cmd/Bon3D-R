@@ -1,6 +1,6 @@
 // Packs dist/ into one self-contained local assembly; prior candidates remain intact.
 // Usage: npm run single   (runs a build first)
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = process.cwd();
@@ -17,6 +17,9 @@ html = html.replace(/<script type="module"[^>]*src="\.\/([^"]+)"[^>]*><\/script>
 });
 if (inlined < 2 || /(src|href)="\.\/assets\//.test(html)) throw new Error('single-file packing failed: an asset reference was left behind');
 mkdirSync(join(root, 'build'), { recursive: true });
-const out = join(root, 'build', 'Bon3D-R-Connected-Campaign-02-20261203.html');
+const out = join(root, 'build', 'Bon3D-R-Connected-Campaign-03-20261204.html');
+if (existsSync(out) && readFileSync(out, 'utf8') !== html) {
+  throw new Error('This candidate already exists with different bytes. Assign a new build identity, save profile and output filename before packaging.');
+}
 writeFileSync(out, html);
 console.log(`Wrote ${out} (${(html.length / 1024).toFixed(0)} kB, ${inlined} assets inlined).`);
