@@ -33,7 +33,8 @@ async function boot() {
   const canvas = document.getElementById('game') as HTMLCanvasElement;
   const touchRoot = document.getElementById('touch')!, uiRoot = document.getElementById('ui')!, bootEl = document.getElementById('boot')!;
   const kv = storage();
-  const profile = tributaryStorage(kv, 'connected-campaign-03-20261204.', [
+  const profile = tributaryStorage(kv, 'connected-campaign-04-20261205.', [
+    'connected-campaign-03-20261204.',
     'connected-campaign-02-20261203.',
     'connected-campaign-01-20261202.',
     'connected-regions-02-20261202.',

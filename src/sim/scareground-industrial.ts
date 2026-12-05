@@ -75,13 +75,14 @@ export function appendScaregroundIndustrial(level:Level){
   b.ramp(2512,0,243,2512,5,273,6,'plank');
   b.floor(2509,270,2515,302,5,.8,'plank');
   b.ramp(2512,5,300,2544,.03,331,6,'plank');
-  b.floor(2540,328,2570,335,0,1,'cobble');
+  b.floor(2540,328,2570,335,.03,1,'cobble');
   // Receiving platform and existing shared cart graph.
-  b.floor(2526,236,2535,249,0,1,'plank');
+  b.floor(2526,236,2535,249,.03,1,'plank');
   const segs=[
     buildSeg('si_approach','si_entry_node','si_fork','Attraction approach',[[2531,.6,241],[2531,1,251],[2536,2,260],[2544,4,270]],7),
-    buildSeg('si_fright','si_fork','si_merge','Covered fright house',[[2544,4,270],[2536,3,282],[2539,1,298],[2555,1,311],[2574,.6,318]],8),
-    buildSeg('si_drop','si_fork','si_merge','Exposed drop',[[2544,4,270],[2559,8,278],[2581,14,292],[2590,11,306],[2584,3,315],[2574,.6,318]],12),
+    // Both final legs face the unloading spur so the shared route selector rejects a return onto the other branch.
+    buildSeg('si_fright','si_fork','si_merge','Covered fright house',[[2544,4,270],[2536,3,282],[2539,1,298],[2555,1,304],[2570,.6,310],[2574,.6,318]],8),
+    buildSeg('si_drop','si_fork','si_merge','Exposed drop',[[2544,4,270],[2559,8,278],[2581,14,292],[2590,11,306],[2584,3,308],[2578,.6,310],[2574,.6,318]],12),
     buildSeg('si_unload_spur','si_merge','si_unload_node','Unloading shelter',[[2574,.6,318],[2574,.6,325],[2574,.6,335]],5),
   ];
   for(const s of segs)level.rail.segs[s.id]=s;
@@ -103,7 +104,7 @@ export function appendScaregroundIndustrial(level:Level){
   label(2513,0,226,'SCAREGROUND');label(179.2,0,-62,'SCAREGROUND / PUBLIC ENTRANCE');
   // A readable optional rolling chute with broad catch yard and ordinary ramp back.
   b.ramp(2517,0,249,2517,-2.97,273,4,'copper');
-  b.floor(2514,271,2530,278,-3,.5,'copper');
+  b.floor(2514,271,2530,278,-2.97,.5,'copper');
   b.ramp(2528,-3,275,2542,-2.97,287,4,'copper');
   b.box(2517,1.85,257,2.5,.65,3,'plank');
   level.activities.push({id:'si_baggage',name:'Baggage run',zone:'si_scareground',flag:SI_SPEED,localFavor:false,description:'Fold before the low chute, Rev downhill and follow the bend into the broad catch yard. Return by the west ramp.',reward:'Baggage delivered in one piece. The worker has stopped using lunch as a test parcel.',stages:[{pos:v3(2517,0,249),radius:1.6,form:'torso'},{pos:v3(2517,-3,273),radius:2.3,form:'torso'},{pos:v3(2528,-3,275),radius:2.3,form:'torso'},{pos:v3(2543,-3,288),radius:3,form:'torso'}]});

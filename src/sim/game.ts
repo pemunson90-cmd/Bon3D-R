@@ -188,9 +188,10 @@ export class Game implements BossHost {
     this.refreshWorld(true);
     p.form = 'torso'; p.r = TUNE.torsoR;
     this.placeAtCheckpoint();
-    // Rejoin a night car at the same platform after Continue.
-    if (this.checkpointId === 'cp_crypt' || this.checkpointId === 'cp_central') {
-      this.cart.at = this.checkpointId === 'cp_crypt' ? 'crypt' : 'central';
+    // Restore the visible car at the saved platform, including attraction stations.
+    const resumedStation = Object.values(STATIONS).find(st => st.checkpoint === this.checkpointId);
+    if (resumedStation) {
+      this.cart.at = resumedStation.id;
       this.parkCart();
     }
     if (d.form === 'upright' && this.bones.has('legs')) p.setForm('upright', this.cols);
