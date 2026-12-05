@@ -1,3 +1,5 @@
+Current testing directive, 4 December 2026: see [delivery test inventory](TEST_INVENTORY.md). All earlier check/build receipts below remain historical evidence. They do not require reruns or override actual owner approval. Local owners should adopt the scoped policy commit on their own branch while preserving ongoing product work.
+
 Current coordination: [shared master team board](MASTER_TEAM_BOARD.md). It is the single dated lane/status/interface and owner-report checkpoint on `design/master-layout-20261202`. It includes the successful harmless interactive preview receipt, separately reviewable component choices and proposed WP-NR1 connected Quay return package. It distinguishes the connected baseline from separate candidates, records approval boundaries and gives stable cross-worktree read commands. No new package or worker is queued. Earlier "active" labels below are preserved checkpoint history, not permission to restart work.
 
 Master campaign planning: [layout checkpoint](checkpoints/master-layout-20261202.md). The connected playable below remains the runtime baseline.

@@ -1,3 +1,5 @@
+Current testing policy: [delivery test inventory](docs/TEST_INVENTORY.md). Testing is opt-in for an owner-approved deliverable and exact scope; historical commands below do not authorize execution.
+
 # Bon3D/R
 
 ## Mourning Wood expedition
@@ -115,11 +117,11 @@ the browser).
 | `npm run build` | Production build to `dist/` |
 | `npm run preview` | Serve `dist/` locally |
 | `npm run single` | Build, then pack `build/Bon3D-R-Campaign.html` |
-| `npm test` | All automated tests (headless) |
+| `npm test -- tests/<file>.test.ts` | Only explicitly selected, owner-approved delivery checks |
 | `npm run typecheck` | TypeScript check |
-| `npm run check` | Type check + tests |
+| `npm run check` | Optional type diagnostics only |
 | `npm run deploy` | Publish to `gh-pages`; requires separate owner authorization and is not part of preview delivery |
-| `npm run tape` | Record the two scripted playthroughs to `tapes/` for replaying inside the real app (see below) |
+| `npm run tape -- route` | Record the selected owner-approved opening playthrough |
 
 ## How it is put together
 
@@ -153,7 +155,7 @@ The headless tests prove the game can be finished; they cannot see the HUD, menu
 rendering. To run the same playthroughs through the real app:
 
 ```
-npm run tape       # writes tapes/route.json and tapes/hundred.json (not committed)
+npm run tape -- route  # after actual approval; writes only tapes/route.json
 npm run dev
 ```
 

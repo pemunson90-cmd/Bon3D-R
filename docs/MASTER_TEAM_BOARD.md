@@ -1,3 +1,5 @@
+Current testing directive, 4 December 2026: see [delivery test inventory](TEST_INVENTORY.md). All earlier check/build receipts below remain historical evidence. They do not require reruns or override actual owner approval. Local owners should adopt the scoped policy commit on their own branch while preserving ongoing product work.
+
 # Bon3D/R shared master team board
 
 Coordinator continuation: **2 December 2026, 8:18:30 PM ET (UTC-05:00)**.
