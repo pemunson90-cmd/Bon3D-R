@@ -13,6 +13,11 @@ Updated 4 December 2026, America/New_York. Marlow leads the branch reconciliatio
 
 The broader production assignment remains open. The board identifies the recoverable local SI work and unfinished regional/system work; old worker IDs are historical and must not be treated as running sessions. There is no background work after a turn stops.
 
+The package/documentation checkpoint was received and verified on both GitHub
+development branches at `790ef36ec85c0d43864f9c888a435d5dd8747e3d`. The board records
+the completed consolidation and the next actual dependency; no remote publication
+approval remains pending for this delivery.
+
 ## Working rules for the next action
 
 Preserve existing worktrees and dirty files before writing. Continue from the unified development source or an isolated branch based on it, and bring back a bounded feature delta with its affected documentation. Do not merge an old lane's entire boot, input, UI or save implementation over the combined game. Current tests require Pat's explicit approval and scope before execution; source changes and packaging do not create that approval. [Testing inventory](TEST_INVENTORY.md).

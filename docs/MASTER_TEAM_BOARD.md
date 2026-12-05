@@ -8,7 +8,7 @@ Current checkpoint: **4 December 2026, Eastern time**. Marlow owns integration a
 |---|---|
 | Integration branch | `integrate/campaign-02-cohesion-20261204`; receiving owner Marlow. Current checkout: `/workspace/scratch/5f65b651e885/Bon3D-R`. |
 | Reconciled source | Merge `8ad8c041cd389849b6559259c5396706ca98da9e` combines master `794d574f1ad67687bfbb8667475d7cfed96442e0` and Campaign02 backup `2c17e384e3f4c579b4d1a493b709dcae52af63a8`. Application source `45c97c2ce4731d5160b1d82f126aad0cc88adb7d` adds Campaign03 identity/profile and the selected accessibility CSS follow-through from `9520703`. The collider identity repair and delivery-only testing controls remain alongside CK5, its journal outcome and receiving signage. |
-| Receiving target | `design/master-layout-20261202`. Pat explicitly approved the GitHub development-branch update after the initial automatic review rejection. Commit/push and target integration are the remaining delivery actions at this checkpoint. No `main` or `gh-pages` merge or deployment is part of it. |
+| Receiving target | `design/master-layout-20261202`. Received and verified at `790ef36ec85c0d43864f9c888a435d5dd8747e3d`, matching the integration branch. Both histories, the Campaign03 package and the aligned documentation are on GitHub. This board records the completed receiving result; later documentation-only commits can advance the branch without changing the packaged source. No `main` or `gh-pages` merge or deployment is part of it. |
 | Current combined artifact | `build/Bon3D-R-Connected-Campaign-03-20261204.html`, **1,452,013 bytes**, SHA256 `f3eb3b2f9528431583e8f7e41bc4f4ad0c96a1a5ca342e755f13a6eea58a90ad`. Packaged from application source `45c97c2ce4731d5160b1d82f126aad0cc88adb7d`. `npm run single` completed using Vite 8.4.0, 94 modules and two inlined assets; [packaging output](qa/connected-campaign-03-20261204/packaging-output.txt) is retained. Runtime observation is not claimed. |
 | Current save profile | `connected-campaign-03-20261204.` imports one valid Campaign02 primary/backup pair first, followed by the existing older-profile order. Independent lane progress is never unioned. |
 | Prior preserved combined artifact | `build/Bon3D-R-Connected-Campaign-02-20261203.html`, **1,451,142 bytes**, SHA256 `ad5759cad234f6473ba318d12b219ab5d179e2719930103ea543c43ae5869ea9`. It contains Campaign01 plus CK5 and the receiving/journal follow-through. These historical bytes predate the collider repair and current testing-policy merge. |
@@ -44,7 +44,7 @@ Full console-quality breadth and depth, a working traveling companion, underwate
 
 ## Current coordination and historical worker state
 
-Three bounded source reviews covered Campaign02 coherence, the nine December 2 production branches and the December 1 branches. Their findings have been reconciled, including the selected accessibility CSS in `45c97c2`. The reviews used source inspection, with no testing or runtime execution. The current documentation, full 49-branch ledger and Campaign03 receipt are complete locally. Commit/push and remote integration remain to finish at this checkpoint. This is a finite work record, not a promise that agents continue after the turn ends.
+Three bounded source reviews covered Campaign02 coherence, the nine December 2 production branches and the December 1 branches. Their findings have been reconciled, including the selected accessibility CSS in `45c97c2`. The reviews used source inspection, with no testing or runtime execution. The current documentation, full 49-input-branch ledger and Campaign03 receipt are committed and received on the development master at `790ef36ec85c0d43864f9c888a435d5dd8747e3d`. The initial public push was blocked by automatic review; Pat then explicitly approved the development-branch update. Shell Git credentials were unavailable, so the authenticated connector recorded byte-identical Git trees and performed the guarded fast-forward. Source and merge identities above are the received GitHub commits. The preparatory local history remains preserved on `archive/local-campaign03-preparation-20261204`. This is a finite work record, not a promise that agents continue after the turn ends.
 
 Historical local workers stopped on the December 3 restart with platform usage-limit errors. Their former session IDs and browser schedules are historical, not live assignments. The remote source audit now observes these branch heads:
 
@@ -78,9 +78,13 @@ That branch is absent from the inspected remote inventory. The files' present lo
 
 ## Next executable actions
 
-1. Commit the complete package, ledger and aligned documentation, then push the approved integration branch. The current target was re-read at `794d574f1ad67687bfbb8667475d7cfed96442e0`; inspect it again before advancing the development master and verify the actual remote result. No main merge or deployment.
-2. Record the actual receiving result in this board. Campaign03 packaging is complete; documentation-only follow-through requires no repeat build or tests.
-3. Continue from the unified source with bounded contributions. Recover fresh SI from the exact permitted local worktree before integrating its content. If a specific delivery behavior needs testing, present that exact scope to Pat and obtain approval before execution; independent production can continue meanwhile.
+The delivered-branch consolidation is complete. Campaign03 packaging is complete; documentation-only follow-through requires no repeat build or tests.
+
+1. Continue requested production from `design/master-layout-20261202`, or a bounded work branch based on its current head. Use the ledger before re-opening an old lane; the delivered components identified there do not need another wholesale merge.
+2. Recover fresh SI from the exact permitted local Windows worktree before integrating that work. Its uncommitted source is the concrete recovery dependency; it cannot be recovered from the inspected remote branches. Keep the existing permitted factory routes and all previous artifacts intact.
+3. For the next requested content slice, use the remaining region/system gaps above and the current PDD. If a specific delivery behavior needs testing, present the exact scope to Pat and obtain approval before execution. Source inspection and prior receipts do not establish new runtime acceptance.
+
+No current worker or browser session remains active after this consolidation turn. The broader full-game scope and acceptance remain unfinished; the branch reconciliation did not implement the missing content or prove the complete game's duration.
 
 ## Compact resume checkpoint, P55/P56
 

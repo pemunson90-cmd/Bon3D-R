@@ -8,7 +8,7 @@ Master input `794d574f1ad67687bfbb8667475d7cfed96442e0` and Campaign02 backup `2
 
 The nine Dec2 production branches have no additional delivered gameplay patch awaiting reception after that merge. Ancestry alone did not determine this: dedicated modules, shared-file hunks and recorded receiving commits were compared. Separate lab content is explicitly retained as candidate/reference work rather than declared incorporated. No branches were deleted or force-updated.
 
-Automatic approval review rejected the initial GitHub push because this repository is public and earlier project instructions restrict public pushes. No alternate write route was attempted. Pat then explicitly approved the described GitHub development-branch update. Actual remote integration state is recorded in the current board. Testing, main integration and deployment are not part of that approval.
+Automatic approval review rejected the initial GitHub push because this repository is public and earlier project instructions restrict public pushes. No alternate write route was attempted. Pat then explicitly approved the described GitHub development-branch update. The package and documentation were received and verified on both development branches at `790ef36ec85c0d43864f9c888a435d5dd8747e3d`; the current board records the completed receiving result. Testing, main integration and deployment are not part of that approval.
 
 ## December 2 production branches
 
