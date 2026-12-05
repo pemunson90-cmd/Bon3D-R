@@ -15,6 +15,7 @@ import { bookScale, bookTrolley } from './book-trolley';
 import { DOCKED, TROLLEY } from '../sim/counting-room';
 import { CITY_WALK } from '../sim/tributary';
 import { ActivityView } from './activities';
+import {ScaregroundIndustrialView} from './scareground-industrial';
 import { IndustrialView } from './industrial';
 import { ArmsGroveView, armsPickup } from './arms';
 import { CoastKitchenView, coastTexture } from './coast-kitchen';
@@ -35,6 +36,8 @@ import { rng, lerp, v3 } from '../sim/math';
 
 interface Zone { fog: number; tint: number; near: number; far: number }
 const ZONES: Record<string, Zone> = {
+  si_scareground:{fog:0x564753,tint:0xf5dca6,near:55,far:195},
+  si_factory:{fog:0x585b57,tint:0xe8d4a4,near:40,far:130},
   gb_observatory: {fog:0x273b50,tint:0xe2d4b0,near:55,far:225},
   gb_final: {fog:0x343348,tint:0xf0c5a6,near:50,far:200},
   ck_pair: { fog: 0x859fa8, tint: 0xf4e4ba, near: 70, far: 235 },
@@ -82,6 +85,7 @@ export class WorldView {
   private readonly coastKitchen: CoastKitchenView;
   private readonly heightsNile = new HeightsNileView();
   private readonly greatBeyond:GreatBeyondView;
+  private readonly scaregroundIndustrial:ScaregroundIndustrialView;
   private readonly forestSociety: ForestSocietyView;
   private readonly rootyard = new RootyardView();
   private readonly farScenery = new THREE.Group();
@@ -132,6 +136,7 @@ export class WorldView {
     const L = game.level, S = this.scene;
     this.activities = new ActivityView(game);
     this.greatBeyond=new GreatBeyondView(game);S.add(this.greatBeyond.group);
+    this.scaregroundIndustrial=new ScaregroundIndustrialView(game);S.add(this.scaregroundIndustrial.group);
     S.add(this.activities.group, this.farScenery);
     this.coastKitchen = new CoastKitchenView(game);
     S.add(this.industrial.group, this.coastKitchen.group, this.heightsNile.group);
@@ -564,6 +569,8 @@ export class WorldView {
     if (!title) this.coastKitchen.update(game, time);
     this.greatBeyond.group.visible=!title;
     if(!title)this.greatBeyond.update(game,time);
+    this.scaregroundIndustrial.group.visible=!title;
+    if(!title)this.scaregroundIndustrial.update(game,time);
     this.heightsNile.group.visible = !title;
     if (!title) this.heightsNile.update(game, time);
     for (const s of this.spinners) (s.obj.rotation as unknown as Record<string, number>)[s.axis] += s.speed * dt;
