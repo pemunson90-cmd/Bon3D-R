@@ -100,7 +100,30 @@ export abstract class Boss {
 export class Francis extends Boss {
   id = 'francis'; name = 'Francis'; maxHits = 3; floorY = 0; center = YARD; arenaR = 9.3;
   dirX = 0; dirZ = 1;
+  readonly chargeReach = 1.7;
+  private readonly chargeSpeed = 11;
+  private readonly rimRadius = 8.3;
+  chargeTravel = 0;
+  get aimLocked() { return this.state === 'teleCharge' && this.t <= 0.3; }
+
   coils: V3[] = [Math.PI / 2, Math.PI * 7 / 6, Math.PI * 11 / 6].map(a => v3(YARD.x + Math.cos(a) * 6.5, 0, YARD.z + Math.sin(a) * 6.5));
+  private chargeCoil(x: number, z: number) {
+    return this.coils.find(c => hyp(x - c.x, z - c.z) < 1.9);
+  }
+
+  // Project the same fixed steps as the rush, including a glancing pass by a coil.
+  private previewCharge(dt: number) {
+    if (dt <= 0) return;
+    const stride = this.chargeSpeed * dt;
+    const dx = Math.sin(this.yaw) * stride, dz = Math.cos(this.yaw) * stride;
+    let x = this.pos.x, z = this.pos.z;
+    do {
+      x += dx;
+      z += dz;
+    } while (hyp(x - YARD.x, z - YARD.z) <= this.rimRadius && !this.chargeCoil(x, z));
+    this.chargeTravel = hyp(x - this.pos.x, z - this.pos.z);
+  }
+
   constructor() { super(); this.bodyR = 1.2; this.hitR = 1.6; this.home(); }
   home() { this.pos = v3(YARD.x, 0, YARD.z + 3); this.yaw = Math.PI; }
   friendPlace() { this.pos = v3(YARD.x - 3, 0, YARD.z + 5.5); this.yaw = Math.PI * 0.85; }
@@ -120,32 +143,34 @@ export class Francis extends Boss {
         if (this.t <= 0) {
           let atk = 'charge';
           if (this.hits >= 1) { this.flip = !this.flip; atk = this.flip ? 'stomp' : 'charge'; }
-          if (atk === 'charge') { this.state = 'teleCharge'; this.t = this.hits >= 2 ? 0.85 : 1.1; g.sfx('tele_charge', this.pos.x, 0, this.pos.z); }
+          if (atk === 'charge') { this.state = 'teleCharge'; this.t = this.hits >= 2 ? 0.85 : 1.1; this.previewCharge(dt); g.sfx('tele_charge', this.pos.x, 0, this.pos.z); }
           else { this.state = 'teleStomp'; this.t = this.hits >= 2 ? 0.85 : 1.1; g.sfx('tele_stomp', this.pos.x, 0, this.pos.z); }
         }
         break;
       }
       case 'teleCharge': {
         this.t -= dt;
-        if (this.t > 0.3) this.face(p.pos.x, p.pos.z, 6, dt);
+        if (!this.aimLocked) {
+          this.face(p.pos.x, p.pos.z, 6, dt);
+          this.previewCharge(dt);
+        }
         if (this.t <= 0) { this.state = 'charge'; this.t = 0; this.dirX = Math.sin(this.yaw); this.dirZ = Math.cos(this.yaw); g.sfx('charge', this.pos.x, 0, this.pos.z); }
         break;
       }
       case 'charge': {
         this.t += dt;
-        this.pos.x += this.dirX * 11 * dt; this.pos.z += this.dirZ * 11 * dt;
-        if (hyp(p.pos.x - this.pos.x, p.pos.z - this.pos.z) < 1.7 && p.pos.y < 2.6) g.hurtPlayer(this.pos.x - this.dirX, this.pos.z - this.dirZ, 8);
+        this.pos.x += this.dirX * this.chargeSpeed * dt; this.pos.z += this.dirZ * this.chargeSpeed * dt;
+        if (hyp(p.pos.x - this.pos.x, p.pos.z - this.pos.z) < this.chargeReach && p.pos.y < 2.6) g.hurtPlayer(this.pos.x - this.dirX, this.pos.z - this.dirZ, 8);
         let stunned = 0;
-        for (const c of this.coils) {
-          if (hyp(this.pos.x - c.x, this.pos.z - c.z) < 1.9) {
-            stunned = 3.3; g.sfx('zap', c.x, 1.5, c.z); g.fx('zap', c.x, 2.2, c.z);
-            this.pos.x -= this.dirX * 0.6; this.pos.z -= this.dirZ * 0.6;
-          }
+        const coil = this.chargeCoil(this.pos.x, this.pos.z);
+        if (coil) {
+          stunned = 3.3; g.sfx('zap', coil.x, 1.5, coil.z); g.fx('zap', coil.x, 2.2, coil.z);
+          this.pos.x -= this.dirX * 0.6; this.pos.z -= this.dirZ * 0.6;
         }
         const dc = hyp(this.pos.x - YARD.x, this.pos.z - YARD.z);
-        if (!stunned && dc > 8.3) {
+        if (!stunned && dc > this.rimRadius) {
           stunned = 2.7;
-          this.pos.x = YARD.x + (this.pos.x - YARD.x) / dc * 8.3; this.pos.z = YARD.z + (this.pos.z - YARD.z) / dc * 8.3;
+          this.pos.x = YARD.x + (this.pos.x - YARD.x) / dc * this.rimRadius; this.pos.z = YARD.z + (this.pos.z - YARD.z) / dc * this.rimRadius;
           g.sfx('crash', this.pos.x, 1, this.pos.z); g.fx('dust', this.pos.x, 0.3, this.pos.z);
         }
         if (stunned) { this.state = 'stunned'; this.t = stunned; this.vulnerable = true; g.shake(0.7); g.sfx('vuln', this.pos.x, 1, this.pos.z); }

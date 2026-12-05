@@ -81,7 +81,11 @@ export class WorldView {
   private npcs: { obj: THREE.Group; baseY: number; yaw: number; x: number; z: number; kind: string; name: string }[] = [];
   private crushers: { id: string; obj: THREE.Object3D; axis: string; x: number; z: number }[] = [];
   private waves: THREE.Group[] = []; private sparkDecals: THREE.Mesh[] = []; private kisses: THREE.Mesh[] = [];
-  private target!: THREE.Mesh; private chargeArrow!: THREE.Mesh; private sweepArc!: THREE.Mesh;
+  private target!: THREE.Mesh; private sweepArc!: THREE.Mesh;
+  private chargePath = new THREE.Group();
+  private chargeLane!: THREE.Mesh;
+  private chargeEnd!: THREE.Mesh;
+  private chargeStop!: THREE.Mesh;
   private dropMeshes: THREE.Mesh[] = [];
   private updraftRings: THREE.Mesh[] = [];
   private acc = 0; private steamAcc = 0; private r = rng(4242);
@@ -275,8 +279,15 @@ export class WorldView {
     }
     this.target = new THREE.Mesh(new THREE.RingGeometry(0.75, 1.0, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x7dffff, transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide }));
     this.target.visible = false; S.add(this.target);
-    this.chargeArrow = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 17).rotateX(-Math.PI / 2).translate(0, 0, 8.5), new THREE.MeshBasicMaterial({ color: 0xff5a3a, transparent: true, opacity: 0.4, depthWrite: false, side: THREE.DoubleSide }));
-    this.chargeArrow.visible = false; S.add(this.chargeArrow);
+    const chargePaint = new THREE.MeshBasicMaterial({ color: 0xec8652, transparent: true, opacity: 0.48, depthWrite: false });
+    this.chargeLane = new THREE.Mesh(new THREE.PlaneGeometry(2, 1).rotateX(-Math.PI / 2).translate(0, 0, 0.5), chargePaint);
+    this.chargeEnd = new THREE.Mesh(new THREE.CircleGeometry(1, 10, Math.PI, Math.PI).rotateX(-Math.PI / 2), chargePaint);
+    this.chargeStop = new THREE.Mesh(new THREE.PlaneGeometry(2, 0.18).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial({ color: 0xffe5a4 }));
+    const chargeHeel = new THREE.Mesh(new THREE.CircleGeometry(1, 10, 0, Math.PI).rotateX(-Math.PI / 2), chargePaint);
+    chargeHeel.scale.setScalar(game.bosses.francis.chargeReach);
+    this.chargePath.add(chargeHeel, this.chargeLane, this.chargeEnd, this.chargeStop);
+    this.chargePath.visible = false; S.add(this.chargePath);
     this.sweepArc = new THREE.Mesh(new THREE.RingGeometry(0.6, 3.8, 20, 1, Math.PI / 2 - 1.9, 3.8).rotateX(Math.PI / 2) /* centred on +Z, her forward: it used to lie behind her */, new THREE.MeshBasicMaterial({ color: 0xff5a8a, transparent: true, opacity: 0.4, depthWrite: false, side: THREE.DoubleSide }));
     this.sweepArc.visible = false; S.add(this.sweepArc);
 
@@ -614,8 +625,17 @@ export class WorldView {
     this.target.visible = B.bat.state === 'sonar';
     if (this.target.visible) { const k = 0.9 + 1.4 * Math.max(0, B.bat.t / (B.bat.sonarT || 1)); this.target.position.set(B.bat.target.x, BELFRY.y + 0.09, B.bat.target.z); this.target.scale.set(k, 1, k); this.target.rotation.y = time * 4; }
     const fr = B.francis;
-    this.chargeArrow.visible = fr.state === 'teleCharge' && Math.floor(time * 10) % 2 === 0;
-    if (fr.state === 'teleCharge') { this.chargeArrow.position.set(fr.pos.x, YARD.y + 0.08, fr.pos.z); this.chargeArrow.rotation.y = fr.yaw; }
+    this.chargePath.visible = fr.state === 'teleCharge';
+    if (this.chargePath.visible) {
+      this.chargePath.position.set(fr.pos.x, YARD.y + 0.08, fr.pos.z);
+      this.chargePath.rotation.y = fr.yaw;
+      this.chargeLane.scale.set(fr.chargeReach, 1, fr.chargeTravel);
+      this.chargeEnd.position.z = fr.chargeTravel;
+      this.chargeEnd.scale.set(fr.chargeReach, 1, fr.chargeReach);
+      this.chargeStop.visible = fr.aimLocked;
+      this.chargeStop.position.set(0, 0.012, fr.chargeTravel);
+      this.chargeStop.scale.x = fr.chargeReach;
+    }
     const li = B.lilith;
     this.sweepArc.visible = li.state === 'sweepTele' || (li.state === 'blinkTele' && Math.floor(time * 10) % 2 === 0);
     if (this.sweepArc.visible) { this.sweepArc.position.set(li.pos.x, HOLLOW.y + 0.08, li.pos.z); this.sweepArc.rotation.y = li.yaw; }

@@ -1,0 +1,359 @@
+{
+  "baseline-normal": {
+    "start": {
+      "renderer": "WebGPU",
+      "checkpoint": "cp_yard",
+      "form": "torso",
+      "bones": [
+        "ribcage",
+        "pelvis",
+        "lumbar",
+        "sword"
+      ],
+      "friends": []
+    },
+    "step": 1089,
+    "ticks": 117,
+    "visible": 62,
+    "lockTicks": 36,
+    "healthLoss": 0,
+    "charges": [
+      {
+        "origin": {
+          "x": 38,
+          "y": 0,
+          "z": 35
+        },
+        "yaw": 2.393929384211123,
+        "length": 17,
+        "width": 1.6,
+        "health": 4,
+        "player": {
+          "x": 41.93849711337906,
+          "y": 0.5000000000000002,
+          "z": 30.68899280654619
+        },
+        "tick": 265,
+        "actual": 6.599999999999974,
+        "stun": 3.3,
+        "healthAfter": 4,
+        "playerAfter": {
+          "x": 38.038248945121055,
+          "y": 0.5,
+          "z": 26.9968152875634
+        },
+        "impact": {
+          "x": 42.48751912938229,
+          "z": 30.160354138634972
+        }
+      },
+      {
+        "origin": {
+          "x": 42.07956284489299,
+          "y": 0,
+          "z": 30.600321944213615
+        },
+        "yaw": -1.2144272797828117,
+        "length": 17,
+        "width": 1.6,
+        "health": 4,
+        "player": {
+          "x": 36.404083397451714,
+          "y": 0.5000000000000002,
+          "z": 32.713093563148526
+        },
+        "tick": 762,
+        "actual": 12.650000000000047,
+        "stun": 2.7,
+        "healthAfter": 4,
+        "playerAfter": {
+          "x": 35.325566751441066,
+          "y": 0.5,
+          "z": 40.8044764242751
+        },
+        "impact": {
+          "x": 30.224365599654455,
+          "z": 35.01357451759867
+        }
+      }
+    ],
+    "landed": [
+      {
+        "step": 386,
+        "from": "stunned",
+        "hits": 1,
+        "health": 4
+      },
+      {
+        "step": 616,
+        "from": "tired",
+        "hits": 2,
+        "health": 4
+      },
+      {
+        "step": 913,
+        "from": "stunned",
+        "hits": 3,
+        "health": 4
+      }
+    ],
+    "friends": [
+      "francis"
+    ],
+    "form": "upright",
+    "bones": [
+      "ribcage",
+      "pelvis",
+      "lumbar",
+      "sword",
+      "legs"
+    ],
+    "rail": true,
+    "issues": []
+  },
+  "candidate-normal": {
+    "start": {
+      "renderer": "WebGPU",
+      "checkpoint": "cp_yard",
+      "form": "torso",
+      "bones": [
+        "ribcage",
+        "pelvis",
+        "lumbar",
+        "sword"
+      ],
+      "friends": []
+    },
+    "step": 1105,
+    "ticks": 117,
+    "visible": 117,
+    "lockTicks": 36,
+    "healthLoss": 0,
+    "charges": [
+      {
+        "origin": {
+          "x": 38,
+          "y": 0,
+          "z": 35
+        },
+        "yaw": 2.2803690333729585,
+        "length": 6.783333333333354,
+        "width": 3.4,
+        "health": 4,
+        "player": {
+          "x": 42.064558907231174,
+          "y": 0.5,
+          "z": 31.474921489004274
+        },
+        "tick": 265,
+        "actual": 6.783333333333354,
+        "stun": 3.3,
+        "healthAfter": 4,
+        "playerAfter": {
+          "x": 38.259483673576,
+          "y": 0.5000000000000001,
+          "z": 27.897543136629942
+        },
+        "impact": {
+          "x": 43.146110245513015,
+          "z": 30.580592748779836
+        }
+      },
+      {
+        "origin": {
+          "x": 42.6909260468927,
+          "y": 0,
+          "z": 30.97149854987056
+        },
+        "yaw": -1.3704892440342686,
+        "length": 13.199999999999951,
+        "width": 3.4,
+        "health": 4,
+        "player": {
+          "x": 36.13379545139887,
+          "y": 0.5000000000000002,
+          "z": 32.30279117886085
+        },
+        "tick": 767,
+        "actual": 13.19999999999995,
+        "stun": 2.7,
+        "healthAfter": 4,
+        "playerAfter": {
+          "x": 34.795636861242244,
+          "y": 0.5,
+          "z": 40.63229176532697
+        },
+        "impact": {
+          "x": 29.754853133978898,
+          "z": 33.597906285119706
+        }
+      }
+    ],
+    "landed": [
+      {
+        "step": 387,
+        "from": "stunned",
+        "hits": 1,
+        "health": 4
+      },
+      {
+        "step": 621,
+        "from": "tired",
+        "hits": 2,
+        "health": 4
+      },
+      {
+        "step": 928,
+        "from": "stunned",
+        "hits": 3,
+        "health": 4
+      }
+    ],
+    "friends": [
+      "francis"
+    ],
+    "form": "upright",
+    "bones": [
+      "ribcage",
+      "pelvis",
+      "lumbar",
+      "sword",
+      "legs"
+    ],
+    "rail": true,
+    "issues": []
+  },
+  "candidate-gl": {
+    "start": {
+      "renderer": "WebGL2 (fallback)",
+      "checkpoint": "cp_yard",
+      "form": "torso",
+      "bones": [
+        "ribcage",
+        "pelvis",
+        "lumbar",
+        "sword"
+      ],
+      "friends": []
+    },
+    "step": 1129,
+    "ticks": 117,
+    "visible": 117,
+    "lockTicks": 36,
+    "healthLoss": 0,
+    "charges": [
+      {
+        "origin": {
+          "x": 38,
+          "y": 0,
+          "z": 35
+        },
+        "yaw": 2.2720328454540506,
+        "length": 6.966666666666672,
+        "width": 3.4,
+        "health": 4,
+        "player": {
+          "x": 42.64917632856873,
+          "y": 0.5,
+          "z": 31.05038303892546
+        },
+        "tick": 265,
+        "actual": 6.966666666666672,
+        "stun": 3.3,
+        "healthAfter": 4,
+        "playerAfter": {
+          "x": 40.508995140479925,
+          "y": 0.5,
+          "z": 26.271361959961013
+        },
+        "impact": {
+          "x": 43.322846941895946,
+          "z": 30.50536487825836
+        }
+      },
+      {
+        "origin": {
+          "x": 42.86441993254606,
+          "y": 0,
+          "z": 30.892462639939463
+        },
+        "yaw": -1.3375365634234326,
+        "length": 13.383333333333292,
+        "width": 3.4,
+        "health": 4,
+        "player": {
+          "x": 36.35395348824862,
+          "y": 0.5000000000000002,
+          "z": 32.439248390332615
+        },
+        "tick": 764,
+        "actual": 13.383333333333292,
+        "stun": 2.7,
+        "healthAfter": 4,
+        "playerAfter": {
+          "x": 36.981961020448644,
+          "y": 0.5000000000000002,
+          "z": 40.80610269269531
+        },
+        "impact": {
+          "x": 29.843533089985677,
+          "z": 33.9860232009028
+        }
+      }
+    ],
+    "landed": [
+      {
+        "step": 385,
+        "from": "stunned",
+        "hits": 1,
+        "health": 4
+      },
+      {
+        "step": 618,
+        "from": "tired",
+        "hits": 2,
+        "health": 4
+      },
+      {
+        "step": 948,
+        "from": "stunned",
+        "hits": 3,
+        "health": 4
+      }
+    ],
+    "friends": [
+      "francis"
+    ],
+    "form": "upright",
+    "bones": [
+      "ribcage",
+      "pelvis",
+      "lumbar",
+      "sword",
+      "legs"
+    ],
+    "rail": true,
+    "issues": []
+  },
+  "packedRoute": {
+    "steps": 11672,
+    "sampledRenders": 194,
+    "midRouteReloads": 1,
+    "lilithMaxSimultaneousWaves": 2,
+    "glidingWithWavesTicks": 65,
+    "glidingWithTwoWavesTicks": 26,
+    "resume": {
+      "renderer": "WebGPU",
+      "mode": "play",
+      "friends": [
+        "bat",
+        "francis",
+        "lilith"
+      ],
+      "checkpoint": "cp_threshold",
+      "complete": true
+    },
+    "errors": [],
+    "httpRequests": []
+  }
+}
