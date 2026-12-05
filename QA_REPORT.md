@@ -1,3 +1,5 @@
+Current test policy: use the reviewed applicability wrapper. Historical test commands below are not current run authorization. Missing or stale review/setup is NOT RUN, not a pass. See [TEST_APPLICABILITY](docs/TEST_APPLICABILITY.md).
+
 # Bon3D/R: QA report
 
 ## Mourning Wood tributary

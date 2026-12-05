@@ -1,0 +1,87 @@
+{
+  "base": "dead2ffa103dfcc4e23eb903820d9db01e61e82e",
+  "command": [
+    "node",
+    "scripts/test-applicability.mjs",
+    "storage-import-offline-20261202"
+  ],
+  "exit": 0,
+  "stdout": "{\"status\":\"RUNNING\",\"id\":\"storage-import-offline-20261202\",\"profileSha256\":\"d5c71ee5dbacbc05f4599cc0dcf937cb019790c1f2e8d68f15a04eac565c6d1d\"}\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.2 \u001b[39m\u001b[90mC:/Users/Archi/.codex/worktrees/bon3d-test-applicability/Dot-Queue-Bon3D-Quay\u001b[39m\n\n \u001b[32m\u2713\u001b[39m tests/preview-storage.test.ts \u001b[2m(\u001b[22m\u001b[2m10 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 10\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m10 passed\u001b[39m\u001b[22m\u001b[90m (10)\u001b[39m\n\u001b[2m   Start at \u001b[22m 18:14:49\n\u001b[2m   Duration \u001b[22m 428ms\u001b[2m (transform 73%, import 19%, tests 5%, worker 3%)\u001b[22m\n\n{\"status\":\"PASS\",\"id\":\"storage-import-offline-20261202\",\"childLaunched\":true,\"childExit\":0,\"signal\":null,\"profileSha256\":\"d5c71ee5dbacbc05f4599cc0dcf937cb019790c1f2e8d68f15a04eac565c6d1d\"}\n",
+  "stderr": "",
+  "profileSha256": "d5c71ee5dbacbc05f4599cc0dcf937cb019790c1f2e8d68f15a04eac565c6d1d",
+  "wrapperSha256": "defb300adae57611a343d171ad995451bd92618120dfb4ec4c49cc3826087ef7",
+  "selectionPreflightOnly": [
+    {
+      "name": "native selection",
+      "args": [
+        "run",
+        "--configLoader=native",
+        "--no-cache",
+        "tests/preview-storage.test.ts"
+      ],
+      "expected": true,
+      "accepted": true,
+      "reason": null,
+      "childLaunched": false
+    },
+    {
+      "name": "original selection",
+      "args": [
+        "run",
+        "tests/preview-storage.test.ts"
+      ],
+      "expected": true,
+      "accepted": true,
+      "reason": null,
+      "childLaunched": false
+    },
+    {
+      "name": "empty native",
+      "args": [
+        "run",
+        "--configLoader=native",
+        "--no-cache"
+      ],
+      "expected": false,
+      "accepted": false,
+      "reason": "select explicit reviewed test files, not the whole suite or unbound flags",
+      "childLaunched": false
+    },
+    {
+      "name": "whole suite",
+      "args": [
+        "run"
+      ],
+      "expected": false,
+      "accepted": false,
+      "reason": "select explicit reviewed test files, not the whole suite or unbound flags",
+      "childLaunched": false
+    },
+    {
+      "name": "config substitution",
+      "args": [
+        "run",
+        "--config=other.mjs",
+        "tests/preview-storage.test.ts"
+      ],
+      "expected": false,
+      "accepted": false,
+      "reason": "select explicit reviewed test files, not the whole suite or unbound flags",
+      "childLaunched": false
+    },
+    {
+      "name": "native extra flag",
+      "args": [
+        "run",
+        "--configLoader=native",
+        "--no-cache",
+        "--passWithNoTests",
+        "tests/preview-storage.test.ts"
+      ],
+      "expected": false,
+      "accepted": false,
+      "reason": "select explicit reviewed test files, not the whole suite or unbound flags",
+      "childLaunched": false
+    }
+  ]
+}

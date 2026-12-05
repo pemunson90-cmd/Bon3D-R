@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "executable": false,
+  "base": "c87b2c937390965332be4193f11a4b2df3a5cc03",
+  "note": "Classification only, not executable authority. Storage-import has one bounded PASS followed by stale runtime-membership refusal; all other modules remain NOT RUN.",
+  "tests": [
+    {
+      "path": "tests/audio-mix.test.ts",
+      "runStatus": "NOT RUN",
+      "classification": "NEEDS DOMAIN REVIEW: historical evidence alone does not authorize current expectations"
+    },
+    {
+      "path": "tests/bell-gardens.test.ts",
+      "runStatus": "NOT RUN",
+      "classification": "NEEDS DOMAIN REVIEW: historical evidence alone does not authorize current expectations"
+    },
+    {
+      "path": "tests/camera.test.ts",
+      "runStatus": "NOT RUN",
+      "classification": "NEEDS DOMAIN REVIEW: historical evidence alone does not authorize current expectations"
+    },
+    {
+      "path": "tests/checkpoints.test.ts",
+      "runStatus": "NOT RUN",
+      "classification": "NEEDS DOMAIN REVIEW: historical evidence alone does not authorize current expectations"
+    },
+    {
+      "path": "tests/combat.test.ts",
+      "runStatus": "NOT RUN",
+      "classification": "NEEDS DOMAIN REVIEW: historical evidence alone does not authorize current expectations"
+    },
+    {
+      "path": "tests/commons.test.ts",
+      "runStatus": "NOT RUN",
+      "classification": "NEEDS DOMAIN REVIEW: historical evidence alone does not authorize current expectations"
+    },
+    {
+      "path": "tests/connected-review.test.ts",
+      "runStatus": "NOT RUN",
+      "classification": "REVIEW NEXT: current integration evidence exists; no reviewed byte ledger or installed setup approved"
+    },
+    {
+      "path": "tests/expansion-state.test.ts",
+      "runStatus": "NOT RUN",
+      "classification": "NEEDS DOMAIN REVIEW: historical evidence alone does not authorize current expectations"
+    },
+    {
+      "path": "tests/hundred.test.ts",
+      "runStatus": "NOT RUN",
+      "classification": "STALE EXPECTATIONS: old 40-fragment assumption or completion route excludes new 41st pickup"
+    },
+    {
+      "path": "tests/input.test.ts",
+      "runStatus": "NOT RUN",
+      "classification": "NEEDS DOMAIN REVIEW: historical evidence alone does not authorize current expectations"
+    },
+    {
+      "path": "tests/interiors.test.ts",
+      "runStatus": "NOT RUN",
+      "classification": "NEEDS DOMAIN REVIEW: historical evidence alone does not authorize current expectations"
+    },
+    {
+      "path": "tests/jump-state.test.ts",
+      "runStatus": "NOT RUN",
+      "classification": "REVIEW NEXT: current integration evidence exists; no reviewed byte ledger or installed setup approved"
+    },
+    {
+      "path": "tests/legacy-jank.test.ts",
+      "runStatus": "NOT RUN",
+      "classification": "NEEDS DOMAIN REVIEW: historical evidence alone does not authorize current expectations"
+    },
+    {
+      "path": "tests/movement.test.ts",
+      "runStatus": "NOT RUN",
+      "classification": "REVIEW NEXT: current integration evidence exists; no reviewed byte ledger or installed setup approved"
+    },
+    {
+      "path": "tests/performance.test.ts",
+      "runStatus": "NOT RUN",
+      "classification": "SPECIALIZED REVIEW: frozen historical renderer reference and CPU metric purpose must remain applicable"
+    },
+    {
+      "path": "tests/preview-storage.test.ts",
+      "runStatus": "PASS",
+      "classification": "10/10 passed once; subsequent invocation NOT RUN because generated runtime files changed membership",
+      "review": "docs/reviews/storage-import-20261202.md",
+      "receipt": "docs/qa/test-applicability/storage-offline-run-20261202.json",
+      "profile": "test-profiles/storage-import-offline-20261202.json",
+      "checkpoint": "docs/checkpoints/storage-offline-20261202.md",
+      "currentApplicability": "NOT RUN"
+    },
+    {
+      "path": "tests/rail-placement.test.ts",
+      "runStatus": "NOT RUN",
+      "classification": "NEEDS DOMAIN REVIEW: historical evidence alone does not authorize current expectations"
+    },
+    {
+      "path": "tests/rail-turnouts.test.ts",
+      "runStatus": "NOT RUN",
+      "classification": "NEEDS DOMAIN REVIEW: historical evidence alone does not authorize current expectations"
+    },
+    {
+      "path": "tests/regress.test.ts",
+      "runStatus": "NOT RUN",
+      "classification": "NEEDS DOMAIN REVIEW: historical evidence alone does not authorize current expectations"
+    },
+    {
+      "path": "tests/route.test.ts",
+      "runStatus": "NOT RUN",
+      "classification": "NEEDS DOMAIN REVIEW: historical evidence alone does not authorize current expectations"
+    },
+    {
+      "path": "tests/smoke.test.ts",
+      "runStatus": "NOT RUN",
+      "classification": "STALE EXPECTATIONS: old 40-fragment assumption or completion route excludes new 41st pickup"
+    },
+    {
+      "path": "tests/systems.test.ts",
+      "runStatus": "NOT RUN",
+      "classification": "NEEDS DOMAIN REVIEW: historical evidence alone does not authorize current expectations"
+    },
+    {
+      "path": "tests/terrain.test.ts",
+      "runStatus": "NOT RUN",
+      "classification": "NEEDS DOMAIN REVIEW: historical evidence alone does not authorize current expectations"
+    },
+    {
+      "path": "tests/ui-controls.test.ts",
+      "runStatus": "NOT RUN",
+      "classification": "NEEDS DOMAIN REVIEW: historical evidence alone does not authorize current expectations"
+    }
+  ]
+}

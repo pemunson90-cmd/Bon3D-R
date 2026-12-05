@@ -1,3 +1,5 @@
+// Applicability migration: historical console replay has no byte-bound browser adapter yet.
+const requireCurrentReplay = () => { throw new Error('NOT RUN: browser replay needs a reviewed tape/artifact adapter; see docs/TEST_APPLICABILITY.md'); };
 // Replays a tape recorded by tests/recorder.ts through the REAL app in a browser, using the debug
 // handle `window.__bon3dr`. Every simulation step goes through the app's own event dispatch, so the
 // HUD, menus, audio cues and world effects all react as in a real session, and whole frames are
@@ -27,6 +29,7 @@ export function fingerprint(g: any): string {
 
 /** Fetch a tape. After a page reload this picks up where the previous page stopped. */
 export async function load(name: string, restart = false): Promise<string> {
+  requireCurrentReplay();
   const res = await fetch(`/tapes/${name}.json`);
   if (!res.ok) throw new Error(`no tape at /tapes/${name}.json (run "npm run tape" first)`);
   return loadEntries(name, await res.json() as Entry[], restart);
@@ -34,6 +37,7 @@ export async function load(name: string, restart = false): Promise<string> {
 
 /** Use the same replay from a packed, offline file when the host already has its tape. */
 export function loadEntries(name: string, entries: Entry[], restart = false): string {
+  requireCurrentReplay();
   if (restart) sessionStorage.removeItem(KEY(name));
   const saved = JSON.parse(sessionStorage.getItem(KEY(name)) || 'null') as { i: number; steps: number; frames: number; errors: string[]; log: string[]; music: string[] } | null;
   const end = entries[entries.length - 1];
@@ -60,6 +64,7 @@ export function loadEntries(name: string, entries: Entry[], restart = false): st
  */
 export function go(budgetMs = 15000, frameEvery = 6, untilStep = Infinity,
   enter: (action: 'newGame' | 'continueGame') => void = action => H().app[action]()) {
+  requireCurrentReplay();
   const st = (window as any).__replay as State, h = H(), g = h.game;
   const t0 = performance.now();
   const fail = (what: string, e: unknown) => { if (st.errors.length < 40) st.errors.push(`${what}: ${(e as Error)?.stack?.split('\n').slice(0, 3).join(' | ') ?? e} @step ${st.steps} mode=${g.mode} zone=${g.zone}`); };
@@ -107,5 +112,5 @@ export function go(budgetMs = 15000, frameEvery = 6, untilStep = Infinity,
 }
 
 /** Call once on a freshly loaded page before go(), when resuming at a reload point. */
-export function fresh() { (window as any).__replayFresh = true; }
+export function fresh() { requireCurrentReplay(); (window as any).__replayFresh = true; }
 export function log(): string[] { return ((window as any).__replay as State).log; }

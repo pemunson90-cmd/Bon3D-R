@@ -1,3 +1,8 @@
+# Historical snapshot audit has no reviewed Python-launch adapter.
+import sys
+print('{"status":"NOT RUN","childLaunched":false,"reason":"Review the historical source-audit expectations and add a Python setup adapter before execution; see docs/TEST_APPLICABILITY.md"}')
+sys.exit(2)
+
 from pathlib import Path
 import subprocess,json,hashlib,re
 root=Path('.')

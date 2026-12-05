@@ -1,0 +1,80 @@
+{
+  "scope": "Disposable synthetic fixtures only. No application suite, build, browser, real saves or network.",
+  "node": "24.14.1",
+  "proofHarnessSha256": "7e97258f7a62f9a6791904de6106fd731cceb6612f54ec188e6e573a4a92bf0a",
+  "wrapperSha256": "ff319f2c8ad22bee51270ac1176ef85e107c8196bab3d1f6e974e13421e3f850",
+  "receipts": [
+    {
+      "scenario": "reviewed-pass",
+      "status": "PASS",
+      "exit": 0,
+      "childMarkerExists": true,
+      "childLaunched": true,
+      "assertionError": false,
+      "childExit": 0
+    },
+    {
+      "scenario": "stale-fixture",
+      "status": "NOT RUN",
+      "exit": 2,
+      "childMarkerExists": false,
+      "childLaunched": false,
+      "reason": "stale reviewed bytes: <synthetic-run>/stale-fixture/inputs/actual.json",
+      "assertionError": false
+    },
+    {
+      "scenario": "stale-source",
+      "status": "NOT RUN",
+      "exit": 2,
+      "childMarkerExists": false,
+      "childLaunched": false,
+      "reason": "stale reviewed bytes: <synthetic-run>/stale-source/probe.mjs",
+      "assertionError": false
+    },
+    {
+      "scenario": "stale-expectation",
+      "status": "NOT RUN",
+      "exit": 2,
+      "childMarkerExists": false,
+      "childLaunched": false,
+      "reason": "stale reviewed bytes: <synthetic-run>/stale-expectation/inputs/expected.json",
+      "assertionError": false
+    },
+    {
+      "scenario": "added-input",
+      "status": "NOT RUN",
+      "exit": 2,
+      "childMarkerExists": false,
+      "childLaunched": false,
+      "reason": "stale input membership",
+      "assertionError": false
+    },
+    {
+      "scenario": "missing-setup",
+      "status": "NOT RUN",
+      "exit": 2,
+      "childMarkerExists": false,
+      "childLaunched": false,
+      "reason": "ENOENT: no such file or directory, lstat '<synthetic-run>\\missing-setup\\missing-tool.mjs'",
+      "assertionError": false
+    },
+    {
+      "scenario": "current-assertion-failure",
+      "status": "FAIL",
+      "exit": 1,
+      "childMarkerExists": true,
+      "childLaunched": true,
+      "assertionError": true,
+      "childExit": 1
+    },
+    {
+      "scenario": "direct-refusal",
+      "status": "NOT RUN",
+      "exit": 2,
+      "childMarkerExists": false,
+      "childLaunched": false,
+      "reason": "use the applicability wrapper with a reviewed profile",
+      "assertionError": false
+    }
+  ]
+}

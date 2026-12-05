@@ -1,3 +1,5 @@
+import {requireReviewedLaunch} from './test-applicability.mjs';
+requireReviewedLaunch(import.meta.url);
 // Compare ordinary gameplay cameras on the same walk in two local standalones.
 import assert from 'node:assert/strict';
 import { once } from 'node:events';

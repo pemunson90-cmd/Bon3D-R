@@ -1,3 +1,5 @@
+import {requireReviewedLaunch} from './test-applicability.mjs';
+requireReviewedLaunch(import.meta.url);
 // Bounded offline product journey. A disposable post-Francis fixture supplies only prior progress.
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';

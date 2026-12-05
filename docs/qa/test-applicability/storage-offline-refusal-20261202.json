@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node",
+    "scripts/test-applicability.mjs",
+    "storage-import-offline-20261202"
+  ],
+  "exit": 2,
+  "stdout": "{\"status\":\"NOT RUN\",\"childLaunched\":false,\"reason\":\"stale input membership\"}\n",
+  "stderr": "",
+  "interpretation": "Post-run refusal, not a rerun or reversal of the prior ten-test PASS. Generated membership is preserved and not blessed."
+}

@@ -1,3 +1,5 @@
+import {requireReviewedLaunch} from './test-applicability.mjs';
+requireReviewedLaunch(import.meta.url);
 // Bounded integrated encounter check. Uses existing Bot tactics, not blind-player evidence.
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';

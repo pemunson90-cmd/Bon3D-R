@@ -1,3 +1,5 @@
+Active applicability checkpoint: [offline storage import](checkpoints/storage-offline-20261202.md), branch `codex/bon3d-test-applicability-20261202`, from `dead2ffa103dfcc4e23eb903820d9db01e61e82e`. Lock-exact local cache setup enabled one guarded run: 10/10 storage tests PASS. Post-run runtime additions correctly make the next invocation NOT RUN before child launch. No reviewed bytes changed; generated files and prior receipts preserved. Next only if repeatability is needed: review and isolate runtime output membership, with synthetic proof before another game run. No broader suite, build, UI, gameplay, shared install, push, merge or deployment.
+
 Active connected playtest: [integration checkpoint](checkpoints/connected-review-20261202.md).
 
 Active independent review: [five-feature checkpoint](checkpoints/feature-review-20261202.md).

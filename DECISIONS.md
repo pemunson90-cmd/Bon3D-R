@@ -154,3 +154,15 @@ Retain all five requested feature heads in an isolated review candidate. Compose
 ## Connected playtest integration, 2 December 2026
 
 Select domain source from Quay 48a9c8f, Industrial 937cac2, storage 33f8da1 and the subsequently verified Region jump checkpoint d7b0b54. Keep one private connected profile, import one validated source pair in explicit precedence and never merge independent lane saves. Lower the factory fitting label after observing overlap with readable Poke status. Only the two exact owner-authorized historical refs were pushed; connected candidate remains local. [Decision provenance](docs/checkpoints/connected-review-20261202.md).
+
+## Current test applicability, 2 December 2026
+
+Adopt Pat's repo-wide current-test rule for Bon3D/R in an isolated review branch. Exact reviewed source/fixture/setup bytes and bounded commands gate execution. Missing/stale review is NOT RUN; launched assertion failures remain FAIL. No game profile blessed by the synthetic proof. See docs/TEST_APPLICABILITY.md.
+
+## Bounded storage-import review, 2 December 2026
+
+The ten existing preview-storage expectations remain current on a817cf4. No test or gameplay correction is warranted. Keep the byte-bound profile setup-required and record NOT RUN because local node_modules/Vitest are absent. Do not provision, borrow a sibling runtime or substitute a runner without new authority. See docs/reviews/storage-import-20261202.md.
+
+## Offline storage prerequisite, 2 December 2026
+
+Use only lock-integrity-verified local cache bits for the isolated setup. Accept the exact native-loader/no-cache pair with explicit reviewed Vitest filenames to avoid bundled-config mutation. Ten storage tests passed once; preserve the later generated runtime membership and fail closed on the next invocation. Do not silently refresh or weaken coverage. See docs/checkpoints/storage-offline-20261202.md.

@@ -1,0 +1,434 @@
+{
+  "base": "c87b2c937390965332be4193f11a4b2df3a5cc03",
+  "scope": "All tracked Markdown at the integration base, package scripts, review/tape executables, Vitest and browser replay. Historical references retained, not execution authorization.",
+  "documentedReferences": [
+    {
+      "file": "DECISIONS.md",
+      "line": 47,
+      "text": "| X37 | (Now the optional overhead style, see X50.) Camera when cornered: with a wall or a shut fight gate right behind the hero, the camera swings up and looks down over them instead of zooming into their ribcage; when they are touching it, the boom stands up from a point a little in front of them. From above it aims ahead of the hero, so they sit low in the picture with the ground in front in view. In a boss fight it also stays inside the arena ring. Hiding the hero remains only as a last resort (a low ceiling as well as a wall). | Found in the bug sweep, twice: first the camera sat 0.9 m from the hero's chest; after the first fix the hero vanished for as long as they leaned on a wall or the arena edge. The cost: near an arena's edge, facing the middle, the view is from above and the boss can be off the top of the screen. PDD \u00a74.4. | `src/render/camera.ts`, `tests/camera.test.ts`. |"
+    },
+    {
+      "file": "DECISIONS.md",
+      "line": 48,
+      "text": "| X38 | A replay tool for testing: `npm run tape` records the two scripted playthroughs; `tests/replay-browser.ts` replays them step for step inside the real app, checking the state against the headless run every 300 steps. Dev server only; nothing in the game imports it. | The headless tests cannot see event handlers, HUD, menus, audio or rendering. | `tests/recorder.ts`, `tests/replay-browser.ts`, `scripts/tape.mjs`. |"
+    },
+    {
+      "file": "DECISIONS.md",
+      "line": 96,
+      "text": "| X53 | Activate grounded checkpoints within 2.5 m only across a traversable path and near their floor; keep the active post sticky in overlaps; exclude pests before the first arrival can be bitten. | The causeway/town activators overlap; the suspected Belfry pair is about 23 m apart. Move unsafe station/threshold landings, retain all old IDs, reset transient states and use 1.5 s recovery grace. Old pre-latch World's Edge saves fall back to The Old Flame after Bat or Dead End earlier. | `sim/game.ts`, `level.ts`; `tests/checkpoints.test.ts`, `expansion-state.test.ts` |"
+    },
+    {
+      "file": "DECISIONS.md",
+      "line": 100,
+      "text": "| X57 | Add Last Orders Green off Dead End's south road: Bone Dial landmark, low rolling circuit, hillside climb/descent loop and a separate Wing perch. | Optional early and post-Wing exploration extends the starter region while keeping Francis, rail and later gates meaningful. Shared cylinder and ramp geometry provides both collision and rendering. | `sim/commons.ts`; `tests/commons.test.ts` |"
+    },
+    {
+      "file": "DECISIONS.md",
+      "line": 102,
+      "text": "| X59 | Interior travel is explicit Interact with a brief fade, safe landing, camera snap and checkpoint save. Construct rooms and activity visuals once, switch fog/ambient presentation by zone, and reuse existing music. | Avoid invisible transitions, duplicate room data and empty reward state. New markers, HUD instructions and sound events follow activity progress. Flight completion requires actually landing. | `render/activities.ts`, `world.ts`, `bake.ts`, `main.ts`; `tests/interiors.test.ts`, `expansion-state.test.ts` |"
+    },
+    {
+      "file": "DECISIONS.md",
+      "line": 111,
+      "text": "| X60 | Adopt `509d943` surface indexing and stable particle-record recycling. | Reduce storage/allocation without changing geometry attributes, particle order, content or settings. Compare the current world against frozen pre-optimization algorithms, not a stale whole-level hash from another branch. | `render/batch.ts`, `effects.ts`; `tests/performance.test.ts` |"
+    },
+    {
+      "file": "DECISIONS.md",
+      "line": 112,
+      "text": "| X61 | Append `e71fc67` Last Bell Common southeast of town; keep Last Orders Green. | The footprints are disjoint. The added continuous bowl/ridge ground, two town seams and quiet path improve spatial variety without replacing the preview's activity routes. One shared terrain mesh drives collision and drawing. Keep the locked station boundary; reuse normal saves and boot. | `sim/terrain.ts`, `last-bell-common.ts`, `colliders.ts`, `level.ts`; `tests/terrain.test.ts` |"
+    },
+    {
+      "file": "DECISIONS.md",
+      "line": 120,
+      "text": "| X64 | Port `c411f8a` cart placement and parked collision through the exported rail-polish patch. | Share the visible tub dimensions and interpolated rider/cart transform, clear boarding motion, and place arrivals on the station floor. Keep current track topology, fork controls, authored pickup envelope and save IDs. Branch-turnout mesh polish remains separate; no camera rewrite. | `sim/cart.ts`, `game.ts`, `render/characters.ts`, `world.ts`; `tests/rail-placement.test.ts` |"
+    },
+    {
+      "file": "DECISIONS.md",
+      "line": 122,
+      "text": "| X66 | Port `450c803` audio gain and lifecycle handling. | Preserve compositions and cue priorities. Independent user/scene/duck envelopes prevent stale volume restoration; music mute includes echo, rail tails cancel, and suspension fades before stopping. Mock audio-clock checks establish scheduling behavior, not listening quality. No atmosphere engine or new setting. | `audio/audio.ts`, `mix.ts`, `main.ts`; `tests/audio-mix.test.ts` |"
+    },
+    {
+      "file": "DECISIONS.md",
+      "line": 129,
+      "text": "| X68 | Add Bell Tender's Round using the existing activity/favor system, plus local art and a route-card encounter. | Reconfigure through torso and standing stages after Francis. Completion restores health, saves `bell_garden_round_done` and unlocks the existing-style return draft. Add `cp_bell_gardens`; retain all old save and collectible identities. HUD prioritizes required shape over generic landing text. The keeper is a mechanical prop with a readable card; no separate authored NPC dialogue work. | `sim/bell-gardens.ts`, `game.ts`, `render/garden-props.ts`, `ui/ui.ts`; `tests/bell-gardens.test.ts` |"
+    },
+    {
+      "file": "DECISIONS.md",
+      "line": 130,
+      "text": "| X69 | Join the original fork/merge roots with compact swept steel throats. | Independently oriented endpoints differed by 0.378 m and 0.135 m. A broad deck prototype intersected the lower branch grade, so the final 0.45 m connectors preserve separate grades beyond their mouths. Union clipped top surfaces avoid stacked branch faces inside the connector; actual mesh probes bound support and grade difference. Rail simulation/graph/controls remain unchanged. | `render/rail-turnouts.ts`, `world.ts`; `tests/rail-turnouts.test.ts` |"
+    },
+    {
+      "file": "QA_REPORT.md",
+      "line": 13,
+      "text": "The `dev/plot-twist-20261201` branch contains a creative revision based on `d83027c`. Changed source: `src/sim/last-bell-common.ts`, `src/sim/bell-gardens.ts`, `src/render/props.ts`, `src/render/garden-props.ts`; affected test expectations in `tests/bell-gardens.test.ts` and `tests/terrain.test.ts` were updated. Source changes are committed, but no typecheck, build, test, browser replay or owner playtest has been run for this revision. Prior Preview 4 evidence below is historical and cannot be presented as evidence of the revised build. The committed standalone HTML remains Preview 4. Next authorized verification should check actual new prop/collider alignment, unchanged terrain/form route and save IDs, new dialogue/labels, then build and inspect the revised artifact. Do not rerun unrelated suites merely to increase counts. No new runtime evidence was gathered during chat reconciliation."
+    },
+    {
+      "file": "QA_REPORT.md",
+      "line": 293,
+      "text": "For that commit: `npm test` gave \"Test Files  7 passed (7) / Tests  104 passed (104)\" (the extra test"
+    },
+    {
+      "file": "QA_REPORT.md",
+      "line": 294,
+      "text": "is the level style in `tests/camera.test.ts`); the single file was rebuilt, 1,158,541 bytes, SHA-256"
+    },
+    {
+      "file": "QA_REPORT.md",
+      "line": 329,
+      "text": "fake pad object in `tests/input.test.ts`. That proves code paths, not hardware."
+    },
+    {
+      "file": "QA_REPORT.md",
+      "line": 337,
+      "text": "`npm test` at `0ce9da0`: **\"Test Files 7 passed (7) / Tests 103 passed (103)\"**. Type check:"
+    },
+    {
+      "file": "QA_REPORT.md",
+      "line": 343,
+      "text": "| `tests/route.test.ts` | 15 | **Fresh run + resumed run.** A scripted player finishes the opening act with ordinary inputs only. It never sets flags or teleports. After Nose Fur Alpha 2 the game is rebuilt from the save and carries on from the checkpoint. |"
+    },
+    {
+      "file": "QA_REPORT.md",
+      "line": 344,
+      "text": "| `tests/hundred.test.ts` | 8 | **Completionist run.** Every pickup, optional puzzle and revisit. |"
+    },
+    {
+      "file": "QA_REPORT.md",
+      "line": 345,
+      "text": "| `tests/systems.test.ts` | 41 | Movement maths, acquisition, prerequisites, saving, encounters, rail, world rules. |"
+    },
+    {
+      "file": "QA_REPORT.md",
+      "line": 346,
+      "text": "| `tests/regress.test.ts` | 24 | One test per game-logic bug from the sweep below. Each failed before its fix. |"
+    },
+    {
+      "file": "QA_REPORT.md",
+      "line": 347,
+      "text": "| `tests/input.test.ts` | 9 | The real input layer against a minimal fake page: lost presses, controller unplugging, what the touch layout offers. |"
+    },
+    {
+      "file": "QA_REPORT.md",
+      "line": 348,
+      "text": "| `tests/camera.test.ts` | 3 | The real camera rig against the real level: hero pressed against a wall and at the edge of a boss arena. |"
+    },
+    {
+      "file": "QA_REPORT.md",
+      "line": 349,
+      "text": "| `tests/smoke.test.ts` | 3 | Boot, basic rolling, content counts. |"
+    },
+    {
+      "file": "QA_REPORT.md",
+      "line": 366,
+      "text": "`npm run tape` records the two playthroughs above; `tests/replay-browser.ts` replays them inside the"
+    },
+    {
+      "file": "QA_REPORT.md",
+      "line": 405,
+      "text": "| Camera when cornered | Before: hero hidden, camera 1.63 m away at head height (`29`). After: seen from above with the ground ahead in view (`30`, `31`). Measured in the app in Lilith's arena mid-fight, 8 distances from the centre out to the balustrade \u00d7 2 starting pitches: the smallest camera-to-hero distance was \"hide=2.55\" (the hero is hidden below 1.15); walking out to the edge and back, 222 frames: \"framesHidden\":0,\"maxStepPerFrame\":0.1 | `29` to `31`, `tests/camera.test.ts` |"
+    },
+    {
+      "file": "QA_REPORT.md",
+      "line": 429,
+      "text": "| With a wall or a shut fight gate right behind the hero, the camera sat inside their ribcage. A first fix (swing up, stay inside the arena ring, hide the hero as a last resort) still left the hero **hidden for as long as they leaned on a wall or the arena edge**. | The boom pivots a little in front of the hero when the room runs out, so it can stand upright; from above it aims ahead of the hero; its length is found smoothly instead of in quarter-metre steps. | `tests/camera.test.ts`: on the old code \"expected 1.0145930659779516 to be greater than 1.15\" and \"expected 0.9478726960891647 to be greater than 1.15\"; passes now. Screens `29` to `31`. |"
+    },
+    {
+      "file": "QA_REPORT.md",
+      "line": 456,
+      "text": "| Game logic | A boss's body pushed the hero with no collision test (Lilith's dash could carry them through the balustrade). Leaving an arena mid-fight left the fight \"on\" for good. Three gates could be got round: the heart gate, the tower gate (two ways) and the cellar turnstile (two ways, one of them Heart On pulling the prize through the bars). The act could be ended without opening the gates. A second shockwave from a boss that had been reset. A hit on the frame of the winning blow respawned the hero after the victory scene. The results screen opened during a ride dropped the rider. Pests walked through walls and off edges. A loaded game could start inside a pest's bite. A play time that was not a number passed save validation. | `tests/regress.test.ts`, 24 tests (see `docs/qa/test-output.txt`); screens `24`, `26`, `27`. |"
+    },
+    {
+      "file": "QA_REPORT.md",
+      "line": 457,
+      "text": "| Menus and input | Skipping dialogue with the pause control opened the pause menu a frame later. On touch: scrolling Options changed whatever row the finger landed on; a tap on bare canvas flipped the game to keyboard prompts and hid the touch controls; fullscreen was asked for before the touch counted as a gesture. A stick held while a menu opened walked through it. Toasts were invisible on the title screen and behind menus. The log could not be scrolled by keys or pad. The click that captures the mouse also poked. Ctrl was a shape key (Ctrl+W closes the tab). | Confirmed in the source and fixed there; the lost-press and controller cases are in `tests/input.test.ts`. The rest have no automated test. |"
+    },
+    {
+      "file": "QA_REPORT.md",
+      "line": 487,
+      "text": "| A14 | **Partial** | Keyboard, touch and controller paths covered by `tests/input.test.ts` and synthetic events in the build. **No physical touch screen or controller.** |"
+    },
+    {
+      "file": "README.md",
+      "line": 118,
+      "text": "| `npm test` | All automated tests (headless) |"
+    },
+    {
+      "file": "README.md",
+      "line": 119,
+      "text": "| `npm run typecheck` | TypeScript check |"
+    },
+    {
+      "file": "README.md",
+      "line": 120,
+      "text": "| `npm run check` | Type check + tests |"
+    },
+    {
+      "file": "README.md",
+      "line": 122,
+      "text": "| `npm run tape` | Record the two scripted playthroughs to `tapes/` for replaying inside the real app (see below) |"
+    },
+    {
+      "file": "README.md",
+      "line": 156,
+      "text": "npm run tape       # writes tapes/route.json and tapes/hundred.json (not committed)"
+    },
+    {
+      "file": "README.md",
+      "line": 163,
+      "text": "const R = await import('/tests/replay-browser.ts');"
+    },
+    {
+      "file": "docs/CAMPAIGN_REVIEW.md",
+      "line": 33,
+      "text": "npm exec --offline -- vitest run tests/route.test.ts"
+    },
+    {
+      "file": "docs/CAMPAIGN_REVIEW.md",
+      "line": 35,
+      "text": "npm run review:campaign"
+    },
+    {
+      "file": "docs/HANDOFF.md",
+      "line": 46,
+      "text": "Vite, TypeScript, three 0.187.0 pinned; WebGPURenderer with WebGL2 fallback; no external art/music files; fixed 60 Hz headless sim. src/sim/{game,player,level,colliders,rail,save}.ts, src/data/defs.ts, src/render/{camera,world,characters,scenery,bake,renderer}.ts, src/input/{input,touch-layout}.ts, src/ui/{ui,settings,style.css}, src/audio/audio.ts. Inspect actual paths and current code rather than assuming. Commands npm ci, npm run dev, npm run typecheck, npm test, npm run build, npm run single, npm run tape. Node 24.14.1/npm 11.11.0 reported tested. Single file build/Bon3D-R.html. Existing tests 104 reported passed at latest camera commit; in-app replays/screenshots at preceding 0ce9da0; WebGPU on Windows NVIDIA Turing, fallback verified there. No real-time audio/feel/FPS evidence from Fable. Pat now completed on mobile browser: 35/40 fragments, 3/3 Funny Bones, 2/2 memorabilia, 3/3 friends, 6 Muscle Memories, displayed 12:53. Exact renderer and deployed revision unknown. Human feedback overrides simulated claims about feel. No tests run by Marlow; obtain approval before running new test suites if standing restriction applies; user can grant explicit permission. Never claim tests passed without evidence."
+    },
+    {
+      "file": "docs/checkpoints/connected-review-20261202.md",
+      "line": 78,
+      "text": "Use the installed local Playwright Core via LAB_PLAYWRIGHT for the review scripts. The three source-derived route scripts and `review-connected-forest.mjs` are retained for a justified future reproduction. The focused final boot/view script is `review-connected-entry.mjs`. Do not run all scenarios again for docs-only changes. `audit-connected-source.py` is read-only. Do not rerun `scan-authorized-backup.py` as a publishing instruction; the authorized backup has already completed."
+    },
+    {
+      "file": "docs/checkpoints/dot-git-preview1-20261201.md",
+      "line": 36,
+      "text": "'tests/camera.test.ts', 'tests/checkpoints.test.ts', 'tests/combat.test.ts',"
+    },
+    {
+      "file": "docs/checkpoints/dot-git-preview1-20261201.md",
+      "line": 37,
+      "text": "'tests/commons.test.ts', 'tests/expansion-state.test.ts', 'tests/input.test.ts',"
+    },
+    {
+      "file": "docs/checkpoints/dot-git-preview1-20261201.md",
+      "line": 38,
+      "text": "'tests/interiors.test.ts', 'tests/legacy-jank.test.ts', 'tests/movement.test.ts', 'tests/route.test.ts',"
+    },
+    {
+      "file": "docs/checkpoints/feature-review-20261202.md",
+      "line": 67,
+      "text": "node scripts/review-five-journey.mjs"
+    },
+    {
+      "file": "docs/checkpoints/feature-review-20261202.md",
+      "line": 68,
+      "text": "node scripts/review-five-journey.mjs --seed-first"
+    },
+    {
+      "file": "docs/checkpoints/feature-review-20261202.md",
+      "line": 69,
+      "text": "node scripts/review-five-steering.mjs"
+    },
+    {
+      "file": "docs/checkpoints/feature-review-20261202.md",
+      "line": 70,
+      "text": "node scripts/review-five-signs.mjs --gl"
+    },
+    {
+      "file": "docs/checkpoints/feature-review-20261202.md",
+      "line": 71,
+      "text": "node scripts/review-five-francis.mjs"
+    },
+    {
+      "file": "docs/checkpoints/mourning-wood-20261202.md",
+      "line": 23,
+      "text": "To reproduce with the existing local Playwright Core installation, set `LAB_PLAYWRIGHT` to its absolute package path and run `npm run review:tributary`. Use `npm run review:tributary -- --seed-first` for the WebGL2 recovery route. `TRIBUTARY_SCREENS` optionally selects a screenshot output directory. The checks create disposable browser contexts. The first root prototype stopped the player against the last few centimeters of the far bank. The final ramp meets the upper bank before the upright collision sphere reaches the lip."
+    },
+    {
+      "file": "docs/review-sources/controls-air-steering-20261202.md",
+      "line": 41,
+      "text": "Run `node scripts/review-torso-air.mjs --baseline` and `node scripts/review-torso-air.mjs` from this checkout. Add `--gl` for the WebGL2 run. The harness uses local Chrome and locally available `playwright-core` (tested with 1.58.2), or `LAB_PLAYWRIGHT` pointing at that module. The seven-test movement suite and TypeScript check passed. Vite built 58 modules. The repository packer inlined both generated assets with the destination set to the unique controls filename."
+    },
+    {
+      "file": "docs/review-sources/financial-crypt-counting-room-20261202.md",
+      "line": 31,
+      "text": "- TypeScript and the production single-file build passed. To repeat the browser routes set `LAB_PLAYWRIGHT` to the existing local playwright-core installation, then run `node scripts/review-counting-room.mjs` and `node scripts/review-counting-room.mjs --gl --late`. Add `--baseline` for the prior facade."
+    },
+    {
+      "file": "docs/review-sources/francis-charge-20261202.md",
+      "line": 36,
+      "text": "Open the standalone directly for a fresh game. For a repeatable Yard arrival, run `node scripts/review-francis.mjs` from this worktree. The launcher uses Chrome and locally available playwright-core, or a module at LAB_PLAYWRIGHT. It opens an isolated window, clicks Continue on the [captured save](../qa/francis-yard-save.json), and closes the temporary session when you close that window. Add `--baseline` to compare the old build, `--gl` to force WebGL2, or `--check` for a headless arrival check."
+    },
+    {
+      "file": "docs/review-sources/root-seating-audio-20261202.md",
+      "line": 25,
+      "text": "node scripts/review-tributary.mjs --audition"
+    },
+    {
+      "file": "docs/review-sources/root-seating-audio-20261202.md",
+      "line": 36,
+      "text": "Run `node scripts/review-tributary.mjs --root-audio` for the water-first route and live mix measurement, then add `--seed-first` for WebGL2. The original goal checkpoint is `847557b`. Shared hunks are the Heart On plant-success event in `src/sim/game.ts`, one import, buffer field and SFX case in `src/audio/audio.ts`, and opt-in switches and measurement calls in the existing forest review script. The generated sample and meter live in separate lane files. The following commands rebuild the standalone under its unique filename."
+    },
+    {
+      "file": "docs/review-sources/timber-run-wayfinding-20261202.md",
+      "line": 5,
+      "text": "Open [Bon3D-R-Timber-Run.html](../../build/Bon3D-R-Timber-Run.html) from disk. To start an independent review at the railway platform on MetaWeave, use `node scripts/review-timber-run.mjs --play` in this checkout. It opens a disposable Chrome window with a post-opening Crypt fixture. A reviewer can explore freely. Close that window or press Enter in the terminal to finish."
+    },
+    {
+      "file": "docs/review-sources/timber-run-wayfinding-20261202.md",
+      "line": 54,
+      "text": "With local Playwright Core available, run `node scripts/review-timber-run.mjs --baseline`, then `node scripts/review-timber-run.mjs` and `node scripts/review-timber-run.mjs --gl`. The reader can set `LAB_PLAYWRIGHT` to their existing package path. The review used locally cached Playwright Core 1.58.2 without adding a package dependency."
+    }
+  ],
+  "scriptEntries": [
+    {
+      "path": "scripts/audit-connected-source.py",
+      "present": true,
+      "classification": "NOT RUN: historical byte expectations and Python adapter require review",
+      "references": [
+        "docs/checkpoints/connected-review-20261202.md:78"
+      ]
+    },
+    {
+      "path": "scripts/review-campaign.mjs",
+      "present": true,
+      "classification": "guarded direct entry; NOT RUN without reviewed manifest",
+      "references": []
+    },
+    {
+      "path": "scripts/review-connected-air.mjs",
+      "present": true,
+      "classification": "guarded direct entry; NOT RUN without reviewed manifest",
+      "references": []
+    },
+    {
+      "path": "scripts/review-connected-entry.mjs",
+      "present": true,
+      "classification": "guarded direct entry; NOT RUN without reviewed manifest",
+      "references": [
+        "docs/checkpoints/connected-review-20261202.md:78"
+      ]
+    },
+    {
+      "path": "scripts/review-connected-forest.mjs",
+      "present": true,
+      "classification": "guarded direct entry; NOT RUN without reviewed manifest",
+      "references": [
+        "docs/checkpoints/connected-review-20261202.md:78"
+      ]
+    },
+    {
+      "path": "scripts/review-connected-industrial.mjs",
+      "present": true,
+      "classification": "guarded direct entry; NOT RUN without reviewed manifest",
+      "references": []
+    },
+    {
+      "path": "scripts/review-connected-stair.mjs",
+      "present": true,
+      "classification": "guarded direct entry; NOT RUN without reviewed manifest",
+      "references": []
+    },
+    {
+      "path": "scripts/review-counting-room.mjs",
+      "present": false,
+      "classification": "NOT RUN: historical sibling-lane script absent from integration base",
+      "references": [
+        "docs/review-sources/financial-crypt-counting-room-20261202.md:31"
+      ]
+    },
+    {
+      "path": "scripts/review-five-arrival.mjs",
+      "present": true,
+      "classification": "guarded direct entry; NOT RUN without reviewed manifest",
+      "references": []
+    },
+    {
+      "path": "scripts/review-five-francis.mjs",
+      "present": true,
+      "classification": "guarded direct entry; NOT RUN without reviewed manifest",
+      "references": [
+        "docs/checkpoints/feature-review-20261202.md:71"
+      ]
+    },
+    {
+      "path": "scripts/review-five-journey.mjs",
+      "present": true,
+      "classification": "guarded direct entry; NOT RUN without reviewed manifest",
+      "references": [
+        "docs/checkpoints/feature-review-20261202.md:67",
+        "docs/checkpoints/feature-review-20261202.md:68"
+      ]
+    },
+    {
+      "path": "scripts/review-five-signs.mjs",
+      "present": true,
+      "classification": "guarded direct entry; NOT RUN without reviewed manifest",
+      "references": [
+        "docs/checkpoints/feature-review-20261202.md:70"
+      ]
+    },
+    {
+      "path": "scripts/review-five-steering.mjs",
+      "present": true,
+      "classification": "guarded direct entry; NOT RUN without reviewed manifest",
+      "references": [
+        "docs/checkpoints/feature-review-20261202.md:69"
+      ]
+    },
+    {
+      "path": "scripts/review-francis.mjs",
+      "present": false,
+      "classification": "NOT RUN: historical sibling-lane script absent from integration base",
+      "references": [
+        "docs/review-sources/francis-charge-20261202.md:36"
+      ]
+    },
+    {
+      "path": "scripts/review-timber-run.mjs",
+      "present": false,
+      "classification": "NOT RUN: historical sibling-lane script absent from integration base",
+      "references": [
+        "docs/review-sources/timber-run-wayfinding-20261202.md:5",
+        "docs/review-sources/timber-run-wayfinding-20261202.md:54"
+      ]
+    },
+    {
+      "path": "scripts/review-torso-air.mjs",
+      "present": false,
+      "classification": "NOT RUN: historical sibling-lane script absent from integration base",
+      "references": [
+        "docs/review-sources/controls-air-steering-20261202.md:41"
+      ]
+    },
+    {
+      "path": "scripts/review-tributary.mjs",
+      "present": true,
+      "classification": "guarded direct entry; NOT RUN without reviewed manifest",
+      "references": [
+        "docs/review-sources/root-seating-audio-20261202.md:25",
+        "docs/review-sources/root-seating-audio-20261202.md:36"
+      ]
+    },
+    {
+      "path": "scripts/scan-authorized-backup.py",
+      "present": true,
+      "classification": "historical authorized backup scan, not a game test; unchanged and not run",
+      "references": [
+        "docs/checkpoints/connected-review-20261202.md:78"
+      ]
+    },
+    {
+      "path": "scripts/single-file.mjs",
+      "present": true,
+      "classification": "build/publish, not a test entry; unchanged and not run",
+      "references": []
+    },
+    {
+      "path": "scripts/tape.mjs",
+      "present": true,
+      "classification": "guarded direct entry; NOT RUN without reviewed manifest",
+      "references": [
+        "DECISIONS.md:48"
+      ]
+    }
+  ]
+}

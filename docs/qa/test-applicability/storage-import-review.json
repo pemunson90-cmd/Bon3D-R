@@ -1,0 +1,47 @@
+{
+  "base": "a817cf4fc8b69ba18ac6630dabfd3e2a709e4e7d",
+  "branch": "codex/bon3d-test-applicability-20261202",
+  "command": [
+    "node",
+    "scripts/test-applicability.mjs",
+    "storage-import"
+  ],
+  "profileSha256": "9e27e72820552d4b5fe4ed67920d4215ba262d3a81d5dfe1d0e755f1f32bf13f",
+  "reviewSha256": "2545a080ca877d87776e2ffc54d3fbc7e691a5001b53df8d39210422569db576",
+  "wrapperSha256": "ff319f2c8ad22bee51270ac1176ef85e107c8196bab3d1f6e974e13421e3f850",
+  "reviewedExistingCases": 10,
+  "expectationStatus": "current-static-review",
+  "staleCorrections": [],
+  "boundPresentFileCount": 97,
+  "missingSetup": [
+    "node_modules",
+    "node_modules/vitest/vitest.mjs"
+  ],
+  "setupExists": {
+    "node_modules": false,
+    "node_modules/vitest/vitest.mjs": false
+  },
+  "exit": 2,
+  "gateResult": {
+    "status": "NOT RUN",
+    "childLaunched": false,
+    "reason": "profile is not reviewed"
+  },
+  "stdout": "{\"status\":\"NOT RUN\",\"childLaunched\":false,\"reason\":\"profile is not reviewed\"}\n",
+  "stderr": "",
+  "testChildLaunched": false,
+  "scope": "Applicability refusal only. No test module, suite, build, UI, dependency provision or real save was executed/accessed.",
+  "unchangedPathsCheck": {
+    "base": "a817cf4fc8b69ba18ac6630dabfd3e2a709e4e7d",
+    "scopes": [
+      "src",
+      "tests",
+      "build",
+      "scripts",
+      "package.json",
+      "package-lock.json",
+      "vitest.config.mjs"
+    ],
+    "diff": []
+  }
+}

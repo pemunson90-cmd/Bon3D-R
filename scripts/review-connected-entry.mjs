@@ -1,3 +1,5 @@
+import {requireReviewedLaunch} from './test-applicability.mjs';
+requireReviewedLaunch(import.meta.url);
 // Final arrival composition plus real boot/settings boundary. Synthetic source progress only.
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';

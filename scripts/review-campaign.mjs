@@ -1,3 +1,5 @@
+import {requireReviewedLaunch} from './test-applicability.mjs';
+requireReviewedLaunch(import.meta.url);
 // Open the packed file in a fresh, offline Chrome profile using a locally installed playwright-core.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';

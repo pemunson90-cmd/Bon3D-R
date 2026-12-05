@@ -3,3 +3,6 @@ dist/
 *.log
 .vite/
 tapes/
+
+# Disposable applicability proof inputs, never game saves.
+.applicability-local/

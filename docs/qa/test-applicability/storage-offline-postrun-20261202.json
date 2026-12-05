@@ -1,0 +1,19 @@
+{
+  "added": [
+    "node_modules/.vitest/.vitest-secret-token",
+    "node_modules/.vitest-cache/009c9b72556c274300c8b157285d070d386497f4",
+    "node_modules/.vitest-cache/0203a190da1d7cc2931bf9e01a3addf4fd8ff87f",
+    "node_modules/.vitest-cache/2b3e0d8462fd4aba96b200204ca71bf38443bc86",
+    "node_modules/.vitest-cache/2d397550d76ca6d26e7db7ed4eecdd78966fa33e",
+    "node_modules/.vitest-cache/2e48904615bae9d1c7c16dec86882d440e70f149",
+    "node_modules/.vitest-cache/9c72de1f683913ebaa74170f828d9e24422f8dbc",
+    "node_modules/.vitest-cache/9f11a27c5ea662def5f412d2b286bb2effe0ee80",
+    "node_modules/.vitest-cache/CACHEDIR.TAG",
+    "node_modules/.vitest-cache/de0c8790a9f136359576422c46dc978c984f6009",
+    "node_modules/.vitest-cache/e393de8eca13dc8281713fa310ebca75faabe684",
+    "node_modules/.vitest-cache/_manifest-Dot-Queue-Bon3D-Quay-e69bb7ca.json",
+    "node_modules/.vitest-cache/_metadata.json"
+  ],
+  "missing": [],
+  "changed": []
+}

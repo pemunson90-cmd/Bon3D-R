@@ -9,14 +9,16 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "vitest run",
-    "typecheck": "tsc --noEmit",
+    "test": "node scripts/test-applicability.mjs all",
+    "typecheck": "node scripts/test-applicability.mjs typecheck",
     "deploy": "npm run build && node scripts/deploy-pages.mjs",
-    "check": "tsc --noEmit && vitest run",
+    "check": "node scripts/test-applicability.mjs check",
     "single": "npm run build && node scripts/single-file.mjs",
-    "tape": "node scripts/tape.mjs",
-    "review:tributary": "node scripts/review-tributary.mjs",
-    "review:campaign": "node scripts/review-campaign.mjs"
+    "tape": "node scripts/test-applicability.mjs tape",
+    "review:tributary": "node scripts/test-applicability.mjs tributary",
+    "review:campaign": "node scripts/test-applicability.mjs campaign",
+    "test:profile": "node scripts/test-applicability.mjs",
+    "test:applicability:demo": "node scripts/prove-test-applicability.mjs"
   },
   "repository": {
     "type": "git",

@@ -1,3 +1,5 @@
+Current test policy: the raw historical commands below are archival. Use a reviewed applicability profile; this route/tape setup is NOT RUN until reviewed. See [TEST_APPLICABILITY](TEST_APPLICABILITY.md).
+
 # Campaign review
 
 ## Opening-act route and return inventory

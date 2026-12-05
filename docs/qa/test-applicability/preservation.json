@@ -1,0 +1,9 @@
+{
+  "base": "c87b2c937390965332be4193f11a4b2df3a5cc03",
+  "gameSourceArtifactsLockDiff": [],
+  "dependenciesUnchanged": true,
+  "quayTipUnchanged": "26faaa18fca9772f6b1eae2d9f41919068cff06b",
+  "integrationTipUnchanged": "c87b2c937390965332be4193f11a4b2df3a5cc03",
+  "proofMatchesWrapperBytes": true,
+  "checksRun": "Synthetic applicability proof only; no game suite, typecheck or build."
+}
