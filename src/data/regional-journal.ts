@@ -1,5 +1,6 @@
 import { BONES, LORE } from './defs';
 import { zoneAt, type Level } from '../sim/level';
+import { SI_RIDE, SI_WORKS, SI_HIGH } from '../sim/scareground-industrial';
 import { CLUTCH, FREIGHT, SERVICE } from '../sim/industrial';
 import { CITY_WALK, TREE_WALK } from '../sim/tributary';
 import { DOCKED } from '../sim/counting-room';
@@ -16,7 +17,7 @@ import { HN_LINEN_DONE } from '../sim/heights-nile-linen';
 import { GB_UPPER, GB_CANTEEN } from '../sim/great-beyond';
 import { GB_DEFEATED, GB_RECONCILED } from '../sim/great-beyond-finale';
 
-export type JournalRegionId = 'opening' | 'necropolis' | 'mourning-wood' | 'industrial' | 'resort-appetit' | 'heights' | 'de-nile' | 'great-beyond';
+export type JournalRegionId = 'opening' | 'necropolis' | 'mourning-wood' | 'scareground' | 'industrial' | 'resort-appetit' | 'heights' | 'de-nile' | 'great-beyond';
 type ProgressSet = 'collected' | 'flags' | 'defeated';
 export interface JournalState {
   readonly collected: ReadonlySet<string>;
@@ -38,6 +39,7 @@ const REGIONS = [
   { id: 'opening', name: 'Opening & Dead End' },
   { id: 'necropolis', name: 'Necropolis & Financial Crypt' },
   { id: 'mourning-wood', name: 'Mourning Wood' },
+  { id: 'scareground', name: 'Scareground' },
   { id: 'industrial', name: 'Industrial Reanimation' },
   { id: 'resort-appetit', name: 'Dead Sea Resort & Bone Appetit' },
   { id: 'heights', name: 'Bone Chilling Heights' },
@@ -52,6 +54,7 @@ const REGION_BY_ZONE: Readonly<Record<string, JournalRegionId>> = {
   pub: 'opening', attic: 'opening', commons: 'opening',
   civic: 'necropolis', financial: 'necropolis', office: 'necropolis', counting: 'necropolis',
   tributary: 'mourning-wood', ac_grove: 'mourning-wood', ac_rootyard: 'mourning-wood', industrial: 'industrial',
+  si_scareground: 'scareground', si_factory: 'industrial',
   ck_pair: 'resort-appetit', hn_heights: 'heights', hn_nile: 'de-nile', hn_linen: 'de-nile',
   gb_observatory: 'great-beyond', gb_final: 'great-beyond',
 };
@@ -63,6 +66,7 @@ const FOUND_LABELS: Readonly<Record<string, string>> = {
   quay_bookrest_fragment: 'Bookrest fragment',
   [PARCEL_REWARD]: 'Parcel nook fragment',
   ck_galley_funny: 'Funny Bone: proofing cupboard',
+  si_funny_inspection: 'Funny Bone: inspection walk',
 };
 const CITY_CHECKPOINTS = new Set(['cp_central', 'cp_crypt', 'cp_receiving', 'cp_dead_letter', 'cp_counting', 'cp_counting_roof']);
 
@@ -98,6 +102,9 @@ export function regionalRegistry(level: Level): readonly JournalEntry[] {
   add('mourning-wood', 'flags', TREE_WALK, 'Nursery root crossing grown');
   add('industrial', 'flags', CLUTCH, 'Magnetic clutch fitted');
   add('industrial', 'flags', SERVICE, 'Maintenance passage opened');
+  add('scareground', 'flags', SI_RIDE, 'Attraction ride completed');
+  add('industrial', 'flags', SI_WORKS, 'Seat dispatch restored');
+  add('industrial', 'flags', SI_HIGH, 'Overhead return reached');
   add('mourning-wood', 'flags', AC_PRACTICE, 'Graft-bed crossing pinned');
   add('mourning-wood', 'flags', AC_RETURN, 'Branch-store return opened');
   add('mourning-wood', 'flags', AC_NURSERY_WATER, 'High nursery restored');
