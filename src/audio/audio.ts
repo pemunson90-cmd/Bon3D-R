@@ -1,6 +1,7 @@
 // All sound is synthesised at runtime with Web Audio: original note sequences, envelopes, noise and
 // filters. No samples, no downloads (PDD §7.4, P13).
 import { GainFade } from './mix';
+import { makeRootSeat } from './root-seat';
 
 const NOTE: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 function midi(tok: string): number {
@@ -119,6 +120,7 @@ export class AudioSys {
   ctx: AudioContext | null = null;
   private master!: GainNode; private musicBus!: GainNode; private sfxBus!: GainNode; private voiceBus!: GainNode;
   private noise!: AudioBuffer;
+  private rootSeat: AudioBuffer | null = null;
   private vol = { music: 0.7, sfx: 0.8, voice: 0.8 };
   private musicVolume!: GainFade; private effectsVolume!: GainFade; private speechVolume!: GainFade;
   private musicDuck!: GainFade; private musicScene!: GainFade; private output!: GainFade;
@@ -403,6 +405,15 @@ export class AudioSys {
       case 'lever': this.tone(b, 'square', 240, t, 0.03, 0.3 * v, { lp: 1200 }); this.tone(b, 'square', 150, t + 0.09, 0.05, 0.3 * v, { lp: 1000 }); break;
       case 'latch': this.tone(b, 'sine', 990, t, 0.04, 0.3 * v, { f2: 1480, s: 0.3, d: 0.1 }); break;
       case 'unlock': this.seq(b, 'mallet', 'E5 G#5 B5 E6 - -', 0.07, 0.4 * v, t); break;
+      case 'root_seat': {
+        const source = ctx.createBufferSource();
+        source.buffer = this.rootSeat ??= makeRootSeat(ctx);
+        const trim = ctx.createGain(); trim.gain.value = v;
+        source.connect(trim); trim.connect(b);
+        this.watchTransient(source, b, t + source.buffer.duration);
+        source.start(t);
+        break;
+      }
       case 'heart': this.tone(b, 'sine', 300, t, 0.3, 0.4 * v, { f2: 620, a: 0.02, s: 0.6 }); this.tone(b, 'triangle', 600, t + 0.05, 0.26, 0.2 * v, { f2: 1240, a: 0.03 }); this.nz(b, t, 0.4, 0.2 * v, 'bandpass', 800, 0.6, 2400); break;
       case 'pop': this.tone(b, 'sine', 900, t, 0.04, 0.3 * v, { f2: 300 }); break;
       case 'boing': this.tone(b, 'sine', 200, t, 0.3, 0.4 * v, { f2: 700 }); break;

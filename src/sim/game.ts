@@ -1250,10 +1250,12 @@ export class Game implements BossHost {
       const message = tendSite(site, this.flags);
       this.toast(message);
       if (count !== this.flags.size) {
+        const growth = this.level.rootWalks.find(w => !w.col.on && this.flags.has(w.flag));
         this.refreshWorld(false);
         const at = SITES[site];
         this.fx('heartpop', at.x, at.y + 0.8, at.z);
-        this.sfx('unlock', at.x, at.y, at.z);
+        const soundAt = growth ? SITES[growth.flag === CITY_WALK ? 'quay' : 'bed'] : at;
+        this.sfx(growth ? 'root_seat' : 'unlock', soundAt.x, soundAt.y, soundAt.z);
         this.save();
       }
     }

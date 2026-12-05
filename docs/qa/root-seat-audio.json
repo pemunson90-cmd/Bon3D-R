@@ -1,0 +1,465 @@
+{
+  "routes": [
+    {
+      "file": "Bon3D-R-Mourning-Wood.html",
+      "sha256": "852799dbfe29fb03d2183c607fe3e9671d71f81c610c01a450231b7e7d1687c3",
+      "order": "water first",
+      "renderer": "WebGPU",
+      "entry": "Continue from a synthetic post-opening Crypt save in offline Chrome. Walking and Heart On via fixed-step inputs. No forest flags prefilled.",
+      "heartPulses": 7,
+      "responses": [
+        {
+          "id": "unlock",
+          "gain": 0.9894559011152056,
+          "zone": "tributary",
+          "flags": [
+            "wood_water"
+          ],
+          "walks": [
+            false,
+            false
+          ],
+          "running": true,
+          "rootSource": false
+        },
+        {
+          "id": "unlock",
+          "gain": 0.9756760031784197,
+          "zone": "tributary",
+          "flags": [
+            "wood_seed",
+            "wood_water"
+          ],
+          "walks": [
+            false,
+            false
+          ],
+          "running": true,
+          "rootSource": false
+        },
+        {
+          "id": "unlock",
+          "gain": 0.9895487304975398,
+          "zone": "tributary",
+          "flags": [
+            "wood_planted",
+            "wood_root_walk",
+            "wood_seed",
+            "wood_water"
+          ],
+          "walks": [
+            true,
+            false
+          ],
+          "running": true,
+          "rootSource": false
+        },
+        {
+          "id": "unlock",
+          "gain": 0.9894105449986299,
+          "zone": "tributary",
+          "flags": [
+            "wood_crown",
+            "wood_planted",
+            "wood_root_walk",
+            "wood_seed",
+            "wood_water"
+          ],
+          "walks": [
+            true,
+            false
+          ],
+          "running": true,
+          "rootSource": false
+        },
+        {
+          "id": "unlock",
+          "gain": 0.9895493182949607,
+          "zone": "financial",
+          "flags": [
+            "wood_crown",
+            "wood_planted",
+            "wood_quay_walk",
+            "wood_root_walk",
+            "wood_seed",
+            "wood_water"
+          ],
+          "walks": [
+            true,
+            true
+          ],
+          "running": true,
+          "rootSource": false
+        }
+      ],
+      "groundedRoute": [
+        {
+          "name": "On the grown creek crossing",
+          "feet": 1.75,
+          "grounded": true
+        },
+        {
+          "name": "Walking over canal from the Crypt bank",
+          "feet": 2.36,
+          "grounded": true
+        },
+        {
+          "name": "Receiving roof reached on foot",
+          "feet": 4.2,
+          "grounded": true
+        }
+      ],
+      "priorCampaignSlotsByteIdentical": true,
+      "errors": [],
+      "requests": []
+    },
+    {
+      "file": "Bon3D-R-Root-Seat-Audio.html",
+      "sha256": "7f1512a09ff9f9eb72076cc2cff38ec43533e466489079d842db1a70a47d2b3d",
+      "order": "water first",
+      "renderer": "WebGPU",
+      "entry": "Continue from a synthetic post-opening Crypt save in offline Chrome. Walking and Heart On via fixed-step inputs. No forest flags prefilled.",
+      "heartPulses": 7,
+      "responses": [
+        {
+          "id": "unlock",
+          "gain": 0.9894559011152056,
+          "zone": "tributary",
+          "flags": [
+            "wood_water"
+          ],
+          "walks": [
+            false,
+            false
+          ],
+          "running": true,
+          "rootSource": false
+        },
+        {
+          "id": "unlock",
+          "gain": 0.9756760031784197,
+          "zone": "tributary",
+          "flags": [
+            "wood_seed",
+            "wood_water"
+          ],
+          "walks": [
+            false,
+            false
+          ],
+          "running": true,
+          "rootSource": false
+        },
+        {
+          "id": "root_seat",
+          "gain": 0.9895487304975398,
+          "zone": "tributary",
+          "flags": [
+            "wood_planted",
+            "wood_root_walk",
+            "wood_seed",
+            "wood_water"
+          ],
+          "walks": [
+            true,
+            false
+          ],
+          "running": true,
+          "rootSource": true
+        },
+        {
+          "id": "unlock",
+          "gain": 0.9894105449986299,
+          "zone": "tributary",
+          "flags": [
+            "wood_crown",
+            "wood_planted",
+            "wood_root_walk",
+            "wood_seed",
+            "wood_water"
+          ],
+          "walks": [
+            true,
+            false
+          ],
+          "running": true,
+          "rootSource": false
+        },
+        {
+          "id": "root_seat",
+          "gain": 0.9895493182949607,
+          "zone": "financial",
+          "flags": [
+            "wood_crown",
+            "wood_planted",
+            "wood_quay_walk",
+            "wood_root_walk",
+            "wood_seed",
+            "wood_water"
+          ],
+          "walks": [
+            true,
+            true
+          ],
+          "running": true,
+          "rootSource": true
+        }
+      ],
+      "groundedRoute": [
+        {
+          "name": "On the grown creek crossing",
+          "feet": 1.75,
+          "grounded": true
+        },
+        {
+          "name": "Walking over canal from the Crypt bank",
+          "feet": 2.36,
+          "grounded": true
+        },
+        {
+          "name": "Receiving roof reached on foot",
+          "feet": 4.2,
+          "grounded": true
+        }
+      ],
+      "priorCampaignSlotsByteIdentical": true,
+      "errors": [],
+      "requests": []
+    },
+    {
+      "file": "Bon3D-R-Root-Seat-Audio.html",
+      "sha256": "7f1512a09ff9f9eb72076cc2cff38ec43533e466489079d842db1a70a47d2b3d",
+      "order": "seed first",
+      "renderer": "WebGL2 (fallback)",
+      "entry": "Continue from a synthetic post-opening Crypt save in offline Chrome. Walking and Heart On via fixed-step inputs. No forest flags prefilled.",
+      "heartPulses": 7,
+      "responses": [
+        {
+          "id": "unlock",
+          "gain": 0.9759252889540042,
+          "zone": "tributary",
+          "flags": [
+            "wood_seed"
+          ],
+          "walks": [
+            false,
+            false
+          ],
+          "running": true,
+          "rootSource": false
+        },
+        {
+          "id": "unlock",
+          "gain": 0.9895045765483703,
+          "zone": "tributary",
+          "flags": [
+            "wood_planted",
+            "wood_seed"
+          ],
+          "walks": [
+            false,
+            false
+          ],
+          "running": true,
+          "rootSource": false
+        },
+        {
+          "id": "root_seat",
+          "gain": 0.7309207013409977,
+          "zone": "tributary",
+          "flags": [
+            "wood_planted",
+            "wood_root_walk",
+            "wood_seed",
+            "wood_water"
+          ],
+          "walks": [
+            true,
+            false
+          ],
+          "running": true,
+          "rootSource": true
+        },
+        {
+          "id": "unlock",
+          "gain": 0.9894131283492271,
+          "zone": "tributary",
+          "flags": [
+            "wood_crown",
+            "wood_planted",
+            "wood_root_walk",
+            "wood_seed",
+            "wood_water"
+          ],
+          "walks": [
+            true,
+            false
+          ],
+          "running": true,
+          "rootSource": false
+        },
+        {
+          "id": "root_seat",
+          "gain": 0.9895493182949607,
+          "zone": "financial",
+          "flags": [
+            "wood_crown",
+            "wood_planted",
+            "wood_quay_walk",
+            "wood_root_walk",
+            "wood_seed",
+            "wood_water"
+          ],
+          "walks": [
+            true,
+            true
+          ],
+          "running": true,
+          "rootSource": true
+        }
+      ],
+      "groundedRoute": [
+        {
+          "name": "On the grown creek crossing",
+          "feet": 1.75,
+          "grounded": true
+        },
+        {
+          "name": "Walking over canal from the Crypt bank",
+          "feet": 2.36,
+          "grounded": true
+        },
+        {
+          "name": "Receiving roof reached on foot",
+          "feet": 4.2,
+          "grounded": true
+        }
+      ],
+      "priorCampaignSlotsByteIdentical": true,
+      "errors": [],
+      "requests": []
+    }
+  ],
+  "measurement": "Chrome AudioContext final output, mono meter at 48 kHz. Isolated SFX with music and voice muted except mix, which includes live city music and Heart On.",
+  "mix": {
+    "sampleRate": 48000,
+    "bufferRate": 22050,
+    "duration": 0.8300226757369614,
+    "full": {
+      "body": {
+        "peak": 0.4266965985298157,
+        "rms": 0.05143843467316014,
+        "frames": 39936
+      },
+      "seat": {
+        "peak": 0.4266965985298157,
+        "rms": 0.09222773533753766,
+        "frames": 8192
+      },
+      "tail": {
+        "peak": 0,
+        "rms": 0,
+        "frames": 11264
+      }
+    },
+    "half": {
+      "body": {
+        "peak": 0.21601659059524536,
+        "rms": 0.025808214166439684,
+        "frames": 39936
+      },
+      "seat": {
+        "peak": 0.21601659059524536,
+        "rms": 0.045990226289505096,
+        "frames": 8192
+      },
+      "tail": {
+        "peak": 0,
+        "rms": 0,
+        "frames": 10240
+      }
+    },
+    "distant": {
+      "body": {
+        "peak": 0.1728132963180542,
+        "rms": 0.020397181340975422,
+        "frames": 40960
+      },
+      "seat": {
+        "peak": 0.1728132963180542,
+        "rms": 0.036691745016246974,
+        "frames": 8192
+      },
+      "tail": {
+        "peak": 0,
+        "rms": 0,
+        "frames": 11264
+      }
+    },
+    "muted": {
+      "body": {
+        "peak": 0,
+        "rms": 0,
+        "frames": 39936
+      },
+      "seat": {
+        "peak": 0,
+        "rms": 0,
+        "frames": 8192
+      },
+      "tail": {
+        "peak": 0,
+        "rms": 0,
+        "frames": 11264
+      }
+    },
+    "cut": {
+      "body": {
+        "peak": 0.11815663427114487,
+        "rms": 0.010627857161138319,
+        "frames": 40960
+      },
+      "seat": {
+        "peak": 0,
+        "rms": 0,
+        "frames": 8192
+      },
+      "tail": {
+        "peak": 0,
+        "rms": 0,
+        "frames": 11264
+      }
+    },
+    "mix": {
+      "body": {
+        "peak": 0.6450448036193848,
+        "rms": 0.15294370395525309,
+        "frames": 39936
+      },
+      "seat": {
+        "peak": 0.476681649684906,
+        "rms": 0.14926166961115447,
+        "frames": 8192
+      },
+      "tail": {
+        "peak": 0.5379050374031067,
+        "rms": 0.12021346253130026,
+        "frames": 11264
+      }
+    },
+    "beforeHide": {
+      "peak": 0.10475528240203857,
+      "rms": 0.02099715177131378,
+      "frames": 6144
+    },
+    "playingAtHide": true,
+    "hiddenState": "suspended",
+    "resumedState": "running",
+    "afterResume": {
+      "peak": 0,
+      "rms": 0,
+      "frames": 18432
+    },
+    "trackedEffects": 0
+  }
+}

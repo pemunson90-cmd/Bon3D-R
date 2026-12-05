@@ -7,14 +7,18 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 
 const { chromium } = createRequire(import.meta.url)(process.env.LAB_PLAYWRIGHT || 'playwright-core');
-const file = new URL('../build/Bon3D-R-Mourning-Wood.html', import.meta.url);
-const alternate = process.argv.includes('--seed-first');
+const audition = process.argv.includes('--audition');
+const rootAudio = (audition || process.argv.includes('--root-audio')) ? await import('./review-root-seat.mjs') : null;
+const baseline = process.argv.includes('--baseline');
+const file = new URL(rootAudio && !baseline ? '../build/Bon3D-R-Root-Seat-Audio.html' : '../build/Bon3D-R-Mourning-Wood.html', import.meta.url);
+const alternate = !audition && process.argv.includes('--seed-first');
 const entry = new URL(file);
 if (alternate) entry.searchParams.set('gl','1');
 const output = process.env.TRIBUTARY_SCREENS;
 if (output) await mkdir(output, { recursive: true });
-const browser = await chromium.launch({ channel: process.env.LAB_BROWSER || 'chrome', args: ['--enable-unsafe-webgpu'] });
-try {
+const browser = await chromium.launch({ channel: process.env.LAB_BROWSER || 'chrome', headless:!audition,
+  ignoreDefaultArgs:audition ? ['--mute-audio'] : undefined, args: ['--enable-unsafe-webgpu'] });
+async function review() {
   const page = await browser.newPage({ viewport: { width: 960, height: 640 }, offline: true });
   const errors = [], requests = [], observations = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -38,6 +42,7 @@ try {
 
   async function resume() {
     await page.reload();
+    if (rootAudio) await rootAudio.observeCues(page);
     await page.getByRole('button',{name:'Continue',exact:true}).click();
     await page.evaluate(() => {
       const h = window.__bon3dr, g = h.game, p = g.player;
@@ -99,7 +104,14 @@ try {
   assert.deepEqual((await observe('Wet bed without seed')).flags,['wood_water']);
   await resume();
   assert.deepEqual((await observe('Water retained on Continue')).flags,['wood_water']);
-  await evaluate(()=>{trail.walk(299,-175.2);trail.pulse();trail.walk(311,-168);trail.pulse();});
+  await evaluate(()=>{trail.walk(299,-175.2);trail.pulse();trail.walk(311,-168);});
+  if (audition) {
+    await evaluate(() => window.__bon3dr.drive(false));
+    console.log('At the watered nursery bed with a seed. Press Q to grow the crossing. Close the browser when finished.');
+    await page.waitForEvent('close', {timeout:0});
+    return;
+  }
+  await evaluate(()=>trail.pulse());
   assert.deepEqual((await observe('Nursery grew')).walks,[true,false]);
   }
   await evaluate(()=>{trail.walk(313.4,-168);trail.walk(322.5,-168);});
@@ -110,6 +122,7 @@ try {
   const back=await observe('Back at Financial Crypt with crown seed'); assert.ok(back.flags.includes('wood_crown'));assert.equal(back.zone,'financial');
   await evaluate(()=>{trail.walk(176.5,-66.5);trail.walk(176.5,-82.5);trail.pulse();});
   assert.deepEqual((await observe('Second root grew in the old quay')).walks,[true,true]);
+  if (rootAudio) await evaluate(() => trail.pulse());
   await resume();
   assert.deepEqual((await observe('Both crossings retained on Continue')).walks,[true,true]);
   await evaluate(()=>{trail.walk(176.5,-66.5);trail.walk(177.5,-82.5);trail.walk(166.8,-82.5);});
@@ -121,7 +134,9 @@ try {
   assert.deepEqual(original,oldSlots);
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('tributary.bon3dr.save.v1')));
   assert.ok(saved.flags.includes('wood_quay_walk'));
+  const audio = rootAudio ? await rootAudio.check(page, baseline, alternate) : undefined;
   assert.deepEqual(errors,[]); assert.deepEqual(requests,[]);
   console.log(JSON.stringify({artifact:fileURLToPath(file).split(/[\\/]/).pop(),sha256:createHash('sha256').update(await readFile(file)).digest('hex'),
-    priorCampaignSlotsByteIdentical:true, order:alternate?'seed first':'water first', entry:'Continue from a synthetic post-opening Crypt save in offline Chrome. Walking and Heart On via fixed-step inputs. No forest flags prefilled.',observations,errors,requests},null,2));
-} finally { await browser.close(); }
+    priorCampaignSlotsByteIdentical:true, order:alternate?'seed first':'water first', audio, entry:'Continue from a synthetic post-opening Crypt save in offline Chrome. Walking and Heart On via fixed-step inputs. No forest flags prefilled.',observations,errors,requests},null,2));
+}
+try { await review(); } finally { await browser.close(); }
