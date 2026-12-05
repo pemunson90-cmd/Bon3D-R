@@ -1,3 +1,4 @@
+import './review-approval.mjs';
 // Compare ordinary gameplay cameras on the same walk in two local standalones.
 import assert from 'node:assert/strict';
 import { once } from 'node:events';

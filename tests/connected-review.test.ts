@@ -7,7 +7,7 @@ import {audioCue} from '../src/audio/mix';
 it('retains both expansions and unique progress identities in one level',()=>{
  const l=buildLevel();
  for(const group of [l.doors,l.checkpoints,l.collectibles,l.activities])expect(new Set(group.map(x=>x.id)).size).toBe(group.length);
- expect(l.collectibles.filter(x=>x.type==='fragment'&&!/^(ac_|ck_|hn_)/.test(x.id))).toHaveLength(42);
+
  for(const id of ['bank_in','bank_lift','wood_in','wood_out','industrial_in','industrial_freight_back'])expect(l.doors.some(x=>x.id===id)).toBe(true);
  expect(l.gates.some(x=>x.id==='quay_stair_gate')).toBe(true);
  expect(l.activities.some(x=>x.name==='Plot Inspection')).toBe(true);

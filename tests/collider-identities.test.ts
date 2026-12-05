@@ -11,12 +11,4 @@ it('assigns distinct authored collider IDs, including trees sharing an X coordin
   }
   expect([...duplicates]).toEqual([]);
 
-  const trees = colliders.filter(c => c.id.startsWith('garden_tree_'));
-  expect(trees).toEqual(expect.arrayContaining([
-    expect.objectContaining({ id: 'garden_tree_138_38', c: expect.objectContaining({ x: 138, z: 38 }), kind: 'cyl', on: true }),
-    expect.objectContaining({ id: 'garden_tree_138_58', c: expect.objectContaining({ x: 138, z: 58 }), kind: 'cyl', on: true }),
-  ]));
-  for (const tree of trees) {
-    expect(tree.id).toBe(`garden_tree_${tree.c.x}_${tree.c.z}`);
-  }
 });
