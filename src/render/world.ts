@@ -10,6 +10,9 @@ import { moonTexture } from './textures';
 import { buildProp, textBoard, PropCtx, Glow, Spinner, Emitter, C } from './props';
 import { buildSkirts, dressWorld, scatterFoliage, hangVines, moodLights } from './scenery';
 import { Effects, Glows, Shadows } from './effects';
+import { bookScale, bookTrolley } from './book-trolley';
+import { DOCKED, TROLLEY } from '../sim/counting-room';
+import { CITY_WALK } from '../sim/tributary';
 import { ActivityView } from './activities';
 import { buildTurnouts, railSpan, RAIL_WIDTH } from './rail-turnouts';
 import { PlayerView, FrancisView, BatView, LilithView, EnemyView, Mats, Speech, npcModel, cartModel, villainModel, vulnerableStars, bossTop } from './characters';
@@ -31,6 +34,7 @@ const ZONES: Record<string, Zone> = {
   civic: { fog: 0x303047, tint: 0xdfbbc1, near: 40, far: 172 },
   financial: { fog: 0x303447, tint: 0xc8c9a6, near: 35, far: 160 },
   office: { fog: 0x30272c, tint: 0xffe4c8, near: 9, far: 42 },
+  counting: { fog: 0x302d30, tint: 0xffddb0, near: 11, far: 41 },
   attic: { fog: 0x222936, tint: 0xaac8e6, near: 8, far: 40 },
   yard: { fog: 0x1f3030, tint: 0xb4e4d4, near: 38, far: 190 },
   rail: { fog: 0x1e2446, tint: 0xbcc6f4, near: 46, far: 220 },
@@ -69,6 +73,8 @@ export class WorldView {
   private spinners: Spinner[] = []; private emitters: Emitter[] = [];
   private gates: { def: GateDef; obj: THREE.Object3D }[] = [];
   private crates: { id: string; obj: THREE.Object3D }[] = [];
+  private trolleyBooks?: THREE.Mesh;
+  private scalePointer: THREE.Mesh;
   private blocks: { i: number; obj: THREE.Object3D }[] = [];
   private plates: { id: string; btn: THREE.Mesh; mat: THREE.MeshLambertMaterial; y: number }[] = [];
   private gongs: { id: string; flag: string; disc: THREE.Object3D; swing: number }[] = [];
@@ -169,7 +175,20 @@ export class WorldView {
       }
       obj.position.set(c.home.x, c.home.y, c.home.z); S.add(obj); this.crates.push({ id: c.id, obj });
     }
-    L.blocks.forEach((_bl, i) => { const obj = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 1.2), this.dynMat('block')); S.add(obj); this.blocks.push({ i, obj }); });
+    const scale = bookScale(vc);
+    scale.dial.position.set(498, 3.12, 344.35);
+    S.add(scale.dial);
+    this.scalePointer = scale.pointer;
+    L.blocks.forEach((block, i) => {
+      let obj: THREE.Mesh;
+      if (block.id === TROLLEY) {
+        const trolley = bookTrolley(vc);
+        obj = trolley.obj;
+        this.trolleyBooks = trolley.books;
+      } else obj = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 1.2), this.dynMat('block'));
+      S.add(obj);
+      this.blocks.push({ i, obj });
+    });
     for (const pl of L.plates) {
       S.add(this.place(mk([at(cyl(pl.r, pl.r + 0.12, 0.1, 16, 0x565a68), 0, 0.05, 0), at(torus(pl.r * 0.92, 0.05, 0xb26c3c, Math.PI * 2, 4, 16), 0, 0.1, 0, Math.PI / 2)], vc), pl.pos.x, pl.pos.y, pl.pos.z));
       const mat = new THREE.MeshLambertMaterial({ color: 0xc23a3a });
@@ -496,6 +515,9 @@ export class WorldView {
     // gates, crates, blocks, plates
     for (const g of this.gates) g.obj.position.y = g.def.pos.y - game.gateAmt[g.def.id] * (g.def.h + 0.4);
     for (const c of this.crates) c.obj.visible = !game.broken.has(c.id);
+    const docked = game.flags.has(DOCKED), loaded = docked && game.flags.has(CITY_WALK);
+    if (this.trolleyBooks) this.trolleyBooks.visible = loaded;
+    this.scalePointer.rotation.z = damp(this.scalePointer.rotation.z, loaded ? -1.18 : docked ? 0 : 1.18, 9, dt);
     for (const bl of this.blocks) { const c = game.blocks[bl.i].col.c; bl.obj.position.set(c.x, c.y, c.z); }
     for (const pl of this.plates) { const d = game.plateDown[pl.id]; pl.btn.position.y = damp(pl.btn.position.y, pl.y + (d ? 0.05 : 0.14), 18, dt); pl.mat.color.setHex(d ? 0x4fd87a : 0xc23a3a); }
     for (const g of this.gongs) { if (g.swing > 0) g.swing = Math.max(0, g.swing - dt * 0.5); g.disc.rotation.z = Math.sin(time * 11) * 0.5 * g.swing; }

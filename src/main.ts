@@ -43,7 +43,7 @@ async function boot() {
   }
   console.info(`[Bon3D/R] renderer backend: ${gfx.info.backend} | adapter: ${gfx.info.adapter} | three r${gfx.info.three}${gfx.info.note ? ' | ' + gfx.info.note : ''}`);
 
-  const game = new Game(tributaryStorage(kv));
+  const game = new Game(tributaryStorage(kv, 'counting-room.', 'tributary.'));
   const world = new WorldView(game);
   const cam = new CameraRig();
   const input = new Input(canvas, touchRoot);

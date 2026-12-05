@@ -1,0 +1,217 @@
+{
+  "file": "Bon3D-R-Counting-Room.html",
+  "sha256": "f3c241987398cd127b5aab0f40248bca3daa3707a429658ed759839a4fd2f545",
+  "entry": "Isolated synthetic Crypt save with quay walk already grown, touch entry.",
+  "observations": [
+    {
+      "label": "Under the bank colonnade",
+      "zone": "financial",
+      "cp": "cp_crypt",
+      "feet": 0,
+      "pos": [
+        184.6,
+        -76.14
+      ],
+      "prompt": "Enter the counting room",
+      "docked": false,
+      "trolleyZ": 351,
+      "books": false,
+      "gate": 0,
+      "quay": true,
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "label": "First visit",
+      "zone": "counting",
+      "cp": "cp_counting",
+      "feet": 0,
+      "pos": [
+        501.1,
+        354
+      ],
+      "docked": false,
+      "trolleyZ": 351,
+      "books": false,
+      "gate": 0,
+      "quay": true,
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "label": "Front door returns to the bank steps",
+      "zone": "financial",
+      "cp": "cp_crypt",
+      "feet": 0,
+      "pos": [
+        184.6,
+        -74
+      ],
+      "prompt": "Talk to Count Ledger",
+      "docked": false,
+      "trolleyZ": 351,
+      "books": false,
+      "gate": 0,
+      "quay": true,
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "label": "Prior quay progress alone leaves wicket closed",
+      "zone": "counting",
+      "cp": "cp_counting",
+      "feet": 0,
+      "pos": [
+        504.9,
+        344.56
+      ],
+      "docked": false,
+      "trolleyZ": 351,
+      "books": false,
+      "gate": 0,
+      "quay": true,
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "label": "Trolley parked on scale",
+      "zone": "counting",
+      "cp": "cp_counting",
+      "feet": 0,
+      "pos": [
+        498.01,
+        347.6
+      ],
+      "docked": true,
+      "trolleyZ": 346,
+      "books": true,
+      "gate": 1,
+      "quay": true,
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "label": "Reached loaded lift",
+      "zone": "counting",
+      "cp": "cp_counting",
+      "feet": 0.09,
+      "pos": [
+        504.99,
+        341.11
+      ],
+      "prompt": "Ride the book lift to the roof",
+      "docked": true,
+      "trolleyZ": 346,
+      "books": true,
+      "gate": 1,
+      "quay": true,
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "label": "Wicket reaches planter bank",
+      "zone": "financial",
+      "cp": "cp_crypt",
+      "feet": 0,
+      "pos": [
+        176.5,
+        -79.4
+      ],
+      "prompt": "Inspect quay planter",
+      "docked": true,
+      "trolleyZ": 346,
+      "books": true,
+      "gate": 1,
+      "quay": true,
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "label": "Second visit with books",
+      "zone": "counting",
+      "cp": "cp_counting",
+      "feet": 0,
+      "pos": [
+        501.1,
+        354
+      ],
+      "docked": true,
+      "trolleyZ": 346,
+      "books": true,
+      "gate": 1,
+      "quay": true,
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "label": "Counting room on Continue",
+      "zone": "counting",
+      "cp": "cp_counting",
+      "feet": 0,
+      "pos": [
+        495.4,
+        354.4
+      ],
+      "docked": true,
+      "trolleyZ": 346,
+      "books": true,
+      "gate": 1,
+      "quay": true,
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "label": "Lift reached bank roof",
+      "zone": "financial",
+      "cp": "cp_counting_roof",
+      "feet": 9,
+      "pos": [
+        185,
+        -81
+      ],
+      "docked": true,
+      "trolleyZ": 346,
+      "books": true,
+      "gate": 1,
+      "quay": true,
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "label": "Roof Continue",
+      "zone": "financial",
+      "cp": "cp_counting_roof",
+      "feet": 9,
+      "pos": [
+        185,
+        -81
+      ],
+      "docked": true,
+      "trolleyZ": 346,
+      "books": true,
+      "gate": 1,
+      "quay": true,
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "label": "Wing exit and landing",
+      "zone": "civic",
+      "cp": "cp_counting_roof",
+      "feet": 3.16,
+      "pos": [
+        163.39,
+        -81.96
+      ],
+      "docked": true,
+      "trolleyZ": 346,
+      "books": true,
+      "gate": 1,
+      "quay": true,
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    }
+  ],
+  "errors": [],
+  "requests": []
+}
