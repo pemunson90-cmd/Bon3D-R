@@ -21,6 +21,7 @@ import { civicStatus, POSTAL_BOARD, POSTAL_ORDERS } from './civic';
 import { coastKitchenObjective, coastKitchenLines, coastKitchenStageReady } from './coast-kitchen';
 import { coastHotelInteract } from './coast-hotel';
 import { hnObjective, hnInteract, hnHeart } from './heights-nile';
+import {siObjective,siInteract,siStep,siRestore,siStation} from './scareground-industrial';
 import { gbObjective, gbInteract, gbHeart, gbStep, gbRestore } from './great-beyond';
 import { RailSeg, railPos, STATIONS } from './rail';
 import { CART_COLLISION_BOXES, cartRiderLocal, cartPoint, cartPose } from './cart';
@@ -140,6 +141,7 @@ export class Game implements BossHost {
     this.deadT = 0; this.cart.riding = false; this.cart.at = 'stationA'; this.parkCart();
     this.player.resetTransient(); this.fleeT = 0;
     gbRestore(this,true);
+    siRestore(this);
     this.grips.reset(this.flags);
     this.activity = null;
     this.events.length = 0;
@@ -201,6 +203,7 @@ export class Game implements BossHost {
   /** Re-derives rewards from boss defeats so an interrupted victory can never strand the player (PDD §8.4). */
   repairDerived() {
     gbRestore(this);
+    siRestore(this);
     if (this.defeated.has('francis')) { this.grantQuiet('legs'); this.flags.add('rail_unlocked'); this.stations.add('stationA'); }
     if (this.defeated.has('bat')) this.grantQuiet('wing');
     if (this.defeated.has('lilith')) this.grantQuiet('kissmark');
@@ -294,6 +297,7 @@ export class Game implements BossHost {
 
   /** One-line nudge toward the next step, shown in the pause menu. Derived from progress, never stored. */
   objective(): string {
+    const scareground=siObjective(this);if(scareground)return scareground;
     if (this.zone === 'ac_rootyard') return rootyardObjective(this.flags);
     const beyond = gbObjective(this); if (beyond) return beyond;
     if (this.zone === 'ac_grove') return forestObjective(this.bones,this.flags,this.collected) ?? armsObjective(this.bones,this.flags);
@@ -551,6 +555,7 @@ export class Game implements BossHost {
     this.updateInteract(inp);
     this.updateActivity(dt);
     gbStep(this,dt);
+    siStep(this,dt);
 
     if (p.pos.y < KILL_Y) { this.sfx('fall'); this.respawn(); this.toast('Mind the gap.'); }
     const z = zoneAt(p.pos, this.zone);
@@ -1234,6 +1239,7 @@ export class Game implements BossHost {
     }
     hnInteract(this, consider);
     gbInteract(this, consider);
+    siInteract(this,consider);
     forestInteract(this,consider);
     coastHotelInteract(this, consider);
     const plantSite = this.nearbyPlantSite();
@@ -1301,7 +1307,7 @@ export class Game implements BossHost {
     if (this.flags.has('rail_unlocked')) {
       for (const st of Object.values(STATIONS)) {
         if (st.id === 'crypt' && !this.flags.has('civic_permit')) continue;
-        consider(st.platform, 3.0, `Board the Franken Line`, 'board', () => this.stationMenu(st.id));
+        consider(st.platform, 3.0, st.id.startsWith('si_') ? 'Board the attraction' : 'Board the Franken Line', 'board', () => this.stationMenu(st.id));
       }
     }
     if (act) {
@@ -1311,6 +1317,7 @@ export class Game implements BossHost {
   }
 
   private stationMenu(id: string) {
+    if(siStation(this,id))return;
     if (id === 'crypt') { this.board(id); return; }
     if (id === 'central') {
       const cleared = this.flags.has('civic_permit');
