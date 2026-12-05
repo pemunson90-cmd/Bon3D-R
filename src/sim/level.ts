@@ -12,6 +12,7 @@ import { appendTributary, type RootWalk } from './tributary';
 import { appendCountingRoom } from './counting-room';
 import { appendIndustrial } from './industrial';
 import { appendHeightsNile, hnZone } from './heights-nile';
+import {appendScaregroundIndustrial,siZone} from './scareground-industrial';
 import { appendGreatBeyond, gbZone } from './great-beyond';
 import { appendCivic } from './civic';
 import { appendCoastKitchen } from './coast-kitchen';
@@ -71,6 +72,7 @@ export const OVERLOOK = v3(-86, 8, 0);
 const HOLLOW_PORCH = { x0: -56.6, z0: -13.4, x1: -51.4, z1: -8, y: 8 };
 
 export const ZONE_NAMES: Record<string, string> = {
+  si_scareground: 'Scareground / Fright Works', si_factory: 'Industrial Reanimation / Seat Dispatch',
   ac_grove: 'Mourning Wood / Graft Beds',
   ac_rootyard: 'Mourning Wood / Root Ward',
   ck_pair: 'Dead Sea Resort / Bone Appetit',
@@ -95,6 +97,7 @@ export const ZONE_NAMES: Record<string, string> = {
 
 export function zoneAt(p: V3, prev: string): string {
   if (p.x >= 394 && p.x <= 450 && p.z >= -378 && p.z <= -332) return 'ac_rootyard';
+  const scareground=siZone(p);if(scareground)return scareground;
   const beyond = gbZone(p); if (beyond) return beyond;
   if (p.x > 1090 && p.x < 1400 && p.z > 200 && p.z < 450) return 'ck_pair';
   const heightsNile = hnZone(p); if (heightsNile) return heightsNile;
@@ -667,5 +670,6 @@ export function buildLevel(): Level {
   appendCoastKitchen(level, B);
   appendHeightsNile(level);
   appendGreatBeyond(level);
+  appendScaregroundIndustrial(level);
   return level;
 }
