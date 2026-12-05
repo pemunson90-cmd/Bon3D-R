@@ -1,3 +1,5 @@
+Current testing directive, 4 December 2026: see [delivery test inventory](docs/TEST_INVENTORY.md). All earlier check/build receipts below remain historical evidence. They do not require reruns or override actual owner approval. Local owners should adopt the scoped policy commit on their own branch while preserving ongoing product work.
+
 # Bon3D/R: QA report
 
 Date: 1 December 2026. This report replaces the one for build `f9178a8` (still in git history at

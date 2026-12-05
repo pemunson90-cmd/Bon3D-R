@@ -1,0 +1,5 @@
+{
+  "tests/smoke.test.ts": "5266a29c3b244c3338423d3b6760fe5dc1c9a8df780e35f73c46547be68599e9",
+  "assertion-snapshots/tests/systems.test.ts": "0a6f5e2bac261ef808100a13322752329bd8d4cf5f2c20fac64b5360e5603ed4",
+  "assertion-snapshots/tests/regress.test.ts": "bfcaf81fbb07d88ffba4c921cc27feba43987563d9e58a7718e5d914d2739950"
+}
