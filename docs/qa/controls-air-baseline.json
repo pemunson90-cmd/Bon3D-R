@@ -1,0 +1,75 @@
+{
+  "file": "Bon3D-R-Mourning-Wood.html",
+  "renderer": "WebGPU",
+  "moveTouches": 4,
+  "jumpTouches": 4,
+  "rows": [
+    {
+      "device": "touch",
+      "strength": 0,
+      "side12": 7.96020419445782e-17,
+      "forwardSpeed12": 6.5,
+      "sideAtLanding": 2.056386083568261e-16,
+      "facingTurn": 0
+    },
+    {
+      "device": "touch",
+      "strength": 0.025,
+      "side12": 7.96020419445782e-17,
+      "forwardSpeed12": 6.5,
+      "sideAtLanding": 2.056386083568261e-16,
+      "facingTurn": 1.5707963267948966
+    },
+    {
+      "device": "touch",
+      "strength": 0.25,
+      "side12": 0.1189827056862762,
+      "forwardSpeed12": 5.320799889271235,
+      "sideAtLanding": 0.4611312635113326,
+      "facingTurn": 1.5707963267948966
+    },
+    {
+      "device": "touch",
+      "strength": 1,
+      "side12": 0.12256517540566833,
+      "forwardSpeed12": 5.368629150101523,
+      "sideAtLanding": 0.4808326112068529,
+      "facingTurn": 1.5707963267948966
+    },
+    {
+      "device": "pad",
+      "strength": 0,
+      "side12": 7.96020419445782e-17,
+      "forwardSpeed12": 6.5,
+      "sideAtLanding": 2.056386083568261e-16,
+      "facingTurn": 0
+    },
+    {
+      "device": "pad",
+      "strength": 0.025,
+      "side12": 7.96020419445782e-17,
+      "forwardSpeed12": 6.5,
+      "sideAtLanding": 2.056386083568261e-16,
+      "facingTurn": 1.5707963267948966
+    },
+    {
+      "device": "pad",
+      "strength": 0.25,
+      "side12": 0.1189827056862762,
+      "forwardSpeed12": 5.320799889271235,
+      "sideAtLanding": 0.4611312635113326,
+      "facingTurn": 1.5707963267948966
+    },
+    {
+      "device": "pad",
+      "strength": 1,
+      "side12": 0.1225651754056683,
+      "forwardSpeed12": 5.368629150101523,
+      "sideAtLanding": 0.4808326112068529,
+      "facingTurn": 1.5707963267948966
+    }
+  ],
+  "keyboardLanding": true,
+  "errors": [],
+  "requests": []
+}

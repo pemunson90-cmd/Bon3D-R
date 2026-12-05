@@ -1,0 +1,75 @@
+{
+  "file": "Bon3D-R-Torso-Air-Steering.html",
+  "renderer": "WebGPU",
+  "moveTouches": 4,
+  "jumpTouches": 4,
+  "rows": [
+    {
+      "device": "touch",
+      "strength": 0,
+      "side12": 7.96020419445782e-17,
+      "forwardSpeed12": 6.5,
+      "sideAtLanding": 2.056386083568261e-16,
+      "facingTurn": 0
+    },
+    {
+      "device": "touch",
+      "strength": 0.025,
+      "side12": 0.003062089638311666,
+      "forwardSpeed12": 6.4716874640849,
+      "sideAtLanding": 0.012009823801351885,
+      "facingTurn": 0.04500002819072346
+    },
+    {
+      "device": "touch",
+      "strength": 0.25,
+      "side12": 0.030432874750137482,
+      "forwardSpeed12": 6.214294774771069,
+      "sideAtLanding": 0.1190802547141089,
+      "facingTurn": 0.4500000604086951
+    },
+    {
+      "device": "touch",
+      "strength": 1,
+      "side12": 0.12256517540566833,
+      "forwardSpeed12": 5.368629150101523,
+      "sideAtLanding": 0.4808326112068529,
+      "facingTurn": 1.5707963267948966
+    },
+    {
+      "device": "pad",
+      "strength": 0,
+      "side12": 7.96020419445782e-17,
+      "forwardSpeed12": 6.5,
+      "sideAtLanding": 2.056386083568261e-16,
+      "facingTurn": 0
+    },
+    {
+      "device": "pad",
+      "strength": 0.025,
+      "side12": 0.0030620877213164387,
+      "forwardSpeed12": 6.471687481839296,
+      "sideAtLanding": 0.01200981628458526,
+      "facingTurn": 0.04499999999999904
+    },
+    {
+      "device": "pad",
+      "strength": 0.25,
+      "side12": 0.03043287069340852,
+      "forwardSpeed12": 6.214294813514496,
+      "sideAtLanding": 0.11908023888428292,
+      "facingTurn": 0.45000000000000107
+    },
+    {
+      "device": "pad",
+      "strength": 1,
+      "side12": 0.1225651754056683,
+      "forwardSpeed12": 5.368629150101523,
+      "sideAtLanding": 0.4808326112068529,
+      "facingTurn": 1.5707963267948966
+    }
+  ],
+  "keyboardLanding": true,
+  "errors": [],
+  "requests": []
+}

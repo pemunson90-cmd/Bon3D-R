@@ -157,7 +157,10 @@ export class Player {
     }
     const maxSp = upright ? T.uprightSpeed : T.torsoSpeed;
 
-    if (moving) this.yaw = angleApproach(this.yaw, yawOf(ix, iz), (this.charging ? 14 : upright ? 16 : 9) * dt);
+    // Once airborne, a light torso correction turns both the body and its momentum gently.
+    const airRoll = !upright && !this.grounded;
+    const steerAmount = airRoll ? im : 1;
+    if (moving) this.yaw = angleApproach(this.yaw, yawOf(ix, iz), (this.charging ? 14 : upright ? 16 : 9) * dt * steerAmount);
 
     // ── rev / brake ──
     const braking = inp.charge && this.grounded && this.knockT <= 0 && !this.frozen;
@@ -210,10 +213,10 @@ export class Player {
         v.x += T.gravity * this.gny * this.gnx * dt;
         v.z += T.gravity * this.gny * this.gnz * dt;
       }
-    } else if (!this.gliding && im > 0.05) {
+    } else if (!this.gliding && (airRoll ? moving : im > 0.05)) {
       const cap = Math.max(maxSp * im, sp);
       const tx = dirx * cap, tz = dirz * cap;
-      const a = T.airAccel * dt;
+      const a = T.airAccel * dt * steerAmount;
       const ddx = tx - v.x, ddz = tz - v.z;
       const dl = hyp(ddx, ddz);
       if (dl <= a) { v.x = tx; v.z = tz; } else { v.x += ddx / dl * a; v.z += ddz / dl * a; }

@@ -113,3 +113,23 @@ it('carries a moving standing jump into an ordinary ground roll on collapse', ()
   expect(land(true)).toBeCloseTo(TUNE.torsoSpeed);
   expect(land(true, true)).toBeLessThan(TUNE.torsoSpeed - 0.3);
 });
+
+it('meters a rolling jump correction with the post-dead-zone stick throw', () => {
+  function crossLaunch(strength: number) {
+    const { p, run } = track();
+    run(36, { mz: 1 });
+    run(1, { mz: 1, jump: true, jumpHeld: true });
+    const launchX = p.pos.x;
+    run(12, { mx: strength, jumpHeld: true });
+    expect(p.grounded).toBe(false);
+    return { side: p.pos.x - launchX, facing: p.yaw, forwardSpeed: p.vel.z };
+  }
+  const coast = crossLaunch(0), fine = crossLaunch(0.025), quarter = crossLaunch(0.25), full = crossLaunch(1);
+  expect(coast.side).toBe(0);
+  expect(coast.forwardSpeed).toBe(TUNE.torsoSpeed);
+  expect(fine.side).toBeGreaterThan(0);
+  expect(quarter.side / full.side).toBeGreaterThan(0.15);
+  expect(quarter.side / full.side).toBeLessThan(0.35);
+  expect(quarter.facing).toBeLessThan(full.facing / 3);
+  expect(quarter.forwardSpeed).toBeGreaterThan(full.forwardSpeed);
+});
