@@ -214,7 +214,7 @@ export class UI {
     if (fkey !== this.forkKey) {
       this.forkKey = fkey; this.fork.classList.toggle('hide', !f);
       if (f) {
-        const def = (id: string) => (id === 'seg_direct' ? ' (default)' : '');
+        const def = (id: string) => (id === 'seg_direct' || (id === 'si_fright' && [f.left,f.right].includes('si_drop')) ? ' (default)' : '');
         const opt = (side: 'left' | 'right', label: string, id: string) => `<div class="opt ${f.choice === side ? 'sel' : ''}"><b>${side === 'left' ? '&#9664; LEFT' : 'RIGHT &#9654;'}</b><small>${esc(label)}${def(id)}</small><div class="tick">${f.choice === side ? '&#10004; SELECTED' : ''}</div></div>`;
         this.fork.innerHTML = opt('left', f.leftLabel, f.left) + opt('right', f.rightLabel, f.right);
       }
