@@ -21,7 +21,7 @@ import { civicStatus, POSTAL_BOARD, POSTAL_ORDERS } from './civic';
 import { coastKitchenObjective, coastKitchenLines, coastKitchenStageReady } from './coast-kitchen';
 import { coastHotelInteract } from './coast-hotel';
 import { hnObjective, hnInteract, hnHeart } from './heights-nile';
-import {siObjective,siInteract,siStep,siRestore,siStation} from './scareground-industrial';
+import {siObjective,siInteract,siStep,siRestore,siStation,siArrive} from './scareground-industrial';
 import { gbObjective, gbInteract, gbHeart, gbStep, gbRestore } from './great-beyond';
 import { RailSeg, railPos, STATIONS } from './rail';
 import { CART_COLLISION_BOXES, cartRiderLocal, cartPoint, cartPose } from './cart';
@@ -1571,6 +1571,7 @@ export class Game implements BossHost {
     this.mode = 'play';
     this.activateCheckpoint(st.checkpoint, false);
     this.sfx('arrive'); this.toast(`${st.name}. Mind the gap.${this.saveFailed ? '' : ' Saved.'}`);
+    siArrive(this,stationId,c.from);
     this.emit({ t: 'arrive', id: stationId, a: st.arrivalYaw });
   }
 }
