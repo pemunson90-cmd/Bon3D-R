@@ -1,0 +1,1314 @@
+{
+  "artifact": "C:\\Users\\Archi\\Documents\\Codex Homebase C\\Dot-Queue-Bon3D-Quay\\build\\Bon3D-R-Quay-Input-Parity-20261202.html",
+  "sha256": "0626e4e9ddaf2e6a85e3e201501622cff0691cdecf239972a6b882d1f1fa333d",
+  "rows": [
+    {
+      "viewport": "compact",
+      "state": "ready",
+      "text": "POKE READY",
+      "font": "9.36px",
+      "lineHeight": "normal",
+      "color": "rgb(239, 230, 201)",
+      "background": "linear-gradient(90deg, rgb(103, 78, 32) 100%, rgb(36, 26, 44) 0px)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "rect": {
+        "x": 14,
+        "y": 112.9375,
+        "width": 72.703125,
+        "height": 20.59375,
+        "top": 112.9375,
+        "right": 86.703125,
+        "bottom": 133.53125,
+        "left": 14
+      },
+      "progress": "1",
+      "buttons": [
+        {
+          "label": "JUMP",
+          "font": "15.7616px",
+          "rect": {
+            "x": 702.609375,
+            "y": 261.90625,
+            "width": 89,
+            "height": 89,
+            "top": 261.90625,
+            "right": 791.609375,
+            "bottom": 350.90625,
+            "left": 702.609375
+          }
+        },
+        {
+          "label": "POKE",
+          "font": "12.053px",
+          "rect": {
+            "x": 613.609375,
+            "y": 278.59375,
+            "width": 76.015625,
+            "height": 76.015625,
+            "top": 278.59375,
+            "right": 689.625,
+            "bottom": 354.609375,
+            "left": 613.609375
+          }
+        },
+        {
+          "label": "BRAKE",
+          "font": "12.053px",
+          "rect": {
+            "x": 723.015625,
+            "y": 184.03125,
+            "width": 64.890625,
+            "height": 64.890625,
+            "top": 184.03125,
+            "right": 787.90625,
+            "bottom": 248.921875,
+            "left": 723.015625
+          }
+        },
+        {
+          "label": "FORM",
+          "font": "12.053px",
+          "rect": {
+            "x": 728.5625,
+            "y": 113.5625,
+            "width": 55.625,
+            "height": 55.625,
+            "top": 113.5625,
+            "right": 784.1875,
+            "bottom": 169.1875,
+            "left": 728.5625
+          }
+        },
+        {
+          "label": "II",
+          "font": "14.8344px",
+          "rect": {
+            "x": 749.796875,
+            "y": 10,
+            "width": 48.203125,
+            "height": 48.203125,
+            "top": 10,
+            "right": 798,
+            "bottom": 58.203125,
+            "left": 749.796875
+          }
+        },
+        {
+          "label": "CAM",
+          "font": "10.1987px",
+          "rect": {
+            "x": 683.5,
+            "y": 10,
+            "width": 44.5,
+            "height": 44.5,
+            "top": 10,
+            "right": 728,
+            "bottom": 54.5,
+            "left": 683.5
+          }
+        }
+      ],
+      "thrustCd": 0,
+      "queued": false
+    },
+    {
+      "viewport": "compact",
+      "state": "recovering",
+      "text": "POKE 0.5s",
+      "font": "9.36px",
+      "lineHeight": "normal",
+      "color": "rgb(239, 230, 201)",
+      "background": "linear-gradient(90deg, rgb(103, 78, 32) 0%, rgb(36, 26, 44) 0px)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "rect": {
+        "x": 14,
+        "y": 112.9375,
+        "width": 62.140625,
+        "height": 20.59375,
+        "top": 112.9375,
+        "right": 76.140625,
+        "bottom": 133.53125,
+        "left": 14
+      },
+      "progress": "0",
+      "buttons": [
+        {
+          "label": "JUMP",
+          "font": "15.7616px",
+          "rect": {
+            "x": 702.609375,
+            "y": 261.90625,
+            "width": 89,
+            "height": 89,
+            "top": 261.90625,
+            "right": 791.609375,
+            "bottom": 350.90625,
+            "left": 702.609375
+          }
+        },
+        {
+          "label": "POKE",
+          "font": "12.053px",
+          "rect": {
+            "x": 613.609375,
+            "y": 278.59375,
+            "width": 76.015625,
+            "height": 76.015625,
+            "top": 278.59375,
+            "right": 689.625,
+            "bottom": 354.609375,
+            "left": 613.609375
+          }
+        },
+        {
+          "label": "BRAKE",
+          "font": "12.053px",
+          "rect": {
+            "x": 723.015625,
+            "y": 184.03125,
+            "width": 64.890625,
+            "height": 64.890625,
+            "top": 184.03125,
+            "right": 787.90625,
+            "bottom": 248.921875,
+            "left": 723.015625
+          }
+        },
+        {
+          "label": "FORM",
+          "font": "12.053px",
+          "rect": {
+            "x": 728.5625,
+            "y": 113.5625,
+            "width": 55.625,
+            "height": 55.625,
+            "top": 113.5625,
+            "right": 784.1875,
+            "bottom": 169.1875,
+            "left": 728.5625
+          }
+        },
+        {
+          "label": "II",
+          "font": "14.8344px",
+          "rect": {
+            "x": 749.796875,
+            "y": 10,
+            "width": 48.203125,
+            "height": 48.203125,
+            "top": 10,
+            "right": 798,
+            "bottom": 58.203125,
+            "left": 749.796875
+          }
+        },
+        {
+          "label": "CAM",
+          "font": "10.1987px",
+          "rect": {
+            "x": 683.5,
+            "y": 10,
+            "width": 44.5,
+            "height": 44.5,
+            "top": 10,
+            "right": 728,
+            "bottom": 54.5,
+            "left": 683.5
+          }
+        }
+      ],
+      "thrustCd": 0.5,
+      "queued": false
+    },
+    {
+      "viewport": "compact",
+      "state": "queued",
+      "text": "POKE QUEUED",
+      "font": "9.36px",
+      "lineHeight": "normal",
+      "color": "rgb(239, 230, 201)",
+      "background": "linear-gradient(90deg, rgb(103, 78, 32) 83.3333%, rgb(36, 26, 44) 0px)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "rect": {
+        "x": 14,
+        "y": 112.9375,
+        "width": 80.234375,
+        "height": 20.59375,
+        "top": 112.9375,
+        "right": 94.234375,
+        "bottom": 133.53125,
+        "left": 14
+      },
+      "progress": "0.8333333333333331",
+      "buttons": [
+        {
+          "label": "JUMP",
+          "font": "15.7616px",
+          "rect": {
+            "x": 702.609375,
+            "y": 261.90625,
+            "width": 89,
+            "height": 89,
+            "top": 261.90625,
+            "right": 791.609375,
+            "bottom": 350.90625,
+            "left": 702.609375
+          }
+        },
+        {
+          "label": "POKE",
+          "font": "12.053px",
+          "rect": {
+            "x": 613.609375,
+            "y": 278.59375,
+            "width": 76.015625,
+            "height": 76.015625,
+            "top": 278.59375,
+            "right": 689.625,
+            "bottom": 354.609375,
+            "left": 613.609375
+          }
+        },
+        {
+          "label": "BRAKE",
+          "font": "12.053px",
+          "rect": {
+            "x": 723.015625,
+            "y": 184.03125,
+            "width": 64.890625,
+            "height": 64.890625,
+            "top": 184.03125,
+            "right": 787.90625,
+            "bottom": 248.921875,
+            "left": 723.015625
+          }
+        },
+        {
+          "label": "FORM",
+          "font": "12.053px",
+          "rect": {
+            "x": 728.5625,
+            "y": 113.5625,
+            "width": 55.625,
+            "height": 55.625,
+            "top": 113.5625,
+            "right": 784.1875,
+            "bottom": 169.1875,
+            "left": 728.5625
+          }
+        },
+        {
+          "label": "II",
+          "font": "14.8344px",
+          "rect": {
+            "x": 749.796875,
+            "y": 10,
+            "width": 48.203125,
+            "height": 48.203125,
+            "top": 10,
+            "right": 798,
+            "bottom": 58.203125,
+            "left": 749.796875
+          }
+        },
+        {
+          "label": "CAM",
+          "font": "10.1987px",
+          "rect": {
+            "x": 683.5,
+            "y": 10,
+            "width": 44.5,
+            "height": 44.5,
+            "top": 10,
+            "right": 728,
+            "bottom": 54.5,
+            "left": 683.5
+          }
+        }
+      ],
+      "thrustCd": 0.08333333333333343,
+      "queued": true
+    },
+    {
+      "viewport": "compact",
+      "state": "ready-again",
+      "text": "POKE READY",
+      "font": "9.36px",
+      "lineHeight": "normal",
+      "color": "rgb(239, 230, 201)",
+      "background": "linear-gradient(90deg, rgb(103, 78, 32) 100%, rgb(36, 26, 44) 0px)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "rect": {
+        "x": 14,
+        "y": 112.9375,
+        "width": 72.703125,
+        "height": 20.59375,
+        "top": 112.9375,
+        "right": 86.703125,
+        "bottom": 133.53125,
+        "left": 14
+      },
+      "progress": "1",
+      "buttons": [
+        {
+          "label": "JUMP",
+          "font": "15.7616px",
+          "rect": {
+            "x": 702.609375,
+            "y": 261.90625,
+            "width": 89,
+            "height": 89,
+            "top": 261.90625,
+            "right": 791.609375,
+            "bottom": 350.90625,
+            "left": 702.609375
+          }
+        },
+        {
+          "label": "POKE",
+          "font": "12.053px",
+          "rect": {
+            "x": 613.609375,
+            "y": 278.59375,
+            "width": 76.015625,
+            "height": 76.015625,
+            "top": 278.59375,
+            "right": 689.625,
+            "bottom": 354.609375,
+            "left": 613.609375
+          }
+        },
+        {
+          "label": "BRAKE",
+          "font": "12.053px",
+          "rect": {
+            "x": 723.015625,
+            "y": 184.03125,
+            "width": 64.890625,
+            "height": 64.890625,
+            "top": 184.03125,
+            "right": 787.90625,
+            "bottom": 248.921875,
+            "left": 723.015625
+          }
+        },
+        {
+          "label": "FORM",
+          "font": "12.053px",
+          "rect": {
+            "x": 728.5625,
+            "y": 113.5625,
+            "width": 55.625,
+            "height": 55.625,
+            "top": 113.5625,
+            "right": 784.1875,
+            "bottom": 169.1875,
+            "left": 728.5625
+          }
+        },
+        {
+          "label": "II",
+          "font": "14.8344px",
+          "rect": {
+            "x": 749.796875,
+            "y": 10,
+            "width": 48.203125,
+            "height": 48.203125,
+            "top": 10,
+            "right": 798,
+            "bottom": 58.203125,
+            "left": 749.796875
+          }
+        },
+        {
+          "label": "CAM",
+          "font": "10.1987px",
+          "rect": {
+            "x": 683.5,
+            "y": 10,
+            "width": 44.5,
+            "height": 44.5,
+            "top": 10,
+            "right": 728,
+            "bottom": 54.5,
+            "left": 683.5
+          }
+        }
+      ],
+      "thrustCd": -0.016666666666666562,
+      "queued": false
+    },
+    {
+      "viewport": "portrait",
+      "state": "ready",
+      "text": "POKE READY",
+      "font": "9.36px",
+      "lineHeight": "normal",
+      "color": "rgb(239, 230, 201)",
+      "background": "linear-gradient(90deg, rgb(103, 78, 32) 100%, rgb(36, 26, 44) 0px)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "rect": {
+        "x": 14,
+        "y": 112.9375,
+        "width": 72.703125,
+        "height": 20.59375,
+        "top": 112.9375,
+        "right": 86.703125,
+        "bottom": 133.53125,
+        "left": 14
+      },
+      "progress": "1",
+      "buttons": [
+        {
+          "label": "JUMP",
+          "font": "17px",
+          "rect": {
+            "x": 272,
+            "y": 722,
+            "width": 96,
+            "height": 96,
+            "top": 722,
+            "right": 368,
+            "bottom": 818,
+            "left": 272
+          }
+        },
+        {
+          "label": "POKE",
+          "font": "13px",
+          "rect": {
+            "x": 180,
+            "y": 740,
+            "width": 82,
+            "height": 82,
+            "top": 740,
+            "right": 262,
+            "bottom": 822,
+            "left": 180
+          }
+        },
+        {
+          "label": "BRAKE",
+          "font": "13px",
+          "rect": {
+            "x": 294,
+            "y": 638,
+            "width": 70,
+            "height": 70,
+            "top": 638,
+            "right": 364,
+            "bottom": 708,
+            "left": 294
+          }
+        },
+        {
+          "label": "FORM",
+          "font": "13px",
+          "rect": {
+            "x": 300,
+            "y": 562,
+            "width": 60,
+            "height": 60,
+            "top": 562,
+            "right": 360,
+            "bottom": 622,
+            "left": 300
+          }
+        },
+        {
+          "label": "II",
+          "font": "16px",
+          "rect": {
+            "x": 324,
+            "y": 10,
+            "width": 52,
+            "height": 52,
+            "top": 10,
+            "right": 376,
+            "bottom": 62,
+            "left": 324
+          }
+        },
+        {
+          "label": "CAM",
+          "font": "11px",
+          "rect": {
+            "x": 258,
+            "y": 10,
+            "width": 48,
+            "height": 48,
+            "top": 10,
+            "right": 306,
+            "bottom": 58,
+            "left": 258
+          }
+        }
+      ],
+      "thrustCd": 0,
+      "queued": false
+    },
+    {
+      "viewport": "portrait",
+      "state": "recovering",
+      "text": "POKE 0.5s",
+      "font": "9.36px",
+      "lineHeight": "normal",
+      "color": "rgb(239, 230, 201)",
+      "background": "linear-gradient(90deg, rgb(103, 78, 32) 0%, rgb(36, 26, 44) 0px)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "rect": {
+        "x": 14,
+        "y": 112.9375,
+        "width": 62.140625,
+        "height": 20.59375,
+        "top": 112.9375,
+        "right": 76.140625,
+        "bottom": 133.53125,
+        "left": 14
+      },
+      "progress": "0",
+      "buttons": [
+        {
+          "label": "JUMP",
+          "font": "17px",
+          "rect": {
+            "x": 272,
+            "y": 722,
+            "width": 96,
+            "height": 96,
+            "top": 722,
+            "right": 368,
+            "bottom": 818,
+            "left": 272
+          }
+        },
+        {
+          "label": "POKE",
+          "font": "13px",
+          "rect": {
+            "x": 180,
+            "y": 740,
+            "width": 82,
+            "height": 82,
+            "top": 740,
+            "right": 262,
+            "bottom": 822,
+            "left": 180
+          }
+        },
+        {
+          "label": "BRAKE",
+          "font": "13px",
+          "rect": {
+            "x": 294,
+            "y": 638,
+            "width": 70,
+            "height": 70,
+            "top": 638,
+            "right": 364,
+            "bottom": 708,
+            "left": 294
+          }
+        },
+        {
+          "label": "FORM",
+          "font": "13px",
+          "rect": {
+            "x": 300,
+            "y": 562,
+            "width": 60,
+            "height": 60,
+            "top": 562,
+            "right": 360,
+            "bottom": 622,
+            "left": 300
+          }
+        },
+        {
+          "label": "II",
+          "font": "16px",
+          "rect": {
+            "x": 324,
+            "y": 10,
+            "width": 52,
+            "height": 52,
+            "top": 10,
+            "right": 376,
+            "bottom": 62,
+            "left": 324
+          }
+        },
+        {
+          "label": "CAM",
+          "font": "11px",
+          "rect": {
+            "x": 258,
+            "y": 10,
+            "width": 48,
+            "height": 48,
+            "top": 10,
+            "right": 306,
+            "bottom": 58,
+            "left": 258
+          }
+        }
+      ],
+      "thrustCd": 0.5,
+      "queued": false
+    },
+    {
+      "viewport": "portrait",
+      "state": "queued",
+      "text": "POKE QUEUED",
+      "font": "9.36px",
+      "lineHeight": "normal",
+      "color": "rgb(239, 230, 201)",
+      "background": "linear-gradient(90deg, rgb(103, 78, 32) 83.3333%, rgb(36, 26, 44) 0px)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "rect": {
+        "x": 14,
+        "y": 112.9375,
+        "width": 80.234375,
+        "height": 20.59375,
+        "top": 112.9375,
+        "right": 94.234375,
+        "bottom": 133.53125,
+        "left": 14
+      },
+      "progress": "0.8333333333333331",
+      "buttons": [
+        {
+          "label": "JUMP",
+          "font": "17px",
+          "rect": {
+            "x": 272,
+            "y": 722,
+            "width": 96,
+            "height": 96,
+            "top": 722,
+            "right": 368,
+            "bottom": 818,
+            "left": 272
+          }
+        },
+        {
+          "label": "POKE",
+          "font": "13px",
+          "rect": {
+            "x": 180,
+            "y": 740,
+            "width": 82,
+            "height": 82,
+            "top": 740,
+            "right": 262,
+            "bottom": 822,
+            "left": 180
+          }
+        },
+        {
+          "label": "BRAKE",
+          "font": "13px",
+          "rect": {
+            "x": 294,
+            "y": 638,
+            "width": 70,
+            "height": 70,
+            "top": 638,
+            "right": 364,
+            "bottom": 708,
+            "left": 294
+          }
+        },
+        {
+          "label": "FORM",
+          "font": "13px",
+          "rect": {
+            "x": 300,
+            "y": 562,
+            "width": 60,
+            "height": 60,
+            "top": 562,
+            "right": 360,
+            "bottom": 622,
+            "left": 300
+          }
+        },
+        {
+          "label": "II",
+          "font": "16px",
+          "rect": {
+            "x": 324,
+            "y": 10,
+            "width": 52,
+            "height": 52,
+            "top": 10,
+            "right": 376,
+            "bottom": 62,
+            "left": 324
+          }
+        },
+        {
+          "label": "CAM",
+          "font": "11px",
+          "rect": {
+            "x": 258,
+            "y": 10,
+            "width": 48,
+            "height": 48,
+            "top": 10,
+            "right": 306,
+            "bottom": 58,
+            "left": 258
+          }
+        }
+      ],
+      "thrustCd": 0.08333333333333343,
+      "queued": true
+    },
+    {
+      "viewport": "portrait",
+      "state": "ready-again",
+      "text": "POKE READY",
+      "font": "9.36px",
+      "lineHeight": "normal",
+      "color": "rgb(239, 230, 201)",
+      "background": "linear-gradient(90deg, rgb(103, 78, 32) 100%, rgb(36, 26, 44) 0px)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "rect": {
+        "x": 14,
+        "y": 112.9375,
+        "width": 72.703125,
+        "height": 20.59375,
+        "top": 112.9375,
+        "right": 86.703125,
+        "bottom": 133.53125,
+        "left": 14
+      },
+      "progress": "1",
+      "buttons": [
+        {
+          "label": "JUMP",
+          "font": "17px",
+          "rect": {
+            "x": 272,
+            "y": 722,
+            "width": 96,
+            "height": 96,
+            "top": 722,
+            "right": 368,
+            "bottom": 818,
+            "left": 272
+          }
+        },
+        {
+          "label": "POKE",
+          "font": "13px",
+          "rect": {
+            "x": 180,
+            "y": 740,
+            "width": 82,
+            "height": 82,
+            "top": 740,
+            "right": 262,
+            "bottom": 822,
+            "left": 180
+          }
+        },
+        {
+          "label": "BRAKE",
+          "font": "13px",
+          "rect": {
+            "x": 294,
+            "y": 638,
+            "width": 70,
+            "height": 70,
+            "top": 638,
+            "right": 364,
+            "bottom": 708,
+            "left": 294
+          }
+        },
+        {
+          "label": "FORM",
+          "font": "13px",
+          "rect": {
+            "x": 300,
+            "y": 562,
+            "width": 60,
+            "height": 60,
+            "top": 562,
+            "right": 360,
+            "bottom": 622,
+            "left": 300
+          }
+        },
+        {
+          "label": "II",
+          "font": "16px",
+          "rect": {
+            "x": 324,
+            "y": 10,
+            "width": 52,
+            "height": 52,
+            "top": 10,
+            "right": 376,
+            "bottom": 62,
+            "left": 324
+          }
+        },
+        {
+          "label": "CAM",
+          "font": "11px",
+          "rect": {
+            "x": 258,
+            "y": 10,
+            "width": 48,
+            "height": 48,
+            "top": 10,
+            "right": 306,
+            "bottom": 58,
+            "left": 258
+          }
+        }
+      ],
+      "thrustCd": -0.016666666666666562,
+      "queued": false
+    },
+    {
+      "viewport": "wide",
+      "state": "ready",
+      "text": "POKE READY",
+      "font": "9.8496px",
+      "lineHeight": "normal",
+      "color": "rgb(239, 230, 201)",
+      "background": "linear-gradient(90deg, rgb(103, 78, 32) 100%, rgb(36, 26, 44) 0px)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "rect": {
+        "x": 14,
+        "y": 117.4375,
+        "width": 76.296875,
+        "height": 20.90625,
+        "top": 117.4375,
+        "right": 90.296875,
+        "bottom": 138.34375,
+        "left": 14
+      },
+      "progress": "1",
+      "buttons": [
+        {
+          "label": "JUMP",
+          "font": "17px",
+          "rect": {
+            "x": 1162,
+            "y": 598,
+            "width": 96,
+            "height": 96,
+            "top": 598,
+            "right": 1258,
+            "bottom": 694,
+            "left": 1162
+          }
+        },
+        {
+          "label": "POKE",
+          "font": "13px",
+          "rect": {
+            "x": 1066,
+            "y": 616,
+            "width": 82,
+            "height": 82,
+            "top": 616,
+            "right": 1148,
+            "bottom": 698,
+            "left": 1066
+          }
+        },
+        {
+          "label": "BRAKE",
+          "font": "13px",
+          "rect": {
+            "x": 1184,
+            "y": 514,
+            "width": 70,
+            "height": 70,
+            "top": 514,
+            "right": 1254,
+            "bottom": 584,
+            "left": 1184
+          }
+        },
+        {
+          "label": "FORM",
+          "font": "13px",
+          "rect": {
+            "x": 1190,
+            "y": 438,
+            "width": 60,
+            "height": 60,
+            "top": 438,
+            "right": 1250,
+            "bottom": 498,
+            "left": 1190
+          }
+        },
+        {
+          "label": "II",
+          "font": "16px",
+          "rect": {
+            "x": 1214,
+            "y": 10,
+            "width": 52,
+            "height": 52,
+            "top": 10,
+            "right": 1266,
+            "bottom": 62,
+            "left": 1214
+          }
+        },
+        {
+          "label": "CAM",
+          "font": "11px",
+          "rect": {
+            "x": 1148,
+            "y": 10,
+            "width": 48,
+            "height": 48,
+            "top": 10,
+            "right": 1196,
+            "bottom": 58,
+            "left": 1148
+          }
+        }
+      ],
+      "thrustCd": 0,
+      "queued": false
+    },
+    {
+      "viewport": "wide",
+      "state": "recovering",
+      "text": "POKE 0.5s",
+      "font": "9.8496px",
+      "lineHeight": "normal",
+      "color": "rgb(239, 230, 201)",
+      "background": "linear-gradient(90deg, rgb(103, 78, 32) 0%, rgb(36, 26, 44) 0px)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "rect": {
+        "x": 14,
+        "y": 117.4375,
+        "width": 65.1875,
+        "height": 20.90625,
+        "top": 117.4375,
+        "right": 79.1875,
+        "bottom": 138.34375,
+        "left": 14
+      },
+      "progress": "0",
+      "buttons": [
+        {
+          "label": "JUMP",
+          "font": "17px",
+          "rect": {
+            "x": 1162,
+            "y": 598,
+            "width": 96,
+            "height": 96,
+            "top": 598,
+            "right": 1258,
+            "bottom": 694,
+            "left": 1162
+          }
+        },
+        {
+          "label": "POKE",
+          "font": "13px",
+          "rect": {
+            "x": 1066,
+            "y": 616,
+            "width": 82,
+            "height": 82,
+            "top": 616,
+            "right": 1148,
+            "bottom": 698,
+            "left": 1066
+          }
+        },
+        {
+          "label": "BRAKE",
+          "font": "13px",
+          "rect": {
+            "x": 1184,
+            "y": 514,
+            "width": 70,
+            "height": 70,
+            "top": 514,
+            "right": 1254,
+            "bottom": 584,
+            "left": 1184
+          }
+        },
+        {
+          "label": "FORM",
+          "font": "13px",
+          "rect": {
+            "x": 1190,
+            "y": 438,
+            "width": 60,
+            "height": 60,
+            "top": 438,
+            "right": 1250,
+            "bottom": 498,
+            "left": 1190
+          }
+        },
+        {
+          "label": "II",
+          "font": "16px",
+          "rect": {
+            "x": 1214,
+            "y": 10,
+            "width": 52,
+            "height": 52,
+            "top": 10,
+            "right": 1266,
+            "bottom": 62,
+            "left": 1214
+          }
+        },
+        {
+          "label": "CAM",
+          "font": "11px",
+          "rect": {
+            "x": 1148,
+            "y": 10,
+            "width": 48,
+            "height": 48,
+            "top": 10,
+            "right": 1196,
+            "bottom": 58,
+            "left": 1148
+          }
+        }
+      ],
+      "thrustCd": 0.5,
+      "queued": false
+    },
+    {
+      "viewport": "wide",
+      "state": "queued",
+      "text": "POKE QUEUED",
+      "font": "9.8496px",
+      "lineHeight": "normal",
+      "color": "rgb(239, 230, 201)",
+      "background": "linear-gradient(90deg, rgb(103, 78, 32) 83.3333%, rgb(36, 26, 44) 0px)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "rect": {
+        "x": 14,
+        "y": 117.4375,
+        "width": 84.234375,
+        "height": 20.90625,
+        "top": 117.4375,
+        "right": 98.234375,
+        "bottom": 138.34375,
+        "left": 14
+      },
+      "progress": "0.8333333333333331",
+      "buttons": [
+        {
+          "label": "JUMP",
+          "font": "17px",
+          "rect": {
+            "x": 1162,
+            "y": 598,
+            "width": 96,
+            "height": 96,
+            "top": 598,
+            "right": 1258,
+            "bottom": 694,
+            "left": 1162
+          }
+        },
+        {
+          "label": "POKE",
+          "font": "13px",
+          "rect": {
+            "x": 1066,
+            "y": 616,
+            "width": 82,
+            "height": 82,
+            "top": 616,
+            "right": 1148,
+            "bottom": 698,
+            "left": 1066
+          }
+        },
+        {
+          "label": "BRAKE",
+          "font": "13px",
+          "rect": {
+            "x": 1184,
+            "y": 514,
+            "width": 70,
+            "height": 70,
+            "top": 514,
+            "right": 1254,
+            "bottom": 584,
+            "left": 1184
+          }
+        },
+        {
+          "label": "FORM",
+          "font": "13px",
+          "rect": {
+            "x": 1190,
+            "y": 438,
+            "width": 60,
+            "height": 60,
+            "top": 438,
+            "right": 1250,
+            "bottom": 498,
+            "left": 1190
+          }
+        },
+        {
+          "label": "II",
+          "font": "16px",
+          "rect": {
+            "x": 1214,
+            "y": 10,
+            "width": 52,
+            "height": 52,
+            "top": 10,
+            "right": 1266,
+            "bottom": 62,
+            "left": 1214
+          }
+        },
+        {
+          "label": "CAM",
+          "font": "11px",
+          "rect": {
+            "x": 1148,
+            "y": 10,
+            "width": 48,
+            "height": 48,
+            "top": 10,
+            "right": 1196,
+            "bottom": 58,
+            "left": 1148
+          }
+        }
+      ],
+      "thrustCd": 0.08333333333333343,
+      "queued": true
+    },
+    {
+      "viewport": "wide",
+      "state": "ready-again",
+      "text": "POKE READY",
+      "font": "9.8496px",
+      "lineHeight": "normal",
+      "color": "rgb(239, 230, 201)",
+      "background": "linear-gradient(90deg, rgb(103, 78, 32) 100%, rgb(36, 26, 44) 0px)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "rect": {
+        "x": 14,
+        "y": 117.4375,
+        "width": 76.296875,
+        "height": 20.90625,
+        "top": 117.4375,
+        "right": 90.296875,
+        "bottom": 138.34375,
+        "left": 14
+      },
+      "progress": "1",
+      "buttons": [
+        {
+          "label": "JUMP",
+          "font": "17px",
+          "rect": {
+            "x": 1162,
+            "y": 598,
+            "width": 96,
+            "height": 96,
+            "top": 598,
+            "right": 1258,
+            "bottom": 694,
+            "left": 1162
+          }
+        },
+        {
+          "label": "POKE",
+          "font": "13px",
+          "rect": {
+            "x": 1066,
+            "y": 616,
+            "width": 82,
+            "height": 82,
+            "top": 616,
+            "right": 1148,
+            "bottom": 698,
+            "left": 1066
+          }
+        },
+        {
+          "label": "BRAKE",
+          "font": "13px",
+          "rect": {
+            "x": 1184,
+            "y": 514,
+            "width": 70,
+            "height": 70,
+            "top": 514,
+            "right": 1254,
+            "bottom": 584,
+            "left": 1184
+          }
+        },
+        {
+          "label": "FORM",
+          "font": "13px",
+          "rect": {
+            "x": 1190,
+            "y": 438,
+            "width": 60,
+            "height": 60,
+            "top": 438,
+            "right": 1250,
+            "bottom": 498,
+            "left": 1190
+          }
+        },
+        {
+          "label": "II",
+          "font": "16px",
+          "rect": {
+            "x": 1214,
+            "y": 10,
+            "width": 52,
+            "height": 52,
+            "top": 10,
+            "right": 1266,
+            "bottom": 62,
+            "left": 1214
+          }
+        },
+        {
+          "label": "CAM",
+          "font": "11px",
+          "rect": {
+            "x": 1148,
+            "y": 10,
+            "width": 48,
+            "height": 48,
+            "top": 10,
+            "right": 1196,
+            "bottom": 58,
+            "left": 1148
+          }
+        }
+      ],
+      "thrustCd": -0.016666666666666562,
+      "queued": false
+    }
+  ]
+}

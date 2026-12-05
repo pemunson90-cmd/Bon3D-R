@@ -1,0 +1,47 @@
+{
+  "keyboard": {
+    "pos": {
+      "x": 174.7,
+      "y": 4.763859254858806,
+      "z": -66.66666666666555
+    },
+    "health": 4
+  },
+  "unassisted": {
+    "pos": {
+      "x": 164.85,
+      "y": -2.8200000000000003,
+      "z": -79.5
+    },
+    "collected": false,
+    "capabilities": [
+      "roll",
+      "bounce",
+      "charge",
+      "thrust",
+      "stand",
+      "heart"
+    ]
+  },
+  "bypass": {
+    "pos": {
+      "x": 178.6,
+      "y": 0.4000000000000002,
+      "z": -77.6384492324329
+    },
+    "grounded": true,
+    "open": false
+  },
+  "reloadCrossing": {
+    "open": true,
+    "pos": {
+      "x": 171.96575105652704,
+      "y": 9.4,
+      "z": -79.50111160296018
+    },
+    "grounded": true
+  },
+  "artifact": "C:\\Users\\Archi\\Documents\\Codex Homebase C\\Dot-Queue-Bon3D-Quay\\build\\Bon3D-R-Quay-Ledger-Stair-20261202.html",
+  "sha256": "949437889def74adfea6341e1d717129541b132c79b13c606bf24dac2e0f1f63",
+  "method": "Offline browser, actual Continue and W key first-flight ascent; synthetic imported save without Wing, debug placement for jump probes and camera views. Camera remains production orbit, no fixed view."
+}

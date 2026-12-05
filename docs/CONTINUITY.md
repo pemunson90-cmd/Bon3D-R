@@ -97,3 +97,26 @@ In this local experiment, Count Ledger can see his porter's trolley reach Receiv
 ## Counting Room in the local review candidate
 
 The bank teller is Nell's sister and asks for the porter's book trolley to be pushed to the scale. The wicket opens onto the quay; after the grown quay route supplies the books, their weight allows a trip to the bank roof. These are authored local candidate facts inherited from the Counting Room source, not new predecessor canon or an animated porter/lift simulation. [Review provenance](checkpoints/feature-review-20261202.md). Other four features add no new lore.
+
+
+## Local quay checkpoint, 2 December 2026
+
+Quay Return adds no quest or predecessor lore. Receiving roof details are provisional local architecture; existing crown-seed and Counting Room facts stand. See checkpoints/quay-return-20261202.md.
+
+
+## Quay input parity, 2 December 2026
+
+Quay Input Parity changes input presentation behavior only. No quest, character, world or predecessor lore added; existing quay and Counting Room facts remain. See checkpoints/quay-input-parity-20261202.md.
+
+
+## Readable Poke, 2 December 2026
+
+Readable Poke introduces no content or lore. This is presentation of an existing action state; quay and Counting Room continuity remain unchanged. See checkpoints/quay-readable-poke-20261202.md.
+
+## Quay ledger stair, 2 December 2026
+
+The bank porter stair connects the quay to the existing bank roof after its roof-side latch is opened. An open ledger marks the switchback; the canal bookrest holds an optional fragment reachable using Bone Wing. This extends the existing bank books/porter setting without a new character, district or quest. Local candidate, not owner-accepted canon. See checkpoints/quay-ledger-stair-20261202.md.
+
+## Necropolis levels and parcels, 2 December 2026
+
+The bank's existing book lift now has visible lifting gear above its Counting Room entrance, paired with the ledger stair. A compact parcel cage behind the Dead Letter Office holds an optional fragment behind an existing-style heart latch. No new district, character, quest or finale. Local candidate details, not owner-accepted canon. See checkpoints/quay-levels-parcels-20261202.md.

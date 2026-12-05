@@ -1,0 +1,178 @@
+{
+  "entry": {
+    "pos": {
+      "x": 179.15502394461532,
+      "y": 0.4000000000000002,
+      "z": -60.50617156035007
+    },
+    "feet": 1.6653345369377348e-16,
+    "grounded": true,
+    "health": 4
+  },
+  "stairApproach": [
+    {
+      "pos": {
+        "x": 176.55342386866187,
+        "y": 0.4000000000000002,
+        "z": -67.84921066073765
+      },
+      "feet": 1.6653345369377348e-16,
+      "grounded": true,
+      "health": 4
+    },
+    {
+      "pos": {
+        "x": 176.50080208476146,
+        "y": 0.4000000000000002,
+        "z": -77.84760007746418
+      },
+      "feet": 1.6653345369377348e-16,
+      "grounded": true,
+      "health": 4,
+      "prompt": "Read"
+    },
+    {
+      "pos": {
+        "x": 174.86316265548697,
+        "y": 0.42500000000000004,
+        "z": -77.98619172186248
+      },
+      "feet": 0.025000000000000022,
+      "grounded": true,
+      "health": 4,
+      "prompt": "Read"
+    },
+    {
+      "pos": {
+        "x": 174.70208043718702,
+        "y": 4.800000000000001,
+        "z": -66.15283226982733
+      },
+      "feet": 4.4,
+      "grounded": true,
+      "health": 4
+    },
+    {
+      "pos": {
+        "x": 171.95894364315888,
+        "y": 4.800000000000001,
+        "z": -66.00197630119459
+      },
+      "feet": 4.4,
+      "grounded": true,
+      "health": 4
+    },
+    {
+      "pos": {
+        "x": 171.8018197637686,
+        "y": 9.4,
+        "z": -79.34545959821685
+      },
+      "feet": 9,
+      "grounded": true,
+      "health": 4
+    },
+    {
+      "pos": {
+        "x": 176.34003921645433,
+        "y": 9.4,
+        "z": -79.49473830238182
+      },
+      "feet": 9,
+      "grounded": true,
+      "health": 4
+    }
+  ],
+  "lift": {
+    "entrance": "Enter the counting room",
+    "lift": "Ride the book lift to the roof",
+    "pos": {
+      "x": 185,
+      "y": 9.4,
+      "z": -81
+    },
+    "feet": 9,
+    "grounded": true,
+    "health": 4
+  },
+  "return": [
+    {
+      "pos": {
+        "x": 171.96168533281275,
+        "y": 9.4,
+        "z": -79.50096409062962
+      },
+      "feet": 9,
+      "grounded": true,
+      "health": 4
+    },
+    {
+      "pos": {
+        "x": 171.80185595181536,
+        "y": 4.800000000000001,
+        "z": -66.15497471771874
+      },
+      "feet": 4.4,
+      "grounded": true,
+      "health": 4
+    },
+    {
+      "pos": {
+        "x": 174.5416131596114,
+        "y": 4.800000000000001,
+        "z": -66.00195091868021
+      },
+      "feet": 4.4,
+      "grounded": true,
+      "health": 4
+    },
+    {
+      "pos": {
+        "x": 174.69795968023183,
+        "y": 0.42500000000000004,
+        "z": -77.84544260962225
+      },
+      "feet": 0.025000000000000022,
+      "grounded": true,
+      "health": 4,
+      "prompt": "Read"
+    },
+    {
+      "pos": {
+        "x": 176.33662785395225,
+        "y": 0.4000000000000002,
+        "z": -77.98598789811938
+      },
+      "feet": 1.6653345369377348e-16,
+      "grounded": true,
+      "health": 4,
+      "prompt": "Read"
+    },
+    {
+      "pos": {
+        "x": 176.4974996931787,
+        "y": 0.4000000000000002,
+        "z": -68.15282919557156
+      },
+      "feet": 1.6653345369377348e-16,
+      "grounded": true,
+      "health": 4
+    },
+    {
+      "pos": {
+        "x": 178.9493859945998,
+        "y": 0.40000000000000024,
+        "z": -60.654781334961285
+      },
+      "feet": 2.220446049250313e-16,
+      "grounded": true,
+      "health": 4
+    }
+  ],
+  "sourceSlotsUntouched": true,
+  "errors": [],
+  "externalRequests": [],
+  "artifact": "C:\\Users\\Archi\\Documents\\Codex Homebase C\\Dot-Queue-Bon3D-Quay\\build\\Bon3D-R-Quay-Levels-Parcels-20261202.html",
+  "sha256": "501b89a5155b3ce97394b7f9df6993f9c5a036608732c1244d737a59d176c312",
+  "method": "Offline Chrome WebGL2, actual Continue, synthetic prior save, production motor walks from Crypt station through both entrances and actual interior book lift; camera yaw/pitch chosen for matched vantage, no fixed camera or teleports in route."
+}

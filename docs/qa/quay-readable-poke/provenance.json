@@ -1,0 +1,66 @@
+{
+  "base": "f8708f58a91a5af5758a6ba92cd058ce39db1c55",
+  "unchangedArtifacts": [
+    {
+      "path": "build/Bon3D-R-Campaign.html",
+      "sha256": "8534e35043f686805e0334aa29e303bf3f38b657df1e5cf52ee717971350b519"
+    },
+    {
+      "path": "build/Bon3D-R-Five-Feature-Review-20261202.html",
+      "sha256": "67bc1a416d971289b2574bded35ebdfe65f8df8b6e00ab3e5277177a2bd2f970"
+    },
+    {
+      "path": "build/Bon3D-R-Mourning-Wood.html",
+      "sha256": "852799dbfe29fb03d2183c607fe3e9671d71f81c610c01a450231b7e7d1687c3"
+    },
+    {
+      "path": "build/Bon3D-R-Plot-Twist.html",
+      "sha256": "028ee9428a771ce676b0ccb1c0a554b3ae5db3023bc82e7cd9944e4863f440a2"
+    },
+    {
+      "path": "build/Bon3D-R-Quay-Input-Parity-20261202.html",
+      "sha256": "0626e4e9ddaf2e6a85e3e201501622cff0691cdecf239972a6b882d1f1fa333d"
+    },
+    {
+      "path": "build/Bon3D-R-Quay-Return-20261202.html",
+      "sha256": "c78d211a60ec6a4d9763767abb90345c428aedae0cf7d412f47d660c60c12fb2"
+    },
+    {
+      "path": "build/Bon3D-R-Quay-Return-Final-20261202.html",
+      "sha256": "45e6440f7f5a31cd3ae40c8f02ea2b3ecfaedf7d8699e3923bc1dabbb032f55f"
+    },
+    {
+      "path": "build/Bon3D-R.html",
+      "sha256": "a0219708c98d2fb234842ffccd18edb5e6ee386619b3def889da1c36acf852b3"
+    }
+  ],
+  "unchangedSource": [
+    "src/input/input.ts",
+    "src/input/touch-layout.ts",
+    "src/sim/bell-gardens.ts",
+    "src/sim/bosses.ts",
+    "src/sim/cart.ts",
+    "src/sim/civic.ts",
+    "src/sim/colliders.ts",
+    "src/sim/combat.ts",
+    "src/sim/commons.ts",
+    "src/sim/counting-room.ts",
+    "src/sim/expansion-types.ts",
+    "src/sim/game.ts",
+    "src/sim/interiors.ts",
+    "src/sim/last-bell-common.ts",
+    "src/sim/level.ts",
+    "src/sim/math.ts",
+    "src/sim/player.ts",
+    "src/sim/rail.ts",
+    "src/sim/save.ts",
+    "src/sim/terrain.ts",
+    "src/sim/tributary.ts",
+    "src/ui/ui.ts",
+    "src/ui/settings.ts",
+    "src/render/camera.ts"
+  ],
+  "pokeFixPreserved": true,
+  "touchButtonRectsAndLabelsByteEquivalent": true,
+  "cueStatesAndCooldownValuesEquivalent": true
+}

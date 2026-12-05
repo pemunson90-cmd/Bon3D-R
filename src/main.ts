@@ -43,7 +43,22 @@ async function boot() {
   }
   console.info(`[Bon3D/R] renderer backend: ${gfx.info.backend} | adapter: ${gfx.info.adapter} | three r${gfx.info.three}${gfx.info.note ? ' | ' + gfx.info.note : ''}`);
 
-  const game = new Game(tributaryStorage(kv, 'feature-review-20261202.', 'tributary.'));
+  const reviewPrefix = 'feature-review-20261202.';
+  const importPrefix = kv.getItem(reviewPrefix + 'bon3dr.save.v1') || kv.getItem(reviewPrefix + 'bon3dr.save.bak')
+    ? reviewPrefix : 'tributary.';
+  const quayPrefix = 'quay-return-20261202.';
+  const candidateImport = kv.getItem(quayPrefix + 'bon3dr.save.v1') || kv.getItem(quayPrefix + 'bon3dr.save.bak')
+    ? quayPrefix : importPrefix;
+  const inputPrefix = 'quay-input-parity-20261202.';
+  const readableImport = kv.getItem(inputPrefix + 'bon3dr.save.v1') || kv.getItem(inputPrefix + 'bon3dr.save.bak')
+    ? inputPrefix : candidateImport;
+  const readablePrefix = 'quay-readable-poke-20261202.';
+  const stairImport = kv.getItem(readablePrefix + 'bon3dr.save.v1') || kv.getItem(readablePrefix + 'bon3dr.save.bak')
+    ? readablePrefix : readableImport;
+  const stairPrefix = 'quay-ledger-stair-20261202.';
+  const levelsImport = kv.getItem(stairPrefix + 'bon3dr.save.v1') || kv.getItem(stairPrefix + 'bon3dr.save.bak')
+    ? stairPrefix : stairImport;
+  const game = new Game(tributaryStorage(kv, 'quay-levels-parcels-20261202.', levelsImport));
   const world = new WorldView(game);
   const cam = new CameraRig();
   const input = new Input(canvas, touchRoot);
@@ -115,7 +130,8 @@ async function boot() {
   document.addEventListener('fullscreenchange', () => setTimeout(resize, 80));
   app.applySettings();
 
-  input.onDevice = () => { game.player.cancelPendingPoke(); ui.refreshLabels(); };
+  // Device labels are presentation, not a gameplay interruption. Mixed input keeps accepted presses.
+  input.onDevice = () => { ui.refreshLabels(); };
   input.onGesture = () => { void audio.unlock(); };
   input.onPad = (on, id) => ui.toast(on ? `Controller connected: ${id.split('(')[0].trim()}` : 'Controller disconnected.', 'sys');
   gfx.onLost = msg => {

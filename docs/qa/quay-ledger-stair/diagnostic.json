@@ -1,0 +1,249 @@
+{
+  "entry": {
+    "pos": {
+      "x": 185,
+      "y": 9.4,
+      "z": -81
+    },
+    "feet": 9,
+    "grounded": true,
+    "checkpoint": "cp_counting_roof",
+    "health": 4
+  },
+  "closed": {
+    "path": [
+      {
+        "pos": {
+          "x": 174.7022984187633,
+          "y": 4.800000000000001,
+          "z": -66.16956219623367
+        },
+        "feet": 4.4,
+        "grounded": true,
+        "checkpoint": "cp_counting_roof",
+        "health": 4
+      },
+      {
+        "pos": {
+          "x": 171.96612271873113,
+          "y": 4.800000000000001,
+          "z": -66.00970545718187
+        },
+        "feet": 4.4,
+        "grounded": true,
+        "checkpoint": "cp_counting_roof",
+        "health": 4
+      },
+      {
+        "pos": {
+          "x": 171.80205045480477,
+          "y": 9.4,
+          "z": -79.33348912494034
+        },
+        "feet": 9,
+        "grounded": true,
+        "checkpoint": "cp_counting_roof",
+        "health": 4
+      },
+      {
+        "pos": {
+          "x": 176.34002472213615,
+          "y": 9.4,
+          "z": -79.4943299468739
+        },
+        "feet": 9,
+        "grounded": true,
+        "checkpoint": "cp_counting_roof",
+        "health": 4
+      }
+    ],
+    "stop": {
+      "pos": {
+        "x": 177.17,
+        "y": 9.4,
+        "z": -79.4943299468739
+      },
+      "feet": 9,
+      "grounded": true,
+      "checkpoint": "cp_counting_roof",
+      "health": 4
+    },
+    "open": false
+  },
+  "unlock": {
+    "label": "Pull lever",
+    "open": true,
+    "pos": {
+      "pos": {
+        "x": 181.35647879064226,
+        "y": 9.4,
+        "z": -79.5617679436746
+      },
+      "feet": 9,
+      "grounded": true,
+      "checkpoint": "cp_counting_roof",
+      "health": 4
+    }
+  },
+  "descent": [
+    {
+      "pos": {
+        "x": 179.3663562392602,
+        "y": 9.4,
+        "z": -79.5047649357189
+      },
+      "feet": 9,
+      "grounded": true,
+      "checkpoint": "cp_counting_roof",
+      "health": 4
+    },
+    {
+      "pos": {
+        "x": 171.96520051385568,
+        "y": 9.4,
+        "z": -79.50010403552307
+      },
+      "feet": 9,
+      "grounded": true,
+      "checkpoint": "cp_counting_roof",
+      "health": 4
+    },
+    {
+      "pos": {
+        "x": 171.80205671681807,
+        "y": 4.800000000000001,
+        "z": -66.16807387802129
+      },
+      "feet": 4.4,
+      "grounded": true,
+      "checkpoint": "cp_counting_roof",
+      "health": 4
+    },
+    {
+      "pos": {
+        "x": 174.53457937919626,
+        "y": 4.800000000000001,
+        "z": -66.00959400599885
+      },
+      "feet": 4.4,
+      "grounded": true,
+      "checkpoint": "cp_counting_roof",
+      "health": 4
+    },
+    {
+      "pos": {
+        "x": 174.69770234135837,
+        "y": 0.4000000000000002,
+        "z": -77.83345570936675
+      },
+      "feet": 1.6653345369377348e-16,
+      "grounded": true,
+      "checkpoint": "cp_counting_roof",
+      "health": 4
+    },
+    {
+      "pos": {
+        "x": 176.33651400426157,
+        "y": 0.4000000000000002,
+        "z": -77.98489280665808
+      },
+      "feet": 1.6653345369377348e-16,
+      "grounded": true,
+      "checkpoint": "cp_counting_roof",
+      "health": 4
+    }
+  ],
+  "ascent": [
+    {
+      "pos": {
+        "x": 174.86310261332784,
+        "y": 0.40000000000000024,
+        "z": -77.99849434669812
+      },
+      "feet": 2.220446049250313e-16,
+      "grounded": true,
+      "checkpoint": "cp_counting_roof",
+      "health": 4
+    },
+    {
+      "pos": {
+        "x": 174.7022814090269,
+        "y": 4.800000000000001,
+        "z": -66.16782976528768
+      },
+      "feet": 4.4,
+      "grounded": true,
+      "checkpoint": "cp_counting_roof",
+      "health": 4
+    },
+    {
+      "pos": {
+        "x": 171.96610974523054,
+        "y": 4.800000000000001,
+        "z": -66.00960560180945
+      },
+      "feet": 4.4,
+      "grounded": true,
+      "checkpoint": "cp_counting_roof",
+      "health": 4
+    },
+    {
+      "pos": {
+        "x": 171.8020504753249,
+        "y": 9.4,
+        "z": -79.33347322098024
+      },
+      "feet": 9,
+      "grounded": true,
+      "checkpoint": "cp_counting_roof",
+      "health": 4
+    },
+    {
+      "pos": {
+        "x": 181.03486785449707,
+        "y": 9.4,
+        "z": -79.49707394424377
+      },
+      "feet": 9,
+      "grounded": true,
+      "checkpoint": "cp_counting_roof",
+      "health": 4
+    },
+    {
+      "pos": {
+        "x": 184.84442240964387,
+        "y": 9.4,
+        "z": -80.94103056199447
+      },
+      "feet": 9,
+      "grounded": true,
+      "checkpoint": "cp_counting_roof",
+      "health": 4
+    }
+  ],
+  "reward": {
+    "glided": true,
+    "collected": true,
+    "pos": {
+      "x": 160.0536545934781,
+      "y": 8.172321425945167,
+      "z": -79.50105963357646
+    },
+    "feet": 7.772321425945167,
+    "grounded": true,
+    "checkpoint": "cp_counting_roof",
+    "health": 4
+  },
+  "rewardReturn": {
+    "glided": true,
+    "pos": {
+      "x": 173.56781243079016,
+      "y": 5.257921115445762,
+      "z": -79.50105963357646
+    },
+    "feet": 4.8579211154457616,
+    "grounded": false,
+    "checkpoint": "cp_counting_roof",
+    "health": 4
+  }
+}

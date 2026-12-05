@@ -150,3 +150,32 @@ Keep the 21eed39 campaign HTML and receipts pinned. Reuse the original forest st
 ## Independent feature review, 2 December 2026
 
 Retain all five requested feature heads in an isolated review candidate. Compose private storage using feature-review-20261202. with copied forest/campaign import. Preserve original artifacts and branch refs. Recommend a quay composition follow-up; do not change geography or prompt priority from scripted navigation evidence alone. [Exact heads, causes and verdicts](docs/checkpoints/feature-review-20261202.md). No shared integration or release authorized.
+
+
+## Local quay checkpoint, 2 December 2026
+
+Quay return candidate: pair the dry planter with Receiving using an overrideable local auto-camera cue and stepped copper roof edge. Preserve all five features and every route/quest flag. Details and precedent limits: docs/checkpoints/quay-return-20261202.md.
+
+After clean checkpoint 43140ac, rotate only the existing timber return heading west toward the open quay approach. No transport prompt priority, destination, quest or region changes. Final evidence is linked in the quay checkpoint.
+
+
+## Quay input parity, 2 December 2026
+
+Quay input parity: device-label changes refresh UI only; they do not cancel an accepted Poke. Actual gameplay interruptions still cancel. Paired real-browser traces demonstrated the lost action under three mixed-input handoffs. No combat or input timing changes. See docs/checkpoints/quay-input-parity-20261202.md.
+
+
+## Readable Poke, 2 December 2026
+
+Readable Poke: measured 9.36 CSS px gameplay status at compact sizes warrants a 24 px minimum cue and conditional toast clearance, guided by Xbox XAG 101. No action target, binding, timing or camera change. See docs/checkpoints/quay-readable-poke-20261202.md.
+
+## Quay ledger stair, 2 December 2026
+
+Use the owner-authorized same-scene rooftop/quay fallback because the adjacent Industrial session is active. Supported narrow switchback, roof-side latch, open-ledger turn landmark and separate optional Bone Wing bookrest. No new district, Bell theme, oversized floor, ability binding or quest. See docs/checkpoints/quay-ledger-stair-20261202.md.
+
+## Necropolis vertical reading, 2 December 2026
+
+Expose the existing Counting Room book lift with a physical exterior hoist silhouette and lit threshold, paired with the ledger stair from the Crypt approach. Keep the existing lift interaction inside. The chosen view uses the normal orbit camera, not a forced shot. Continue with an existing Heart On parcel cage in the west-office nook after this navigation checkpoint. See docs/checkpoints/quay-levels-parcels-20261202.md.
+
+## Optional parcel return, 2 December 2026
+
+Reuse Heart On for a small parcel cage behind the Dead Letter Office. The existing heart latch and visible fragment make the return legible without new text, menus or ability design. Keep the office/canal approaches and original quests. One optional fragment is the concrete reward; stable old progress IDs remain. See docs/checkpoints/quay-levels-parcels-20261202.md.

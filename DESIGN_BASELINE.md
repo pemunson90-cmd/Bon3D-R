@@ -199,3 +199,20 @@ The local candidate adds the Necropolis postal route and office-to-attic parcel 
 ## Local five-feature review candidate
 
 The separate review artifact combines proportional airborne torso steering, Counting Room trolley/wicket/lift, Timber Run destination loads, root-seating feedback and continuous Francis charge geometry. Existing progression, root routes and schema 1 remain. [Current candidate and limits](docs/checkpoints/feature-review-20261202.md). This does not redefine the public baseline or assert owner acceptance.
+
+
+## Local quay checkpoint, 2 December 2026
+
+Local Quay Return candidate retains the five-feature baseline and changes quay composition only. Named standalone, save namespace and evidence: docs/checkpoints/quay-return-20261202.md.
+
+Final local artifact: build/Bon3D-R-Quay-Return-Final-20261202.html. It adds the west-facing timber arrival to checkpoint 43140ac; the checkpoint file remains preserved.
+
+
+## Quay input parity, 2 December 2026
+
+Local Quay Input Parity retains Quay Return Final and all five features. Mixed-device movement/camera no longer discards an accepted pending thrust. New isolated prefix quay-input-parity-20261202. and named standalone; schema unchanged.
+
+
+## Readable Poke, 2 December 2026
+
+Quay Readable Poke is the local input-parity continuation: enlarged existing Poke status and compact notification clearance only, plus unique build/save namespace. All five integrated features and prior mixed-input fix remain.

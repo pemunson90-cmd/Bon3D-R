@@ -1,0 +1,32 @@
+{
+  "base": "ff372203d3f48b5f69937191d0b59680ba389cff",
+  "branch": "codex/dot-queue-bon3d-quay-20261202",
+  "location": "C:\\Users\\Archi\\Documents\\Codex Homebase C\\Dot-Queue-Bon3D-Quay",
+  "priorArtifacts": [
+    {
+      "path": "build/Bon3D-R-Campaign.html",
+      "sha256": "8534e35043f686805e0334aa29e303bf3f38b657df1e5cf52ee717971350b519",
+      "byteIdentical": true
+    },
+    {
+      "path": "build/Bon3D-R-Five-Feature-Review-20261202.html",
+      "sha256": "67bc1a416d971289b2574bded35ebdfe65f8df8b6e00ab3e5277177a2bd2f970",
+      "byteIdentical": true
+    },
+    {
+      "path": "build/Bon3D-R-Mourning-Wood.html",
+      "sha256": "852799dbfe29fb03d2183c607fe3e9671d71f81c610c01a450231b7e7d1687c3",
+      "byteIdentical": true
+    },
+    {
+      "path": "build/Bon3D-R-Plot-Twist.html",
+      "sha256": "028ee9428a771ce676b0ccb1c0a554b3ae5db3023bc82e7cd9944e4863f440a2",
+      "byteIdentical": true
+    },
+    {
+      "path": "build/Bon3D-R.html",
+      "sha256": "a0219708c98d2fb234842ffccd18edb5e6ee386619b3def889da1c36acf852b3",
+      "byteIdentical": true
+    }
+  ]
+}

@@ -24,6 +24,11 @@ export function tributaryProp(type: string) {
     case 'tributary_shelf':
       return [at(cyl(.42,.65,1.4,9,0x77584d),0,.7,0),
         ...[0,1,2].map(i=>at(sph(.69,0xd59972),Math.cos(i*2)*.34,.58+i*.32,Math.sin(i*2)*.34,0,i,0,1,.28,.73))];
+    case 'tributary_quay_bed':
+      return [at(box(2.3,.09,2.1,0x463727),0,.18,0),
+        ...[-1,1].flatMap(k=>[at(box(2.45,.28,.16,0x9c8965),0,.14,k*1.03),
+          at(box(.16,.28,1.95,0x9c8965),k*1.14,.14,0)]),
+        at(box(.12,.02,.8,0x241e1b),-.3,.23,.35,0,.65)];
     case 'tributary_bed':
       return [at(sph(1.25,0x463727),0,.06,0,0,0,0,1,.13,.7),
         ...[-1,1].map(k=>at(box(2.1,.14,.10,0x9c8965),0,.12,k*.64))];

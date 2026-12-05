@@ -1,0 +1,230 @@
+{
+  "artifact": "C:\\Users\\Archi\\Documents\\Codex Homebase C\\Dot-Queue-Bon3D-Quay\\build\\Bon3D-R-Quay-Levels-Parcels-20261202.html",
+  "sha256": "501b89a5155b3ce97394b7f9df6993f9c5a036608732c1244d737a59d176c312",
+  "method": "Offline Chrome WebGL2, two disposable synthetic progress profiles before and after Heart On. Actual Continue and Q key, production motor walks, no teleports in nook route. Later ability is fixture setup, not a played boss victory.",
+  "results": [
+    {
+      "later": false,
+      "approach": {
+        "pos": {
+          "x": 146.84505958966855,
+          "y": 0.4000000000000002,
+          "z": -77.09599735334035
+        },
+        "feet": 1.6653345369377348e-16,
+        "grounded": true,
+        "health": 4,
+        "open": false,
+        "reward": false
+      },
+      "closed": {
+        "pos": {
+          "x": 149.28,
+          "y": 0.40000000000000024,
+          "z": -77.09599735334035
+        },
+        "feet": 2.220446049250313e-16,
+        "grounded": true,
+        "health": 4,
+        "open": false,
+        "reward": false
+      },
+      "ability": {
+        "pos": {
+          "x": 149.28,
+          "y": 0.40000000000000024,
+          "z": -77.09599735334035
+        },
+        "feet": 2.220446049250313e-16,
+        "grounded": true,
+        "health": 4,
+        "open": false,
+        "reward": false
+      },
+      "alternativeApproach": [
+        {
+          "pos": {
+            "x": 147.00839337695734,
+            "y": 0.4000000000000002,
+            "z": -79.84728343453483
+          },
+          "feet": 1.6653345369377348e-16,
+          "grounded": true,
+          "health": 4,
+          "open": false,
+          "reward": false
+        },
+        {
+          "pos": {
+            "x": 153.8463169050385,
+            "y": 0.40000000000000024,
+            "z": -79.996643124292
+          },
+          "feet": 2.220446049250313e-16,
+          "grounded": true,
+          "health": 4,
+          "open": false,
+          "reward": false
+        },
+        {
+          "pos": {
+            "x": 154.9671562432035,
+            "y": 0.4000000000000002,
+            "z": -74.65648180229064
+          },
+          "feet": 1.6653345369377348e-16,
+          "grounded": true,
+          "health": 4,
+          "open": false,
+          "reward": false
+        },
+        {
+          "pos": {
+            "x": 155.9558216877272,
+            "y": 0.4000000000000002,
+            "z": -71.15640041760267
+          },
+          "feet": 1.6653345369377348e-16,
+          "grounded": true,
+          "health": 4,
+          "open": false,
+          "reward": false
+        }
+      ],
+      "priorSlotsUntouched": true,
+      "errors": [],
+      "requests": []
+    },
+    {
+      "later": true,
+      "approach": {
+        "pos": {
+          "x": 146.84505958966855,
+          "y": 0.4000000000000002,
+          "z": -77.09599735334035
+        },
+        "feet": 1.6653345369377348e-16,
+        "grounded": true,
+        "health": 4,
+        "open": false,
+        "reward": false
+      },
+      "closed": {
+        "pos": {
+          "x": 149.28,
+          "y": 0.40000000000000024,
+          "z": -77.09599735334035
+        },
+        "feet": 2.220446049250313e-16,
+        "grounded": true,
+        "health": 4,
+        "open": false,
+        "reward": false
+      },
+      "ability": {
+        "pos": {
+          "x": 149.28,
+          "y": 0.4000000000000002,
+          "z": -77.09599735334035
+        },
+        "feet": 1.6653345369377348e-16,
+        "grounded": true,
+        "health": 4,
+        "open": true,
+        "reward": false
+      },
+      "payoff": {
+        "pos": {
+          "x": 151.64219448880456,
+          "y": 0.4000000000000002,
+          "z": -77.0997493493245
+        },
+        "feet": 1.6653345369377348e-16,
+        "grounded": true,
+        "health": 4,
+        "open": true,
+        "reward": true
+      },
+      "exit": {
+        "pos": {
+          "x": 147.151124618794,
+          "y": 0.40000000000000024,
+          "z": -77.09999184017653
+        },
+        "feet": 2.220446049250313e-16,
+        "grounded": true,
+        "health": 4,
+        "open": true,
+        "reward": true
+      },
+      "reload": {
+        "pos": {
+          "x": 151.6392794231321,
+          "y": 0.4000000000000002,
+          "z": -77.09987016843255
+        },
+        "feet": 1.6653345369377348e-16,
+        "grounded": true,
+        "health": 4,
+        "open": true,
+        "reward": true,
+        "rewardCount": 1,
+        "oldReward": true,
+        "oldShortcut": true
+      },
+      "alternativeApproach": [
+        {
+          "pos": {
+            "x": 147.00861107327665,
+            "y": 0.40000000000000024,
+            "z": -79.84730210992046
+          },
+          "feet": 2.220446049250313e-16,
+          "grounded": true,
+          "health": 4,
+          "open": true,
+          "reward": true
+        },
+        {
+          "pos": {
+            "x": 153.84634877734317,
+            "y": 0.40000000000000024,
+            "z": -79.99664412640266
+          },
+          "feet": 2.220446049250313e-16,
+          "grounded": true,
+          "health": 4,
+          "open": true,
+          "reward": true
+        },
+        {
+          "pos": {
+            "x": 154.9671573004074,
+            "y": 0.40000000000000024,
+            "z": -74.65648111687992
+          },
+          "feet": 2.220446049250313e-16,
+          "grounded": true,
+          "health": 4,
+          "open": true,
+          "reward": true
+        },
+        {
+          "pos": {
+            "x": 155.95582176300246,
+            "y": 0.40000000000000024,
+            "z": -71.1564002818842
+          },
+          "feet": 2.220446049250313e-16,
+          "grounded": true,
+          "health": 4,
+          "open": true,
+          "reward": true
+        }
+      ],
+      "priorSlotsUntouched": true,
+      "errors": [],
+      "requests": []
+    }
+  ]
+}

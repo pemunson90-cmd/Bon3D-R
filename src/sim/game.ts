@@ -1183,7 +1183,7 @@ export class Game implements BossHost {
       consider(l.pos, 2.2, 'Pull lever', 'lever', () => {
         if (p.form !== 'upright') { this.sfx('deny'); if (!this.tut('tut_lever')) this.hint('Levers need someone tall. Stand up first.'); return; }
         this.flags.add(l.flag); this.sfx('lever', l.pos.x, l.pos.y, l.pos.z); this.save();
-        this.toast(l.id === 'lever_tower' ? 'The tower gate grinds open.' : 'The rear gate of The Big Finish creaks open.');
+        this.toast(l.id === 'lever_quay_stair' ? 'Quay stair open. Follow the ledger turn down to the water.' : l.id === 'lever_tower' ? 'The tower gate grinds open.' : 'The rear gate of The Big Finish creaks open.');
       });
     }
     for (const b of this.bossList) {

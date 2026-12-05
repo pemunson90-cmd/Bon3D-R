@@ -1,0 +1,17 @@
+{
+  "base": "48a9c8fdf129dfea6b533cc9923056b846c413cf",
+  "unchanged": {
+    "src/sim/game.ts": true,
+    "src/sim/player.ts": true,
+    "src/sim/save.ts": true,
+    "src/input/input.ts": true,
+    "src/input/touch-layout.ts": true,
+    "src/render/camera.ts": true,
+    "src/sim/civic.ts": true,
+    "src/sim/counting-room.ts": true,
+    "src/sim/tributary.ts": true,
+    "src/ui/style.css": true
+  },
+  "priorArtifactByteIdentical": true,
+  "priorArtifactSha256": "949437889def74adfea6341e1d717129541b132c79b13c606bf24dac2e0f1f63"
+}

@@ -1,0 +1,405 @@
+{
+  "artifact": "Bon3D-R-Quay-Return-Final-20261202.html",
+  "sha256": "45e6440f7f5a31cd3ae40c8f02ea2b3ecfaedf7d8699e3923bc1dabbb032f55f",
+  "priorCampaignSlotsByteIdentical": true,
+  "order": "seed first",
+  "entry": "Continue from a synthetic post-opening Crypt save in offline Chrome. Walking and Heart On via fixed-step inputs. No forest flags prefilled.",
+  "observations": [
+    {
+      "name": "Dry quay before the trip",
+      "zone": "financial",
+      "checkpoint": "cp_crypt",
+      "feet": 0,
+      "x": 176.48,
+      "flags": [],
+      "walks": [
+        false,
+        false
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Approached from the Crypt",
+      "zone": "tributary",
+      "checkpoint": "cp_tributary",
+      "feet": 0,
+      "x": 293,
+      "flags": [],
+      "walks": [
+        false,
+        false
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Missed crossing landed on the creek bed",
+      "zone": "tributary",
+      "checkpoint": "cp_tributary",
+      "feet": -3.15,
+      "x": 322.79,
+      "flags": [],
+      "walks": [
+        false,
+        false
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Planted before watering",
+      "zone": "tributary",
+      "checkpoint": "cp_tributary",
+      "feet": 0,
+      "x": 310.82,
+      "flags": [
+        "wood_planted",
+        "wood_seed"
+      ],
+      "walks": [
+        false,
+        false
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Dry planted bed restored",
+      "zone": "tributary",
+      "checkpoint": "cp_tributary",
+      "feet": 0,
+      "x": 293,
+      "flags": [
+        "wood_planted",
+        "wood_seed"
+      ],
+      "walks": [
+        false,
+        false
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Sluice watered an existing plant",
+      "zone": "tributary",
+      "checkpoint": "cp_tributary",
+      "feet": 0.12,
+      "x": 313.39,
+      "flags": [
+        "wood_planted",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        false
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "On the grown creek crossing",
+      "zone": "tributary",
+      "checkpoint": "cp_tributary",
+      "feet": 1.75,
+      "x": 322.3,
+      "flags": [
+        "wood_planted",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        false
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Back at Financial Crypt with crown seed",
+      "zone": "financial",
+      "checkpoint": "cp_crypt",
+      "feet": 0,
+      "x": 189,
+      "flags": [
+        "wood_crown",
+        "wood_planted",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        false
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Second root grew in the old quay",
+      "zone": "financial",
+      "checkpoint": "cp_crypt",
+      "feet": 0.27,
+      "x": 176.5,
+      "flags": [
+        "wood_crown",
+        "wood_planted",
+        "wood_quay_walk",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        true
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Both crossings retained on Continue",
+      "zone": "financial",
+      "checkpoint": "cp_crypt",
+      "feet": 0.48,
+      "x": 190,
+      "flags": [
+        "wood_crown",
+        "wood_planted",
+        "wood_quay_walk",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        true
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Walking over canal from the Crypt bank",
+      "zone": "civic",
+      "checkpoint": "cp_crypt",
+      "feet": 2.36,
+      "x": 167,
+      "flags": [
+        "wood_crown",
+        "wood_planted",
+        "wood_quay_walk",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        true
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Receiving roof reached on foot",
+      "zone": "civic",
+      "checkpoint": "cp_receiving",
+      "feet": 4.2,
+      "x": 155.43,
+      "flags": [
+        "wood_crown",
+        "wood_planted",
+        "wood_quay_walk",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        true
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Receiving to Crypt downhill",
+      "zone": "financial",
+      "checkpoint": "cp_receiving",
+      "feet": 0.1,
+      "x": 177.29,
+      "flags": [
+        "wood_crown",
+        "wood_planted",
+        "wood_quay_walk",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        true
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Bank first entry",
+      "docked": false,
+      "books": false,
+      "gate": 0,
+      "trolley": 351,
+      "objective": "The ledgers have arrived from Receiving. Push that trolley up to the scale and we can send you up in the book lift.",
+      "zone": "counting",
+      "checkpoint": "cp_counting",
+      "feet": 0,
+      "x": 501.1,
+      "flags": [
+        "wood_crown",
+        "wood_planted",
+        "wood_quay_walk",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        true
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Docked trolley",
+      "docked": true,
+      "books": true,
+      "gate": 1,
+      "trolley": 346,
+      "objective": "The books are in. Their weight will take you to the bank roof. Step onto the brass lift behind the wicket.",
+      "zone": "counting",
+      "checkpoint": "cp_counting",
+      "feet": 0,
+      "x": 498.01,
+      "flags": [
+        "wood_crown",
+        "wood_planted",
+        "wood_quay_walk",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        true
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Lift outcome",
+      "docked": true,
+      "books": true,
+      "gate": 1,
+      "trolley": 346,
+      "objective": "The living root joins the Financial Crypt bank directly to Receiving roof.",
+      "zone": "financial",
+      "checkpoint": "cp_counting_roof",
+      "feet": 9,
+      "x": 185,
+      "flags": [
+        "wood_crown",
+        "wood_planted",
+        "wood_quay_walk",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        true
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Roof and trolley after Continue",
+      "docked": true,
+      "books": true,
+      "gate": 1,
+      "trolley": 346,
+      "objective": "The living root joins the Financial Crypt bank directly to Receiving roof.",
+      "zone": "financial",
+      "checkpoint": "cp_counting_roof",
+      "feet": 9,
+      "x": 185,
+      "flags": [
+        "wood_crown",
+        "wood_planted",
+        "wood_quay_walk",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        true
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Wing roof exit",
+      "docked": true,
+      "books": true,
+      "gate": 1,
+      "trolley": 346,
+      "objective": "Financial Crypt is open. The parcel hatch links this counter with the residence attic in Dead End.",
+      "zone": "civic",
+      "checkpoint": "cp_counting_roof",
+      "feet": 3.16,
+      "x": 163.39,
+      "flags": [
+        "wood_crown",
+        "wood_planted",
+        "wood_quay_walk",
+        "wood_root_walk",
+        "wood_seed",
+        "wood_water"
+      ],
+      "walks": [
+        true,
+        true
+      ],
+      "grounded": true,
+      "renderer": "WebGL2 (fallback)"
+    },
+    {
+      "name": "Growth cue count after bank reload and repeated pulse",
+      "growth": [
+        {
+          "id": "root_seat",
+          "gain": 0.7309207013409977,
+          "zone": "tributary",
+          "walks": [
+            true,
+            false
+          ],
+          "source": true
+        },
+        {
+          "id": "root_seat",
+          "gain": 0.9895493182949607,
+          "zone": "financial",
+          "walks": [
+            true,
+            true
+          ],
+          "source": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "requests": []
+}

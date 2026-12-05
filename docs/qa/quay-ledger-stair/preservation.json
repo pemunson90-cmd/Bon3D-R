@@ -1,0 +1,15 @@
+{
+  "base": "eb3a4ba06970d41450fc836e00ee7bb061bbae5b",
+  "checks": {
+    "src/input/input.ts": true,
+    "src/input/touch-layout.ts": true,
+    "src/sim/player.ts": true,
+    "src/sim/save.ts": true,
+    "src/render/camera.ts": true,
+    "src/sim/tributary.ts": true,
+    "src/sim/civic.ts": true,
+    "src/ui/style.css": true,
+    "priorStandaloneUnchanged": true
+  },
+  "priorStandaloneSha256": "311d72429798506ff3f6f1704402be77d42e3b80f5b3f4a4075258fb0e44d9c9"
+}

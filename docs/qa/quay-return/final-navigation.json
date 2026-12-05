@@ -1,0 +1,60 @@
+{
+  "artifact": "C:\\Users\\Archi\\Documents\\Codex Homebase C\\Dot-Queue-Bon3D-Quay\\build\\Bon3D-R-Quay-Return-Final-20261202.html",
+  "sha256": "45e6440f7f5a31cd3ae40c8f02ea2b3ecfaedf7d8699e3923bc1dabbb032f55f",
+  "arrival": {
+    "pos": {
+      "x": 189,
+      "y": 0.4000000000000002,
+      "z": -65
+    },
+    "yaw": -1.5707963267948966,
+    "flags": [
+      "rail_unlocked",
+      "latch_gate",
+      "civic_job",
+      "civic_canal",
+      "civic_roof",
+      "civic_permit",
+      "wood_crown",
+      "wood_seed",
+      "wood_planted",
+      "wood_water",
+      "wood_root_walk"
+    ]
+  },
+  "keyboardForward": {
+    "x": 177.25000000000244,
+    "y": 0.4000000000000002,
+    "z": -65
+  },
+  "originalRoofGlide": {
+    "setup": "Debug placement on original dispatch roof; production jump/glide inputs across gap",
+    "pos": {
+      "x": 156.41000000000253,
+      "y": 4.6000000000000005,
+      "z": -86
+    },
+    "feet": 4.2,
+    "grounded": true,
+    "glided": true
+  },
+  "continued": {
+    "checkpoint": "cp_receiving",
+    "flags": [
+      "rail_unlocked",
+      "latch_gate",
+      "civic_job",
+      "civic_canal",
+      "civic_roof",
+      "civic_permit",
+      "wood_crown",
+      "wood_seed",
+      "wood_planted",
+      "wood_water",
+      "wood_root_walk"
+    ]
+  },
+  "sourceSlotsByteIdentical": true,
+  "errors": [],
+  "requests": []
+}

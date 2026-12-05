@@ -1,6 +1,7 @@
 import type { Builder, Level } from './level';
 import { v3 } from './math';
 import { CITY_WALK } from './tributary';
+import { appendQuayStair } from './quay-stair';
 
 export const TROLLEY = 'crypt_book_trolley';
 const SCALE = 'crypt_book_scale';
@@ -74,5 +75,6 @@ export function appendCountingRoom(level: Level, b: Builder) {
   b.floor(179.15, -84.95, 189.85, -84.65, 9.4, 0.4, 'stone');
   b.floor(189.55, -84.65, 189.85, -77.15, 9.4, 0.4, 'stone');
   b.floor(179, -83.35, 179.85, -80.65, 9.06, 0.06, 'copper');
+  appendQuayStair(level, b);
 }
 

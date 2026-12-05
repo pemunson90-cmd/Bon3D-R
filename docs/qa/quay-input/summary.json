@@ -1,0 +1,193 @@
+[
+  {
+    "scenario": "touch",
+    "pressTicks": [
+      0,
+      25
+    ],
+    "beforeThrustTicks": [
+      0,
+      31
+    ],
+    "afterThrustTicks": [
+      0,
+      31
+    ],
+    "movementTicks": 96,
+    "lookTicks": 1
+  },
+  {
+    "scenario": "keyboard",
+    "pressTicks": [
+      0,
+      25
+    ],
+    "beforeThrustTicks": [
+      0,
+      31
+    ],
+    "afterThrustTicks": [
+      0,
+      31
+    ],
+    "movementTicks": 96,
+    "lookTicks": 1
+  },
+  {
+    "scenario": "pad",
+    "pressTicks": [
+      0,
+      25
+    ],
+    "beforeThrustTicks": [
+      0,
+      31
+    ],
+    "afterThrustTicks": [
+      0,
+      31
+    ],
+    "movementTicks": 96,
+    "lookTicks": 96
+  },
+  {
+    "scenario": "touch-to-pad",
+    "pressTicks": [
+      0,
+      25
+    ],
+    "beforeThrustTicks": [
+      0
+    ],
+    "afterThrustTicks": [
+      0,
+      31
+    ],
+    "movementTicks": 96,
+    "lookTicks": 69
+  },
+  {
+    "scenario": "keyboard-to-touch",
+    "pressTicks": [
+      0,
+      25
+    ],
+    "beforeThrustTicks": [
+      0
+    ],
+    "afterThrustTicks": [
+      0,
+      31
+    ],
+    "movementTicks": 96,
+    "lookTicks": 0
+  },
+  {
+    "scenario": "pad-to-keyboard",
+    "pressTicks": [
+      0,
+      25
+    ],
+    "beforeThrustTicks": [
+      0
+    ],
+    "afterThrustTicks": [
+      0,
+      31
+    ],
+    "movementTicks": 96,
+    "lookTicks": 96
+  },
+  {
+    "scenario": "touch-hold",
+    "pressTicks": [
+      0
+    ],
+    "beforeThrustTicks": "not rerun on baseline",
+    "afterThrustTicks": [
+      0
+    ],
+    "movementTicks": 96,
+    "lookTicks": 0
+  },
+  {
+    "scenario": "keyboard-hold",
+    "pressTicks": [
+      0
+    ],
+    "beforeThrustTicks": "not rerun on baseline",
+    "afterThrustTicks": [
+      0
+    ],
+    "movementTicks": 96,
+    "lookTicks": 0
+  },
+  {
+    "scenario": "pad-hold",
+    "pressTicks": [
+      0
+    ],
+    "beforeThrustTicks": "not rerun on baseline",
+    "afterThrustTicks": [
+      0
+    ],
+    "movementTicks": 96,
+    "lookTicks": 96
+  },
+  {
+    "scenario": "keyboard-outside",
+    "pressTicks": [
+      0,
+      24
+    ],
+    "beforeThrustTicks": "not rerun on baseline",
+    "afterThrustTicks": [
+      0
+    ],
+    "movementTicks": 96,
+    "lookTicks": 0
+  },
+  {
+    "scenario": "keyboard-spam",
+    "pressTicks": [
+      0,
+      25,
+      28,
+      30
+    ],
+    "beforeThrustTicks": "not rerun on baseline",
+    "afterThrustTicks": [
+      0,
+      31
+    ],
+    "movementTicks": 96,
+    "lookTicks": 0
+  },
+  {
+    "scenario": "keyboard-late",
+    "pressTicks": [
+      0,
+      30
+    ],
+    "beforeThrustTicks": "not rerun on baseline",
+    "afterThrustTicks": [
+      0,
+      31
+    ],
+    "movementTicks": 96,
+    "lookTicks": 0
+  },
+  {
+    "scenario": "keyboard-pause",
+    "pressTicks": [
+      0,
+      25
+    ],
+    "beforeThrustTicks": "not rerun on baseline",
+    "afterThrustTicks": [
+      0
+    ],
+    "movementTicks": 27,
+    "lookTicks": 0
+  }
+]

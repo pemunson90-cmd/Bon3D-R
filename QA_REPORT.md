@@ -519,3 +519,20 @@ The [campaign checkpoint](docs/checkpoints/campaign-wave-20261202.md) records th
 ## Independent integrated feature pass, 2 December 2026
 
 Source/artifact commit 1c487c50f429f349e5ce0ce47088028308575e5e. Typecheck and 61-module standalone build passed. One scoped offline browser pass covered both forest/bank orders on WebGPU/WebGL2, touch/simulated-pad air steering, compact touch wayfinding, Francis and Continue. All principal scenarios reported no page exceptions or HTTP requests. A frozen arrival screenshot was diagnosed as an invulnerability-blink harness artifact, not a gameplay camera defect. [Receipts, limits and verdict](docs/checkpoints/feature-review-20261202.md). No new full campaign replay, physical device or listening acceptance.
+
+
+## Local quay checkpoint, 2 December 2026
+
+Quay Return: bounded offline browser route/save, compact touch transport and paired baseline/candidate views passed. Exact artifact boundaries and hardware limits: docs/checkpoints/quay-return-20261202.md.
+
+Exact-final seed-first journey and navigation/save import passed on offline WebGL2. Original roof glide passed from debug launch setup using production movement. Final artifact hash and evidence boundaries are in docs/checkpoints/quay-return-20261202.md. No hardware, listening or blind-player acceptance.
+
+
+## Quay input parity, 2 December 2026
+
+Quay Input Parity: six paired browser overlap scenarios, seven additional one-action/timing cases, route/save and quay-profile import passed. Typecheck/build and 19 focused input/combat checks passed. Trusted touch/keyboard/mouse, scripted browser gamepad polling, controlled 60 Hz; no physical hardware or latency acceptance. Full evidence: docs/checkpoints/quay-input-parity-20261202.md.
+
+
+## Readable Poke, 2 December 2026
+
+Readable Poke: paired compact/portrait/wide state captures, exact-final mixed-input timing checks, layout hit tests, no-Poke spacing, save import/Continue and quay/roof approach passed. Typecheck and build passed. Exact evidence and physical-device limits: docs/checkpoints/quay-readable-poke-20261202.md.

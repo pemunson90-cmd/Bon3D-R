@@ -101,7 +101,9 @@ export function appendTributary(level: Level, b: Builder) {
   const trunk = b.cyl(340.5, 14, -169.5, 1.9, 10.8, 'wood'); trunk.hidden = true;
   b.prop('tributary_shelf', 299, 0, -176);
   b.prop('tributary_gate', 313, 0, -180);
-  for (const site of [SITES.bed, SITES.quay]) b.prop('tributary_bed', site.x, site.y, site.z);
+  b.prop('tributary_bed', SITES.bed.x, SITES.bed.y, SITES.bed.z);
+  // Offset the open soil beside the approach, so the standing body does not hide it.
+  b.prop('tributary_quay_bed', 175.4, 0, -82.5);
   b.prop('tributary_stream', 323.5, -3.06, -172.5);
   for (const [x,z,s] of [[296,-181,0.7],[298,-178,0.45],[304,-162,0.7],[332,-174,0.6],[335,-167,.45]]) {
     b.prop('tributary_shelf', x, x >= 331 ? 3.2 : 0, z, x, s);
@@ -130,6 +132,6 @@ export function appendTributary(level: Level, b: Builder) {
       checkpoint:'cp_tributary', yaw:Math.PI/2, needFlag:'civic_permit', needCapability:'heart',
       hint:'Mabel clears the Crypt crossing. The creek nursery needs Heart On from Lilith.'},
     {id:'wood_out', label:'Return to the Financial Crypt', at:v3(291,0,-170), to:v3(189,0,-65),
-      checkpoint:'cp_crypt', yaw:Math.PI, },
+      checkpoint:'cp_crypt', yaw:-Math.PI / 2, },
   );
 }

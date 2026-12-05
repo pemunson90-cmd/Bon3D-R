@@ -1,0 +1,92 @@
+[
+  {
+    "version": "before",
+    "size": "compact",
+    "pos": {
+      "x": 176.50177219350365,
+      "y": 0.40000000000000024,
+      "z": -82.3122146777688
+    },
+    "yaw": -3.1093775921128755,
+    "pitch": 0.36,
+    "renderer": "WebGL2 (fallback)",
+    "prompt": "Inspect quay planter",
+    "walks": [
+      false,
+      false
+    ],
+    "errors": []
+  },
+  {
+    "version": "before",
+    "size": "wide",
+    "pos": {
+      "x": 176.50177219350365,
+      "y": 0.40000000000000024,
+      "z": -82.3122146777688
+    },
+    "yaw": -3.1093775921128755,
+    "pitch": 0.36,
+    "renderer": "WebGPU",
+    "prompt": "Inspect quay planter",
+    "walks": [
+      false,
+      false
+    ],
+    "errors": []
+  },
+  {
+    "version": "after",
+    "size": "compact",
+    "pos": {
+      "x": 176.50177219350365,
+      "y": 0.40000000000000024,
+      "z": -82.3122146777688
+    },
+    "yaw": -1.780250994907026,
+    "pitch": 0.1200453135196829,
+    "renderer": "WebGL2 (fallback)",
+    "prompt": "Inspect quay planter",
+    "walks": [
+      false,
+      false
+    ],
+    "errors": []
+  },
+  {
+    "size": "compact",
+    "camera": {
+      "manual": -2.380250994907026,
+      "held": -2.380250994907026,
+      "recentered": -3.13215559603429,
+      "afterRecenter": -3.13215559603429
+    }
+  },
+  {
+    "version": "after",
+    "size": "wide",
+    "pos": {
+      "x": 176.50177219350365,
+      "y": 0.40000000000000024,
+      "z": -82.3122146777688
+    },
+    "yaw": -1.7801726064668246,
+    "pitch": 0.12003116161449058,
+    "renderer": "WebGPU",
+    "prompt": "Inspect quay planter",
+    "walks": [
+      false,
+      false
+    ],
+    "errors": []
+  },
+  {
+    "size": "wide",
+    "camera": {
+      "manual": -2.3801726064668247,
+      "held": -2.3801726064668247,
+      "recentered": -3.13215559603429,
+      "afterRecenter": -3.13215559603429
+    }
+  }
+]

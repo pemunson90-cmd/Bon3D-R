@@ -1,0 +1,444 @@
+{
+  "artifact": "C:\\Users\\Archi\\Documents\\Codex Homebase C\\Dot-Queue-Bon3D-Quay\\build\\Bon3D-R-Quay-Readable-Poke-20261202.html",
+  "sha256": "311d72429798506ff3f6f1704402be77d42e3b80f5b3f4a4075258fb0e44d9c9",
+  "arrival": {
+    "pos": {
+      "x": 189,
+      "y": 0.4000000000000002,
+      "z": -65
+    },
+    "yaw": -1.5707963267948966,
+    "flags": [
+      "rail_unlocked",
+      "latch_gate",
+      "civic_job",
+      "civic_canal",
+      "civic_roof",
+      "civic_permit",
+      "wood_crown",
+      "wood_seed",
+      "wood_planted",
+      "wood_water",
+      "wood_root_walk"
+    ]
+  },
+  "keyboardForward": {
+    "x": 177.66666666666902,
+    "y": 0.40000000000000024,
+    "z": -65
+  },
+  "originalRoofGlide": {
+    "setup": "Debug placement on original dispatch roof; production jump/glide inputs across gap",
+    "pos": {
+      "x": 156.41000000000253,
+      "y": 4.6000000000000005,
+      "z": -86
+    },
+    "feet": 4.2,
+    "grounded": true,
+    "glided": true
+  },
+  "continued": {
+    "checkpoint": "cp_receiving",
+    "flags": [
+      "rail_unlocked",
+      "latch_gate",
+      "civic_job",
+      "civic_canal",
+      "civic_roof",
+      "civic_permit",
+      "wood_crown",
+      "wood_seed",
+      "wood_planted",
+      "wood_water",
+      "wood_root_walk"
+    ]
+  },
+  "sourceSlotsByteIdentical": true,
+  "layouts": [
+    {
+      "label": "compact",
+      "text": "POKE READY",
+      "font": "24px",
+      "glyphBody": 22,
+      "rect": {
+        "x": 14,
+        "y": 112.9375,
+        "width": 180.296875,
+        "height": 48.375,
+        "top": 112.9375,
+        "right": 194.296875,
+        "bottom": 161.3125,
+        "left": 14
+      },
+      "toast": {
+        "x": 120,
+        "y": 174.1875,
+        "width": 572,
+        "height": 47.6875,
+        "top": 174.1875,
+        "right": 692,
+        "bottom": 221.875,
+        "left": 120
+      },
+      "buttons": [
+        {
+          "label": "JUMP",
+          "rect": {
+            "x": 702.609375,
+            "y": 261.90625,
+            "width": 89,
+            "height": 89,
+            "top": 261.90625,
+            "right": 791.609375,
+            "bottom": 350.90625,
+            "left": 702.609375
+          },
+          "hit": true
+        },
+        {
+          "label": "POKE",
+          "rect": {
+            "x": 613.609375,
+            "y": 278.59375,
+            "width": 76.015625,
+            "height": 76.015625,
+            "top": 278.59375,
+            "right": 689.625,
+            "bottom": 354.609375,
+            "left": 613.609375
+          },
+          "hit": true
+        },
+        {
+          "label": "BRAKE",
+          "rect": {
+            "x": 723.015625,
+            "y": 184.03125,
+            "width": 64.890625,
+            "height": 64.890625,
+            "top": 184.03125,
+            "right": 787.90625,
+            "bottom": 248.921875,
+            "left": 723.015625
+          },
+          "hit": true
+        },
+        {
+          "label": "♥",
+          "rect": {
+            "x": 530.15625,
+            "y": 284.15625,
+            "width": 64.890625,
+            "height": 64.890625,
+            "top": 284.15625,
+            "right": 595.046875,
+            "bottom": 349.046875,
+            "left": 530.15625
+          },
+          "hit": true
+        },
+        {
+          "label": "FORM",
+          "rect": {
+            "x": 728.5625,
+            "y": 113.5625,
+            "width": 55.625,
+            "height": 55.625,
+            "top": 113.5625,
+            "right": 784.1875,
+            "bottom": 169.1875,
+            "left": 728.5625
+          },
+          "hit": true
+        },
+        {
+          "label": "II",
+          "rect": {
+            "x": 749.796875,
+            "y": 10,
+            "width": 48.203125,
+            "height": 48.203125,
+            "top": 10,
+            "right": 798,
+            "bottom": 58.203125,
+            "left": 749.796875
+          },
+          "hit": true
+        },
+        {
+          "label": "CAM",
+          "rect": {
+            "x": 683.5,
+            "y": 10,
+            "width": 44.5,
+            "height": 44.5,
+            "top": 10,
+            "right": 728,
+            "bottom": 54.5,
+            "left": 683.5
+          },
+          "hit": true
+        }
+      ]
+    },
+    {
+      "label": "portrait",
+      "text": "POKE READY",
+      "font": "24px",
+      "glyphBody": 22,
+      "rect": {
+        "x": 14,
+        "y": 112.9375,
+        "width": 180.296875,
+        "height": 48.375,
+        "top": 112.9375,
+        "right": 194.296875,
+        "bottom": 161.3125,
+        "left": 14
+      },
+      "toast": {
+        "x": 15.6015625,
+        "y": 174.1875,
+        "width": 358.796875,
+        "height": 47.6875,
+        "top": 174.1875,
+        "right": 374.3984375,
+        "bottom": 221.875,
+        "left": 15.6015625
+      },
+      "buttons": [
+        {
+          "label": "JUMP",
+          "rect": {
+            "x": 272,
+            "y": 722,
+            "width": 96,
+            "height": 96,
+            "top": 722,
+            "right": 368,
+            "bottom": 818,
+            "left": 272
+          },
+          "hit": true
+        },
+        {
+          "label": "POKE",
+          "rect": {
+            "x": 180,
+            "y": 740,
+            "width": 82,
+            "height": 82,
+            "top": 740,
+            "right": 262,
+            "bottom": 822,
+            "left": 180
+          },
+          "hit": true
+        },
+        {
+          "label": "BRAKE",
+          "rect": {
+            "x": 294,
+            "y": 638,
+            "width": 70,
+            "height": 70,
+            "top": 638,
+            "right": 364,
+            "bottom": 708,
+            "left": 294
+          },
+          "hit": true
+        },
+        {
+          "label": "♥",
+          "rect": {
+            "x": 194,
+            "y": 562,
+            "width": 70,
+            "height": 70,
+            "top": 562,
+            "right": 264,
+            "bottom": 632,
+            "left": 194
+          },
+          "hit": true
+        },
+        {
+          "label": "FORM",
+          "rect": {
+            "x": 300,
+            "y": 562,
+            "width": 60,
+            "height": 60,
+            "top": 562,
+            "right": 360,
+            "bottom": 622,
+            "left": 300
+          },
+          "hit": true
+        },
+        {
+          "label": "II",
+          "rect": {
+            "x": 324,
+            "y": 10,
+            "width": 52,
+            "height": 52,
+            "top": 10,
+            "right": 376,
+            "bottom": 62,
+            "left": 324
+          },
+          "hit": true
+        },
+        {
+          "label": "CAM",
+          "rect": {
+            "x": 258,
+            "y": 10,
+            "width": 48,
+            "height": 48,
+            "top": 10,
+            "right": 306,
+            "bottom": 58,
+            "left": 258
+          },
+          "hit": true
+        }
+      ]
+    },
+    {
+      "label": "wide",
+      "text": "POKE READY",
+      "font": "24px",
+      "glyphBody": 22,
+      "rect": {
+        "x": 14,
+        "y": 117.4375,
+        "width": 180.296875,
+        "height": 48.375,
+        "top": 117.4375,
+        "right": 194.296875,
+        "bottom": 165.8125,
+        "left": 14
+      },
+      "toast": {
+        "x": 339.046875,
+        "y": 62.921875,
+        "width": 601.90625,
+        "height": 50.28125,
+        "top": 62.921875,
+        "right": 940.953125,
+        "bottom": 113.203125,
+        "left": 339.046875
+      },
+      "buttons": [
+        {
+          "label": "JUMP",
+          "rect": {
+            "x": 1162,
+            "y": 598,
+            "width": 96,
+            "height": 96,
+            "top": 598,
+            "right": 1258,
+            "bottom": 694,
+            "left": 1162
+          },
+          "hit": true
+        },
+        {
+          "label": "POKE",
+          "rect": {
+            "x": 1066,
+            "y": 616,
+            "width": 82,
+            "height": 82,
+            "top": 616,
+            "right": 1148,
+            "bottom": 698,
+            "left": 1066
+          },
+          "hit": true
+        },
+        {
+          "label": "BRAKE",
+          "rect": {
+            "x": 1184,
+            "y": 514,
+            "width": 70,
+            "height": 70,
+            "top": 514,
+            "right": 1254,
+            "bottom": 584,
+            "left": 1184
+          },
+          "hit": true
+        },
+        {
+          "label": "♥",
+          "rect": {
+            "x": 976,
+            "y": 622,
+            "width": 70,
+            "height": 70,
+            "top": 622,
+            "right": 1046,
+            "bottom": 692,
+            "left": 976
+          },
+          "hit": true
+        },
+        {
+          "label": "FORM",
+          "rect": {
+            "x": 1190,
+            "y": 438,
+            "width": 60,
+            "height": 60,
+            "top": 438,
+            "right": 1250,
+            "bottom": 498,
+            "left": 1190
+          },
+          "hit": true
+        },
+        {
+          "label": "II",
+          "rect": {
+            "x": 1214,
+            "y": 10,
+            "width": 52,
+            "height": 52,
+            "top": 10,
+            "right": 1266,
+            "bottom": 62,
+            "left": 1214
+          },
+          "hit": true
+        },
+        {
+          "label": "CAM",
+          "rect": {
+            "x": 1148,
+            "y": 10,
+            "width": 48,
+            "height": 48,
+            "top": 10,
+            "right": 1196,
+            "bottom": 58,
+            "left": 1148
+          },
+          "hit": true
+        }
+      ]
+    }
+  ],
+  "withoutPoke": {
+    "hidden": true,
+    "toastTop": "111.8px"
+  },
+  "errors": [],
+  "requests": []
+}
