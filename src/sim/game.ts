@@ -1,3 +1,4 @@
+import {siObjective,siInteract,siStep,siRestore,siStation} from './scareground-industrial';
 // Game simulation: progression, interactables, encounters, rail, dialogue and saving.
 // No rendering or browser APIs in here, so the whole thing can be stepped headless in tests.
 import { Collider, Contact, makeBox, sphereVs, sphereBlocked, surfaceBelow } from './colliders';
@@ -139,6 +140,7 @@ export class Game implements BossHost {
     this.deadT = 0; this.cart.riding = false; this.cart.at = 'stationA'; this.parkCart();
     this.player.resetTransient(); this.fleeT = 0;
     gbRestore(this,true);
+    siRestore(this);
     this.grips.reset(this.flags);
     this.activity = null;
     this.events.length = 0;
@@ -200,6 +202,7 @@ export class Game implements BossHost {
   /** Re-derives rewards from boss defeats so an interrupted victory can never strand the player (PDD §8.4). */
   repairDerived() {
     gbRestore(this);
+    siRestore(this);
     if (this.defeated.has('francis')) { this.grantQuiet('legs'); this.flags.add('rail_unlocked'); this.stations.add('stationA'); }
     if (this.defeated.has('bat')) this.grantQuiet('wing');
     if (this.defeated.has('lilith')) this.grantQuiet('kissmark');
@@ -293,6 +296,7 @@ export class Game implements BossHost {
 
   /** One-line nudge toward the next step, shown in the pause menu. Derived from progress, never stored. */
   objective(): string {
+    const scareground=siObjective(this);if(scareground)return scareground;
     const beyond = gbObjective(this); if (beyond) return beyond;
     if (this.zone === 'ac_grove') return forestObjective(this.bones,this.flags,this.collected) ?? armsObjective(this.bones,this.flags);
     if (this.zone === 'ck_pair') return coastKitchenObjective(this.flags, this.player.caps);
@@ -549,6 +553,7 @@ export class Game implements BossHost {
     this.updateInteract(inp);
     this.updateActivity(dt);
     gbStep(this,dt);
+    siStep(this,dt);
 
     if (p.pos.y < KILL_Y) { this.sfx('fall'); this.respawn(); this.toast('Mind the gap.'); }
     const z = zoneAt(p.pos, this.zone);
@@ -1231,6 +1236,7 @@ export class Game implements BossHost {
     }
     hnInteract(this, consider);
     gbInteract(this, consider);
+    siInteract(this,consider);
     forestInteract(this,consider);
     coastHotelInteract(this, consider);
     const plantSite = this.nearbyPlantSite();
@@ -1308,6 +1314,7 @@ export class Game implements BossHost {
   }
 
   private stationMenu(id: string) {
+    if(siStation(this,id))return;
     if (id === 'crypt') { this.board(id); return; }
     if (id === 'central') {
       const cleared = this.flags.has('civic_permit');

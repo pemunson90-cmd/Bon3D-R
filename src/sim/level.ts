@@ -1,3 +1,4 @@
+import {appendScaregroundIndustrial,siZone} from './scareground-industrial';
 // Authored world layout for the opening act. Everything here is plain data built in code:
 // colliders double as the visible level geometry, plus decorative props and gameplay objects.
 import { Collider, makeBox, makeCyl } from './colliders';
@@ -70,6 +71,7 @@ export const OVERLOOK = v3(-86, 8, 0);
 const HOLLOW_PORCH = { x0: -56.6, z0: -13.4, x1: -51.4, z1: -8, y: 8 };
 
 export const ZONE_NAMES: Record<string, string> = {
+  si_scareground: 'Scareground / Fright Works', si_factory: 'Industrial Reanimation / Seat Dispatch',
   ac_grove: 'Mourning Wood / Graft Beds',
   ck_pair: 'Dead Sea Resort / Bone Appetit',
   gb_observatory: 'The Great Beyond / Night Observatory', gb_final: 'The Great Beyond / Appointment Deck',
@@ -92,6 +94,7 @@ export const ZONE_NAMES: Record<string, string> = {
 };
 
 export function zoneAt(p: V3, prev: string): string {
+  const scareground=siZone(p);if(scareground)return scareground;
   const beyond = gbZone(p); if (beyond) return beyond;
   if (p.x > 1090 && p.x < 1400 && p.z > 200 && p.z < 450) return 'ck_pair';
   const heightsNile = hnZone(p); if (heightsNile) return heightsNile;
@@ -663,5 +666,6 @@ export function buildLevel(): Level {
   appendCoastKitchen(level, B);
   appendHeightsNile(level);
   appendGreatBeyond(level);
+  appendScaregroundIndustrial(level);
   return level;
 }
