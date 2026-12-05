@@ -1,6 +1,6 @@
 # Bon3D/R shared master team board
 
-Current checkpoint: **5 December 2026, Eastern time**. Marlow owns the Campaign04
+Current checkpoint: **5 December 2026, Eastern time**. Marlow completed the Campaign04
 recovery integration under Pat's instruction to finish and keep documentation
 current. This is the single mutable status record. The [handoff](HANDOFF.md)
 routes here; the [Campaign04 receipt](checkpoints/connected-campaign-04-20261205.md)
@@ -12,9 +12,9 @@ records exact source/artifact evidence. Product requirements remain in the
 
 | Item | State |
 |---|---|
-| Integration scope | Reconcile recovered delivered source with the existing campaign, package the combined offline game, update current documentation and receive it on the development master. Source and packaging are complete. |
-| Approved development master | `design/master-layout-20261202`; input `95e007b547a4c085e637010f5f7025da31c86f88`. |
-| Receiving branch | `integrate/campaign04-recovery-20261205`. Application source is published; package/documentation reception and master fast-forward are pending. |
+| Integration scope | Complete: recovered source reconciled, combined offline artifact packaged, documentation updated and package received on the development master. |
+| Approved development master | `design/master-layout-20261202`; guarded fast-forward from input `95e007b547a4c085e637010f5f7025da31c86f88` received the Campaign04 package and documents. |
+| Receiving branch | `integrate/campaign04-recovery-20261205`; package/documentation checkpoint `bebac2f44b995f0861b00777c9b15fd143380d24` was received and verified identical on both development branches. Later status-only commits may advance their heads without changing the packaged source. |
 | Exact application source | `e032785b74c9a108077a4a8d9c3dde2be4ad6a7a`, Git tree `f18c34e93351653db853120c0cf7fc82352ba5d4`. |
 | Combined artifact | [Bon3D-R-Connected-Campaign-04-20261205.html](../build/Bon3D-R-Connected-Campaign-04-20261205.html), **1,469,105 bytes**, SHA256 `635831ab072fb0e2e31d5bec849b40be18ecc47f4dfc003c831fa8c73fc32c2d`. |
 | Visible identity and save | `Connected campaign 04` dated `2026-12-05`; package `0.2.0-campaign.4`; profile `connected-campaign-04-20261205.`. One valid prior profile imports in order, Campaign03 first. |
@@ -92,10 +92,11 @@ Campaign04 play, device quality or meaningful duration. No denied preview was us
 
 ## Next executable action
 
-Receive the completed Campaign04 package and aligned documents on the integration
-branch, then guard the development-master fast-forward against input drift.
-Update this checkpoint with the actual receiving result. No product decision or
-testing approval is blocking that already authorized delivery.
+The requested integration is complete. No recovered delivered gameplay component
+remains queued for a duplicate port, and there is no remaining merge or packaging
+blocker. Further production starts from the current development master and the
+specific regional/system gaps above. Keep future changes bounded and update the
+affected documents. Any future testing still requires Pat's approval before it begins.
 
 ## Compact resume checkpoint, P55/P56
 

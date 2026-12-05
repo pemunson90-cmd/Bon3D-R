@@ -140,3 +140,17 @@ regional depth, companion, underwater movement, shared local gravity, native and
 physical input/audio/feel acceptance, meaningful first-time 30+ hour completion
 and Pat's full-game acceptance remain product work. Fresh SI recovery, source
 integration and packaging are now delivered parts of this bounded assignment.
+
+
+## Receiving result
+
+Package/documentation checkpoint `bebac2f44b995f0861b00777c9b15fd143380d24` was
+published on `integrate/campaign04-recovery-20261205` and received by guarded
+fast-forward on `design/master-layout-20261202`. A fresh GitHub comparison
+reported identical branches at that commit, with zero ahead/behind commits.
+The received tree is `750bc1a4c0e38ae1cee90a3537e514884b99036b`, identical to local
+package preparation `0a70bb9a6c3c30eb6d63dadae248bbb5c8142e6e`. The artifact's Git blob
+is `5aab96fb3097dd6e58fa9abc9b2b344a8e3c6804`; its SHA256 remains as recorded above.
+This final receiving note and board update are documentation-only follow-through.
+The integration, package and documentation assignment is complete. Broader
+full-game requirements remain as recorded on the board.
