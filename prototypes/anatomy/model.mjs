@@ -1,6 +1,6 @@
 // Independent experimental motor. No imports from the main game's tuning or saves.
 import {KITS} from './kits.mjs';
-export const BUILD = 'Anatomy Lab 0.2.0 | Expanded trial park | 2026-12-01';
+export const BUILD = 'Anatomy Lab | Roll comparisons | 2026-12-02';
 export const FIXED_DT = 1 / 120;
 export const active = (lab, item) => !item.requires || lab.latched.has(item.requires);
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -190,7 +190,7 @@ export function stepLab(lab, input, dt=FIXED_DT) {
     if(!lab.kit.legs)say(lab,'This kit has no legs. Switch kits on the comparison course.');
     else{const next=p.form==='torso'?'upright':'torso';
       if(next==='upright'&&bodyBlocked(lab,p.x,p.y,p.z,next))say(lab,'Not enough room to stand. Roll out from under the roof first.');
-      else {p.form=next;p.gliding=false;p.charge=0;lab.metrics.forms++;emit(lab,'form',next==='torso'?'Fall to pieces: compact roll. Legs stay yours.':'Reassembled: jumps, climbing posture and Wing glide.');}
+      else {p.tucked=false;p.form=next;p.gliding=false;p.charge=0;lab.metrics.forms++;emit(lab,'form',next==='torso'?'Fall to pieces: compact roll. Legs stay yours.':'Reassembled: jumps, climbing posture and Wing glide.');}
     }
   }
   if(inp.grab && lab.kit.arms){
@@ -225,16 +225,29 @@ export function stepLab(lab, input, dt=FIXED_DT) {
   let targetSpeed=p.form==='torso'?8:6;
   let accel=p.grounded?(p.form==='torso'?18:35):11;
   const speed=Math.hypot(p.vx,p.vz);
-  if(inp.charge && p.grounded){
+  const carryRoll = lab.course.rollMode === 'carry' && p.form === 'torso';
+  if(carryRoll && p.grounded && inp.charge){
+    // A moving tuck banks energy from the grade. Steering redirects the roll at a bounded rate.
+    const turn = Math.atan2(inp.mx * p.vz - inp.mz * p.vx, inp.mx * p.vx + inp.mz * p.vz);
+    const yaw = speed > .05 ? Math.atan2(p.vx,p.vz) + (moving ? clamp(turn,-2.8*dt,2.8*dt) : 0) : p.yaw;
+    const drive = moving && speed < 8 ? 7 : 0;
+    const next = clamp(speed + (drive - .65)*dt, 0, 18);
+    p.vx = Math.sin(yaw)*next - 22*(p.groundSlope||0)*dt;
+    p.vz = Math.cos(yaw)*next;
+    if(!p.tucked)emit(lab,'tuck','Tucked. Steer down the grade, then release to coast.');
+    p.tucked=true;
+  }else if(inp.charge && p.grounded){
     p.vx=approach(p.vx,0,dt*26);p.vz=approach(p.vz,0,dt*26);
     if(p.form==='torso'&&speed<1.4)p.charge=Math.min(1,p.charge+dt/.7);
   }else{
     if(p.charge>.18){const s=9+6*p.charge;p.vx=Math.sin(p.yaw)*s;p.vz=Math.cos(p.yaw)*s;p.boost=1.4;emit(lab,'rev','Rev released. Keep steering; roll into the ramp.');}
     p.charge=0;
+    if(carryRoll && p.tucked){p.tucked=false;emit(lab,'coast','Released. Existing speed carries onto the flat.');}
+    if(carryRoll && speed>targetSpeed)targetSpeed=Math.max(targetSpeed,speed-1.4*dt);
     if(p.boost>0)targetSpeed=Math.max(targetSpeed,speed);
     if(p.grab)accel=10;
     if(moving){p.vx=approach(p.vx,inp.mx*targetSpeed,dt*accel);p.vz=approach(p.vz,inp.mz*targetSpeed,dt*accel);}
-    else if(p.grounded&&!p.grab){const drag=p.form==='torso'?7:30;p.vx=approach(p.vx,0,dt*drag);p.vz=approach(p.vz,0,dt*drag);}
+    else if(p.grounded&&!p.grab){const drag=carryRoll?1.4:p.form==='torso'?7:30;p.vx=approach(p.vx,0,dt*drag);p.vz=approach(p.vz,0,dt*drag);}
     if(p.grounded && p.form==='torso')p.vx-=22*(p.groundSlope||0)*dt;
   }
   p.gliding=!!(lab.kit.wing&&p.form==='upright'&&!p.grounded&&!p.grab&&inp.jumpHeld&&(p.vy<=.5||lab.wasGliding)&&p.wingTime>0);

@@ -158,6 +158,29 @@ export const COURSES = [
   }),
   ...EXPANSION_RUNS,
   ...EXPANSION_PUZZLES,
+  ...['brake', 'carry'].map(mode => course({
+    id: 'roll-' + mode,
+    name: mode === 'brake' ? 'A / Brake-first roll' : 'B / Momentum-preserving roll',
+    rollMode: mode, region: 'Scareground', subtitle: 'ROLL COMPARISON / Down the Chute',
+    kit: 'legs', color: '#dfbc81',
+    spawn: { x: -5, y: 5, z: 0 },
+    description: 'Compare the same descent with legs already unlocked. Fold through the low center hatch, or stay upright and run around either end of the roof.',
+    hint: mode === 'brake'
+      ? 'Run to the crest ring. Fold with FORM, hold REV to brake and wind up, then release down the chute.'
+      : 'Run to the crest ring. Fold with FORM and hold REV through the descent to bank speed. Release to coast through the hatch.',
+    steps: ['Move forward to the crest ring. Speed is measured in metres per second.',
+      mode === 'brake' ? 'Hold REV at the crest until wound up, then release.' : 'Hold REV through the slope. Steer into the hatch and release on the flat.',
+      'The torso fits beneath the orange roof. Upright legs can take either open side.',
+      'Pass the runout ring and finish at the beacon. Select the other roll experiment to compare.'],
+    platforms: [
+      pad('start', -2, 5, 0, 12, 12, '#738b7a'),
+      pad('chute', 14, 2.5, 0, 20, 12, '#aaa078', {slopeX: -.25, h: 4}),
+      pad('runout', 35, 0, 0, 22, 14, '#73938c'),
+      pad('hatch', 29, 2.7, 0, 6, 5, '#d49062', {low: true, h: 1.6}),
+    ],
+    rings: [ring('crest', 4, 5.7, 0, 'Crest'), ring('exit', 36, .7, 0, 'Runout')],
+    goal: goal(42, 0, 0),
+  })),
 ];
 
 

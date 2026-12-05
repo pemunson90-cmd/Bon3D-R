@@ -1,6 +1,12 @@
 # Bon3D/R Anatomy Lab
 
-Current version: **0.2.0 expanded trial park**. Active continuation: [HANDOFF_EXPANSION.md](HANDOFF_EXPANSION.md). The exact prior source and working 0.1.0 artifact were saved first in `checkpoints/pre-expansion-20261201-01/`, without overwriting any earlier checkpoint.
+This branch opens on **Down the Chute**, a matched downhill roll comparison. Open [the anatomy lab](Bon3D-R-Anatomy-Lab.html), use W to run forward, C to fold and Shift to rev. Select A or B in Experiment. Stay upright and steer around the low hatch to compare the legs route. The finish screen shows the latest run in each mode.
+
+Open [the Poke timing bench](Bon3D-R-Poke-Bench.html) directly or from Controls. F, controller X and the on-screen POKE control feed both policies. Target selects a reachable target or a deliberate miss. See [the movement continuation](MOVEMENT_CONTINUATION.md) for measured results and reproducible commands.
+
+## Previous expanded trial park
+
+The following describes the 0.2.0 baseline preserved on this branch. Its original continuation is [HANDOFF_EXPANSION.md](HANDOFF_EXPANSION.md). The exact prior source and working 0.1.0 artifact were saved first in `checkpoints/pre-expansion-20261201-01/`, without overwriting any earlier checkpoint.
 
 Open **[Bon3D-R-Anatomy-Lab.html](Bon3D-R-Anatomy-Lab.html)** directly in a browser. It is one self-contained offline file, with procedural Three.js geometry, original synthesized feedback and no network requests, installation or server requirement. WebGL2 is required. The first input or Begin starts the timer. Controls opens a guide for the current experiment.
 

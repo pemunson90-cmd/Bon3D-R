@@ -1,8 +1,8 @@
 {
   "artifact": "Bon3D-R-Anatomy-Lab.html",
-  "bytes": 684239,
-  "sha256": "509afb6759a9d570016c1617dcce7b39c69e058728d71dc9323c07fad3a49b59",
-  "builtAt": "2026-12-01T22:22:28.383Z",
-  "bundler": "C:\\Users\\Archi\\Documents\\Codex Homebase C\\Bon3D-R-astra-world-20261201\\node_modules\\rolldown\\dist\\index.mjs",
+  "bytes": 686820,
+  "sha256": "c96a8695fdfe279991d07961be97703e104df4bd195d21f16a6c1cb9d3298238",
+  "builtAt": "2026-12-02T16:01:20.862Z",
+  "bundler": "C:\\Users\\Archi\\Documents\\Codex Homebase C\\Dot-Bon3D-Movement-20261202\\node_modules\\rolldown\\dist\\index.mjs",
   "network": false
 }

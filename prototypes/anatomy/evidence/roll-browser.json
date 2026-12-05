@@ -1,0 +1,56 @@
+{
+  "entry": "Bon3D-R-Anatomy-Lab.html",
+  "browser": "158.0.4370.45",
+  "syntheticKeyboard": true,
+  "runs": [
+    {
+      "id": "roll-brake",
+      "metrics": {
+        "maxSpeed": 20.99166666666675,
+        "maxHeight": 5,
+        "grabs": 0,
+        "forms": 1,
+        "kitSwitches": 0
+      },
+      "falls": 0,
+      "finishTime": 4.466666666666678,
+      "form": "torso",
+      "moves": [
+        "land",
+        "ring",
+        "form",
+        "rev",
+        "ring",
+        "finish"
+      ],
+      "resultVisible": true,
+      "webgl2": true
+    },
+    {
+      "id": "roll-carry",
+      "metrics": {
+        "maxSpeed": 15.606666666666442,
+        "maxHeight": 5,
+        "grabs": 0,
+        "forms": 1,
+        "kitSwitches": 0
+      },
+      "falls": 0,
+      "finishTime": 4.333333333333338,
+      "form": "torso",
+      "moves": [
+        "land",
+        "ring",
+        "form",
+        "tuck",
+        "coast",
+        "ring",
+        "finish"
+      ],
+      "resultVisible": true,
+      "webgl2": true
+    }
+  ],
+  "linkedPokeFirstHit": true,
+  "errors": []
+}

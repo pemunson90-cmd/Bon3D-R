@@ -1,0 +1,362 @@
+{
+  "dt": 0.008333333333333333,
+  "input": "Forward from spawn. At x >= 3 fold and hold REV for 132 ticks, release while continuing forward. Upright takes outer lane.",
+  "runs": [
+    {
+      "mode": "brake",
+      "profile": "descent",
+      "route": "folded center",
+      "holdTicks": 132,
+      "minimumHeldSpeed": 0,
+      "samples": [
+        {
+          "label": "entry",
+          "time": 1.425,
+          "x": 3.026,
+          "y": 5,
+          "z": 0,
+          "speed": 6,
+          "form": "upright"
+        },
+        {
+          "label": "before release",
+          "time": 2.525,
+          "x": 3.694,
+          "y": 5,
+          "z": 0,
+          "speed": 0,
+          "form": "torso"
+        },
+        {
+          "label": "foot of slope",
+          "time": 3.667,
+          "x": 24,
+          "y": 0,
+          "z": 0,
+          "speed": 20.9,
+          "form": "torso"
+        },
+        {
+          "label": "hatch center",
+          "time": 3.908,
+          "x": 29.073,
+          "y": 0,
+          "z": 0,
+          "speed": 20.992,
+          "form": "torso"
+        },
+        {
+          "label": "runout",
+          "time": 4.3,
+          "x": 36.057,
+          "y": 0,
+          "z": 0,
+          "speed": 14.392,
+          "form": "torso"
+        },
+        {
+          "label": "finish",
+          "time": 4.65,
+          "x": 39.966,
+          "y": 0,
+          "z": 0,
+          "speed": 8.092,
+          "form": "torso"
+        }
+      ],
+      "events": [
+        {
+          "time": 0.008,
+          "event": "land"
+        },
+        {
+          "time": 1.317,
+          "event": "ring"
+        },
+        {
+          "time": 1.433,
+          "event": "form"
+        },
+        {
+          "time": 2.533,
+          "event": "rev"
+        },
+        {
+          "time": 4.192,
+          "event": "ring"
+        },
+        {
+          "time": 4.65,
+          "event": "finish"
+        }
+      ]
+    },
+    {
+      "mode": "carry",
+      "profile": "descent",
+      "route": "folded center",
+      "holdTicks": 132,
+      "minimumHeldSpeed": 6.053,
+      "samples": [
+        {
+          "label": "entry",
+          "time": 1.425,
+          "x": 3.026,
+          "y": 5,
+          "z": 0,
+          "speed": 6,
+          "form": "upright"
+        },
+        {
+          "label": "before release",
+          "time": 2.525,
+          "x": 13.283,
+          "y": 2.679,
+          "z": 0,
+          "speed": 12.089,
+          "form": "torso"
+        },
+        {
+          "label": "foot of slope",
+          "time": 3.308,
+          "x": 24.024,
+          "y": 0,
+          "z": 0,
+          "speed": 15.301,
+          "form": "torso"
+        },
+        {
+          "label": "hatch center",
+          "time": 3.642,
+          "x": 29.075,
+          "y": 0,
+          "z": 0,
+          "speed": 14.926,
+          "form": "torso"
+        },
+        {
+          "label": "runout",
+          "time": 4.117,
+          "x": 36.004,
+          "y": 0,
+          "z": 0,
+          "speed": 14.261,
+          "form": "torso"
+        },
+        {
+          "label": "finish",
+          "time": 4.4,
+          "x": 39.987,
+          "y": 0,
+          "z": 0,
+          "speed": 13.864,
+          "form": "torso"
+        }
+      ],
+      "events": [
+        {
+          "time": 0.008,
+          "event": "land"
+        },
+        {
+          "time": 1.317,
+          "event": "ring"
+        },
+        {
+          "time": 1.433,
+          "event": "form"
+        },
+        {
+          "time": 1.433,
+          "event": "tuck"
+        },
+        {
+          "time": 2.533,
+          "event": "coast"
+        },
+        {
+          "time": 4.008,
+          "event": "ring"
+        },
+        {
+          "time": 4.4,
+          "event": "finish"
+        }
+      ]
+    },
+    {
+      "mode": "carry",
+      "profile": "descent",
+      "route": "upright outside",
+      "holdTicks": 0,
+      "minimumHeldSpeed": null,
+      "samples": [
+        {
+          "label": "entry",
+          "time": 1.425,
+          "x": 3.026,
+          "y": 5,
+          "z": 0,
+          "speed": 6,
+          "form": "upright"
+        },
+        {
+          "label": "matched time",
+          "time": 2.525,
+          "x": 8.316,
+          "y": 3.921,
+          "z": 3.013,
+          "speed": 6,
+          "form": "upright"
+        },
+        {
+          "label": "foot of slope",
+          "time": 5.217,
+          "x": 24.034,
+          "y": 0,
+          "z": 4.5,
+          "speed": 6,
+          "form": "upright"
+        },
+        {
+          "label": "hatch center",
+          "time": 6.05,
+          "x": 29.034,
+          "y": 0,
+          "z": 4.5,
+          "speed": 6,
+          "form": "upright"
+        },
+        {
+          "label": "runout",
+          "time": 7.408,
+          "x": 36.006,
+          "y": 0,
+          "z": 1.805,
+          "speed": 6,
+          "form": "upright"
+        },
+        {
+          "label": "finish",
+          "time": 8.158,
+          "x": 39.942,
+          "y": 0,
+          "z": 0.04,
+          "speed": 6,
+          "form": "upright"
+        }
+      ],
+      "events": [
+        {
+          "time": 0.008,
+          "event": "land"
+        },
+        {
+          "time": 1.317,
+          "event": "ring"
+        },
+        {
+          "time": 7.45,
+          "event": "ring"
+        },
+        {
+          "time": 8.158,
+          "event": "finish"
+        }
+      ]
+    },
+    {
+      "mode": "carry",
+      "profile": "level control",
+      "route": "folded center",
+      "holdTicks": 132,
+      "minimumHeldSpeed": 6.053,
+      "samples": [
+        {
+          "label": "entry",
+          "time": 1.425,
+          "x": 3.026,
+          "y": 0,
+          "z": 0,
+          "speed": 6,
+          "form": "upright"
+        },
+        {
+          "label": "before release",
+          "time": 2.525,
+          "x": 11.539,
+          "y": 0,
+          "z": 0,
+          "speed": 8.027,
+          "form": "torso"
+        },
+        {
+          "label": "foot of slope",
+          "time": 4.083,
+          "x": 24.006,
+          "y": 0,
+          "z": 0,
+          "speed": 8,
+          "form": "torso"
+        },
+        {
+          "label": "hatch center",
+          "time": 4.708,
+          "x": 29.006,
+          "y": 0,
+          "z": 0,
+          "speed": 8,
+          "form": "torso"
+        },
+        {
+          "label": "runout",
+          "time": 5.583,
+          "x": 36.006,
+          "y": 0,
+          "z": 0,
+          "speed": 8,
+          "form": "torso"
+        },
+        {
+          "label": "finish",
+          "time": 6.075,
+          "x": 39.939,
+          "y": 0,
+          "z": 0,
+          "speed": 8,
+          "form": "torso"
+        }
+      ],
+      "events": [
+        {
+          "time": 0.008,
+          "event": "land"
+        },
+        {
+          "time": 1.317,
+          "event": "ring"
+        },
+        {
+          "time": 1.433,
+          "event": "form"
+        },
+        {
+          "time": 1.433,
+          "event": "tuck"
+        },
+        {
+          "time": 2.533,
+          "event": "coast"
+        },
+        {
+          "time": 5.383,
+          "event": "ring"
+        },
+        {
+          "time": 6.075,
+          "event": "finish"
+        }
+      ]
+    }
+  ]
+}

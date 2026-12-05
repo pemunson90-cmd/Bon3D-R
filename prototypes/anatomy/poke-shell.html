@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poke timing | Bon3D/R Anatomy Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#112026;color:#f0e5ce;font:16px/1.45 system-ui,sans-serif}main{max-width:840px;margin:3vh auto;padding:20px}h1{margin:.2em 0}h2{font-size:1.15rem}p{max-width:70ch}select,button,.b-attack{font:inherit;color:inherit;border:1px solid #77958b;background:#213638;border-radius:6px;padding:.6rem;touch-action:manipulation}canvas{width:100%;border:1px solid #526a68;border-radius:8px;display:block;margin:1rem 0}.lanes{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.lane{background:#1e3034;padding:1rem;border-radius:8px}progress{width:100%;accent-color:#86d6be}pre{font: .88rem/1.5 monospace;white-space:pre-wrap;min-height:12em}#touch{display:inline-block}#touch>*:not(.b-attack){display:none}.b-attack{display:inline-block;background:#e5c68b;color:#19282b;font-weight:bold;cursor:pointer}.b-attack.down{background:#fff3db}a{color:#96e6cd}.bar{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}@media(max-width:550px){main{padding:10px}.lanes{gap:5px}.lane{padding:8px}pre{font-size:.74rem}}
+</style></head><body><main>
+<a href="Bon3D-R-Anatomy-Lab.html">Back to the roll course</a><h1>Poke timing bench</h1>
+<p>Press F, controller X, or POKE. Tap again just before the recovery bar fills. Both lanes receive the same press. The first uses the current game rule. The second holds one press for up to six simulation ticks (100 ms).</p>
+<div class="bar"><div id="touch"></div><label>Target <select id="target"><option value="ahead">Ahead</option><option value="wide">Wide miss</option></select></label><button id="reset">Reset both lanes</button></div>
+<canvas id="track" width="600" height="130" aria-label="Two practice lanes, each with a player and a target"></canvas>
+<div class="lanes"><section class="lane"><h2>A / Current Poke</h2><div id="state0"></div><progress id="meter0" max="1"></progress><div id="counts0"></div><pre id="events0"></pre></section>
+<section class="lane"><h2>B / Buffered Poke</h2><div id="state1"></div><progress id="meter1" max="1"></progress><div id="counts1"></div><pre id="events1"></pre></section></div>
+<p>Each tick is 1/60 second. “Registered” records an input edge. “Start” marks the game’s thrust event. “Hit” requires contact with the practice target. A fresh target appears after each successful thrust ends.</p>
+</main><!--SCRIPT--></body></html>

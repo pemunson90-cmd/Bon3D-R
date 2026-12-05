@@ -1,0 +1,612 @@
+{
+  "entry": "Bon3D-R-Poke-Bench.html",
+  "browser": "158.0.4370.45",
+  "fixedHz": 60,
+  "bufferTicks": 6,
+  "readyTick": 31,
+  "cases": [
+    {
+      "name": "ready -7",
+      "presses": [
+        0,
+        24
+      ],
+      "target": "ahead",
+      "device": "keyboard",
+      "lanes": [
+        {
+          "buffered": false,
+          "events": [
+            {
+              "tick": 0,
+              "event": "registered",
+              "pressTick": 0
+            },
+            {
+              "tick": 0,
+              "event": "start",
+              "pressTick": 0
+            },
+            {
+              "tick": 3,
+              "event": "hit",
+              "pressTick": 0
+            },
+            {
+              "tick": 24,
+              "event": "registered",
+              "pressTick": 24
+            },
+            {
+              "tick": 24,
+              "event": "dropped",
+              "pressTick": 24
+            }
+          ],
+          "ticks": 72
+        },
+        {
+          "buffered": true,
+          "events": [
+            {
+              "tick": 0,
+              "event": "registered",
+              "pressTick": 0
+            },
+            {
+              "tick": 0,
+              "event": "start",
+              "pressTick": 0
+            },
+            {
+              "tick": 3,
+              "event": "hit",
+              "pressTick": 0
+            },
+            {
+              "tick": 24,
+              "event": "registered",
+              "pressTick": 24
+            },
+            {
+              "tick": 24,
+              "event": "dropped",
+              "pressTick": 24
+            }
+          ],
+          "ticks": 72
+        }
+      ]
+    },
+    {
+      "name": "ready -6",
+      "presses": [
+        0,
+        25
+      ],
+      "target": "ahead",
+      "device": "keyboard",
+      "lanes": [
+        {
+          "buffered": false,
+          "events": [
+            {
+              "tick": 0,
+              "event": "registered",
+              "pressTick": 0
+            },
+            {
+              "tick": 0,
+              "event": "start",
+              "pressTick": 0
+            },
+            {
+              "tick": 3,
+              "event": "hit",
+              "pressTick": 0
+            },
+            {
+              "tick": 25,
+              "event": "registered",
+              "pressTick": 25
+            },
+            {
+              "tick": 25,
+              "event": "dropped",
+              "pressTick": 25
+            }
+          ],
+          "ticks": 72
+        },
+        {
+          "buffered": true,
+          "events": [
+            {
+              "tick": 0,
+              "event": "registered",
+              "pressTick": 0
+            },
+            {
+              "tick": 0,
+              "event": "start",
+              "pressTick": 0
+            },
+            {
+              "tick": 3,
+              "event": "hit",
+              "pressTick": 0
+            },
+            {
+              "tick": 25,
+              "event": "registered",
+              "pressTick": 25
+            },
+            {
+              "tick": 25,
+              "event": "buffered",
+              "pressTick": 25
+            },
+            {
+              "tick": 31,
+              "event": "start",
+              "pressTick": 25
+            },
+            {
+              "tick": 31,
+              "event": "hit",
+              "pressTick": 25
+            }
+          ],
+          "ticks": 72
+        }
+      ]
+    },
+    {
+      "name": "ready -1",
+      "presses": [
+        0,
+        30
+      ],
+      "target": "ahead",
+      "device": "keyboard",
+      "lanes": [
+        {
+          "buffered": false,
+          "events": [
+            {
+              "tick": 0,
+              "event": "registered",
+              "pressTick": 0
+            },
+            {
+              "tick": 0,
+              "event": "start",
+              "pressTick": 0
+            },
+            {
+              "tick": 3,
+              "event": "hit",
+              "pressTick": 0
+            },
+            {
+              "tick": 30,
+              "event": "registered",
+              "pressTick": 30
+            },
+            {
+              "tick": 30,
+              "event": "dropped",
+              "pressTick": 30
+            }
+          ],
+          "ticks": 72
+        },
+        {
+          "buffered": true,
+          "events": [
+            {
+              "tick": 0,
+              "event": "registered",
+              "pressTick": 0
+            },
+            {
+              "tick": 0,
+              "event": "start",
+              "pressTick": 0
+            },
+            {
+              "tick": 3,
+              "event": "hit",
+              "pressTick": 0
+            },
+            {
+              "tick": 30,
+              "event": "registered",
+              "pressTick": 30
+            },
+            {
+              "tick": 30,
+              "event": "buffered",
+              "pressTick": 30
+            },
+            {
+              "tick": 31,
+              "event": "start",
+              "pressTick": 30
+            },
+            {
+              "tick": 31,
+              "event": "hit",
+              "pressTick": 30
+            }
+          ],
+          "ticks": 72
+        }
+      ]
+    },
+    {
+      "name": "ready 0",
+      "presses": [
+        0,
+        31
+      ],
+      "target": "ahead",
+      "device": "keyboard",
+      "lanes": [
+        {
+          "buffered": false,
+          "events": [
+            {
+              "tick": 0,
+              "event": "registered",
+              "pressTick": 0
+            },
+            {
+              "tick": 0,
+              "event": "start",
+              "pressTick": 0
+            },
+            {
+              "tick": 3,
+              "event": "hit",
+              "pressTick": 0
+            },
+            {
+              "tick": 31,
+              "event": "registered",
+              "pressTick": 31
+            },
+            {
+              "tick": 31,
+              "event": "start",
+              "pressTick": 31
+            },
+            {
+              "tick": 31,
+              "event": "hit",
+              "pressTick": 31
+            }
+          ],
+          "ticks": 72
+        },
+        {
+          "buffered": true,
+          "events": [
+            {
+              "tick": 0,
+              "event": "registered",
+              "pressTick": 0
+            },
+            {
+              "tick": 0,
+              "event": "start",
+              "pressTick": 0
+            },
+            {
+              "tick": 3,
+              "event": "hit",
+              "pressTick": 0
+            },
+            {
+              "tick": 31,
+              "event": "registered",
+              "pressTick": 31
+            },
+            {
+              "tick": 31,
+              "event": "start",
+              "pressTick": 31
+            },
+            {
+              "tick": 31,
+              "event": "hit",
+              "pressTick": 31
+            }
+          ],
+          "ticks": 72
+        }
+      ]
+    },
+    {
+      "name": "ready 1",
+      "presses": [
+        0,
+        32
+      ],
+      "target": "ahead",
+      "device": "keyboard",
+      "lanes": [
+        {
+          "buffered": false,
+          "events": [
+            {
+              "tick": 0,
+              "event": "registered",
+              "pressTick": 0
+            },
+            {
+              "tick": 0,
+              "event": "start",
+              "pressTick": 0
+            },
+            {
+              "tick": 3,
+              "event": "hit",
+              "pressTick": 0
+            },
+            {
+              "tick": 32,
+              "event": "registered",
+              "pressTick": 32
+            },
+            {
+              "tick": 32,
+              "event": "start",
+              "pressTick": 32
+            },
+            {
+              "tick": 32,
+              "event": "hit",
+              "pressTick": 32
+            }
+          ],
+          "ticks": 72
+        },
+        {
+          "buffered": true,
+          "events": [
+            {
+              "tick": 0,
+              "event": "registered",
+              "pressTick": 0
+            },
+            {
+              "tick": 0,
+              "event": "start",
+              "pressTick": 0
+            },
+            {
+              "tick": 3,
+              "event": "hit",
+              "pressTick": 0
+            },
+            {
+              "tick": 32,
+              "event": "registered",
+              "pressTick": 32
+            },
+            {
+              "tick": 32,
+              "event": "start",
+              "pressTick": 32
+            },
+            {
+              "tick": 32,
+              "event": "hit",
+              "pressTick": 32
+            }
+          ],
+          "ticks": 72
+        }
+      ]
+    },
+    {
+      "name": "off-axis touch",
+      "presses": [
+        0,
+        30
+      ],
+      "target": "wide",
+      "device": "emulated touch",
+      "lanes": [
+        {
+          "buffered": false,
+          "events": [
+            {
+              "tick": 0,
+              "event": "registered",
+              "pressTick": 0
+            },
+            {
+              "tick": 0,
+              "event": "start",
+              "pressTick": 0
+            },
+            {
+              "tick": 30,
+              "event": "registered",
+              "pressTick": 30
+            },
+            {
+              "tick": 30,
+              "event": "dropped",
+              "pressTick": 30
+            }
+          ],
+          "ticks": 72
+        },
+        {
+          "buffered": true,
+          "events": [
+            {
+              "tick": 0,
+              "event": "registered",
+              "pressTick": 0
+            },
+            {
+              "tick": 0,
+              "event": "start",
+              "pressTick": 0
+            },
+            {
+              "tick": 30,
+              "event": "registered",
+              "pressTick": 30
+            },
+            {
+              "tick": 30,
+              "event": "buffered",
+              "pressTick": 30
+            },
+            {
+              "tick": 31,
+              "event": "start",
+              "pressTick": 30
+            }
+          ],
+          "ticks": 72
+        }
+      ]
+    },
+    {
+      "name": "repeated edges",
+      "presses": [
+        0,
+        27,
+        29,
+        31
+      ],
+      "target": "ahead",
+      "device": "keyboard",
+      "lanes": [
+        {
+          "buffered": false,
+          "events": [
+            {
+              "tick": 0,
+              "event": "registered",
+              "pressTick": 0
+            },
+            {
+              "tick": 0,
+              "event": "start",
+              "pressTick": 0
+            },
+            {
+              "tick": 3,
+              "event": "hit",
+              "pressTick": 0
+            },
+            {
+              "tick": 27,
+              "event": "registered",
+              "pressTick": 27
+            },
+            {
+              "tick": 27,
+              "event": "dropped",
+              "pressTick": 27
+            },
+            {
+              "tick": 29,
+              "event": "registered",
+              "pressTick": 29
+            },
+            {
+              "tick": 29,
+              "event": "dropped",
+              "pressTick": 29
+            },
+            {
+              "tick": 31,
+              "event": "registered",
+              "pressTick": 31
+            },
+            {
+              "tick": 31,
+              "event": "start",
+              "pressTick": 31
+            },
+            {
+              "tick": 31,
+              "event": "hit",
+              "pressTick": 31
+            }
+          ],
+          "ticks": 72
+        },
+        {
+          "buffered": true,
+          "events": [
+            {
+              "tick": 0,
+              "event": "registered",
+              "pressTick": 0
+            },
+            {
+              "tick": 0,
+              "event": "start",
+              "pressTick": 0
+            },
+            {
+              "tick": 3,
+              "event": "hit",
+              "pressTick": 0
+            },
+            {
+              "tick": 27,
+              "event": "registered",
+              "pressTick": 27
+            },
+            {
+              "tick": 27,
+              "event": "buffered",
+              "pressTick": 27
+            },
+            {
+              "tick": 29,
+              "event": "registered",
+              "pressTick": 29
+            },
+            {
+              "tick": 29,
+              "event": "dropped",
+              "pressTick": 29
+            },
+            {
+              "tick": 31,
+              "event": "registered",
+              "pressTick": 31
+            },
+            {
+              "tick": 31,
+              "event": "coalesced",
+              "pressTick": 31
+            },
+            {
+              "tick": 31,
+              "event": "start",
+              "pressTick": 27
+            },
+            {
+              "tick": 31,
+              "event": "hit",
+              "pressTick": 27
+            }
+          ],
+          "ticks": 72
+        }
+      ]
+    }
+  ]
+}

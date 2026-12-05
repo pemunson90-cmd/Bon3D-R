@@ -1,0 +1,11 @@
+import {rolldown} from 'rolldown';
+import {readFile,writeFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+const here = name => new URL(name,import.meta.url);
+const bundle = await rolldown({input:fileURLToPath(here('poke-app.mjs'))});
+const {output} = await bundle.generate({format:'iife',minify:true});
+await bundle.close();
+if(output.length!==1 || output[0].type!=='chunk') throw Error('Expected a single offline script');
+const shell = await readFile(here('poke-shell.html'),'utf8');
+const js = output[0].code.replace(/<\/script/gi,'<\\/script');
+await writeFile(here('Bon3D-R-Poke-Bench.html'),shell.replace('<!--SCRIPT-->',()=>'<script>'+js+'</script>'));

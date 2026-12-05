@@ -15,14 +15,14 @@ try{const saved=localStorage.getItem(key);if(saved){const data=JSON.parse(saved)
 catch{storageOkay=false;}
 let view,controls,lab,index=0,paused=false,awaiting=true,help=false,helpWasPaused=false,accumulator=0,last=0,hudClock=0,seenEvents=0,sound=false,audioContext=null;
 const startOption=(select,value,name)=>{const o=document.createElement('option');o.value=value;o.textContent=name;select.append(o);};
-for(const [title,items] of [['Focused trials',COURSES.slice(0,10)],['Comparison yard',COURSES.slice(10,11)],['Long combination runs',COURSES.slice(11,14)],['Cross-kit puzzles',COURSES.slice(14)]]){
+for(const [title,items] of [['Focused trials',COURSES.slice(0,10)],['Comparison yard',COURSES.slice(10,11)],['Long combination runs',COURSES.slice(11,14)],['Cross-kit puzzles',COURSES.slice(14,16)],['Roll comparisons',COURSES.slice(16)]]){
   const group=document.createElement('optgroup');group.label=title;items.forEach(c=>startOption(group,c.id,c.name));$('course-select').append(group);
 }
 KITS.forEach(k=>startOption($('kit-select'),k.id,k.name));
 function audioGesture(){if(!sound)return;try{audioContext??=new (window.AudioContext||window.webkitAudioContext)();void audioContext.resume().catch(()=>{});}catch{sound=false;$('sound').textContent='Sound unavailable';}}
 function note(event){
   if(!sound||!audioContext||audioContext.state!=='running')return;
-  const pitches={jump:280,airjump:420,grab:180,release:310,ring:660,finish:880,socket:550,rev:110,climb:330,form:140,heart:440,wind:520,chain:400,checkpoint:740,stage:620,'kit-switch':470};
+  const pitches={tuck:130,coast:180,jump:280,airjump:420,grab:180,release:310,ring:660,finish:880,socket:550,rev:110,climb:330,form:140,heart:440,wind:520,chain:400,checkpoint:740,stage:620,'kit-switch':470};
   if(!pitches[event])return;
   const t=audioContext.currentTime,osc=audioContext.createOscillator(),gain=audioContext.createGain();
   osc.type=event==='rev'?'triangle':'sine';osc.frequency.setValueAtTime(pitches[event],t);osc.frequency.exponentialRampToValueAtTime(pitches[event]*1.35,t+.11);
@@ -30,6 +30,14 @@ function note(event){
 }
 function bestFor(course,kit){return records.filter(r=>r.course===course&&r.kit===kit).sort((a,b)=>a.time-b.time)[0];}
 function recordsHTML(){
+  if(lab.course.rollMode){
+    const modes=COURSES.filter(c=>c.rollMode);
+    const rows=modes.map(c=>{
+      const r=records.filter(run=>run.course===c.id).at(-1);
+      return `<tr><td>${c.rollMode==='brake'?'Brake-first':'Momentum'}</td><td>${r?fmt(r.time):'-'}</td><td>${r?r.metrics.forms:'-'}</td><td>${r?r.metrics.maxSpeed.toFixed(1):'-'}</td></tr>`;
+    });
+    return '<strong>LATEST CHUTE RUNS</strong><table><thead><tr><th>Roll</th><th>Time</th><th>Folds / stands</th><th>Peak m/s</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>';
+  }
   const rows=KITS.map(k=>({k,r:bestFor(lab.course.id,k.id)})).filter(o=>o.r);
   if(!rows.length)return storageOkay?'No completed runs yet. Your first finish starts the comparison.':'Local storage unavailable. Runs stay in memory; Export runs preserves them.';
   return `<strong>LOCAL BESTS${lab.course.id==='11-comparison'?' / same geometry':''}</strong><table><thead><tr><th>Kit</th><th>Time</th><th>Falls</th><th>Peak</th></tr></thead><tbody>${rows.map(({k,r})=>`<tr><td>${escapeText(k.name)}</td><td>${fmt(r.time)}</td><td>${r.falls}</td><td>${r.metrics.maxHeight.toFixed(1)}m</td></tr>`).join('')}</tbody></table>`;
@@ -68,6 +76,7 @@ function complete(){
   const record={build:BUILD,at:new Date().toISOString(),course:lab.course.id,kit:lab.startKit.id,finishKit:lab.kit.id,time:lab.finishTime,falls:lab.falls,metrics:{...lab.metrics},splits:lab.splits.map(s=>({...s})),sequence:lab.sequence.map(e=>({...e})),trace:lab.ghost.map(p=>({...p}))};
   records.push(record);records=records.slice(-60);if(storageOkay)try{localStorage.setItem(key,JSON.stringify(records));}catch{storageOkay=false;}
   $('results-body').innerHTML=`<p>${escapeText(lab.course.name)}<br><strong>${escapeText(lab.kit.name)}</strong></p><table><tr><td>Time</td><td>${fmt(record.time)}</td></tr><tr><td>Recoveries</td><td>${record.falls}</td></tr><tr><td>Peak speed</td><td>${record.metrics.maxSpeed.toFixed(1)} m/s</td></tr><tr><td>Highest feet</td><td>${record.metrics.maxHeight.toFixed(1)} m</td></tr><tr><td>Grabs / form changes</td><td>${record.metrics.grabs} / ${record.metrics.forms}</td></tr></table><p>${storageOkay?'Saved locally. Export runs includes the route trace and move timeline.':'Storage unavailable. Export runs preserves this session.'}</p>`;
+  if(lab.course.rollMode)$('results-body').insertAdjacentHTML('beforeend',recordsHTML());
   if(lab.splits.length)$('results-body').insertAdjacentHTML('beforeend',`<p><strong>${lab.metrics.kitSwitches} kit exchanges</strong> / stage arrival times</p><table>${lab.splits.map(s=>`<tr><td>${escapeText(s.label)}</td><td>${fmt(s.time)}</td></tr>`).join('')}</table>`);
   $('records').innerHTML=recordsHTML();$('results').hidden=false;$('next').textContent=lab.course.id==='11-comparison'?'Next body kit':'Next experiment';$('again').focus();controls.clear();
 }
@@ -77,7 +86,7 @@ function updateHUD(){
   const remainingRing=c.rings.find(r=>!lab.collected.has(r.id));
   $('time').textContent=fmt(lab.time);$('speed').textContent=Math.hypot(p.vx,p.vz).toFixed(1)+' m/s';$('height').textContent=p.y.toFixed(1)+' m';
   $('body').textContent=p.form==='torso'?'Rolling torso':'Standing legs';
-  $('ability').textContent=p.grab?`Holding ${p.grab.id}. Rope ${p.grab.length.toFixed(1)}m`:p.carrying?'Carrying: GRAB throws':p.charge>.02?`Rev charge ${Math.round(p.charge*100)}%`:p.gliding?`Wing ${p.wingTime.toFixed(1)}s${p.inWind?' / lifting':''}`:`${lab.kit.name} / ${lab.falls} recoveries`;
+  $('ability').textContent=p.grab?`Holding ${p.grab.id}. Rope ${p.grab.length.toFixed(1)}m`:p.carrying?'Carrying: GRAB throws':p.tucked?'Tucked / banking speed':p.charge>.02?`Rev charge ${Math.round(p.charge*100)}%`:p.gliding?`Wing ${p.wingTime.toFixed(1)}s${p.inWind?' / lifting':''}`:`${lab.kit.name} / ${lab.falls} recoveries`;
   $('hint').textContent=stage.stage?.hint||c.hint;
   $('stage-label').textContent=stage.total?`${stage.complete}/${stage.total} stages / ${stage.stage?.label||'Finish ready'}`:'FOCUSED EXPERIMENT';
   $('checkpoint-label').textContent=lab.checkpoint?`Recovery: ${lab.checkpoint.label}`:'Recovery: starting pad';
@@ -91,7 +100,7 @@ function updateHUD(){
 function fail(error){console.error(error);$('error').hidden=false;$('error').textContent='The lab could not start or lost its graphics context.\n'+error.message+'\nThis standalone needs a browser with WebGL2. No network is needed. Reload after enabling graphics support.';}
 try{
   view=createRenderer($('game'));controls=createControls($('game'));
-  loadCourse(11);
+  loadCourse(COURSES.findIndex(c=>c.id==='roll-brake'));
   $('course-select').onchange=()=>loadCourse(COURSES.findIndex(c=>c.id===$('course-select').value));
   $('kit-select').onchange=()=>{if(lab.course.id==='11-comparison')loadCourse(index,$('kit-select').value);else{switchKit(lab,$('kit-select').value);controls.clear();updateHUD();$('game').focus({preventScroll:true});}};
   $('restart').onclick=retryCourse;
