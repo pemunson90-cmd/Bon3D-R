@@ -1,0 +1,13 @@
+# Preview storage hardening, 2026-12-02
+
+- Same private worktree and branch `codex/dot-queue-bon3d-region-20261202`; verified clean baseline `937cac232ed0e48d43eeb7be656fec195adb62a5`.
+- Confirmed before editing: `tributaryStorage` set `profile.ready` without a source save and permanently skipped later import. Boot loaded and saved settings through the base KV, including its initial applySettings call.
+- Portable fix checkpoint: `33f8da17419454c4545b094acc8ac4bd311ee1dd`. Only `src/sim/save.ts`, the storage wiring in `src/main.ts`, and one focused synthetic test file. Port this commit separately from the artifact/evidence delivery.
+- Import now checks valid local primary and backup slots. Either valid slot prevents import, regardless of source age. If neither is valid, each boot retries a valid preferred source or base fallback, ignoring historical ready markers. Imported slots come from one source profile. Replaced invalid bytes are retained under private `profile.preimport.*` keys. No save schema, prefix or campaign content changes.
+- Settings inherit existing base preferences while private settings are absent, then load and save privately through the same preview adapter. Base settings remain untouched. No UI or input behavior changes.
+- Eight focused synthetic checks passed, plus typecheck and standalone build. No full suite. Prior artifacts, actual player saves and other worktrees were not modified. No push, deployment or deletion.
+- Late import occurs on the next boot/reload. Valid preview progress is deliberately never replaced by newer source progress. No live cross-tab synchronization is introduced.
+- Next executable action: port the fix commit to the intended release lane when authorized, adapt only that lane's existing prefix/import prefix wiring, and run the focused storage checks there. No branch import or port performed here.
+
+- Actual entry verification: [receipt](../qa/storage-hardening-20261202/receipt.json) and [Continue screenshot](../qa/storage-hardening-20261202/late-import-continue.png). Disposable offline Chrome profile, synthetic saves only. Empty boot with old marker, later source creation, reload/Continue into factory, private settings persistence, unchanged base settings, and protection against a subsequent changed source all passed. Zero page errors and HTTP requests.
+- Unique standalone: [storage hardening 01](../../build/Bon3D-R-Storage-Hardening-20261202-01.html), 1271699 bytes, SHA-256 `9c3af77edca1248591fd4aefb633a8de0ed0d5a9fff7035b2879c14c140522c9`. Content title remains Industrial Readability 02 because no content/build-label source was changed; filename and hash identify this hardened package.

@@ -1,0 +1,21 @@
+{
+  "entry": "Fresh isolated storage, offline file, New Game button, opening skipped through normal input driver, ordinary browser W movement.",
+  "identity": "Industrial Region 09 | 2026-12-02 | provisional local slice · WebGPU",
+  "before": {
+    "x": 0,
+    "y": 0.5000000000000004,
+    "z": 13
+  },
+  "after": {
+    "pos": {
+      "x": 3.1354359854836553e-16,
+      "y": 0.5000000000000001,
+      "z": 10.439722222222208
+    },
+    "mode": "play",
+    "renderer": "WebGPU",
+    "legacy": null
+  },
+  "pageErrors": [],
+  "webRequests": []
+}

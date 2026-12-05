@@ -1,0 +1,21 @@
+{
+  "entry": "Fresh isolated storage, offline file, New Game button, opening skipped through normal input driver, ordinary browser W movement.",
+  "before": {
+    "x": 0,
+    "y": 0.5000000000000004,
+    "z": 13
+  },
+  "after": {
+    "pos": {
+      "x": 3.006507891906753e-16,
+      "y": 0.5000000000000004,
+      "z": 10.544999999999987
+    },
+    "mode": "play",
+    "renderer": "WebGPU",
+    "title": false,
+    "legacy": null
+  },
+  "pageErrors": [],
+  "webRequests": []
+}

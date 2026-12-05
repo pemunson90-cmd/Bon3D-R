@@ -1,3 +1,13 @@
+Active local candidate: [recovery, Lilith cues and menu legibility](checkpoints/recovery-lilith-20261202.md). Three separate component commits, static verification only; targeted runtime/device handoff remains.
+
+Active completed local work: [input and save hardening](checkpoints/input-save-hardening-20261202.md). Three separate portable fixes; no integration or push.
+
+Active isolated release task: [storage hardening](checkpoints/storage-hardening-20261202.md). Portable fix commit `33f8da17419454c4545b094acc8ac4bd311ee1dd`.
+
+Active Industrial work: [factory readability checkpoint](checkpoints/industrial-readability.md). Same private branch, local only.
+
+Active region work: [second Industrial payoff](checkpoints/industrial-second-payoff.md). Prior delivery: [Industrial Reanimation checkpoint](checkpoints/industrial-region-20261202.md). Local branch only, no quay changes.
+
 Active independent review: [five-feature checkpoint](checkpoints/feature-review-20261202.md).
 
 The [Mourning Wood tributary checkpoint](checkpoints/mourning-wood-20261202.md) covers the separate forest playable, its local branch, evidence and next playcheck.

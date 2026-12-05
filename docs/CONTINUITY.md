@@ -1,3 +1,7 @@
+## Industrial readability, 2026-12-02
+
+Presentation only: inspection frames, floor marks and fan vanes add no story events, names or progression. Prior Industrial continuity remains in force.
+
 # Continuity ledger
 
 Predecessor lore is written only when a scene or joke needs it (P23). This file records what the slice
@@ -97,3 +101,9 @@ In this local experiment, Count Ledger can see his porter's trolley reach Receiv
 ## Counting Room in the local review candidate
 
 The bank teller is Nell's sister and asks for the porter's book trolley to be pushed to the scale. The wicket opens onto the quay; after the grown quay route supplies the books, their weight allows a trip to the bank roof. These are authored local candidate facts inherited from the Counting Room source, not new predecessor canon or an animated porter/lift simulation. [Review provenance](checkpoints/feature-review-20261202.md). Other four features add no new lore.
+
+## Industrial fitting-line candidate
+
+In this local slice, an unnamed shift fitter tests replacement joints using a sack of elbows and accepts the protagonist as a test body. The protagonist can use the round body drive while folded, then stand to release a magnetic clutch. Francis's Yard freight winch lacks a compatible coupling; fitting the clutch restores that service. The inside maintenance catch is inconveniently placed behind a moving material-return belt. These are provisional present-day scene facts only. No previous-adventure event, new character identity, recovered arms or recovered skull is established. [Playable checkpoint](checkpoints/industrial-region-20261202.md).
+
+The second-payoff candidate lets the same fitter leave extraction running after an airborne inspection. The catch floor remains safe for missed attempts and becomes an ascent once the fan is commissioned. This is present-day provisional factory business, not new predecessor history.

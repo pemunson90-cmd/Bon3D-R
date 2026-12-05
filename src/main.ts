@@ -12,6 +12,7 @@ import { AudioSys } from './audio/audio';
 import { audioCue } from './audio/mix';
 import { UI, App } from './ui/ui';
 import { loadSettings, saveSettings } from './ui/settings';
+import { showGraphicsRecovery } from './ui/graphics-recovery';
 
 const STEP = 1 / 60;
 
@@ -31,19 +32,16 @@ async function boot() {
   const canvas = document.getElementById('game') as HTMLCanvasElement;
   const touchRoot = document.getElementById('touch')!, uiRoot = document.getElementById('ui')!, bootEl = document.getElementById('boot')!;
   const kv = storage();
-  const settings = loadSettings(kv);
+  const profile = tributaryStorage(kv, 'industrial-readability-20261202.', 'industrial-air-20261202.');
+  // Inherit old preferences only until this preview has its own settings.
+  const settings = loadSettings({ ...profile, getItem: key => profile.getItem(key) ?? kv.getItem(key) });
   const params = new URLSearchParams(location.search);
   const forceGL = params.get('gl') === '1';
 
-  let gfx: Gfx;
-  try { gfx = await createGfx(canvas, forceGL); }
-  catch (e) {
-    bootEl.innerHTML = `Could not start a 3D renderer on this browser.<br><small style="font:400 14px sans-serif">${(e as Error).message}</small>`;
-    throw e;
-  }
+  const gfx: Gfx = await createGfx(canvas, forceGL);
   console.info(`[Bon3D/R] renderer backend: ${gfx.info.backend} | adapter: ${gfx.info.adapter} | three r${gfx.info.three}${gfx.info.note ? ' | ' + gfx.info.note : ''}`);
 
-  const game = new Game(tributaryStorage(kv, 'feature-review-20261202.', 'tributary.'));
+  const game = new Game(profile);
   const world = new WorldView(game);
   const cam = new CameraRig();
   const input = new Input(canvas, touchRoot);
@@ -83,7 +81,7 @@ async function boot() {
       game.textSpeed = 48 * settings.textSpeed;
       game.aimAssist = settings.aimAssist;
       game.legacyJank = settings.legacyJank;
-      saveSettings(kv, settings);
+      saveSettings(profile, settings);
       resize();
     },
     reloadWith(gl: boolean) { const u = new URL(location.href); if (gl) u.searchParams.set('gl', '1'); else u.searchParams.delete('gl'); location.href = u.toString(); },
@@ -300,4 +298,4 @@ async function boot() {
   };
 }
 
-boot().catch(err => { console.error(err); });
+boot().catch(err => { console.error(err); showGraphicsRecovery(err instanceof Error ? err.message : String(err)); });

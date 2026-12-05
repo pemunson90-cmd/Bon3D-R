@@ -11,10 +11,11 @@ import {
 import { Boss, BossHost, Francis, Bat, Lilith } from './bosses';
 import { CITY_WALK, SITES, SITE_LABEL, tendSite, tributaryObjective, type Site } from './tributary';
 import { countingRoomStatus, DOCK, DOCKED, tellerLine, TROLLEY } from './counting-room';
+import { AIRFLOW, CLUTCH, ROTOR, FREIGHT, SERVICE, SERVICE_CATCH, SOCKET, PRESS, WINCH, conveyor, industrialObjective } from './industrial';
 import { civicStatus, POSTAL_BOARD, POSTAL_ORDERS } from './civic';
 import { RailSeg, railPos, STATIONS } from './rail';
 import { CART_COLLISION_BOXES, cartRiderLocal, cartPoint, cartPose } from './cart';
-import { KV, MemoryKV, SaveData, SCHEMA, loadSave, writeSave, clearSave, LoadStatus } from './save';
+import { KV, MemoryKV, SaveSession, SaveData, SCHEMA, loadSave, writeSave, clearSave, LoadStatus } from './save';
 import { BONES, SKILLS, DIALOGUE, LORE, TUTORIALS, Line, SkillDef } from '../data/defs';
 import { defaultLegacyJank, LEGACY_JANK, legacyJankEnabled } from '../data/legacy-jank';
 
@@ -86,14 +87,14 @@ export class Game implements BossHost {
   textSpeed = 48;
   aimAssist = true;
   legacyJank = defaultLegacyJank();
-  activity: { id: string; stage: number; elapsed: number } | null = null;
+  activity: { id: string; stage: number; elapsed: number; leftGround?: boolean } | null = null;
   hintCool = 0;
   hazardHot: Record<string, boolean> = {};
   crusherOff: Record<string, number> = {};
   bannerZone = '';
 
   constructor(kv?: KV) {
-    this.kv = kv ?? new MemoryKV();
+    this.kv = new SaveSession(kv ?? new MemoryKV());
     this.level = buildLevel();
     this.cols = [...this.level.colliders, ...this.cartSolids];
     this.bosses = { francis: new Francis(), bat: new Bat(), lilith: new Lilith() };
@@ -239,7 +240,9 @@ export class Game implements BossHost {
   save(): boolean {
     const ok = writeSave(this.kv, this.serialize());
     this.saveFailed = !ok;
-    if (!ok) this.emit({ t: 'toast', text: 'Could not save (storage unavailable). Progress lasts until you close the game.' });
+    if (!ok) this.emit({ t: 'toast', text: this.kv instanceof SaveSession && this.kv.conflicted
+      ? 'Another tab changed this save. This tab cannot save. Reload to continue the saved progress; unsaved changes here will be lost.'
+      : 'Could not save (storage unavailable). Progress lasts until you close the game.' });
     return ok;
   }
   wipeSave() { clearSave(this.kv); }
@@ -274,6 +277,11 @@ export class Game implements BossHost {
 
   /** One-line nudge toward the next step, shown in the pause menu. Derived from progress, never stored. */
   objective(): string {
+    if (this.zone === 'industrial' && this.player.caps.has('glide') && this.flags.has(CLUTCH) && !this.flags.has(AIRFLOW)) return 'Optional: the Wing inspection on the upper edge starts the catch-bay extraction fan. Stay airborne through its three rings.';
+    if (this.zone === 'industrial') return industrialObjective(this.flags);
+    if (this.zone === 'yard' && this.flags.has('rail_unlocked')) return this.flags.has(FREIGHT)
+      ? 'The repaired freight winch now links this Yard directly to the Works. Use either landing to travel.'
+      : this.flags.has(CLUTCH) ? 'Fit the magnetic clutch to the freight winch on the east side of Francis\'s Yard.' : 'The fitting line in Industrial Reanimation supplies a clutch for the Yard freight winch. Its entrance is on the west side of this Yard.';
     if (this.zone === 'counting') return countingRoomStatus(this.flags);
     if (this.zone === 'tributary' || (this.zone === 'financial' && this.flags.has('wood_crown'))) return tributaryObjective(this.flags);
     if (this.zone === 'financial' && this.flags.has('civic_permit') && this.player.caps.has('heart')) return 'A timber run leaves from the Crypt platform for Mourning Wood. Look for the landing south of the bank steps.';
@@ -483,6 +491,7 @@ export class Game implements BossHost {
     // updrafts
     p.inUpdraft = false;
     for (const u of this.level.updrafts) {
+      if (u.needFlag && !this.flags.has(u.needFlag)) continue;
       if (hyp(p.pos.x - u.pos.x, p.pos.z - u.pos.z) < u.r && p.pos.y > u.pos.y - 0.2 && p.pos.y < u.pos.y + u.height) {
         p.inUpdraft = true;
         if (p.caps.has('glide')) this.tut('tut_updraft');
@@ -496,6 +505,8 @@ export class Game implements BossHost {
     }
     const before = p.health;
     p.step(dt, inp, this.cols, id => this.onPlayerSfx(id), yaw => this.aimThrust(yaw));
+    const belt = conveyor(p, inp, this.flags);
+    if (belt) this.shove(Math.sign(belt), 0, Math.abs(belt) * dt);
     void before;
 
     if (inp.ability && p.caps.has('heart') && p.heartCd <= 0) this.doHeart();
@@ -1033,7 +1044,7 @@ export class Game implements BossHost {
   }
 
   // ───────────────────────── interact ─────────────────────────
-  localFavors(): number { return this.level.activities.filter(a => this.flags.has(a.flag)).length; }
+  localFavors(): number { return this.level.activities.filter(a => a.localFavor !== false && this.flags.has(a.flag)).length; }
 
   private startActivity(def: ActivityDef) {
     if (def.needCapability && !this.player.caps.has(def.needCapability)) {
@@ -1049,6 +1060,11 @@ export class Game implements BossHost {
     const run = this.activity;
     if (!run || this.deadT > 0) return;
     const def = this.level.activities.find(a => a.id === run.id)!;
+    if (!this.player.grounded) run.leftGround = true;
+    if (def.failOnLanding && run.leftGround && this.player.grounded) {
+      this.activity = null; this.sfx('deny');
+      this.toast('Inspection stopped on landing. Use the catch-floor ramp and try again from the upper marker.'); return;
+    }
     run.elapsed += dt;
     if ((def.seconds && run.elapsed > def.seconds) || this.activeBoss() || zoneAt(this.player.pos, this.zone) !== def.zone) {
       this.activity = null; this.toast('Practice paused. Start at the first marker whenever you like.'); return;
@@ -1068,7 +1084,7 @@ export class Game implements BossHost {
     this.sfx('funny'); this.emit({ t: 'rumble', a: 0.3 });
     const finish = def.reportTime ? `${def.name} (${run.elapsed.toFixed(2)}s)` : def.name;
     this.toast(`${finish}: ${fresh ? def.reward : 'clear again. Ribs restored.'}`);
-    if (fresh && this.localFavors() === 3) this.toast('Three local favors! Your guest badge can bring you back to Dead End from the pause menu.');
+    if (fresh && def.localFavor !== false && this.localFavors() === 3) this.toast('Three local favors! Your guest badge can bring you back to Dead End from the pause menu.');
     this.save();
   }
 
@@ -1094,6 +1110,12 @@ export class Game implements BossHost {
   }
 
   private npcLines(id: string): Line[] {
+    if (id === 'industrial_fitter' && this.flags.has(AIRFLOW)) return [{who:'Shift fitter',text:'Extraction is running. From the marked south lip of the grate, jump and hold Jump toward the upper belt. No more walking the whole ramp after a dropped part. Or a dropped customer.'}];
+    if (id === 'industrial_fitter' && this.player.caps.has('glide')) return [{who:'Shift fitter',text:'You brought wings back. The inspection starts on the upper edge: three airborne gauges, no landings between them. Clear it and I can leave extraction running. Miss it and the catch floor will take you safely.'}];
+    if (id === 'industrial_fitter') return [{who:'Shift fitter',text:this.flags.has(SERVICE)
+      ? 'That passage is for maintenance. You have been dismantled enough to qualify. Both doors are yours now.'
+      : this.flags.has(CLUTCH) ? 'The clutch bites when you fold and push against moving steel. Try the RETURNS duct beside the drive. The inside catch has been on the wrong side of that belt all week.'
+      : 'I usually test these on a sack of elbows. Fold under the sizing hood, sit in the round drive and use it. Then stand upstairs to release your clutch. No charge for supplying your own test body.'}];
     if (id === 'counting_teller') return [{ who: 'Teller', text: tellerLine(this.flags) }];
     if (id === 'mabel') {
       const who = 'Mabel';
@@ -1151,6 +1173,28 @@ export class Game implements BossHost {
       if (d < range && d < best) { best = d; act = fn; label = l; kind = k; }
     };
     const plantSite = this.nearbyPlantSite();
+    const fitting = (pos: V3, label: string, fn: () => void) => {
+      if (Math.abs(p.pos.y-p.r-pos.y)<.65) consider(pos,1.8,label,'lever',fn);
+    };
+    fitting(SERVICE_CATCH, this.flags.has(SERVICE) ? 'Inspect open maintenance catch' : 'Release inside maintenance catch', () => {
+      if (!this.flags.has(CLUTCH) || p.form !== 'torso') { this.hint('A folded body with the magnetic clutch can hold this return mechanism.'); this.sfx('deny'); return; }
+      if (!this.flags.has(SERVICE)) { this.flags.add(SERVICE); this.sfx('unlock'); this.save(); }
+      this.toast('Maintenance passage open. Its loading-floor door now goes straight to the upper release bench, with a return door beside the bench.');
+    });
+    fitting(SOCKET, this.flags.has(ROTOR) ? 'Inspect seated drive' : 'Seat body drive (folded)', () => {
+      if (this.flags.has(ROTOR)) { this.toast(industrialObjective(this.flags)); return; }
+      if (p.form !== 'torso') { this.hint('Fold to fit the round drive socket.'); this.sfx('deny'); return; }
+      this.flags.add(ROTOR); this.sfx('lever'); this.refreshWorld(false); this.save(); this.toast(industrialObjective(this.flags));
+    });
+    fitting(PRESS, this.flags.has(CLUTCH) ? 'Inspect release bench' : 'Release magnetic clutch (standing)', () => {
+      if (this.flags.has(CLUTCH)) { this.toast(industrialObjective(this.flags)); return; }
+      if (!this.flags.has(ROTOR) || p.form !== 'upright') { this.hint('Seat the round drive below, then stand to reach this release.'); this.sfx('deny'); return; }
+      this.flags.add(CLUTCH); this.sfx('acquire'); this.emit({t:'rumble',a:.35}); this.save(); this.toast(industrialObjective(this.flags));
+    });
+    if (!this.flags.has(FREIGHT)) fitting(WINCH,'Fit freight clutch', () => {
+      if (!this.flags.has(CLUTCH)) { this.hint('The fitting line on the west side of the Yard supplies a magnetic clutch.'); this.sfx('deny'); return; }
+      this.flags.add(FREIGHT); this.sfx('unlock'); this.save(); this.toast('Freight repaired. Use this landing for the Works, and its matching landing to return.');
+    });
     if (plantSite) consider(SITES[plantSite], 3.8, 'Inspect ' + SITE_LABEL[plantSite], 'read', () => {
       this.say([{who: SITE_LABEL[plantSite], text: plantSite === 'quay' && !this.flags.has('wood_crown')
         ? 'A root could climb from this wet planter to Receiving. The timber landing brings nursery stock from Mourning Wood.'

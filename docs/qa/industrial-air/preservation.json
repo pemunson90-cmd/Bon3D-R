@@ -1,0 +1,125 @@
+{
+  "base": "605fa2d24c84b9ed5dd6364664c92e0515077fb9",
+  "records": [
+    {
+      "path": "build/Bon3D-R-Campaign.html",
+      "bytes": 1237730,
+      "gitBlob": "7ae795a409c609b1a90530d2087572e6e9cf8989",
+      "unchanged": true
+    },
+    {
+      "path": "build/Bon3D-R-Five-Feature-Review-20261202.html",
+      "bytes": 1256034,
+      "gitBlob": "41bd7e23405b648370b1199eff9ed4afb6441f83",
+      "unchanged": true
+    },
+    {
+      "path": "build/Bon3D-R-Industrial-20261202-02.html",
+      "bytes": 1263397,
+      "gitBlob": "395140da864b134e615cb1ca181fd86898aff324",
+      "unchanged": true
+    },
+    {
+      "path": "build/Bon3D-R-Industrial-20261202-03.html",
+      "bytes": 1263397,
+      "gitBlob": "24b7ca3eb2db4b6f2e2adde0048f72c99cdfcf1d",
+      "unchanged": true
+    },
+    {
+      "path": "build/Bon3D-R-Industrial-20261202-04.html",
+      "bytes": 1263396,
+      "gitBlob": "656b44e9bc2908602776ed2d222fa8bc67550722",
+      "unchanged": true
+    },
+    {
+      "path": "build/Bon3D-R-Industrial-20261202-05.html",
+      "bytes": 1266552,
+      "gitBlob": "157da27186388de340dd33666cb42e064c9936cc",
+      "unchanged": true
+    },
+    {
+      "path": "build/Bon3D-R-Industrial-20261202-06.html",
+      "bytes": 1267350,
+      "gitBlob": "afe8c06ccbdb6abfa2dfca3b4a37ccb9a5bee61f",
+      "unchanged": true
+    },
+    {
+      "path": "build/Bon3D-R-Industrial-20261202-07.html",
+      "bytes": 1267428,
+      "gitBlob": "c0409dbd9c74016a6171f105b421129e43f8a492",
+      "unchanged": true
+    },
+    {
+      "path": "build/Bon3D-R-Industrial-20261202-08.html",
+      "bytes": 1267429,
+      "gitBlob": "9f9d7577d1d424599b8e7a9bb10fe4864925fe0d",
+      "unchanged": true
+    },
+    {
+      "path": "build/Bon3D-R-Industrial-20261202-09.html",
+      "bytes": 1267434,
+      "gitBlob": "3c3714b2f6265c8c74ce49ec89df01d6ab48ef9d",
+      "unchanged": true
+    },
+    {
+      "path": "build/Bon3D-R-Industrial-20261202.html",
+      "bytes": 1263397,
+      "gitBlob": "6947035dbd5c541d64b39077e283740a7a229502",
+      "unchanged": true
+    },
+    {
+      "path": "build/Bon3D-R-Mourning-Wood.html",
+      "bytes": 1247412,
+      "gitBlob": "7cc2478bf6eff5010a3fde6da161191bea18b4f0",
+      "unchanged": true
+    },
+    {
+      "path": "build/Bon3D-R-Plot-Twist.html",
+      "bytes": 1222245,
+      "gitBlob": "0a6d46ca9c2c5d7910751e5c86296e143706d566",
+      "unchanged": true
+    },
+    {
+      "path": "build/Bon3D-R.html",
+      "bytes": 1221890,
+      "gitBlob": "9b44e5b887d82f925a81869f3e08b1ce771f27c7",
+      "unchanged": true
+    },
+    {
+      "path": "src/input/input.ts",
+      "bytes": 21759,
+      "gitBlob": "66d1fc65f5b887978f5055ba3a58c32862352250",
+      "unchanged": true
+    },
+    {
+      "path": "src/input/touch-layout.ts",
+      "bytes": 1006,
+      "gitBlob": "659cc7a6a3f2aaf3bf33344b4738322d55675bd0",
+      "unchanged": true
+    },
+    {
+      "path": "src/render/book-trolley.ts",
+      "bytes": 1860,
+      "gitBlob": "724a3ff2b22824c5d346a224f9630878790c820d",
+      "unchanged": true
+    },
+    {
+      "path": "src/render/tributary.ts",
+      "bytes": 5123,
+      "gitBlob": "0c4b1f13b8e3c9ad0819de9a5f830338885d849d",
+      "unchanged": true
+    },
+    {
+      "path": "src/sim/counting-room.ts",
+      "bytes": 5282,
+      "gitBlob": "e1a7ec1b5d1932972a8fa8c755de03b43eb3ee6d",
+      "unchanged": true
+    },
+    {
+      "path": "src/sim/tributary.ts",
+      "bytes": 7356,
+      "gitBlob": "9bdb40209d2a3eb2037204f704aab5b8405e116b",
+      "unchanged": true
+    }
+  ]
+}

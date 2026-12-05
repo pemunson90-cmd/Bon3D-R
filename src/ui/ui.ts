@@ -1,5 +1,6 @@
 // DOM user interface: HUD, dialogue, acquisition card, menus, options, log, completion (PDD §6).
 import { civicStatus } from '../sim/civic';
+import { CLUTCH, FREIGHT, SERVICE, industrialObjective } from '../sim/industrial';
 import { Game } from '../sim/game';
 import { Input, Action, ACTIONS, ACTION_NAMES, DEFAULT_BINDINGS, prettyKey, UiPress, Device } from '../input/input';
 import { AudioSys } from '../audio/audio';
@@ -10,6 +11,7 @@ import { GfxInfo } from '../render/renderer';
 import { drawPortrait } from './portraits';
 import { TUNE } from '../sim/player';
 import { BUILD_ID } from '../build';
+import { showGraphicsRecovery } from './graphics-recovery';
 import { CONTROL_DEVICES, controlHelp, menuHelp, rebindKey } from './controls';
 
 export interface App {
@@ -109,10 +111,7 @@ export class UI {
     this.notice.onclick = onClick ? () => onClick() : null;
   }
   fatal(msg: string) {
-    const f = document.createElement('div'); f.id = 'fatal';
-    f.innerHTML = `<div><h1 class="title-font">Well, that's embarrassing.</h1><p>${esc(msg)}</p><p>Your progress is saved at the last checkpoint.</p><button>Reload</button></div>`;
-    f.querySelector('button')!.addEventListener('click', () => location.reload());
-    this.root.appendChild(f);
+    showGraphicsRecovery(msg, 'Graphics interrupted');
   }
 
   toast(text: string, kind = '', sec = 3.6) {
@@ -515,13 +514,15 @@ export class UI {
     let h = '<div class="log">';
     h += `<h3>THE BODY SO FAR</h3>` + bones.map(b => `<div class="e"><b>${esc(b.displayName)}</b><span class="tag">${b.core ? 'core bone' : 'attachment'}</span><span class="tag ${attached(b.id) ? '' : 'off'}">${attached(b.id) ? 'attached' : 'set down'}</span></div>`).join('');
     h += `<div class="e">Still missing: ${esc(missing.join(', '))}.</div>`;
+    if (g.flags.has(CLUTCH)) h += `<h3>FITTED EQUIPMENT</h3><div class="e"><b>Magnetic clutch</b><br>Fold and steer against a conveyor to grip its moving steel. No extra button. The clutch stays fitted when you stand.<br>${g.flags.has(FREIGHT) ? 'Yard freight repaired: travel between Francis and the Works.' : 'Fit it to the freight winch on the east side of Francis\'s Yard.'}<br>${g.flags.has(SERVICE) ? 'Maintenance passage open in both directions.' : esc(industrialObjective(g.flags))}</div>`;
     h += `<h3>MUSCLE MEMORY (what the bones remember)</h3>`;
     h += [...g.skills].map(id => SKILLS[id]).filter(Boolean).map(s => `<div class="e"><b>${esc(s.name)}</b><span class="tag ${eff.has(s.id) ? '' : 'off'}">${eff.has(s.id) ? 'usable now' : 'needs the other shape'}</span><br>${this.fmt(esc(s.how))}<small>${esc(s.history)}</small></div>`).join('') || '<div class="e">Nothing yet. The gut is working on it.</div>';
     h += `<h3>MEMORABILIA (what the world remembers)</h3>`;
     h += [...g.lore].map(id => LORE[id]).filter(Boolean).map(l => `<div class="e"><b>${esc(l.title)}</b><br>${esc(l.text)}</div>`).join('') || '<div class="e">Nothing found yet.</div>';
     if (g.knowsNightPost()) h += `<h3>NECROPOLIS NIGHT POST</h3><div class="e">${esc(civicStatus(g.flags))}</div>`;
-    h += `<h3>DEAD END FAVORS (${g.localFavors()} / ${g.level.activities.length})</h3><div class="e">Help around town for shortcut keys. Three favors earn a guest badge that returns you to Dead End from the pause menu. All optional.</div>`;
-    h += g.level.activities.map(a => `<div class="e"><b>${esc(a.name)}</b><span class="tag ${g.flags.has(a.flag) ? '' : 'off'}">${g.flags.has(a.flag) ? 'done' : 'open'}</span><br>${esc(g.flags.has(a.flag) ? a.reward : a.description)}</div>`).join('');
+    h += `<h3>DEAD END FAVORS (${g.localFavors()} / ${g.level.activities.filter(a=>a.localFavor!==false).length})</h3><div class="e">Help around town for shortcut keys. Three favors earn a guest badge that returns you to Dead End from the pause menu. All optional.</div>`;
+    h += g.level.activities.filter(a=>a.localFavor!==false).map(a => `<div class="e"><b>${esc(a.name)}</b><span class="tag ${g.flags.has(a.flag) ? '' : 'off'}">${g.flags.has(a.flag) ? 'done' : 'open'}</span><br>${esc(g.flags.has(a.flag) ? a.reward : a.description)}</div>`).join('');
+    h += `<h3>REGION INSPECTIONS</h3>` + g.level.activities.filter(a=>a.localFavor===false).map(a=>`<div class="e"><b>${esc(a.name)}</b><br>${esc(g.flags.has(a.flag)?a.reward:a.description)}</div>`).join('');
     h += `<h3>COLLECTED</h3><div class="e">Bone fragments ${st.fragments} / ${st.fragmentsTotal} &middot; Funny Bones ${st.funny} / ${st.funnyTotal} &middot; Friends won back ${st.bosses} / 3</div></div>`;
     this.push({ title: 'Bones & Memories', wide: true, top: true, focus: 1, back: () => this.pop(), items: [{ kind: 'text', label: '', html: h }, { kind: 'btn', label: 'Back', act: () => this.pop() }] });
   }

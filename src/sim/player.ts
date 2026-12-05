@@ -224,7 +224,9 @@ export class Player {
 
     // ── jump / extra jump ──
     let jumped = false;
-    if (inp.jump && !this.frozen && this.knockT <= 0) this.jumpBuf = T.buffer;
+    const canJump = this.health > 0 && !this.frozen && this.knockT <= 0;
+    if (!canJump) this.jumpBuf = 0;
+    else if (inp.jump) this.jumpBuf = T.buffer;
     if (this.jumpBuf > 0) {
       if (this.grounded || this.coyote > 0) {
         v.y = upright ? T.uprightJump : T.torsoJump;

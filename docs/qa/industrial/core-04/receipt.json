@@ -1,0 +1,228 @@
+{
+  "artifact": "Bon3D-R-Industrial-20261202-04.html",
+  "sha256": "b9d49e1643904a3290f4a47ca7767642eac3e7ed4e124bbdebee1324512c70fc",
+  "bytes": 1263396,
+  "fixture": "Post-Francis, no new region flags. No teleports or grants after Continue.",
+  "observations": [
+    {
+      "name": "Offline entry from Yard",
+      "pos": {
+        "x": 604,
+        "y": 0.4000000000000001,
+        "z": 8
+      },
+      "feet": 5.551115123125783e-17,
+      "grounded": true,
+      "form": "upright",
+      "checkpoint": "cp_industrial",
+      "zone": "industrial",
+      "flags": [],
+      "renderer": "WebGPU"
+    },
+    {
+      "name": "Unfinished puzzle permits return",
+      "pos": {
+        "x": 35,
+        "y": 0.4000000000000002,
+        "z": 35
+      },
+      "feet": 1.6653345369377348e-16,
+      "grounded": true,
+      "form": "upright",
+      "checkpoint": "cp_yard",
+      "zone": "yard",
+      "flags": [],
+      "renderer": "WebGPU",
+      "prompt": "Visit Industrial Reanimation"
+    },
+    {
+      "name": "Standing rejected by sizing hood",
+      "pos": {
+        "x": 615.6,
+        "y": 0.4000000000000001,
+        "z": 8
+      },
+      "feet": 5.551115123125783e-17,
+      "grounded": true,
+      "form": "upright",
+      "checkpoint": "cp_industrial",
+      "zone": "industrial",
+      "flags": [],
+      "renderer": "WebGPU"
+    },
+    {
+      "name": "Torso drove the machine",
+      "pos": {
+        "x": 633.2378749999867,
+        "y": 0.5,
+        "z": 8
+      },
+      "feet": 0,
+      "grounded": true,
+      "form": "torso",
+      "checkpoint": "cp_industrial",
+      "zone": "industrial",
+      "flags": [
+        "industrial_rotor"
+      ],
+      "renderer": "WebGPU",
+      "prompt": "Inspect seated drive"
+    },
+    {
+      "name": "Partial puzzle survived real reload",
+      "pos": {
+        "x": 604,
+        "y": 0.5,
+        "z": 8
+      },
+      "feet": 0,
+      "grounded": true,
+      "form": "torso",
+      "checkpoint": "cp_industrial",
+      "zone": "industrial",
+      "flags": [
+        "industrial_rotor"
+      ],
+      "renderer": "WebGPU"
+    },
+    {
+      "name": "Release bench fitted clutch",
+      "pos": {
+        "x": 634.999969576022,
+        "y": 4.4,
+        "z": 31.795453824999978
+      },
+      "feet": 4,
+      "grounded": true,
+      "form": "upright",
+      "checkpoint": "cp_industrial",
+      "zone": "industrial",
+      "flags": [
+        "industrial_clutch",
+        "industrial_rotor"
+      ],
+      "renderer": "WebGPU",
+      "prompt": "Inspect release bench"
+    },
+    {
+      "name": "Fast return belt reached west balcony",
+      "pos": {
+        "x": 602.8867015428935,
+        "y": 4.5,
+        "z": 32.00251198351886
+      },
+      "feet": 4,
+      "grounded": true,
+      "form": "torso",
+      "checkpoint": "cp_industrial",
+      "zone": "industrial",
+      "flags": [
+        "industrial_clutch",
+        "industrial_rotor"
+      ],
+      "renderer": "WebGPU"
+    },
+    {
+      "name": "Clutch enabled upstream torso travel",
+      "pos": {
+        "x": 635.140401119182,
+        "y": 4.5,
+        "z": 31.999991893793922
+      },
+      "feet": 4,
+      "grounded": true,
+      "form": "torso",
+      "checkpoint": "cp_industrial",
+      "zone": "industrial",
+      "flags": [
+        "industrial_clutch",
+        "industrial_rotor"
+      ],
+      "renderer": "WebGPU",
+      "prompt": "Inspect release bench"
+    },
+    {
+      "name": "Old Yard gained freight route",
+      "pos": {
+        "x": 44.14287251306207,
+        "y": 0.54,
+        "z": 32.95070206115827
+      },
+      "feet": 0.040000000000000036,
+      "grounded": true,
+      "form": "torso",
+      "checkpoint": "cp_yard",
+      "zone": "yard",
+      "flags": [
+        "industrial_clutch",
+        "industrial_rotor",
+        "industrial_yard_freight"
+      ],
+      "renderer": "WebGPU",
+      "prompt": "Ride repaired freight to the Works"
+    },
+    {
+      "name": "Freight reached existing Works",
+      "pos": {
+        "x": 17,
+        "y": 14.5,
+        "z": -46.2
+      },
+      "feet": 14,
+      "grounded": true,
+      "form": "torso",
+      "checkpoint": "cp_stationB",
+      "zone": "works",
+      "flags": [
+        "industrial_clutch",
+        "industrial_rotor",
+        "industrial_yard_freight"
+      ],
+      "renderer": "WebGPU",
+      "prompt": "Board the Franken Line"
+    },
+    {
+      "name": "Works reload retained unlock",
+      "pos": {
+        "x": 17,
+        "y": 14.5,
+        "z": -46.2
+      },
+      "feet": 14,
+      "grounded": true,
+      "form": "torso",
+      "checkpoint": "cp_stationB",
+      "zone": "works",
+      "flags": [
+        "industrial_clutch",
+        "industrial_rotor",
+        "industrial_yard_freight"
+      ],
+      "renderer": "WebGPU",
+      "prompt": "Board the Franken Line"
+    },
+    {
+      "name": "Freight return reached Yard",
+      "pos": {
+        "x": 44,
+        "y": 0.54,
+        "z": 33
+      },
+      "feet": 0.040000000000000036,
+      "grounded": true,
+      "form": "torso",
+      "checkpoint": "cp_yard",
+      "zone": "yard",
+      "flags": [
+        "industrial_clutch",
+        "industrial_rotor",
+        "industrial_yard_freight"
+      ],
+      "renderer": "WebGPU",
+      "prompt": "Ride repaired freight to the Works"
+    }
+  ],
+  "pageErrors": [],
+  "webRequests": [],
+  "sourceSlotsUnchanged": true
+}

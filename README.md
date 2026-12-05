@@ -1,4 +1,22 @@
+## Local Industrial readability
+
+Local standalone: [Readability 02](build/Bon3D-R-Industrial-Readability-20261202-02.html). [Current checkpoint](docs/checkpoints/industrial-readability.md). Prior packages remain intact.
+
 # Bon3D/R
+
+## Industrial second payoff
+
+Open [Industrial Air 03](build/Bon3D-R-Industrial-Air-20261202-03.html) offline. Return to the fitting hall with Bone Wing and try the inspection at the upper edge. Glide through three rings without landing to permanently start extraction. Launch from the marked south lip of the catch-bay grate, steer onto the upper belt, and release Jump to land. This is a physical ascent; the existing freight and maintenance routes remain. [Concise checkpoint and evidence](docs/checkpoints/industrial-second-payoff.md).
+
+This package copies visible old industrial saves into separate `industrial-air-20261202.` slots and leaves the originals intact. A browser that isolates local files may instead offer New Game. For another build, set `BON3D_ARTIFACT` to a new filename; the packer refuses to overwrite an existing standalone.
+
+## Local Industrial Reanimation slice
+
+Open [Industrial Region 09](build/Bon3D-R-Industrial-20261202-09.html) directly from disk. After reuniting with Francis, use the fitting-line entrance in his Yard. Ride the sizing belt folded, seat the body drive, then stand at the upper release bench. The magnetic clutch grips conveyors when you fold and steer against their flow. Fit it to the Yard freight winch to open a two-way route to the Works. An optional return through the low RETURNS duct opens the factory maintenance passage.
+
+This candidate uses separate `industrial-region-20261202.` save slots, copying a visible feature-review save or legacy campaign save once. It does not modify those source slots. All prior HTML files remain. [Exact scope, evidence and next playcheck](docs/checkpoints/industrial-region-20261202.md). New room labels and incidental writing remain provisional. No push or deployment.
+
+Rebuild with `npm run single`. The packer refuses to overwrite an existing output; set `BON3D_ARTIFACT` to a fresh filename for further iterations. Dependencies were restored from the local npm cache with installation scripts disabled.
 
 ## Mourning Wood expedition
 

@@ -21,6 +21,35 @@ export class MemoryKV implements KV {
   removeItem(k: string) { this.m.delete(k); }
 }
 
+/** One game's optimistic save ownership. Reads never adopt another tab's writes.
+ * A detected conflict stays read-only until a fresh page/session loads the save. */
+export class SaveSession implements KV {
+  conflicted = false;
+  private expected: (string | null)[] = [];
+  private unavailable = false;
+  constructor(private source: KV) {
+    try { this.expected = [source.getItem(SAVE_KEY), source.getItem(BACKUP_KEY)]; }
+    catch { this.unavailable = true; }
+  }
+  getItem(key: string) { return this.source.getItem(key); }
+  private check(key: string) {
+    if (key !== SAVE_KEY && key !== BACKUP_KEY) return;
+    if (this.unavailable) throw new Error('Save storage unavailable');
+    if (this.source.getItem(SAVE_KEY) !== this.expected[0] || this.source.getItem(BACKUP_KEY) !== this.expected[1]) this.conflicted = true;
+    if (this.conflicted) throw new Error('Save changed in another session');
+  }
+  setItem(key: string, value: string) {
+    this.check(key); this.source.setItem(key, value);
+    if (key === SAVE_KEY) this.expected[0] = value;
+    if (key === BACKUP_KEY) this.expected[1] = value;
+  }
+  removeItem(key: string) {
+    this.check(key); this.source.removeItem(key);
+    if (key === SAVE_KEY) this.expected[0] = null;
+    if (key === BACKUP_KEY) this.expected[1] = null;
+  }
+}
+
 /** The tributary may share an origin with the pinned campaign. Give it private progress slots. */
 export function tributaryStorage(source: KV, prefix = 'tributary.', importPrefix = ''): KV {
   const local: KV = {
@@ -28,16 +57,23 @@ export function tributaryStorage(source: KV, prefix = 'tributary.', importPrefix
     setItem: (key, value) => source.setItem(prefix + key, value),
     removeItem: key => source.removeItem(prefix + key),
   };
-  const initialized = 'profile.ready';
   try {
-    if (!local.getItem(initialized)) {
-      // Import primary and backup from one profile, even if only one slot exists.
-      const origin = source.getItem(importPrefix + SAVE_KEY) || source.getItem(importPrefix + BACKUP_KEY) ? importPrefix : '';
+    // Old profile.ready markers may predate any save. Either valid local slot owns
+    // this profile; otherwise retry import on boot, even after an empty first visit.
+    if (!parse(local.getItem(SAVE_KEY)) && !parse(local.getItem(BACKUP_KEY))) {
+      const origin = [importPrefix, ''].find(p =>
+        parse(source.getItem(p + SAVE_KEY)) || parse(source.getItem(p + BACKUP_KEY)));
+      if (origin === undefined) return local;
+      // Keep damaged local bytes for recovery before replacing them. Never mix
+      // valid progress from different source profiles.
       for (const key of [SAVE_KEY, BACKUP_KEY]) {
         const legacy = source.getItem(origin + key);
-        if (legacy && local.getItem(key) === null) local.setItem(key, legacy);
+        if (!parse(legacy)) continue;
+        const previous = local.getItem(key);
+        const archive = 'profile.preimport.' + key;
+        if (previous && local.getItem(archive) === null) local.setItem(archive, previous);
+        local.setItem(key, legacy!);
       }
-      local.setItem(initialized, '1');
     }
   } catch { /* The usual save/load status still reports unavailable persistence. */ }
   return local;

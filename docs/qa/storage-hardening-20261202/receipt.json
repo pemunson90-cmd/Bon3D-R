@@ -1,0 +1,20 @@
+{
+  "artifact": "Bon3D-R-Storage-Hardening-20261202-01.html",
+  "sha256": "9c3af77edca1248591fd4aefb633a8de0ed0d5a9fff7035b2879c14c140522c9",
+  "bytes": 1271699,
+  "checks": [
+    "empty preview with historical ready marker",
+    "source appeared after first boot",
+    "reload exposes Continue and loads factory checkpoint",
+    "preview settings persist without changing base settings",
+    "later changed source does not overwrite owned preview"
+  ],
+  "state": {
+    "checkpoint": "cp_industrial",
+    "music": 0.61,
+    "base": "{\"music\":0.23,\"sens\":1.7}"
+  },
+  "errors": [],
+  "requests": [],
+  "isolatedSyntheticProfile": true
+}

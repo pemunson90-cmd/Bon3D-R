@@ -5,6 +5,9 @@ import { Player } from './player';
 import { YARD, BELFRY, HOLLOW } from './level';
 import { BARKS } from '../data/defs';
 
+// Authored double-wave schedule, also used by its visual countdown.
+export const LILITH_WAVE = { windup: 1.05, followup: 0.65, floorY: 8 } as const;
+
 export interface Wave { x: number; y: number; z: number; r: number; speed: number; max: number }
 export interface Spark { x: number; z: number; t: number; r: number }
 export interface Kiss { x: number; y: number; z: number; vx: number; vz: number; life: number }
@@ -335,7 +338,7 @@ export class Lilith extends Boss {
     const p = g.player;
     if (this.wave2 > 0 && this.active) {
       this.wave2 -= dt;
-      if (this.wave2 <= 0) { this.waves.push({ x: this.pos.x, y: 8, z: this.pos.z, r: 0.6, speed: 6.5, max: 11 }); g.sfx('pulse', this.pos.x, 9, this.pos.z); }
+      if (this.wave2 <= 0) { this.waves.push({ x: this.pos.x, y: LILITH_WAVE.floorY, z: this.pos.z, r: 0.6, speed: 6.5, max: 11 }); g.sfx('pulse', this.pos.x, 9, this.pos.z); }
     }
     for (let i = this.kisses.length - 1; i >= 0; i--) {
       const k = this.kisses[i];
@@ -391,14 +394,14 @@ export class Lilith extends Boss {
       case 'toCenter': {
         this.pos.x = approach(this.pos.x, HOLLOW.x, 9 * dt); this.pos.z = approach(this.pos.z, HOLLOW.z, 9 * dt);
         this.face(p.pos.x, p.pos.z, 6, dt);
-        if (Math.abs(this.pos.x - HOLLOW.x) + Math.abs(this.pos.z - HOLLOW.z) < 0.05) { this.state = 'waveTele'; this.t = 1.05; g.sfx('tele_stomp', this.pos.x, 9, this.pos.z); }
+        if (Math.abs(this.pos.x - HOLLOW.x) + Math.abs(this.pos.z - HOLLOW.z) < 0.05) { this.state = 'waveTele'; this.t = LILITH_WAVE.windup; g.sfx('tele_stomp', this.pos.x, 9, this.pos.z); }
         break;
       }
       case 'waveTele': {
         this.t -= dt;
         if (this.t <= 0) {
-          this.waves.push({ x: this.pos.x, y: 8, z: this.pos.z, r: 0.6, speed: 6.5, max: 11 });
-          this.wave2 = 0.65;
+          this.waves.push({ x: this.pos.x, y: LILITH_WAVE.floorY, z: this.pos.z, r: 0.6, speed: 6.5, max: 11 });
+          this.wave2 = LILITH_WAVE.followup;
           g.sfx('pulse', this.pos.x, 9, this.pos.z); g.shake(0.5);
           this.state = 'recover'; this.t = 2.8; this.vulnerable = true; g.sfx('vuln', this.pos.x, 9, this.pos.z);
         }

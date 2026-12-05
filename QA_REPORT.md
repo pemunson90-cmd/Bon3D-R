@@ -1,4 +1,38 @@
+## Recovery/Lilith candidate, 2026-12-02
+
+Static-only tranche: typecheck/build, boot/retry source tracing, exact normalized boss-source comparison and footer contrast calculation passed. No runtime or device run. [Candidate, commits, receipt and next checks](docs/checkpoints/recovery-lilith-20261202.md).
+
+## Input and save hardening, 2026-12-02
+
+Reproduced jump, viewport and stale-save failures before fixes. Focused checks passed: 10 jump-related, 17 input and 12 storage scenarios. Typecheck/build and isolated two-tab offline entry passed. Exact commits, artifact hash, test boundaries and receipt: [checkpoint](docs/checkpoints/input-save-hardening-20261202.md).
+
+## Preview storage hardening, 2026-12-02
+
+Eight targeted synthetic checks, typecheck/build and isolated offline HTML reload verification passed. Late source import, local-primary/backup ownership, damaged data retention, source fallback and settings isolation covered. No full suite or actual save access. [Evidence](docs/checkpoints/storage-hardening-20261202.md).
+
+## Industrial readability 02, 2026-12-02
+
+Bounded offline Chrome WebGPU verification passed: first Yard entry, no-Wing gate, inactive fan, failed flight and safe ramp recovery, keyboard retry, completion, permanent ascent, old departure/return, reload and repeat ascent. Landscape and portrait screenshots inspected. Zero network requests/page errors. Typecheck/build passed. Prior saves/artifacts and input/quay source preserved. No full suite, physical device/controller/audio testing or deployment. Exact artifact hash and evidence: [checkpoint](docs/checkpoints/industrial-readability.md).
+
 # Bon3D/R: QA report
+
+## Industrial Air 03
+
+[WebGPU evidence](docs/qa/industrial-air/final03-webgpu/receipt.json) and [WebGL2 evidence](docs/qa/industrial-air/final03-webgl/receipt.json) cover first visit without Wing, inactive fan, later-Wing inspection, safe failure/reset, recovery via the old ramp, success, physical ascent and upper-belt landing, real page reload, preserved entry/return and another successful ascent after reload. Browser E starts the successful attempt. Movement uses ordinary inputs through the production simulation/event/render driver. Fixtures reproduce old industrial save shape, separately without and with Wing; this is not a claim of earning Wing during the test. Both original source slots remain unchanged. TypeScript and the 63-module standalone build passed. No broad suite or hook tests.
+
+The first narrow airflow prototype did not reach the belt. The wider column and marked-side launch now do; steering is needed to land, as with existing glide. [Preservation receipt](docs/qa/industrial-air/preservation.json) verifies all prior standalone artifacts plus input and protected quay/bank source against the start commit. Physical devices, listening, human discoverability and owner acceptance remain open. [Checkpoint](docs/checkpoints/industrial-second-payoff.md).
+
+## Delivery artifact 09
+
+[Artifact 09 WebGPU loop](docs/qa/industrial/final09-webgpu/receipt.json) and [fresh entry](docs/qa/industrial/fresh-entry-09.json) verify the delivered file. Compared with 08, only the decorative coupling moved from the player's boarding mark onto the freight winch and build identity changed. Simulation, progression, inputs, saves and route geometry are unchanged; the 08 fallback and boundary evidence below remains applicable and is not relabeled as an exact-09 run. [Prior-artifact and protected-source preservation](docs/qa/industrial/provenance.json).
+
+## Industrial Region 08, local offline candidate
+
+The exact standalone passed its input-driven region loop in offline Chrome WebGPU and WebGL2: Yard departure, unfinished return, standing hood rejection, torso drive, mid-puzzle reload, standing release, clutch travel against the fast belt, Yard freight repair, Works arrival/reload/return, optional inside catch and both directions of its maintenance passage after reload. [WebGPU receipt](docs/qa/industrial/final08-webgpu/receipt.json) and [WebGL2 receipt](docs/qa/industrial/final08-webgl/receipt.json) include the artifact hash and observations. Both recorded zero HTTP requests and uncaught page errors; source save slots remained byte-identical.
+
+The WebGPU boundary pass additionally used browser C to fold and stand, fell into the catch floor and walked out, and confirmed that the fast return duct resisted torso movement before the clutch. Keyboard E operated the optional catch in both renderers. A [fresh offline entry](docs/qa/industrial/fresh-entry-08.json) clicked New Game, skipped the opening through the normal input driver and moved with browser W. Its post-start `title:false` field means the title text was no longer on screen during play, not a failed title assertion.
+
+TypeScript and the 63-module standalone build passed. Screenshots were inspected for arrival, release, Yard payoff and the low duct; a clutch mesh that previously ignored the hero's near-camera fade was corrected. No full test suite or hook tests ran. Region journeys start from a disposable post-Francis fixture with no industrial flags. They use the production simulation/event/render driver, not teleports or later grants. This is not a fresh full campaign replay, blind navigation test, physical touch/controller test, audio listening test, performance certification or owner acceptance. [Delivery checkpoint and next playcheck](docs/checkpoints/industrial-region-20261202.md).
 
 ## Mourning Wood tributary
 

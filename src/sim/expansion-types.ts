@@ -10,4 +10,5 @@ export interface ActivityDef {
   id: string; name: string; description: string; zone: string;
   stages: ActivityStage[]; reward: string; flag: string;
   needCapability?: string; seconds?: number; reportTime?: boolean;
+  localFavor?: boolean; failOnLanding?: boolean;
 }

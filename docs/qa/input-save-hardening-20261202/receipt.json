@@ -1,0 +1,17 @@
+{
+  "artifact": "Bon3D-R-Input-Save-Hardening-20261202-01.html",
+  "sha256": "56a95943037ce14b6a3cf121b26130b2ec8110e0ac91f77bd2ed464c1f4bc378",
+  "bytes": 1273074,
+  "checks": [
+    "two real offline tabs sharing only synthetic storage",
+    "newer save protected from stale tab",
+    "conflict warning",
+    "reload resumes saving newer progress",
+    "actual viewport resize cancels keyboard holds/edge",
+    "synthetic pad waits for neutral then resumes"
+  ],
+  "warning": "Another tab changed this save. This tab cannot save. Reload to continue the saved progress; unsaved changes here will be lost.",
+  "errors": [],
+  "requests": [],
+  "hardwareTested": false
+}

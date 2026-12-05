@@ -1,0 +1,61 @@
+{
+  "base": "ff372203d3f48b5f69937191d0b59680ba389cff",
+  "branch": "codex/dot-queue-bon3d-region-20261202",
+  "cwd": "C:\\Users\\Archi\\Documents\\Codex Homebase C\\Dot-Queue-Bon3D-Region",
+  "records": [
+    {
+      "path": "build/Bon3D-R-Campaign.html",
+      "bytes": 1237730,
+      "gitBlob": "7ae795a409c609b1a90530d2087572e6e9cf8989",
+      "unchanged": true
+    },
+    {
+      "path": "build/Bon3D-R-Five-Feature-Review-20261202.html",
+      "bytes": 1256034,
+      "gitBlob": "41bd7e23405b648370b1199eff9ed4afb6441f83",
+      "unchanged": true
+    },
+    {
+      "path": "build/Bon3D-R-Mourning-Wood.html",
+      "bytes": 1247412,
+      "gitBlob": "7cc2478bf6eff5010a3fde6da161191bea18b4f0",
+      "unchanged": true
+    },
+    {
+      "path": "build/Bon3D-R-Plot-Twist.html",
+      "bytes": 1222245,
+      "gitBlob": "0a6d46ca9c2c5d7910751e5c86296e143706d566",
+      "unchanged": true
+    },
+    {
+      "path": "build/Bon3D-R.html",
+      "bytes": 1221890,
+      "gitBlob": "9b44e5b887d82f925a81869f3e08b1ce771f27c7",
+      "unchanged": true
+    },
+    {
+      "path": "src/sim/tributary.ts",
+      "bytes": 7356,
+      "gitBlob": "9bdb40209d2a3eb2037204f704aab5b8405e116b",
+      "unchanged": true
+    },
+    {
+      "path": "src/render/tributary.ts",
+      "bytes": 5123,
+      "gitBlob": "0c4b1f13b8e3c9ad0819de9a5f830338885d849d",
+      "unchanged": true
+    },
+    {
+      "path": "src/sim/counting-room.ts",
+      "bytes": 5282,
+      "gitBlob": "e1a7ec1b5d1932972a8fa8c755de03b43eb3ee6d",
+      "unchanged": true
+    },
+    {
+      "path": "src/render/book-trolley.ts",
+      "bytes": 1860,
+      "gitBlob": "724a3ff2b22824c5d346a224f9630878790c820d",
+      "unchanged": true
+    }
+  ]
+}

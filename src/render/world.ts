@@ -2,6 +2,7 @@
 // colours (see bake.ts); characters and moving objects are lit by three real lights that follow a
 // probe of the same baked data, so everything sits in the same light.
 import * as THREE from 'three/webgpu';
+import { LILITH_WAVE } from '../sim/bosses';
 import { box, cyl, sph, cone, torus, at, merge } from './geo';
 import { Batcher } from './batch';
 import { Baker, BakeLight, MOON_DIR } from './bake';
@@ -14,6 +15,7 @@ import { bookScale, bookTrolley } from './book-trolley';
 import { DOCKED, TROLLEY } from '../sim/counting-room';
 import { CITY_WALK } from '../sim/tributary';
 import { ActivityView } from './activities';
+import { IndustrialView } from './industrial';
 import { buildTurnouts, railSpan, RAIL_WIDTH } from './rail-turnouts';
 import { PlayerView, FrancisView, BatView, LilithView, EnemyView, Mats, Speech, npcModel, cartModel, villainModel, vulnerableStars, bossTop } from './characters';
 import { RAIL_HALF_GAUGE, RAIL_HEIGHT, cartRiderLocal, cartPoint, cartPose } from '../sim/cart';
@@ -26,6 +28,7 @@ import { rng, lerp, v3 } from '../sim/math';
 
 interface Zone { fog: number; tint: number; near: number; far: number }
 const ZONES: Record<string, Zone> = {
+  industrial: { fog: 0x403d36, tint: 0xf4dab3, near: 30, far: 115 },
   arena: { fog: 0x1b2a38, tint: 0xb4cfe6, near: 40, far: 200 },
   town: { fog: 0x2c2238, tint: 0xe6c0c8, near: 38, far: 190 },
   commons: { fog: 0x343729, tint: 0xe2d2a1, near: 33, far: 180 },
@@ -60,6 +63,7 @@ export class WorldView {
   cart: THREE.Group;
   private cartWheels: THREE.Mesh;
   private readonly activities: ActivityView;
+  private readonly industrial = new IndustrialView();
   private readonly farScenery = new THREE.Group();
   hemi: THREE.HemisphereLight; sun: THREE.DirectionalLight; key: THREE.PointLight;
   sky: THREE.Mesh; moon: THREE.Mesh; mist: THREE.Mesh[] = []; clouds: THREE.Mesh;
@@ -87,6 +91,7 @@ export class WorldView {
   private npcs: { obj: THREE.Group; baseY: number; yaw: number; x: number; z: number; kind: string; name: string }[] = [];
   private crushers: { id: string; obj: THREE.Object3D; axis: string; x: number; z: number }[] = [];
   private waves: THREE.Group[] = []; private sparkDecals: THREE.Mesh[] = []; private kisses: THREE.Mesh[] = [];
+  private waveCharge: THREE.Group[] = [];
   private target!: THREE.Mesh; private sweepArc!: THREE.Mesh;
   private chargePath = new THREE.Group();
   private chargeLane!: THREE.Mesh;
@@ -107,6 +112,7 @@ export class WorldView {
     const L = game.level, S = this.scene;
     this.activities = new ActivityView(game);
     S.add(this.activities.group, this.farScenery);
+    S.add(this.industrial.group);
     const t0 = performance.now();
 
     // lights for characters and moving objects only (the world itself is baked and unlit)
@@ -279,6 +285,15 @@ export class WorldView {
     const { cart, wheels } = cartModel(this.mats);
     this.cart = cart; this.cartWheels = wheels; S.add(this.cart);
 
+    // Two contracting charges announce the two pending pulses, not a safe zone.
+    for (let i = 0; i < 2; i++) {
+      const charge = new THREE.Group();
+      const outline = new THREE.Mesh(new THREE.RingGeometry(.76, 1.08, 48).rotateX(-Math.PI/2),
+        new THREE.MeshBasicMaterial({color:0x17121c,side:THREE.DoubleSide,depthWrite:false}));
+      const face = new THREE.Mesh(new THREE.RingGeometry(.83, 1, 48).rotateX(-Math.PI/2),
+        new THREE.MeshBasicMaterial({color:i===0?0xff7aa8:0xffe6cf,side:THREE.DoubleSide,depthWrite:false}));
+      face.position.y=.012;charge.add(outline,face);charge.visible=false;S.add(charge);this.waveCharge.push(charge);
+    }
     // boss telegraph helpers
     for (let i = 0; i < 6; i++) {
       const g = new THREE.Group();
@@ -511,6 +526,8 @@ export class WorldView {
     this.atmosphere(game, dt, time, cam, title);
     this.activities.group.visible = !title;
     if (!title) this.activities.update(game, time);
+    this.industrial.group.visible = !title;
+    if (!title) this.industrial.update(game, time);
     for (const s of this.spinners) (s.obj.rotation as unknown as Record<string, number>)[s.axis] += s.speed * dt;
     for (const em of this.emitters) {
       if ((em.x - cam.position.x) ** 2 + (em.z - cam.position.z) ** 2 > 250 ** 2) continue;
@@ -585,6 +602,9 @@ export class WorldView {
     }
     for (const c of this.crushers) { const off = game.crusherOff[c.id] ?? 0; if (c.axis === 'x') c.obj.position.x = c.x + off; else c.obj.position.z = c.z + off; }
     L.updrafts.forEach((u, i) => {
+      const active = !u.needFlag || game.flags.has(u.needFlag);
+      this.updraftRings[i].visible = active;
+      if (!active) return;
       this.updraftRings[i].rotation.y = time * 2;
       if (tick) { const a = this.r() * 6.28, rr = this.r() * u.r; fx.spawn({ shape: 'soft', x: u.pos.x + Math.cos(a) * rr, y: u.pos.y + this.r() * 2, z: u.pos.z + Math.sin(a) * rr, vy: 7, life: 1.2, size: 0.5, size2: 0.15, color: 0x9fd8ff }); }
     });
@@ -626,6 +646,7 @@ export class WorldView {
     this.player.fadeNearCamera(cameraDistance, upright, legacyJankEnabled(game.legacyJank, 'closeHeroPop'));
     const B = game.bosses;
     if (title) this.player.root.visible = false;
+    this.industrial.followPlayer(this.player.root, game, cameraDistance);
     this.francis.update(B.francis, dt, time, speech, alpha); this.bat.update(B.bat, dt, time, speech, alpha); this.lilith.update(B.lilith, dt, time, speech, alpha);
     const ab = game.activeBoss();
     this.stars.visible = !!ab && ab.vulnerable;
@@ -659,6 +680,19 @@ export class WorldView {
       this.chargeStop.scale.x = fr.chargeReach;
     }
     const li = B.lilith;
+    const winding = li.active && li.state === 'waveTele';
+    for (let i=0;i<this.waveCharge.length;i++) {
+      const cue=this.waveCharge[i];
+      cue.visible=li.active && (winding || (i===1 && li.wave2>0));
+      if (!cue.visible) continue;
+      // Both cues share the emitted wave origin/floor. The second remains during
+      // recovery until its real delayed wave is emitted, despite vulnerability.
+      cue.position.set(li.pos.x,LILITH_WAVE.floorY+.07,li.pos.z);
+      const remaining=winding ? li.t+(i===1?LILITH_WAVE.followup:0) : li.wave2;
+      const radius=.6+1.4*Math.max(0,remaining)/LILITH_WAVE.windup;
+      cue.scale.set(radius,1,radius);
+    }
+
     this.sweepArc.visible = li.state === 'sweepTele' || (li.state === 'blinkTele' && Math.floor(time * 10) % 2 === 0);
     if (this.sweepArc.visible) { this.sweepArc.position.set(li.pos.x, HOLLOW.y + 0.08, li.pos.z); this.sweepArc.rotation.y = li.yaw; }
     for (let i = 0; i < this.kisses.length; i++) {

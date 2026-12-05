@@ -1,3 +1,19 @@
+## Recovery and authored telegraph alignment
+
+Use full reload for graphics recovery to avoid duplicate live app resources. Preserve saved state and disclose unsaved loss. Drive double-wave cues from actual pending timers, including vulnerable recovery; do not alter the attack to match a visual. Keep the follow-on legibility change to footer styling. [Checkpoint](docs/checkpoints/recovery-lilith-20261202.md).
+
+## Input interruption and save ownership, 2026-12-02
+
+Discard queued jumps whenever jumping is illegal. Cancel old viewport gestures and wait for controller neutral without changing bindings. Save sessions reject observed external slot changes and remain read-only until reload. No automatic merge or atomic multi-writer guarantee. [Separate checkpoints](docs/checkpoints/input-save-hardening-20261202.md).
+
+## Preview import ownership, 2026-12-02
+
+Valid local primary or backup progress owns a preview profile. Historical readiness markers do not block a later import into an empty/invalid profile. Settings inherit once and write privately. Portable fix `33f8da17419454c4545b094acc8ac4bd311ee1dd`; [checkpoint](docs/checkpoints/storage-hardening-20261202.md).
+
+## Industrial readability, 2026-12-02
+
+Improve the weak existing cue rather than add another optional activity. Preview the Wing flight in world geometry; distinguish permanent airflow through vane pose and motion. Ground projections adapt the specific Nintendo reference in the [checkpoint](docs/checkpoints/industrial-readability.md). No new lore or canonical names.
+
 # Bon3D/R: decision log
 
 Every default taken while building the slice, with the reason and how to undo it. IDs are stable.
@@ -150,3 +166,16 @@ Keep the 21eed39 campaign HTML and receipts pinned. Reuse the original forest st
 ## Independent feature review, 2 December 2026
 
 Retain all five requested feature heads in an isolated review candidate. Compose private storage using feature-review-20261202. with copied forest/campaign import. Preserve original artifacts and branch refs. Recommend a quay composition follow-up; do not change geography or prompt priority from scripted navigation evidence alone. [Exact heads, causes and verdicts](docs/checkpoints/feature-review-20261202.md). No shared integration or release authorized.
+
+## Industrial region slice, 2 December 2026
+
+- Owner assignment: next playable unfinished atlas region from ff37220, in this local worktree, with a useful return and one optional rediscovery after the core works. No quay changes, pushes or deployment.
+- Select Industrial Reanimation because the baseline already includes the Mourning Wood tributary. A fitting line makes both body configurations useful without adding a core bone or repeating the forest planting activity. Kitchen-stock recovery and alpine corpse transport were considered as distinct atlas alternatives. The factory's anatomical manufacturing directly supports Francis's missing freight coupling.
+- Reuse the existing motor, collision-aware shove, gates, door transitions, procedural props, save-wrapper and Counting Room machine-to-route pattern. The local Worldkit one-way-trap study informed keeping the departure usable before any puzzle state. No new external research or dependencies were needed for this decision.
+- Prototype core first, then add the fast return duct and maintenance catch after core artifact 04 completed its offline loop. The optional reward changes access rather than adding a collectible quota. Its catch requires the clutch and folded form; the conveyor physically resists the unupgraded roll.
+- Four additive string flags in schema 1 preserve progress. Source save slots and prior artifacts remain intact. The packer uses exclusive file creation to prevent accidental artifact replacement.
+- Industrial Reanimation is approved atlas direction. Fitting Line, Return Assembly, Shift fitter, clutch details and incidental dialogue are reversible local proposals, not owner-approved canon. No Bell theme was introduced. [Checkpoint](docs/checkpoints/industrial-region-20261202.md).
+
+## Second Industrial payoff, 2 December 2026
+
+Use the later Bone Wing to commission extraction in the known factory catch bay. A three-marker glide inspection changes the bay into a permanent physical ascent, distinct from freight and maintenance transitions. A missed flight resets on safe landing; no collectible or consumable is lost. Reuse activity markers, glide, updraft, sound and save systems. Exclude this activity from local-favor counting so earlier guest-badge progression remains unchanged. Keep the old industrial save namespace read-only and copy it into this package's own namespace. Labels and fitter dialogue remain provisional. [Checkpoint](docs/checkpoints/industrial-second-payoff.md).

@@ -1,4 +1,26 @@
+## Local recovery and legibility candidate
+
+Boot failure/device loss now expose native retry and WebGL2 recovery choices. Lilith double-wave charges reflect the existing authored timers. Footer hints have a 12px minimum and full-opacity text. Attack timing, abilities, controls and saves unchanged. [Static verification limits](docs/checkpoints/recovery-lilith-20261202.md).
+
+## Local hardening, 2026-12-02
+
+Dead/frozen/knocked players discard queued jumps. Viewport interruption clears gestures and edges; held controllers resume after neutral. Stale save sessions reject writes after detecting another session changed either slot, with explicit reload feedback. Campaign/factory content unchanged. [Local evidence](docs/checkpoints/input-save-hardening-20261202.md).
+
+## Industrial readability, 2026-12-02
+
+Existing factory arrival previews three permanent inspection frames with floor projections. Earned airflow raises animated cream/navy vanes toward matching upper-belt landing marks. Footprint, progression and controls unchanged. [Checkpoint](docs/checkpoints/industrial-readability.md).
+
 # Bon3D/R: design baseline of the built slice
+
+## Industrial second payoff, 2026-12-02
+
+Industrial Air 03 adds a Bone Wing revisit to the existing catch bay. Three consecutive airborne inspection markers permanently enable a grated extraction fan, its animation and updraft. Landing or timing out cancels only the attempt. The lower recovery floor now launches the player onto the upper conveyor, including after reload. This inspection is excluded from town favor and guest-badge counts. All existing updrafts retain their prior behavior; only the new fan has a saved activation requirement. [Checkpoint](docs/checkpoints/industrial-second-payoff.md).
+
+## Local industrial region, 2026-12-02
+
+Industrial Region 09 adds the atlas's Industrial Reanimation fitting line after Francis. The 4 m/s sizing belt has 1.3 m clearance; the body drive requires torso and the upper release requires standing. The persistent magnetic clutch reduces opposing belt transport to 12 percent while folded. The 8 m/s upper return and optional material-return duct demonstrate its use. A shallow catch floor and return ramp provide failure recovery. The earned Yard winch connects to the existing Works station in both directions. An optional inside catch opens a two-way maintenance passage. Travel uses the existing fade/door transition, not an animated lift or rail ride. [Current playable and verification limits](docs/checkpoints/industrial-region-20261202.md).
+
+No quay framing, existing atlas destination, opening boss sequence, old collectible total or core-bone progression changed. The clutch is provisional equipment, not a recovered core bone. Existing controls supply move, form and Interact. The title, equipment log, visible attachment, machine state, gates, sound events and save flags describe the same progression.
 
 ## Provisional forest expedition
 
