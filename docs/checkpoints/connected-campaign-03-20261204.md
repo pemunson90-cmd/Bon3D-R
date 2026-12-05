@@ -1,5 +1,7 @@
 # Connected Campaign03 | 4 December 2026
 
+Historical checkpoint. The later [Campaign04 integration receipt](connected-campaign-04-20261205.md) records reception of the recovered source. The refs, artifact identities and evidence below retain their original date and scope. Current status belongs to the [master board](../MASTER_TEAM_BOARD.md).
+
 Owner: Marlow, under Pat's branch-consolidation and documentation instruction.
 Development destination: `design/master-layout-20261202`; receiving branch:
 `integrate/campaign-02-cohesion-20261204`. The [master board](../MASTER_TEAM_BOARD.md)

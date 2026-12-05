@@ -228,8 +228,12 @@ discoveries about the place and its inhabitants. Rewards change access or play,
 not a ticket grind. First passage cannot require the later factory improvement.
 
 The prior C1 candidate is not the starting source or preview for this production.
-Its exact scope/receipt remains recorded separately. M must record a clean,
-independent source boundary before assigning or integrating new Scareground work.
+Its exact scope/receipt remains recorded separately. The independent source boundary
+for Campaign04 is the five-file fresh recovery `2a8444f9d9ebf3158aa3272e13b127a60c50796e`.
+Its selective reception and corrections are recorded in the [Campaign04 receipt](checkpoints/connected-campaign-04-20261205.md).
+The denied C1 source/artifact was not inspected or used. The bounded attraction,
+seat-dispatch problem and earned returns satisfy part of this regional contract;
+the full scope and planned duration above remain unfinished.
 
 ### Industrial Reanimation | 3.00 planned hours
 
@@ -471,12 +475,14 @@ and label it the complete required game.
 
 ## 8. Production sequence, evidence and independent selection
 
-Current consolidation update, 4 December: delivered campaign components are
-assembled in Campaign03. The [branch ledger](BRANCH_CONSOLIDATION_20261204.md)
-accounts for the input branches and the board records what is actually unfinished.
-The first-wave assignments below describe production history, not live sessions.
-P58 requires approval before any new testing; prior evidence is retained with its
-original scope. P59 assigns Marlow the current reconciliation and documentation.
+Current consolidation update, 5 December: Campaign04 retains the Campaign03
+assembly and receives the independently recovered Scareground/Industrial component.
+The [original ledger](BRANCH_CONSOLIDATION_20261204.md) and [recovery ledger](BRANCH_RECOVERY_INTEGRATION_20261205.md)
+account for all 66 remote refs observed before package reception. The board owns
+current receiving state and unfinished product work. The first-wave assignments
+below describe production history, not live sessions or missing delivered parts.
+P58 requires approval before any new testing; prior evidence retains its original
+scope. P59 and Pat's instruction to finish govern this integration and doc update.
 
 The first parallel wave is WP-NR1 (owned by C), CK, HN and AC. C integrates only
 the approved Quay components. M owns master specification, contract decisions,

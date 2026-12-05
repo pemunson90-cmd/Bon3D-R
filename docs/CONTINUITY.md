@@ -7,9 +7,9 @@ changed; nothing was pre-planned beyond the PDD's optional prompts (H01 to H05).
 Working aliases for the earlier games are *Boned* and *Boned II*. Only "BONED II" appears in the game
 (opening caption, scoreboard, strategy guide page).
 
-## Recovered material is not established continuity
+## Recovery boundary and later reception
 
-The Ringmaster, fright worker, and factory forewoman scenes in the [fresh Scareground recovery](checkpoints/metaweave-local-recovery-20261205.md) are authored candidate source. Recovery did not put those scenes on screen in Campaign03 or change established lore.
+The Ringmaster, fright worker, and factory forewoman scenes in the [fresh Scareground recovery](checkpoints/metaweave-local-recovery-20261205.md) are authored candidate source. Recovery did not put those scenes on screen in Campaign03 or change established lore. The later Campaign04 assembly includes their source and presentation; the dated entry at the end of this ledger records those provisional scenes without claiming native observation or final creative acceptance.
 
 ## Established by the slice
 
@@ -187,3 +187,20 @@ no new character, dialogue, relationship or predecessor event. Mother Starter's
 provisional CK5 scene remains as recorded above. Branch receipt and packaging do
 not turn provisional scenes or prototype ideas into Pat-approved canon. The
 current assembly membership is in the master board and Campaign03 receipt.
+
+
+## Scareground and seat dispatch received in Campaign04 | 5 December 2026
+
+The Ringmaster is a living ring whose ghost customers complain that the rides
+are too safe. He employs a living human to frighten them. The fright worker's
+waiting audience faces a wall because dispatch installed the seats backwards.
+A press forewoman oversees the stuck seat jig. Restoring dispatch turns the
+waiting seats toward the worker and changes their responses; the working factory
+provides a service corridor and an inspection return above the park entrance.
+The worker describes using his lunch to try the baggage run.
+
+These are provisional present-day scenes in the independently recovered fresh
+SI source and Campaign04 assembly, not a new predecessor plot, native observation
+or Pat's final creative approval. The Ringmaster's line about an earlier
+conversation establishes no specific past adventure or relationship. Exact
+source and package membership are in the [Campaign04 receipt](checkpoints/connected-campaign-04-20261205.md).

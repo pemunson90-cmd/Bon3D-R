@@ -99,3 +99,15 @@ Future contributions should be bounded deltas from the unified development sourc
 ## Subsequent recovery, 5 December 2026
 
 This is the dated consolidation ledger. The [MetaWeave recovery receipt](checkpoints/metaweave-local-recovery-20261205.md) supersedes only the old local availability status. It records the preserved fresh SI worktree, other local-only branch snapshots and artifacts, and synchronized production checkout. The Campaign03 integration was not reopened.
+
+
+## Campaign04 follow-through, 5 December 2026
+
+The [recovery integration ledger](BRANCH_RECOVERY_INTEGRATION_20261205.md) accounts
+for the 17 additional refs and updated development master, bringing the observed
+inventory to 66 branches. The original 49 rows above retain their Dec4 scope.
+The independently recovered fresh SI source is now assembled in Campaign04;
+the nine other recovered gameplay deliveries are already present or superseded
+by newer shared handling. Exact package and source evidence is in the
+[Campaign04 receipt](checkpoints/connected-campaign-04-20261205.md). Current receiving
+state belongs to the master board. No prior test or worker instruction is revived.

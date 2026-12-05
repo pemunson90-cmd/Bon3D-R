@@ -4,21 +4,21 @@ An offline 3D platform adventure about a dismembered skeleton recovering his bon
 
 ## Current connected candidate
 
-Open [Connected Campaign03](build/Bon3D-R-Connected-Campaign-03-20261204.html) from disk. The title and Options identify **Connected campaign 03 | 2026-12-04 | integrated prototype**. The [assembly receipt](docs/checkpoints/connected-campaign-03-20261204.md) records its exact source, bytes and evidence.
+Open [Connected Campaign04](build/Bon3D-R-Connected-Campaign-04-20261205.html) from disk. The title and Options identify **Connected campaign 04 | 2026-12-05 | integrated prototype**. The [assembly receipt](docs/checkpoints/connected-campaign-04-20261205.md) records its exact source, bytes and evidence.
 
-Campaign03 combines the existing opening, connected city and regional routes, native forest cast and Root Ward, arms and Backhand, coast hotel and proofing cellar, Heights/De Nile, Great Beyond observatory and finale, regional journal and return dialogue. It also includes the repaired Plot Twist collider identities and the compatible access-lane menu/touch improvements.
+Campaign04 adds the recovered Scareground attraction and Industrial seat-dispatch floor to the combined campaign. The branching ride, public footpath, baggage run, residents, arms-operated jig, clutch belt and earned Wing return use the existing game systems. The regional journal records their actual outcomes and finite pickups. All earlier opening, city, forest, coast, Heights/De Nile and Great Beyond ending components remain assembled, including the collider repair and access-menu improvements.
 
-The package was built successfully. No new gameplay, browser or device testing was performed for this consolidation. The broader game still needs regional depth, fresh Scareground/Industrial work, companion, underwater and gravity systems, meaningful duration evidence and Pat's acceptance. The [master board](docs/MASTER_TEAM_BOARD.md) owns current work and remaining tasks.
+The package was built successfully. Source inspection addressed ride routing, arrival completion, checkpoint cart restoration and overlapping floor surfaces. No tests, type diagnostics, replay, browser or device play were performed for this integration. The broader game still needs regional depth, companion, underwater and gravity systems, meaningful duration evidence and Pat's acceptance. The [master board](docs/MASTER_TEAM_BOARD.md) owns current receiving state and remaining work.
 
-The authoritative development branch is `design/master-layout-20261202`. [Branch reconciliation](docs/BRANCH_CONSOLIDATION_20261204.md) accounts for all 49 remote branches present at the start of this integration. Separate prototypes and research remain available without replacing the common game engine.
+The authoritative development branch is `design/master-layout-20261202`. The [original consolidation ledger](docs/BRANCH_CONSOLIDATION_20261204.md) accounts for its 49 input branches; the [recovery integration ledger](docs/BRANCH_RECOVERY_INTEGRATION_20261205.md) records the subsequently recovered work. Nine recovered gameplay branches already had their delivered features in the campaign, so their older shared files were not imported again. Separate prototypes and research remain preserved.
 
 ## Play and saves
 
 The standalone includes its JavaScript and CSS and requires no account or remote asset service. WebGPU is preferred, with WebGL2 fallback. Options shows the actual renderer. Browser storage availability still determines whether progress survives closing the page.
 
-Campaign03 uses `connected-campaign-03-20261204.` before the existing schema-1 save keys. It prefers its own valid save. Otherwise it imports valid primary/backup slots from the first available prior profile, checking Campaign02 before Campaign01 and earlier connected profiles. It never combines separate lanes' progress. Previous profiles and the immutable [Campaign01](build/Bon3D-R-Connected-Campaign-01-20261202.html) and [Campaign02](build/Bon3D-R-Connected-Campaign-02-20261203.html) files remain intact. Import depends on the browser making the earlier profile available on the same storage origin; a separate file path or browser may have separate storage.
+Campaign04 uses `connected-campaign-04-20261205.` before the existing schema-1 save keys. It prefers its own valid save. Otherwise it imports valid primary/backup slots from the first available prior profile, checking Campaign03, then Campaign02, Campaign01 and the existing earlier-profile chain. It never combines separate lanes' progress. Previous profiles and the immutable [Campaign01](build/Bon3D-R-Connected-Campaign-01-20261202.html), [Campaign02](build/Bon3D-R-Connected-Campaign-02-20261203.html) and [Campaign03](build/Bon3D-R-Connected-Campaign-03-20261204.html) files remain intact. Import depends on the browser making the earlier profile available on the same storage origin; a separate file path or browser may have separate storage.
 
-The [published opening slice](https://pemunson90-cmd.github.io/Bon3D-R/) is a preserved older deployment. It is not Campaign03.
+The [published opening slice](https://pemunson90-cmd.github.io/Bon3D-R/) remains the preserved older deployment. Campaign04 is the downloadable offline candidate linked above.
 
 ## Controls
 
@@ -48,7 +48,7 @@ Use the committed lockfile for dependencies. No dependency version was changed b
 | `npm run dev` | Local development server |
 | `npm run build` | Package assets into `dist/` |
 | `npm run preview` | Serve `dist/` locally |
-| `npm run single` | Build and pack the named Campaign03 HTML |
+| `npm run single` | Build and pack the named Campaign04 HTML |
 | `npm run typecheck` / `npm run check` | Optional type diagnostics; not an edit or commit gate |
 
 The packer preserves a named candidate: identical bytes may be reproduced, but a different result needs a new build identity, profile and filename. Packaging is separate from testing. **Pat must approve any testing before it begins.** [The delivery inventory](docs/TEST_INVENTORY.md) explains exact opt-in scopes. No default suite, watch loop or automatic test hooks are permitted. Deployment requires its own authorization.
@@ -68,4 +68,4 @@ The packer preserves a named candidate: identical bytes may be reproduced, but a
 
 Start with [HANDOFF](docs/HANDOFF.md) and the [master board](docs/MASTER_TEAM_BOARD.md). The [PDD](docs/Bon3D-R_PDD_v0.4.md) owns requirements, [design baseline](DESIGN_BASELINE.md) describes assembled behavior, [decisions](DECISIONS.md) records implementation choices, [continuity](docs/CONTINUITY.md) distinguishes authored scenes from accepted canon, and [QA](QA_REPORT.md) separates source inspection, packaging and actual play evidence. [Licenses](LICENSES.md) records dependency and asset provenance.
 
-The [earlier README snapshot](Scrap/docs-20261204/README-before-consolidation.md) preserves the dated standalone previews, commands and claims as history. Its old playthrough instructions do not authorize new testing.
+The [previous README](Scrap/docs-20261205/README-before-campaign04.md) preserves the Campaign03 checkpoint; the [earlier snapshot](Scrap/docs-20261204/README-before-consolidation.md) retains the original preview history. Historical playthrough instructions do not authorize new testing.

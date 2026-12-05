@@ -1,0 +1,26 @@
+{
+  "application_source": "e032785b74c9a108077a4a8d9c3dde2be4ad6a7a",
+  "application_tree": "f18c34e93351653db853120c0cf7fc82352ba5d4",
+  "artifacts": [
+    {
+      "path": "build/Bon3D-R-Connected-Campaign-01-20261202.html",
+      "bytes": 1441732,
+      "sha256": "587da2dca8d30d44e62b55fa4408041a61915dcaeae2e94b1e38b539636978a7"
+    },
+    {
+      "path": "build/Bon3D-R-Connected-Campaign-02-20261203.html",
+      "bytes": 1451142,
+      "sha256": "ad5759cad234f6473ba318d12b219ab5d179e2719930103ea543c43ae5869ea9"
+    },
+    {
+      "path": "build/Bon3D-R-Connected-Campaign-03-20261204.html",
+      "bytes": 1452013,
+      "sha256": "f3eb3b2f9528431583e8f7e41bc4f4ad0c96a1a5ca342e755f13a6eea58a90ad"
+    },
+    {
+      "path": "build/Bon3D-R-Connected-Campaign-04-20261205.html",
+      "bytes": 1469105,
+      "sha256": "635831ab072fb0e2e31d5bec849b40be18ecc47f4dfc003c831fa8c73fc32c2d"
+    }
+  ]
+}

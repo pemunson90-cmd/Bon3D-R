@@ -1,29 +1,27 @@
 # Bon3D/R current handoff
 
-Updated 5 December 2026, Eastern time. The [master board](MASTER_TEAM_BOARD.md) owns current status and next actions. Read its checkpoint, the PDD front amendment, and the source relevant to your task. Marlow completed Campaign03 consolidation; the MetaWeave recovery did not repeat it.
+Updated 5 December 2026, Eastern time. Marlow leads the requested integration and documentation maintenance. The [master board](MASTER_TEAM_BOARD.md) is the single current record of receiving state, ownership, remaining work and next actions. Read its checkpoint, the PDD front amendment and the source relevant to your task.
 
-## Recoverable integration
+## Current packaged candidate
 
 - Development destination: `design/master-layout-20261202`.
-- Reversible integration branch: `integrate/campaign-02-cohesion-20261204`.
-- Merge `8ad8c041cd389849b6559259c5396706ca98da9e` combines master `794d574f1ad67687bfbb8667475d7cfed96442e0` with Campaign02 backup `2c17e384e3f4c579b4d1a493b709dcae52af63a8`.
-- Application/package source: `45c97c2ce4731d5160b1d82f126aad0cc88adb7d`, including the compatible access CSS, Campaign03 identity and one-prior-profile save import.
-- [Campaign03 receipt](checkpoints/connected-campaign-03-20261204.md): actual packaged artifact, exact source/hash, included behavior and evidence limits.
-- [Complete branch ledger](BRANCH_CONSOLIDATION_20261204.md): all 49 input branches and their dispositions. Remote ancestry is not a substitute for comparing selectively received source.
+- Reversible integration branch: `integrate/campaign04-recovery-20261205`.
+- Application/package source: `e032785b74c9a108077a4a8d9c3dde2be4ad6a7a`.
+- [Campaign04 receipt](checkpoints/connected-campaign-04-20261205.md): source/tree identity, standalone artifact, save profile, provenance, packaging output and evidence limits.
+- [Recovery integration ledger](BRANCH_RECOVERY_INTEGRATION_20261205.md): the fresh SI selection and the nine recovered gameplay branches whose delivered features were already present. The [original 49-branch ledger](BRANCH_CONSOLIDATION_20261204.md) remains the Campaign03 consolidation record.
 
-The production checkout on MetaWeave now tracks origin/design/master-layout-20261202. Its Campaign03 HTML matches the [original package receipt](checkpoints/connected-campaign-03-20261204.md). Fresh Scareground source and other local-only work are on separate recovery branches. See [exact refs, local launch path and exclusions](checkpoints/metaweave-local-recovery-20261205.md). Historical worker IDs are not current assignments. No new runtime acceptance is established.
+Campaign04 packages the recovered Scareground attraction and Industrial seat-dispatch floor with the earlier connected campaign. The shared rail, arms/grip, clutch, Wing, journal and saves serve the new component. The source corrections address attraction routing and completion, cart restoration at station checkpoints and overlapping floor surfaces. The board records the actual development-master receiving result; later documentation commits do not change the packaged source.
 
-The package/documentation checkpoint was received and verified on both GitHub
-development branches at `790ef36ec85c0d43864f9c888a435d5dd8747e3d`. The board records
-the completed consolidation and the next actual dependency; no remote publication
-approval remains pending for this delivery.
+Source inspection and packaging are complete. No tests, type diagnostics, replay, browser or device play were run for this integration. Prior play receipts keep their original scope. The broader regional depth, missing systems, meaningful 30-hour content and Pat's full-game acceptance remain open.
 
-## Working rules for the next action
+## Resume rules
 
-Preserve existing worktrees and dirty files before writing. Continue from the unified development source or an isolated branch based on it, and bring back a bounded feature delta with its affected documentation. Do not merge an old lane's entire boot, input, UI or save implementation over the combined game. Current tests require Pat's explicit approval and scope before execution; source changes and packaging do not create that approval. [Testing inventory](TEST_INVENTORY.md).
+Preserve existing worktrees and dirty files before writing. Continue from the current development source or a bounded branch based on it. Use the two ledgers before reopening an old lane; selectively received features do not become missing merely because their original commit is outside the current ancestry. Older boot, input, UI and save snapshots must not replace the combined systems. The denied C1 source and artifact remain excluded.
 
-The next executable action and actual blockers belong to the board. Update that checkpoint, relevant design decisions, continuity, QA and artifact identity in the same delivery. Preserve previous artifacts, branches and history. No main merge, deployment, force push or permanent deletion.
+Pat must approve any testing before it begins. Source changes, packaging and the approved development-branch GitHub update do not provide that approval. [Testing inventory](TEST_INVENTORY.md). Keep the board, affected design documents, decisions, continuity, QA and artifact identity aligned with each delivery. Preserve older artifacts and branches. No main merge, deployment, force push or permanent deletion is authorized here.
+
+The [MetaWeave recovery receipt](checkpoints/metaweave-local-recovery-20261205.md) preserves exact recovered refs, original local paths and exclusions. It last observed the Windows production checkout and local standalone at Campaign03. This integration's workspace and GitHub receiving state are recorded separately in the board; a remote branch update does not establish a Windows checkout update. Historical workers are not current sessions.
 
 ## Historical handoffs
 
-The [exact previous handoff](../Scrap/docs-20261204/HANDOFF-before-consolidation.md) preserves Dec1-Dec3 instructions and receipts. Its repeated “current” and “active” labels describe their original dates. They are not present assignments, testing permission or live worker state. Older build and test receipts apply only to their recorded candidates.
+The [previous handoff](../Scrap/docs-20261205/HANDOFF-before-campaign04.md) preserves the Campaign03 and recovery checkpoint. The [earlier handoff](../Scrap/docs-20261204/HANDOFF-before-consolidation.md) retains December 1-3 instructions and receipts. Their current-state labels and commands belong to those dates and provide no new testing permission.

@@ -1,5 +1,7 @@
 # MetaWeave local recovery | 5 December 2026 ET
 
+Historical checkpoint. The later [Campaign04 integration receipt](connected-campaign-04-20261205.md) records reception of the recovered source. The refs, artifact identities and evidence below retain their original date and scope. Current status belongs to the [master board](../MASTER_TEAM_BOARD.md).
+
 ## Current production source
 
 - Start new work on `design/master-layout-20261202` or a scoped branch from its current GitHub head. Marlow's completed Campaign03 consolidation was not repeated. The pre-recovery remote and synchronized local source pin was `66a9afef7b742aa1956a7868465c6b15458b568d`; this delivery advances only current documentation.

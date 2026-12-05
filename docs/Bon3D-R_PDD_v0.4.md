@@ -34,7 +34,10 @@ After automatic review blocked the described public GitHub development-branch
 update, Pat explicitly approved that update in this conversation. This operational
 approval does not authorize testing, main integration or deployment.
 
-P58/P59 are the current operating directions for this consolidation. Dated worker
+P58/P59 are the current operating directions for this consolidation. On 5 December,
+Pat directed completion of the same integration after source recovery. The
+[Campaign04 receipt](checkpoints/connected-campaign-04-20261205.md) records the
+result; it adds no creative ruling or testing authorization. Dated worker
 assignments and execution commands below retain their historical provenance;
 the current board identifies actual ownership, evidence and remaining actions.
 

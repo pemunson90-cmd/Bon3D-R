@@ -1,15 +1,15 @@
 # Master campaign owner decisions | 2026-12-02
 
-The latest confirmed design rulings P43-P49 are in the front amendment of
+The current owner requirements and operating directions are in the front amendment of
 [the PDD](docs/Bon3D-R_PDD_v0.4.md). Candidate routes, numbers other than the 30-hour
 floor, finale and equipment choices are not rulings. See the
 [master world map](docs/MASTER_WORLD_MAP_20261202.md) for the open decisions.
 
 ---
 
-## 5 December 2026: Recovery boundary
+## 5 December 2026: Recovery-only boundary, before integration
 
-Pat directed recovery and synchronization from the consolidated development branch. Preserved candidate code is not approved for production integration by this action. The [MetaWeave recovery receipt](docs/checkpoints/metaweave-local-recovery-20261205.md) records the exact branches and limits. No design ruling or test authorization changed.
+Pat directed recovery and synchronization from the consolidated development branch. Preserved candidate code is not approved for production integration by this action. The [MetaWeave recovery receipt](docs/checkpoints/metaweave-local-recovery-20261205.md) records the exact branches and limits. No design ruling or test authorization changed. Pat later directed completion of the existing integration; FG18 below and the [Campaign04 receipt](docs/checkpoints/connected-campaign-04-20261205.md) record that subsequent reception.
 
 # Bon3D/R: decision log
 
@@ -375,3 +375,43 @@ Authorization follow-through: automatic review rejected the initial public GitHu
 branch push. Pat then explicitly approved the described development-branch update.
 No alternate write route was used during the block. This approval does not cover
 testing, main integration or deployment; the board records actual receiving state.
+
+
+## FG18 | Recovered source integration and Campaign04 | 5 December 2026
+
+Pat directed completion of the existing integration after the MetaWeave recovery.
+The receiving branch starts from development master `95e007b547a4c085e637010f5f7025da31c86f88`.
+Fresh Scareground/Industrial source is selected from the independently recovered
+five-file commit `2a8444f9d9ebf3158aa3272e13b127a60c50796e`. The excluded C1 source and
+artifact remain outside this work. The nine other recovered gameplay deliveries
+are already present or superseded by newer shared implementations, as recorded
+in [the recovery ledger](docs/BRANCH_RECOVERY_INTEGRATION_20261205.md). Historical
+prototype engines and evidence remain separately preserved.
+
+The attraction uses the shared cart graph, fork input, stations and saved outcomes.
+Ride completion follows actual boarding-to-unloading arrival, not discovery.
+Converging branch headings make unloading the forward continuation instead of
+looping onto the other route. Continue uses station checkpoint data to restore
+the visible car at its platform. Seat dispatch reuses original arms/grip, the
+existing fitting-line clutch, conveyors and Wing. Public exits stay open; dispatch
+restores the physical loading bridge, service corridor and extraction draft.
+
+A dedicated SI collider identity prefix avoids collisions with other region
+builders. The shared belt owns its floor and tread rendering; the new factory
+slabs leave its footprint clear. Three other floor inserts are offset 0.03 from
+the underlying surfaces. Source, renderer, dialogue, journal and saved state use
+the same outcomes; intermediate machine flags do not inflate quest progress.
+These are reversible implementation corrections, not new creative-canon rulings.
+
+Campaign04 receives an immutable filename, visible identity, package version and
+save profile. One valid earlier profile imports in order, Campaign03 first; lane
+progress is never unioned. Earlier artifacts and recovery branches remain intact.
+The [receipt](docs/checkpoints/connected-campaign-04-20261205.md) records exact source,
+artifact and packaging evidence. Source inspection and packaging are separate
+from gameplay observation. No tests, type diagnostics or replay ran. P58 still
+requires Pat's approval before any testing. No main merge or deployment.
+
+Current status remains on the one master board. Current docs and route layers
+are updated together, with exact prior snapshots under Scrap/docs-20261205.
+Historical receipts retain their original dates and limits. GitHub reception
+does not imply that the Windows MetaWeave checkout was synchronized again.

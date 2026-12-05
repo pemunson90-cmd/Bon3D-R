@@ -14,14 +14,14 @@ See [connected evidence](checkpoints/connected-review-20261202.md),
 
 ## Current assembly and route history
 
-Campaign03 includes the Campaign01 ending/native forest/Root Ward/CK4 content,
-Campaign02's CK5 cellar and receiving loop, the collider repair and selected
-access-lane controls. The [current assembly receipt](checkpoints/connected-campaign-03-20261204.md)
-records source and artifact membership. No new region order, route, reward or
-ability was invented by the branch reconciliation. The route diagrams below are
-dated layers of the assembled graph; their older absence claims apply only to
-the named earlier candidate. Fresh SI, companion, underwater and gravity remain
-unfinished as recorded in the board.
+Campaign04 retains Campaign03's ending, native forest/Root Ward, CK4/CK5,
+collider repairs and access controls, and adds the independently recovered
+Scareground/Industrial component. The [current assembly receipt](checkpoints/connected-campaign-04-20261205.md)
+records source and artifact membership. Public park/factory connections and
+earned service/overhead returns are now assembled. Broader regional depth,
+companion, underwater and gravity systems remain unfinished on the board.
+The earlier diagrams below are dated layers; absence claims about those named
+candidates are not current Campaign04 status.
 
 ## Route diagram
 
@@ -108,11 +108,38 @@ cellar entry and locked receiving destination; actual clearance changes the
 resident, bins, rack, journal and return together. P57 compares the usefulness
 of these choices with actual reference layouts, never their count or acreage.
 
-The proposed Scareground maintenance line to Industrial remains unbuilt in this
-candidate. Resort/Appetit and Heights/De Nile now have the bounded pair links
-shown above. Further cross-links must shorten or transform a meaningful return,
-not merely add a second loading door. Geography and generic keys must not turn
-the campaign into a fixed chain of eight boss rooms.
+### Campaign04 Scareground and Industrial routes
+
+Financial Crypt's public entrance reaches the park; the original fitting floor
+also leads to seat dispatch. Both ride branches share an unloading shelter. The
+ordinary footpath and public factory doors remain available before repair.
+
+```mermaid
+flowchart TD
+    Crypt["Financial Crypt"] <-->|"Public entrance"| Entry["Park entrance"]
+    Entry --> Covered["Covered fright route"]
+    Entry --> Drop["Exposed drop"]
+    Covered --> Unload["Unloading shelter"]
+    Drop --> Unload
+    Entry <-->|"Public footpath"| Unload
+    Unload <-->|"Public door"| Dispatch["Seat dispatch"]
+    Fitting["Original fitting floor"] <-->|"Public door"| Dispatch
+    Dispatch -->|"Repair, then Wing"| Inspection["Inspection walk"]
+    Inspection <-->|"Earned overhead return"| Entry
+```
+
+Original arms haul the jig; the fitted clutch and torso form reach the inside
+drive catch. Repair restores the loading bridge, extraction draft and a second,
+earned two-way service corridor between dispatch and unloading. Reaching the
+inspection walk earns the overhead connection above the park entrance. The
+optional baggage run uses the shared torso controls and a ground recovery route.
+
+The journal counts ride completion, baggage activity, dispatch restoration and
+inspection return once, along with three fragments and one Funny Bone. Jig and
+catch configuration are not separate quests. These bounded routes do not prove
+complete regions or the planned duration. Resort/Appetit and Heights/De Nile
+retain their earlier paired links. Further cross-links should change a meaningful
+return; the campaign remains broader than a fixed sequence of boss rooms.
 
 ## First visit, return, and what fills the time
 
@@ -127,8 +154,8 @@ the world atlas can remain working labels without ratifying final names or dress
 | Opening / Dead End | Existing: escape The Big Finish as torso; earn Rev and Poke; reunite with Francis for legs/rail, Nose Fur Alpha 2 for Wing, and Lilith for Heart On; open World's Edge. Town, Yard, Works and Old Flame teach different uses, not four tutorials with the same structure. | Existing: re-enter arena overlook with Wing, use well-to-receiving and parcel-to-attic paths, revisit interiors, complete local favors. Keep Plot Twist candidate separate from the rejected Bell Gardens identity. | 1.50 | 0.75 | 1.00 |
 | Necropolis | Existing pockets: night post, canal and roof orders, Mabel, bank/quay and Counting Room; earn the civic permit and learn the hub by landmark. Proposed expansion: hub branches offer next routes and distinct neighborhoods without making a player check every counter. | Existing roots and lift to Receiving, ledger stair and Wing bookrest. Proposed additional interiors and residents change when they have a reason to, with rewards worth revisiting. Don't repeat the civic permit quest. | 1.50 | 1.25 | 1.50 |
 | Mourning Wood | Existing bounded tributary: from Crypt, enter with permit and Heart; Wing matters to the high routes; seat roots with Heart and restore Forest crown/return. Proposed wider region: branch off a known landing by water, roots and elevated routes with legible landmarks. Budget a settlement problem and a distinct root/canopy expedition rather than lengthening the current puzzle. | Existing roots return to the city; later proposed arms route through an earlier visible obstruction, canopy movement and a hidden inhabited pocket. A second trip changes how you move, not just what you collect. | 1.50 | 1.25 | 1.25 |
-| Scareground | Proposal: use torso speed and switchable rail routes to understand how rides connect; repair or redirect an operating attraction instead of clearing another arena. | Earned configuration or rail control reaches the ride's working side. Optional challenges reuse real movement; prizes change access or play, not a pile of exchange tickets. | 1.00 | 0.75 | 1.25 |
-| Industrial Reanimation | Existing fitting pocket: fold through hood, seat rotor, stand for release and fit the clutch; optional freight alternative to Works. Proposed full region gives its production floor and workers a mechanical story, without forcing prior pocket completion twice. | Existing maintenance passage and Wing inspection unlock permanent fan ascent. Proposed later specialization changes a working route or machine; keep ordinary first passage readable and still useful. | 1.25 | 0.75 | 1.00 |
+| Scareground | Implemented bounded attraction: shared branching ride, living fright worker, public foot return and torso baggage run. Broader inhabited attractions remain planned. | Dispatch repair opens the service corridor; Wing inspection earns the overhead return. Full regional scope and duration remain open. | 1.00 | 0.75 | 1.25 |
+| Industrial Reanimation | Existing fitting line and freight alternative remain. The new seat-dispatch floor uses original arms, torso and the fitted clutch to resolve its machinery and change the waiting seats. Wider production tasks remain planned. | Existing maintenance and airflow remain. Dispatch adds a loading bridge, park service corridor and Wing inspection return; broader specialization and regional depth remain open. | 1.25 | 0.75 | 1.00 |
 | Dead Sea Resort | Proposal: refuge with coast, caves and submerged routes; the skeleton can stay underwater but needs a way to control depth. Reveal a route from shore before asking players to master it. | A buoyancy/propulsion specialty, if approved, makes seabed and salvage routes feel different; borrow known Wing/Heart without making every challenge the same. Cliffs or a wreck can hide a connected interior. | 1.25 | 0.75 | 1.00 |
 | Bone Chilling Heights | Proposal: distinguish snow speed, ice steering and altitude through a route up and a very different route down. Let players read runoff and slopes before committing. | Recover an optional ridge or cave from the downhill side with an earned movement chain; a permanent return path avoids a duplicate summit climb. | 1.00 | 0.75 | 1.00 |
 | De Nile | Proposal: find a readable tomb route where changing the physical path matters. Make the first return to daylight navigable without a minimap. | Open a second exit and revisit earlier chambers from their upper level; use the same tomb state consistently through exits and reloads. No forced repeat of solved shifts. | 1.00 | 0.75 | 1.00 |
