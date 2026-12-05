@@ -1,6 +1,6 @@
 # Bon3D/R current handoff
 
-Updated 4 December 2026, America/New_York. Marlow leads the branch reconciliation authorized by Pat, including documentation maintenance. The [master board](MASTER_TEAM_BOARD.md) is the single current status and next-action record. Read its current checkpoint first, then the PDD front amendment and the source relevant to the task.
+Updated 5 December 2026, Eastern time. The [master board](MASTER_TEAM_BOARD.md) owns current status and next actions. Read its checkpoint, the PDD front amendment, and the source relevant to your task. Marlow completed Campaign03 consolidation; the MetaWeave recovery did not repeat it.
 
 ## Recoverable integration
 
@@ -11,7 +11,7 @@ Updated 4 December 2026, America/New_York. Marlow leads the branch reconciliatio
 - [Campaign03 receipt](checkpoints/connected-campaign-03-20261204.md): actual packaged artifact, exact source/hash, included behavior and evidence limits.
 - [Complete branch ledger](BRANCH_CONSOLIDATION_20261204.md): all 49 input branches and their dispositions. Remote ancestry is not a substitute for comparing selectively received source.
 
-The broader production assignment remains open. The board identifies the recoverable local SI work and unfinished regional/system work; old worker IDs are historical and must not be treated as running sessions. There is no background work after a turn stops.
+The production checkout on MetaWeave now tracks origin/design/master-layout-20261202. Its Campaign03 HTML matches the [original package receipt](checkpoints/connected-campaign-03-20261204.md). Fresh Scareground source and other local-only work are on separate recovery branches. See [exact refs, local launch path and exclusions](checkpoints/metaweave-local-recovery-20261205.md). Historical worker IDs are not current assignments. No new runtime acceptance is established.
 
 The package/documentation checkpoint was received and verified on both GitHub
 development branches at `790ef36ec85c0d43864f9c888a435d5dd8747e3d`. The board records

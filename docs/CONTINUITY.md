@@ -7,6 +7,10 @@ changed; nothing was pre-planned beyond the PDD's optional prompts (H01 to H05).
 Working aliases for the earlier games are *Boned* and *Boned II*. Only "BONED II" appears in the game
 (opening caption, scoreboard, strategy guide page).
 
+## Recovered material is not established continuity
+
+The Ringmaster, fright worker, and factory forewoman scenes in the [fresh Scareground recovery](checkpoints/metaweave-local-recovery-20261205.md) are authored candidate source. Recovery did not put those scenes on screen in Campaign03 or change established lore.
+
 ## Established by the slice
 
 | ID | What the game says or shows | Where | PDD prompt |

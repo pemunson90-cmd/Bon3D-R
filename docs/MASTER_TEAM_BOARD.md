@@ -1,14 +1,14 @@
 # Bon3D/R shared master team board
 
-Current checkpoint: **4 December 2026, Eastern time**. Marlow owns integration and current documentation under Pat's instruction to take the lead, follow the documentation standards and un-stale documents while consolidating the branches. This board is the single mutable source for current assembly, ownership, evidence limits and next actions. The [handoff](HANDOFF.md) routes here; the [branch consolidation ledger](BRANCH_CONSOLIDATION_20261204.md) records the inspected branch disposition and source provenance. The [pinned PDD](Bon3D-R_PDD_v0.4.md), [world map](MASTER_WORLD_MAP_20261202.md) and [working spec](FULL_GAME_SPEC_20261202.md) retain product authority.
+Current checkpoint: **5 December 2026, Eastern time**. Marlow completed Campaign03 integration. Lilith Dot recovered MetaWeave work and synchronized the local production checkout. Use this board for current status, the [handoff](HANDOFF.md) to resume, the [branch consolidation ledger](BRANCH_CONSOLIDATION_20261204.md) for the completed integration, and the [MetaWeave recovery receipt](checkpoints/metaweave-local-recovery-20261205.md) for exact recovery refs. The [pinned PDD](Bon3D-R_PDD_v0.4.md), [world map](MASTER_WORLD_MAP_20261202.md) and [working spec](FULL_GAME_SPEC_20261202.md) retain product authority.
 
 ## Current source and delivery state
 
 | Item | Exact state at this checkpoint |
 |---|---|
-| Integration branch | `integrate/campaign-02-cohesion-20261204`; receiving owner Marlow. Current checkout: `/workspace/scratch/5f65b651e885/Bon3D-R`. |
+| Historical integration branch | Marlow completed Campaign03 reception on integrate/campaign-02-cohesion-20261204. This is not the production branch. |
 | Reconciled source | Merge `8ad8c041cd389849b6559259c5396706ca98da9e` combines master `794d574f1ad67687bfbb8667475d7cfed96442e0` and Campaign02 backup `2c17e384e3f4c579b4d1a493b709dcae52af63a8`. Application source `45c97c2ce4731d5160b1d82f126aad0cc88adb7d` adds Campaign03 identity/profile and the selected accessibility CSS follow-through from `9520703`. The collider identity repair and delivery-only testing controls remain alongside CK5, its journal outcome and receiving signage. |
-| Receiving target | `design/master-layout-20261202`. Received and verified at `790ef36ec85c0d43864f9c888a435d5dd8747e3d`, matching the integration branch. Both histories, the Campaign03 package and the aligned documentation are on GitHub. This board records the completed receiving result; later documentation-only commits can advance the branch without changing the packaged source. No `main` or `gh-pages` merge or deployment is part of it. |
+| Production checkout | MetaWeave: C:/Users/Archi/Documents/Codex Homebase C/Dot-Bon3D-Master-Layout-20261202. It tracks origin/design/master-layout-20261202. The completed Campaign03 checkpoint was 66a9afe before this documentation-only update. No main merge or deployment. |
 | Current combined artifact | `build/Bon3D-R-Connected-Campaign-03-20261204.html`, **1,452,013 bytes**, SHA256 `f3eb3b2f9528431583e8f7e41bc4f4ad0c96a1a5ca342e755f13a6eea58a90ad`. Packaged from application source `45c97c2ce4731d5160b1d82f126aad0cc88adb7d`. `npm run single` completed using Vite 8.4.0, 94 modules and two inlined assets; [packaging output](qa/connected-campaign-03-20261204/packaging-output.txt) is retained. Runtime observation is not claimed. |
 | Current save profile | `connected-campaign-03-20261204.` imports one valid Campaign02 primary/backup pair first, followed by the existing older-profile order. Independent lane progress is never unioned. |
 | Prior preserved combined artifact | `build/Bon3D-R-Connected-Campaign-02-20261203.html`, **1,451,142 bytes**, SHA256 `ad5759cad234f6473ba318d12b219ab5d179e2719930103ea543c43ae5869ea9`. It contains Campaign01 plus CK5 and the receiving/journal follow-through. These historical bytes predate the collider repair and current testing-policy merge. |
@@ -29,7 +29,7 @@ The source audit compared delivered features and shared-file hunks, not only com
 | Resort / Bone Appetit | CK1 through corrected CK4 plus CK5 occupied proofing cellar, three rats, report, physical rack, one finite reward and two-way receiving hatch. CK5 received as `3bff2d1`, with journal/sign follow-through `5d7396d`. | Broader settlement/quest network, underwater movement and its returns, additional regional encounters, art/audio depth and meaningful duration. CK6 has no recovered implementation. |
 | Heights / De Nile | HN1 routes/collision correction and HN2 drying rooms, delivery, changed return, guest facing and relief animation. Received as `912b779`, `df5ac72`, `63aa502` and `a1728c9`. | Wider inhabited geography, varied tasks/interiors/secrets and actual ice/traction depth. Existing bounded native receipts do not establish full-region acceptance. |
 | Great Beyond / ending | Working observatory, learned-verb finale, explicit final skull, speech/reconciliation, credits and Big Finish return. Received as `61ffffd`, `449004a` and Backhand-safe Poke follow-through `e2cbb30`. | Broader society and regional content, shared local-gravity implementation and whole native campaign acceptance. The ending is incorporated; it is not still awaiting a source merge. |
-| Industrial / Scareground | Existing permitted factory clutch, freight, belt maintenance and Wing fan remain in the shared campaign. | Fresh Scareground/Industrial expansion remains unrecovered local WIP, described below. Denied C1 is excluded from inspection, reuse, hosting and derivation. |
+| Industrial / Scareground | Existing permitted factory clutch, freight, belt maintenance and Wing fan remain in the shared campaign. | Fresh Scareground/Industrial source is recovered on GitHub, not integrated or played. See the recovery checkpoint below. Denied C1 is excluded from inspection, reuse, hosting and derivation. |
 | Journal / persistence | Journal received as `0b9c04a`, expanded against actual region IDs in `dba007f` and later assemblies; shared `SaveSession`, discovery visibility and finite outcome accounting retained. | Continue developing actual content and register its earned outcomes once. A journal, door configuration or repeated completion is not additional quest content. |
 
 Full console-quality breadth and depth, a working traveling companion, underwater movement, local gravity, physical Fold/controller/audio acceptance, measured meaningful first-time 30+ hour completion and **Pat's full-game acceptance remain open**. Estimates, simulation clocks, individual modules and packaged milestones do not close those requirements. Marlow coordinates these remaining gaps; the stopped historical workers are not assigned as though they were presently running.
@@ -56,17 +56,11 @@ Historical local workers stopped on the December 3 restart with platform usage-l
 | HN | `41c19e9f8cb4220f5a7b6f31bb625b3147ef972f` | Guest-facing/relief correction is already received as `a1728c9`. |
 | NPC dialogue / journal | `17c1d8a08c4bc7ba7b5363e2f1782aabb23fe421` / `540b82ca5196e4847de6a0ed6ee13a1c742616b8` | Delivered components incorporated. Original completed sessions are not restarted. |
 
-### Fresh SI recovery boundary
+### Fresh SI and local recovery checkpoint
 
-Last documented local state, **December 3**, was branch `codex/bon3d-scareground-industrial-fresh-20261202` at `e2cbb305910c9b9573f5f013e1be9990092f877a`, worktree `C:/Users/Archi/.codex/worktrees/bon3d-scareground-industrial-fresh-20261202/Dot-Bon3D-Master-Layout-20261202`. Five paths were uncommitted:
-
-- `src/render/world.ts`
-- `src/sim/game.ts`
-- `src/sim/level.ts`
-- `src/render/scareground-industrial.ts`
-- `src/sim/scareground-industrial.ts`
-
-That branch is absent from the inspected remote inventory. The files' present local contents and recovery state are unknown to this checkout; they have not been overwritten, recreated, tested or integrated here. Recover the exact permitted worktree/source and preserve its provenance before further SI integration. Do not substitute or derive from denied C1. The historical fresh-SI interface reservation and work packet remain in the archived board; those details do not prove delivered content.
+- Fresh Scareground / Industrial source: [2a8444f9d9eb](https://github.com/pemunson90-cmd/Bon3D-R/commit/2a8444f9d9ebf3158aa3272e13b127a60c50796e) on codex/bon3d-scareground-industrial-fresh-20261202. Five actual local files preserved, including branching ride, seat jig, clutch-gated belt and Wing return. Not integrated, packaged, tested, or played.
+- Local master aligned with the consolidated Campaign03 development branch. Its former head and evidence are preserved on backup/metaweave-master-before-campaign03-20261205. The local Campaign03 standalone matches its original recorded bytes.
+- The [MetaWeave recovery receipt](checkpoints/metaweave-local-recovery-20261205.md) records other published branches, original tips, 179 archived files and exclusions. These are separately preserved, not new gameplay received into production. Do not import an entire historical lane or the excluded C1 candidate.
 
 ## Evidence and limits
 
@@ -81,10 +75,10 @@ That branch is absent from the inspected remote inventory. The files' present lo
 The delivered-branch consolidation is complete. Campaign03 packaging is complete; documentation-only follow-through requires no repeat build or tests.
 
 1. Continue requested production from `design/master-layout-20261202`, or a bounded work branch based on its current head. Use the ledger before re-opening an old lane; the delivered components identified there do not need another wholesale merge.
-2. Recover fresh SI from the exact permitted local Windows worktree before integrating that work. Its uncommitted source is the concrete recovery dependency; it cannot be recovered from the inspected remote branches. Keep the existing permitted factory routes and all previous artifacts intact.
+2. When fresh SI integration is requested, port the bounded five-file source delta from the recovered branch onto current production. Compare its rail, save and Industrial dependencies first. Keep existing factory routes and archived artifacts intact.
 3. For the next requested content slice, use the remaining region/system gaps above and the current PDD. If a specific delivery behavior needs testing, present the exact scope to Pat and obtain approval before execution. Source inspection and prior receipts do not establish new runtime acceptance.
 
-No current worker or browser session remains active after this consolidation turn. The broader full-game scope and acceptance remain unfinished; the branch reconciliation did not implement the missing content or prove the complete game's duration.
+The worker records above describe historical sessions, not active assignments. Full-game scope and acceptance remain unfinished. Neither consolidation nor recovery proves the complete game duration.
 
 ## Compact resume checkpoint, P55/P56
 

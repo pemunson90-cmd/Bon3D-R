@@ -7,6 +7,10 @@ floor, finale and equipment choices are not rulings. See the
 
 ---
 
+## 5 December 2026: Recovery boundary
+
+Pat directed recovery and synchronization from the consolidated development branch. Preserved candidate code is not approved for production integration by this action. The [MetaWeave recovery receipt](docs/checkpoints/metaweave-local-recovery-20261205.md) records the exact branches and limits. No design ruling or test authorization changed.
+
 # Bon3D/R: decision log
 
 Every default taken while building the slice, with the reason and how to undo it. IDs are stable.

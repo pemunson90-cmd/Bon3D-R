@@ -95,3 +95,7 @@ Fresh SI is the five-file uncommitted Windows worktree recorded in the board, ab
 Review covered all branch identities and changed-path inventories, applicable integration receipts, and meaningful campaign source differences. It did not provide a line-by-line design critique of every standalone prototype or decide that every candidate feature should enter the game. No tests, type diagnostics, replay or browser/device play were performed. Production packaging succeeded and is recorded in the [Campaign03 receipt](checkpoints/connected-campaign-03-20261204.md).
 
 Future contributions should be bounded deltas from the unified development source, with affected docs updated in the same delivery. Old branches stay recoverable references. A genuinely unresolved delivery behavior may justify a proposed narrow test only after Pat explicitly approves it.
+
+## Subsequent recovery, 5 December 2026
+
+This is the dated consolidation ledger. The [MetaWeave recovery receipt](checkpoints/metaweave-local-recovery-20261205.md) supersedes only the old local availability status. It records the preserved fresh SI worktree, other local-only branch snapshots and artifacts, and synchronized production checkout. The Campaign03 integration was not reopened.
