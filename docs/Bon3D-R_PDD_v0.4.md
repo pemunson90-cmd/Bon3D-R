@@ -27,6 +27,17 @@ decisions. All earlier historical text below is preserved as provenance.
 
 | P57 | Pat, Dec 3 restart approved in `Sentinel_3143cd798c148191965d40b18201dbd2` | Resume the existing local coordinator and first connected-play checkpoint from b2a86c8. Use permitted private native preview of exact Campaign01 with normal input and an isolated profile; report only actual connection/death/respawn evidence, including one jump press. On preview access/approval block, report promptly and continue independent production without circumvention. Receive ready CK5 as a separately reversible Resort/Appetit component atop corrected CK4; retain original exit, count actual outcome/reward once, verify both hatch directions and one persistent reward after Continue. A single path proves a mechanic/seam, never a finished major region. Compare actual layouts, documented design and observed footage for meaningful choices, inhabited spaces, shortcuts, secrets and ability returns. Preserve people and meaningful 30+ hour ambition. Existing authorized work continues; new or separately restarted items require Pat's scope/deliverable/observable-done approval through Lilith. No cloud, main merge, deploy, public push or destructive changes. |
 
+| P58 | Pat, testing instruction reiterated before consolidation; Dec4 policy already adopted | "I do not want random tests and I must approve any testing before it begins". The delivery-only operating policy in AGENTS.md and TEST_INVENTORY.md applies. Historical test instructions and earlier approvals do not authorize a new invocation or scope. Production changes, commits, merges and documentation do not require tests; packaging is separate production work. |
+| P59 | Pat, current branch-consolidation instruction, 4 December 2026 | Marlow takes the lead on merging the disparate branches into a cohesive game, follows the documentation standards and updates stale documentation as the work proceeds. The existing testing-approval instruction remains in force. |
+
+After automatic review blocked the described public GitHub development-branch
+update, Pat explicitly approved that update in this conversation. This operational
+approval does not authorize testing, main integration or deployment.
+
+P58/P59 are the current operating directions for this consolidation. Dated worker
+assignments and execution commands below retain their historical provenance;
+the current board identifies actual ownership, evidence and remaining actions.
+
 The [master world map](MASTER_WORLD_MAP_20261202.md) is the source of truth on this
 branch for the route graph, existing vs proposed regions, unlock sources and uses,
 provisional time budget, completion register, and open owner decisions. The

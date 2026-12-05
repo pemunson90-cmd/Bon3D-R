@@ -338,3 +338,36 @@ P57 authorizes this coordinator restart and the first connected-play checkpoint,
 ## FG16 | Resort/Appetit receiving-loop legibility
 
 Within P57 CK5 reception, expose the receiving destination on the kitchen side before it opens. Retain the ordinary cellar exit and two body-scale approaches; actual reported clearance raises the rack, changes the inhabitant and opens the two-way service connection. Journal counts one outcome and one physical reward. Specific layout/design/footage comparisons and their limits are in docs/checkpoints/connected-coast-cellar-20261203.md. This functional legibility choice is reversible; it does not ratify new canon or declare the two major regions complete.
+
+## FG17 | Branch consolidation and current documentation | 4 December 2026
+
+Pat assigned Marlow to lead reconciliation of the disparate branches and keep the
+standard documentation current as work proceeds (P59). Merge 8ad8c04 combines
+master 794d574 and Campaign02 backup 2c17e38 without losing the collider repair or
+testing controls. Source 45c97c2 receives only compatible missing access CSS,
+retains the shared input/save/renderer/journal contracts and identifies Campaign03.
+The complete 49-input-branch disposition is in docs/BRANCH_CONSOLIDATION_20261204.md.
+Selectively received components are not treated as missing merely because their
+original commits are not ancestors. Standalone labs and deferred activity,
+orientation and atmosphere candidates remain references, with their differences
+explicit. No wholesale alternate boot/save/UI engine merge and no branch deletion.
+
+Campaign03 gets a new immutable filename and profile, importing Campaign02 before
+the existing earlier-profile chain. A named packer output may not be replaced with
+different bytes. Package identity and lockfile root metadata agree; dependency
+versions are unchanged. Source review and successful production packaging are
+reported separately from gameplay evidence. No tests or type diagnostics ran.
+The earlier owner testing restriction remains exact and controlling (P58).
+
+The master board is the sole mutable current status record. README, HANDOFF,
+DESIGN_BASELINE, QA, PDD, spec/map and test inventory point to the same assembly;
+old repeated current-state documents are preserved verbatim under
+Scrap/docs-20261204. Two missing Dec1 review documents were recovered verbatim
+from design/expanded-world-20261201. Historical commands and worker states do not
+become new authorization or live work. Fresh SI remains local uncommitted work
+that must be recovered before integration; no denied C1 source was inspected or used.
+
+Authorization follow-through: automatic review rejected the initial public GitHub
+branch push. Pat then explicitly approved the described development-branch update.
+No alternate write route was used during the block. This approval does not cover
+testing, main integration or deployment; the board records actual receiving state.

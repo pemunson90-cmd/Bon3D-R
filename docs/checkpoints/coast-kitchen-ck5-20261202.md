@@ -1,3 +1,5 @@
+Historical component receipt. This content is incorporated into [Campaign03](connected-campaign-03-20261204.md); [the current board](../MASTER_TEAM_BOARD.md) owns next actions. Earlier build, test and native-preview instructions below are preserved evidence, not authorization to run them again. Pat must approve any new testing.
+
 # CK5 active production checkpoint | 2 December 2026
 
 Worker `/root/coast_kitchen`, branch `codex/bon3d-coast-kitchen-20261202`, worktree

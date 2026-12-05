@@ -1,3 +1,5 @@
+Historical record, preserved from December 1. Current branch dispositions and source ports are in [BRANCH_CONSOLIDATION_20261204.md](BRANCH_CONSOLIDATION_20261204.md); current assignments are in [MASTER_TEAM_BOARD.md](MASTER_TEAM_BOARD.md). Earlier active/current labels and test commands below describe their dated receipt and do not authorize new testing.
+
 # Independent native-session record
 
 ## Preview 4 lead work

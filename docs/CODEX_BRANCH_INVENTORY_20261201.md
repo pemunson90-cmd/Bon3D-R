@@ -1,3 +1,5 @@
+Historical record, preserved from December 1. Current branch dispositions and source ports are in [BRANCH_CONSOLIDATION_20261204.md](BRANCH_CONSOLIDATION_20261204.md); current assignments are in [MASTER_TEAM_BOARD.md](MASTER_TEAM_BOARD.md). Earlier active/current labels and test commands below describe their dated receipt and do not authorize new testing.
+
 # Codex branch inventory - 2026-12-01
 
 Scope: all 32 remote codex/bon3d-*-20261201 branches, plus main, gh-pages and design branch (35 total at enumeration). Head commits and their changed-file lists were retrieved for each Codex branch. This is a branch-head inventory, not exhaustive source audit, merge-base comparison, execution, or proof of completion. Integration classifications use current DESIGN_BASELINE.md and docs/NATIVE_LANES.md on d83027c; standalone interpretation uses branch head file inventory and the existing adversarial audit (8e81626). Some head commits preserve only final artifact bytes, so earlier history may contain more. No tests, merges, deployments or gameplay changes performed.

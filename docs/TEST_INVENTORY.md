@@ -1,9 +1,17 @@
 # Delivery test inventory
 
+Current consolidation update, 4 December 2026: **37 retained opt-in Vitest source files**.
+Campaign02 adds the existing `tests/coast-galley.test.ts`; this is preservation of
+a delivered component's check, not a new test requirement or approval. No tests
+were run for consolidation. Production packaging is recorded separately in the
+[Campaign03 receipt](checkpoints/connected-campaign-03-20261204.md).
+
+## Earlier policy audit, 4 December 2026
+
 Static source audit, 4 December 2026. Branch `design/master-layout-20261202`, pre-change head `954c1eec7c9926d8b83bd5e14a281eac8932e20a`.
 No tests or builds were executed for this audit.
 
-Active Vitest source files: **39 before, 36 after**. These are file counts, not executed test-case counts. Helpers and recorded evidence are counted separately from test files. The archive preserves every retired file's original bytes under `Scrap/testing-20261204/`.
+At that policy-audit checkpoint, active Vitest source files were **39 before, 36 after**. These are file counts, not executed test-case counts. Helpers and recorded evidence are counted separately from test files. The archive preserves every retired file's original bytes under `Scrap/testing-20261204/`.
 
 ## Execution
 
@@ -25,9 +33,10 @@ Ask Pat only when a specific intended deliverable needs unresolved runtime evide
 | `tests/bell-gardens.test.ts` | Retained, opt-in | Retained traversal/activity mechanics after creative renaming; title is historical |
 | `tests/camera.test.ts` | Retained, opt-in | Current camera obstruction and readable approach behavior |
 | `tests/checkpoints.test.ts` | Retained, opt-in | Current activation, valid landing and recovery behavior |
+| `tests/coast-galley.test.ts` | Retained, opt-in | Existing conditional CK5 cellar outcome, earned hatches, finite reward and Continue; its fixture supplies earlier sword/legs progress |
 | `tests/coast-hotel.test.ts` | Retained, opt-in | Current hotel routes and resident outcome |
 | `tests/coast-kitchen.test.ts` | Retained, opt-in | Current coast/kitchen progression and optional returns |
-| `tests/collider-identities.test.ts` | Retained, opt-in | Known authored identity collision relevant to the pending integration |
+| `tests/collider-identities.test.ts` | Retained, opt-in | Unique authored collider identities after the accepted Plot Twist repair |
 | `tests/combat.test.ts` | Retained, opt-in | Current deliberate targeting, Poke buffering and obstruction |
 | `tests/commons.test.ts` | Retained, opt-in | Current town optional progression |
 | `tests/connected-campaign.test.ts` | Retained, opt-in | Current earned New Game to finale path; simulation evidence only |
@@ -61,7 +70,9 @@ Ask Pat only when a specific intended deliverable needs unresolved runtime evide
 
 Retained does not mean mandatory, currently approved, or proof that every assertion matches every future change. Review affected expectations against the latest owner intent before a delivery check. After delivery, retain only demonstrated continuing value. A simulation pass never substitutes for actual artifact/device evidence.
 
-## Historical and local adoption
+## Historical policy audit and local adoption
+
+The following scope describes the earlier policy-only change; Campaign03 source reconciliation is recorded separately in the current branch ledger.
 
 The master board identifies the old campaign and Preview 4 branches as historical. They remain untouched. Active lane changes are scoped to policies, runners and their own retired tests; no product feature merge is performed. Existing local owners should fetch their exact branch, preserve dirty work and integrate this policy commit without starting tests. Local checkout adoption is not asserted by a remote commit.
 

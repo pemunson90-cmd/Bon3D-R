@@ -1,3 +1,5 @@
+Historical component receipt. This content is incorporated into [Campaign03](connected-campaign-03-20261204.md); [the current board](../MASTER_TEAM_BOARD.md) owns next actions. Earlier build, test and native-preview instructions below are preserved evidence, not authorization to run them again. Pat must approve any new testing.
+
 # Connected Resort/Appetit cellar | 3 December 2026
 
 Owner M, `design/master-layout-20261202`, master worktree named in the shared board.

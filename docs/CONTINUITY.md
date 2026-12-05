@@ -173,3 +173,13 @@ Provisional Hettie tends the grafting ward and Len brings its cart. The settled 
 ## Proofing cellar component received, 3 December 2026
 
 Provisional Mother Starter works in Bone Appetit's proofing cellar. She opens crumb bins only when asked; the hero can leave through the original kitchen hatch. Reporting the actual cleared bins closes them, resumes her work and fixes the flour rack to upper receiving. Her bread cupboard contains one finite Funny Bone. These are current CK5 scenes, not predecessor history or final character approval.
+
+## Campaign03 continuity reconciliation | 4 December 2026
+
+Campaign03 brings the existing proofing-cellar scene into the shared development
+line alongside the already received native forest, Root Ward and ending scenes.
+The source merge, collider identity repair and access-menu corrections introduce
+no new character, dialogue, relationship or predecessor event. Mother Starter's
+provisional CK5 scene remains as recorded above. Branch receipt and packaging do
+not turn provisional scenes or prototype ideas into Pat-approved canon. The
+current assembly membership is in the master board and Campaign03 receipt.

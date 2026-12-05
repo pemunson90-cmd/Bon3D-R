@@ -1,10 +1,10 @@
 # Bon3D/R full-game working specification | 2 December 2026
 
 **Production scope, first checkpoint. Not a finished game or measured duration.**
-Authority: P01-P57 in the [full PDD](Bon3D-R_PDD_v0.4.md), latest Pat instruction
-citing `Sentinel_08b422480fc0819193d98661a09559f2`, [master map](MASTER_WORLD_MAP_20261202.md),
+Authority: P01-P59 in the [full PDD](Bon3D-R_PDD_v0.4.md), full-game authority recorded in
+`Sentinel_08b422480fc0819193d98661a09559f2` and current P58/P59 instructions, [master map](MASTER_WORLD_MAP_20261202.md),
 [decisions](../DECISIONS.md), [continuity](CONTINUITY.md) and
-[live finite-session board](MASTER_TEAM_BOARD.md). P50 authorizes the full local
+[current master board](MASTER_TEAM_BOARD.md). P50 authorizes the full local
 production assignment and parallel workers. Earlier no-worker and planning-only
 text is historical. The board alone owns mutable status and exact candidate IDs.
 
@@ -173,7 +173,7 @@ universal key. Public paving remains navigable during all progression states.
 Hub entries to new pairs are independently readable and leave existing doorway
 interaction priority intact. Reserved initial seams: CK near `(134,0,-61)`, HN
 near `(190,0,-61)`. Source-side regional workers and receiving assembly owner M
-must acknowledge the final tested endpoints. Do not overlap Quay parcel, bank
+must acknowledge the exact endpoints and their recorded evidence state. Do not overlap Quay parcel, bank
 hoist, old forest entrance or the old pair's reserved city approach.
 
 ### Mourning Wood | 4.00 planned hours
@@ -471,6 +471,13 @@ and label it the complete required game.
 
 ## 8. Production sequence, evidence and independent selection
 
+Current consolidation update, 4 December: delivered campaign components are
+assembled in Campaign03. The [branch ledger](BRANCH_CONSOLIDATION_20261204.md)
+accounts for the input branches and the board records what is actually unfinished.
+The first-wave assignments below describe production history, not live sessions.
+P58 requires approval before any new testing; prior evidence is retained with its
+original scope. P59 assigns Marlow the current reconciliation and documentation.
+
 The first parallel wave is WP-NR1 (owned by C), CK, HN and AC. C integrates only
 the approved Quay components. M owns master specification, contract decisions,
 receipt consolidation and eventual full-game assembly; it does not duplicate
@@ -485,20 +492,24 @@ Use one source commit per selectable component and separate packaging/receipt
 where useful. Preserve the previous candidate and exact baseline as recovery
 points. State include/exclude hunks, dependent APIs and unresolved integration.
 No whole branch copy that overwrites newer shared behavior. All commits use the
-repository's GitHub noreply identity; no automatic test hooks, public push,
-default-branch merge or deployment.
+repository's GitHub noreply identity. No automatic test hooks or unauthorized
+public push, default-branch merge or deployment. Pat's current approval covers
+this consolidation's integration branch and development master GitHub update;
+it does not cover main integration, deployment or testing.
 
-Verification is bounded by a delivery question: typecheck/package at a meaningful
-integration boundary; targeted route/input/save checks once; actual ordinary
-input and rendered gameplay on the exact permitted candidate; repeat only when
-changed source or a failure requires it. Keep direct design documents and actual
-gameplay visuals beside implementation evidence. Don't manufacture screenshots
-with image generation or label teleports/flag injection an end-to-end playthrough.
-Synthetic progress can isolate a return-state check when labeled honestly.
+Package only when the requested artifact needs packaging. Type diagnostics are
+optional, never an integration or commit gate. Any tests, replay or native play
+used as delivery verification require Pat's explicit prior approval of the exact
+scope. Choose the smallest current unresolved delivery question, reuse applicable
+evidence and stop when it is answered. Source changes alone do not require reruns.
+Keep design documents and actual gameplay visuals beside implementation evidence.
+Do not manufacture screenshots with image generation or label teleports/flag
+injection an end-to-end playthrough. An approved synthetic-progress check can
+isolate a return state when labeled honestly.
 
 The harmless sample receipt proves a supported private loopback browser method
 on new authorized content, not a game's renderer or the denied artifact. Any
-new artifact uses its own permitted target. Minimal real play proof includes
+new artifact uses its own permitted target. When approved for that delivery, bounded play evidence can cover
 first entry, changed return, exit, reload and visible outcome. Owner/hardware
 acceptance, art judgment, listening and 30-hour measurement stay distinct from
 component checks. Useful independent production continues while those questions

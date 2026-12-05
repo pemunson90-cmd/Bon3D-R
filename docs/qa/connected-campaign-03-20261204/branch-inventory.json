@@ -1,0 +1,205 @@
+{
+  "date": "2026-12-04",
+  "timezone": "America/New_York",
+  "scope": "49 existing remote branches before consolidation publication; isolated integration branch is additional",
+  "master_input": "794d574f1ad67687bfbb8667475d7cfed96442e0",
+  "campaign02_input": "2c17e384e3f4c579b4d1a493b709dcae52af63a8",
+  "branches": [
+    {
+      "branch": "backup/dot-campaign-02-20261203",
+      "head": "2c17e384e3f4c579b4d1a493b709dcae52af63a8"
+    },
+    {
+      "branch": "codex/bon3d-access-20261201",
+      "head": "9520703b89832601f5d716944b2a4439090dfd30"
+    },
+    {
+      "branch": "codex/bon3d-activities-20261201",
+      "head": "a5d94b469bc5d86cf2f75bdd5cec516671a9bb4c"
+    },
+    {
+      "branch": "codex/bon3d-adversarial-audit-20261201",
+      "head": "8e81626c630ac0974c9f0dfe1880fe2360333160"
+    },
+    {
+      "branch": "codex/bon3d-anatomy-20261201",
+      "head": "7eeee8a4170dda8260dbe40e6760f540bf3a2831"
+    },
+    {
+      "branch": "codex/bon3d-anatomy-core-20261202",
+      "head": "af9206843855545a461194725691846ddd1cd749"
+    },
+    {
+      "branch": "codex/bon3d-atlas35-20261201",
+      "head": "0166a470a3687510c7cc9a1fd693fdc8ae41dd92"
+    },
+    {
+      "branch": "codex/bon3d-atlas69-20261201",
+      "head": "adf9767fb7afd9363eeff0e01b1b5f80065858d0"
+    },
+    {
+      "branch": "codex/bon3d-atmosphere-20261201",
+      "head": "30e049131dde8b3394db1fde453d1082182f52d3"
+    },
+    {
+      "branch": "codex/bon3d-camera-lab-20261201",
+      "head": "55a1ef0ef5279dada2fa81e11cd879d35cd8b617"
+    },
+    {
+      "branch": "codex/bon3d-coast-kitchen-20261202",
+      "head": "2e03df8bc4cdbd476fb90836e22bc36ab7eaa6a8"
+    },
+    {
+      "branch": "codex/bon3d-dialogue-20261201",
+      "head": "a188994ced0b81ca10143310eb9c08c8d0dad247"
+    },
+    {
+      "branch": "codex/bon3d-encounter-lab-20261201",
+      "head": "5479f0af916f390995d60247c2c16ac21c2daf17"
+    },
+    {
+      "branch": "codex/bon3d-expanded-world-20261201",
+      "head": "d83027c3d342318d09081139b2348131b826f7cc"
+    },
+    {
+      "branch": "codex/bon3d-footage-review-20261201",
+      "head": "8bd0b0edf5237bee5ef9bac11ab14989cc7faf8e"
+    },
+    {
+      "branch": "codex/bon3d-forest-20261201",
+      "head": "4c6e7f0a90f87f9429690987af88bd41a35c9d84"
+    },
+    {
+      "branch": "codex/bon3d-frame-lab-20261201",
+      "head": "c911157274c9375fdc36cbac917d56ff299952cc"
+    },
+    {
+      "branch": "codex/bon3d-ghost-lab-20261201",
+      "head": "c3aecae949dd59dcf2877f12ad04e28a91f20611"
+    },
+    {
+      "branch": "codex/bon3d-great-beyond-20261202",
+      "head": "1ea9b7cea6105100db454731f987f42813dee339"
+    },
+    {
+      "branch": "codex/bon3d-heights-nile-20261202",
+      "head": "41c19e9f8cb4220f5a7b6f31bb625b3147ef972f"
+    },
+    {
+      "branch": "codex/bon3d-inspiration-research-20261201",
+      "head": "74ee67b02feaa1920484052341b134e984865b69"
+    },
+    {
+      "branch": "codex/bon3d-interiors-20261201",
+      "head": "301ee02f2dd7fd5321d78f851f139a482c8152fb"
+    },
+    {
+      "branch": "codex/bon3d-necro-20261201",
+      "head": "42e7e067a45e9fcd47f4dade04ff4620436ae254"
+    },
+    {
+      "branch": "codex/bon3d-npc-return-dialogue-20261202",
+      "head": "17c1d8a08c4bc7ba7b5363e2f1782aabb23fe421"
+    },
+    {
+      "branch": "codex/bon3d-onboarding-lab-20261201",
+      "head": "e5eb6caf4d542d68ab374ee0900a1cd651e2bba3"
+    },
+    {
+      "branch": "codex/bon3d-orientation-20261201",
+      "head": "c363f7371aa908a5818292f08fb61ec22674dbd0"
+    },
+    {
+      "branch": "codex/bon3d-performance-20261201",
+      "head": "509d9430133575cd0d3054a0d92ff4dcc60fcfde"
+    },
+    {
+      "branch": "codex/bon3d-prototype-gallery-20261201",
+      "head": "4959a133a7dd475000266b2ac75c24462f643d98"
+    },
+    {
+      "branch": "codex/bon3d-quest-lab-20261201",
+      "head": "b8df3038d1acd09f4babcb6bd46b37aba6fd6b26"
+    },
+    {
+      "branch": "codex/bon3d-railpolish-20261201",
+      "head": "c411f8aef2212f4cb75d44ccf6043e8f7f6c72f3"
+    },
+    {
+      "branch": "codex/bon3d-regional-journal-20261202",
+      "head": "540b82ca5196e4847de6a0ed6ee13a1c742616b8"
+    },
+    {
+      "branch": "codex/bon3d-regionengine-20261201",
+      "head": "b2ffffb5f0fc6829c3fba0fee7263a38d84ac2d3"
+    },
+    {
+      "branch": "codex/bon3d-save-lab-20261201",
+      "head": "054a29de9dd168eed3530167210ab39863a46078"
+    },
+    {
+      "branch": "codex/bon3d-score-lab-20261201",
+      "head": "291acd96917e169daf394d02946080e6dd3c8b20"
+    },
+    {
+      "branch": "codex/bon3d-soundmix-20261201",
+      "head": "450c803ee76c9a6ca3fde95b9030398fdcaf3ad3"
+    },
+    {
+      "branch": "codex/bon3d-terrain-20261201",
+      "head": "e71fc67b1cd06e0cd16085e79e148b6dc9551597"
+    },
+    {
+      "branch": "codex/bon3d-transit-lab-20261201",
+      "head": "f248a0a6859a8e93c518d51c866c6e5a72d4f4ff"
+    },
+    {
+      "branch": "codex/bon3d-vfx-lab-20261201",
+      "head": "2c74087cceb1fcafcae412a0574e9b0e43d9274d"
+    },
+    {
+      "branch": "codex/bon3d-worldkit-20261201",
+      "head": "347c56a35bda14be5ae5d30ce7f40947da1fad4c"
+    },
+    {
+      "branch": "codex/dot-campaign-wave-20261202",
+      "head": "21eed393d7d0fe25ba6dbb431f1467c4ac63e978"
+    },
+    {
+      "branch": "codex/dot-mourning-wood-20261202",
+      "head": "33ed6a8e350e15b696607d4f57b45a5e574c39d2"
+    },
+    {
+      "branch": "codex/dot-polish-wave-20261202",
+      "head": "02a8716a5bd1485c9c5a7cbfbd4ceee2c6ddd931"
+    },
+    {
+      "branch": "design/expanded-world-20261201",
+      "head": "c3af5a2a1fc73324e48cb0cf4488dc374e68284b"
+    },
+    {
+      "branch": "design/master-layout-20261202",
+      "head": "794d574f1ad67687bfbb8667475d7cfed96442e0"
+    },
+    {
+      "branch": "dev/plot-twist-20261201",
+      "head": "d95153388ea208e069e4b921556df55d2f8aa141"
+    },
+    {
+      "branch": "fix/issue-1-collider-identities-20261203",
+      "head": "e88a23a616a1348200ea4fb6ec0fe1e49612aca5"
+    },
+    {
+      "branch": "gh-pages",
+      "head": "c428d70691380b5b91f4ed8193332de322fbde96"
+    },
+    {
+      "branch": "main",
+      "head": "0dfd8ddd5d950ecb693a34ae32a9ee27dd1eee2e"
+    },
+    {
+      "branch": "policy/delivery-only-testing-20261204",
+      "head": "794d574f1ad67687bfbb8667475d7cfed96442e0"
+    }
+  ]
+}

@@ -12,6 +12,17 @@ results and contains bounded districts beyond them. It does not contain a full c
 See [connected evidence](checkpoints/connected-review-20261202.md),
 [continuity](CONTINUITY.md), and the [PDD](Bon3D-R_PDD_v0.4.md).
 
+## Current assembly and route history
+
+Campaign03 includes the Campaign01 ending/native forest/Root Ward/CK4 content,
+Campaign02's CK5 cellar and receiving loop, the collider repair and selected
+access-lane controls. The [current assembly receipt](checkpoints/connected-campaign-03-20261204.md)
+records source and artifact membership. No new region order, route, reward or
+ability was invented by the branch reconciliation. The route diagrams below are
+dated layers of the assembled graph; their older absence claims apply only to
+the named earlier candidate. Fresh SI, companion, underwater and gravity remain
+unfinished as recorded in the board.
+
 ## Route diagram
 
 Reading key: the first graph preserves the C0 route baseline; dotted arrows show
@@ -45,7 +56,7 @@ Necropolis ...> Mourning Wood ...> Scareground / Industrial full region
                                 ...> The Great Beyond ...> original antagonist / skull resolution
 ```
 
-Current Regions01 `50e4044` additions, with separate source receipts in the board:
+Historical Regions01 `50e4044` additions, with separate source receipts in the board:
 
 ```text
 Necropolis guest launch <-> Resort shore <-> cliff/service court <-> Appetit kitchen
@@ -75,7 +86,7 @@ Campaign01 `b2a86c8` additionally connects the actual GB encounter, explicit sku
 reconciliation/credits and Big Finish epilogue, plus Forest Society/Root Ward and
 the occupied hotel. One normal-input simulation route from New Game reached the
 ending; native complete-route and duration acceptance remain open. Dec3 CK5 is
-a separately received source component, with exact package membership on the board:
+a separately received source component included in Campaign02 and Campaign03, with exact package membership on the board:
 
 ```text
 Resort veranda <-> occupied hotel: lowered-bed maintenance / Wing laundry loft
@@ -150,9 +161,9 @@ do not stretch routes, lower drop rates, or count retries as new content.
 | Airjump and glide | Existing Bone Wing from Nose Fur Alpha 2 | Terraces and Lilith's double wave. Well/Receiving and Industrial fan make early vistas meaningful later. |
 | Heart On | Existing mark from Lilith | Open the two World's Edge gates; later physically move forest objects. Permit alone is not enough to enter the existing timber expedition. |
 | Civic permit | Existing both orders filed with Mabel | Together with Heart opens the timber run. Wing supports the high paths but is not checked by the door. Alternate roof ingress is not an alternate permit requirement. |
-| Core arms / hand interaction | P50 full-game production now includes original arms. D default: deeper Mourning Wood, shared bone `arms` and capability/skill `ac_grip`; Industrial source remains an asynchronous Pat option. Initial implementation is grounded haul/handling, not a promise of swing. | Introduce on a safe route near the reward. First required gate comes later, with an early return payoff in the source region or hub. Don't ship a mandatory grip gate before the chosen source. |
-| Final skull and speech | Skull last is **owner direction**; proposed finale confrontation is the recovery source, method open. | Resolve amnesia/voice at the ending without requiring a skull-only move before acquisition. Free exploration can show optional responses. |
-| Other specialty equipment, companion commands, underwater travel | **Not required or defined yet.** Proposed quest sources belong to their own regions and PDD choices. | No critical path counts an undecided ability as implemented. Attach a distinct play payoff before making any an approved requirement. |
+| Core arms / hand interaction | Implemented original arms in deeper Mourning Wood, shared bone `arms` and capability/skill `ac_grip`. Region placement remains a reversible default; grounded haul is delivered, swing is not. | Safe acquisition teaches the shared grip; timber/root returns, Root Ward and later observatory/region tasks reuse it. Preserve the earned source before dependent gates. |
+| Final skull and speech | Implemented Great Beyond phased encounter and explicit final `skull` pickup. Skull last is owner direction; finale placement remains a reversible default. | Earned speech/reconciliation, credits and Big Finish epilogue, then free return. No skull-only ability is required before its acquisition. |
+| Companion commands, underwater travel and local gravity | Required foundations in the P50 full-game working spec, still undelivered. Exact implementations and reward sources need their bounded production work. | Do not describe these as optional omissions or let a current critical path depend on abilities that have not been implemented and earned. Other unspecified equipment remains a design candidate. |
 
 ## Completion register and acceptance
 
@@ -167,12 +178,13 @@ region without spoiling a secret, and possible after the credits; record any exc
 only with Pat's explicit sign-off. Totals, gold thresholds and any post-credits reward
 remain open; do not derive the final total from current opening fragments.
 
-At future integration, prove one assembled local standalone starts offline in a clean
-profile, reaches the ending on ordinary inputs, can continue, and can achieve every
-counted goal with no progression trap. Check affected input/transition/save boundaries
-once and replay only a failure or changed boundary. Assess both first arrivals and
-return trips throughout, including compact and unfolded touch, Xbox controller, and
-desktop input. Look for lost movement, failed configuration changes, unrecoverable
+Full-game acceptance eventually needs evidence that the assembled standalone
+starts offline, reaches its ending on ordinary inputs, can continue and permits
+every counted goal without a progression trap. This is an acceptance target,
+not permission to run tests at every integration. Before any runtime, replay or
+device verification, obtain Pat's approval for the exact unresolved delivery scope
+and reuse applicable historical evidence. Physical first-arrival/return, compact
+and unfolded touch, Xbox and desktop acceptance remain separately recorded. Look for lost movement, failed configuration changes, unrecoverable
 saves, obscured routes and missing feedback before asking Pat to judge the feel. Legacy
 Jank may reproduce safe intentional effects, off by default. It is not a way to label
 an accidental defect as acceptable. Zero known unintended release defects is an
@@ -189,7 +201,9 @@ acceptance rule, not a claim that testing proves the absence of all bugs.
    names or final mechanics. The other region can extend the chosen ability later.
 3. **Finale:** return to the actual Big Finish with learned moves, or confront the
    antagonist in the Great Beyond and use an altered return to the ruined arena as an
-   epilogue? Final boss identity, phases and skull moment remain open in either.
+   epilogue? The current reversible implementation uses the Great Beyond phased
+   encounter, explicit skull pickup and Big Finish epilogue. This does not settle
+   the antagonist identity or give final creative acceptance to the implemented choice.
 4. **Private target and controls:** PDD carries offline standalone, WebGPU and WebGL2,
    Fold7 touch and Xbox/desktop. Confirm whether folded Fold7 needs full-play parity
    or safe, readable basic operation while unfolded remains primary. Windows exe
@@ -213,4 +227,6 @@ runtime data and reproducible receipts, not repeated trace dumps or duplicate ve
 No build package, push, merge, deployment, new session or runtime change was part
 of the original planning checkpoint. P50 subsequently authorized local workers
 and full-game production; the board distinguishes their actual work from this
-map. No public push, main merge, cloud work or deployment is authorized.
+map. Pat has now approved this consolidation update to the GitHub integration
+branch and development master. Main merge, deployment, permanent deletion and
+denied C1 reuse remain unauthorized. Testing still requires its own prior approval.
