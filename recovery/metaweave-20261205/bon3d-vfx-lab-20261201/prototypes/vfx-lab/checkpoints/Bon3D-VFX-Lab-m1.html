@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>Bon3D/R | Feedback Foundry</title><style>:root{font-family:Segoe UI,system-ui,sans-serif;color:#f5ecd9;background:#10191e;font-synthesis:none;--accent:#ffd788;--line:#354750;--muted:#aabbbd}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{color:inherit;background:#25363d;border:1px solid #53656b;border-radius:8px;min-height:46px;padding:10px 15px;cursor:pointer}button:hover{background:#354a51}button:focus-visible,input:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid #96eedf;outline-offset:3px}button[aria-pressed=true]{background:#ffd788;color:#192327;border-color:#ffd788}header,main,footer{max-width:1440px;margin:auto;padding:24px 32px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}h1{font-size:clamp(30px,4vw,54px);letter-spacing:-2px;margin:10px 0 5px;line-height:1.1}h2{font-size:24px;letter-spacing:-.6px;margin:10px 0}p{line-height:1.55;margin:8px 0 16px}.eyebrow,.panel-bar,.build,footer{font-size:11px;letter-spacing:1.4px;font-weight:700}.eyebrow{color:var(--accent)}.dot{color:var(--accent)}.build{text-align:right;line-height:2}.muted,.note{color:var(--muted)}.note{font-size:13px}.toolbar{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:22px}.style-buttons{display:flex;gap:6px;margin-right:auto}.toggle{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px}.toggle input{width:21px;height:21px;accent-color:#ffd788}.intensity{font-size:13px;display:flex;gap:10px;align-items:center}.intensity input{width:90px}input[type=range]{accent-color:#ffd788}.play-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:22px}.stage-panel{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#17252d}.panel-bar{display:flex;justify-content:space-between;padding:15px;background:#22323a;color:#b8c9c9}#world{display:block;width:100%;height:auto;touch-action:pan-y}.hud{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 18px;font-size:12px;border-top:1px solid var(--line)}.hud strong{min-width:110px;color:#ffd788}progress{width:100px;height:8px;accent-color:#ffd788}#message{padding:0 18px;margin:6px 0 14px;min-height:44px;font-size:14px;color:#e7dcbf}.touch-controls{display:flex;align-items:center;justify-content:space-between;padding:14px;border-top:1px solid var(--line);gap:12px}.dpad{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px);gap:4px}.dpad button{padding:4px;touch-action:none;font-size:22px}.dpad [data-move=up]{grid-column:2}.dpad [data-move=left]{grid-column:1;grid-row:2}.dpad [data-move=down]{grid-column:2;grid-row:2}.dpad [data-move=right]{grid-column:3;grid-row:2}.actions{display:flex;gap:7px}.actions button{min-height:58px;touch-action:none;font-size:12px;font-weight:700}kbd{font-size:11px;border:1px solid #73817d;border-radius:3px;padding:1px 4px;margin-left:5px;opacity:.8}aside{padding:20px;background:#1c2b31;border:1px solid var(--line);border-radius:14px}aside p{font-size:14px}ol{list-style:none;padding:0;margin:24px 0}li{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}li.current{color:#ffd788}li.done{color:#96eedf}.route-stats{display:flex;justify-content:space-between;font:600 22px monospace;margin-bottom:18px}.primary{background:#ffd788;color:#1b272b;width:100%;font-weight:700}.primary:hover{background:#ffe5b1}.quiet{width:100%;margin:8px 0 12px;background:transparent}.comparison{margin-top:36px}.section-heading{display:flex;align-items:center;justify-content:space-between}.samples{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.compare-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.compare-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#1c2b31}.compare-card canvas{width:100%;display:block}.compare-card h3{font-size:18px;margin:14px 16px 4px}.compare-card p{font-size:12px;color:var(--muted);margin:0 16px 14px}.timeline{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#1b2a30;padding:16px;margin:16px 0;border-radius:10px;font-size:13px}#scrub{flex:1;min-width:120px}#cueLabel{color:#ffd788;font-weight:700;min-width:90px}details{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}summary{cursor:pointer;min-height:44px}.legend{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;font-size:13px;color:var(--muted)}footer{display:flex;justify-content:space-between;color:#8fa5a8;padding-bottom:32px}body.reduced *{scroll-behavior:auto!important;animation:none!important;transition:none!important}@media(max-width:1050px){.play-layout{grid-template-columns:minmax(0,1fr) 235px}.toolbar{gap:10px}.actions button{padding:10px}.touch-controls{flex-wrap:wrap}.build{display:none}}@media(max-width:760px){header,main,footer{padding:20px 16px}.play-layout{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}aside .eyebrow,aside h2,aside>p,aside ol{grid-column:1/-1}aside ol{display:flex;flex-wrap:wrap;gap:8px;margin:5px 0 16px}aside li{padding:8px}.route-stats{align-items:center}.compare-grid{gap:8px}.compare-card h3{font-size:13px;margin:10px 8px 4px}.compare-card p{font-size:11px;margin:0 8px 12px}.style-buttons{width:100%}.style-buttons button{flex:1;padding:8px;font-size:12px}.legend{grid-template-columns:1fr;gap:0}.timeline{gap:10px}.build{display:none}footer{gap:20px;font-size:9px}}@media(max-width:430px){.compare-grid{grid-template-columns:1fr}.compare-card canvas{max-height:210px;object-fit:contain}.touch-controls{padding:10px;gap:10px}.actions{flex:1}.actions button{flex:1;padding:8px 5px;font-size:11px}.actions kbd{display:none}.dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px)}.hud{gap:8px}#interactState{width:100%}}
+</style></head>
+<body>
+<header><div><span class="eyebrow">BON3D/R / ISOLATED PLAYABLE STUDY</span><h1>Feedback Foundry<span class="dot">.</span></h1><p>Same action. Three ways to feel it.</p></div><div class="build">OFFLINE / <span id="build"></span><br><span class="muted">Feedback only. No game saves.</span></div></header>
+<main>
+<section class="toolbar" aria-label="Presentation controls"><div class="style-buttons" id="styles"></div><label class="toggle"><input type="checkbox" id="reduced"> Reduced motion</label><label class="intensity">Effect detail <input id="intensity" type="range" min="0.5" max="1.5" step="0.25" value="1"><output id="intensityValue">1.00x</output></label></section>
+<div class="play-layout"><section class="stage-panel"><div class="panel-bar"><span>01 / THE FEEDBACK COURSE</span><span id="mode">FREE PRACTICE</span></div><canvas id="world" width="960" height="560" tabindex="0" aria-label="Feedback course. Move with WASD or arrow keys. B bonk, J Poke, E interact. Touch controls below."></canvas><div class="hud"><strong id="actionState">POKE READY</strong><progress id="cooldown" max="1" value="1" aria-label="Poke readiness"></progress><span id="interactState">INTERACT: out of reach</span></div><p id="message" role="status" aria-live="polite">Walk to a station, or sample a cue below.</p><div class="touch-controls"><div class="dpad" aria-label="Movement"><button data-move="up" aria-label="Move up">&#8593;</button><button data-move="left" aria-label="Move left">&#8592;</button><button data-move="down" aria-label="Move down">&#8595;</button><button data-move="right" aria-label="Move right">&#8594;</button></div><div class="actions"><button data-action="bonk">BONK <kbd>B</kbd></button><button data-action="poke">POKE <kbd>J</kbd></button><button data-action="interact">INTERACT <kbd>E</kbd></button></div></div></section>
+<aside><span class="eyebrow">A SHORT READABILITY RUN</span><h2>Make every cue count.</h2><p>Bonk the bumper, land a Poke, use the ready lever, escape the danger cue, then claim the seal.</p><ol id="routeSteps"></ol><div class="route-stats"><span id="timer">0.0s</span><span id="retries">0 retries</span></div><button id="route" class="primary">Start challenge route</button><button id="practice" class="quiet">Reset to free practice</button><p class="note">Move: WASD / arrows or hold the directional buttons. Face the target by moving toward it. P / Pause freezes the lab. No timer limit.</p></aside></div>
+<section class="comparison"><div class="section-heading"><div><span class="eyebrow">02 / SYNCHRONIZED COMPARISON</span><h2>One moment, three signatures.</h2></div><button id="pause">Pause</button></div><p class="muted">Live actions feed all three cards. Samples below preview a cue without advancing the course.</p><div class="samples" id="samples"></div><div class="compare-grid" id="compare"></div><div class="timeline"><button id="replay">Replay cue</button><label for="scrub">Inspect time</label><input id="scrub" type="range" min="0" max="2" step="0.01" value="0"><output id="cueAge">0.00s</output><span id="cueLabel">BONK!</span></div><p id="motionNote" class="note"></p></section>
+<details><summary>Reading the signals / prototype boundaries</summary><div class="legend"><p><b>Bonk:</b> contact burst at the bumper. <b>Poke:</b> directed trail plus HIT or MISS; readiness always follows the actual 0.5s recovery.</p><p><b>Readiness:</b> persistent brackets and a named prompt while in range. <b>Danger:</b> a striped boundary plus a 1.6s warning. <b>Reward:</b> a unique seal silhouette and a permanent collected state.</p><p>This is a flat, code-drawn feedback test stage. No anatomy progression, enemies, encounters, game runtime, save access or audio. Presentation controls do not change timing or outcomes. Browser, physical touch and feel have not been observed.</p></div></details>
+</main><footer><span>FEEDBACK FOUNDRY / BON3D/R</span><span>Local study, not a production integration.</span></footer>
+<script>(function (root) {
+  'use strict';
+  const BUILD = 'vfx-lab.0.1.0';
+  const STYLES = [
+    { id: 'marrow', name: 'Marrow Pop', tag: 'Chunky stars / cream ink', color: '#ffd788' },
+    { id: 'spectral', name: 'Spectral Signal', tag: 'Nested rings / ghost light', color: '#96eedf' },
+    { id: 'woodcut', name: 'Grave Print', tag: 'Hatched stamps / sharp cuts', color: '#f9a48d' }
+  ];
+  const STATIONS = [
+    { id: 'bonk', x: 185, y: 170, name: '01 BONK', instruction: 'Get close to the bumper. Press B or Bonk.' },
+    { id: 'poke', x: 425, y: 170, name: '02 POKE', instruction: 'Face the target within reach. Press J or Poke.' },
+    { id: 'ready', x: 710, y: 170, name: '03 READY', instruction: 'Approach the lever. Press E or Interact when READY.' },
+    { id: 'danger', x: 610, y: 380, name: '04 DANGER', instruction: 'Enter the striped circle, then leave before the warning ends.' },
+    { id: 'reward', x: 830, y: 400, name: '05 REWARD', instruction: 'Reach the reward plinth. Press E or Interact to collect.' }
+  ];
+  const LABELS = { bonk: 'BONK!', poke: 'POKE HIT', miss: 'MISS', cooling: 'RECOVERING', ready: 'READY', interact: 'ACTIVATED', danger: 'MOVE OUT', hurt: 'CAUGHT', safe: 'CLEAR', reward: '+1 LAB SEAL' };
+  const DURATIONS = { bonk: 0.85, poke: 0.6, miss: 0.6, cooling: 0.5, ready: 1.2, interact: 1.1, danger: 1.6, hurt: 1, safe: 1, reward: 1.8 };
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  function createState() {
+    return { time: 0, player: { x: 95, y: 300, fx: 1, fy: 0 }, cooldown: 0, attack: 0,
+      events: [], serial: 0, route: false, step: 0, elapsed: 0, completed: false, mistakes: 0,
+      hits: 0, bonks: 0, lever: false, collected: false, hazard: 'idle', hazardT: 0,
+      hazardRetry: 0, ready: false, readyTarget: '', message: 'Walk to a station, or sample a cue below.' };
+  }
+  function emit(s, kind, x, y, extra = {}) {
+    const event = { id: ++s.serial, kind, x, y, start: s.time, duration: DURATIONS[kind] || 1, label: LABELS[kind] || kind, ...extra };
+    s.events.push(event); if (s.events.length > 48) s.events.shift(); return event;
+  }
+  function startRoute(s) {
+    const serial = s.serial; Object.assign(s, createState()); s.serial = serial;
+    s.player.x = 90; s.player.y = 170; s.route = true; s.message = STATIONS[0].instruction;
+  }
+  function advance(s, id) {
+    if (!s.route || s.completed || STATIONS[s.step]?.id !== id) return;
+    s.step++;
+    if (s.step === STATIONS.length) { s.completed = true; s.message = `Route complete in ${s.elapsed.toFixed(1)}s. ${s.mistakes} retries. Switch style and try again.`; }
+    else s.message = STATIONS[s.step].instruction;
+  }
+  function action(s, name) {
+    const p = s.player;
+    if (name === 'bonk') {
+      if (s.cooldown > 0) { s.message = 'Let the action recover, then try again.'; return false; }
+      s.cooldown = 0.5;
+      if (dist(p, STATIONS[0]) <= 100) { s.bonks++; emit(s, 'bonk', 185, 170); advance(s, 'bonk'); return true; }
+      emit(s, 'miss', p.x + p.fx * 35, p.y + p.fy * 35, { label: 'NO CONTACT' }); s.message = 'Bonk needs contact: move within the bumper ring.'; return false;
+    }
+    if (name === 'poke') {
+      if (s.cooldown > 0.0001) { s.message = `Poke recovering: ${s.cooldown.toFixed(1)}s`; return false; }
+      s.cooldown = 0.5; s.attack = 0.28;
+      const target = STATIONS[1], d = dist(p, target);
+      const facing = d < 1 || ((target.x - p.x) * p.fx + (target.y - p.y) * p.fy) / d >= 0.6;
+      const hit = d <= 115 && facing;
+      emit(s, hit ? 'poke' : 'miss', hit ? target.x : p.x + p.fx * 65, hit ? target.y : p.y + p.fy * 65, { dx: p.fx, dy: p.fy });
+      if (hit) { s.hits++; advance(s, 'poke'); }
+      else s.message = d > 115 ? 'Miss: get closer to the Poke target.' : 'Miss: face the Poke target.';
+      return hit;
+    }
+    if (name === 'interact') {
+      if (dist(p, STATIONS[2]) <= 95) { s.lever = true; emit(s, 'interact', 710, 170); advance(s, 'ready'); return true; }
+      if (dist(p, STATIONS[4]) <= 95) {
+        if (s.route && s.step < 4) { s.message = 'Complete the four feedback stations first.'; return false; }
+        if (s.collected) { s.message = 'Seal already collected. Restart the route for another comparison.'; return false; }
+        s.collected = true; emit(s, 'reward', 830, 400); advance(s, 'reward'); return true;
+      }
+      s.message = 'Nothing in reach. Find the lever or reward plinth.'; return false;
+    }
+    return false;
+  }
+  function tick(s, dt, input = {}) {
+    dt = clamp(Number.isFinite(dt) ? dt : 0, 0, 0.05); s.time += dt;
+    if (s.route && !s.completed) s.elapsed += dt;
+    s.cooldown = Math.max(0, s.cooldown - dt); s.attack = Math.max(0, s.attack - dt);
+    let x = input.x || 0, y = input.y || 0, length = Math.hypot(x, y);
+    if (length > 0) { x /= Math.max(1, length); y /= Math.max(1, length); s.player.x = clamp(s.player.x + x * 205 * dt, 42, 918); s.player.y = clamp(s.player.y + y * 205 * dt, 80, 485); s.player.fx = x / Math.hypot(x,y); s.player.fy = y / Math.hypot(x,y); }
+    const nearby = [STATIONS[2], STATIONS[4]].find(t => dist(s.player,t) <= 95 && !(t.id === 'reward' && (s.collected || (s.route && s.step < 4))));
+    const readyId = nearby?.id || '';
+    if (readyId && readyId !== s.readyTarget) emit(s, 'ready', nearby.x, nearby.y, { label: 'E / INTERACT READY' });
+    s.readyTarget = readyId; s.ready = !!nearby;
+    s.hazardRetry = Math.max(0, s.hazardRetry - dt);
+    const nearDanger = dist(s.player, STATIONS[3]) <= 95;
+    const enabled = !s.route || s.step === 3;
+    if (s.hazard === 'idle' && enabled && nearDanger && !s.hazardRetry) { s.hazard = 'warning'; s.hazardT = 1.6; emit(s, 'danger', 610, 380); s.message = 'MOVE OUT: leave the striped circle before it fills.'; }
+    if (s.hazard === 'warning') {
+      s.hazardT -= dt;
+      if (s.hazardT <= 0) { s.hazard = 'resolve'; s.hazardT = 0.7;
+        if (nearDanger) { s.mistakes++; emit(s, 'hurt', s.player.x, s.player.y); s.message = 'Caught by the cue. Step out, then re-enter to retry.'; }
+        else { emit(s, 'safe', 610, 380); advance(s, 'danger'); }
+      }
+    } else if (s.hazard === 'resolve') { s.hazardT -= dt; if (s.hazardT <= 0) { s.hazard = 'idle'; s.hazardRetry = 0.6; } }
+    s.events = s.events.filter(e => s.time - e.start < Math.max(2.5, e.duration));
+  }
+  function effectPlan(kind, style, reduced, intensity = 1) {
+    const key = STYLES.some(s => s.id === style) ? style : 'marrow';
+    const count = reduced ? 0 : Math.round(({ marrow: 12, spectral: 8, woodcut: 7 }[key]) * clamp(intensity, 0.5, 1.5));
+    return { style: key, label: LABELS[kind] || kind, duration: reduced ? Math.max(1.4, DURATIONS[kind] || 1) : DURATIONS[kind] || 1,
+      particles: count, shake: 0, travel: reduced ? 0 : 1, scale: reduced ? 0 : 1, color: STYLES.find(s => s.id === key).color };
+  }
+  const api = { BUILD, STYLES, STATIONS, LABELS, DURATIONS, createState, startRoute, action, tick, emit, effectPlan, dist, clamp };
+  root.VFXCore = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+</script><script>(function (root) {
+  'use strict';
+  const C = root.VFXCore;
+  function circle(ctx,x,y,r,color,fill=false) { ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx[fill?'fillStyle':'strokeStyle']=color; ctx[fill?'fill':'stroke'](); }
+  function effect(ctx,e,age,style,reduced,intensity=1) {
+    const p=C.effectPlan(e.kind,style,reduced,intensity), t=age/p.duration;
+    if(t<0||t>1)return;
+    ctx.save(); ctx.translate(e.x,e.y); ctx.globalAlpha=reduced?1:Math.min(1,(1-t)*3); ctx.lineWidth=3;
+    circle(ctx,0,0,reduced?35:20+t*70,p.color);
+    if(!reduced)for(let i=0;i<p.particles;i++){const a=i/p.particles*Math.PI*2; circle(ctx,Math.cos(a)*(20+t*65),Math.sin(a)*(20+t*65),3,p.color,true);}
+    ctx.fillStyle='#fff3dc';ctx.font='bold 17px system-ui';ctx.textAlign='center';ctx.fillText(e.label,0,-42);ctx.restore();
+  }
+  function world(ctx,s,options={}) {
+    const {style='marrow',reduced=false,intensity=1}=options;
+    ctx.clearRect(0,0,960,560);ctx.fillStyle='#121e26';ctx.fillRect(0,0,960,560);
+    ctx.strokeStyle='#2d3e44';ctx.lineWidth=1;
+    for(let x=20;x<960;x+=40){ctx.beginPath();ctx.moveTo(x,50);ctx.lineTo(x,510);ctx.stroke();}
+    for(let y=70;y<530;y+=40){ctx.beginPath();ctx.moveTo(20,y);ctx.lineTo(940,y);ctx.stroke();}
+    C.STATIONS.forEach((t,i)=>{circle(ctx,t.x,t.y,t.id==='danger'?95:48,t.id==='danger'?'#e88c75':'#5c7776');ctx.fillStyle='#f6e6c9';ctx.font='bold 16px system-ui';ctx.textAlign='center';ctx.fillText(t.name,t.x,t.y-60);ctx.fillText(['BUMPER','TARGET','LEVER','MOVE OUT','SEAL'][i],t.x,t.y+6);});
+    ctx.fillStyle='#e5e0cc';ctx.fillRect(s.player.x-13,s.player.y-17,26,34);ctx.strokeStyle='#f9c780';ctx.beginPath();ctx.moveTo(s.player.x,s.player.y);ctx.lineTo(s.player.x+s.player.fx*32,s.player.y+s.player.fy*32);ctx.stroke();
+    s.events.forEach(e=>effect(ctx,e,s.time-e.start,style,reduced,intensity));
+  }
+  function sample(ctx,event,age,style,reduced,intensity) {ctx.clearRect(0,0,320,210);ctx.fillStyle='#121e26';ctx.fillRect(0,0,320,210);circle(ctx,160,118,27,'#657d7c');effect(ctx,{...event,x:160,y:118},age,style,reduced,intensity);}
+  root.VFXRender={world,sample,effect};
+})(globalThis);
+</script><script>(function () {
+  'use strict';
+  const C=VFXCore,R=VFXRender,$=id=>document.getElementById(id),s=C.createState();
+  let style='marrow',reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches,intensity=1,paused=false;
+  let cue={kind:'bonk',label:C.LABELS.bonk,duration:.85},cueAge=0,lastEvent=0,last=0;
+  const held=new Set(),pointers=new Map(),contexts=[];
+  $('build').textContent=C.BUILD;
+  C.STYLES.forEach(v=>{const b=document.createElement('button');b.textContent=v.name;b.dataset.style=v.id;b.setAttribute('aria-pressed',String(v.id===style));b.onclick=()=>setStyle(v.id);$('styles').append(b);
+    const card=document.createElement('article');card.className='compare-card';card.innerHTML=`<h3>${v.name}</h3><p>${v.tag}</p><canvas width="320" height="210" aria-label="${v.name} effect preview"></canvas>`;$('compare').append(card);contexts.push({ctx:card.querySelector('canvas').getContext('2d'),id:v.id});});
+  C.STATIONS.forEach(t=>{const li=document.createElement('li');li.textContent=t.name;$('routeSteps').append(li);});
+  ['bonk','poke','miss','ready','danger','reward'].forEach(kind=>{const b=document.createElement('button');b.textContent={bonk:'Bonk impact',poke:'Poke hit',miss:'Poke miss',ready:'Ready',danger:'Danger',reward:'Reward'}[kind];b.onclick=()=>{cue={kind,label:C.LABELS[kind],duration:C.DURATIONS[kind]};cueAge=0;};$('samples').append(b);});
+  function setStyle(id){style=id;document.querySelectorAll('[data-style]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.style===style)));}
+  function motion(){document.body.classList.toggle('reduced',reduced);$('reduced').checked=reduced;$('motionNote').textContent=reduced?'Reduced motion: fixed stamps, no travel, no scaling, no shake. Labels hold for at least 1.4s; danger timing stays 1.6s.':'Full motion: localized bursts and trails. No camera shake or full-screen flashes. Timing and outcomes are identical across all styles.';}
+  motion();$('reduced').onchange=e=>{reduced=e.target.checked;motion();};
+  $('intensity').oninput=e=>{intensity=Number(e.target.value);$('intensityValue').textContent=intensity.toFixed(2)+'x';};
+  function clearInput(){held.clear();pointers.clear();}
+  function togglePause(){paused=!paused;clearInput();$('pause').textContent=paused?'Resume':'Pause';$('pause').setAttribute('aria-pressed',String(paused));}
+  $('pause').onclick=togglePause;
+  $('replay').onclick=()=>{cueAge=0;};$('scrub').oninput=e=>{if(!paused)togglePause();cueAge=Number(e.target.value);};
+  $('route').onclick=()=>{C.startRoute(s);clearInput();lastEvent=s.serial;if(paused)togglePause();$('world').focus({preventScroll:true});};
+  $('practice').onclick=()=>{const serial=s.serial;Object.assign(s,C.createState());s.serial=serial;clearInput();if(paused)togglePause();};
+  function act(name){if(!paused)C.action(s,name);}
+  document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>act(b.dataset.action)));
+  document.querySelectorAll('[data-move]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();if(paused)return;b.setPointerCapture(e.pointerId);pointers.set(e.pointerId,b.dataset.move);});for(const type of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(type,e=>pointers.delete(e.pointerId));});
+  const movement={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right'};
+  document.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||/^(INPUT|SELECT|TEXTAREA|BUTTON|SUMMARY)$/.test(e.target.tagName))return;
+    if(movement[e.code]){e.preventDefault();if(!paused)held.add(e.code);return;}
+    if(e.repeat)return;const action={KeyB:'bonk',KeyJ:'poke',KeyE:'interact'}[e.code];if(action){e.preventDefault();act(action);}if(e.code==='KeyP'){e.preventDefault();togglePause();}});
+  document.addEventListener('keyup',e=>held.delete(e.code));window.addEventListener('blur',()=>{clearInput();if(!paused)togglePause();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInput();if(!paused)togglePause();}});
+  function input(){const dirs=new Set([...held].map(k=>movement[k]).concat([...pointers.values()]));return{x:Number(dirs.has('right'))-Number(dirs.has('left')),y:Number(dirs.has('down'))-Number(dirs.has('up'))};}
+  function hud(){const ready=s.cooldown<.0001;$('actionState').textContent=ready?'POKE READY':`RECOVER ${s.cooldown.toFixed(1)}s`;$('cooldown').value=1-s.cooldown/.5;$('interactState').textContent=s.ready?'E / INTERACT READY':'INTERACT: out of reach';
+    if($('message').textContent!==s.message)$('message').textContent=s.message;
+    $('mode').textContent=paused?'PAUSED':s.completed?'ROUTE COMPLETE':s.route?'CHALLENGE ROUTE':'FREE PRACTICE';$('timer').textContent=s.elapsed.toFixed(1)+'s';$('retries').textContent=s.mistakes+' retries';$('route').textContent=s.route?'Restart challenge route':'Start challenge route';
+    [...$('routeSteps').children].forEach((li,i)=>{li.className=s.route?(i<s.step?'done':i===s.step?'current':''):'';li.textContent=(s.route&&i<s.step?'✓ ':'')+C.STATIONS[i].name;});
+    $('scrub').value=String(Math.min(2,cueAge));$('cueAge').textContent=Math.min(2,cueAge).toFixed(2)+'s';$('cueLabel').textContent=cue.label;}
+  const ctx=$('world').getContext('2d');
+  function frame(t){const dt=last?Math.min((t-last)/1000,.05):0;last=t;if(!paused){C.tick(s,dt,input());cueAge=Math.min(2,cueAge+dt);}const e=s.events.at(-1);if(e&&e.id!==lastEvent){lastEvent=e.id;cue={...e};cueAge=0;}
+    R.world(ctx,s,{style,reduced,intensity});contexts.forEach(v=>R.sample(v.ctx,cue,cueAge,v.id,reduced,intensity));hud();requestAnimationFrame(frame);}
+  requestAnimationFrame(frame);
+})();
+</script>
+</body></html>

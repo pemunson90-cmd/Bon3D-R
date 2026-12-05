@@ -1,0 +1,95 @@
+{
+  "build": "v0.2B B2 candidate 1",
+  "branch": "codex/bon3d-interiors-20261201",
+  "baseCommit": "28221a29f24beb0fadc31a29c8286bee94a17c3d",
+  "sourceState": "uncommitted candidate; git metadata write denied",
+  "generatedUtc": "2026-12-01T21:34:44.3902422+00:00",
+  "checks": [
+    "typecheck passed",
+    "8 focused interior tests passed",
+    "Vite build passed"
+  ],
+  "renderedInspection": "blocked by local-origin browser approval",
+  "files": [
+    {
+      "path": "build/Bon3D-R-B2-candidate.html",
+      "bytes": 1174454,
+      "sha256": "D2586FF5144135794C8BED134443A8DFC60AA19F1FAB0E1B661C8DD8CB56A049"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 20110,
+      "sha256": "9F769D8B94CCF25124142566510CE6D2FAF1CF10A54ECC86742FCC875A6DD9EA"
+    },
+    {
+      "path": "DESIGN_BASELINE.md",
+      "bytes": 7674,
+      "sha256": "A3254AFCD659E5082F47458F94942278522CD91652350031EC0D87629831F7EC"
+    },
+    {
+      "path": "docs/B2_INTERIORS_CANDIDATE.md",
+      "bytes": 13032,
+      "sha256": "382B4EBD86E2D1E7E64E6F4D7958F18EF0C4CBC3EAE16FA1CB6F09373BB42F89"
+    },
+    {
+      "path": "docs/CONTINUITY.md",
+      "bytes": 4346,
+      "sha256": "502E453B7BB8E64670D11FF0B7BAAFABAED056085766B8F8F21834BE245CF7C1"
+    },
+    {
+      "path": "docs/HANDOFF.md",
+      "bytes": 12295,
+      "sha256": "89F8C78A6D1C331FE25C4847A6B445F98956541D2D07559CB90465133DB4D2BC"
+    },
+    {
+      "path": "QA_REPORT.md",
+      "bytes": 25549,
+      "sha256": "B0A8081B5777567D2F71D0390FA583AEAE7837AE86015465C3565C98AB1C319C"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7136,
+      "sha256": "4D566CA025373AB134A9376D563E576635A786A67584F884C13EBDAF1C703295"
+    },
+    {
+      "path": "src/data/interiors.ts",
+      "bytes": 5296,
+      "sha256": "FD4533D9D294C4F96EFC622BFDFD66C7FEB7C4049188B6857EA4DC1892896B93"
+    },
+    {
+      "path": "src/input/touch-layout.ts",
+      "bytes": 1017,
+      "sha256": "E7D2F05C895587B85C834C8AA29E6553AC2AF3F3A40BA5498D43555F58111759"
+    },
+    {
+      "path": "src/main.ts",
+      "bytes": 17564,
+      "sha256": "8AAE225BFE0985D9576B29783B3A5AD438EACD4E5874315CDBB2B0DDCAC0F318"
+    },
+    {
+      "path": "src/render/interiors.ts",
+      "bytes": 11279,
+      "sha256": "9BBD8DE05CC9523CAEDB30245A7CCD23A3050068EDF484F577AEFEEE55312D37"
+    },
+    {
+      "path": "src/sim/interior-game.ts",
+      "bytes": 8669,
+      "sha256": "FFE417D01DE59719AC96F8FD5E531FE6C8C80702A81DC1A740EA329D1B8364AA"
+    },
+    {
+      "path": "src/sim/interior-save.ts",
+      "bytes": 1166,
+      "sha256": "A8D9EFC405D0358096034A9614230F03FE38DC2CDFE5BA572AFF1276EDCB5D74"
+    },
+    {
+      "path": "src/ui/ui.ts",
+      "bytes": 32406,
+      "sha256": "4FAC7E596BFF0D7C02C744B157B7B19361D10A848804C262612C5C8854C3C3B9"
+    },
+    {
+      "path": "tests/interiors.test.ts",
+      "bytes": 7995,
+      "sha256": "3B7025D65EC60DFA921999963C42861FCD60D07B777D4C6D55FA44F1918E8664"
+    }
+  ]
+}

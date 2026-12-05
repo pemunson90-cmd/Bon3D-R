@@ -1,0 +1,23 @@
+
+ RUN  v5.1.2 C:/Users/Archi/Documents/Codex Homebase C/Bon3D-R-astra-terrain-20261201
+
+ ✓ tests/b1.test.ts > B1 outdoor candidate > retains progression definitions and default world; changes only two existing plain walls 68ms
+ ✓ tests/b1.test.ts > B1 outdoor candidate > draws exactly the solid triangles and keeps the slopes below the airborne landing limit 49ms
+stdout | tests/b1.test.ts > B1 outdoor candidate > walks from a fresh game through both torso loops, the tucked path, town return and unchanged save reload
+[b1] entry: step 1555, (57.67, 0.50, 8.65) mode=play zone=town form=torso hp=4 cp=cp_town
+[b1] bowl and town return: step 2403, (57.51, 0.50, 8.97) mode=play zone=town form=torso hp=4 cp=cp_town
+[b1] ridge overlook: step 2847, (93.88, 5.56, 22.52) mode=play zone=town form=torso hp=4 cp=cp_town
+[b1] ridge loop: step 3248, (69.19, 0.65, 15.45) mode=play zone=town form=torso hp=4 cp=cp_town
+[b1] quiet corner: step 3721, (76.41, 2.91, 40.11) mode=play zone=town form=torso hp=4 cp=cp_town
+[b1] back in town: step 4423, (33.29, 0.50, 0.40) mode=play zone=town form=torso hp=4 cp=cp_town
+
+ ✓ tests/b1.test.ts > B1 outdoor candidate > supports sphere contacts, exact ground probes, seam points and solid cliff sides 21ms
+ ✓ tests/b1.test.ts > B1 outdoor candidate > walks from a fresh game through both torso loops, the tucked path, town return and unchanged save reload 679ms
+ ✓ tests/b1.test.ts > B1 outdoor candidate > supports standing routes and the original fall recovery (explicit post-Francis fixture) 839ms
+ ✓ tests/b1.test.ts > B1 outdoor candidate > blocks a direct north-bank jump toward the rail (explicit torso fixture) 56ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  16:29:23
+   Duration  2.22s (tests 87%, import 7%, transform 6%)
+

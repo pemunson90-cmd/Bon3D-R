@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Franken Line | Transit Lab</title><style>:root{font-family:system-ui,sans-serif;color:#eee9da;background:#111a22;font-size:16px}*{box-sizing:border-box}body{margin:0}button,select{font:inherit;padding:12px;color:inherit;background:#263540;border:1px solid #697b80;border-radius:6px;cursor:pointer}button:hover{background:#384e59}button:focus-visible,select:focus-visible{outline:3px solid #e4d279;outline-offset:3px}button:disabled{opacity:.45;cursor:default}header{padding:24px;border-bottom:1px solid #52636b}h1{margin:4px 0;font-size:30px}h2{font-size:23px}p{line-height:1.5}.eyebrow{letter-spacing:.15em;color:#e4d279;font-size:12px}.layout{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;padding:24px}.panel{background:#192731;border:1px solid #42565e;border-radius:12px;padding:20px;margin-bottom:16px}.map{width:100%;height:auto}svg text{font:15px system-ui;fill:#eee9da}svg .stop{cursor:pointer}.sign{display:block;width:100%;text-align:left;margin:10px 0;border-left:5px solid var(--line)}.sign.selected{outline:2px solid #e4d279}.primary{background:#aecf8c;color:#142122;font-weight:750}.actions{display:flex;gap:10px;flex-wrap:wrap}.muted{color:#b0c0c6}.warning{border:2px solid #e4b66a;padding:15px}.route{border-left:3px solid #e4d279;padding-left:15px}.log{max-height:180px;overflow:auto;font-size:14px}.badge{display:inline-block;padding:3px 8px;background:#344954;border-radius:4px}.stat{margin-left:12px}.hint{font-size:13px;color:#b0c0c6}footer{padding:20px;font-size:13px;color:#b0c0c6}@media(max-width:800px){.layout{grid-template-columns:1fr;padding:12px}.panel{padding:14px}header{padding:16px}}
+</style></head>
+<body><div id="app"></div><script>(()=>{
+const BUILD = 'transit-lab 0.1.0';
+const stations = [
+  {id:'dead', name:'Dead End', short:'Dead End', x:110, y:375, icon:'home', color:'#cfb782', scene:'The little station at the edge of everything.', notice:'Francis has left a route card by the gate. Start with the green H line.', landmark:'Workshop lamps'},
+  {id:'necro', name:'Necropolis', short:'Necropolis', x:370, y:300, icon:'city', color:'#b9a8e3', scene:'Crooked towers, canal bridges and a concourse that never sleeps.', notice:'Four services share this concourse. Match the letter AND the destination before boarding.', landmark:'Municipal clock'},
+  {id:'wood', name:'Mourning Wood', short:'Mourning Wood', x:125, y:130, icon:'tree', color:'#a5d192', scene:'A huge tree holds the skyline. Roots have opinions about the timetable.', notice:'A branch connection to Scareground needs stamps from both ends. No chopping required.', landmark:'The central tree'},
+  {id:'scare', name:'Scareground', short:'Scareground', x:410, y:100, icon:'wheel', color:'#f0a6ac', scene:'An observation wheel turns above an impatient midway.', notice:'Mourning Wood is closer than the hub suggests. Visit both, then open the branch here.', landmark:'Observation wheel'},
+  {id:'sea', name:'Dead Sea Resort', short:'Dead Sea Resort', x:710, y:115, icon:'sun', color:'#8cd9dd', scene:'An overcast boardwalk, a lighthouse, and skeletons who packed no sunscreen.', notice:'C line continues toward De Nile. Necropolis is in the opposite direction.', landmark:'Boardwalk lighthouse'},
+  {id:'nile', name:'De Nile', short:'De Nile', x:875, y:290, icon:'pyramid', color:'#e5c689', scene:'Pyramids rise behind the station. The burial office has numbered the sand.', notice:'The kitchen freight branch links Bone Appétit once both stations are visited.', landmark:'Stepped pyramids'},
+  {id:'industry', name:'The Industrial Reanimation', short:'Industrial Reanimation', x:550, y:455, icon:'factory', color:'#f0ad7c', scene:'Factory stacks and assembly gantries blink across the valley.', notice:'A high connection reaches Bone Chilling Heights. Survey both platforms to open it.', landmark:'Assembly gantries'},
+  {id:'appetit', name:'Bone Appétit', short:'Bone Appétit', x:820, y:470, icon:'pot', color:'#e8b3cf', scene:'Giant kitchens steam behind a station that smells worryingly like stock.', notice:'De Nile supplies the pantry branch. Two endpoint stamps make it usable.', landmark:'Copper stockpots'},
+  {id:'heights', name:'Bone Chilling Heights', short:'Bone Chilling Heights', x:360, y:620, icon:'mountain', color:'#b6d9eb', scene:'Frozen peaks frame a sheltered platform. The onward line climbs above the clouds.', notice:'A works connection skips Necropolis after both end stations are visited.', landmark:'Three frozen peaks'},
+  {id:'beyond', name:'The Great Beyond', short:'The Great Beyond', x:685, y:650, icon:'star', color:'#d2c0ef', scene:'Celestial islands drift around an observatory and a very ordinary ticket desk.', notice:'A terminus is still a way home. A line back toward Necropolis leaves from this platform.', landmark:'Island observatory'}
+];
+const lines = [
+  {id:'H', name:'Hearth', color:'#9ace83', stops:['dead','necro','wood']},
+  {id:'C', name:'Coast', color:'#71c9dd', stops:['necro','scare','sea','nile']},
+  {id:'F', name:'Furnace', color:'#edaa75', stops:['necro','industry','appetit']},
+  {id:'A', name:'Astral', color:'#b5a0ee', stops:['necro','heights','beyond']},
+  {id:'K1', name:'Canopy branch', color:'#e4d279', stops:['wood','scare'], shortcut:true},
+  {id:'K2', name:'Pantry branch', color:'#e4d279', stops:['nile','appetit'], shortcut:true},
+  {id:'K3', name:'Summit branch', color:'#e4d279', stops:['industry','heights'], shortcut:true}
+];
+const station = id => stations.find(s => s.id === id);
+const line = id => lines.find(l => l.id === id);
+const edges = lines.flatMap(l => l.stops.slice(1).map((to,i) => ({id:`${l.id}-${i}`, line:l.id, a:l.stops[i], b:to, cost:l.shortcut ? 1 : 2})));
+const missions = [
+  {id:'roots', title:'01 / First connection', to:'wood', text:'From Dead End, find the green H service. Visit Necropolis, then continue to Mourning Wood.'},
+  {id:'midway', title:'02 / The long way round', to:'scare', text:'Reach Scareground using the main services. Read its board to compare the nearby Canopy branch.'},
+  {id:'canopy', title:'03 / A useful return', to:'wood', via:'K1', text:'Open the Canopy branch and ride it back to Mourning Wood. Turn a three-leg return into one.'},
+  {id:'sky', title:'04 / Above the timetable', to:'beyond', text:'Reach The Great Beyond. Use the Astral service and inspect the intermediate mountain station.'},
+  {id:'kitchen', title:'05 / Dinner connection', to:'appetit', text:'Find Bone Appétit. Discover the Furnace service and the Industrial Reanimation on the way.'},
+  {id:'sand', title:'06 / Coastal survey', to:'nile', require:'sea', text:'Visit Dead Sea Resort, then continue to De Nile. The pantry connection becomes available after the survey.'},
+  {id:'home', title:'07 / All lines lead home', to:'dead', text:'Return to Dead End with your atlas stamps. Every discovered route remains available for free exploration.'}
+];
+
+
+function createState() {
+  return {at:'dead', phase:'station', aboard:null, selected:null, known:[], visited:['dead'], inspected:[], opened:[], ridden:[], target:'wood', itinerary:[], recovery:null, mission:0, completed:[], trips:0, transfers:0, lastLine:null, log:['Welcome to Dead End. Read the station board to discover your first service.'], history:[]};
+}
+function departures(s, at=s.at, all=false) {
+  return edges.filter(e => (e.a===at || e.b===at) && (all || s.known.includes(e.line)) && (!line(e.line).shortcut || s.opened.includes(e.line))).map(e => {
+    const l=line(e.line), to=e.a===at?e.b:e.a, direction=l.stops.indexOf(to)>l.stops.indexOf(at)?1:-1;
+    return {...e, from:at, to, terminal:direction===1?l.stops.at(-1):l.stops[0], direction};
+  });
+}
+function pathTo(s, target=s.target, from=s.at, all=false) {
+  if (!station(target) || !station(from)) return null;
+  const queue=[{at:from, path:[], cost:0}], costs=new Map([[from,0]]);
+  while(queue.length) {
+    queue.sort((a,b)=>a.cost-b.cost);
+    const p=queue.shift();
+    if(p.at===target) return p.path;
+    if(p.cost>costs.get(p.at)) continue;
+    for(const d of departures(s,p.at,all)) {
+      const cost=p.cost+d.cost;
+      if(cost<(costs.get(d.to)??Infinity)) {costs.set(d.to,cost);queue.push({at:d.to,path:[...p.path,d],cost});}
+    }
+  }
+  return null;
+}
+function plan(s) {s.itinerary=pathTo(s) ?? [];}
+function say(s,text) {s.log.unshift(text);s.log=s.log.slice(0,40);}
+function complete(s) {
+  const m=missions[s.mission];
+  if(m && s.at===m.to && (!m.require||s.visited.includes(m.require)) && (!m.via||s.ridden.includes(m.via))) {
+    s.completed.push(m.id);s.mission++;say(s,`Dispatch complete: ${m.title}.`);
+    if(missions[s.mission]) s.target=missions[s.mission].to;
+    else say(s,'Atlas loop complete. All services remain open for your own journeys.');
+  }
+}
+function nextInstruction(s) {
+  if(s.phase==='riding') return `Next stop ${station(s.aboard.to).name}. Arrive, then alight or continue.`;
+  if(s.phase==='arrived') return `Doors open at ${station(s.at).name}. Alight to inspect, transfer or open a shortcut.`;
+  if(s.at===s.target) return `You are at ${station(s.target).name}. Choose another destination or follow the dispatch.`;
+  const p=pathTo(s);
+  if(!p) return 'No known route yet. Read this station board, then explore the named services to discover a connection.';
+  const d=p[0];
+  return `Take ${d.line} toward ${station(d.terminal).name}. Next stop: ${station(d.to).name}. ${p.length===1?'Alight there.':`Then ${p[1].line===d.line?'stay on '+d.line:'change to '+p[1].line} at ${station(d.to).name}.`}`;
+}
+function act(s, action) {
+  const before=s.phase;
+  const reject=text=>({ok:false,message:text});
+  if(action.type==='target') {
+    if(!station(action.id)) return reject('Unknown destination.');
+    if(s.phase!=='station') return reject('Alight before changing the destination.');
+    s.target=action.id;s.recovery=null;plan(s);say(s,`Destination pinned: ${station(s.target).name}.`);
+  } else if(action.type==='inspect') {
+    if(s.phase!=='station') return reject('Alight to read the local board.');
+    if(!s.inspected.includes(s.at)) s.inspected.push(s.at);
+    const found=lines.filter(l=>l.stops.includes(s.at)&&!s.known.includes(l.id));
+    s.known.push(...found.map(l=>l.id));plan(s);
+    say(s,found.length?`Board read. Discovered ${found.map(l=>l.id+' '+l.name).join(', ')}. Destination signs are now on your map.`:'Board checked. Your route card is up to date.');
+  } else if(action.type==='open') {
+    const l=line(action.id);
+    if(s.phase!=='station'||!l?.shortcut||!l.stops.includes(s.at)||!l.stops.every(id=>s.visited.includes(id))||!s.inspected.includes(s.at)||s.opened.includes(l.id)) return reject('Read the local board and visit both ends before opening this branch.');
+    s.opened.push(l.id);if(!s.known.includes(l.id))s.known.push(l.id);plan(s);say(s,`${l.name} open in both directions. A new route home.`);
+  } else if(action.type==='select') {
+    if(s.phase!=='station') return reject('Alight before choosing a platform.');
+    const d=departures(s).find(d=>d.id===action.id);
+    if(!d) return reject('That departure is not available here.');
+    s.selected=d.id;say(s,`Platform selected: ${d.line} toward ${station(d.terminal).name}; next ${station(d.to).name}.`);
+  } else if(action.type==='board') {
+    if(s.phase!=='station') return reject('Already aboard.');
+    const d=departures(s).find(d=>d.id===s.selected);
+    if(!d) return reject('Choose a departure sign first.');
+    const p=pathTo(s), wrong=p?.length && p[0].id!==d.id;
+    s.recovery=wrong?{origin:s.at,goal:s.target,wrongStop:d.to}:null;
+    if(wrong)say(s,`This service heads away from your route card. Next safe stop: ${station(d.to).name}. Alight there to replan; no fare or stamp loss.`);
+    if(s.lastLine&&s.lastLine!==d.line)s.transfers++;
+    s.lastLine=d.line;s.aboard=d;s.phase='riding';s.selected=null;say(s,`Aboard ${d.line}. Next ${station(d.to).name}; service toward ${station(d.terminal).name}.`);
+  } else if(action.type==='arrive') {
+    if(s.phase!=='riding') return reject('No journey in progress.');
+    s.at=s.aboard.to;s.phase='arrived';s.trips++;
+    s.history.push({from:s.aboard.from,to:s.at,line:s.aboard.line});
+    if(!s.ridden.includes(s.aboard.line))s.ridden.push(s.aboard.line);
+    say(s,`Doors open: ${station(s.at).name}. ${s.at===s.target?'Your destination. Alight here.':'Check the next-stop sign before continuing.'}`);
+  } else if(action.type==='continue') {
+    if(s.phase!=='arrived') return reject('Wait for an arrival.');
+    const d=departures(s).find(d=>d.line===s.aboard.line&&d.direction===s.aboard.direction);
+    if(!d)return reject('Terminus. Alight to choose the return service.');
+    const p=pathTo(s);
+    if(s.at===s.target||p?.length&&p[0].id!==d.id) {
+      s.recovery={origin:s.at,goal:s.target,wrongStop:d.to};
+      say(s,`Continuing past your route-card stop. Alight at ${station(d.to).name} to recover.`);
+    }
+    s.aboard=d;s.phase='riding';say(s,`Staying on ${d.line}. Next ${station(d.to).name}.`);
+  } else if(action.type==='alight') {
+    if(s.phase!=='arrived')return reject('Alight only when the doors are open.');
+    s.phase='station';s.aboard=null;
+    if(!s.visited.includes(s.at))s.visited.push(s.at);
+    complete(s);plan(s);say(s,`On the concourse at ${station(s.at).name}. ${s.recovery?'Recovery available: keep your destination and replan from this station.':'Read the board for connections.'}`);
+  } else if(action.type==='recover') {
+    if(s.phase!=='station'||!s.recovery)return reject('Alight at the next safe stop first.');
+    s.target=s.recovery.goal;s.recovery=null;plan(s);say(s,`Route recovered from ${station(s.at).name}. ${nextInstruction(s)}`);
+  } else return reject('Unknown action.');
+  return {ok:true,message:s.log[0],before,after:s.phase};
+}
+
+const state=createState();
+const app=document.getElementById('app');
+const escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const button=(label,type,id='',cls='')=>`<button class="${cls}" data-action="${type}" data-id="${id}">${label}</button>`;
+function mapView() {
+  return `<svg class="map" viewBox="0 0 1000 750" role="img" aria-label="Franken Line network. Choose destinations using the destination list.">${edges.map(e=>{const a=station(e.a),b=station(e.b),known=state.known.includes(e.line),l=line(e.line);return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${known?l.color:'#43505a'}" stroke-width="${known?5:2}" ${l.shortcut?'stroke-dasharray="8 8"':''}/><text x="${(a.x+b.x)/2}" y="${(a.y+b.y)/2-9}" text-anchor="middle">${known?e.line:'?'}</text>`;}).join('')}${stations.map(s=>`<g><circle cx="${s.x}" cy="${s.y}" r="${s.id===state.at?16:9}" fill="${state.visited.includes(s.id)?s.color:'#1b2b36'}" stroke="${s.id===state.target?'#fff':s.color}" stroke-width="3"/><text x="${s.x}" y="${s.y+32}" text-anchor="middle">${s.short}</text>${s.id===state.at?`<text x="${s.x}" y="${s.y-28}" text-anchor="middle">YOU</text>`:''}</g>`).join('')}</svg>`;
+}
+function render(){
+  const here=station(state.at),m=missions[state.mission],p=pathTo(state),ds=departures(state),canContinue=state.phase==='arrived'&&ds.some(d=>d.line===state.aboard.line&&d.direction===state.aboard.direction);
+  app.innerHTML=`<header><span class="eyebrow">BON3D/R / OFFLINE NETWORK PROTOTYPE</span><h1>Franken Line</h1><span>Go somewhere. Find a better way home.</span><span class="stat badge">${state.visited.length}/10 station stamps</span></header><main class="layout"><section><div class="panel"><span class="eyebrow">WORLD SERVICE ATLAS</span>${mapView()}<p class="hint">Solid: main service. Dashed: shortcut. ? Read a station board to discover the line. Filled stop: alighted and stamped. Bright ring: pinned destination.</p><div class="actions">${lines.filter(l=>!l.shortcut).map(l=>`<span class="badge" style="color:${l.color}">${l.id} / ${l.name}</span>`).join('')}</div></div><div class="panel"><span class="eyebrow">DISPATCH / ${state.completed.length} OF ${missions.length}</span><h2>${m?m.title:'The network is yours'}</h2><p>${m?m.text:'All dispatches complete. Choose any destination and explore the remaining connections.'}</p></div></section><section><div class="panel"><span class="eyebrow">${state.phase==='station'?'CONCOURSE':state.phase==='riding'?'IN TRANSIT':'DOORS OPEN'}</span><h2>${here.name}</h2><p>${here.scene}</p><div class="route"><label for="destination">Route card destination</label><select id="destination" ${state.phase!=='station'?'disabled':''}>${stations.map(s=>`<option value="${s.id}" ${state.target===s.id?'selected':''}>${s.name}</option>`).join('')}</select><p>${nextInstruction(state)}</p><p class="hint">${p?.map(d=>`${d.line}: ${station(d.from).short} → ${station(d.to).short}`).join('<br>')||'Explore a local service to extend your route card.'}</p></div>${state.recovery?`<div class="warning"><strong>Unintended route? You can recover.</strong><p>Keep ${station(state.recovery.goal).name} pinned. Alight at the next stop, then replan. Your stamps stay with you.</p>${state.phase==='station'?button('Replan from here','recover'):''}</div>`:''}<div class="actions">${state.phase==='station'?button('Read station board','inspect','', 'primary'):state.phase==='riding'?button('Arrive at next stop','arrive','', 'primary'):button('Alight / collect stamp','alight','', 'primary')}${canContinue?button('Stay on '+state.aboard.line+' / next stop','continue'):''}</div></div><div class="panel"><span class="eyebrow">${state.phase==='station'?'DEPARTURE SIGNS':'ONBOARD SIGN'}</span>${state.phase==='station'?`${ds.length?'':'<p>Read the station board to reveal departures.</p>'}${ds.map(d=>`<button class="sign ${state.selected===d.id?'selected':''}" style="--line:${line(d.line).color}" data-action="select" data-id="${d.id}"><b>${d.line} / Toward ${station(d.terminal).name}</b><br>Next stop: ${station(d.to).name}${p?.[0]?.id===d.id?' <span class="badge">Route card</span>':''}</button>`).join('')}${state.selected?button('Board selected service','board','', 'primary'):''}<p>${state.inspected.includes(state.at)?here.notice:'Local notice available at the station board.'}</p>${lines.filter(l=>l.shortcut&&l.stops.includes(state.at)&&state.known.includes(l.id)).map(l=>`<p><b>${l.id} / ${l.name}</b><br>${state.opened.includes(l.id)?'Open in both directions':l.stops.every(id=>state.visited.includes(id))?button('Open '+l.name,'open',l.id):'Visit both ends: '+l.stops.filter(id=>!state.visited.includes(id)).map(id=>station(id).name).join(', ')}</p>`).join('')}`:`<h2>${state.aboard.line} / Toward ${station(state.aboard.terminal).name}</h2><p>${state.phase==='riding'?'Next stop':'Now at'}: ${station(state.aboard.to).name}</p><p>${canContinue?'Stay aboard to continue in the same direction.':'Alight at the stop to choose another service.'}</p>`}</div><div class="panel log" aria-live="polite">${state.log.slice(0,6).map(t=>`<p>${escapeHTML(t)}</p>`).join('')}</div></section></main><footer>${BUILD}. Session only, no saves. Route topology and dispatches are prototype proposals. Button, touch and keyboard Tab/Enter controls. No live game integration.</footer>`;
+}
+app.addEventListener('click',event=>{const el=event.target.closest('[data-action]');if(!el)return;act(state,{type:el.dataset.action,id:el.dataset.id});render();});
+app.addEventListener('change',event=>{if(event.target.id==='destination'){act(state,{type:'target',id:event.target.value});render();}});
+render();
+
+})();</script></body></html>

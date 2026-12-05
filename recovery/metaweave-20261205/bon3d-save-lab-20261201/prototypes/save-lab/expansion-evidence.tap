@@ -1,0 +1,47 @@
+TAP version 13
+# Subtest: Journeys expose two realistic atomic-write cases and cumulative normal-ID saves
+ok 1 - Journeys expose two realistic atomic-write cases and cumulative normal-ID saves
+  ---
+  duration_ms: 30.817
+  type: 'test'
+  ...
+# Subtest: Each full journey rotates durable slots without reseeding and actual Continue repairs earned rewards
+ok 2 - Each full journey rotates durable slots without reseeding and actual Continue repairs earned rewards
+  ---
+  duration_ms: 41.6767
+  type: 'test'
+  ...
+# {"sequentialJourneys":[{"case":"checkpoint-suspend","steps":22,"writeOperations":16,"interruption":{"kind":"after","at":1},"checkpoint":"cp_pub","timelineRows":22},{"case":"boss-close","steps":22,"writeOperations":16,"interruption":{"kind":"after","at":2},"checkpoint":"cp_pub","timelineRows":22}]}
+# Subtest: Aligned timeline retains exact write boundaries after arming and restarting storage
+ok 3 - Aligned timeline retains exact write boundaries after arming and restarting storage
+  ---
+  duration_ms: 2.0072
+  type: 'test'
+  ...
+# Subtest: Failed before-write timeline distinguishes rejected bytes from durable bytes
+ok 4 - Failed before-write timeline distinguishes rejected bytes from durable bytes
+  ---
+  duration_ms: 1.7652
+  type: 'test'
+  ...
+# Subtest: Visible repair guidance follows power, backup recovery, explicit restore and unsupported state
+ok 5 - Visible repair guidance follows power, backup recovery, explicit restore and unsupported state
+  ---
+  duration_ms: 1.3299
+  type: 'test'
+  ...
+# Subtest: Timeline observers cannot change save semantics and never escape prototype storage
+ok 6 - Timeline observers cannot change save semantics and never escape prototype storage
+  ---
+  duration_ms: 0.9828
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 196.0899

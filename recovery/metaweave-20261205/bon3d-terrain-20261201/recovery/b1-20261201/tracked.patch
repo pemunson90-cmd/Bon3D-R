@@ -1,0 +1,253 @@
+diff --git a/DECISIONS.md b/DECISIONS.md
+index 2140517..1b000fd 100644
+--- a/DECISIONS.md
++++ b/DECISIONS.md
+@@ -70,6 +70,17 @@ creative delegation in P29. Nothing below is canon just because it shipped; say
+ | §8.5: `dist/` as the playable output | `dist/` is built on demand and published to `gh-pages`; the committed artifact is `build/Bon3D-R.html` | — |
+ | §6.2: subtitles setting | Not a setting; all speech is text | X23 |
+ 
++## Separate B1 candidate defaults, 2026-12-01
++
++These defaults apply only to `codex/bon3d-terrain-20261201` from `28221a29f24beb0fadc31a29c8286bee94a17c3d`, under Pat's separate outdoor prototype assignment. They do not authorize a release or overwrite the v0.2A integration session. [Current state and evidence](docs/B1_CANDIDATE.md).
++
++| ID | Candidate decision | Reason and reversal seam |
++|---|---|---|
++| B1-D01 | Explicit `world=b1` opt-in or named standalone attribute, with separate storage prefix. | Preserve ordinary layout, saves and settings while reviewing B1. Boot seam in `main.ts`. |
++| B1-D02 | Southeast block with two ordinary town-wall apertures, low bowl loop, high ridge loop and tucked southern return. Bell frame is the new landmark. | Outdoor traversal without touching boss order, checkpoints, interiors or the Big Finish gates. Candidate layout isolated in `dead-end-b1.ts`. No new progression rewards. |
++| B1-D03 | Shared closed terrain triangles for draw, sphere contacts and ground probes; existing motor unchanged. | Ground must agree with collision. `terrain.ts`, collider dispatch and batcher are the dependency seam. Single-valued top only; no caves. |
++| B1-D04 | Preserve old far rock in the default world; relocate it outward in B1 and guard the new north bank beside the station. | Avoid decorative rock clipping through new ground and a direct new rail approach. Candidate-only geometry, no station or combat rule changes. |
++
+ ## Open questions for Pat
+ 
+ 1. Names in X19: keep, change, or leave as placeholders?
+diff --git a/DESIGN_BASELINE.md b/DESIGN_BASELINE.md
+index 1d266e2..d6e1126 100644
+--- a/DESIGN_BASELINE.md
++++ b/DESIGN_BASELINE.md
+@@ -6,6 +6,8 @@ during the build (all logged in [`DECISIONS.md`](DECISIONS.md) and reversible).
+ 
+ ## Scope
+ 
++Separate candidate note, 2026-12-01: B1 adds an explicitly selected southeast Dead End outdoor block, with shared terrain triangles, a shallow bowl, ridge loop, bell landmark and two town connections. This does not change the default built-slice contract below. Checkpoints, progression, inputs and collectible totals are preserved. See [B1_CANDIDATE.md](docs/B1_CANDIDATE.md) for exact candidate state and evidence; it is not owner accepted or part of the release.
++
+ The full three-boss opening act (PDD §1.3, §9.3 "Must"): title, opening defeat, torso tutorial,
+ Francis, the Franken Line with a fork, Belfry Works, Nose Fur Alpha 2, the Bone Wing, wing routes and a
+ return shortcut, Lilith, her reward, a physically opened world gate and a slice-complete state, then
+diff --git a/QA_REPORT.md b/QA_REPORT.md
+index b95a573..ca4c603 100644
+--- a/QA_REPORT.md
++++ b/QA_REPORT.md
+@@ -1,5 +1,7 @@
+ # Bon3D/R: QA report
+ 
++Candidate addendum, 2026-12-01: the separate B1 outdoor candidate has a passing typecheck, six bounded terrain/traversal checks, the existing 15-check route result, and a built standalone. Rendered play was blocked by the browser permission gate and remains unverified. This does not supersede historical release evidence below. See [B1_CANDIDATE.md](docs/B1_CANDIDATE.md) for identity, raw outputs, fixture distinctions and exact next action.
++
+ Date: 1 December 2026. This report replaces the one for build `f9178a8` (still in git history at
+ commit `9367b39`; its screenshots are kept in [`docs/qa/screens/build-f9178a8/`](docs/qa/screens/build-f9178a8/)).
+ 
+diff --git a/README.md b/README.md
+index d382552..5ba1288 100644
+--- a/README.md
++++ b/README.md
+@@ -14,6 +14,8 @@ effects, UI art and text. There are no imported models, images, fonts or audio f
+ 
+ ## Play it
+ 
++**Separate B1 candidate:** [build/Bon3D-R-B1.html](build/Bon3D-R-B1.html) opts into Last Bell Common, an expanded outdoor Dead End block with separate local saves. Local source also accepts `?world=b1`. This candidate is not deployed or integrated into v0.2A. See [the active candidate handoff](docs/B1_CANDIDATE.md) for route instructions, affected files, evidence and remaining browser validation. The ordinary game and original standalone below remain the baseline.
++
+ - **In a browser (also the phone path):** https://pemunson90-cmd.github.io/Bon3D-R/
+   HTTPS, so WebGPU is available where the browser supports it.
+ - **From this repo:**
+diff --git a/docs/CONTINUITY.md b/docs/CONTINUITY.md
+index ebd11ca..fb9d64b 100644
+--- a/docs/CONTINUITY.md
++++ b/docs/CONTINUITY.md
+@@ -28,6 +28,8 @@ Working aliases for the earlier games are *Boned* and *Boned II*. Only "BONED II
+ 
+ ## Deliberately not established
+ 
++Candidate-only authored text, 2026-12-01: the opt-in B1 layout calls the outdoor ground southeast of Dead End "Last Bell Common", with signs for "Rolling Room", "The High Road" and "Quiet Corner". These are provisional place labels in candidate source, not accepted release lore. They introduce no predecessor event or new character history. See [B1_CANDIDATE.md](B1_CANDIDATE.md) for actual delivery and observation status.
++
+ - The villain's name, face, motive and relationship to anyone.
+ - The titles, plots, release years or platforms of the first two games.
+ - Any intimate specifics of the hero's history with Lilith (PDD H04 asks for this restraint).
+diff --git a/docs/HANDOFF.md b/docs/HANDOFF.md
+index 135546d..8dcd743 100644
+--- a/docs/HANDOFF.md
++++ b/docs/HANDOFF.md
+@@ -1,5 +1,8 @@
+ # Astra / local Codex — Bon3D/R continuation handoff
+ 2026-12-01 | Owner Pat | Marlow | Start from design/expanded-world-20261201
++## Separate B1 candidate session
++The local `codex/bon3d-terrain-20261201` session starts at exact baseline `28221a29f24beb0fadc31a29c8286bee94a17c3d` under Pat's separate authorization. Its live checkpoint and dependency seams are in [B1_CANDIDATE.md](B1_CANDIDATE.md). The Astra integration session still owns v0.2A and final integration. The historical assignment below is preserved.
++
+ ## Mission
+ Execute the next playable iteration, not just a plan. The Fable one-shot is successful as a vertical slice but not a finished starter region. Preserve the working baseline. First deliver v0.2A fixes and game-feel improvements, then v0.2B expanded Dead End as budget permits. Plan v0.3 Necropolis and v0.4 Mourning Wood; do not rush them into the current build just to exhaust scope. Pat has ~1.5 hours before a banked usage reset expires at handoff; use local Codex efficiently; no assumptions about remaining quota or clock after handoff. Parallelize independent source review and design where local tooling permits, integrate deliberately. Do not launch Claude sessions.
+ ## Start here
+diff --git a/src/main.ts b/src/main.ts
+index f3c8ba7..16d043b 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -11,6 +11,7 @@ import { touchButtons } from './input/touch-layout';
+ import { AudioSys } from './audio/audio';
+ import { UI, App } from './ui/ui';
+ import { loadSettings, saveSettings } from './ui/settings';
++import { B1_ID, B1_SAVE_PREFIX, buildB1Level } from './sim/dead-end-b1';
+ 
+ const STEP = 1 / 60;
+ 
+@@ -29,9 +30,15 @@ const CAPTIONS: [number, number, string][] = [
+ async function boot() {
+   const canvas = document.getElementById('game') as HTMLCanvasElement;
+   const touchRoot = document.getElementById('touch')!, uiRoot = document.getElementById('ui')!, bootEl = document.getElementById('boot')!;
+-  const kv = storage();
+-  const settings = loadSettings(kv);
+   const params = new URLSearchParams(location.search);
++  const b1 = params.get('world') === 'b1' || document.documentElement.dataset.b1 === 'true';
++  const baseStorage = storage();
++  const kv: KV = b1 ? {
++    getItem: k => baseStorage.getItem(B1_SAVE_PREFIX + k),
++    setItem: (k, v) => baseStorage.setItem(B1_SAVE_PREFIX + k, v),
++    removeItem: k => baseStorage.removeItem(B1_SAVE_PREFIX + k),
++  } : baseStorage;
++  const settings = loadSettings(kv);
+   const forceGL = params.get('gl') === '1';
+ 
+   let gfx: Gfx;
+@@ -42,7 +49,14 @@ async function boot() {
+   }
+   console.info(`[Bon3D/R] renderer backend: ${gfx.info.backend} | adapter: ${gfx.info.adapter} | three r${gfx.info.three}${gfx.info.note ? ' | ' + gfx.info.note : ''}`);
+ 
+-  const game = new Game(kv);
++  const game = new Game(kv, b1 ? buildB1Level() : undefined);
++  if (b1) {
++    document.title = `Bon3D/R | ${B1_ID}`;
++    const badge = document.createElement('div');
++    badge.textContent = `${B1_ID} | Last Bell Common: southeast Dead End`;
++    badge.style.cssText = 'position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:40;color:#ffe1a0;background:#231b27dd;padding:4px 10px;border-radius:5px;font:12px sans-serif;pointer-events:none;max-width:90vw;text-align:center';
++    document.body.append(badge);
++  }
+   const world = new WorldView(game);
+   const cam = new CameraRig();
+   const input = new Input(canvas, touchRoot);
+@@ -56,7 +70,7 @@ async function boot() {
+   const app: App = {
+     settings, gfx: gfx.info,
+     hasSave: () => game.hasSave(),
+-    saveNote: () => (game.loadStatus === 'corrupt' ? 'A damaged save was found and set aside. Starting a new game is safe.' : game.loadStatus === 'recovered' ? 'The main save was damaged, so the backup copy will be used.' : kv instanceof MemoryKV ? 'Browser storage is blocked: progress will not survive closing this tab.' : ''),
++    saveNote: () => (game.loadStatus === 'corrupt' ? 'A damaged save was found and set aside. Starting a new game is safe.' : game.loadStatus === 'recovered' ? 'The main save was damaged, so the backup copy will be used.' : baseStorage instanceof MemoryKV ? 'Browser storage is blocked: progress will not survive closing this tab.' : ''),
+     newGame() {
+       ui.closeAll(); state = 'play';
+       game.newGame();
+diff --git a/src/render/batch.ts b/src/render/batch.ts
+index 02f2b14..0d0dbed 100644
+--- a/src/render/batch.ts
++++ b/src/render/batch.ts
+@@ -67,6 +67,18 @@ export class Batcher {
+ 
+   addCollider(c: Collider) {
+     if (c.hidden) return;
++    if (c.kind === 'terrain') {
++      for (const f of c.terrain!.faces) {
++        const ch = this.chunk(f.mat, (f.a.x + f.b.x + f.c.x) / 3, (f.a.z + f.b.z + f.c.z) / 3);
++        for (const p of [f.a, f.b, f.c]) {
++          ch.pos.push(p.x, p.y, p.z); ch.nor.push(f.n.x, f.n.y, f.n.z);
++          ch.uv.push((f.n.y > 0.2 ? p.x : p.x + p.z) * 0.28, (f.n.y > 0.2 ? p.z : p.y) * 0.28);
++          ch.col.push(1, 1, 1); ch.q.push(1);
++        }
++        this.verts += 3;
++      }
++      return;
++    }
+     const top = c.c.y + c.h.y;
+     // islands show only a lip of their sides (a rock underside is added elsewhere); slabs are thin
+     const yLo = c.skirt > 0 ? top - 1.3 : c.slab > 0 ? top - c.slab : c.c.y - c.h.y;
+diff --git a/src/render/props.ts b/src/render/props.ts
+index 8e377a2..c0ec1fc 100644
+--- a/src/render/props.ts
++++ b/src/render/props.ts
+@@ -56,6 +56,13 @@ export function buildProp(ctx: PropCtx, p: PropDef) {
+   const add = (parts: THREE.BufferGeometry[], mat = 'vc') => b.add(mat, merge(parts), p.x, p.y, p.z, p.yaw, p.s);
+   const fwd = (d: number, side = 0) => [p.x + Math.sin(p.yaw) * d + Math.cos(p.yaw) * side, p.z + Math.cos(p.yaw) * d - Math.sin(p.yaw) * side];
+   switch (p.type) {
++    case 'b1_bell': {
++      // Copper bell silhouette; the candidate level supplies its solid envelope and open frame.
++      add([at(cyl(0.65, 1.2, 2.1, 12, 0xb67c42), 0, 0, 0),
++        at(torus(1.17, 0.12, 0xe4b25f, Math.PI * 2, 5, 16), 0, -1.03, 0, Math.PI / 2),
++        at(sph(0.23, 0x46352a), 0, -1.28, 0)]);
++      break;
++    }
+     case 'sign': {
+       add([at(cyl(0.07, 0.09, 1.5, 6, C.dwood), 0, 0.75, 0), at(box(1.6, 0.62, 0.08, C.wood), 0, 1.3, 0)]);
+       textBoard(ctx, p.text ?? '', p.x, p.y + 1.3, p.z, p.yaw, 1.5, 0.52, { tw: 256, th: 88 });
+diff --git a/src/sim/colliders.ts b/src/sim/colliders.ts
+index f3114c0..cb511e3 100644
+--- a/src/sim/colliders.ts
++++ b/src/sim/colliders.ts
+@@ -1,10 +1,12 @@
+ // Static/dynamic collision primitives: oriented boxes (yaw + pitch, so ramps are just pitched boxes)
+ // and vertical cylinders. The player is one or two spheres tested against these.
+ import { V3, clamp } from './math';
++import { Terrain, sphereVsTerrain, terrainHeight } from './terrain';
+ 
+ export interface Collider {
+   id: string;
+-  kind: 'box' | 'cyl';
++  kind: 'box' | 'cyl' | 'terrain';
++  terrain?: Terrain;
+   c: V3;          // centre
+   h: V3;          // box: half extents. cyl: h.x = radius, h.y = half height
+   yaw: number;
+@@ -23,6 +25,14 @@ export interface Collider {
+ 
+ export interface Contact { nx: number; ny: number; nz: number; depth: number }
+ 
++export function makeTerrain(id: string, terrain: Terrain): Collider {
++  const { min, max } = terrain;
++  const c = makeBox(id, (min.x + max.x) / 2, (min.y + max.y) / 2, (min.z + max.z) / 2,
++    (max.x - min.x) / 2, (max.y - min.y) / 2, (max.z - min.z) / 2, 'b1_terrain');
++  c.kind = 'terrain'; c.terrain = terrain;
++  return c;
++}
++
+ export function makeBox(id: string, cx: number, cy: number, cz: number, hx: number, hy: number, hz: number,
+   mat: string, yaw = 0, pitch = 0): Collider {
+   return {
+@@ -45,6 +55,7 @@ export function makeCyl(id: string, cx: number, cy: number, cz: number, r: numbe
+  * penetration depth > 0) when they overlap.
+  */
+ export function sphereVs(col: Collider, px: number, py: number, pz: number, r: number, out: Contact): boolean {
++  if (col.kind === 'terrain') return sphereVsTerrain(col.terrain!, px, py, pz, r, out);
+   const dx = px - col.c.x, dy = py - col.c.y, dz = pz - col.c.z;
+   const reach = col.br + r;
+   if (dx * dx + dy * dy + dz * dz > reach * reach) return false;
+@@ -130,7 +141,12 @@ export function surfaceBelow(cols: Collider[], x: number, y: number, z: number,
+     const dx = x - c.c.x, dz = z - c.c.z;
+     if (dx * dx + dz * dz > c.br * c.br) continue;
+     let top: number, nx = 0, ny = 1, nz = 0;
+-    if (c.kind === 'cyl') {
++    if (c.kind === 'terrain') {
++      const normal = { x: 0, y: 1, z: 0 };
++      const height = terrainHeight(c.terrain!, x, z, normal);
++      if (height === null) continue;
++      top = height; nx = normal.x; ny = normal.y; nz = normal.z;
++    } else if (c.kind === 'cyl') {
+       if (dx * dx + dz * dz > c.h.x * c.h.x) continue;
+       top = c.c.y + c.h.y;
+     } else if (c.sp === 0) {
+diff --git a/src/sim/game.ts b/src/sim/game.ts
+index 5b953c8..e30f1ce 100644
+--- a/src/sim/game.ts
++++ b/src/sim/game.ts
+@@ -71,9 +71,9 @@ export class Game implements BossHost {
+   crusherOff: Record<string, number> = {};
+   bannerZone = '';
+ 
+-  constructor(kv?: KV) {
++  constructor(kv?: KV, level: Level = buildLevel()) {
+     this.kv = kv ?? new MemoryKV();
+-    this.level = buildLevel();
++    this.level = level;
+     this.cols = this.level.colliders;
+     this.bosses = { francis: new Francis(), bat: new Bat(), lilith: new Lilith() };
+     this.bossList = [this.bosses.francis, this.bosses.bat, this.bosses.lilith];

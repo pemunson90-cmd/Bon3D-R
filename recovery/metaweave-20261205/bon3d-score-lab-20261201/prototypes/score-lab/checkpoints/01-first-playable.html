@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bon3D/R | Score Lab first playable</title>
+<style>body{font:18px system-ui;background:#151b23;color:#f5eddc;max-width:850px;margin:auto;padding:32px}button,select{font:inherit;min-height:48px;margin:8px;padding:12px;border-radius:8px}button:focus-visible,select:focus-visible{outline:4px solid #a9edd1}small{display:block;line-height:1.6}h1{font-size:42px}</style>
+<h1>Bon3D/R Score Lab</h1><p>First offline composition sketch. Original two-bar hook, playable with bar-aligned state changes.</p>
+<button id="play">Start score</button><button id="stop">Stop</button>
+<label>Movement <select id="state"><option value="walk">Explore</option><option value="roll">Roll</option><option value="encounter">Encounter</option><option value="resolve">Reconcile</option></select></label>
+<p id="status" role="status">Sound starts only after Start score. No downloads or saves.</p>
+<small>Working motif: D, A, B-flat, F, E, A, D. Encounter fragments it into a short question; reconciliation answers upward. This early source snapshot is retained as recovery evidence. Browser and listening acceptance pending.</small>
+<script>
+let context,timer,next=0,bar=0,active=[];
+const hook=[[0,62,.5],[.75,69,.25],[1,70,.75],[2,65,.5],[2.75,64,.25],[3,69,.5]];
+function note(m,t,d,v=.08){const o=context.createOscillator(),g=context.createGain();o.type='triangle';o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(context.destination);o.start(t);o.stop(t+d+.02);active.push(o);o.onended=()=>{o.disconnect();g.disconnect();active=active.filter(x=>x!==o)}}
+function pump(){if(next>context.currentTime+.1)return;const state=document.querySelector('#state').value;const spb=60/104;const phrase=bar%2===0?hook:[[0,74,.75],[1,69,.5],[2,65,.5],[3,62,.8]];for(const [b,m,d]of phrase){if(state==='encounter'&&b>2)continue;note(m+(state==='resolve'?5:0),next+b*spb,d*spb)}for(let b=0;b<4;b+=state==='roll'?.5:1)note(38+(bar%2?5:0),next+b*spb,.16,.04);document.querySelector('#status').textContent='Bar '+(++bar)+' | '+state;next+=4*spb}
+document.querySelector('#play').onclick=async()=>{if(timer)return;try{context??=new(window.AudioContext||window.webkitAudioContext)();await context.resume();if(context.state!=='running')throw Error('Sound is suspended.');next=context.currentTime+.08;timer=setInterval(pump,25);pump()}catch(e){document.querySelector('#status').textContent=e.message}};
+document.querySelector('#stop').onclick=()=>{clearInterval(timer);timer=null;for(const o of active)try{o.stop()}catch{}active=[];bar=0;document.querySelector('#status').textContent='Stopped. Start restarts the phrase.'};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)document.querySelector('#stop').click()});
+</script></html>

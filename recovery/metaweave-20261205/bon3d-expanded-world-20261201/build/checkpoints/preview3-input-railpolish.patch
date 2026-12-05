@@ -1,0 +1,532 @@
+diff --git a/src/build.ts b/src/build.ts
+index 43a9238..6cb7615 100644
+--- a/src/build.ts
++++ b/src/build.ts
+@@ -1,2 +1,2 @@
+ // This identity describes the local artifact, independently of the public deployment.
+-export const BUILD_ID = 'v0.2B preview 1 | 2026-12-01';
++export const BUILD_ID = 'v0.2B preview 1 + rail polish | 2026-12-01';
+diff --git a/src/render/characters.ts b/src/render/characters.ts
+index 947c7c1..52b7421 100644
+--- a/src/render/characters.ts
++++ b/src/render/characters.ts
+@@ -9,15 +9,13 @@ import { Game } from '../sim/game';
+ import { Francis, Bat, Lilith, Boss } from '../sim/bosses';
+ import { lerp, clamp, smooth, wrapAngle } from '../sim/math';
+ import { TUNE } from '../sim/player';
++import { CART_BODY_BOXES, RAIL_HALF_GAUGE } from '../sim/cart';
++export { CART_RIDER_HEIGHT, RAIL_HALF_GAUGE, RAIL_HEIGHT } from '../sim/cart';
+ 
+ export interface Mats { vc: THREE.Material; vc2: THREE.Material; glow: THREE.Material }
+ /** Who is talking right now, and whether their mouth is open this instant. */
+ export interface Speech { who: string; open: boolean }
+ 
+-export const RAIL_HALF_GAUGE = 0.48;
+-export const RAIL_HEIGHT = 0.12;
+-export const CART_RIDER_HEIGHT = 1 - RAIL_HEIGHT / 2;
+-
+ export function playerCameraOpacity(distance: number, upright: boolean, legacyPop = false): number {
+   const opacity = smooth(upright ? (distance - 0.55) / 1.25 : (distance - 0.42) / 1.16);
+   // The old cutoff made the hero disappear completely. A sudden dim keeps their outline readable.
+@@ -154,6 +152,12 @@ export class PlayerView {
+     between(this.root, p.prev, p.pos, alpha);
+     const upright = p.form === 'upright';
+     const sp = p.speedH(), riding = g.cart.riding;
++    if (riding) {
++      // Boarding finishes the on-foot pose before seating; a tumble must not sweep through the tub.
++      this.heading = p.yaw; this.rb = 0; this.visRoll = 0; this.lastRoll = p.rollPhase;
++      this.glideK = 0; this.flapT = 0; this.assembleT = 0; this.showK = 0;
++      for (const l of this.legs) { l.hip.rotation.x = 0; l.knee.rotation.x = 0; }
++    }
+     const rolling = !upright && !p.charging && p.thrustT <= 0 && sp > 0.65;
+     this.heading = dampAngle(this.heading, rolling ? Math.atan2(p.vel.x, p.vel.z) : p.yaw, 18, dt);
+     this.root.rotation.set(0, this.heading, 0, 'YXZ');
+@@ -161,7 +165,7 @@ export class PlayerView {
+     this.root.visible = g.deadT <= 0 && !blink;
+     const thrust = p.thrustT > 0 && !riding ? Math.sin((1 - p.thrustT / TUNE.thrustDuration) * Math.PI) : 0;
+     this.sword.rotation.x = riding ? -1.1 : -0.16;
+-    if (p.form !== this.lastForm) { this.assembleT = this.lastForm ? 0.3 : 0; this.lastForm = p.form; }
++    if (p.form !== this.lastForm) { this.assembleT = this.lastForm && !riding ? 0.3 : 0; this.lastForm = p.form; }
+     if (this.assembleT > 0) this.assembleT -= dt;
+     const pop = this.assembleT > 0 ? 1 + Math.sin(this.assembleT / 0.3 * Math.PI) * 0.25 : 1;
+     this.standK = damp(this.standK, upright ? 1 : 0, 16, dt);
+@@ -815,10 +819,7 @@ export class EnemyView {
+ export function cartModel(m: Mats): { cart: THREE.Group; wheels: THREE.Mesh } {
+   const ir = 0x565a68, cu = C.copper;
+   const cart = new THREE.Group();
+-  const parts = [at(box(1.5, 0.12, 2.1, ir), 0, 0.42, 0), at(box(0.1, 0.7, 2.1, cu, 0x7a4a26), -0.74, 0.8, 0), at(box(0.1, 0.7, 2.1, cu, 0x7a4a26), 0.74, 0.8, 0),
+-    at(box(1.5, 0.7, 0.1, cu, 0x7a4a26), 0, 0.8, 1.04), at(box(1.5, 0.7, 0.1, cu, 0x7a4a26), 0, 0.8, -1.04),
+-    // open-topped tub: a rim of four strips, not a lid
+-    at(box(0.14, 0.1, 2.3, ir), -0.76, 1.18, 0), at(box(0.14, 0.1, 2.3, ir), 0.76, 1.18, 0), at(box(1.66, 0.1, 0.14, ir), 0, 1.18, 1.08), at(box(1.66, 0.1, 0.14, ir), 0, 1.18, -1.08),
++  const parts = [...CART_BODY_BOXES.map(b => at(box(b.w, b.h, b.d, b.copper ? cu : ir, b.copper ? 0x7a4a26 : undefined), b.x, b.y, b.z)),
+     at(cyl(0.05, 0.05, 0.4, 5, ir), 0, 1.3, 1.15), at(cyl(0.07, 0.07, 0.3, 6, 0x9aa0a8), -0.82, 0.86, 0.6, 0, 0, Math.PI / 2), at(cyl(0.07, 0.07, 0.3, 6, 0x9aa0a8), 0.82, 0.86, 0.6, 0, 0, Math.PI / 2)];
+   const wheelParts: THREE.BufferGeometry[] = [];
+   for (const z of [-0.7, 0.7]) {
+diff --git a/src/render/world.ts b/src/render/world.ts
+index e888819..5c4c81f 100644
+--- a/src/render/world.ts
++++ b/src/render/world.ts
+@@ -11,7 +11,8 @@ import { buildProp, textBoard, PropCtx, Glow, Spinner, Emitter, C } from './prop
+ import { buildSkirts, dressWorld, scatterFoliage, hangVines, moodLights } from './scenery';
+ import { Effects, Glows, Shadows } from './effects';
+ import { ActivityView } from './activities';
+-import { PlayerView, FrancisView, BatView, LilithView, EnemyView, Mats, Speech, npcModel, cartModel, villainModel, vulnerableStars, bossTop, RAIL_HALF_GAUGE, RAIL_HEIGHT, CART_RIDER_HEIGHT } from './characters';
++import { PlayerView, FrancisView, BatView, LilithView, EnemyView, Mats, Speech, npcModel, cartModel, villainModel, vulnerableStars, bossTop } from './characters';
++import { RAIL_HALF_GAUGE, RAIL_HEIGHT, cartRiderLocal, cartPoint, cartPose } from '../sim/cart';
+ import { Game, SimEvent } from '../sim/game';
+ import { legacyJankEnabled } from '../data/legacy-jank';
+ import { surfaceBelow } from '../sim/colliders';
+@@ -567,9 +568,9 @@ export class WorldView {
+ 
+     // characters
+     const c = game.cart;
+-    const ca = Math.hypot(c.pos.x - c.prev.x, c.pos.z - c.prev.z) > 2.5 ? 1 : alpha;
+-    this.cart.position.set(lerp(c.prev.x, c.pos.x, ca), lerp(c.prev.y, c.pos.y, ca) + RAIL_HEIGHT / 2 + lerp(c.prevHop, c.hopY, ca), lerp(c.prev.z, c.pos.z, ca));
+-    this.cart.rotation.set(-Math.asin(Math.max(-1, Math.min(1, c.tan.y * c.dir))), c.yaw, 0, 'YXZ');
++    const pose = cartPose(c, alpha);
++    this.cart.position.set(pose.x, pose.y, pose.z);
++    this.cart.rotation.set(pose.pitch, pose.yaw, 0, 'YXZ');
+     this.cart.visible = game.flags.has('rail_unlocked') || c.riding;
+     const looseWheels = c.riding && c.hopY <= 0 && legacyJankEnabled(game.legacyJank, 'looseCartWheels');
+     const wobble = looseWheels ? Math.sin(game.time * 7) : 0;
+@@ -579,7 +580,7 @@ export class WorldView {
+     this.player.update(game, dt, alpha, time, speech);
+     const r = this.player.root.position, upright = p.form === 'upright';
+     if (c.riding) {
+-      r.copy(this.cart.position).add(this._p.set(0, CART_RIDER_HEIGHT, 0).applyEuler(this.cart.rotation));
++      cartPoint(pose, cartRiderLocal(upright), r);
+       this.player.root.rotation.copy(this.cart.rotation);
+     }
+     const cameraDistance = Math.hypot(cam.position.x - r.x, cam.position.y - r.y - (upright ? 1 : 0.3), cam.position.z - r.z);
+diff --git a/src/sim/cart.ts b/src/sim/cart.ts
+new file mode 100644
+index 0000000..bf177c1
+--- /dev/null
++++ b/src/sim/cart.ts
+@@ -0,0 +1,59 @@
++// Shared cart dimensions and transforms. Track samples and travel rules stay in rail.ts/game.ts.
++import { V3, lerp, wrapAngle } from './math';
++
++export const RAIL_HALF_GAUGE = 0.48;
++export const RAIL_HEIGHT = 0.12;
++// The lowest posed bone reaches 0.49 m below the root. The tub floor tops out at 0.48 m.
++export const CART_RIDER_HEIGHT = 1.0;
++
++// Existing rendered tub: floor, walls, then rim. Keep the top open for ordinary jumps.
++export const CART_BODY_BOXES = [
++  { x: 0, y: 0.42, z: 0, w: 1.5, h: 0.12, d: 2.1, copper: false },
++  { x: -0.74, y: 0.8, z: 0, w: 0.1, h: 0.7, d: 2.1, copper: true },
++  { x: 0.74, y: 0.8, z: 0, w: 0.1, h: 0.7, d: 2.1, copper: true },
++  { x: 0, y: 0.8, z: 1.04, w: 1.5, h: 0.7, d: 0.1, copper: true },
++  { x: 0, y: 0.8, z: -1.04, w: 1.5, h: 0.7, d: 0.1, copper: true },
++  { x: -0.76, y: 1.18, z: 0, w: 0.14, h: 0.1, d: 2.3, copper: false },
++  { x: 0.76, y: 1.18, z: 0, w: 0.14, h: 0.1, d: 2.3, copper: false },
++  { x: 0, y: 1.18, z: 1.08, w: 1.66, h: 0.1, d: 0.14, copper: false },
++  { x: 0, y: 1.18, z: -1.08, w: 1.66, h: 0.1, d: 0.14, copper: false },
++] as const;
++
++// Wheels occupy the gap beneath the floor. Their tight box bounds stop a torso rolling through them.
++export const CART_COLLISION_BOXES = [
++  ...CART_BODY_BOXES,
++  ...[-0.7, 0.7].flatMap(z => [
++    { x: 0, y: 0.3, z, w: 1.14, h: 0.12, d: 0.12 },
++    ...[-RAIL_HALF_GAUGE, RAIL_HALF_GAUGE].map(x => ({ x, y: 0.3, z, w: 0.12, h: 0.6, d: 0.6 })),
++  ]),
++];
++
++export interface CartPlacement {
++  pos: V3; prev: V3; hopY: number; prevHop: number;
++  yaw: number; prevYaw: number; pitch: number; prevPitch: number;
++}
++export interface CartPose extends V3 { yaw: number; pitch: number }
++
++export function cartPose(c: CartPlacement, alpha = 1): CartPose {
++  return {
++    x: lerp(c.prev.x, c.pos.x, alpha),
++    y: lerp(c.prev.y, c.pos.y, alpha) + RAIL_HEIGHT / 2 + lerp(c.prevHop, c.hopY, alpha),
++    z: lerp(c.prev.z, c.pos.z, alpha),
++    yaw: c.prevYaw + wrapAngle(c.yaw - c.prevYaw) * alpha,
++    pitch: lerp(c.prevPitch, c.pitch, alpha),
++  };
++}
++
++/** Same YXZ transform as the rendered cart. Writes either a rider anchor or a tub box centre. */
++export function cartPoint(pose: CartPose, local: V3, out: V3): V3 {
++  const sy = Math.sin(pose.yaw), cy = Math.cos(pose.yaw), sp = Math.sin(pose.pitch), cp = Math.cos(pose.pitch);
++  const z = local.y * sp + local.z * cp;
++  out.x = pose.x + local.x * cy + z * sy;
++  out.y = pose.y + local.y * cp - local.z * sp;
++  out.z = pose.z - local.x * sy + z * cy;
++  return out;
++}
++
++const torsoSeat: V3 = { x: 0, y: CART_RIDER_HEIGHT, z: 0 };
++const uprightSeat: V3 = { x: 0, y: CART_RIDER_HEIGHT - 0.05, z: 0 };
++export const cartRiderLocal = (upright: boolean): V3 => upright ? uprightSeat : torsoSeat;
+diff --git a/src/sim/game.ts b/src/sim/game.ts
+index e3b06ec..85c49c4 100644
+--- a/src/sim/game.ts
++++ b/src/sim/game.ts
+@@ -1,6 +1,6 @@
+ // Game simulation: progression, interactables, encounters, rail, dialogue and saving.
+ // No rendering or browser APIs in here, so the whole thing can be stepped headless in tests.
+-import { Collider, Contact, sphereVs, sphereBlocked, surfaceBelow } from './colliders';
++import { Collider, Contact, makeBox, sphereVs, sphereBlocked, surfaceBelow } from './colliders';
+ import { V3, v3, hyp, dist3, clamp, approach, rng, yawOf, angleApproach } from './math';
+ import { Player, SimInput, emptyInput, Form, TUNE } from './player';
+ import { AimTarget, assistedThrustYaw, clearThrustPath } from './combat';
+@@ -10,6 +10,7 @@ import {
+ } from './level';
+ import { Boss, BossHost, Francis, Bat, Lilith } from './bosses';
+ import { RailSeg, railPos, STATIONS } from './rail';
++import { CART_COLLISION_BOXES, cartRiderLocal, cartPoint, cartPose } from './cart';
+ import { KV, MemoryKV, SaveData, SCHEMA, loadSave, writeSave, clearSave, LoadStatus } from './save';
+ import { BONES, SKILLS, DIALOGUE, LORE, TUTORIALS, Line, SkillDef } from '../data/defs';
+ import { defaultLegacyJank, LEGACY_JANK, legacyJankEnabled } from '../data/legacy-jank';
+@@ -28,6 +29,7 @@ export interface Cart {
+   riding: boolean; at: string; seg: string; dir: number; s: number; speed: number;
+   hopY: number; hopV: number; pos: V3; tan: V3; yaw: number; fork: Fork | null; from: string; hopHit: Set<string>;
+   prev: V3; prevHop: number;   // one step ago, for the renderer
++  pitch: number; prevPitch: number; prevYaw: number;
+ }
+ 
+ const _c: Contact = { nx: 0, ny: 0, nz: 0, depth: 0 };
+@@ -70,6 +72,11 @@ export class Game implements BossHost {
+   bosses: { francis: Francis; bat: Bat; lilith: Lilith };
+   bossList: Boss[];
+   cart: Cart;
++  private cartSolids = CART_COLLISION_BOXES.map((b, i) => {
++    const col = makeBox(`cart_tub_${i}`, 0, 0, 0, b.w / 2, b.h / 2, b.d / 2, 'iron');
++    col.hidden = true; col.noCam = true; col.on = false;
++    return col;
++  });
+   zone = 'arena';
+   prompt: { label: string; kind: string } | null = null;
+   deadT = 0;
+@@ -85,12 +92,13 @@ export class Game implements BossHost {
+   constructor(kv?: KV) {
+     this.kv = kv ?? new MemoryKV();
+     this.level = buildLevel();
+-    this.cols = this.level.colliders;
++    this.cols = [...this.level.colliders, ...this.cartSolids];
+     this.bosses = { francis: new Francis(), bat: new Bat(), lilith: new Lilith() };
+     this.bossList = [this.bosses.francis, this.bosses.bat, this.bosses.lilith];
+     this.cart = {
+       riding: false, at: 'stationA', seg: 'seg_a', dir: 1, s: 0, speed: 0, hopY: 0, hopV: 0,
+       pos: v3(), tan: v3(0, 0, 1), yaw: 0, fork: null, from: 'stationA', hopHit: new Set(), prev: v3(), prevHop: 0,
++      pitch: 0, prevPitch: 0, prevYaw: 0,
+     };
+     this.resetRuntime();
+   }
+@@ -332,7 +340,9 @@ export class Game implements BossHost {
+     this.placeAtCheckpoint();
+     if (wantUpright) p.setForm('upright', this.cols);
+     this.drops.length = 0;
+-    this.cart.riding = false;
++    if (this.cart.riding) {
++      this.cart.riding = false; this.cart.at = this.cart.from; this.parkCart();
++    }
+     this.mode = 'play';
+     this.emit({ t: 'respawn' });
+   }
+@@ -363,7 +373,8 @@ export class Game implements BossHost {
+     // where moving things were before this step, so the renderer can draw between two steps (nothing reads these here)
+     for (const b of this.bossList) { b.prev.x = b.pos.x; b.prev.y = b.pos.y; b.prev.z = b.pos.z; }
+     for (const e of this.enemies) { e.prev.x = e.pos.x; e.prev.y = e.pos.y; e.prev.z = e.pos.z; }
+-    { const c = this.cart; c.prev.x = c.pos.x; c.prev.y = c.pos.y; c.prev.z = c.pos.z; c.prevHop = c.hopY; }
++    { const c = this.cart; c.prev.x = c.pos.x; c.prev.y = c.pos.y; c.prev.z = c.pos.z; c.prevHop = c.hopY; c.prevYaw = c.yaw; c.prevPitch = c.pitch; }
++    for (const col of this.cartSolids) col.on = !this.cart.riding && this.flags.has('rail_unlocked');
+     if (this.mode === 'rail') { const p = this.player; p.prev.x = p.pos.x; p.prev.y = p.pos.y; p.prev.z = p.pos.z; }
+     if (this.hintCool > 0) this.hintCool -= dt;
+     this.updateGates(dt);
+@@ -1132,7 +1143,7 @@ export class Game implements BossHost {
+   quickTravel(to: string) {
+     const st = STATIONS[to];
+     this.cart.at = to; this.parkCart();
+-    this.player.teleport(st.platform.x, st.platform.y + 0.2, st.platform.z);
++    this.placeBesideCart(st);
+     this.player.invuln = RESPAWN_GRACE;
+     this.activateCheckpoint(st.checkpoint, false);
+     this.sfx('whistle'); this.toast(`Quick travel: ${st.name}.`);
+@@ -1190,6 +1201,26 @@ export class Game implements BossHost {
+     this.cart.yaw = Math.atan2(this.cart.tan.x * dir, this.cart.tan.z * dir);
+     this.cart.seg = seg.id; this.cart.dir = dir; this.cart.s = dir > 0 ? 0 : seg.length;
+     this.cart.speed = 0; this.cart.hopY = 0; this.cart.hopV = 0; this.cart.fork = null;
++    this.cart.pitch = -Math.asin(clamp(this.cart.tan.y * dir, -1, 1));
++    // Parking is a discontinuity (also used for quick travel and recovery), never an old ride frame.
++    Object.assign(this.cart.prev, this.cart.pos);
++    this.cart.prevHop = 0; this.cart.prevYaw = this.cart.yaw; this.cart.prevPitch = this.cart.pitch;
++    const pose = cartPose(this.cart);
++    this.cartSolids.forEach((col, i) => {
++      cartPoint(pose, CART_COLLISION_BOXES[i], col.c);
++      col.yaw = pose.yaw; col.pitch = pose.pitch;
++      col.cy = Math.cos(pose.yaw); col.sy = Math.sin(pose.yaw);
++      col.cp = Math.cos(pose.pitch); col.sp = Math.sin(pose.pitch);
++      col.on = !this.cart.riding && this.flags.has('rail_unlocked');
++    });
++  }
++
++  private placeBesideCart(st: typeof STATIONS[string]) {
++    const p = this.player, normal = v3(0, 1, 0);
++    const floor = surfaceBelow(this.cols, st.platform.x, st.platform.y, st.platform.z, 2, normal);
++    p.teleport(st.platform.x, floor === null ? st.platform.y + 0.2 : floor + p.r, st.platform.z);
++    p.jumpBuf = 0; p.coyote = 0; p.airTime = 0; p.landSquash = 0;
++    p.grounded = floor !== null; p.gnx = normal.x; p.gny = normal.y; p.gnz = normal.z;
+   }
+ 
+   board(stationId: string) {
+@@ -1197,12 +1228,14 @@ export class Game implements BossHost {
+     const c = this.cart;
+     c.at = stationId; c.from = stationId; this.parkCart();
+     c.riding = true; c.hopHit.clear();
++    for (const col of this.cartSolids) col.on = false;
++    const seat = cartPoint(cartPose(c), cartRiderLocal(this.player.form === 'upright'), v3());
++    this.player.teleport(seat.x, seat.y, seat.z, c.yaw);
++    this.player.jumpBuf = 0; this.player.coyote = 0; this.player.airTime = 0; this.player.landSquash = 0;
+     this.mode = 'rail';
+     this.stations.add(stationId);
+     this.sfx('whistle'); this.emit({ t: 'board' });
+     this.tut('tut_rail');
+-    this.player.vel.x = this.player.vel.y = this.player.vel.z = 0;
+-    this.player.gliding = false; this.player.charging = false;
+   }
+ 
+   /** Segments the cart can continue onto from the end of `seg` without doubling back on itself. */
+@@ -1267,13 +1300,15 @@ export class Game implements BossHost {
+     }
+     railPos(seg, c.s, c.pos, c.tan);
+     c.yaw = angleApproach(c.yaw, Math.atan2(c.tan.x * c.dir, c.tan.z * c.dir), 6 * dt);
+-    p.pos.x = c.pos.x; p.pos.y = c.pos.y + 1.0 + c.hopY; p.pos.z = c.pos.z; p.yaw = c.yaw;
++    c.pitch = -Math.asin(clamp(c.tan.y * c.dir, -1, 1));
++    cartPoint(cartPose(c), cartRiderLocal(p.form === 'upright'), p.pos); p.yaw = c.yaw;
+     if (p.invuln > 0) p.invuln -= dt;
+     if (p.hurtFlash > 0) p.hurtFlash -= dt;
+     // pickups on the line
+     for (const pk of this.pickups) {
+       if (!pk.visible || !pk.def.rail) continue;
+-      if (Math.hypot(pk.pos.x - p.pos.x, (pk.pos.y - p.pos.y) * 0.9, pk.pos.z - p.pos.z) < 1.5) this.collect(pk);
++      // Keep the authored pickup envelope independent of the corrected body pose.
++      if (Math.hypot(pk.pos.x - c.pos.x, (pk.pos.y - c.pos.y - 1 - c.hopY) * 0.9, pk.pos.z - c.pos.z) < 1.5) this.collect(pk);
+     }
+     // hop barriers on the scenic loop
+     for (const h of this.level.railHops) {
+@@ -1286,7 +1321,7 @@ export class Game implements BossHost {
+             // cart failure: back to the departure station, no harm done
+             const from = c.from; c.riding = false; c.at = from; this.parkCart();
+             const st = STATIONS[from];
+-            p.teleport(st.platform.x, st.platform.y + 0.2, st.platform.z);
++            this.placeBesideCart(st);
+             p.invuln = RESPAWN_GRACE;
+             this.activateCheckpoint(st.checkpoint, false);
+             this.mode = 'play'; this.toast('Derailed. The cart rolls you back to the station.'); this.emit({ t: 'respawn' });
+@@ -1303,7 +1338,7 @@ export class Game implements BossHost {
+     const c = this.cart, st = STATIONS[stationId];
+     c.riding = false; c.at = stationId; this.parkCart();
+     this.stations.add(stationId);
+-    this.player.teleport(st.platform.x, st.platform.y + 0.2, st.platform.z);
++    this.placeBesideCart(st);
+     this.player.invuln = RESPAWN_GRACE;
+     this.mode = 'play';
+     this.activateCheckpoint(st.checkpoint, false);
+diff --git a/tests/rail-placement.test.ts b/tests/rail-placement.test.ts
+new file mode 100644
+index 0000000..57dcf89
+--- /dev/null
++++ b/tests/rail-placement.test.ts
+@@ -0,0 +1,196 @@
++// Pure state and procedural mesh evidence. No browser, canvas, renderer or GPU is created.
++import { describe, expect, it } from 'vitest';
++import * as THREE from 'three/webgpu';
++import { Game } from '../src/sim/game';
++import { emptyInput, Form } from '../src/sim/player';
++import { railPos, STATIONS } from '../src/sim/rail';
++import { surfaceBelow } from '../src/sim/colliders';
++import { PlayerView } from '../src/render/characters';
++import { CART_BODY_BOXES, cartPoint, cartPose, cartRiderLocal, RAIL_HEIGHT } from '../src/sim/cart';
++import { Bot } from './bot';
++
++const DT = 1 / 60;
++function ready(form: Form = 'torso') {
++  const g = new Game();
++  g.newGame(); g.mode = 'play'; g.cutscene = null;
++  g.defeated.add('francis'); g.repairDerived(); g.recomputeCaps();
++  g.player.setForm(form, g.cols, true);
++  g.quickTravel('stationA');
++  return g;
++}
++function finishAt(g: Game, station: string) {
++  const c = g.cart;
++  c.seg = station === 'stationB' ? 'seg_b' : 'seg_a';
++  c.dir = station === 'stationB' ? 1 : -1;
++  c.s = c.dir > 0 ? g.level.rail.segs[c.seg].length - 0.001 : 0.001;
++  c.speed = 6;
++  railPos(g.level.rail.segs[c.seg], c.s, c.pos, c.tan);
++  g.step(DT, emptyInput());
++}
++function visibleBounds(root: THREE.Object3D) {
++  const bounds = new THREE.Box3();
++  root.updateMatrixWorld(true);
++  root.traverseVisible(obj => {
++    if (!(obj instanceof THREE.Mesh)) return;
++    const attr = obj.geometry.getAttribute('position');
++    for (let i = 0; i < attr.count; i++) {
++      bounds.expandByPoint(new THREE.Vector3().fromBufferAttribute(attr, i).applyMatrix4(obj.matrixWorld));
++    }
++  });
++  return bounds;
++}
++
++describe('rail placement', () => {
++  it.each(['torso', 'upright'] as Form[])('places %s on the cart on the boarding frame', form => {
++    const g = ready(form);
++    g.board('stationA');
++    expect(Math.hypot(g.player.pos.x - g.cart.pos.x, g.player.pos.z - g.cart.pos.z)).toBeLessThan(0.3);
++    expect(g.player.pos.y - g.cart.pos.y).toBeGreaterThan(0.9);
++    expect(g.player.prev).toEqual(g.player.pos);
++    expect(g.cart.prev).toEqual(g.cart.pos);
++  });
++
++  it('drops buffered on-foot motion when boarding', () => {
++    const g = ready();
++    g.player.jumpBuf = 0.1; g.player.coyote = 0.1; g.player.airTime = 0.2;
++    g.player.thrustT = 0.12; g.player.landSquash = 0.8;
++    g.board('stationA');
++    expect([g.player.jumpBuf, g.player.coyote, g.player.airTime, g.player.thrustT, g.player.landSquash]).toEqual([0, 0, 0, 0, 0]);
++  });
++
++  it.each(['stationA', 'stationB'])('clears cart interpolation when parking at %s mid-hop', station => {
++    const g = ready();
++    g.board(station === 'stationB' ? 'stationA' : 'stationB');
++    g.cart.hopY = 0.9; g.cart.hopV = -2;
++    finishAt(g, station);
++    expect(g.cart.riding).toBe(false);
++    expect(g.cart.prev).toEqual(g.cart.pos);
++    expect(g.cart.prevHop).toBe(0);
++  });
++
++  it.each(['torso', 'upright'] as Form[])('returns %s to supported station height on arrival and quick travel', form => {
++    const g = ready(form);
++    for (const station of ['stationB', 'stationA']) {
++      g.board(station === 'stationB' ? 'stationA' : 'stationB');
++      finishAt(g, station);
++      const p = g.player, st = STATIONS[station];
++      const floor = surfaceBelow(g.cols, st.platform.x, st.platform.y, st.platform.z, 2)!;
++      expect(p.pos.y - p.r - floor).toBeCloseTo(0, 3);
++      expect(p.grounded).toBe(true);
++      expect(p.prev).toEqual(p.pos);
++      const height = p.pos.y;
++      g.step(DT, emptyInput());
++      expect(p.pos.y).toBeCloseTo(height, 3);
++      g.quickTravel(station);
++      expect(p.pos.y - p.r - floor).toBeCloseTo(0, 3);
++    }
++  });
++
++  it.each(['torso', 'upright'] as Form[])('keeps both parked tubs solid for %s approaching from the platform', form => {
++    const g = ready(form);
++    for (const station of ['stationA', 'stationB']) {
++      g.quickTravel(station);
++      for (let i = 0; i < 60; i++) g.step(DT, { ...emptyInput(), mx: station === 'stationA' ? 1 : 0, mz: station === 'stationB' ? -1 : 0 });
++      // A low torso at Belfry meets the wheels; the other approaches meet the wider tub wall.
++      if (station === 'stationB') expect(g.player.pos.z).toBeGreaterThan(form === 'torso' ? -49.25 : -48.85);
++      else expect(g.player.pos.x).toBeLessThan(60);
++      expect(g.prompt?.kind).toBe('board');
++    }
++  });
++
++  it.each(['torso', 'upright'] as Form[])('keeps the actual %s rider mesh above the cart floor after motion', form => {
++    const g = ready(form);
++    for (const bone of ['lumbar', 'sword', 'wing']) g.bones.add(bone);
++    const material = new THREE.MeshBasicMaterial();
++    const view = new PlayerView({ vc: material, vc2: material, glow: material });
++    g.player.vel.x = 6; g.player.rollPhase = 1.3; g.player.gliding = true; g.player.airJumps = 1;
++    view.update(g, 0.2, 1, 0.2);
++    g.board('stationA');
++    const bounds = new THREE.Box3();
++    for (let frame = 0; frame < 90; frame++) {
++      view.update(g, DT, 0.5, 0.2 + frame * DT);
++      view.root.position.copy(cartRiderLocal(form === 'upright'));
++      view.root.rotation.set(0, 0, 0);
++      bounds.union(visibleBounds(view.root));
++    }
++    console.log('rider bounds', form, bounds.min.toArray(), bounds.max.toArray());
++    expect(bounds.min.y).toBeGreaterThanOrEqual(0.48);
++    expect(Math.max(Math.abs(bounds.min.x), Math.abs(bounds.max.x))).toBeLessThan(0.69);
++    expect(Math.max(Math.abs(bounds.min.z), Math.abs(bounds.max.z))).toBeLessThan(0.99);
++  });
++
++  it.each(['left', 'right'] as const)('keeps the body on the same pitched and hopping cart on the %s route in both directions', side => {
++    const g = ready('upright'), bot = new Bot(g);
++    let maxAnchorError = 0, maxPitch = 0, maxHop = 0;
++    const step = g.step.bind(g);
++    g.step = (dt, input) => {
++      step(dt, input);
++      if (!g.cart.riding) return;
++      const c = g.cart;
++      // Independent Three transform, matching the drawn root, at a complete simulation step.
++      const drawn = new THREE.Vector3().copy(cartRiderLocal(true)).applyEuler(new THREE.Euler(c.pitch, c.yaw, 0, 'YXZ'))
++        .add(new THREE.Vector3(c.pos.x, c.pos.y + RAIL_HEIGHT / 2 + c.hopY, c.pos.z));
++      maxAnchorError = Math.max(maxAnchorError, drawn.distanceTo(new THREE.Vector3().copy(g.player.pos)));
++      maxPitch = Math.max(maxPitch, Math.abs(c.pitch)); maxHop = Math.max(maxHop, c.hopY);
++      for (const alpha of [0, 0.5, 1]) {
++        const pose = cartPose(c, alpha);
++        const rider = cartPoint(pose, cartRiderLocal(true), { x: 0, y: 0, z: 0 });
++        const rendered = new THREE.Vector3().copy(cartRiderLocal(true))
++          .applyEuler(new THREE.Euler(pose.pitch, pose.yaw, 0, 'YXZ')).add(new THREE.Vector3(pose.x, pose.y, pose.z));
++        expect(rendered.distanceTo(new THREE.Vector3().copy(rider))).toBeLessThan(1e-12);
++      }
++    };
++    g.board('stationA'); bot.ride(side);
++    expect(g.cart.at).toBe('stationB');
++    g.board('stationB'); bot.ride(side);
++    expect(g.cart.at).toBe('stationA');
++    expect(g.player.form).toBe('upright');
++    expect(maxAnchorError).toBeLessThan(1e-12);
++    expect(maxPitch).toBeGreaterThan(0.1);
++    if (g.flags.has('rode:seg_scenic')) expect(maxHop).toBeGreaterThan(1);
++    console.log('ride anchors', side, { maxAnchorError, maxPitch, maxHop });
++  });
++
++  it('parks the visible cart and its solids together after a mid-ride checkpoint recovery', () => {
++    const g = ready();
++    g.board('stationA');
++    for (let i = 0; i < 150; i++) g.step(DT, emptyInput());
++    g.respawn();
++    expect(g.cart.riding).toBe(false);
++    expect(g.cart.pos).toEqual(g.level.rail.nodes.stA.pos);
++    expect(g.cart.prev).toEqual(g.cart.pos);
++    expect(g.cart.hopY).toBe(0);
++    expect(g.mode).toBe('play');
++    g.step(DT, emptyInput());
++    expect(g.cols.filter(c => c.id.startsWith('cart_tub_')).every(c => c.on && Math.abs(c.c.x - g.cart.pos.x) < 2)).toBe(true);
++    g.newGame();
++    expect(g.cols.filter(c => c.id.startsWith('cart_tub_')).every(c => !c.on)).toBe(true);
++  });
++
++  it.each(['torso', 'upright'] as Form[])('does not leave the stopped %s mesh inside the parked tub', form => {
++    const g = ready(form);
++    g.quickTravel('stationB');
++    for (let i = 0; i < 90; i++) g.step(DT, { ...emptyInput(), mz: -1 });
++    for (let i = 0; i < 30; i++) g.step(DT, emptyInput());
++    const mat = new THREE.MeshBasicMaterial(), view = new PlayerView({ vc: mat, vc2: mat, glow: mat });
++    for (let i = 0; i < 90; i++) view.update(g, DT, 1, i * DT);
++    view.root.updateMatrixWorld(true);
++    const pose = cartPose(g.cart), inverse = new THREE.Matrix4().compose(new THREE.Vector3(pose.x, pose.y, pose.z),
++      new THREE.Quaternion().setFromEuler(new THREE.Euler(pose.pitch, pose.yaw, 0, 'YXZ')), new THREE.Vector3(1, 1, 1)).invert();
++    const solids = CART_BODY_BOXES.map(b => new THREE.Box3(new THREE.Vector3(b.x - b.w / 2, b.y - b.h / 2, b.z - b.d / 2),
++      new THREE.Vector3(b.x + b.w / 2, b.y + b.h / 2, b.z + b.d / 2)));
++    let intersections = 0;
++    view.root.traverseVisible(obj => {
++      if (!(obj instanceof THREE.Mesh)) return;
++      const attr = obj.geometry.getAttribute('position'), index = obj.geometry.index;
++      const transform = inverse.clone().multiply(obj.matrixWorld);
++      for (let i = 0; i < (index?.count ?? attr.count); i += 3) {
++        const points = [0, 1, 2].map(j => new THREE.Vector3().fromBufferAttribute(attr, index ? index.getX(i + j) : i + j).applyMatrix4(transform));
++        const triangle = new THREE.Triangle(points[0], points[1], points[2]);
++        intersections += solids.filter(s => s.intersectsTriangle(triangle)).length;
++      }
++    });
++    console.log('parked tub intersections', form, { intersections, player: g.player.pos });
++    expect(intersections).toBe(0);
++  });
++});

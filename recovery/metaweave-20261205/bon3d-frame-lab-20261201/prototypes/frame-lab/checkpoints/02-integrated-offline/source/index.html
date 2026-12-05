@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Bon3D/R | Frame Lab</title>
+<!-- FRAME_LAB_STYLE -->
+</head>
+<body>
+<header><div><span class="eyebrow">BON3D/R / LOCAL EXPERIMENT 01</span><h1>Frame lab<span class="dot">.</span></h1></div><div class="build"><span id="build">v0.3 / offline prototype</span><span id="backend" class="badge">Renderer starting</span></div></header>
+<main>
+<section class="intro"><div><h2>A steady frame. A smaller footprint.</h2><p>Explore rendering cadence and handheld quality on a frozen Bon3D scene. Live timing measures this lab; deterministic replay models the same pressure for every policy.</p></div><span class="local">LOCAL ONLY<br><b>No game state or saves</b></span></section>
+<div class="workspace">
+<section class="stage panel" aria-label="Live stress scene">
+<div class="panel-head"><h2>01 / Live scene</h2><span id="run-state" class="badge">Starting</span></div>
+<div class="viewport"><canvas id="scene" aria-label="Animated representative Bon3D stress scene"></canvas><div class="scene-overlay"><span id="scene-name">Dead End</span><span>Authored positions / simplified materials</span></div><p id="renderer-note" class="renderer-note" role="status">Preparing local renderer. Replay stays available if graphics cannot start.</p></div>
+<div class="stage-actions"><button id="pause" disabled>Pause live</button><button id="reset">Reset live</button><button id="spike">Inject 80 ms stall</button><label>View <select id="view"><option value="town">Dead End</option><option value="bell">Last Bell Common</option><option value="arena">Big Finish</option><option value="belfry">Belfry</option><option value="overview">Whole exterior</option></select></label></div>
+<div class="metrics"><div><span>Rendered rate</span><b id="fps">--</b><small>submissions / second</small></div><div><span>P95 render interval</span><b id="p95">--</b><small>CPU clock, not display time</small></div><div><span>CPU work / submit</span><b id="cpu">--</b><small>includes injected workload</small></div><div><span>Quality / target</span><b id="quality">--</b><small id="resolution">Waiting for renderer</small></div></div>
+<div class="plot-head"><span>Recent live timing / milliseconds</span><div><i class="mint"></i>Callback <i class="amber"></i>Submit <i class="blue"></i>Render interval</div></div><canvas id="timing-chart" height="150" aria-label="Rolling live timing plot"></canvas>
+<div class="telemetry"><span id="steps">Fixed ticks: 0</span><span id="discard">Discarded time: 0 ms</span><span id="draws">Draw calls: --</span><span id="longtasks">Long tasks: --</span></div>
+<p id="policy-reason" class="reason">Waiting for timing evidence.</p>
+</section>
+<aside class="panel controls"><div class="panel-head"><h2>02 / Policy desk</h2><span class="badge">Reversible</span></div>
+<label>Timing policy<select id="policy"><option value="adaptive">Adaptive divisor + quality</option><option value="uncapped">Every display callback</option><option value="fixed60">Fixed 60 Hz</option><option value="fixed30">Fixed 30 Hz</option></select></label>
+<p class="hint">All policies keep the lab's fixed clock at 60 Hz. Render cadence never changes simulation step size.</p>
+<label>Quality envelope<select id="profile"><option value="balanced">Balanced handheld</option><option value="budget">Small power envelope</option><option value="desktop">Roomy envelope</option></select></label>
+<label>Assumed display refresh<select id="refresh"><option value="60">60 Hz</option><option value="90">90 Hz</option><option value="120">120 Hz</option></select></label>
+<p class="hint">An explicit assumption, not device detection. <span id="callback-rate">Observed callback rate: --</span></p>
+<label>Decorative stress <output id="stress-value">50%</output><input id="stress" type="range" min="0" max="100" value="50"></label>
+<label>CPU load per rendered frame <output id="load-value">0 ms</output><input id="load" type="range" min="0" max="24" step="2" value="0"></label>
+<label class="check"><input id="force-gl" type="checkbox"> Force WebGL2 on next renderer restart</label><button id="restart-renderer">Restart renderer</button>
+<p class="hint">Quality reduces render resolution and decorative stress instances. Authored surfaces and landmark markers remain. No hardware model sniffing, thermal claim or game setting is involved.</p>
+<div class="signal-box"><b>What is actually measured?</b><p id="gpu-status">GPU duration: unavailable. CPU submit and callback pressure are proxies, not GPU execution or scanout.</p></div>
+<button id="export-live" class="secondary">Export live receipt (JSON)</button>
+</aside></div>
+<section class="panel replay"><div class="panel-head"><h2>03 / Deterministic comparison</h2><span class="badge">Synthetic model</span></div>
+<p>One seeded callback trace and workload schedule, replayed through every timing policy. Compare regularity, work and quality against identical input. These numbers predict neither Fold7 FPS nor battery life.</p>
+<div class="replay-controls"><label>Scenario<select id="scenario"></select></label><label>Seed<input id="seed" type="number" min="1" max="4294967295" value="1337"></label><label>Duration<select id="duration"><option value="30000">30 seconds</option><option value="60000">60 seconds</option><option value="120000">120 seconds</option></select></label><button id="compare" class="primary">Compare four policies</button><button id="export-replay" disabled>Export replay JSON</button><button id="export-csv" disabled>Export table CSV</button></div>
+<p id="replay-status" role="status" aria-live="polite">Ready. Replay uses the refresh and quality envelope selected above.</p>
+<div class="table-scroll"><table><caption>Modeled frame pacing on identical exogenous callbacks. Work proxy adds CPU and GPU estimates; it is not elapsed time or energy.</caption><thead><tr><th>Policy</th><th>Scheduled Hz</th><th>P95 interval</th><th>Over budget</th><th>Work proxy</th><th>Mean pixel area</th><th>Tier changes</th><th>Sim ticks / hash</th></tr></thead><tbody id="comparison"><tr><td colspan="8">Run the comparison to populate model outputs.</td></tr></tbody></table></div>
+<div class="plot-head"><span>Modeled quality changes across the replay</span><span>Higher line = greater detail</span></div><canvas id="replay-chart" height="150" aria-label="Deterministic replay quality timelines"></canvas><p id="replay-detail" class="hint">Simulation checksum refers to the lab's deterministic tick probe, not the Bon3D campaign.</p>
+</section>
+<section class="notes"><div><h2>Scope and provenance</h2><p id="provenance">Frozen exterior scene records from Bon3D/R preview 2, source base f3363cf. The lab owns scheduling and device quality experiments only. No geometry packing, streaming, game saves, touch controls, audio or campaign logic.</p></div><div><h2>Observation boundary</h2><p>Built and checked with local synthetic tools. Browser access was denied; no browser, graphics device, real display cadence or handheld interaction was observed during creation. WebGPU/WebGL2 and actual-device acceptance remain open.</p></div></section>
+</main><footer>Frame lab v0.3 / 2026-12-01 <span>Standalone, offline, locally inspectable.</span></footer>
+<noscript>This offline lab needs JavaScript enabled. No internet connection is required.</noscript>
+<!-- FRAME_LAB_SCRIPT -->
+</body></html>

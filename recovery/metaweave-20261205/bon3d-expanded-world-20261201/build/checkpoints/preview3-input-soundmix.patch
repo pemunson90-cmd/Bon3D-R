@@ -1,0 +1,731 @@
+diff --git a/src/audio/audio.ts b/src/audio/audio.ts
+index 1bf8586..c09aea5 100644
+--- a/src/audio/audio.ts
++++ b/src/audio/audio.ts
+@@ -1,5 +1,7 @@
+ // All sound is synthesised at runtime with Web Audio: original note sequences, envelopes, noise and
+ // filters. No samples, no downloads (PDD §7.4, P13).
++import { GainFade } from './mix';
++
+ const NOTE: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+ function midi(tok: string): number {
+   const m = /^([A-G])([#b]?)(-?\d)$/.exec(tok);
+@@ -111,25 +113,36 @@ const VOICES: Record<string, { type: OscillatorType; f: number; spread: number;
+   'Count Overdraft': { type: 'square', f: 200, spread: 50, glide: -40, dur: 0.08 },
+ };
+ 
++interface MusicDeck { id: string; fade: GainFade; step: number; next: number }
++
+ export class AudioSys {
+   ctx: AudioContext | null = null;
+   private master!: GainNode; private musicBus!: GainNode; private sfxBus!: GainNode; private voiceBus!: GainNode;
+   private noise!: AudioBuffer;
+   private vol = { music: 0.7, sfx: 0.8, voice: 0.8 };
+-  private cur: { id: string; gain: GainNode; step: number; next: number } | null = null;
++  private musicVolume!: GainFade; private effectsVolume!: GainFade; private speechVolume!: GainFade;
++  private musicDuck!: GainFade; private musicScene!: GainFade; private output!: GainFade;
++  private sceneLevel = 1; private duckUntil = 0;
++  private cur: MusicDeck | null = null;
++  private decks: MusicDeck[] = [];
+   private timer: number | null = null;
+   private wantTrack = '';
+-  private glideGain: GainNode | null = null; private railGain: GainNode | null = null;
++  private glideGain: GainFade | null = null; private railGain: GainFade | null = null;
++  private railBus!: GainFade;
++  private railActive = false; private nextClack: number | null = null;
++  private suspended = false; private stopped = false; private suspending = false;
++  private effects = new Map<AudioScheduledSourceNode, number>(); private speech = new Map<AudioScheduledSourceNode, number>();
+   private revPhase = 0; private clackPhase = 0;
+   private lastSfx: Record<string, number> = {};
+   private r = 1;
+ 
+-  get running(): boolean { return !!this.ctx && this.ctx.state === 'running'; }
++  get running(): boolean { return !this.suspended && !!this.ctx && this.ctx.state === 'running'; }
+   /** Sound exists on this browser but has not started (no gesture yet, or the browser is holding it back). */
+-  get waiting(): boolean { return !this.running && typeof window !== 'undefined' && !!((window as any).AudioContext || (window as any).webkitAudioContext); }
++  get waiting(): boolean { return !this.suspended && !this.running && typeof window !== 'undefined' && !!((window as any).AudioContext || (window as any).webkitAudioContext); }
+ 
+   /** Call from a user gesture. Safe to call repeatedly. Returns whether audio is actually running. */
+   async unlock(): Promise<boolean> {
++    if (this.suspended) return false;
+     try {
+       if (!this.ctx) {
+         const AC = (window as any).AudioContext || (window as any).webkitAudioContext;
+@@ -138,35 +151,91 @@ export class AudioSys {
+         this.ctx = ctx;
+         this.master = ctx.createGain(); this.master.gain.value = 0.9;
+         const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 5; comp.attack.value = 0.004; comp.release.value = 0.2;
+-        this.master.connect(comp); comp.connect(ctx.destination);
++        this.output = new GainFade(ctx.createGain(), 0);
++        this.master.connect(comp); comp.connect(this.output.node); this.output.node.connect(ctx.destination);
+         this.musicBus = ctx.createGain(); this.sfxBus = ctx.createGain(); this.voiceBus = ctx.createGain();
++        this.musicVolume = new GainFade(ctx.createGain(), this.vol.music * 0.72);
++        this.effectsVolume = new GainFade(this.sfxBus, this.vol.sfx * 0.9);
++        this.speechVolume = new GainFade(this.voiceBus, this.vol.voice * 0.7);
++        this.musicDuck = new GainFade(ctx.createGain(), 1);
++        this.musicScene = new GainFade(ctx.createGain(), this.sceneLevel);
++        this.railBus = new GainFade(ctx.createGain(), 0); this.railBus.node.connect(this.sfxBus);
+         // a touch of slap-back so it doesn't sound like a bare oscillator
+         const delay = ctx.createDelay(0.5); delay.delayTime.value = 0.21; const fb = ctx.createGain(); fb.gain.value = 0.22; const wet = ctx.createGain(); wet.gain.value = 0.18;
+-        this.musicBus.connect(this.master); this.musicBus.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(this.master);
++        // Dry and wet both pass through state, duck and user volume, so zero really mutes music.
++        this.musicBus.connect(this.musicScene.node); this.musicBus.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(this.musicScene.node);
++        this.musicScene.node.connect(this.musicDuck.node); this.musicDuck.node.connect(this.musicVolume.node); this.musicVolume.node.connect(this.master);
+         this.sfxBus.connect(this.master); this.voiceBus.connect(this.master);
+         const len = ctx.sampleRate * 1.5; this.noise = ctx.createBuffer(1, len, ctx.sampleRate);
+         const d = this.noise.getChannelData(0); let s = 12345;
+         for (let i = 0; i < len; i++) { s = (s * 1664525 + 1013904223) >>> 0; d[i] = s / 2147483648 - 1; }
+-        this.applyVol();
++        ctx.onstatechange = () => {
++          if (ctx.state !== 'running') {
++            this.resetMotion(); this.stopTransients(this.effects); this.stopTransients(this.speech);
++            this.output.to(0, ctx.currentTime, 0);
++          }
++          else if (!this.suspended) this.output.to(1, ctx.currentTime, 0.04);
++        };
+         this.timer = window.setInterval(() => this.schedule(), 25);
+       }
+       if (this.ctx.state !== 'running') await this.ctx.resume();
+     } catch { return false; }
+-    if (this.running && this.wantTrack && (!this.cur || this.cur.id !== this.wantTrack)) this.music(this.wantTrack);
++    if (this.running) { this.output.to(1, this.ctx!.currentTime, 0.04); this.music(this.wantTrack); }
+     return this.running;
+   }
+-  suspend() { if (this.ctx && this.ctx.state === 'running') void this.ctx.suspend(); }
++  suspend(permanent = false) {
++    this.suspended = true; this.stopped ||= permanent;
++    if (!this.ctx) return;
++    const fade = this.ctx.state === 'running' ? 0.025 : 0;
++    this.resetMotion(fade); this.stopTransients(this.effects, fade); this.stopTransients(this.speech, fade);
++    this.lastSfx = {};
++    this.output.to(0, this.ctx.currentTime, fade);
++  }
+   // (asked for whatever the current state: a quick hide-and-show used to arrive while the suspend was still
+   //  settling, find the state still 'running', do nothing, and leave the game silent)
+-  resume() { if (this.ctx && this.ctx.state !== 'closed') void this.ctx.resume().catch(() => { /* needs a gesture */ }); }
++  resume() {
++    if (this.stopped) return;
++    this.suspended = false;
++    const ctx = this.ctx;
++    if (ctx && ctx.state !== 'closed') void ctx.resume().then(() => {
++      if (this.running) { this.output.to(1, ctx.currentTime, 0.04); this.music(this.wantTrack); }
++    }).catch(() => { /* needs a gesture */ });
++  }
+ 
+-  setVolumes(music: number, sfx: number, voice: number) { this.vol = { music, sfx, voice }; this.applyVol(); }
++  setVolumes(music: number, sfx: number, voice: number) {
++    const safe = (v: number) => Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 0;
++    this.vol = { music: safe(music), sfx: safe(sfx), voice: safe(voice) }; this.applyVol();
++    if (this.vol.sfx === 0) { this.resetMotion(0.05); this.stopTransients(this.effects, 0.05); }
++    if (this.vol.voice === 0) this.stopTransients(this.speech, 0.05);
++  }
+   private applyVol() {
+     if (!this.ctx) return;
+     const t = this.ctx.currentTime;
+-    this.musicBus.gain.setTargetAtTime(this.vol.music * 0.72, t, 0.05);
+-    this.sfxBus.gain.setTargetAtTime(this.vol.sfx * 0.9, t, 0.05);
+-    this.voiceBus.gain.setTargetAtTime(this.vol.voice * 0.7, t, 0.05);
++    this.musicVolume.to(this.vol.music * 0.72, t, 0.05);
++    this.effectsVolume.to(this.vol.sfx * 0.9, t, 0.05);
++    this.speechVolume.to(this.vol.voice * 0.7, t, 0.05);
++  }
++  setScene(level: number) {
++    if (!Number.isFinite(level)) return;
++    this.sceneLevel = Math.max(0, Math.min(1, level));
++    if (this.ctx) this.musicScene.to(this.sceneLevel, this.ctx.currentTime, 0.25);
++  }
++  private resetMotion(seconds = 0) {
++    this.railActive = false; this.nextClack = null; this.clackPhase = this.revPhase = 0;
++    if (!this.ctx) return;
++    const t = this.ctx.currentTime;
++    this.glideGain?.to(0, t, seconds); this.railGain?.to(0, t, seconds); this.railBus.to(0, t, seconds);
++  }
++  private watchTransient(source: AudioScheduledSourceNode, bus: AudioNode, end: number) {
++    const voices = bus === this.voiceBus ? this.speech : bus === this.sfxBus || bus === this.railBus.node ? this.effects : null;
++    if (!voices) return;
++    voices.set(source, end); source.onended = () => { voices.delete(source); };
++  }
++  private stopTransients(voices: Map<AudioScheduledSourceNode, number>, fade = 0) {
++    if (!this.ctx) return;
++    const stop = this.ctx.currentTime + fade;
++    for (const [source, end] of voices) if (end > stop) { source.stop(stop); voices.set(source, stop); }
++    if (voices === this.effects) { this.duckUntil = 0; this.musicDuck.to(1, this.ctx.currentTime, 0.25); }
+   }
+   private rnd() { this.r = (this.r * 1103515245 + 12345) >>> 0; return (this.r >>> 8) / 16777216; }
+ 
+@@ -185,9 +254,10 @@ export class AudioSys {
+     g.gain.linearRampToValueAtTime(0.0001, Math.max(t0 + a + d, t0 + dur) + r);
+     let node: AudioNode = osc;
+     if (o.lp) { const fl = ctx.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = o.lp; fl.Q.value = o.q ?? 0.7; node.connect(fl); node = fl; }
+-    if (o.vib) { const l = ctx.createOscillator(); l.frequency.value = 5.2; const lg = ctx.createGain(); lg.gain.value = o.vib; l.connect(lg); lg.connect(osc.detune); l.start(t0 + 0.08); l.stop(t0 + dur + r + 0.05); }
++    if (o.vib) { const l = ctx.createOscillator(); l.frequency.value = 5.2; const lg = ctx.createGain(); lg.gain.value = o.vib; l.connect(lg); lg.connect(osc.detune); l.start(t0 + 0.08); const end = t0 + dur + r + 0.05; l.stop(end); this.watchTransient(l, bus, end); }
+     node.connect(g); g.connect(bus);
+-    osc.start(t0); osc.stop(Math.max(t0 + a + d, t0 + dur) + r + 0.03);
++    const end = Math.max(t0 + a + d, t0 + dur) + r + 0.03;
++    osc.start(t0); osc.stop(end); this.watchTransient(osc, bus, end);
+   }
+   private nz(bus: AudioNode, t0: number, dur: number, vol: number, kind: BiquadFilterType, freq: number, q = 1, f2?: number, a = 0.002) {
+     const ctx = this.ctx!; if (vol <= 0) return;
+@@ -197,6 +267,7 @@ export class AudioSys {
+     const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + a); g.gain.exponentialRampToValueAtTime(0.0008, t0 + dur);
+     src.connect(fl); fl.connect(g); g.connect(bus);
+     src.start(t0, this.rnd() * 1.2); src.stop(t0 + dur + 0.03);
++    this.watchTransient(src, bus, t0 + dur + 0.03);
+   }
+   private rattle(bus: AudioNode, t0: number, n: number, vol: number, f = 2400, gap = 0.035) {
+     for (let i = 0; i < n; i++) this.nz(bus, t0 + i * gap * (0.8 + this.rnd() * 0.4), 0.03, vol * (0.7 + this.rnd() * 0.3), 'bandpass', f * (0.8 + this.rnd() * 0.5), 6);
+@@ -225,34 +296,66 @@ export class AudioSys {
+     }
+   }
+   private schedule() {
+-    const ctx = this.ctx, cur = this.cur;
+-    if (!ctx || !cur || ctx.state !== 'running') return;
+-    const tr = TRACKS[cur.id]; const stepDur = 60 / tr.bpm / 4;
+-    if (cur.next < ctx.currentTime - 0.3) cur.next = ctx.currentTime + 0.05; // recover after a suspend
+-    while (cur.next < ctx.currentTime + 0.14) {
+-      for (const p of tr.parts) {
+-        const s = cur.step % p.len;
+-        for (const e of p.evs) {
+-          if (e.step !== s) continue;
+-          if (e.drum) this.playDrum(cur.gain, e.drum, cur.next, p.vol); else this.playNote(cur.gain, p.inst, e.midi, cur.next, e.len * stepDur, p.vol);
++    const ctx = this.ctx;
++    if (!ctx || ctx.state !== 'running') return;
++    const t = ctx.currentTime;
++    if (this.suspended) {
++      if (t >= this.output.end && !this.suspending) {
++        this.suspending = true;
++        void ctx.suspend().catch(() => { /* output remains silent if suspension is refused */ })
++          .finally(() => { this.suspending = false; });
++      }
++      return;
++    }
++    this.music(this.wantTrack);
++    if (this.duckUntil && t >= this.duckUntil) { this.duckUntil = 0; this.musicDuck.to(1, t, 0.25); }
++    if (this.nextClack !== null && t >= this.nextClack) {
++      if (this.railActive && this.vol.sfx > 0) this.railClack(t, 0.5);
++      this.nextClack = null;
++    }
++    // Retire on the audio clock: hiding a tab must not disconnect a frozen fade early.
++    this.decks = this.decks.filter(deck => {
++      if (deck !== this.cur && t >= deck.fade.end) { deck.fade.node.disconnect(); return false; }
++      return true;
++    });
++    for (const deck of this.decks) {
++      const tr = TRACKS[deck.id], stepDur = 60 / tr.bpm / 4;
++      // Skip missed subdivisions after a stalled frame instead of bunching notes in the past.
++      if (deck.next < t) { const missed = Math.ceil((t - deck.next) / stepDur); deck.step += missed; deck.next += missed * stepDur; }
++      const horizon = deck === this.cur ? t + 0.14 : Math.min(t + 0.14, deck.fade.end);
++      while (deck.next < horizon) {
++        for (const p of tr.parts) {
++          const s = deck.step % p.len;
++          for (const e of p.evs) {
++            if (e.step !== s) continue;
++            if (e.drum) this.playDrum(deck.fade.node, e.drum, deck.next, p.vol);
++            else this.playNote(deck.fade.node, p.inst, e.midi, deck.next, e.len * stepDur, p.vol);
++          }
+         }
++        deck.step++; deck.next += stepDur;
+       }
+-      cur.step++; cur.next += stepDur;
+     }
+   }
+   /** Crossfades to a looping track. Remembered if audio is still locked. */
+   music(id: string) {
++    if (!Object.hasOwn(TRACKS, id)) return;
+     this.wantTrack = id;
+     const ctx = this.ctx;
+-    if (!ctx || !TRACKS[id] || (this.cur && this.cur.id === id)) return;
++    if (!this.running || !ctx || this.cur?.id === id) return;
+     const t = ctx.currentTime;
+-    if (this.cur) { const old = this.cur.gain; old.gain.cancelScheduledValues(t); old.gain.setValueAtTime(old.gain.value, t); old.gain.linearRampToValueAtTime(0.0001, t + 0.7); setTimeout(() => { try { old.disconnect(); } catch { /* gone */ } }, 1500); }
+-    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(1, t + 0.5); g.connect(this.musicBus);
+-    this.cur = { id, gain: g, step: 0, next: t + 0.12 };
++    let next = this.decks.find(deck => deck.id === id);
++    if (!next) {
++      const fade = new GainFade(ctx.createGain(), 0); fade.node.connect(this.musicBus);
++      next = { id, fade, step: 0, next: t + 0.03 }; this.decks.push(next);
++    }
++    // All envelopes share a duration, including interrupted ones. Their total gain stays <= 1.
++    for (const deck of this.decks) deck.fade.to(deck === next ? 1 : 0, t, 0.7);
++    this.cur = next;
+   }
+   private duck(sec: number) {
+-    if (!this.ctx) return; const t = this.ctx.currentTime, v = this.vol.music * 0.72;
+-    this.musicBus.gain.cancelScheduledValues(t); this.musicBus.gain.setTargetAtTime(v * 0.3, t, 0.04); this.musicBus.gain.setTargetAtTime(v, t + sec, 0.25);
++    if (!this.ctx) return; const t = this.ctx.currentTime;
++    this.duckUntil = Math.max(this.duckUntil, t + sec);
++    this.musicDuck.to(0.3, t, 0.04);
+   }
+   private seq(bus: AudioNode, inst: string, notes: string, stepDur: number, vol: number, t0: number) {
+     const p = part(inst, vol, notes);
+@@ -263,11 +366,11 @@ export class AudioSys {
+   /** `gain` lets callers attenuate by distance. Rapid repeats of the same id are dropped. */
+   sfx(id: string, gain = 1) {
+     const ctx = this.ctx;
+-    if (!ctx || ctx.state !== 'running' || gain <= 0.02) return;
++    if (!ctx || !this.running || this.vol.sfx === 0 || !Number.isFinite(gain) || gain <= 0.02) return;
+     const t = ctx.currentTime + 0.005, b = this.sfxBus;
+     if (this.lastSfx[id] && t - this.lastSfx[id] < 0.04) return;
+     this.lastSfx[id] = t;
+-    const v = gain;
++    const v = Math.min(1, gain);
+     switch (id) {
+       case 'jump': this.tone(b, 'triangle', 300, t, 0.09, 0.3 * v, { f2: 620, a: 0.004, s: 0.5 }); this.rattle(b, t, 2, 0.14 * v); break;
+       case 'flap': this.nz(b, t, 0.2, 0.4 * v, 'bandpass', 700, 0.8, 1800); this.tone(b, 'triangle', 420, t, 0.1, 0.22 * v, { f2: 760 }); break;
+@@ -341,7 +444,7 @@ export class AudioSys {
+ 
+   /** Per-character speech blips (Rare-style gibberish, synthesised). */
+   chirp(who: string) {
+-    const ctx = this.ctx; if (!ctx || ctx.state !== 'running') return;
++    const ctx = this.ctx; if (!ctx || !this.running || this.vol.voice === 0) return;
+     const t = ctx.currentTime + 0.003;
+     if (who === 'You') { this.rattle(this.voiceBus, t, 2, 0.3, 2400 + this.rnd() * 1200, 0.025); return; }
+     const vdef = VOICES[who];
+@@ -352,19 +455,30 @@ export class AudioSys {
+ 
+   /** Continuous sounds driven by state each frame. */
+   loops(dt: number, s: { charging: boolean; charge: number; gliding: boolean; rail: boolean; railSpeed: number }) {
+-    const ctx = this.ctx; if (!ctx || ctx.state !== 'running') return;
++    const ctx = this.ctx; if (!ctx || !this.running) return;
+     const t = ctx.currentTime;
+-    if (s.charging) { this.revPhase += dt * (9 + 30 * s.charge); if (this.revPhase > 1) { this.revPhase = 0; this.nz(this.sfxBus, t, 0.03, 0.22, 'bandpass', 1500 + 1500 * s.charge, 5); } }
+-    const mkLoop = (kind: BiquadFilterType, f: number): GainNode => {
++    const effectsOn = this.vol.sfx > 0;
++    if (s.charging && effectsOn) { this.revPhase += dt * (9 + 30 * s.charge); if (this.revPhase > 1) { this.revPhase = 0; this.nz(this.sfxBus, t, 0.03, 0.22, 'bandpass', 1500 + 1500 * s.charge, 5); } }
++    else this.revPhase = 0;
++    const mkLoop = (kind: BiquadFilterType, f: number, bus: AudioNode): GainFade => {
+       const src = ctx.createBufferSource(); src.buffer = this.noise; src.loop = true;
+       const fl = ctx.createBiquadFilter(); fl.type = kind; fl.frequency.value = f; fl.Q.value = 0.6;
+-      const g = ctx.createGain(); g.gain.value = 0; src.connect(fl); fl.connect(g); g.connect(this.sfxBus); src.start();
+-      return g;
++      const fade = new GainFade(ctx.createGain(), 0); src.connect(fl); fl.connect(fade.node); fade.node.connect(bus); src.start();
++      return fade;
+     };
+-    if (!this.glideGain) this.glideGain = mkLoop('bandpass', 900);
+-    if (!this.railGain) this.railGain = mkLoop('lowpass', 260);
+-    this.glideGain.gain.setTargetAtTime(s.gliding ? 0.14 : 0, t, 0.08);
+-    this.railGain.gain.setTargetAtTime(s.rail ? 0.22 * Math.min(1, s.railSpeed / 8) : 0, t, 0.1);
+-    if (s.rail && s.railSpeed > 0.5) { this.clackPhase += dt * s.railSpeed / 2.2; if (this.clackPhase > 1) { this.clackPhase = 0; this.sfx('clack', 0.7); setTimeout(() => this.sfx('clack', 0.5), 90); } }
++    if (!this.glideGain) this.glideGain = mkLoop('bandpass', 900, this.sfxBus);
++    if (!this.railGain) this.railGain = mkLoop('lowpass', 260, this.railBus.node);
++    this.glideGain.to(s.gliding && effectsOn ? 0.14 : 0, t, 0.08);
++    this.railActive = s.rail && effectsOn;
++    this.railBus.to(this.railActive ? 1 : 0, t, 0.08);
++    this.railGain.to(this.railActive ? 0.22 * Math.max(0, Math.min(1, s.railSpeed / 8)) : 0, t, 0.1);
++    if (this.railActive && s.railSpeed > 0.5) {
++      this.clackPhase += dt * s.railSpeed / 2.2;
++      if (this.clackPhase > 1) { this.clackPhase = 0; this.railClack(t, 0.7); this.nextClack = t + 0.09; }
++    } else { this.clackPhase = 0; this.nextClack = null; }
++  }
++  private railClack(t: number, v: number) {
++    this.tone(this.railBus.node, 'square', 180, t, 0.015, 0.2 * v, { lp: 1200, s: 0.2, d: 0.03 });
++    this.nz(this.railBus.node, t, 0.04, 0.2 * v, 'bandpass', 1400, 2);
+   }
+ }
+diff --git a/src/audio/mix.ts b/src/audio/mix.ts
+new file mode 100644
+index 0000000..1956e0a
+--- /dev/null
++++ b/src/audio/mix.ts
+@@ -0,0 +1,59 @@
++/** Linear gain automation with an explicit audio-clock value when a fade is interrupted. */
++export class GainFade {
++  private from: number;
++  private start = 0;
++  end = 0;
++  target: number;
++
++  constructor(readonly node: GainNode, initial: number) {
++    this.from = this.target = initial;
++    node.gain.value = initial;
++  }
++
++  valueAt(time: number): number {
++    if (time >= this.end) return this.target;
++    if (time <= this.start) return this.from;
++    return this.from + (this.target - this.from) * (time - this.start) / (this.end - this.start);
++  }
++
++  to(value: number, time: number, seconds: number) {
++    if (value === this.target && seconds > 0) return;
++    const held = this.valueAt(time), param = this.node.gain;
++    param.cancelScheduledValues(time);
++    param.setValueAtTime(held, time);
++    if (seconds > 0) param.linearRampToValueAtTime(value, time + seconds);
++    else param.setValueAtTime(value, time);
++    this.from = held; this.start = time; this.end = time + seconds; this.target = value;
++  }
++}
++
++export interface AudioScene {
++  title: boolean;
++  menu: boolean;
++  mode: string;
++  zone: string;
++  boss: string | null;
++  reunited: boolean;
++}
++
++/** Keep preview 1's cue priority and compositions; only trim the mix for the current activity. */
++export function audioCue(s: AudioScene): { track: string; level: number } {
++  let track: string;
++  if (s.title) track = 'title';
++  else if (s.mode === 'cutscene') track = 'hollow';
++  else if (s.boss) track = 'boss_' + s.boss;
++  else if (s.mode === 'rail') track = 'rail';
++  else if (s.mode === 'complete') track = 'reunion';
++  else switch (s.zone) {
++    case 'town': case 'yard': case 'pub': track = 'town'; break;
++    case 'commons': track = 'arena'; break;
++    case 'attic': track = 'hollow'; break;
++    case 'works': case 'belfry': case 'terraces': track = 'works'; break;
++    case 'hollow': case 'threshold': track = s.reunited ? 'reunion' : 'hollow'; break;
++    case 'rail': track = 'rail'; break;
++    default: track = 'arena';
++  }
++  const level = s.title ? 1 : s.menu ? 0.65 : s.mode === 'cutscene' ? 1 : s.boss ? 0.9
++    : s.mode === 'rail' ? 0.92 : s.zone === 'pub' || s.zone === 'attic' ? 0.9 : 1;
++  return { track, level };
++}
+diff --git a/src/build.ts b/src/build.ts
+index 43a9238..a72d9b8 100644
+--- a/src/build.ts
++++ b/src/build.ts
+@@ -1,2 +1,2 @@
+ // This identity describes the local artifact, independently of the public deployment.
+-export const BUILD_ID = 'v0.2B preview 1 | 2026-12-01';
++export const BUILD_ID = 'v0.2B preview 1 + sound mix candidate | 2026-12-01';
+diff --git a/src/main.ts b/src/main.ts
+index 2ea49fc..a9253bd 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -9,6 +9,7 @@ import { CameraRig } from './render/camera';
+ import { Input } from './input/input';
+ import { touchButtons } from './input/touch-layout';
+ import { AudioSys } from './audio/audio';
++import { audioCue } from './audio/mix';
+ import { UI, App } from './ui/ui';
+ import { loadSettings, saveSettings } from './ui/settings';
+ 
+@@ -116,7 +117,7 @@ async function boot() {
+   input.onPad = (on, id) => ui.toast(on ? `Controller connected: ${id.split('(')[0].trim()}` : 'Controller disconnected.', 'sys');
+   gfx.onLost = msg => {
+     // stop everything under the message: the frame loop, the simulation and the sound
+-    gfx.renderer.setAnimationLoop(null); audio.suspend(); input.releaseAll();
++    gfx.renderer.setAnimationLoop(null); audio.suspend(true); input.releaseAll();
+     ui.fatal(msg + ' The game needs a reload to get its graphics device back.');
+   };
+ 
+@@ -184,24 +185,6 @@ async function boot() {
+     ui.setCaption(cap);
+   }
+ 
+-  function musicFor(): string {
+-    if (state === 'title') return 'title';
+-    if (game.mode === 'cutscene') return 'hollow';
+-    const b = game.activeBoss();
+-    if (b) return 'boss_' + b.id;
+-    if (game.mode === 'rail') return 'rail';
+-    if (game.mode === 'complete') return 'reunion';
+-    switch (game.zone) {
+-      case 'town': case 'yard': case 'pub': return 'town';
+-      case 'commons': return 'arena';
+-      case 'attic': return 'hollow';
+-      case 'works': case 'belfry': case 'terraces': return 'works';
+-      case 'hollow': case 'threshold': return game.defeated.has('lilith') ? 'reunion' : 'hollow';
+-      case 'rail': return 'rail';
+-      default: return 'arena';
+-    }
+-  }
+-
+   function frame(forceDt?: number) {
+     const now = performance.now();
+     let dt = (now - last) / 1000; last = now;
+@@ -265,7 +248,9 @@ async function boot() {
+     input.wantPointerLock = inGame && !ui.menuOpen && game.mode !== 'choice' && game.mode !== 'complete';
+     if (!input.wantPointerLock && document.pointerLockElement === canvas) document.exitPointerLock();
+ 
+-    audio.music(musicFor());
++    const cue = audioCue({ title: state === 'title', menu: ui.menuOpen, mode: game.mode,
++      zone: game.zone, boss: game.activeBoss()?.id ?? null, reunited: game.defeated.has('lilith') });
++    audio.music(cue.track); audio.setScene(cue.level);
+     const p = game.player;
+     audio.loops(dt, { charging: inGame && !ui.menuOpen && p.charging, charge: p.charge, gliding: inGame && !ui.menuOpen && p.gliding, rail: inGame && !ui.menuOpen && game.mode === 'rail', railSpeed: game.cart.speed });
+     ui.setNotice(audio.waiting && !document.hidden ? 'Sound is waiting for one tap, click or key press.' : '', unlock, inGame);
+diff --git a/tests/audio-mix.test.ts b/tests/audio-mix.test.ts
+new file mode 100644
+index 0000000..fcfe250
+--- /dev/null
++++ b/tests/audio-mix.test.ts
+@@ -0,0 +1,271 @@
++import { afterEach, beforeEach, expect, it, vi } from 'vitest';
++import { AudioSys } from '../src/audio/audio';
++import { audioCue, type AudioScene, type GainFade } from '../src/audio/mix';
++import { defaultSettings } from '../src/ui/settings';
++
++// A recording graph, not a DSP renderer: evaluate gain automation and connections only.
++// It cannot establish clipping, timbre, perceived loudness, browser support or listening quality.
++type Event = { kind: 'set' | 'linear' | 'exponential'; value: number; time: number };
++class Param {
++  private initial = 1;
++  events: Event[] = [];
++  constructor(private clock: Context) {}
++  set value(value: number) { this.initial = value; }
++  get value() { return this.at(this.clock.currentTime); }
++  at(time: number) {
++    let value = this.initial, previous = 0;
++    for (const event of this.events) {
++      if (time < event.time) {
++        if (event.kind === 'set') return value;
++        const portion = (time - previous) / (event.time - previous);
++        return event.kind === 'linear' ? value + (event.value - value) * portion
++          : value * Math.pow(event.value / value, portion);
++      }
++      value = event.value; previous = event.time;
++    }
++    return value;
++  }
++  cancelScheduledValues(time: number) { this.events = this.events.filter(event => event.time < time); return this; }
++  setValueAtTime(value: number, time: number) { return this.add('set', value, time); }
++  linearRampToValueAtTime(value: number, time: number) { return this.add('linear', value, time); }
++  exponentialRampToValueAtTime(value: number, time: number) { return this.add('exponential', value, time); }
++  private add(kind: Event['kind'], value: number, time: number) {
++    expect(Number.isFinite(value) && Number.isFinite(time)).toBe(true);
++    this.events.push({ kind, value, time }); this.events.sort((a, b) => a.time - b.time); return this;
++  }
++}
++class Node {
++  connections: (Node | Param)[] = [];
++  gain: Param; frequency: Param; detune: Param; Q: Param; delayTime: Param;
++  threshold: Param; ratio: Param; attack: Param; release: Param;
++  type = ''; loop = false; buffer: unknown; started: number | null = null; stopped: number | null = null;
++  constructor(readonly kind: string, private clock: Context) {
++    this.gain = new Param(clock); this.frequency = new Param(clock); this.detune = new Param(clock);
++    this.Q = new Param(clock); this.delayTime = new Param(clock); this.threshold = new Param(clock);
++    this.ratio = new Param(clock); this.attack = new Param(clock); this.release = new Param(clock);
++  }
++  connect(node: Node | Param) { this.connections.push(node); return node; }
++  disconnect() { this.connections = []; }
++  start(time = this.clock.currentTime) { this.started = time; }
++  stop(time: number) { this.stopped = time; }
++}
++class Context {
++  currentTime = 0; sampleRate = 48000; state = 'suspended';
++  onstatechange: (() => void) | null = null;
++  nodes: Node[] = [];
++  destination = this.node('destination');
++  private operations = Promise.resolve();
++  private node(kind: string) { const node = new Node(kind, this); this.nodes.push(node); return node; }
++  createGain() { return this.node('gain'); }
++  createDynamicsCompressor() { return this.node('compressor'); }
++  createDelay() { return this.node('delay'); }
++  createBiquadFilter() { return this.node('filter'); }
++  createOscillator() { return this.node('oscillator'); }
++  createBufferSource() { return this.node('buffer'); }
++  createBuffer(_channels: number, length: number) { return { getChannelData: () => new Float32Array(length) }; }
++  suspend() { return this.transition('suspended'); }
++  resume() { return this.transition('running'); }
++  private transition(state: string) {
++    this.operations = this.operations.then(() => { this.state = state; this.onstatechange?.(); });
++    return this.operations;
++  }
++}
++
++interface Deck { id: string; fade: GainFade; next: number; step: number }
++interface Graph {
++  decks: Deck[]; cur: Deck | null;
++  musicVolume: GainFade; musicScene: GainFade; musicDuck: GainFade; output: GainFade;
++  effectsVolume: GainFade; speechVolume: GainFade; railBus: GainFade;
++  glideGain: GainFade | null; railGain: GainFade | null;
++}
++let audio: AudioSys, graph: Graph, ctx: Context;
++beforeEach(() => {
++  vi.useFakeTimers();
++  ctx = new Context();
++  vi.stubGlobal('window', { AudioContext: function () { return ctx; }, setInterval });
++  audio = new AudioSys(); graph = audio as unknown as Graph;
++});
++afterEach(() => { vi.clearAllTimers(); vi.useRealTimers(); vi.unstubAllGlobals(); });
++function tick(time: number) { ctx.currentTime = time; vi.advanceTimersByTime(25); }
++async function settled() { for (let i = 0; i < 8; i++) await Promise.resolve(); }
++const stopped = { charging: false, charge: 0, gliding: false, rail: false, railSpeed: 0 };
++const rail = { ...stopped, rail: true, railSpeed: 10 };
++const level = (fade: GainFade) => fade.node.gain.value;
++const sources = () => ctx.nodes.filter(node => node.kind === 'oscillator' || node.kind === 'buffer');
++
++// Enumerate simple signal paths. Feedback cycles are excluded; their output still crosses these gates.
++function pathGains(node: Node, seen = new Set<Node>()): number[] {
++  if (node === ctx.destination) return [1];
++  if (seen.has(node)) return [];
++  const visited = new Set(seen).add(node), gain = node.kind === 'gain' ? node.gain.value : 1;
++  return node.connections.flatMap(next => next instanceof Node ? pathGains(next, visited).map(v => gain * v) : []);
++}
++
++it('keeps all preview cue priorities and defaults, with independent indoor/combat/transit/menu trims', () => {
++  const base: AudioScene = { title: false, menu: false, mode: 'play', zone: 'town', boss: null, reunited: false };
++  const zones: Record<string, string> = { town: 'town', yard: 'town', pub: 'town', commons: 'arena', attic: 'hollow',
++    works: 'works', belfry: 'works', terraces: 'works', hollow: 'hollow', threshold: 'hollow', rail: 'rail', arena: 'arena' };
++  for (const [zone, track] of Object.entries(zones)) expect(audioCue({ ...base, zone }).track).toBe(track);
++  expect(audioCue({ ...base, zone: 'pub' })).toEqual({ track: 'town', level: 0.9 });
++  expect(audioCue({ ...base, zone: 'attic' })).toEqual({ track: 'hollow', level: 0.9 });
++  expect(audioCue({ ...base, mode: 'rail' })).toEqual({ track: 'rail', level: 0.92 });
++  for (const boss of ['francis', 'bat', 'lilith']) {
++    expect(audioCue({ ...base, boss, mode: 'rail' })).toEqual({ track: `boss_${boss}`, level: 0.9 });
++    expect(audioCue({ ...base, boss, menu: true })).toEqual({ track: `boss_${boss}`, level: 0.65 });
++  }
++  expect(audioCue({ ...base, mode: 'cutscene', boss: 'francis' })).toEqual({ track: 'hollow', level: 1 });
++  expect(audioCue({ ...base, mode: 'complete' }).track).toBe('reunion');
++  expect(audioCue({ ...base, zone: 'threshold', reunited: true }).track).toBe('reunion');
++  expect(audioCue({ ...base, title: true, menu: true, boss: 'bat' })).toEqual({ track: 'title', level: 1 });
++  expect(defaultSettings()).toMatchObject({ music: 0.7, sfx: 0.8, voice: 0.8, renderScale: 1, retro: false });
++});
++
++it('remembers locked settings and cue without an initial unity-volume burst or duplicate graph', async () => {
++  audio.setVolumes(0, 0, 0); audio.setScene(0.9); audio.music('town');
++  expect(audio.ctx).toBeNull(); expect(audio.waiting).toBe(true);
++  expect(await audio.unlock()).toBe(true);
++  expect(graph.cur?.id).toBe('town');
++  expect(level(graph.musicVolume)).toBe(0); expect(level(graph.effectsVolume)).toBe(0);
++  expect(level(graph.speechVolume)).toBe(0); expect(level(graph.musicScene)).toBe(0.9);
++  const count = ctx.nodes.length;
++  audio.sfx('complete'); audio.chirp('Lilith'); await audio.unlock();
++  expect(ctx.nodes).toHaveLength(count); expect(vi.getTimerCount()).toBe(1);
++  audio.music('constructor'); expect(graph.cur?.id).toBe('town');
++});
++
++it('routes both dry and echo through mute, and a pending fanfare recovery cannot restore stale volume', async () => {
++  audio.music('town'); await audio.unlock(); tick(1);
++  const deck = graph.cur!.fade.node as unknown as Node;
++  const delay = ctx.nodes.find(node => node.kind === 'delay')!;
++  expect(pathGains(deck)).toHaveLength(2);
++  expect(pathGains(deck)[0]).toBeCloseTo(0.7 * 0.72 * 0.9);
++  expect(pathGains(deck)[1]).toBeCloseTo(0.7 * 0.72 * 0.9 * 0.18);
++  audio.sfx('complete'); tick(2); audio.sfx('boss_hit');
++  tick(2.6); expect(level(graph.musicDuck)).toBeCloseTo(0.3); // short hit must not shorten the completion duck
++  audio.setVolumes(0, 0.8, 0.8); tick(3);
++  expect(pathGains(deck)).toEqual([0, 0]); expect(pathGains(delay)).toEqual([0]);
++  tick(5.1); tick(5.5);
++  expect(level(graph.musicDuck)).toBe(1); expect(pathGains(delay)).toEqual([0]);
++  audio.setVolumes(0.4, 0.8, 0.8); tick(5.6);
++  expect(level(graph.musicVolume)).toBeCloseTo(0.4 * 0.72);
++  expect(level(graph.effectsVolume)).toBeCloseTo(0.8 * 0.9);
++  expect(level(graph.speechVolume)).toBeCloseTo(0.8 * 0.7);
++});
++
++it('holds current gains across interrupted slider, scene and duck ramps without rewriting other stages', async () => {
++  await audio.unlock(); tick(1);
++  audio.setVolumes(0, 0.8, 0.8); ctx.currentTime = 1.02;
++  const before = level(graph.musicVolume); audio.setVolumes(0.9, 0.8, 0.8);
++  expect(level(graph.musicVolume)).toBeCloseTo(before);
++  audio.setScene(0.65); tick(1.12);
++  const scene = level(graph.musicScene); audio.setScene(0.9);
++  expect(level(graph.musicScene)).toBeCloseTo(scene);
++  audio.sfx('boss_hit'); tick(1.2); audio.setVolumes(0.5, 0, 0);
++  expect(level(graph.musicDuck)).toBeCloseTo(0.3);
++  tick(1.7); tick(2);
++  expect(level(graph.musicVolume)).toBeCloseTo(0.5 * 0.72);
++  expect(level(graph.musicScene)).toBe(0.9); expect(level(graph.musicDuck)).toBe(1);
++  const count = sources().length; audio.sfx('complete'); audio.chirp('Francis');
++  expect(sources()).toHaveLength(count); expect(graph.musicDuck.target).toBe(1);
++});
++
++it('keeps rapid track crossfades within unity, continues outgoing phrases, and retires them on the audio clock', async () => {
++  audio.music('hollow'); await audio.unlock(); tick(1);
++  const old = graph.cur!, step = old.step;
++  audio.music('town'); tick(1.3);
++  expect(old.step).toBeGreaterThan(step); expect(old.fade.node.gain.value).toBeGreaterThan(0);
++  const ids = ['town', 'hollow', 'arena', 'rail', 'boss_francis', 'boss_bat', 'boss_lilith', 'reunion', 'title', 'works'];
++  for (let i = 0; i < 120; i++) {
++    tick(1.31 + i * 0.025); audio.music(ids[i % ids.length]);
++    const total = graph.decks.reduce((sum, deck) => sum + level(deck.fade), 0);
++    expect(total).toBeGreaterThanOrEqual(0); expect(total).toBeLessThanOrEqual(1.000001);
++    expect(graph.decks.length).toBeLessThanOrEqual(ids.length);
++  }
++  const current = graph.cur; audio.music(current!.id); audio.setScene(0.9);
++  expect(graph.cur).toBe(current); // town/pub and menu level changes do not restart the phrase
++  tick(5.5); expect(graph.decks).toEqual([current]); expect(level(current!.fade)).toBe(1);
++  expect((old.fade.node as unknown as Node).connections).toHaveLength(0);
++});
++
++it('skips missed subdivisions after a scheduling stall instead of bunching old notes', async () => {
++  audio.music('boss_lilith'); await audio.unlock(); tick(0.1);
++  let resumedCount = 0;
++  for (const time of [12, 12.12, 12.24, 12.36]) {
++    const count = sources().length; tick(time);
++    const resumed = sources().slice(count); resumedCount += resumed.length;
++    for (const node of resumed) expect(node.started).toBeGreaterThanOrEqual(time);
++  }
++  expect(resumedCount).toBeGreaterThan(0); expect(resumedCount).toBeLessThan(40);
++});
++
++it('cancels the second rail clack on exit, stop and mute, and reuses continuous sources', async () => {
++  await audio.unlock(); audio.loops(0.3, rail);
++  const first = sources().length;
++  ctx.currentTime = 0.04; audio.loops(0.016, stopped); tick(0.3);
++  expect(sources()).toHaveLength(first); expect(level(graph.railBus)).toBe(0);
++  audio.loops(0.3, rail); const second = sources().length;
++  audio.setVolumes(0.7, 0, 0.8); tick(0.5);
++  expect(sources()).toHaveLength(second); expect(level(graph.railBus)).toBe(0);
++  audio.setVolumes(0.7, 0.8, 0.8); audio.loops(0.3, rail); const third = sources().length;
++  audio.loops(0.016, { ...rail, railSpeed: 0 }); tick(0.7);
++  expect(sources()).toHaveLength(third);
++  const buffers = ctx.nodes.filter(node => node.kind === 'buffer' && node.stopped === null);
++  expect(buffers).toHaveLength(2);
++  audio.loops(0.3, rail); const fourth = sources().length; tick(0.8);
++  expect(sources().length).toBeGreaterThan(fourth); // an uninterrupted pair still has its second clack
++});
++
++it('cancels queued fanfare and speech sources on their own mute or suspension without reviving them', async () => {
++  await audio.unlock(); tick(1);
++  audio.sfx('complete'); const effects = sources().slice();
++  audio.chirp('Lilith'); const speech = sources().slice(effects.length);
++  expect(effects.some(node => node.started! > 2)).toBe(true);
++  audio.setVolumes(0.7, 0, 0.8);
++  for (const node of effects) expect(node.stopped).toBeLessThanOrEqual(1.05);
++  expect(speech.some(node => node.stopped! > 1.05)).toBe(true);
++  tick(1.1); audio.setVolumes(0.7, 0.8, 0);
++  for (const node of speech) expect(node.stopped).toBeLessThanOrEqual(1.15);
++  audio.setVolumes(0.7, 0.8, 0.8); audio.sfx('acquire');
++  const all = sources(); audio.suspend();
++  for (const node of all) expect(node.stopped).toBeLessThanOrEqual(1.125);
++  tick(1.14); await settled(); audio.resume(); await settled(); tick(1.2);
++  for (const node of all) expect(node.stopped).toBeLessThanOrEqual(1.125);
++  expect(graph.musicDuck.target).toBe(1);
++});
++
++it('fades to silence before suspension, retains frozen track fades, and resumes only the latest cue', async () => {
++  audio.music('town'); await audio.unlock(); tick(1); audio.music('hollow'); tick(1.1);
++  audio.loops(0.3, { ...rail, gliding: true }); audio.suspend();
++  const retired = graph.decks.find(deck => deck.id === 'town')!;
++  expect(await audio.unlock()).toBe(false); expect(audio.waiting).toBe(false);
++  tick(1.14); await settled(); expect(ctx.state).toBe('suspended'); expect(level(graph.output)).toBe(0);
++  vi.advanceTimersByTime(10000);
++  expect((retired.fade.node as unknown as Node).connections).toHaveLength(1);
++  const count = sources().length; audio.music('rail'); audio.sfx('hurt'); audio.chirp('Lilith'); audio.loops(1, rail);
++  expect(sources()).toHaveLength(count); expect(graph.cur!.id).toBe('hollow');
++  audio.resume(); await settled(); expect(audio.running).toBe(true); expect(graph.cur!.id).toBe('rail');
++  tick(1.2); expect(level(graph.output)).toBe(1);
++  expect(level(graph.railGain!)).toBe(0); expect(level(graph.glideGain!)).toBe(0); expect(level(graph.railBus)).toBe(0);
++  tick(2); expect(graph.decks).toHaveLength(1);
++});
++
++it('handles quick hide/show and pending suspend races, and keeps fatal suspension silent', async () => {
++  await audio.unlock(); tick(1);
++  audio.suspend(); audio.resume(); await settled(); tick(1.1);
++  expect(audio.running).toBe(true); expect(level(graph.output)).toBe(1);
++  audio.suspend(); tick(1.14); audio.resume(); await settled(); tick(1.2);
++  expect(audio.running).toBe(true); expect(level(graph.output)).toBe(1);
++  audio.suspend(true); tick(1.24); await settled(); audio.resume();
++  expect(await audio.unlock()).toBe(false); expect(audio.running).toBe(false); expect(audio.waiting).toBe(false);
++  expect(level(graph.output)).toBe(0);
++});
++
++it('clears movement loops on external interruption and keeps the gesture notice on resume rejection', async () => {
++  await audio.unlock(); audio.loops(0.3, rail); tick(0.1);
++  ctx.state = 'interrupted'; ctx.onstatechange?.();
++  expect(level(graph.railBus)).toBe(0); expect(level(graph.output)).toBe(0); expect(audio.waiting).toBe(true);
++  const resume = vi.spyOn(ctx, 'resume').mockRejectedValueOnce(new Error('gesture needed'));
++  expect(await audio.unlock()).toBe(false); expect(audio.waiting).toBe(true);
++  resume.mockRestore(); expect(await audio.unlock()).toBe(true); tick(0.2);
++  expect(level(graph.output)).toBe(1); expect(level(graph.railBus)).toBe(0);
++});

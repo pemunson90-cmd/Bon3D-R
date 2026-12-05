@@ -1,0 +1,108 @@
+{
+  "baseline": "28221a29f24beb0fadc31a29c8286bee94a17c3d",
+  "branch": "codex/bon3d-atmosphere-20261201",
+  "candidate": "B4 atmosphere candidate 1",
+  "committed": false,
+  "files": [
+    {
+      "path": "build/Bon3D-R-B4-atmosphere-candidate.html",
+      "bytes": 1169405,
+      "sha256": "a00d540d688faf048a424e2cc7d880e308bd90a82e7ba6e5d0c418898a628108"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 19521,
+      "sha256": "627625c535c2aa0a6ec7f2ca7470e098a8a110eb92effd4a961bce51bfa834c5"
+    },
+    {
+      "path": "DESIGN_BASELINE.md",
+      "bytes": 6963,
+      "sha256": "d6aa033f66a13df6c8a8ec17bdc98c9bac678502378685161d9ae459057d48a3"
+    },
+    {
+      "path": "docs/B4_ATMOSPHERE.md",
+      "bytes": 9746,
+      "sha256": "51d8ec5bc125862466fa3a1224c63a382994ed11f3ca2052f6ee9cef856ea7f4"
+    },
+    {
+      "path": "docs/CONTINUITY.md",
+      "bytes": 3636,
+      "sha256": "e4616ded6a3fd6e736023813ecaa6bdccb9b07daac2f5bbc291527035aa83091"
+    },
+    {
+      "path": "docs/HANDOFF.md",
+      "bytes": 12405,
+      "sha256": "a61dd48d10bc1b13f4bb66a5344b36fd3c3d22357de7c17cfd11403cea5afc58"
+    },
+    {
+      "path": "LICENSES.md",
+      "bytes": 2309,
+      "sha256": "5587052e23e0012d5c84c199b32e2bd1136e780f99ebba06d4d010132096a965"
+    },
+    {
+      "path": "QA_REPORT.md",
+      "bytes": 24577,
+      "sha256": "837fa05a2829c1796ce38fbf4f1b0c6eec19d433a09d7e90be20ae8502c4fed6"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7097,
+      "sha256": "a8931830efe35e8094d273f9fba8593cf9263fda36608984200d5ec7100c73a1"
+    },
+    {
+      "path": "scripts/single-file.mjs",
+      "bytes": 1349,
+      "sha256": "d5acb53dd172448d58fcbc93f4899be88173772e98dd6a0c553f3f696f15f507"
+    },
+    {
+      "path": "src/atmosphere/atmosphere.ts",
+      "bytes": 1604,
+      "sha256": "9c44e76df0343aa0674fac6d2d2a0952c6ab5143b562a1cbc8725e79e51a5731"
+    },
+    {
+      "path": "src/atmosphere/comparison.ts",
+      "bytes": 1556,
+      "sha256": "7508e75fb9d550b75d2c13af943dc2ca679214d43f9b9e25ed66ee5e8d6f68c6"
+    },
+    {
+      "path": "src/atmosphere/regions.ts",
+      "bytes": 2445,
+      "sha256": "97ba9d7855f4044913434d1642b11b7f3c01cffd2c36fd2a582b0405d96f5f05"
+    },
+    {
+      "path": "src/atmosphere/sound.ts",
+      "bytes": 5923,
+      "sha256": "632e8f12fb627a21acd379933d755299b5bc8b8d83aad777bf3eecf8a0470e0d"
+    },
+    {
+      "path": "src/atmosphere/view.ts",
+      "bytes": 2000,
+      "sha256": "9ec7f61927871aa2c4e883965b98269ea09dc2034c7ceb25c9637eb579309c43"
+    },
+    {
+      "path": "src/main.ts",
+      "bytes": 17761,
+      "sha256": "f8630ebd94e8024ccd4cf53e381fa7e648b07a76dd32bc6f62070b407ca48cb3"
+    },
+    {
+      "path": "src/ui/settings.ts",
+      "bytes": 2305,
+      "sha256": "a05e8bdb6e316f666e5f4c5057042da51f388bacab6a03e52af6148b0b8f6dd4"
+    },
+    {
+      "path": "src/ui/style.css",
+      "bytes": 17101,
+      "sha256": "4ab278479ea619f9082e9e26af78e05e5494c7f1e00b99d775abe997ab72f178"
+    },
+    {
+      "path": "src/ui/ui.ts",
+      "bytes": 35237,
+      "sha256": "83b16f2656ed476d9e424e491b2af7609f01b4a8ae60c4d38f9a230737058dd4"
+    },
+    {
+      "path": "tests/atmosphere.test.ts",
+      "bytes": 9010,
+      "sha256": "e410ca2d2b70d25990989d0f9c4ff7d8446b184128b7a6a1c65df4aedaa0e0c2"
+    }
+  ]
+}

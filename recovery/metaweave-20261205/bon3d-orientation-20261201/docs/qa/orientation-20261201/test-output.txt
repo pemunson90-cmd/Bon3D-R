@@ -1,0 +1,13 @@
+
+> bon3d-r@0.1.0 test
+> vitest run --run tests/orientation.test.ts tests/orientation-input.test.ts
+
+
+ RUN  v5.1.2 C:/Users/Archi/Documents/Codex Homebase C/Bon3D-R-astra-orientation-20261201
+
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  16:40:38
+   Duration  417ms (transform 53%, import 28%, tests 15%, worker 4%)
+

@@ -1,0 +1,111 @@
+TAP version 13
+# Subtest: Invalid input is refused before writes; baseline accepts a payload it cannot later load
+ok 1 - Invalid input is refused before writes; baseline accepts a payload it cannot later load
+  ---
+  duration_ms: 3.6828
+  type: 'test'
+  ...
+# Subtest: Read denial is unavailable, not an empty save, and does not allow writes
+ok 2 - Read denial is unavailable, not an empty save, and does not allow writes
+  ---
+  duration_ms: 0.4618
+  type: 'test'
+  ...
+# Subtest: Unsupported main or backup versions cannot be silently downgraded
+ok 3 - Unsupported main or backup versions cannot be silently downgraded
+  ---
+  duration_ms: 0.8141
+  type: 'test'
+  ...
+# Subtest: Checksum detects valid-JSON alteration, and load recovers without changing damaged bytes
+ok 4 - Checksum detects valid-JSON alteration, and load recovers without changing damaged bytes
+  ---
+  duration_ms: 0.975
+  type: 'test'
+  ...
+# Subtest: Both corrupt slots stay byte-exact on load and an impossible restore performs no writes
+ok 5 - Both corrupt slots stay byte-exact on load and an impossible restore performs no writes
+  ---
+  duration_ms: 0.3227
+  type: 'test'
+  ...
+# Subtest: Compatible unknown IDs survive the storage boundary while actual Game owns skill repair
+ok 6 - Compatible unknown IDs survive the storage boundary while actual Game owns skill repair
+  ---
+  duration_ms: 5.9908
+  type: 'test'
+  ...
+# Subtest: Explicit legacy upgrade defaults missing time and preserves normal IDs plus extension fields
+ok 7 - Explicit legacy upgrade defaults missing time and preserves normal IDs plus extension fields
+  ---
+  duration_ms: 2.8213
+  type: 'test'
+  ...
+# Subtest: Every actual save write survives before, after, quota and torn cuts with intact old or new progression
+ok 8 - Every actual save write survives before, after, quota and torn cuts with intact old or new progression
+  ---
+  duration_ms: 3.2035
+  type: 'test'
+  ...
+# {"saveCutMatrix":[{"lane":"baseline","kind":"before","at":1,"result":false,"recovered":"old"},{"lane":"baseline","kind":"before","at":2,"result":false,"recovered":"old"},{"lane":"baseline","kind":"after","at":1,"result":false,"recovered":"old"},{"lane":"baseline","kind":"after","at":2,"result":false,"recovered":"new"},{"lane":"baseline","kind":"quota","at":1,"result":false,"recovered":"old"},{"lane":"baseline","kind":"quota","at":2,"result":false,"recovered":"old"},{"lane":"baseline","kind":"torn","at":1,"result":false,"recovered":"old"},{"lane":"baseline","kind":"torn","at":2,"result":false,"recovered":"old"},{"lane":"candidate","kind":"before","at":1,"result":"indeterminate","recovered":"old"},{"lane":"candidate","kind":"before","at":2,"result":"indeterminate","recovered":"old"},{"lane":"candidate","kind":"after","at":1,"result":"indeterminate","recovered":"old"},{"lane":"candidate","kind":"after","at":2,"result":"indeterminate","recovered":"new"},{"lane":"candidate","kind":"quota","at":1,"result":"interrupted","recovered":"old"},{"lane":"candidate","kind":"quota","at":2,"result":"interrupted","recovered":"old"},{"lane":"candidate","kind":"torn","at":1,"result":"indeterminate","recovered":"old"},{"lane":"candidate","kind":"torn","at":2,"result":"indeterminate","recovered":"old"}]}
+# Subtest: First-save interruption is reported honestly when no prior rollback state exists
+ok 9 - First-save interruption is reported honestly when no prior rollback state exists
+  ---
+  duration_ms: 0.7695
+  type: 'test'
+  ...
+# {"firstSaveCuts":[{"kind":"before","result":"indeterminate","recovered":"none"},{"kind":"after","result":"indeterminate","recovered":"ok"},{"kind":"quota","result":"interrupted","recovered":"none"},{"kind":"torn","result":"indeterminate","recovered":"corrupt"}]}
+# Subtest: An error after durable main write is confirmed only by exact readable bytes
+ok 10 - An error after durable main write is confirmed only by exact readable bytes
+  ---
+  duration_ms: 0.6066
+  type: 'test'
+  ...
+# Subtest: Explicit restore preserves distinct damaged snapshots and prior opaque quarantine
+ok 11 - Explicit restore preserves distinct damaged snapshots and prior opaque quarantine
+  ---
+  duration_ms: 0.717
+  type: 'test'
+  ...
+# Subtest: Every restore write cut retains usable progression and can be retried
+ok 12 - Every restore write cut retains usable progression and can be retried
+  ---
+  duration_ms: 5.3768
+  type: 'test'
+  ...
+# {"restoreCutMatrix":[{"kind":"before","at":1,"result":"indeterminate","retry":"restored"},{"kind":"before","at":2,"result":"indeterminate","retry":"restored"},{"kind":"before","at":3,"result":"indeterminate","retry":"restored"},{"kind":"after","at":1,"result":"indeterminate","retry":"restored"},{"kind":"after","at":2,"result":"indeterminate","retry":"restored"},{"kind":"after","at":3,"result":"indeterminate","retry":"unchanged"},{"kind":"quota","at":1,"result":"interrupted","retry":"restored"},{"kind":"quota","at":2,"result":"interrupted","retry":"restored"},{"kind":"quota","at":3,"result":"interrupted","retry":"restored"},{"kind":"torn","at":1,"result":"indeterminate","retry":"restored"},{"kind":"torn","at":2,"result":"indeterminate","retry":"restored"},{"kind":"torn","at":3,"result":"indeterminate","retry":"restored"}]}
+# Subtest: Rollback is reversible and every write cut can retry the intended target
+ok 13 - Rollback is reversible and every write cut can retry the intended target
+  ---
+  duration_ms: 17.7418
+  type: 'test'
+  ...
+# {"rollbackCutMatrix":[{"initial":"first","kind":"before","at":1,"result":"indeterminate","recovered":"current"},{"initial":"first","kind":"before","at":2,"result":"indeterminate","recovered":"current"},{"initial":"first","kind":"before","at":3,"result":"indeterminate","recovered":"current"},{"initial":"first","kind":"after","at":1,"result":"indeterminate","recovered":"current"},{"initial":"first","kind":"after","at":2,"result":"indeterminate","recovered":"current"},{"initial":"first","kind":"after","at":3,"result":"indeterminate","recovered":"target"},{"initial":"first","kind":"quota","at":1,"result":"interrupted","recovered":"current"},{"initial":"first","kind":"quota","at":2,"result":"interrupted","recovered":"current"},{"initial":"first","kind":"quota","at":3,"result":"interrupted","recovered":"current"},{"initial":"first","kind":"torn","at":1,"result":"indeterminate","recovered":"current"},{"initial":"first","kind":"torn","at":2,"result":"indeterminate","recovered":"current"},{"initial":"first","kind":"torn","at":3,"result":"indeterminate","recovered":"current"},{"initial":"after-two-toggles","kind":"before","at":1,"result":"indeterminate","recovered":"current"},{"initial":"after-two-toggles","kind":"before","at":2,"result":"indeterminate","recovered":"current"},{"initial":"after-two-toggles","kind":"before","at":3,"result":"indeterminate","recovered":"current"},{"initial":"after-two-toggles","kind":"before","at":4,"result":"indeterminate","recovered":"current"},{"initial":"after-two-toggles","kind":"after","at":1,"result":"indeterminate","recovered":"current"},{"initial":"after-two-toggles","kind":"after","at":2,"result":"indeterminate","recovered":"current"},{"initial":"after-two-toggles","kind":"after","at":3,"result":"indeterminate","recovered":"current"},{"initial":"after-two-toggles","kind":"after","at":4,"result":"indeterminate","recovered":"target"},{"initial":"after-two-toggles","kind":"quota","at":1,"result":"interrupted","recovered":"current"},{"initial":"after-two-toggles","kind":"quota","at":2,"result":"interrupted","recovered":"current"},{"initial":"after-two-toggles","kind":"quota","at":3,"result":"interrupted","recovered":"current"},{"initial":"after-two-toggles","kind":"quota","at":4,"result":"interrupted","recovered":"current"},{"initial":"after-two-toggles","kind":"torn","at":1,"result":"indeterminate","recovered":"current"},{"initial":"after-two-toggles","kind":"torn","at":2,"result":"indeterminate","recovered":"current"},{"initial":"after-two-toggles","kind":"torn","at":3,"result":"indeterminate","recovered":"current"},{"initial":"after-two-toggles","kind":"torn","at":4,"result":"indeterminate","recovered":"current"}]}
+# Subtest: Real Game continue preserves each fixture, capabilities, pickup visibility and safe checkpoint spawn
+ok 14 - Real Game continue preserves each fixture, capabilities, pickup visibility and safe checkpoint spawn
+  ---
+  duration_ms: 13.5005
+  type: 'test'
+  ...
+# {"realGameFixtures":[{"id":"fresh","checkpoint":"cp_spawn","bones":2,"collected":0},{"id":"francis","checkpoint":"cp_stationA","bones":5,"collected":15},{"id":"wing","checkpoint":"cp_terrace","bones":6,"collected":27},{"id":"completed","checkpoint":"cp_threshold","bones":7,"collected":48},{"id":"interior","checkpoint":"cp_pub","bones":7,"collected":48}]}
+# Subtest: Actual interrupted boss reward derivation and gated checkpoint fallback remain reachable
+ok 15 - Actual interrupted boss reward derivation and gated checkpoint fallback remain reachable
+  ---
+  duration_ms: 5.9459
+  type: 'test'
+  ...
+# Subtest: Backend spy proves all accesses are unique prototype keys with no real-save read, deletion or enumeration
+ok 16 - Backend spy proves all accesses are unique prototype keys with no real-save read, deletion or enumeration
+  ---
+  duration_ms: 0.9808
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 198.3263

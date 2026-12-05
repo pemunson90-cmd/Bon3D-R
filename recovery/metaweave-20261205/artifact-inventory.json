@@ -1,0 +1,1890 @@
+[
+  {
+    "lane": "codex/bon3d-great-beyond-20261202",
+    "original_relative_path": "docs/qa/great-beyond-GB02-20261202/preview/game.html",
+    "bytes": 1379120,
+    "git_blob": "b722ae0e901f4050c22cb3c7574df1620375c5e9",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-heights-nile-20261202",
+    "original_relative_path": "build/Bon3D-R-Heights-Nile-HN01-before-visual-20261202.html",
+    "bytes": 1294306,
+    "git_blob": "ae19d8259c8064b067fdd4b77f7ac15ab3946918",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-heights-nile-20261202",
+    "original_relative_path": "docs/qa/heights-nile-20261202/preview/game.html",
+    "bytes": 1294306,
+    "git_blob": "ae19d8259c8064b067fdd4b77f7ac15ab3946918",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-heights-nile-20261202",
+    "original_relative_path": "docs/qa/heights-nile-HN02-20261202/preview/game.html",
+    "bytes": 1303382,
+    "git_blob": "caa32dd3b99919195c295a9deb7e3b6a8c33854b",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-heights-nile-20261202",
+    "original_relative_path": "scripts/hn-integrate.py",
+    "bytes": 4201,
+    "git_blob": "248de1789f60791d8fb56135c20118a659b6857d",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-heights-nile-20261202/scripts/hn-integrate.py"
+  },
+  {
+    "lane": "codex/bon3d-access-20261201",
+    "original_relative_path": "build/Bon3D-R-controls-access-20261201.html",
+    "bytes": 1198179,
+    "git_blob": "fbe1c68a53c38d8e7824ea475c86c6e0cdea65d3",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-access-20261201/build/Bon3D-R-controls-access-20261201.html"
+  },
+  {
+    "lane": "codex/bon3d-access-20261201",
+    "original_relative_path": "build/checkpoints/controls-access-SHA256SUMS.txt",
+    "bytes": 232,
+    "git_blob": "8bdfce6b1ba0c32e94a8cadf005af65690b448a2",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-access-20261201/build/checkpoints/controls-access-SHA256SUMS.txt"
+  },
+  {
+    "lane": "codex/bon3d-access-20261201",
+    "original_relative_path": "build/checkpoints/controls-access-source-20261201.zip",
+    "bytes": 357075,
+    "git_blob": "06bff3d848aaba011de45dfa0ed21e2242d00850",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-access-20261201/build/checkpoints/controls-access-source-20261201.zip"
+  },
+  {
+    "lane": "codex/bon3d-activities-20261201",
+    "original_relative_path": "build/Bon3D-R-B3-candidate.html",
+    "bytes": 1171223,
+    "git_blob": "9946b73ebbb5635630b486bdea1e704676c9bffa",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-activities-20261201/build/Bon3D-R-B3-candidate.html"
+  },
+  {
+    "lane": "codex/bon3d-anatomy-20261201",
+    "original_relative_path": "prototypes/anatomy/checkpoints/Anatomy-Lab-milestone-1.html",
+    "bytes": 672960,
+    "git_blob": "f849b746d35eb25bce534b00cc4092701f283fb7",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-anatomy-20261201/prototypes/anatomy/checkpoints/Anatomy-Lab-milestone-1.html"
+  },
+  {
+    "lane": "codex/bon3d-anatomy-20261201",
+    "original_relative_path": "prototypes/anatomy/checkpoints/Anatomy-Lab-milestone-2.html",
+    "bytes": 651619,
+    "git_blob": "52bdc5b9f2ebb57e2bfa0f90aab586dff1c56025",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-anatomy-20261201",
+    "original_relative_path": "prototypes/anatomy/checkpoints/expansion-final-20261201-01/Bon3D-R-Anatomy-Lab-0.2.0-final.html",
+    "bytes": 684239,
+    "git_blob": "8f507cb9fb91b78090b2542cb04ce624e40ec4ae",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-anatomy-20261201",
+    "original_relative_path": "prototypes/anatomy/checkpoints/expansion-final-20261201-01/source-and-evidence.zip",
+    "bytes": 719504,
+    "git_blob": "5f25bc15423ca915e98e3f457116b12ce2760b03",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-anatomy-20261201/prototypes/anatomy/checkpoints/expansion-final-20261201-01/source-and-evidence.zip"
+  },
+  {
+    "lane": "codex/bon3d-anatomy-20261201",
+    "original_relative_path": "prototypes/anatomy/checkpoints/expansion-first-playable-20261201-01/Bon3D-R-Anatomy-Lab-0.2.0-first.html",
+    "bytes": 684159,
+    "git_blob": "f11a49511fbe7895401ea0736c414b5a414eb125",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-anatomy-20261201/prototypes/anatomy/checkpoints/expansion-first-playable-20261201-01/Bon3D-R-Anatomy-Lab-0.2.0-first.html"
+  },
+  {
+    "lane": "codex/bon3d-anatomy-20261201",
+    "original_relative_path": "prototypes/anatomy/checkpoints/expansion-first-playable-20261201-01/source-and-evidence.zip",
+    "bytes": 706474,
+    "git_blob": "4464914cd30ee409ccd7aa3f621dc1b62b2ebb97",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-anatomy-20261201/prototypes/anatomy/checkpoints/expansion-first-playable-20261201-01/source-and-evidence.zip"
+  },
+  {
+    "lane": "codex/bon3d-anatomy-20261201",
+    "original_relative_path": "prototypes/anatomy/checkpoints/milestone-1-source.zip",
+    "bytes": 40878,
+    "git_blob": "6d70853ccb1d1be0d2794d7144ab2847d96f9783",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-anatomy-20261201/prototypes/anatomy/checkpoints/milestone-1-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-anatomy-20261201",
+    "original_relative_path": "prototypes/anatomy/checkpoints/milestone-2-source.zip",
+    "bytes": 666050,
+    "git_blob": "4e37fac36e23a58b7f6fb2faa0876ac6fb08bca7",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-anatomy-20261201/prototypes/anatomy/checkpoints/milestone-2-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-anatomy-20261201",
+    "original_relative_path": "prototypes/anatomy/checkpoints/pre-expansion-20261201-01/Bon3D-R-Anatomy-Lab-0.1.0.html",
+    "bytes": 651619,
+    "git_blob": "52bdc5b9f2ebb57e2bfa0f90aab586dff1c56025",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-anatomy-20261201",
+    "original_relative_path": "prototypes/anatomy/checkpoints/pre-expansion-20261201-01/source-and-evidence.zip",
+    "bytes": 663921,
+    "git_blob": "aedcfb0fae88cefc44c83ea2c7dc429d5e2270f7",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-anatomy-20261201/prototypes/anatomy/checkpoints/pre-expansion-20261201-01/source-and-evidence.zip"
+  },
+  {
+    "lane": "codex/bon3d-atlas35-20261201",
+    "original_relative_path": "prototypes/atlas35/checkpoint.py",
+    "bytes": 1750,
+    "git_blob": "0218ba107bf3e23d9adcd657a06644666bb181b1",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-atlas35-20261201/prototypes/atlas35/checkpoint.py"
+  },
+  {
+    "lane": "codex/bon3d-atlas69-20261201",
+    "original_relative_path": "prototypes/atlas69/checkpoints/Atlas69-milestone1.html",
+    "bytes": 905744,
+    "git_blob": "602ecc50998903ef79cda6fea3b300d056e77948",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-atlas69-20261201/prototypes/atlas69/checkpoints/Atlas69-milestone1.html"
+  },
+  {
+    "lane": "codex/bon3d-atlas69-20261201",
+    "original_relative_path": "prototypes/atlas69/checkpoints/atlas69-before-second-legs-20261201/Atlas69.html",
+    "bytes": 908789,
+    "git_blob": "0ce3a0d396aeef50b4c7b465f3c7670ce4659131",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-atlas69-20261201/prototypes/atlas69/checkpoints/atlas69-before-second-legs-20261201/Atlas69.html"
+  },
+  {
+    "lane": "codex/bon3d-atlas69-20261201",
+    "original_relative_path": "prototypes/atlas69/checkpoints/atlas69-before-second-legs-20261201/source.zip",
+    "bytes": 842739,
+    "git_blob": "9d6258bee35594ab0d6d82bb6d6e37a4826933af",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-atlas69-20261201/prototypes/atlas69/checkpoints/atlas69-before-second-legs-20261201/source.zip"
+  },
+  {
+    "lane": "codex/bon3d-atlas69-20261201",
+    "original_relative_path": "prototypes/atlas69/checkpoints/atlas69-second-legs-final-20261201/Atlas69.html",
+    "bytes": 943317,
+    "git_blob": "28a1221e424f72a64d8ae4ee6e94db9fc9bcb61f",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-atlas69-20261201",
+    "original_relative_path": "prototypes/atlas69/checkpoints/atlas69-second-legs-final-20261201/source.zip",
+    "bytes": 884056,
+    "git_blob": "8473c2f5fee31d0c7bb3635fe33765d2113862d1",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-atlas69-20261201/prototypes/atlas69/checkpoints/atlas69-second-legs-final-20261201/source.zip"
+  },
+  {
+    "lane": "codex/bon3d-atlas69-20261201",
+    "original_relative_path": "prototypes/atlas69/checkpoints/atlas69-second-legs-milestone1-20261201/Atlas69.html",
+    "bytes": 943317,
+    "git_blob": "28a1221e424f72a64d8ae4ee6e94db9fc9bcb61f",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-atlas69-20261201",
+    "original_relative_path": "prototypes/atlas69/checkpoints/atlas69-second-legs-milestone1-20261201/source.zip",
+    "bytes": 868720,
+    "git_blob": "aece182bf7ecdba48e05f50fe208a43d2b5a14ea",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-atlas69-20261201/prototypes/atlas69/checkpoints/atlas69-second-legs-milestone1-20261201/source.zip"
+  },
+  {
+    "lane": "codex/bon3d-atlas69-20261201",
+    "original_relative_path": "prototypes/atlas69/checkpoints/atlas69-source-candidate1-20261201.zip",
+    "bytes": 842080,
+    "git_blob": "a4e5a1f1dce4e250101e0393cf299385f03e3c14",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-atlas69-20261201/prototypes/atlas69/checkpoints/atlas69-source-candidate1-20261201.zip"
+  },
+  {
+    "lane": "codex/bon3d-atmosphere-20261201",
+    "original_relative_path": "build/B4-atmosphere-recovery-manifest.json",
+    "bytes": 3396,
+    "git_blob": "1682985652282ce29976138a957bfb655ae88c43",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-atmosphere-20261201/build/B4-atmosphere-recovery-manifest.json"
+  },
+  {
+    "lane": "codex/bon3d-atmosphere-20261201",
+    "original_relative_path": "build/B4-atmosphere-recovery.zip",
+    "bytes": 417591,
+    "git_blob": "a409b1f5160b88fd59e96c267f075e3401ef4f67",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-atmosphere-20261201/build/B4-atmosphere-recovery.zip"
+  },
+  {
+    "lane": "codex/bon3d-atmosphere-20261201",
+    "original_relative_path": "build/Bon3D-R-B4-atmosphere-candidate.html",
+    "bytes": 1169405,
+    "git_blob": "614b563028ee29075193c7c656d000bad04b7a88",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-atmosphere-20261201/build/Bon3D-R-B4-atmosphere-candidate.html"
+  },
+  {
+    "lane": "codex/bon3d-camera-lab-20261201",
+    "original_relative_path": "prototypes/camera-lab/checkpoints/milestone-1-source-and-playable.zip",
+    "bytes": 48115,
+    "git_blob": "8b5416b83ea87611575acda8789656f306a7b551",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-camera-lab-20261201/prototypes/camera-lab/checkpoints/milestone-1-source-and-playable.zip"
+  },
+  {
+    "lane": "codex/bon3d-camera-lab-20261201",
+    "original_relative_path": "prototypes/camera-lab/checkpoints/milestone-2-source-and-playable.zip",
+    "bytes": 82856,
+    "git_blob": "b0e36f304b2580f03ae71deacb14d66f21b644ec",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-camera-lab-20261201/prototypes/camera-lab/checkpoints/milestone-2-source-and-playable.zip"
+  },
+  {
+    "lane": "codex/bon3d-dialogue-20261201",
+    "original_relative_path": "prototypes/dialogue/checkpoints/expansion-01-first-quests-20261201/fieldbook.html",
+    "bytes": 215162,
+    "git_blob": "4b324454c9db9bf633c08ecfda0fba8c6b89536b",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-dialogue-20261201/prototypes/dialogue/checkpoints/expansion-01-first-quests-20261201/fieldbook.html"
+  },
+  {
+    "lane": "codex/bon3d-dialogue-20261201",
+    "original_relative_path": "prototypes/dialogue/checkpoints/expansion-01-first-quests-20261201/source/evidence/milestone-01-fieldbook.html",
+    "bytes": 95958,
+    "git_blob": "4005bb329796d1d560e4a8d376faa9aeed76e50b",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-dialogue-20261201/prototypes/dialogue/checkpoints/expansion-01-first-quests-20261201/source/evidence/milestone-01-fieldbook.html"
+  },
+  {
+    "lane": "codex/bon3d-dialogue-20261201",
+    "original_relative_path": "prototypes/dialogue/checkpoints/expansion-01-first-quests-20261201/source/fieldbook.html",
+    "bytes": 215162,
+    "git_blob": "4b324454c9db9bf633c08ecfda0fba8c6b89536b",
+    "disposition": "same-bytes-as-archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-dialogue-20261201/prototypes/dialogue/checkpoints/expansion-01-first-quests-20261201/fieldbook.html"
+  },
+  {
+    "lane": "codex/bon3d-dialogue-20261201",
+    "original_relative_path": "prototypes/dialogue/checkpoints/expansion-01-first-quests-20261201/source/shell.html",
+    "bytes": 5597,
+    "git_blob": "2ecbe453c616c0f2889cae05c06bd5447c0ad0a8",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-dialogue-20261201/prototypes/dialogue/checkpoints/expansion-01-first-quests-20261201/source/shell.html"
+  },
+  {
+    "lane": "codex/bon3d-dialogue-20261201",
+    "original_relative_path": "prototypes/dialogue/checkpoints/expansion-02-quests-verified-20261201/fieldbook.html",
+    "bytes": 424079,
+    "git_blob": "5b9be59821ce466dd0d299465d3c2196d5c2478a",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-dialogue-20261201/prototypes/dialogue/checkpoints/expansion-02-quests-verified-20261201/fieldbook.html"
+  },
+  {
+    "lane": "codex/bon3d-dialogue-20261201",
+    "original_relative_path": "prototypes/dialogue/checkpoints/expansion-02-quests-verified-20261201/source/evidence/milestone-01-fieldbook.html",
+    "bytes": 95958,
+    "git_blob": "4005bb329796d1d560e4a8d376faa9aeed76e50b",
+    "disposition": "same-bytes-as-archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-dialogue-20261201/prototypes/dialogue/checkpoints/expansion-01-first-quests-20261201/source/evidence/milestone-01-fieldbook.html"
+  },
+  {
+    "lane": "codex/bon3d-dialogue-20261201",
+    "original_relative_path": "prototypes/dialogue/checkpoints/expansion-02-quests-verified-20261201/source/fieldbook.html",
+    "bytes": 424079,
+    "git_blob": "5b9be59821ce466dd0d299465d3c2196d5c2478a",
+    "disposition": "same-bytes-as-archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-dialogue-20261201/prototypes/dialogue/checkpoints/expansion-02-quests-verified-20261201/fieldbook.html"
+  },
+  {
+    "lane": "codex/bon3d-dialogue-20261201",
+    "original_relative_path": "prototypes/dialogue/checkpoints/expansion-02-quests-verified-20261201/source/shell.html",
+    "bytes": 5622,
+    "git_blob": "0da61688993b8e7ef221a7f94d1950ce065ccbda",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-dialogue-20261201",
+    "original_relative_path": "prototypes/dialogue/checkpoints/expansion-03-final-20261201/fieldbook.html",
+    "bytes": 424077,
+    "git_blob": "edf0408be26ef09cbdbe0e289210976e4365da4f",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-dialogue-20261201",
+    "original_relative_path": "prototypes/dialogue/checkpoints/expansion-03-final-20261201/source/evidence/milestone-01-fieldbook.html",
+    "bytes": 95958,
+    "git_blob": "4005bb329796d1d560e4a8d376faa9aeed76e50b",
+    "disposition": "same-bytes-as-archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-dialogue-20261201/prototypes/dialogue/checkpoints/expansion-01-first-quests-20261201/source/evidence/milestone-01-fieldbook.html"
+  },
+  {
+    "lane": "codex/bon3d-dialogue-20261201",
+    "original_relative_path": "prototypes/dialogue/checkpoints/expansion-03-final-20261201/source/fieldbook.html",
+    "bytes": 424077,
+    "git_blob": "edf0408be26ef09cbdbe0e289210976e4365da4f",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-dialogue-20261201",
+    "original_relative_path": "prototypes/dialogue/checkpoints/expansion-03-final-20261201/source/shell.html",
+    "bytes": 5622,
+    "git_blob": "0da61688993b8e7ef221a7f94d1950ce065ccbda",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-dialogue-20261201",
+    "original_relative_path": "prototypes/dialogue/checkpoints/pre-expansion-20261201-v03/fieldbook-v03.html",
+    "bytes": 160004,
+    "git_blob": "0694a1ac410450ecbf450e9fe9bda52820f01e1e",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-dialogue-20261201",
+    "original_relative_path": "prototypes/dialogue/checkpoints/pre-expansion-20261201-v03/source-v03.zip",
+    "bytes": 176958,
+    "git_blob": "88c28a550ad8f84cab09e569184f0ecfeacd4410",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-dialogue-20261201/prototypes/dialogue/checkpoints/pre-expansion-20261201-v03/source-v03.zip"
+  },
+  {
+    "lane": "codex/bon3d-dialogue-20261201",
+    "original_relative_path": "prototypes/dialogue/evidence/dialogue-source-20261201.zip",
+    "bytes": 87839,
+    "git_blob": "f387f71fda6aba0a1134986bc399a390254d44b5",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-dialogue-20261201/prototypes/dialogue/evidence/dialogue-source-20261201.zip"
+  },
+  {
+    "lane": "codex/bon3d-dialogue-20261201",
+    "original_relative_path": "prototypes/dialogue/evidence/dialogue-source-core-20261201.zip",
+    "bytes": 85644,
+    "git_blob": "906109652ed1847c7713ccb0d27709690eae4d8f",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-dialogue-20261201/prototypes/dialogue/evidence/dialogue-source-core-20261201.zip"
+  },
+  {
+    "lane": "codex/bon3d-dialogue-20261201",
+    "original_relative_path": "prototypes/dialogue/evidence/milestone-01-fieldbook.html",
+    "bytes": 95958,
+    "git_blob": "4005bb329796d1d560e4a8d376faa9aeed76e50b",
+    "disposition": "same-bytes-as-archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-dialogue-20261201/prototypes/dialogue/checkpoints/expansion-01-first-quests-20261201/source/evidence/milestone-01-fieldbook.html"
+  },
+  {
+    "lane": "codex/bon3d-encounter-lab-20261201",
+    "original_relative_path": "prototypes/encounter-lab/checkpoints/m01-offline/Bon3D-R-Encounter-Lab.html",
+    "bytes": 897763,
+    "git_blob": "0fa4ce66bfbea56066b8caab151101a2586097ed",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-encounter-lab-20261201/prototypes/encounter-lab/checkpoints/m01-offline/Bon3D-R-Encounter-Lab.html"
+  },
+  {
+    "lane": "codex/bon3d-encounter-lab-20261201",
+    "original_relative_path": "prototypes/encounter-lab/checkpoints/m01-offline/source.zip",
+    "bytes": 57048,
+    "git_blob": "c25560fcdb64706575028342ccbbfcfa7b702a8e",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-encounter-lab-20261201/prototypes/encounter-lab/checkpoints/m01-offline/source.zip"
+  },
+  {
+    "lane": "codex/bon3d-encounter-lab-20261201",
+    "original_relative_path": "prototypes/encounter-lab/checkpoints/m02-candidate/Bon3D-R-Encounter-Lab.html",
+    "bytes": 899936,
+    "git_blob": "32f417b07786d9d001f9fc39ac66798f854d9c6b",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-encounter-lab-20261201/prototypes/encounter-lab/checkpoints/m02-candidate/Bon3D-R-Encounter-Lab.html"
+  },
+  {
+    "lane": "codex/bon3d-encounter-lab-20261201",
+    "original_relative_path": "prototypes/encounter-lab/checkpoints/m02-candidate/source.zip",
+    "bytes": 71158,
+    "git_blob": "727a157f6c3ef48d7d88efdabb3875d2785a88dc",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-encounter-lab-20261201/prototypes/encounter-lab/checkpoints/m02-candidate/source.zip"
+  },
+  {
+    "lane": "codex/bon3d-encounter-lab-20261201",
+    "original_relative_path": "prototypes/encounter-lab/checkpoints/m03-before-gauntlet/Bon3D-R-Encounter-Lab.html",
+    "bytes": 899936,
+    "git_blob": "32f417b07786d9d001f9fc39ac66798f854d9c6b",
+    "disposition": "same-bytes-as-archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-encounter-lab-20261201/prototypes/encounter-lab/checkpoints/m02-candidate/Bon3D-R-Encounter-Lab.html"
+  },
+  {
+    "lane": "codex/bon3d-encounter-lab-20261201",
+    "original_relative_path": "prototypes/encounter-lab/checkpoints/m03-before-gauntlet/source.zip",
+    "bytes": 71158,
+    "git_blob": "727a157f6c3ef48d7d88efdabb3875d2785a88dc",
+    "disposition": "same-bytes-as-archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-encounter-lab-20261201/prototypes/encounter-lab/checkpoints/m02-candidate/source.zip"
+  },
+  {
+    "lane": "codex/bon3d-encounter-lab-20261201",
+    "original_relative_path": "prototypes/encounter-lab/checkpoints/m04-gauntlet-first/Bon3D-R-Encounter-Lab.html",
+    "bytes": 932275,
+    "git_blob": "b73c82afd317dfc86ebed2a64946262677cc1c12",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-encounter-lab-20261201/prototypes/encounter-lab/checkpoints/m04-gauntlet-first/Bon3D-R-Encounter-Lab.html"
+  },
+  {
+    "lane": "codex/bon3d-encounter-lab-20261201",
+    "original_relative_path": "prototypes/encounter-lab/checkpoints/m04-gauntlet-first/source.zip",
+    "bytes": 93508,
+    "git_blob": "8296de5b594fcf4abd32a40dfc38307dd762a5e2",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-encounter-lab-20261201/prototypes/encounter-lab/checkpoints/m04-gauntlet-first/source.zip"
+  },
+  {
+    "lane": "codex/bon3d-encounter-lab-20261201",
+    "original_relative_path": "prototypes/encounter-lab/checkpoints/m05-gauntlet-candidate/Bon3D-R-Encounter-Lab.html",
+    "bytes": 932364,
+    "git_blob": "4860932626a29ba31b909dab994361abcfa9e23c",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-encounter-lab-20261201",
+    "original_relative_path": "prototypes/encounter-lab/checkpoints/m05-gauntlet-candidate/source.zip",
+    "bytes": 104937,
+    "git_blob": "d04d41abc0a0466e7bee7be25da4092bc6fca44e",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-encounter-lab-20261201/prototypes/encounter-lab/checkpoints/m05-gauntlet-candidate/source.zip"
+  },
+  {
+    "lane": "codex/bon3d-encounter-lab-20261201",
+    "original_relative_path": "prototypes/encounter-lab/scripts/checkpoint.ps1",
+    "bytes": 2075,
+    "git_blob": "e0f8f696d4678d8ce6b6d3ee80e9262f5ac3f18c",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-encounter-lab-20261201/prototypes/encounter-lab/scripts/checkpoint.ps1"
+  },
+  {
+    "lane": "codex/bon3d-forest-20261201",
+    "original_relative_path": "prototypes/forest/checkpoints/milestone-01-first-playable.html",
+    "bytes": 882390,
+    "git_blob": "56dcc7cc4add6b6bf122f20d8a6d7d5f945f4fbf",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-forest-20261201/prototypes/forest/checkpoints/milestone-01-first-playable.html"
+  },
+  {
+    "lane": "codex/bon3d-forest-20261201",
+    "original_relative_path": "prototypes/forest/checkpoints/milestone-01-source.zip",
+    "bytes": 37134,
+    "git_blob": "916c993d12cb0f3acab9cb7814ef2654507aae32",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-forest-20261201/prototypes/forest/checkpoints/milestone-01-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-forest-20261201",
+    "original_relative_path": "prototypes/forest/checkpoints/milestone-02-coherent-loop.html",
+    "bytes": 887838,
+    "git_blob": "cd478057534bf70c2c817a4fdec574e083559a95",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-forest-20261201/prototypes/forest/checkpoints/milestone-02-coherent-loop.html"
+  },
+  {
+    "lane": "codex/bon3d-forest-20261201",
+    "original_relative_path": "prototypes/forest/checkpoints/milestone-03-offline-package.html",
+    "bytes": 888962,
+    "git_blob": "ba2740a16b1f70f9876c19a3fc26a92e650067b3",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-forest-20261201",
+    "original_relative_path": "prototypes/forest/checkpoints/milestone-03-source.zip",
+    "bytes": 63887,
+    "git_blob": "5f4b2126f9bc1dbdbe907fc2197597ba6178a6aa",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-forest-20261201/prototypes/forest/checkpoints/milestone-03-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-forest-20261201",
+    "original_relative_path": "prototypes/forest/checkpoints/milestone-04-before-expansion/Mourning-Wood.html",
+    "bytes": 888962,
+    "git_blob": "ba2740a16b1f70f9876c19a3fc26a92e650067b3",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-forest-20261201",
+    "original_relative_path": "prototypes/forest/checkpoints/milestone-04-before-expansion/source-and-evidence.zip",
+    "bytes": 66736,
+    "git_blob": "0e74e902188f374dc4d52a87c575a5149ccb2d20",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-forest-20261201/prototypes/forest/checkpoints/milestone-04-before-expansion/source-and-evidence.zip"
+  },
+  {
+    "lane": "codex/bon3d-forest-20261201",
+    "original_relative_path": "prototypes/forest/checkpoints/milestone-05-first-grove.html",
+    "bytes": 903801,
+    "git_blob": "552b29ead91399efb826be4b14dfad83211bf507",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-forest-20261201/prototypes/forest/checkpoints/milestone-05-first-grove.html"
+  },
+  {
+    "lane": "codex/bon3d-forest-20261201",
+    "original_relative_path": "prototypes/forest/checkpoints/milestone-06-grove-scene.html",
+    "bytes": 911659,
+    "git_blob": "ad738ff3069b44ddbd36df1045a1a3e5459a4d9d",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-forest-20261201/prototypes/forest/checkpoints/milestone-06-grove-scene.html"
+  },
+  {
+    "lane": "codex/bon3d-forest-20261201",
+    "original_relative_path": "prototypes/forest/checkpoints/milestone-06-source.zip",
+    "bytes": 72020,
+    "git_blob": "cb766969a07026b53d22287a6b60fcae77f7ca61",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-forest-20261201/prototypes/forest/checkpoints/milestone-06-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-forest-20261201",
+    "original_relative_path": "prototypes/forest/checkpoints/milestone-07-expanded-forest.html",
+    "bytes": 913099,
+    "git_blob": "a2ca82ad3a80bed455dfcc331c520bc03267a9f2",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-forest-20261201",
+    "original_relative_path": "prototypes/forest/checkpoints/milestone-07-source-and-evidence.zip",
+    "bytes": 99438,
+    "git_blob": "9aff3c7931e89beff170eca954edb1d0d7987eb9",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-forest-20261201/prototypes/forest/checkpoints/milestone-07-source-and-evidence.zip"
+  },
+  {
+    "lane": "codex/bon3d-frame-lab-20261201",
+    "original_relative_path": "prototypes/frame-lab/checkpoints/01-offline-seed.html",
+    "bytes": 3186,
+    "git_blob": "67b2431f77710424c535a7b14362f15200a62b75",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-frame-lab-20261201/prototypes/frame-lab/checkpoints/01-offline-seed.html"
+  },
+  {
+    "lane": "codex/bon3d-frame-lab-20261201",
+    "original_relative_path": "prototypes/frame-lab/checkpoints/02-integrated-offline/frame-lab.html",
+    "bytes": 1733220,
+    "git_blob": "9ea76a264c3fa485560d2f1b66d746954d6705a8",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-frame-lab-20261201/prototypes/frame-lab/checkpoints/02-integrated-offline/frame-lab.html"
+  },
+  {
+    "lane": "codex/bon3d-frame-lab-20261201",
+    "original_relative_path": "prototypes/frame-lab/checkpoints/02-integrated-offline/source/index.html",
+    "bytes": 7474,
+    "git_blob": "44d75f58a591c2a1dbb707042a862dade3a792f0",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-frame-lab-20261201/prototypes/frame-lab/checkpoints/02-integrated-offline/source/index.html"
+  },
+  {
+    "lane": "codex/bon3d-frame-lab-20261201",
+    "original_relative_path": "prototypes/frame-lab/checkpoints/03-verified-local/frame-lab.html",
+    "bytes": 1733316,
+    "git_blob": "d643d8da6d5bee2ace25b5fc7a2a207dda1d9120",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-frame-lab-20261201/prototypes/frame-lab/checkpoints/03-verified-local/frame-lab.html"
+  },
+  {
+    "lane": "codex/bon3d-frame-lab-20261201",
+    "original_relative_path": "prototypes/frame-lab/checkpoints/03-verified-local/source/index.html",
+    "bytes": 7474,
+    "git_blob": "44d75f58a591c2a1dbb707042a862dade3a792f0",
+    "disposition": "same-bytes-as-archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-frame-lab-20261201/prototypes/frame-lab/checkpoints/02-integrated-offline/source/index.html"
+  },
+  {
+    "lane": "codex/bon3d-frame-lab-20261201",
+    "original_relative_path": "prototypes/frame-lab/checkpoints/04-before-pat-expansion/frame-lab.html",
+    "bytes": 1733316,
+    "git_blob": "d643d8da6d5bee2ace25b5fc7a2a207dda1d9120",
+    "disposition": "same-bytes-as-archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-frame-lab-20261201/prototypes/frame-lab/checkpoints/03-verified-local/frame-lab.html"
+  },
+  {
+    "lane": "codex/bon3d-frame-lab-20261201",
+    "original_relative_path": "prototypes/frame-lab/checkpoints/04-before-pat-expansion/source/index.html",
+    "bytes": 7474,
+    "git_blob": "44d75f58a591c2a1dbb707042a862dade3a792f0",
+    "disposition": "same-bytes-as-archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-frame-lab-20261201/prototypes/frame-lab/checkpoints/02-integrated-offline/source/index.html"
+  },
+  {
+    "lane": "codex/bon3d-frame-lab-20261201",
+    "original_relative_path": "prototypes/frame-lab/checkpoints/05-expanded-frame-response/frame-lab.html",
+    "bytes": 1772446,
+    "git_blob": "493da73d01de75e98eb427b7d470665166eac7c9",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-frame-lab-20261201/prototypes/frame-lab/checkpoints/05-expanded-frame-response/frame-lab.html"
+  },
+  {
+    "lane": "codex/bon3d-frame-lab-20261201",
+    "original_relative_path": "prototypes/frame-lab/checkpoints/05-expanded-frame-response/source/index.html",
+    "bytes": 11528,
+    "git_blob": "1d0d4a8c8401087dd9f94078da7c32eaaff725ba",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-frame-lab-20261201",
+    "original_relative_path": "prototypes/frame-lab/checkpoints/06-verified-worst-case/frame-lab.html",
+    "bytes": 1772572,
+    "git_blob": "c12a6a276d36830984e73c0b028b52d9356bbdef",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-frame-lab-20261201/prototypes/frame-lab/checkpoints/06-verified-worst-case/frame-lab.html"
+  },
+  {
+    "lane": "codex/bon3d-frame-lab-20261201",
+    "original_relative_path": "prototypes/frame-lab/checkpoints/06-verified-worst-case/source/index.html",
+    "bytes": 11528,
+    "git_blob": "1d0d4a8c8401087dd9f94078da7c32eaaff725ba",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-ghost-lab-20261201",
+    "original_relative_path": "prototypes/ghost-lab/checkpoint.ps1",
+    "bytes": 1623,
+    "git_blob": "4ee97a626491ad536e99c70d1c8b654dae6c345a",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-ghost-lab-20261201/prototypes/ghost-lab/checkpoint.ps1"
+  },
+  {
+    "lane": "codex/bon3d-ghost-lab-20261201",
+    "original_relative_path": "prototypes/ghost-lab/checkpoints/alternate-route-final-0.2.0-20261201.zip",
+    "bytes": 371657,
+    "git_blob": "55cf7e5181ef2388fb2fb199e0d2fb45e1614749",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-ghost-lab-20261201/prototypes/ghost-lab/checkpoints/alternate-route-final-0.2.0-20261201.zip"
+  },
+  {
+    "lane": "codex/bon3d-ghost-lab-20261201",
+    "original_relative_path": "prototypes/ghost-lab/checkpoints/alternate-route-integrated-0.2.0-20261201.zip",
+    "bytes": 379125,
+    "git_blob": "89368e9ec540ed278d2670d0a803e0808cf7410e",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-ghost-lab-20261201/prototypes/ghost-lab/checkpoints/alternate-route-integrated-0.2.0-20261201.zip"
+  },
+  {
+    "lane": "codex/bon3d-ghost-lab-20261201",
+    "original_relative_path": "prototypes/ghost-lab/checkpoints/milestone-1.zip",
+    "bytes": 281718,
+    "git_blob": "2827ec11aaebbc7bd40048e08868ae3ac4dc3d3f",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-ghost-lab-20261201/prototypes/ghost-lab/checkpoints/milestone-1.zip"
+  },
+  {
+    "lane": "codex/bon3d-ghost-lab-20261201",
+    "original_relative_path": "prototypes/ghost-lab/checkpoints/milestone-2.zip",
+    "bytes": 306372,
+    "git_blob": "f49e5a1c03d8fdafe7356ad5a05f9dc836e8d802",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-ghost-lab-20261201/prototypes/ghost-lab/checkpoints/milestone-2.zip"
+  },
+  {
+    "lane": "codex/bon3d-ghost-lab-20261201",
+    "original_relative_path": "prototypes/ghost-lab/checkpoints/pre-alternate-route-0.1.0-20261201.zip",
+    "bytes": 306372,
+    "git_blob": "f49e5a1c03d8fdafe7356ad5a05f9dc836e8d802",
+    "disposition": "same-bytes-as-archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-ghost-lab-20261201/prototypes/ghost-lab/checkpoints/milestone-2.zip"
+  },
+  {
+    "lane": "codex/bon3d-inspiration-research-20261201",
+    "original_relative_path": "prototypes/inspiration-research/milestones/02-complete-research.zip",
+    "bytes": 246895,
+    "git_blob": "5cc2ea282e3097c01ababa7e2be8b20f08cb60a9",
+    "disposition": "held-local",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-interiors-20261201",
+    "original_relative_path": "build/B2-candidate-manifest.json",
+    "bytes": 3032,
+    "git_blob": "cc5e5bcf7e935e562895d53702f6d3c5de12f039",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-interiors-20261201/build/B2-candidate-manifest.json"
+  },
+  {
+    "lane": "codex/bon3d-interiors-20261201",
+    "original_relative_path": "build/Bon3D-R-B2-candidate.html",
+    "bytes": 1174454,
+    "git_blob": "5791f0673ac4dadfd9260fc974d0d68c035e6442",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-interiors-20261201/build/Bon3D-R-B2-candidate.html"
+  },
+  {
+    "lane": "codex/bon3d-interiors-20261201",
+    "original_relative_path": "build/Bon3D-R-B2-recovery.zip",
+    "bytes": 418954,
+    "git_blob": "5f9da0c84145476d38e43bfce20446705aa27fe9",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-interiors-20261201/build/Bon3D-R-B2-recovery.zip"
+  },
+  {
+    "lane": "codex/bon3d-necro-20261201",
+    "original_relative_path": "prototypes/necro/checkpoints/Necropolis-m1.html",
+    "bytes": 1189444,
+    "git_blob": "cb3ebdf71104aa7bff83562ec17023bfc2bc3533",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-necro-20261201/prototypes/necro/checkpoints/Necropolis-m1.html"
+  },
+  {
+    "lane": "codex/bon3d-necro-20261201",
+    "original_relative_path": "prototypes/necro/checkpoints/necro-final-source.zip",
+    "bytes": 74249,
+    "git_blob": "cacf1ffff971ec371525f8e55400c854b58da74e",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-necro-20261201/prototypes/necro/checkpoints/necro-final-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-necro-20261201",
+    "original_relative_path": "prototypes/necro/checkpoints/necro-m1-source.zip",
+    "bytes": 46560,
+    "git_blob": "6647889ee913919e65b0ab7aa37e8571483f2202",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-necro-20261201/prototypes/necro/checkpoints/necro-m1-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-necro-20261201",
+    "original_relative_path": "prototypes/necro/checkpoints/pre-quays-expansion-20261201/Necropolis-0.1.0.html",
+    "bytes": 1197386,
+    "git_blob": "424bb7feb4e4c236f0c8a93ee1edc9aaa4c1eddd",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-necro-20261201/prototypes/necro/checkpoints/pre-quays-expansion-20261201/Necropolis-0.1.0.html"
+  },
+  {
+    "lane": "codex/bon3d-necro-20261201",
+    "original_relative_path": "prototypes/necro/checkpoints/pre-quays-expansion-20261201/source-0.1.0.zip",
+    "bytes": 71530,
+    "git_blob": "301e6f7da49987d848ed6df4fa988785f2acc0ee",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-necro-20261201/prototypes/necro/checkpoints/pre-quays-expansion-20261201/source-0.1.0.zip"
+  },
+  {
+    "lane": "codex/bon3d-necro-20261201",
+    "original_relative_path": "prototypes/necro/checkpoints/quays-m1-connected-20261201/Necropolis.html",
+    "bytes": 1221315,
+    "git_blob": "f0b22fe4337ad4f5f9c9187070a1de28842ac350",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-necro-20261201/prototypes/necro/checkpoints/quays-m1-connected-20261201/Necropolis.html"
+  },
+  {
+    "lane": "codex/bon3d-necro-20261201",
+    "original_relative_path": "prototypes/necro/checkpoints/quays-m1-connected-20261201/source.zip",
+    "bytes": 55963,
+    "git_blob": "ad4ec1ee7474a7c84786cf296166b849c7dc40fd",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-necro-20261201/prototypes/necro/checkpoints/quays-m1-connected-20261201/source.zip"
+  },
+  {
+    "lane": "codex/bon3d-necro-20261201",
+    "original_relative_path": "prototypes/necro/checkpoints/quays-m2-verified-20261201/Necropolis.html",
+    "bytes": 1227288,
+    "git_blob": "65f4ea75a3bb91bd93529fd98b15204f79cbc4c9",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-necro-20261201",
+    "original_relative_path": "prototypes/necro/checkpoints/quays-m2-verified-20261201/source.zip",
+    "bytes": 105110,
+    "git_blob": "a0269211e5ac4ca5e7929c2668866a3fe886c390",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-necro-20261201/prototypes/necro/checkpoints/quays-m2-verified-20261201/source.zip"
+  },
+  {
+    "lane": "codex/bon3d-onboarding-lab-20261201",
+    "original_relative_path": "prototypes/onboarding-lab/checkpoints/m1-early-playable.html",
+    "bytes": 853507,
+    "git_blob": "10805d7b92a23f7aa205b5cab2426be39c870b4a",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-onboarding-lab-20261201/prototypes/onboarding-lab/checkpoints/m1-early-playable.html"
+  },
+  {
+    "lane": "codex/bon3d-onboarding-lab-20261201",
+    "original_relative_path": "prototypes/onboarding-lab/checkpoints/m1-source.zip",
+    "bytes": 39471,
+    "git_blob": "269a3838fe55e42ed800ced94959f166c88cb057",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-onboarding-lab-20261201/prototypes/onboarding-lab/checkpoints/m1-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-onboarding-lab-20261201",
+    "original_relative_path": "prototypes/onboarding-lab/checkpoints/m2-route-playable.html",
+    "bytes": 865085,
+    "git_blob": "027af259522be7e4460aa52ee647965eaa92b121",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-onboarding-lab-20261201/prototypes/onboarding-lab/checkpoints/m2-route-playable.html"
+  },
+  {
+    "lane": "codex/bon3d-onboarding-lab-20261201",
+    "original_relative_path": "prototypes/onboarding-lab/checkpoints/m2-source.zip",
+    "bytes": 47239,
+    "git_blob": "543296f1a9d65b36e858344edef720b7f0319404",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-onboarding-lab-20261201/prototypes/onboarding-lab/checkpoints/m2-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-onboarding-lab-20261201",
+    "original_relative_path": "prototypes/onboarding-lab/checkpoints/m3-complete-source.zip",
+    "bytes": 841657,
+    "git_blob": "c625f5cf2fe0e39bf41b501e4ae71bf6bc43c551",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-onboarding-lab-20261201/prototypes/onboarding-lab/checkpoints/m3-complete-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-onboarding-lab-20261201",
+    "original_relative_path": "prototypes/onboarding-lab/checkpoints/m4-pre-expansion-v02-20261201/Bon3D-R-Onboarding-v02.html",
+    "bytes": 867388,
+    "git_blob": "019eec9d004652030806b209df6cfbcc104f7b2f",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-onboarding-lab-20261201/prototypes/onboarding-lab/checkpoints/m4-pre-expansion-v02-20261201/Bon3D-R-Onboarding-v02.html"
+  },
+  {
+    "lane": "codex/bon3d-onboarding-lab-20261201",
+    "original_relative_path": "prototypes/onboarding-lab/checkpoints/m4-pre-expansion-v02-20261201/source-and-continuation.zip",
+    "bytes": 840269,
+    "git_blob": "17564df98da57d1e9ba1302727c65c0bcc1db91b",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-onboarding-lab-20261201/prototypes/onboarding-lab/checkpoints/m4-pre-expansion-v02-20261201/source-and-continuation.zip"
+  },
+  {
+    "lane": "codex/bon3d-onboarding-lab-20261201",
+    "original_relative_path": "prototypes/onboarding-lab/checkpoints/m5-expanded-routes-20261201/Bon3D-R-Onboarding.html",
+    "bytes": 883156,
+    "git_blob": "44ce87a3f111abe82c7b19a6fe3b0ab16481f4c9",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-onboarding-lab-20261201/prototypes/onboarding-lab/checkpoints/m5-expanded-routes-20261201/Bon3D-R-Onboarding.html"
+  },
+  {
+    "lane": "codex/bon3d-onboarding-lab-20261201",
+    "original_relative_path": "prototypes/onboarding-lab/checkpoints/m5-expanded-routes-20261201/source-and-evidence.zip",
+    "bytes": 853816,
+    "git_blob": "9a3b32c77a323c67e7940174006be4d874e01506",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-onboarding-lab-20261201/prototypes/onboarding-lab/checkpoints/m5-expanded-routes-20261201/source-and-evidence.zip"
+  },
+  {
+    "lane": "codex/bon3d-onboarding-lab-20261201",
+    "original_relative_path": "prototypes/onboarding-lab/checkpoints/m6-expanded-final-20261201/Bon3D-R-Onboarding.html",
+    "bytes": 885526,
+    "git_blob": "82417fb0b7161789978b7c396432a6bc799d3aec",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-onboarding-lab-20261201",
+    "original_relative_path": "prototypes/onboarding-lab/checkpoints/m6-expanded-final-20261201/source-and-evidence.zip",
+    "bytes": 862262,
+    "git_blob": "a6ed6c72731202260f7b0f8d8d3872ba070493d6",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-onboarding-lab-20261201/prototypes/onboarding-lab/checkpoints/m6-expanded-final-20261201/source-and-evidence.zip"
+  },
+  {
+    "lane": "codex/bon3d-onboarding-lab-20261201",
+    "original_relative_path": "prototypes/onboarding-lab/scripts/checkpoint.py",
+    "bytes": 1522,
+    "git_blob": "81ad03b550b3e02336a4f70db7b45cbd45fdc6f3",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-onboarding-lab-20261201/prototypes/onboarding-lab/scripts/checkpoint.py"
+  },
+  {
+    "lane": "codex/bon3d-onboarding-lab-20261201",
+    "original_relative_path": "prototypes/onboarding-lab/vendor/three/LICENSE",
+    "bytes": 1081,
+    "git_blob": "8ada2a5f982916b0ba4b7a0aa7de347587e745d7",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-orientation-20261201",
+    "original_relative_path": "Scrap/orientation-20261201/README.md",
+    "bytes": 429,
+    "git_blob": "6b7fe99df56f07990189d32ece469988f0a79bfe",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-orientation-20261201/Scrap/orientation-20261201/README.md"
+  },
+  {
+    "lane": "codex/bon3d-orientation-20261201",
+    "original_relative_path": "Scrap/orientation-20261201/orientation-cdp.mjs",
+    "bytes": 3898,
+    "git_blob": "7789919759c23335ec54d32d09289fe807613863",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-orientation-20261201/Scrap/orientation-20261201/orientation-cdp.mjs"
+  },
+  {
+    "lane": "codex/bon3d-orientation-20261201",
+    "original_relative_path": "build/Bon3D-R-orientation.html",
+    "bytes": 1166704,
+    "git_blob": "9ef2e72c03e8a1bf2d63ac1e58ca0fac2728d8e7",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-orientation-20261201/build/Bon3D-R-orientation.html"
+  },
+  {
+    "lane": "codex/bon3d-orientation-20261201",
+    "original_relative_path": "docs/qa/orientation-20261201/single-output.txt",
+    "bytes": 683,
+    "git_blob": "470f295761dd04083c3d6f4f5fbb8227c96902bd",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-orientation-20261201/docs/qa/orientation-20261201/single-output.txt"
+  },
+  {
+    "lane": "codex/bon3d-orientation-20261201",
+    "original_relative_path": "docs/qa/orientation-20261201/test-output.txt",
+    "bytes": 352,
+    "git_blob": "c901ff6d2aeef3adc8b9048b9aa1b58c97f9074a",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-orientation-20261201/docs/qa/orientation-20261201/test-output.txt"
+  },
+  {
+    "lane": "codex/bon3d-orientation-20261201",
+    "original_relative_path": "docs/qa/orientation-20261201/typecheck-output.txt",
+    "bytes": 47,
+    "git_blob": "573190e27d18cda4825a08b8c645b2f4ace5dedb",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-orientation-20261201/docs/qa/orientation-20261201/typecheck-output.txt"
+  },
+  {
+    "lane": "codex/bon3d-performance-20261201",
+    "original_relative_path": "build/Bon3D-R.html",
+    "bytes": 1158778,
+    "git_blob": "d7835148cfac9ffb3db265fbad9b8d752784db50",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-performance-20261201/build/Bon3D-R.html"
+  },
+  {
+    "lane": "codex/bon3d-prototype-gallery-20261201",
+    "original_relative_path": "prototypes/prototype-gallery/checkpoints/milestone-1-gallery.html",
+    "bytes": 91468,
+    "git_blob": "219866f0d35ee6d59366878432de6ab5a687311c",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-prototype-gallery-20261201/prototypes/prototype-gallery/checkpoints/milestone-1-gallery.html"
+  },
+  {
+    "lane": "codex/bon3d-prototype-gallery-20261201",
+    "original_relative_path": "prototypes/prototype-gallery/checkpoints/milestone-1-source.zip",
+    "bytes": 34574,
+    "git_blob": "03dbfceb5ba4d994c833bd85571a565531dff807",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-prototype-gallery-20261201/prototypes/prototype-gallery/checkpoints/milestone-1-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-prototype-gallery-20261201",
+    "original_relative_path": "prototypes/prototype-gallery/checkpoints/milestone-2-source.zip",
+    "bytes": 63743,
+    "git_blob": "4912ffdb310be09871f7328cda3e4774855fd388",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-prototype-gallery-20261201/prototypes/prototype-gallery/checkpoints/milestone-2-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-quest-lab-20261201",
+    "original_relative_path": "prototypes/quest-lab/checkpoints/01-playable-source.zip",
+    "bytes": 33265,
+    "git_blob": "ada9fd904002873899f6ffca44f6931bb06c66d2",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-quest-lab-20261201/prototypes/quest-lab/checkpoints/01-playable-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-quest-lab-20261201",
+    "original_relative_path": "prototypes/quest-lab/checkpoints/02-verified-candidate-source.zip",
+    "bytes": 51504,
+    "git_blob": "e6876a77eb6494130ef1770e98ae36412c178419",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-quest-lab-20261201/prototypes/quest-lab/checkpoints/02-verified-candidate-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-quest-lab-20261201",
+    "original_relative_path": "prototypes/quest-lab/checkpoints/03-before-intersecting-favors-source.zip",
+    "bytes": 51504,
+    "git_blob": "e6876a77eb6494130ef1770e98ae36412c178419",
+    "disposition": "same-bytes-as-archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-quest-lab-20261201/prototypes/quest-lab/checkpoints/02-verified-candidate-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-quest-lab-20261201",
+    "original_relative_path": "prototypes/quest-lab/checkpoints/04-intersecting-favors-integrated-source.zip",
+    "bytes": 66239,
+    "git_blob": "3451a307b8cdaec754f83bae54860880e2196e50",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-quest-lab-20261201/prototypes/quest-lab/checkpoints/04-intersecting-favors-integrated-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-quest-lab-20261201",
+    "original_relative_path": "prototypes/quest-lab/checkpoints/05-expanded-candidate-verified-source.zip",
+    "bytes": 81753,
+    "git_blob": "85b617710f486bbf4b10341d3434741080c2088f",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-quest-lab-20261201/prototypes/quest-lab/checkpoints/05-expanded-candidate-verified-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-railpolish-20261201",
+    "original_relative_path": "build/Bon3D-R-railpolish-20261201.html",
+    "bytes": 1194621,
+    "git_blob": "00ee415cdc913e6ecc9bd7d11c87fbf354ea0e19",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-railpolish-20261201/build/Bon3D-R-railpolish-20261201.html"
+  },
+  {
+    "lane": "codex/bon3d-railpolish-20261201",
+    "original_relative_path": "build/Bon3D-R-railpolish-replays-20261201.zip",
+    "bytes": 261906,
+    "git_blob": "811985e411d4d17bae1f1d81263306bcb2e4f1ae",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-railpolish-20261201/build/Bon3D-R-railpolish-replays-20261201.zip"
+  },
+  {
+    "lane": "codex/bon3d-railpolish-20261201",
+    "original_relative_path": "build/Bon3D-R-railpolish-source-20261201.zip",
+    "bytes": 262467,
+    "git_blob": "9cf277274af8dc557bd949395e063c6361e17b67",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-railpolish-20261201/build/Bon3D-R-railpolish-source-20261201.zip"
+  },
+  {
+    "lane": "codex/bon3d-regionengine-20261201",
+    "original_relative_path": "prototypes/regionengine/checkpoints/RegionEngine-m1.html",
+    "bytes": 863428,
+    "git_blob": "206d3ada680a5a8a53573a6956d0b6ae7c11631e",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-regionengine-20261201/prototypes/regionengine/checkpoints/RegionEngine-m1.html"
+  },
+  {
+    "lane": "codex/bon3d-regionengine-20261201",
+    "original_relative_path": "prototypes/regionengine/checkpoints/regionengine-final-source.zip",
+    "bytes": 63330,
+    "git_blob": "3855889220b821004b4d8249ca0674124ab55c89",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-regionengine-20261201/prototypes/regionengine/checkpoints/regionengine-final-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-regionengine-20261201",
+    "original_relative_path": "prototypes/regionengine/checkpoints/regionengine-m1-source.zip",
+    "bytes": 33128,
+    "git_blob": "ce493926850f15b1d445089ca39222f9bda3e491",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-regionengine-20261201/prototypes/regionengine/checkpoints/regionengine-m1-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-regionengine-20261201",
+    "original_relative_path": "prototypes/regionengine/checkpoints/v01-before-scale-20261201/RegionEngine-v01.html",
+    "bytes": 864926,
+    "git_blob": "b039599539de7a10d2b087b8cef4c2162d34d7e5",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-regionengine-20261201",
+    "original_relative_path": "prototypes/regionengine/checkpoints/v01-before-scale-20261201/source-v01.zip",
+    "bytes": 60394,
+    "git_blob": "ecf3fec9e951dc92641812394e4b42280a1cebfb",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-regionengine-20261201/prototypes/regionengine/checkpoints/v01-before-scale-20261201/source-v01.zip"
+  },
+  {
+    "lane": "codex/bon3d-regionengine-20261201",
+    "original_relative_path": "prototypes/regionengine/checkpoints/v02-expanded-m2-20261201/RegionEngine-m2.html",
+    "bytes": 897854,
+    "git_blob": "87649fd03f1e5c12e421a9a5fcf9ce455631fd6e",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-regionengine-20261201/prototypes/regionengine/checkpoints/v02-expanded-m2-20261201/RegionEngine-m2.html"
+  },
+  {
+    "lane": "codex/bon3d-regionengine-20261201",
+    "original_relative_path": "prototypes/regionengine/checkpoints/v02-expanded-m2-20261201/source-m2.zip",
+    "bytes": 89076,
+    "git_blob": "b3d1a8440ab6e173ffebac84941ee08d6cb49e58",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-regionengine-20261201/prototypes/regionengine/checkpoints/v02-expanded-m2-20261201/source-m2.zip"
+  },
+  {
+    "lane": "codex/bon3d-regionengine-20261201",
+    "original_relative_path": "prototypes/regionengine/checkpoints/v02-final-m3-20261201/RegionEngine-v02.html",
+    "bytes": 899292,
+    "git_blob": "a3d03e20cb1829ca7aca379720341596f0923f99",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-regionengine-20261201",
+    "original_relative_path": "prototypes/regionengine/checkpoints/v02-final-m3-20261201/source-v02.zip",
+    "bytes": 166813,
+    "git_blob": "2acaa9ae9617949484d7e66d591787da799ad841",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-regionengine-20261201/prototypes/regionengine/checkpoints/v02-final-m3-20261201/source-v02.zip"
+  },
+  {
+    "lane": "codex/bon3d-save-lab-20261201",
+    "original_relative_path": "prototypes/save-lab/checkpoint.ps1",
+    "bytes": 1166,
+    "git_blob": "1df4c850899e1ebc50ac0ade25b5a581e6f9c872",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-save-lab-20261201/prototypes/save-lab/checkpoint.ps1"
+  },
+  {
+    "lane": "codex/bon3d-save-lab-20261201",
+    "original_relative_path": "prototypes/save-lab/checkpoints/m1-offline-source.zip",
+    "bytes": 166354,
+    "git_blob": "1f6ec7abd00fadc7b707f77c421bde6dca788271",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-save-lab-20261201/prototypes/save-lab/checkpoints/m1-offline-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-save-lab-20261201",
+    "original_relative_path": "prototypes/save-lab/checkpoints/m2-verified-source.zip",
+    "bytes": 184513,
+    "git_blob": "7d8094b136e5434a41dbba0021a5b50c535221a3",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-save-lab-20261201/prototypes/save-lab/checkpoints/m2-verified-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-save-lab-20261201",
+    "original_relative_path": "prototypes/save-lab/checkpoints/m3-pre-timeline-expansion-source.zip",
+    "bytes": 184513,
+    "git_blob": "7d8094b136e5434a41dbba0021a5b50c535221a3",
+    "disposition": "same-bytes-as-archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-save-lab-20261201/prototypes/save-lab/checkpoints/m2-verified-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-save-lab-20261201",
+    "original_relative_path": "prototypes/save-lab/checkpoints/m4-timeline-interactive-source.zip",
+    "bytes": 221195,
+    "git_blob": "791c1bc4b67391155ecc12faf1df346a3e700620",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-save-lab-20261201/prototypes/save-lab/checkpoints/m4-timeline-interactive-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-save-lab-20261201",
+    "original_relative_path": "prototypes/save-lab/checkpoints/m5-timeline-verified-source.zip",
+    "bytes": 227958,
+    "git_blob": "629defa8122b28829525ce7ab4a896001575e6d2",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-save-lab-20261201/prototypes/save-lab/checkpoints/m5-timeline-verified-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-save-lab-20261201",
+    "original_relative_path": "prototypes/save-lab/evidence.tap",
+    "bytes": 9502,
+    "git_blob": "4d2b998d548ea7ef001253862464f7b7ba5d3217",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-save-lab-20261201/prototypes/save-lab/evidence.tap"
+  },
+  {
+    "lane": "codex/bon3d-save-lab-20261201",
+    "original_relative_path": "prototypes/save-lab/expansion-evidence.tap",
+    "bytes": 1908,
+    "git_blob": "98a9e54305b85da27018f5ab29972d6a16b3710b",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-save-lab-20261201/prototypes/save-lab/expansion-evidence.tap"
+  },
+  {
+    "lane": "codex/bon3d-save-lab-20261201",
+    "original_relative_path": "prototypes/save-lab/m5-regression-evidence.tap",
+    "bytes": 9507,
+    "git_blob": "764368f3d9ba0a7fd999cfbe56117f6459d77948",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-save-lab-20261201/prototypes/save-lab/m5-regression-evidence.tap"
+  },
+  {
+    "lane": "codex/bon3d-score-lab-20261201",
+    "original_relative_path": "prototypes/score-lab/checkpoints/01-first-playable.html",
+    "bytes": 2960,
+    "git_blob": "f7e7a949c2b50a0ed91279ec4158c528c204a502",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-score-lab-20261201/prototypes/score-lab/checkpoints/01-first-playable.html"
+  },
+  {
+    "lane": "codex/bon3d-score-lab-20261201",
+    "original_relative_path": "prototypes/score-lab/checkpoints/03-verified-source.zip",
+    "bytes": 70956,
+    "git_blob": "cd35b62f4f55a544844b0f0a1a4a59b4b45ba480",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-score-lab-20261201/prototypes/score-lab/checkpoints/03-verified-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-score-lab-20261201",
+    "original_relative_path": "prototypes/score-lab/evidence/atlas-tour.wav",
+    "bytes": 5720494,
+    "git_blob": "4e91a915d1f56e42bf30fa9e1c3a31e8c54b3e57",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-score-lab-20261201/prototypes/score-lab/evidence/atlas-tour.wav"
+  },
+  {
+    "lane": "codex/bon3d-score-lab-20261201",
+    "original_relative_path": "prototypes/score-lab/exports/atlas-tour.mid",
+    "bytes": 10885,
+    "git_blob": "3527e9298bb98992f4290d31ce8ae1d0ad73ea0c",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-score-lab-20261201/prototypes/score-lab/exports/atlas-tour.mid"
+  },
+  {
+    "lane": "codex/bon3d-soundmix-20261201",
+    "original_relative_path": "build/checkpoints/soundmix-SHA256SUMS.txt",
+    "bytes": 200,
+    "git_blob": "610d14c60ca308f4508c893cf47e2a99d29d613e",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-soundmix-20261201/build/checkpoints/soundmix-SHA256SUMS.txt"
+  },
+  {
+    "lane": "codex/bon3d-soundmix-20261201",
+    "original_relative_path": "build/checkpoints/soundmix-source-20261201.zip",
+    "bytes": 358344,
+    "git_blob": "5b1f074d0ae07075c8250d5c9d050b512d10e548",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-soundmix-20261201/build/checkpoints/soundmix-source-20261201.zip"
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "build/Bon3D-R-B1.html",
+    "bytes": 1166877,
+    "git_blob": "688b0f98c7f9c46a83b3743c7dbb8d72e369d7fc",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-terrain-20261201/build/Bon3D-R-B1.html"
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "docs/qa/b1/artifact.json",
+    "bytes": 188,
+    "git_blob": "356d61cbf1705fc7847d04f27aa00d5eddac5200",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-terrain-20261201/docs/qa/b1/artifact.json"
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "docs/qa/b1/b1-tape.json",
+    "bytes": 199506,
+    "git_blob": "4c01ef0d2973887d30f6f92aac7f7f89aa7bb29f",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-terrain-20261201/docs/qa/b1/b1-tape.json"
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "docs/qa/b1/build-output.txt",
+    "bytes": 454,
+    "git_blob": "0a96ea947851fd3c11f754c3f38c47e29959338d",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-terrain-20261201/docs/qa/b1/build-output.txt"
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "docs/qa/b1/check-output.txt",
+    "bytes": 1824,
+    "git_blob": "cba68222083695114f22769f78e881a57ced69bb",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-terrain-20261201/docs/qa/b1/check-output.txt"
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "docs/qa/b1/typecheck-output.txt",
+    "bytes": 47,
+    "git_blob": "573190e27d18cda4825a08b8c645b2f4ace5dedb",
+    "disposition": "same-bytes-as-archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-orientation-20261201/docs/qa/orientation-20261201/typecheck-output.txt"
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/Bon3D-R-B1-20261201.zip",
+    "bytes": 530731,
+    "git_blob": "b8b2b9454ad2f4209594cac3870a87a7c358c5fa",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-terrain-20261201/recovery/Bon3D-R-B1-20261201.zip"
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/Bon3D-R-B1-20261201.zip.sha256.txt",
+    "bytes": 91,
+    "git_blob": "15eef8805f83993f2effdbd72fd389ca5c34caa7",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-terrain-20261201/recovery/Bon3D-R-B1-20261201.zip.sha256.txt"
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/DECISIONS.md",
+    "bytes": 19569,
+    "git_blob": "1b000fdb66dda6c3227fb357907881de4905baa4",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/DESIGN_BASELINE.md",
+    "bytes": 7054,
+    "git_blob": "d6e11269ee0f81ad49824d64a9ed9487fb9ec686",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/QA_REPORT.md",
+    "bytes": 24066,
+    "git_blob": "ca4c6030a8b9ebce0afb3512447fca17904aa226",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/README.md",
+    "bytes": 6999,
+    "git_blob": "5ba1288771e0d8ed465e54d51fde689644cfef34",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/build/Bon3D-R-B1.html",
+    "bytes": 1166877,
+    "git_blob": "688b0f98c7f9c46a83b3743c7dbb8d72e369d7fc",
+    "disposition": "same-bytes-as-archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-terrain-20261201/build/Bon3D-R-B1.html"
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/docs/B1_CANDIDATE.md",
+    "bytes": 11373,
+    "git_blob": "7c4c7a69ce7f59a030572896c08e79309eb32762",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/docs/CONTINUITY.md",
+    "bytes": 3867,
+    "git_blob": "fb9d64b0ef2f9b07c0780a16d0973947796f03f6",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/docs/HANDOFF.md",
+    "bytes": 12274,
+    "git_blob": "8dcd74382b876df511aa75a434d0f58787550a08",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/docs/qa/b1/artifact.json",
+    "bytes": 188,
+    "git_blob": "356d61cbf1705fc7847d04f27aa00d5eddac5200",
+    "disposition": "same-bytes-as-archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-terrain-20261201/docs/qa/b1/artifact.json"
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/docs/qa/b1/b1-tape.json",
+    "bytes": 199506,
+    "git_blob": "4c01ef0d2973887d30f6f92aac7f7f89aa7bb29f",
+    "disposition": "same-bytes-as-archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-terrain-20261201/docs/qa/b1/b1-tape.json"
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/docs/qa/b1/build-output.txt",
+    "bytes": 454,
+    "git_blob": "0a96ea947851fd3c11f754c3f38c47e29959338d",
+    "disposition": "same-bytes-as-archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-terrain-20261201/docs/qa/b1/build-output.txt"
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/docs/qa/b1/check-output.txt",
+    "bytes": 1824,
+    "git_blob": "cba68222083695114f22769f78e881a57ced69bb",
+    "disposition": "same-bytes-as-archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-terrain-20261201/docs/qa/b1/check-output.txt"
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/docs/qa/b1/geometry.json",
+    "bytes": 3800,
+    "git_blob": "ee092b6a9fac0c84fa1b91623380cfe648e9cf9d",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/docs/qa/b1/layout.svg",
+    "bytes": 242776,
+    "git_blob": "fc138452d7858658b274c4807b7df7a66054cc96",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/docs/qa/b1/typecheck-output.txt",
+    "bytes": 47,
+    "git_blob": "573190e27d18cda4825a08b8c645b2f4ace5dedb",
+    "disposition": "same-bytes-as-archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-orientation-20261201/docs/qa/orientation-20261201/typecheck-output.txt"
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/scripts/b1-layout.mjs",
+    "bytes": 5551,
+    "git_blob": "4a5509c8b0980305578a827f38f4ac8634c31659",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/scripts/package-b1.mjs",
+    "bytes": 1333,
+    "git_blob": "58babce28001820c35d0754a1e11ab9e049fd2ff",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/src/main.ts",
+    "bytes": 17163,
+    "git_blob": "16d043b13b7fa167f05201768f397c0e3fe2f69a",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/src/render/batch.ts",
+    "bytes": 10554,
+    "git_blob": "0d0dbed0edfbc5fbe1fa2857bdcdc6d4081505ec",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/src/render/props.ts",
+    "bytes": 19501,
+    "git_blob": "c0ec1fc6c2c6b4fb914a809ae793c8b9a1ca1d64",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/src/sim/colliders.ts",
+    "bytes": 7639,
+    "git_blob": "cb511e3c30c5c12032201b3b3a1be0bac9cdb99b",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/src/sim/dead-end-b1.ts",
+    "bytes": 7931,
+    "git_blob": "a6ea4230d9a6b003848f16c1234e92e9a74abc02",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/src/sim/game.ts",
+    "bytes": 57583,
+    "git_blob": "e30f1ce3d7371d31f79dcb938532cec796882461",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/src/sim/terrain.ts",
+    "bytes": 5535,
+    "git_blob": "7fc61b159170d3a3b7c3abafdfb551cc968e3e12",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/files/tests/b1.test.ts",
+    "bytes": 7801,
+    "git_blob": "4266f30f9d8c1e5be0fe3b268383cf23b97fd12a",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/manifest.json",
+    "bytes": 4271,
+    "git_blob": "add1c363653dd81ddb7da850d230f3d399ce65c9",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-terrain-20261201/recovery/b1-20261201/manifest.json"
+  },
+  {
+    "lane": "codex/bon3d-terrain-20261201",
+    "original_relative_path": "recovery/b1-20261201/tracked.patch",
+    "bytes": 15212,
+    "git_blob": "ce8533b3ba99c258bdf2c789cca8eae8524c8a50",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-terrain-20261201/recovery/b1-20261201/tracked.patch"
+  },
+  {
+    "lane": "codex/bon3d-transit-lab-20261201",
+    "original_relative_path": "prototypes/transit-lab/checkpoints/milestone-1/Franken-Line.html",
+    "bytes": 19611,
+    "git_blob": "49e04b5b84fb55de11510404e7a87a0225d92bcc",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-transit-lab-20261201/prototypes/transit-lab/checkpoints/milestone-1/Franken-Line.html"
+  },
+  {
+    "lane": "codex/bon3d-transit-lab-20261201",
+    "original_relative_path": "prototypes/transit-lab/checkpoints/milestone-1/src/shell.html",
+    "bytes": 309,
+    "git_blob": "9b12a7c798c63332315d8a5a42cde3b6633d9ef5",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-transit-lab-20261201",
+    "original_relative_path": "prototypes/transit-lab/checkpoints/milestone-2/Franken-Line.html",
+    "bytes": 41661,
+    "git_blob": "32271355627b441f41544fc24d791f2e3b103ea0",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-transit-lab-20261201",
+    "original_relative_path": "prototypes/transit-lab/checkpoints/milestone-2/src/shell.html",
+    "bytes": 309,
+    "git_blob": "9b12a7c798c63332315d8a5a42cde3b6633d9ef5",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-transit-lab-20261201",
+    "original_relative_path": "prototypes/transit-lab/checkpoints/milestone-3-final.zip",
+    "bytes": 54786,
+    "git_blob": "5045d6554bf256d7e7c2b65aa27b5ca9f655a5a1",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-transit-lab-20261201/prototypes/transit-lab/checkpoints/milestone-3-final.zip"
+  },
+  {
+    "lane": "codex/bon3d-vfx-lab-20261201",
+    "original_relative_path": "prototypes/vfx-lab/checkpoints/Bon3D-VFX-Lab-m1.html",
+    "bytes": 25072,
+    "git_blob": "61a7ea884c189621549b05d625dd706a23fa92fb",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-vfx-lab-20261201/prototypes/vfx-lab/checkpoints/Bon3D-VFX-Lab-m1.html"
+  },
+  {
+    "lane": "codex/bon3d-vfx-lab-20261201",
+    "original_relative_path": "prototypes/vfx-lab/checkpoints/Bon3D-VFX-Lab-m2.html",
+    "bytes": 50161,
+    "git_blob": "48b49e821cb018228df601b8c6cc7913af3a0ce5",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-vfx-lab-20261201/prototypes/vfx-lab/checkpoints/Bon3D-VFX-Lab-m2.html"
+  },
+  {
+    "lane": "codex/bon3d-vfx-lab-20261201",
+    "original_relative_path": "prototypes/vfx-lab/checkpoints/followup-baseline-v0.2.1-20261201/Bon3D-VFX-Lab-v0.2.1.html",
+    "bytes": 50158,
+    "git_blob": "477d6a567806a6b9667de2e4524e267ad7dd38d5",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-vfx-lab-20261201/prototypes/vfx-lab/checkpoints/followup-baseline-v0.2.1-20261201/Bon3D-VFX-Lab-v0.2.1.html"
+  },
+  {
+    "lane": "codex/bon3d-vfx-lab-20261201",
+    "original_relative_path": "prototypes/vfx-lab/checkpoints/followup-baseline-v0.2.1-20261201/source-and-docs-v0.2.1.zip",
+    "bytes": 34762,
+    "git_blob": "63046c799b581891c6929a444330c5ad57f98246",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-vfx-lab-20261201/prototypes/vfx-lab/checkpoints/followup-baseline-v0.2.1-20261201/source-and-docs-v0.2.1.zip"
+  },
+  {
+    "lane": "codex/bon3d-vfx-lab-20261201",
+    "original_relative_path": "prototypes/vfx-lab/checkpoints/followup-relay-m1-20261201/Bon3D-VFX-Lab-v0.3.0.html",
+    "bytes": 77588,
+    "git_blob": "bec3ef5cbdc5f169f02c78bd85a011c9060b0756",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-vfx-lab-20261201",
+    "original_relative_path": "prototypes/vfx-lab/checkpoints/followup-relay-m1-20261201/source-v0.3.0.zip",
+    "bytes": 26773,
+    "git_blob": "596b9e2e16c6395403b08f113174d649fded4f74",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-vfx-lab-20261201/prototypes/vfx-lab/checkpoints/followup-relay-m1-20261201/source-v0.3.0.zip"
+  },
+  {
+    "lane": "codex/bon3d-vfx-lab-20261201",
+    "original_relative_path": "prototypes/vfx-lab/checkpoints/followup-relay-verified-v0.3.0-20261201/Bon3D-VFX-Lab-v0.3.0.html",
+    "bytes": 77588,
+    "git_blob": "bec3ef5cbdc5f169f02c78bd85a011c9060b0756",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-vfx-lab-20261201",
+    "original_relative_path": "prototypes/vfx-lab/checkpoints/followup-relay-verified-v0.3.0-20261201/source-and-docs-v0.3.0.zip",
+    "bytes": 50434,
+    "git_blob": "0f738e89b727f95eb1520e1ebad851c4a7f6d5d1",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-vfx-lab-20261201/prototypes/vfx-lab/checkpoints/followup-relay-verified-v0.3.0-20261201/source-and-docs-v0.3.0.zip"
+  },
+  {
+    "lane": "codex/bon3d-vfx-lab-20261201",
+    "original_relative_path": "prototypes/vfx-lab/checkpoints/source-m3.zip",
+    "bytes": 26152,
+    "git_blob": "62d29ea9d4a57a53ab2496e7a604bb8473f97494",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-vfx-lab-20261201/prototypes/vfx-lab/checkpoints/source-m3.zip"
+  },
+  {
+    "lane": "codex/bon3d-vfx-lab-20261201",
+    "original_relative_path": "prototypes/vfx-lab/checkpoints/source-m4-final.zip",
+    "bytes": 26208,
+    "git_blob": "35c13d593d11bcda9b7cd4762d7de21f5f661994",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-vfx-lab-20261201/prototypes/vfx-lab/checkpoints/source-m4-final.zip"
+  },
+  {
+    "lane": "codex/bon3d-expanded-world-20261201",
+    "original_relative_path": "build/Bon3D-R-v0.2A.html",
+    "bytes": 1173090,
+    "git_blob": "66a172c0fe4e512c2112a923a9825a73a716f797",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-expanded-world-20261201/build/Bon3D-R-v0.2A.html"
+  },
+  {
+    "lane": "codex/bon3d-expanded-world-20261201",
+    "original_relative_path": "build/Bon3D-R-v0.2B-preview1.html",
+    "bytes": 1192815,
+    "git_blob": "95a822a9d2188e7ecfa0452a182502ffe3fb34e1",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-expanded-world-20261201",
+    "original_relative_path": "build/Bon3D-R-v0.2B-preview2.html",
+    "bytes": 1202762,
+    "git_blob": "1064bd7479201430853d4855d335a73dda4a5313",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-expanded-world-20261201",
+    "original_relative_path": "build/Bon3D-R-v0.2B-preview3-before-bell-gardens.html",
+    "bytes": 1213076,
+    "git_blob": "8a2208ed18f9a31d2fe1bdd58514d4ed12fda5e8",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-expanded-world-20261201",
+    "original_relative_path": "build/Bon3D-R-v0.2B-preview4-expansion-milestone.html",
+    "bytes": 1217880,
+    "git_blob": "99f6d15d4cfcf737315b85d127a7dc4eaf7b4b36",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-expanded-world-20261201/build/Bon3D-R-v0.2B-preview4-expansion-milestone.html"
+  },
+  {
+    "lane": "codex/bon3d-expanded-world-20261201",
+    "original_relative_path": "build/checkpoints/SHA256SUMS-preview2.txt",
+    "bytes": 309,
+    "git_blob": "1f9901c888f52b1cca14a3e05c0f4f0e08e7b9fb",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-expanded-world-20261201/build/checkpoints/SHA256SUMS-preview2.txt"
+  },
+  {
+    "lane": "codex/bon3d-expanded-world-20261201",
+    "original_relative_path": "build/checkpoints/SHA256SUMS-preview3.txt",
+    "bytes": 391,
+    "git_blob": "8bff598d593066d08ee39bbad429c0cdb3e0f952",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-expanded-world-20261201/build/checkpoints/SHA256SUMS-preview3.txt"
+  },
+  {
+    "lane": "codex/bon3d-expanded-world-20261201",
+    "original_relative_path": "build/checkpoints/SHA256SUMS-preview4-baseline.txt",
+    "bytes": 120,
+    "git_blob": "6eb907f8887a1763ec006133fe702f858fd654cc",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-expanded-world-20261201/build/checkpoints/SHA256SUMS-preview4-baseline.txt"
+  },
+  {
+    "lane": "codex/bon3d-expanded-world-20261201",
+    "original_relative_path": "build/checkpoints/SHA256SUMS-preview4.txt",
+    "bytes": 537,
+    "git_blob": "f75415916b9742493b2e9ff5722c0db2f7865c83",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-expanded-world-20261201/build/checkpoints/SHA256SUMS-preview4.txt"
+  },
+  {
+    "lane": "codex/bon3d-expanded-world-20261201",
+    "original_relative_path": "build/checkpoints/SHA256SUMS.txt",
+    "bytes": 400,
+    "git_blob": "466678b60143baed44ac8147a45fce806045d58e",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-expanded-world-20261201/build/checkpoints/SHA256SUMS.txt"
+  },
+  {
+    "lane": "codex/bon3d-expanded-world-20261201",
+    "original_relative_path": "build/checkpoints/preview3-input-access.patch",
+    "bytes": 33973,
+    "git_blob": "948e23dd3097f305010605796bfe4e586f22a8ba",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-expanded-world-20261201/build/checkpoints/preview3-input-access.patch"
+  },
+  {
+    "lane": "codex/bon3d-expanded-world-20261201",
+    "original_relative_path": "build/checkpoints/preview3-input-rail.patch",
+    "bytes": 0,
+    "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "codex/bon3d-expanded-world-20261201",
+    "original_relative_path": "build/checkpoints/preview3-input-railpolish.patch",
+    "bytes": 28753,
+    "git_blob": "b306e3ca4aeab00a4fe24e5ef5b07300bee271a3",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-expanded-world-20261201/build/checkpoints/preview3-input-railpolish.patch"
+  },
+  {
+    "lane": "codex/bon3d-expanded-world-20261201",
+    "original_relative_path": "build/checkpoints/preview3-input-soundmix.patch",
+    "bytes": 42261,
+    "git_blob": "3aaf9660d211bc01229b48dc79b4be45575d2c5d",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-expanded-world-20261201/build/checkpoints/preview3-input-soundmix.patch"
+  },
+  {
+    "lane": "codex/bon3d-expanded-world-20261201",
+    "original_relative_path": "build/checkpoints/v0.2A-source-20261201.zip",
+    "bytes": 238752,
+    "git_blob": "8ec5deff5d3e16ce78d0e68d1cfda9915ae60f30",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-expanded-world-20261201/build/checkpoints/v0.2A-source-20261201.zip"
+  },
+  {
+    "lane": "codex/bon3d-expanded-world-20261201",
+    "original_relative_path": "build/checkpoints/v0.2B-preview2-recovery-20261201.zip",
+    "bytes": 1039570,
+    "git_blob": "40f86c5fccf0ae46a6414682bb1183ca7faee061",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-expanded-world-20261201/build/checkpoints/v0.2B-preview2-recovery-20261201.zip"
+  },
+  {
+    "lane": "codex/bon3d-expanded-world-20261201",
+    "original_relative_path": "build/checkpoints/v0.2B-preview3-recovery-20261201.zip",
+    "bytes": 3422560,
+    "git_blob": "bb8a7e458a4d2b9dfb36d440b72c4972a2a7171c",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-expanded-world-20261201/build/checkpoints/v0.2B-preview3-recovery-20261201.zip"
+  },
+  {
+    "lane": "codex/bon3d-expanded-world-20261201",
+    "original_relative_path": "build/checkpoints/v0.2B-preview4-recovery-20261201-final.zip",
+    "bytes": 3459868,
+    "git_blob": "fed4b9f4b02d3f5e9c951836f1e322228c5de405",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-expanded-world-20261201/build/checkpoints/v0.2B-preview4-recovery-20261201-final.zip"
+  },
+  {
+    "lane": "codex/bon3d-expanded-world-20261201",
+    "original_relative_path": "build/checkpoints/v0.2B-preview4-recovery-20261201.zip",
+    "bytes": 3459228,
+    "git_blob": "b99b51892fdf4ffae8e3112a5a92675a9a1515e6",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-expanded-world-20261201/build/checkpoints/v0.2B-preview4-recovery-20261201.zip"
+  },
+  {
+    "lane": "codex/bon3d-expanded-world-20261201",
+    "original_relative_path": "build/checkpoints/v0.2B-source-20261201.zip",
+    "bytes": 388295,
+    "git_blob": "08d21de92bf705d9c0aefae935b881152935ca44",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-expanded-world-20261201/build/checkpoints/v0.2B-source-20261201.zip"
+  },
+  {
+    "lane": "codex/bon3d-worldkit-20261201",
+    "original_relative_path": "prototypes/worldkit/checkpoints/milestone-1-recovery-source.zip",
+    "bytes": 167588,
+    "git_blob": "f582b822000b9db9bb57682c62bd027200f5d8f1",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-worldkit-20261201/prototypes/worldkit/checkpoints/milestone-1-recovery-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-worldkit-20261201",
+    "original_relative_path": "prototypes/worldkit/checkpoints/milestone-2-source.zip",
+    "bytes": 197560,
+    "git_blob": "9597a78c363d5b3fcb44cbca2a1ca374f20f33f6",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-worldkit-20261201/prototypes/worldkit/checkpoints/milestone-2-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-worldkit-20261201",
+    "original_relative_path": "prototypes/worldkit/checkpoints/milestone-3-source.zip",
+    "bytes": 197985,
+    "git_blob": "6736bb342993be70664c64e54098a7e94c09d4a0",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-worldkit-20261201/prototypes/worldkit/checkpoints/milestone-3-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-worldkit-20261201",
+    "original_relative_path": "prototypes/worldkit/checkpoints/milestone-4-source.zip",
+    "bytes": 343394,
+    "git_blob": "12c3d9ab1d047bd8d22f071d805ee243c88a8529",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-worldkit-20261201/prototypes/worldkit/checkpoints/milestone-4-source.zip"
+  },
+  {
+    "lane": "codex/bon3d-worldkit-20261201",
+    "original_relative_path": "prototypes/worldkit/checkpoints/milestone-5-source.zip",
+    "bytes": 360994,
+    "git_blob": "c88a8049279f5bde0005544adbb331d1feca6683",
+    "disposition": "archived",
+    "recovery_path": "recovery/metaweave-20261205/bon3d-worldkit-20261201/prototypes/worldkit/checkpoints/milestone-5-source.zip"
+  },
+  {
+    "lane": "review/dot-bon3d-20261201",
+    "original_relative_path": "BON3D_REVIEW_LOCAL.md",
+    "bytes": 23146,
+    "git_blob": "1c9c225c1a77e167c324bdba5f0513369d355a5e",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "design/master-layout-20261202",
+    "original_relative_path": "docs/qa/connected-campaign-01-20261202/preview/campaign02.html",
+    "bytes": 1451142,
+    "git_blob": "79e2ab0ca75f986140c1fe025e6a6a1f88fef3a0",
+    "disposition": "already-public",
+    "recovery_path": null
+  },
+  {
+    "lane": "design/master-layout-20261202",
+    "original_relative_path": "docs/qa/connected-campaign-01-20261202/preview/game.html",
+    "bytes": 1441732,
+    "git_blob": "c00854ce4483a3646a41d590d8ad835430447127",
+    "disposition": "already-public",
+    "recovery_path": null
+  }
+]

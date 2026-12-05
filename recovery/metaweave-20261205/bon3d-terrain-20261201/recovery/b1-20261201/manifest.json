@@ -1,0 +1,135 @@
+{
+  "candidate": "v0.2B B1 candidate 1",
+  "branch": "codex/bon3d-terrain-20261201",
+  "baseline": "28221a29f24beb0fadc31a29c8286bee94a17c3d",
+  "head": "28221a29f24beb0fadc31a29c8286bee94a17c3d",
+  "committed": false,
+  "browserObserved": false,
+  "files": [
+    {
+      "path": "build/Bon3D-R-B1.html",
+      "bytes": 1166877,
+      "sha256": "393016696477d66759ce00aba0cddfcf116464021ac1da0111a4ed473075d668"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 19569,
+      "sha256": "002776fb61882ec3e920458b859716de6bb3cfff9a0808bf9977a60130cf50be"
+    },
+    {
+      "path": "DESIGN_BASELINE.md",
+      "bytes": 7054,
+      "sha256": "078e2c48e27658e01e921a8884dcd42b5192ab3b7b33ec0e7580dc34742571eb"
+    },
+    {
+      "path": "docs/B1_CANDIDATE.md",
+      "bytes": 11373,
+      "sha256": "ffb78ddbf6ce3ddeefa9b2fe09048f3f7d9564243a805839707a9a235f3d140b"
+    },
+    {
+      "path": "docs/CONTINUITY.md",
+      "bytes": 3867,
+      "sha256": "5ca605de3f74bf0006a341128c16a71f761d275a32afeca643329dcd9ecc0051"
+    },
+    {
+      "path": "docs/HANDOFF.md",
+      "bytes": 12274,
+      "sha256": "8ed4c1ff071a4c585c4831a9fb43e68afe50c624e9578384132f62b903dc79c2"
+    },
+    {
+      "path": "docs/qa/b1/artifact.json",
+      "bytes": 188,
+      "sha256": "59adcde1cf12f7fb15005d3c83d07c0404e910fb01a49a0e3b160343a4f82179"
+    },
+    {
+      "path": "docs/qa/b1/b1-tape.json",
+      "bytes": 199506,
+      "sha256": "14c115620271ca32095c8b1e61cccbd93cce68491f56053d19951ce6bc2f7eab"
+    },
+    {
+      "path": "docs/qa/b1/build-output.txt",
+      "bytes": 454,
+      "sha256": "03498605186d2fc3627d39163b828f7af88ffd273948667c6815297eb59ec1b0"
+    },
+    {
+      "path": "docs/qa/b1/check-output.txt",
+      "bytes": 1824,
+      "sha256": "f51c0e9024378f74810cca06ce1707a74e3b3052b9956474370165e7a0711c7c"
+    },
+    {
+      "path": "docs/qa/b1/geometry.json",
+      "bytes": 3800,
+      "sha256": "4a41ba2e495b4ade5b058a048d7a315d623622010b972beec39d74305771625f"
+    },
+    {
+      "path": "docs/qa/b1/layout.svg",
+      "bytes": 242776,
+      "sha256": "a2f40fb99d21364aee730ea007ada85826ef76c07c8dc7c996b4dd2fa74aab5e"
+    },
+    {
+      "path": "docs/qa/b1/typecheck-output.txt",
+      "bytes": 47,
+      "sha256": "fc50ad50c1bd14c679c19b7c66a9035485f94bb12ddd7a7f6ea5fc0357160ca9"
+    },
+    {
+      "path": "QA_REPORT.md",
+      "bytes": 24066,
+      "sha256": "4a614dac0ebad21ece32508d0aeb8bc8ec213a886c2ee450e982f284317da02e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6999,
+      "sha256": "08fd94515c25bb6f43aa474745626e817cafc51281bd580d5e0ef4a6c059e27b"
+    },
+    {
+      "path": "scripts/b1-layout.mjs",
+      "bytes": 5551,
+      "sha256": "fa3026657c2ea4d256155d25d0b861f3f774027085620b8132d18765105cb80f"
+    },
+    {
+      "path": "scripts/package-b1.mjs",
+      "bytes": 1333,
+      "sha256": "f5e8ce27cdb9909d1e00da11a936161c1c1a909af5f929942b18dcf0fd4a405e"
+    },
+    {
+      "path": "src/main.ts",
+      "bytes": 17163,
+      "sha256": "d67915cc8d21e2d2a3ee3c6c9db157b8f0448990f2931674f8568ac368d287ce"
+    },
+    {
+      "path": "src/render/batch.ts",
+      "bytes": 10554,
+      "sha256": "d467b600a61764d4d3136db782a84b92d970182654188a4bfddcb24f4da48768"
+    },
+    {
+      "path": "src/render/props.ts",
+      "bytes": 19501,
+      "sha256": "2a0dd14e96e1183fa358f6c4bf6f0c58e24ba0e6e6f1c0c8e2815e76d9af970c"
+    },
+    {
+      "path": "src/sim/colliders.ts",
+      "bytes": 7639,
+      "sha256": "feecc009641da23bed53e46ba5334c025ddb1411df5ef578498f2d112a6a6225"
+    },
+    {
+      "path": "src/sim/dead-end-b1.ts",
+      "bytes": 7931,
+      "sha256": "aabe0996dfd7411c613c0a1ba47e40777e6d2442a4e2e8ce0841ffca24ff959c"
+    },
+    {
+      "path": "src/sim/game.ts",
+      "bytes": 57583,
+      "sha256": "715d600c8532ca5196588d999e06b351b06e0535b1f1e2c4ee4249de8b9dd966"
+    },
+    {
+      "path": "src/sim/terrain.ts",
+      "bytes": 5535,
+      "sha256": "584fcf30cc383d48e22b4a2fb3e7bcf94cb1b9d70badea0af36ac5068464947d"
+    },
+    {
+      "path": "tests/b1.test.ts",
+      "bytes": 7801,
+      "sha256": "153b222a3156c32594106fa014e99ded38edbcea20785bc3c26203734204b970"
+    }
+  ]
+}

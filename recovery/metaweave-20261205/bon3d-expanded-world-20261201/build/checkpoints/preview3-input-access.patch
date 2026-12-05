@@ -1,0 +1,546 @@
+diff --git a/src/build.ts b/src/build.ts
+index 43a9238..1b0a3e6 100644
+--- a/src/build.ts
++++ b/src/build.ts
+@@ -1,2 +1,2 @@
+ // This identity describes the local artifact, independently of the public deployment.
+-export const BUILD_ID = 'v0.2B preview 1 | 2026-12-01';
++export const BUILD_ID = 'v0.2B preview 1 + controls access | 2026-12-01';
+diff --git a/src/input/input.ts b/src/input/input.ts
+index 6fe62e1..997f54c 100644
+--- a/src/input/input.ts
++++ b/src/input/input.ts
+@@ -16,7 +16,7 @@ export const DEFAULT_BINDINGS: Bindings = {
+   form: ['KeyC'], lock: ['Tab'], recenter: ['KeyV'], pause: ['Escape', 'KeyP'],
+ };
+ const PAD: Record<Action, number> = { jump: 0, interact: 1, attack: 2, ability: 3, form: 4, lock: 6, charge: 7, pause: 9, recenter: 11 };
+-const PAD_LABEL: Record<Action, string> = { jump: 'A', interact: 'B', attack: 'X', ability: 'Y', form: 'LB', lock: 'LT', charge: 'RT', pause: 'Menu', recenter: 'R3' };
++export const PAD_LABEL: Record<Action, string> = { jump: 'A', interact: 'B', attack: 'X', ability: 'Y', form: 'LB', lock: 'LT', charge: 'RT', pause: 'Menu', recenter: 'R3' };
+ const TOUCH_LABEL: Record<Action, string> = { jump: 'JUMP', interact: 'the green button', attack: 'POKE', ability: 'HEART', form: 'FORM', lock: 'LOCK', charge: 'REV', pause: 'II', recenter: 'CAM' };
+ 
+ export const prettyKey = (code: string): string =>
+@@ -36,6 +36,7 @@ export class Input {
+   rumbleOn = true;
+   wantPointerLock = false;
+   captureKey: ((code: string) => void) | null = null;
++  menuOpen = false;
+   /** Called once for every fresh controller button press (used to start sound: some browsers count it as a gesture). */
+   onGesture: (() => void) | null = null;
+   private padHad = false;      // a pad was being read last poll
+@@ -123,19 +124,28 @@ export class Input {
+ 
+   private onKey(e: KeyboardEvent, down: boolean) {
+     const code = e.code;
+-    if (down && this.captureKey) { e.preventDefault(); const cb = this.captureKey; this.captureKey = null; cb(code); return; }
++    if (down && this.captureKey) {
++      e.preventDefault();
++      if (e.repeat) return;
++      this.setDevice('kbm');
++      const cb = this.captureKey; this.captureKey = null; this.clearPresses(); cb(code); return;
++    }
+     const tag = (e.target as HTMLElement)?.tagName;
+     if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+     if (['Space', 'Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(code)) e.preventDefault();
++    if (this.menuOpen && ['Enter', 'NumpadEnter', 'Backspace'].includes(code)) e.preventDefault();
+     if (down) {
+       this.setDevice('kbm');
++      if (this.menuOpen && code === 'Tab') { if (e.shiftKey) this.ui.up = true; else this.ui.down = true; return; }
+       if (e.repeat) {
+         if (code === 'ArrowUp' || code === 'KeyW') this.ui.up = true; if (code === 'ArrowDown' || code === 'KeyS') this.ui.down = true;
+         if (code === 'ArrowLeft' || code === 'KeyA') this.ui.left = true; if (code === 'ArrowRight' || code === 'KeyD') this.ui.right = true;
+         return;
+       }
+-      this.keys.add(code);
+-      for (const a of ACTIONS) if (this.bindings[a].includes(code)) this.pressed.add(a);
++      if (!this.menuOpen) {
++        this.keys.add(code);
++        for (const a of ACTIONS) if (this.bindings[a].includes(code)) this.pressed.add(a);
++      }
+       if (code === 'ArrowUp' || code === 'KeyW') this.ui.up = true; if (code === 'ArrowDown' || code === 'KeyS') this.ui.down = true;
+       if (code === 'ArrowLeft' || code === 'KeyA') this.ui.left = true; if (code === 'ArrowRight' || code === 'KeyD') this.ui.right = true;
+       if (code === 'Enter' || code === 'NumpadEnter' || code === 'Space') this.ui.confirm = true;
+diff --git a/src/ui/controls.ts b/src/ui/controls.ts
+new file mode 100644
+index 0000000..973599e
+--- /dev/null
++++ b/src/ui/controls.ts
+@@ -0,0 +1,43 @@
++import { ACTIONS, ACTION_NAMES, PAD_LABEL, DEFAULT_BINDINGS, prettyKey, type Action, type Bindings, type Device } from '../input/input';
++
++export const CONTROL_DEVICES: { id: Device; label: string }[] = [
++  { id: 'kbm', label: 'Keyboard & mouse' }, { id: 'pad', label: 'Xbox controller' }, { id: 'touch', label: 'Touch' },
++];
++
++export function controlHelp(device: 'pad' | 'touch'): [string, string][] {
++  if (device === 'pad') return [
++    ['Move', 'Left stick / D-pad'], ['Camera', 'Right stick'],
++    ...ACTIONS.map((a): [string, string] => [ACTION_NAMES[a], PAD_LABEL[a] + (a === 'lock' ? ' (hold)' : a === 'jump' ? ' (hold to glide)' : a === 'charge' ? ' (hold to brake / rev, release to launch)' : '')]),
++  ];
++  return [
++    ['Move', 'Drag on the left side'], ['Camera', 'Drag on the right side'],
++    ['Jump / extra jump / glide', 'JUMP (hold to glide)'], ['Pelvic Thrust', 'POKE'],
++    ['Rev / brake', 'REV / BRAKE (hold, release to launch a charged rev)'],
++    ['Interact / talk', 'Green button: TALK, READ, PULL, RIDE, ENTER, TRY or NEXT'],
++    ['Heart On', 'Heart symbol'], ['Stand up / fall to pieces', 'FORM'],
++    ['Boss lock-on', 'LOCK (tap to toggle)'], ['Re-centre camera', 'CAM'], ['Pause', 'II'],
++  ];
++}
++
++export function menuHelp(device: Device, scrollOnly: boolean): string {
++  if (device === 'touch') return 'Tap to choose. Swipe to scroll. Tap a slider track to set its value.';
++  if (device === 'pad') return scrollOnly
++    ? 'D-pad / left stick up or down: scroll. A: choose. B: back.'
++    : 'D-pad / left stick: select. Left / right: adjust. A: choose. B: back.';
++  return scrollOnly
++    ? 'Up / down: scroll. Enter / Space: choose. Esc: back.'
++    : 'Tab / Shift+Tab or up / down: select. Left / right: adjust. Enter / Space: choose. Esc: back.';
++}
++
++/** Keep the existing replacement/swap rules and report every affected action. */
++export function rebindKey(bindings: Bindings, action: Action, code: string): string {
++  const before = new Map(ACTIONS.map(a => [a, [...bindings[a]]]));
++  const mine = bindings[action][0];
++  for (const other of ACTIONS) if (other !== action && bindings[other].includes(code)) {
++    bindings[other] = bindings[other].filter(c => c !== code);
++    if (!bindings[other].length) bindings[other] = [mine && mine !== code ? mine : DEFAULT_BINDINGS[other].find(c => c !== code) ?? code];
++  }
++  bindings[action] = [code];
++  const changed = [action, ...ACTIONS.filter(a => a !== action && before.get(a)!.join('|') !== bindings[a].join('|'))];
++  return changed.map(a => `${ACTION_NAMES[a]}: ${before.get(a)!.map(prettyKey).join(' / ')} to ${bindings[a].map(prettyKey).join(' / ')}.`).join(' ');
++}
+diff --git a/src/ui/ui.ts b/src/ui/ui.ts
+index 6db0438..a35459c 100644
+--- a/src/ui/ui.ts
++++ b/src/ui/ui.ts
+@@ -1,6 +1,6 @@
+ // DOM user interface: HUD, dialogue, acquisition card, menus, options, log, completion (PDD §6).
+ import { Game } from '../sim/game';
+-import { Input, Action, ACTIONS, ACTION_NAMES, DEFAULT_BINDINGS, prettyKey, UiPress } from '../input/input';
++import { Input, Action, ACTIONS, ACTION_NAMES, DEFAULT_BINDINGS, prettyKey, UiPress, Device } from '../input/input';
+ import { AudioSys } from '../audio/audio';
+ import { Settings } from './settings';
+ import { BONES, SKILLS, LORE } from '../data/defs';
+@@ -9,6 +9,7 @@ import { GfxInfo } from '../render/renderer';
+ import { drawPortrait } from './portraits';
+ import { TUNE } from '../sim/player';
+ import { BUILD_ID } from '../build';
++import { CONTROL_DEVICES, controlHelp, menuHelp, rebindKey } from './controls';
+ 
+ export interface App {
+   settings: Settings;
+@@ -27,7 +28,7 @@ interface Item {
+   act?: () => void; get?: () => number | boolean | string; set?: (v: any) => void;
+   min?: number; max?: number; step?: number; fmt?: (v: number) => string; action?: Action;
+ }
+-interface Menu { title: string; items: Item[]; back?: () => void; cls?: string; wide?: boolean; focus: number; foot?: string; head?: string; top?: boolean /* a long page: open at its start */ }
++interface Menu { title: string; items: Item[]; back?: () => void; cls?: string; wide?: boolean; focus: number; foot?: string; head?: string; status?: string; top?: boolean /* a long page: open at its start */ }
+ 
+ const RIB = '<svg viewBox="0 0 46 30"><path d="M3 21 C3 3, 43 1, 43 15 C43 23, 34 25, 32 19 C32 13, 16 12, 14 23 C13 29, 3 28, 3 21 Z"/></svg>';
+ const BONE = (c: string) => `<svg viewBox="0 0 32 32"><g fill="${c}" stroke="#17121c" stroke-width="2"><rect x="6" y="13" width="20" height="6" rx="2" transform="rotate(-45 16 16)"/><circle cx="7" cy="22" r="4"/><circle cx="10" cy="25" r="4"/><circle cx="22" cy="7" r="4"/><circle cx="25" cy="10" r="4"/></g></svg>`;
+@@ -50,6 +51,8 @@ export class UI {
+   private hints: { el: HTMLElement; raw: string; t: number }[] = [];
+   private lastHealth = -1; private bossKey = ''; private forkKey = ''; private promptKey = '';
+   private rendered: Menu | null = null; private wantScroll = false; private menuDirty = false; private pointerDown = false;
++  private announcement: HTMLElement;
++  private cancelRebind: (() => void) | null = null;
+ 
+   constructor(root: HTMLElement, private input: Input, private audio: AudioSys, private app: App) {
+     this.root = root;
+@@ -74,6 +77,8 @@ export class UI {
+     this.card = mk('click hide', root); this.card.id = 'card';
+     this.card.addEventListener('pointerdown', e => { e.preventDefault(); this.input.press('jump'); });
+     this.menuEl = mk('hide', root); this.menuEl.id = 'menu';
++    this.announcement = mk('sr-only', root);
++    this.announcement.setAttribute('role', 'status'); this.announcement.setAttribute('aria-live', 'polite'); this.announcement.setAttribute('aria-atomic', 'true');
+     // toasts sit above the menus and outside the HUD, so they also show on the title screen and over Options
+     // ("that save could not be loaded", "fullscreen was refused", "controller connected")
+     this.toasts = mk('toasts', root);
+@@ -241,8 +246,8 @@ export class UI {
+   // (a menu scrolls to its focused row when it opens, unless it is a long page that should start at its top,
+   //  and whenever keys or a pad move the focus; a redraw for any other reason leaves the scroll where it was)
+   private push(m: Menu) { this.stack.push(m); this.fixFocus(m, 1); this.wantScroll = !m.top; this.render(); this.audio.sfx('ui_ok'); }
+-  pop() { this.stack.pop(); this.wantScroll = true; this.render(); }
+-  closeAll() { this.stack.length = 0; this.render(); }
++  pop() { this.input.captureKey = null; this.cancelRebind = null; this.stack.pop(); this.wantScroll = true; this.render(); }
++  closeAll() { this.input.captureKey = null; this.cancelRebind = null; this.stack.length = 0; this.render(); }
+   private fixFocus(m: Menu, dir: number) {
+     const n = m.items.length; if (!n) return;
+     for (let k = 0; k < n; k++) { const it = m.items[(m.focus + n) % n]; if (it.kind !== 'text' && !it.disabled) { m.focus = (m.focus + n) % n; return; } m.focus += dir; }
+@@ -250,6 +255,7 @@ export class UI {
+ 
+   private render() {
+     const m = this.stack[this.stack.length - 1];
++    if (this.input.menuOpen !== !!m) { this.input.releaseAll(); this.input.clearPresses(); this.input.menuOpen = !!m; }
+     this.menuEl.classList.toggle('hide', !m);
+     this.input.touchRoot.classList.toggle('off-play', !!m);
+     this.toasts.classList.toggle('menu', !!m);   // only system messages show over a menu, not gameplay hints
+@@ -261,11 +267,23 @@ export class UI {
+     this.menuEl.innerHTML = '';
+     if (m.head) { const h = document.createElement('div'); h.innerHTML = m.head; this.menuEl.appendChild(h.firstElementChild!); }
+     const panel = document.createElement('div'); panel.className = 'panel' + (m.wide ? ' wide' : '');
++    panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-label', m.title || 'Main menu');
+     if (m.title) { const h = document.createElement('h1'); h.className = 'title-font'; h.textContent = m.title; panel.appendChild(h); }
++    if (m.status) { const status = document.createElement('p'); status.className = 'controls-status'; status.textContent = m.status; panel.appendChild(status); }
+     m.items.forEach((it, i) => {
+       const el = document.createElement('div');
+       el.className = `item ${it.kind} ${i === m.focus ? 'focus' : ''} ${it.disabled ? 'disabled' : ''}`;
+       if (it.kind === 'text') { el.innerHTML = it.html ?? esc(it.label); panel.appendChild(el); return; }
++      el.tabIndex = !it.disabled && i === m.focus ? 0 : -1;
++      el.setAttribute('role', it.kind === 'slider' ? 'slider' : it.kind === 'toggle' ? 'switch' : 'button');
++      el.setAttribute('aria-label', it.kind === 'key' ? `${it.label}: ${it.get!()}. Select to change key.` : it.label);
++      if (it.disabled) el.setAttribute('aria-disabled', 'true');
++      if (it.kind === 'toggle') el.setAttribute('aria-checked', String(it.get!()));
++      if (it.kind === 'slider') {
++        el.setAttribute('aria-valuemin', String(it.min)); el.setAttribute('aria-valuemax', String(it.max));
++        el.setAttribute('aria-valuenow', String(it.get!())); el.setAttribute('aria-valuetext', it.fmt ? it.fmt(it.get!() as number) : pct(it.get!() as number));
++      }
++      el.addEventListener('focus', () => { if (!it.disabled && m.focus !== i) { m.focus = i; this.render(); } });
+       if (it.kind === 'btn') el.textContent = it.label;
+       else if (it.kind === 'slider') {
+         const v = it.get!() as number, t = (v - it.min!) / (it.max! - it.min!);
+@@ -284,10 +302,16 @@ export class UI {
+       el.addEventListener('click', e => { e.preventDefault(); if (it.disabled) return; m.focus = i; this.activate(m, it, 1); });
+       panel.appendChild(el);
+     });
++    const hint = document.createElement('p'); hint.className = 'menu-help';
++    hint.textContent = this.input.captureKey ? 'Waiting for a keyboard key. Tap Cancel key change or press controller B to cancel.'
++      : menuHelp(this.input.device, !!m.top && m.items.filter(it => it.kind !== 'text' && !it.disabled).length === 1);
++    panel.appendChild(hint);
+     if (m.foot) { const f = document.createElement('div'); f.className = 'foot'; f.innerHTML = m.foot; panel.appendChild(f); }
+     this.menuEl.appendChild(panel);
+     if (keep !== null) panel.scrollTop = keep;
+-    if (this.wantScroll) (panel.querySelector('.focus') as HTMLElement | null)?.scrollIntoView({ block: 'nearest' });
++    const focused = panel.querySelector('.focus') as HTMLElement | null;
++    if (this.input.device !== 'touch' && !this.pointerDown) focused?.focus({ preventScroll: true });
++    if (this.wantScroll) focused?.scrollIntoView({ block: 'nearest' });
+     this.wantScroll = false; this.rendered = m;
+   }
+ 
+@@ -304,7 +328,7 @@ export class UI {
+   handle(u: UiPress) {
+     const m = this.stack[this.stack.length - 1];
+     if (!m) return;
+-    if (this.input.captureKey) return;
++    if (this.input.captureKey) { if (u.back || u.pause || u.confirm) this.cancelRebind?.(); return; }
+     if (u.up || u.down) {
+       const before = m.focus;
+       m.focus += u.up ? -1 : 1; this.fixFocus(m, u.up ? -1 : 1);
+@@ -336,7 +360,7 @@ export class UI {
+     this.push({
+       title: '', items, cls: 'title', focus: 0,
+       head: `<div class="logo"><div class="big title-font">Bon<em>3</em>D<i>/</i>R</div><div class="sub">The third one. You remember the first two. (Nobody does.)</div></div>`,
+-      foot: `${note ? esc(note) + '<br>' : ''}Opening-act slice v0.1 &middot; ${esc(a.gfx.backend)}`,
++      foot: `${note ? esc(note) + '<br>' : ''}${BUILD_ID} &middot; ${esc(a.gfx.backend)}`,
+     });
+   }
+ 
+@@ -404,45 +428,68 @@ export class UI {
+   }
+ 
+   showControls() {
+-    const inp = this.input, s = this.app.settings;
+-    const pad: [string, string][] = [['Move', 'Left Stick / D-pad'], ['Camera', 'Right Stick'], ['Jump / extra jump / glide', 'A'], ['Interact / talk', 'B'], ['Pelvic Thrust', 'X'], ['Heart On', 'Y'], ['Stand up / fall to pieces', 'LB'], ['Rev / brake', 'RT'], ['Boss lock-on', 'LT (hold)'], ['Re-centre camera', 'R3'], ['Pause', 'Menu']];
+-    const touch: [string, string][] = [['Move', 'Left side: drag'], ['Camera', 'Right side: drag'], ['Jump / extra jump / glide', 'JUMP (hold to glide)'], ['Pelvic Thrust', 'POKE'], ['Rev / brake', 'REV (hold, release)'], ['Interact / talk', 'Green button'], ['Heart On', 'Heart button'], ['Stand up / fall to pieces', 'FORM'], ['Boss lock-on', 'LOCK (toggle)'], ['Pause', 'II']];
+-    const table = (rows: [string, string][]) => `<table class="keys">${rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>`;
++    this.push({
++      title: 'Controls', focus: 1 + CONTROL_DEVICES.findIndex(d => d.id === this.input.device), back: () => this.pop(), items: [
++        { kind: 'text', label: 'Choose help for any input. Abilities become available as you recover bones. Keyboard actions can be rebound; controller and touch mappings are fixed.' },
++        ...CONTROL_DEVICES.map(d => ({ kind: 'btn' as const, label: d.label, act: () => this.showControlDevice(d.id) })),
++        { kind: 'btn', label: 'Back', act: () => this.pop() },
++      ],
++    });
++  }
++
++  private showControlDevice(device: Device) {
++    const s = this.app.settings;
+     const items: Item[] = [];
+-    if (inp.device === 'pad') items.push({ kind: 'text', label: '', html: '<b>Controller</b>' + table(pad) });
+-    else if (inp.device === 'touch') items.push({ kind: 'text', label: '', html: '<b>Touch</b>' + table(touch) });
+-    else {
+-      items.push({ kind: 'text', label: '', html: '<b>Keyboard &amp; mouse</b> &middot; move: WASD / arrows &middot; camera: mouse (click the game to capture it) &middot; left click also pokes, right click holds lock-on. Select an action to rebind it.' });
++    const menu: Menu = { title: CONTROL_DEVICES.find(d => d.id === device)!.label, items, focus: 0, wide: true, top: device !== 'kbm', back: () => this.pop() };
++    if (device === 'kbm') {
++      items.push({ kind: 'text', label: 'Move: WASD / arrows. Camera: mouse (click the game to capture it). Left click also pokes; right click holds boss camera lock; middle click re-centres. Select an action to replace its keyboard keys. Movement and mouse controls stay fixed.' });
+       for (const a of ACTIONS) {
+         items.push({
+-          kind: 'key', label: ACTION_NAMES[a], action: a, get: () => (inp.captureKey && this.rebinding === a ? 'press a key…' : s.bindings[a].map(prettyKey).join(' / ')),
+-          act: () => {
+-            this.rebinding = a; this.render();
+-            inp.captureKey = code => {
+-              this.rebinding = null;
+-              if (code !== 'Escape' || a === 'pause') {
+-                // whoever had this key gives it up; if that leaves them with nothing they take this action's old key (a swap),
+-                // so two actions never end up sharing one key
+-                const mine = s.bindings[a][0];
+-                for (const o of ACTIONS) if (o !== a && s.bindings[o].includes(code)) {
+-                  s.bindings[o] = s.bindings[o].filter(c => c !== code);
+-                  if (!s.bindings[o].length) s.bindings[o] = [mine && mine !== code ? mine : DEFAULT_BINDINGS[o].find(c => c !== code) ?? code];
+-                }
+-                s.bindings[a] = [code];
+-                this.app.applySettings();
+-              }
+-              this.render();
+-            };
+-          },
++          kind: 'key', label: ACTION_NAMES[a], action: a, get: () => s.bindings[a].map(prettyKey).join(' / '),
++          act: () => this.beginRebind(a, menu),
+         });
+       }
+-      items.push({ kind: 'btn', label: 'Reset keys to defaults', act: () => { s.bindings = JSON.parse(JSON.stringify(DEFAULT_BINDINGS)); this.app.applySettings(); this.render(); } });
+-      items.push({ kind: 'text', label: '', html: '<small>Controller and touch layouts are shown here when you use them.</small>' });
++      items.push({ kind: 'btn', label: 'Reset keys to defaults', act: () => {
++        s.bindings = JSON.parse(JSON.stringify(DEFAULT_BINDINGS)); this.app.applySettings();
++        this.controlFeedback(menu, 'Keyboard defaults restored.'); this.render();
++      } });
++    } else {
++      items.push({ kind: 'text', label: '', html: `<table class="keys controls-keys"><caption>${device === 'pad' ? 'Xbox-style mapping' : 'Touch gestures and buttons'}</caption>${controlHelp(device).map(r => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</table>` });
++      items.push({ kind: 'text', label: device === 'pad'
++        ? 'Hold jump to glide while standing with the Bone Wing. Boss lock-on frames the camera. Button names use the Xbox layout.'
++        : 'Use separate fingers to move, look and press an action together. REV becomes BRAKE when standing. Buttons appear when usable. POKE fills back up when ready. Boss LOCK toggles camera framing. Touch control size is in Options.' });
+     }
+-    items.push({ kind: 'btn', label: 'Back', act: () => { inp.captureKey = null; this.pop(); } });
+-    this.push({ title: 'Controls', items, focus: 0, wide: true, back: () => { inp.captureKey = null; this.pop(); } });
++    items.push({ kind: 'btn', label: 'Back', act: () => this.pop() });
++    this.push(menu);
++  }
++
++  private controlFeedback(menu: Menu, message: string) {
++    menu.status = message; this.announcement.textContent = message; this.toast(esc(message), 'sys', 6);
++  }
++
++  private beginRebind(action: Action, parent: Menu) {
++    const s = this.app.settings;
++    const current = s.bindings[action].map(prettyKey).join(' / ');
++    const finish = (message: string) => {
++      this.controlFeedback(parent, message); this.pop();
++    };
++    const cancel = () => finish(`Key change cancelled. ${ACTION_NAMES[action]} remains ${current}.`);
++    this.cancelRebind = cancel;
++    this.input.clearPresses();
++    this.input.captureKey = code => {
++      if (code === 'Escape' && action !== 'pause') { cancel(); return; }
++      const feedback = rebindKey(s.bindings, action, code);
++      this.app.applySettings(); this.refreshLabels();
++      finish(feedback);
++    };
++    this.push({
++      title: 'Press a key', focus: 1, back: cancel, items: [
++        { kind: 'text', label: `${ACTION_NAMES[action]} is currently ${current}. Press and release a new key. If another action uses it, that action keeps its other keys or swaps to your old key. ${action === 'pause' ? 'Esc assigns Escape to Pause; use Cancel below or controller B to cancel.' : 'Esc or controller B cancels.'}` },
++        { kind: 'btn', label: 'Cancel key change', act: cancel },
++      ],
++    });
++    this.announcement.textContent = `Waiting for a new key for ${ACTION_NAMES[action]}.`;
+   }
+-  private rebinding: Action | null = null;
+ 
+   showLog(g: Game) {
+     const eff = g.effectiveCaps(), st = g.stats();
+diff --git a/tests/input.test.ts b/tests/input.test.ts
+index d740ba7..87861cb 100644
+--- a/tests/input.test.ts
++++ b/tests/input.test.ts
+@@ -54,6 +54,28 @@ describe('input edges', () => {
+     key('Tab', true); key('Tab', false); input.sim(0, 1);
+     expect(input.take('lock')).toBe(false);
+   });
++
++  it('Tab selects menu rows in both directions without queuing boss lock, then still locks during play', () => {
++    input.menuOpen = true;
++    key('Tab', true);
++    expect(input.takeUi().down).toBe(true);
++    expect(input.lock).toBe(false); expect(input.take('lock')).toBe(false);
++    win.fire('keydown', { code: 'Tab', shiftKey: true, target: {} });
++    expect(input.takeUi().up).toBe(true);
++    input.menuOpen = false;
++    key('Tab', true);
++    expect(input.lock).toBe(true);
++    key('Tab', false);
++    expect(input.lock).toBe(false);
++  });
++
++  it('menu navigation never queues movement or gameplay actions', () => {
++    input.menuOpen = true;
++    key('KeyW', true); key('Space', true); input.poll(1 / 60, 1);
++    expect(input.takeUi()).toMatchObject({ up: true, confirm: true });
++    expect(input.moveY).toBe(0);
++    expect(input.sim(0, 1)).toMatchObject({ jump: false, jumpHeld: false });
++  });
+ });
+ 
+ describe('controller', () => {
+diff --git a/tests/ui-controls.test.ts b/tests/ui-controls.test.ts
+new file mode 100644
+index 0000000..4406a3d
+--- /dev/null
++++ b/tests/ui-controls.test.ts
+@@ -0,0 +1,170 @@
++// UI event/state checks against a small fake page, with no browser, layout engine or device claims.
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
++import { Input, DEFAULT_BINDINGS, type UiPress } from '../src/input/input';
++import { UI, type App } from '../src/ui/ui';
++import { defaultSettings, loadSettings, saveSettings } from '../src/ui/settings';
++import { MemoryKV } from '../src/sim/save';
++import type { AudioSys } from '../src/audio/audio';
++
++class El {
++  className = ''; id = ''; tagName: string; tabIndex = -1; scrollTop = 0; clientHeight = 300;
++  children: El[] = []; attributes: Record<string, string> = {};
++  listeners: Record<string, ((e: any) => void)[]> = {};
++  style: any = { setProperty(name: string, value: string) { this[name] = value; } };
++  private html = ''; private text = '';
++  constructor(tag = 'div') { this.tagName = tag.toUpperCase(); }
++  classList = {
++    contains: (c: string) => this.className.split(' ').includes(c),
++    add: (c: string) => { if (!this.classList.contains(c)) this.className += ' ' + c; },
++    remove: (c: string) => { this.className = this.className.split(' ').filter(v => v !== c).join(' '); },
++    toggle: (c: string, on = !this.classList.contains(c)) => { if (on) this.classList.add(c); else this.classList.remove(c); return on; },
++  };
++  set innerHTML(value: string) { this.html = value; this.text = ''; this.children = []; }
++  get innerHTML() { return this.html; }
++  set textContent(value: string) { this.text = value; this.html = ''; this.children = []; }
++  get textContent(): string { return this.text + this.html.replace(/<[^>]*>/g, '') + this.children.map(c => c.textContent).join(' '); }
++  get firstElementChild() { return this.children[0] ?? new El('span'); }
++  setAttribute(k: string, v: string) { this.attributes[k] = v; }
++  getAttribute(k: string) { return this.attributes[k]; }
++  appendChild(el: El) { this.children.push(el); return el; }
++  addEventListener(t: string, fn: (e: any) => void) { (this.listeners[t] ??= []).push(fn); }
++  fire(t: string, props: any = {}) { for (const fn of this.listeners[t] ?? []) fn({ target: this, preventDefault() {}, stopPropagation() {}, ...props }); }
++  querySelectorAll(selector: string): El[] {
++    const matches = (el: El) => selector.startsWith('.') ? el.classList.contains(selector.slice(1)) : el.tagName.toLowerCase() === selector;
++    return this.children.flatMap(c => [...(matches(c) ? [c] : []), ...c.querySelectorAll(selector)]);
++  }
++  querySelector(selector: string): El | null {
++    const found = this.querySelectorAll(selector)[0];
++    if (found) return found;
++    // The UI only queries these decorative children of innerHTML during menu construction.
++    if (selector === 'i' || selector === '.slider') { const child = new El(selector === 'i' ? 'i' : 'div'); child.className = selector.slice(1); return this.appendChild(child); }
++    return null;
++  }
++  focus() { doc.activeElement = this; this.fire('focus'); }
++  scrollIntoView() {}
++  remove() {}
++  setPointerCapture() {}
++}
++
++let win: El, doc: El & { activeElement: El | null }, root: El, input: Input, ui: UI;
++let settings: ReturnType<typeof defaultSettings>, kv: MemoryKV, applySettings: ReturnType<typeof vi.fn>;
++let pads: any[];
++const u = (press: Partial<UiPress>): UiPress => ({ up: false, down: false, left: false, right: false, confirm: false, back: false, pause: false, ...press });
++const key = (code: string, repeat = false) => { win.fire('keydown', { code, repeat }); ui.handle(input.takeUi()); win.fire('keyup', { code }); };
++const panel = () => root.querySelector('.panel')!;
++const row = (label: string) => panel().querySelectorAll('.item').find(el => el.getAttribute('aria-label')?.startsWith(label))!;
++const click = (label: string) => { const el = row(label); expect(el, label).toBeDefined(); el.fire('click'); };
++const keyboard = () => { ui.showControls(); click('Keyboard & mouse'); };
++const focused = () => panel().querySelector('.focus');
++
++beforeEach(() => {
++  win = new El(); root = new El(); pads = [];
++  doc = Object.assign(new El(), { activeElement: null as El | null, createElement: (tag: string) => new El(tag), hidden: false, pointerLockElement: null });
++  vi.stubGlobal('window', Object.assign(win, { innerWidth: 896, innerHeight: 414 }));
++  vi.stubGlobal('document', doc);
++  vi.stubGlobal('navigator', { getGamepads: () => pads });
++  vi.stubGlobal('getComputedStyle', () => ({ getPropertyValue: () => '1' }));
++  input = new Input(new El() as unknown as HTMLElement, new El() as unknown as HTMLElement);
++  settings = defaultSettings(); kv = new MemoryKV();
++  applySettings = vi.fn(() => { input.bindings = settings.bindings; saveSettings(kv, settings); });
++  const app = { settings, applySettings, gfx: { backend: 'fake', three: '187', adapter: '' }, canFullscreen: () => false } as unknown as App;
++  ui = new UI(root as unknown as HTMLElement, input, { sfx() {}, unlock: async () => {} } as unknown as AudioSys, app);
++  input.onDevice = () => ui.refreshLabels();
++});
++afterEach(() => { vi.unstubAllGlobals(); });
++
++describe('controls menus', () => {
++  it('offers every device without requiring that device and keeps help stable while inputs change', () => {
++    input.device = 'touch'; ui.showControls();
++    expect(focused()?.textContent).toBe('Touch');
++    click('Xbox controller');
++    expect(panel().textContent).toContain('LT (hold)');
++    expect(panel().textContent).toContain('R3');
++    expect(panel().getAttribute('aria-label')).toBe('Xbox controller');
++    key('ArrowUp');
++    expect(panel().getAttribute('aria-label')).toBe('Xbox controller');
++    click('Back'); click('Touch');
++    expect(panel().textContent).toContain('CAM');
++    expect(panel().textContent).toContain('REV / BRAKE');
++    expect(panel().textContent).toContain('separate fingers');
++    click('Back'); click('Keyboard & mouse');
++    expect(row('Jump').textContent).toContain('Space');
++    expect(settings.bindings).toEqual(DEFAULT_BINDINGS);
++  });
++
++  it('keeps real focus, the selected row and slider/switch values together for keys and controller navigation', () => {
++    ui.showOptions();
++    expect(doc.activeElement).toBe(focused());
++    expect(focused()?.getAttribute('role')).toBe('slider');
++    key('ArrowRight');
++    expect(settings.music).toBe(0.8);
++    expect(focused()?.getAttribute('aria-valuenow')).toBe('0.8');
++    key('Tab');
++    expect(focused()?.getAttribute('aria-label')).toBe('Sound effects');
++    win.fire('keydown', { code: 'Tab', shiftKey: true }); ui.handle(input.takeUi());
++    expect(focused()?.getAttribute('aria-label')).toBe('Music');
++    ui.handle(u({ down: true }));
++    expect(doc.activeElement).toBe(focused());
++    expect(panel().querySelectorAll('.item').filter(el => el.tabIndex === 0)).toHaveLength(1);
++    click('Invert camera Y');
++    expect(focused()?.getAttribute('role')).toBe('switch');
++    expect(focused()?.getAttribute('aria-checked')).toBe('true');
++    ui.closeAll();
++    expect(input.menuOpen).toBe(false);
++  });
++
++  it('reports a conflicting key swap, persists both actions, and preserves other saved settings', () => {
++    settings.music = 0.3; settings.touchScale = 1.3;
++    keyboard(); click('Jump');
++    expect(panel().textContent).toContain('Press a key');
++    expect(panel().textContent).toContain('currently Space');
++    key('KeyF');
++    expect(settings.bindings.jump).toEqual(['KeyF']);
++    expect(settings.bindings.attack).toEqual(['Space']);
++    expect(panel().textContent).toContain('Space to F');
++    expect(panel().textContent).toContain('F to Space');
++    expect(root.querySelector('.sr-only')?.textContent).toContain('F to Space');
++    expect(loadSettings(kv)).toEqual(settings);
++    expect(doc.activeElement).toBe(row('Jump'));
++    expect(input.captureKey).toBeNull();
++    expect(input.sim(0, 1).attack).toBe(false);
++  });
++
++  it('ignores the held activation key and cancels without saving via Escape, pointer or controller B', () => {
++    keyboard(); key('Enter');
++    key('Enter', true);
++    expect(input.captureKey).not.toBeNull();
++    key('Escape');
++    expect(panel().textContent).toContain('Key change cancelled');
++    click('Jump'); click('Cancel key change');
++    click('Jump');
++    pads = [{ connected: true, axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: i === 1, value: i === 1 ? 1 : 0 })) }];
++    input.poll(1 / 60, 1); ui.handle(input.takeUi());
++    expect(input.captureKey).toBeNull();
++    expect(settings.bindings).toEqual(DEFAULT_BINDINGS);
++    expect(applySettings).not.toHaveBeenCalled();
++  });
++
++  it('keeps the existing Escape assignment for Pause explicit and confirms default restoration', () => {
++    keyboard(); click('Pause');
++    expect(panel().textContent).toContain('Esc assigns Escape to Pause');
++    key('Escape');
++    expect(settings.bindings.pause).toEqual(['Escape']);
++    expect(panel().textContent).toContain('Esc / P to Esc');
++    click('Reset keys to defaults');
++    expect(loadSettings(kv).bindings).toEqual(DEFAULT_BINDINGS);
++    expect(panel().textContent).toContain('Keyboard defaults restored');
++  });
++
++  it('lets the controller scroll a long help page and return without changing mappings', () => {
++    input.device = 'pad'; ui.showControls(); ui.handle(u({ confirm: true }));
++    expect(panel().getAttribute('aria-label')).toBe('Xbox controller');
++    expect(panel().scrollTop).toBe(0);
++    ui.handle(u({ down: true }));
++    expect(panel().scrollTop).toBe(150);
++    ui.handle(u({ back: true }));
++    expect(panel().getAttribute('aria-label')).toBe('Controls');
++    expect(focused()?.textContent).toBe('Xbox controller');
++    expect(settings.bindings).toEqual(DEFAULT_BINDINGS);
++  });
++});
