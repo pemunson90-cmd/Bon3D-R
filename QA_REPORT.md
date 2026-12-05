@@ -1,3 +1,5 @@
+Current testing directive, 4 December 2026: see [delivery test inventory](docs/TEST_INVENTORY.md). All earlier check/build receipts below remain historical evidence. They do not require reruns or override actual owner approval. Local owners should adopt the scoped policy commit on their own branch while preserving ongoing product work.
+
 ## Anatomy core local candidate, 2 December 2026
 
 Typecheck, two bounded anatomy checks and three affected C0 connected-state checks passed. The ordinary-input route exposed and resolved new ramp/return geometry issues. A further route-only recheck passed after hand-reach and overlap adjustments. [Checkpoint](docs/checkpoints/anatomy-core-20261202.md). Browser and physical-device acceptance remain pending.

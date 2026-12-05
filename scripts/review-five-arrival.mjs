@@ -1,3 +1,4 @@
+import './review-approval.mjs';
 // Resolve whether a frozen arrival screenshot is camera fading or spawn-grace blinking.
 import {createRequire} from 'node:module';
 import {readFile} from 'node:fs/promises';

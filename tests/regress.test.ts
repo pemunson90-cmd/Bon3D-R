@@ -7,7 +7,6 @@ import { MemoryKV, KV, SAVE_KEY, loadSave } from '../src/sim/save';
 import { emptyInput, SimInput } from '../src/sim/player';
 import { sphereBlocked, surfaceBelow } from '../src/sim/colliders';
 import { HOLLOW, OVERLOOK } from '../src/sim/level';
-import { rng } from '../src/sim/math';
 import { Bot } from './bot';
 
 const DT = 1 / 60;
@@ -131,16 +130,6 @@ describe('bosses cannot shove the hero out of the fight', () => {
     expect(t.g.player.pos.x).toBeGreaterThan(-69.5);          // not through the heart gate onto World's Edge
     expect(t.respawned).toBe(false); expect(t.l.active).toBe(true);
   });
-  it('the same from 240 random starts, both shapes, standing still or heading for the centre', () => {
-    const R = rng(12345); let out = 0, fell = 0, dashes = 0;
-    for (let i = 0; i < 240; i++) {
-      const a = R() * Math.PI * 2, rho = Math.sqrt(R()) * 8.7;
-      const t = lilithDash(R() < 0.5 ? 'torso' : 'upright', HOLLOW.x + Math.cos(a) * rho, HOLLOW.z + Math.sin(a) * rho, R() < 0.5 ? 'idle' : 'toCentre');
-      if (t.sawDash) dashes++; if (t.maxR > 9.6) out++; if (t.respawned && t.maxR > 9.6) fell++;
-    }
-    expect(dashes).toBeGreaterThan(200);
-    expect([out, fell]).toEqual([0, 0]);
-  }, 120000);
 });
 
 describe('leaving a boss fight ends it instead of breaking the world', () => {

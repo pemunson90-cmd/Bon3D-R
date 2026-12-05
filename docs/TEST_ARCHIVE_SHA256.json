@@ -1,0 +1,14 @@
+{
+  "tests/smoke.test.ts": "5266a29c3b244c3338423d3b6760fe5dc1c9a8df780e35f73c46547be68599e9",
+  "tests/hundred.test.ts": "0c803bae9d4d2566999e2c46f802940458d6aa7ced57da8e50b8f659524fda2d",
+  "tests/performance.test.ts": "133b1cbc9c8bdefbb6c3bd29df36991472d31dab1a9711baa343aa8e944dfe08",
+  "tests/fixtures/render-before-performance/effects.ts": "1e8da464d00b15b25c4cca1d68b3ac43e6426b3525d9f2bd09f92aaa8bf91f21",
+  "tests/fixtures/render-before-performance/README.md": "ce0909a33d543dfd2a1d8423c1e6584af578dd3ad295a6cdcfaf14effb4c2564",
+  "tests/fixtures/render-before-performance/batch.ts": "03de123adeee28615c8db5bf75f201e51777a6252bfd6896aee0875f4858b413",
+  "scripts/performance-io.mjs": "c24678bb3cc5c428b3a0f696d83cf50fd5d5883fcfacb6e908c108b1950c2952",
+  "scripts/performance-io.d.mts": "cc6e914173d6e3388a5cfc6008e38c3cba30f304c8e3b8d07d33481800381acc",
+  "assertion-snapshots/tests/systems.test.ts": "0a6f5e2bac261ef808100a13322752329bd8d4cf5f2c20fac64b5360e5603ed4",
+  "assertion-snapshots/tests/connected-review.test.ts": "0d868625b93dac59221b00a4b401394e39b87a8c27a6ad469a02a37ec176dbc1",
+  "assertion-snapshots/tests/hn-route.test.ts": "3532e2864ffcc98c075b1a741ed6762113919a6e1e9b707bd1e0c8fa4f866a3d",
+  "assertion-snapshots/tests/regress.test.ts": "bfcaf81fbb07d88ffba4c921cc27feba43987563d9e58a7718e5d914d2739950"
+}

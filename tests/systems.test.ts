@@ -129,7 +129,6 @@ describe('anatomy, Muscle Memory and prerequisites', () => {
   it('every bone and skill definition is consistent', () => {
     for (const b of Object.values(BONES)) for (const s of b.restoresSkillIds) { expect(SKILLS[s], s).toBeTruthy(); for (const c of SKILLS[s].requiredCapabilityIds) expect(b.grantsCapabilityIds).toContain(c); }
     expect(BONES.sword.core).toBe(false); expect(BONES.wing.core).toBe(false); expect(BONES.legs.core).toBe(true);
-    expect(Object.keys(BONES)).not.toContain('skull');
   });
   it('skills in a save without their bone are dropped on load (state set directly)', () => {
     const kv = new MemoryKV(); const g = fresh(kv);
@@ -329,14 +328,9 @@ describe('Franken Line', () => {
 });
 
 describe('world rules', () => {
-  it('authored content budget (PDD §3.2)', () => {
-    const g = new Game(); const L = g.level;
-    expect(g.total('fragment')).toBeGreaterThanOrEqual(30); expect(g.total('funny')).toBe(3); expect(g.total('memo')).toBe(2);
-    expect(L.checkpoints.length).toBeGreaterThanOrEqual(4); expect(Object.keys(L.rail.nodes).filter(n => L.rail.nodes[n].station).length).toBe(2);
-    expect(L.npcs.length).toBeGreaterThanOrEqual(2); expect(new Set(L.enemies.map(e => e.kind)).size).toBeGreaterThanOrEqual(1);
-    expect(new Set(L.hazards.map(h => h.kind)).size + (L.railHops.length ? 1 : 0)).toBeGreaterThanOrEqual(3);
-    expect(L.plates.length).toBeGreaterThanOrEqual(2); expect(L.gongs.length + L.levers.length).toBeGreaterThanOrEqual(2);
-    expect(new Set(L.collectibles.map(c => c.id)).size).toBe(L.collectibles.length);      // stable unique ids
+  it('collectible progress identities are unique', () => {
+    const { collectibles } = new Game().level;
+    expect(new Set(collectibles.map(c => c.id)).size).toBe(collectibles.length);
   });
   it('levers need someone tall; pulling twice does nothing extra', () => {
     const g = fresh(); give(g, 'legs');

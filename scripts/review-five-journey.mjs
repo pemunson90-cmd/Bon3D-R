@@ -1,3 +1,4 @@
+import './review-approval.mjs';
 // Scope this replay to the new expedition using an isolated post-opening save fixture.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';

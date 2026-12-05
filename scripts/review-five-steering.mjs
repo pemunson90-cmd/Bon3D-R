@@ -1,3 +1,4 @@
+import './review-approval.mjs';
 // Offline A/B of one rolling jump on the Dead End street. No personal save or browser profile.
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
