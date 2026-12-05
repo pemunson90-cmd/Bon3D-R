@@ -11,6 +11,7 @@ export const FAN = v3(619, -3, 24);
 export const INSPECTION_POINTS = [v3(626,3.5,25),v3(621,2,21),v3(616,.5,22)];
 // Shared dimensions drive both transport and animated tread geometry.
 export const BELTS = [
+  { x0: 2718, x1: 2738, z0: 348, z1: 352, y: 0, speed: -7 },
   { x0: 610, x1: 630, z0: 6, z1: 10, y: 0, speed: 4 },
   { x0: 606, x1: 630, z0: 30, z1: 34, y: 4, speed: -8 },
   { x0: 622, x1: 631, z0: 11.5, z1: 14.5, y: 0, speed: 8 },
