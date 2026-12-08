@@ -319,6 +319,23 @@ export class Bat extends Boss {
 export class Lilith extends Boss {
   id = 'lilith'; name = 'Lilith'; maxHits = 4; floorY = 8; center = HOLLOW; arenaR = 9.0;
   kisses: Kiss[] = []; dirX = 0; dirZ = 1; step3 = 0; hidden = false; sweepArc = 0;
+  /** Blink dash: half-width of the hit lane, and how far the coming dash will carry her (drawn as its warning). */
+  readonly dashReach = 1.4;
+  private readonly dashSpeed = 12;
+  private readonly dashTime = 1.25;
+  private readonly dashRim = 8.4;
+  dashTravel = 0;
+  // Project the same fixed steps as the dash so the warning ends where she will stop.
+  private previewDash(dt: number) {
+    const step = Math.max(dt, 1 / 120), dx = Math.sin(this.yaw) * this.dashSpeed * step, dz = Math.cos(this.yaw) * this.dashSpeed * step;
+    let x = this.pos.x, z = this.pos.z, t = 0;
+    do { t += step; x += dx; z += dz; } while (hyp(x - HOLLOW.x, z - HOLLOW.z) <= this.dashRim && t <= this.dashTime);
+    if (hyp(x - HOLLOW.x, z - HOLLOW.z) > this.dashRim) {
+      const dc = hyp(x - HOLLOW.x, z - HOLLOW.z);
+      x = HOLLOW.x + (x - HOLLOW.x) / dc * this.dashRim; z = HOLLOW.z + (z - HOLLOW.z) / dc * this.dashRim;
+    }
+    this.dashTravel = hyp(x - this.pos.x, z - this.pos.z);
+  }
   constructor() { super(); this.bodyR = 0.8; this.hitR = 1.3; this.home(); }
   home() { this.pos = v3(HOLLOW.x - 3, 8, HOLLOW.z + 1); this.yaw = 1.2; this.kisses.length = 0; this.hidden = false; }
   friendPlace() { this.pos = v3(HOLLOW.x - 6.2, 8, HOLLOW.z - 3.2); this.yaw = 1.3; this.kisses.length = 0; this.hidden = false; }
@@ -432,23 +449,23 @@ export class Lilith extends Boss {
           this.pos.x = bx; this.pos.z = bz; this.hidden = false;
           this.yaw = yawOf(p.pos.x - bx, p.pos.z - bz);
           g.fx('poof', bx, 9, bz); g.sfx('blink', bx, 9, bz);
-          this.state = 'blinkTele'; this.t = 0.8;
+          this.state = 'blinkTele'; this.t = 0.8; this.previewDash(dt);
         }
         break;
       }
       case 'blinkTele': {
         this.t -= dt;
-        if (this.t > 0.25) this.face(p.pos.x, p.pos.z, 7, dt);
+        if (this.t > 0.25) { this.face(p.pos.x, p.pos.z, 7, dt); this.previewDash(dt); }
         if (this.t <= 0) { this.state = 'dash'; this.t = 0; this.dirX = Math.sin(this.yaw); this.dirZ = Math.cos(this.yaw); g.sfx('charge', this.pos.x, 9, this.pos.z); }
         break;
       }
       case 'dash': {
         this.t += dt;
-        this.pos.x += this.dirX * 12 * dt; this.pos.z += this.dirZ * 12 * dt;
-        if (dP < 1.4 && p.pos.y - p.r < 9.6) g.hurtPlayer(this.pos.x - this.dirX, this.pos.z - this.dirZ, 7);
+        this.pos.x += this.dirX * this.dashSpeed * dt; this.pos.z += this.dirZ * this.dashSpeed * dt;
+        if (dP < this.dashReach && p.pos.y - p.r < 9.6) g.hurtPlayer(this.pos.x - this.dirX, this.pos.z - this.dirZ, 7);
         const dc = hyp(this.pos.x - HOLLOW.x, this.pos.z - HOLLOW.z);
-        if (dc > 8.4 || this.t > 1.25) {
-          if (dc > 8.4) { this.pos.x = HOLLOW.x + (this.pos.x - HOLLOW.x) / dc * 8.4; this.pos.z = HOLLOW.z + (this.pos.z - HOLLOW.z) / dc * 8.4; }
+        if (dc > this.dashRim || this.t > this.dashTime) {
+          if (dc > this.dashRim) { this.pos.x = HOLLOW.x + (this.pos.x - HOLLOW.x) / dc * this.dashRim; this.pos.z = HOLLOW.z + (this.pos.z - HOLLOW.z) / dc * this.dashRim; }
           this.state = 'recover'; this.t = 1.9; this.vulnerable = true; g.sfx('vuln', this.pos.x, 9, this.pos.z); g.fx('dust', this.pos.x, 8.2, this.pos.z);
         }
         break;

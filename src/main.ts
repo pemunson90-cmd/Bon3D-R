@@ -16,6 +16,8 @@ import { loadSettings, saveSettings } from './ui/settings';
 import { showGraphicsRecovery } from './ui/graphics-recovery';
 
 const STEP = 1 / 60;
+// Only a failure before the renderer exists is a graphics failure; later boot errors are reported as such.
+let rendererStarted = false;
 
 function storage(): KV {
   try { const k = '__bon3dr_probe'; localStorage.setItem(k, '1'); localStorage.removeItem(k); return localStorage; }
@@ -51,6 +53,7 @@ async function boot() {
   const forceGL = params.get('gl') === '1';
 
   const gfx: Gfx = await createGfx(canvas, forceGL);
+  rendererStarted = true;
   console.info(`[Bon3D/R] renderer backend: ${gfx.info.backend} | adapter: ${gfx.info.adapter} | three r${gfx.info.three}${gfx.info.note ? ' | ' + gfx.info.note : ''}`);
 
   const game = new Game(profile);
@@ -315,4 +318,7 @@ async function boot() {
   };
 }
 
-boot().catch(err => { console.error(err); showGraphicsRecovery(err instanceof Error ? err.message : String(err)); });
+boot().catch(err => {
+  console.error(err);
+  showGraphicsRecovery(err instanceof Error ? err.message : String(err), rendererStarted ? 'The game could not start' : undefined);
+});
