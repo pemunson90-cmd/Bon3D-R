@@ -87,7 +87,11 @@ async function boot() {
     restartCheckpoint() { ui.closeAll(); game.respawn(); cam.snapBehind(game.player.yaw); input.clearPresses(); },
     applySettings() {
       audio.setVolumes(settings.music, settings.sfx, settings.voice);
-      input.bindings = settings.bindings; input.rumbleOn = settings.rumble;
+      input.bindings = settings.bindings; input.padBindings = settings.padBindings; input.rumbleOn = settings.rumble;
+      input.deadzone = settings.deadzone; input.touchSens = settings.touchSens;
+      if (input.lockTap !== settings.lockTap) input.lockToggle = false;   // a switch of lock style starts unlocked
+      input.lockTap = settings.lockTap;
+      uiRoot.style.setProperty('--sub', String(settings.textSize)); uiRoot.classList.toggle('hc', settings.highContrast);
       gfx.setScale(settings.renderScale, settings.retro);
       touchRoot.style.setProperty('--ts', String(settings.touchScale)); uiRoot.style.setProperty('--ts', String(settings.touchScale));
       game.textSpeed = 48 * settings.textSpeed;
@@ -129,7 +133,7 @@ async function boot() {
   // Device labels are presentation, not a gameplay interruption.
   input.onDevice = () => { ui.refreshLabels(); };
   input.onGesture = () => { void audio.unlock(); };
-  input.onPad = (on, id) => ui.toast(on ? `Controller connected: ${id.split('(')[0].trim()}` : 'Controller disconnected.', 'sys');
+  input.onPad = (on, id, standard) => ui.toast(on ? `Controller connected: ${id.split('(')[0].trim()}${standard === false ? '. Its buttons are not in the standard layout, so prompts may name the wrong buttons; remap them under Controls.' : ''}` : 'Controller disconnected.', 'sys', on && standard === false ? 8 : 3.6);
   gfx.onLost = msg => {
     // stop everything under the message: the frame loop, the simulation and the sound
     gfx.renderer.setAnimationLoop(null); audio.suspend(true); input.releaseAll();

@@ -2,7 +2,8 @@
 import { civicStatus } from '../sim/civic';
 import { CLUTCH, FREIGHT, SERVICE, industrialObjective } from '../sim/industrial';
 import { Game } from '../sim/game';
-import { Input, Action, ACTIONS, ACTION_NAMES, DEFAULT_BINDINGS, prettyKey, UiPress, Device } from '../input/input';
+import { Input, Action, ACTIONS, ACTION_NAMES, DEFAULT_BINDINGS, DEFAULT_PAD, MOVE_KEYS, PAD_CANCEL, padButtonName, prettyKey, UiPress, Device } from '../input/input';
+import { PROMPT } from '../input/touch-layout';
 import { AudioSys } from '../audio/audio';
 import { Settings } from './settings';
 import { BONES, SKILLS, LORE } from '../data/defs';
@@ -12,7 +13,7 @@ import { drawPortrait } from './portraits';
 import { TUNE } from '../sim/player';
 import { BUILD_ID } from '../build';
 import { showGraphicsRecovery } from './graphics-recovery';
-import { CONTROL_DEVICES, controlHelp, menuHelp, rebindKey } from './controls';
+import { CONTROL_DEVICES, controlHelp, menuHelp, padHow, rebindKey, rebindPad } from './controls';
 import { regionalJournal } from '../data/regional-journal';
 import { regionalJournalHtml } from './regional-journal';
 
@@ -70,7 +71,12 @@ export class UI {
     this.activityHud = mk('activity-hud hide', this.hud);
     this.tr = mk('hud-tr', this.hud);
     this.boss = mk('boss hide', this.hud); this.zone = mk('zone title-font', this.hud);
-    this.prompt = mk('prompt hide', this.hud); this.fork = mk('fork hide', this.hud);
+    this.prompt = mk('prompt hide', this.hud); this.fork = mk('fork hide click', this.hud);
+    // a fork sign can be tapped or clicked as well as steered with the stick
+    this.fork.addEventListener('pointerdown', e => {
+      const opt = (e.target as HTMLElement).closest?.('.opt') as HTMLElement | null; if (!opt) return;
+      e.preventDefault(); e.stopPropagation(); this.input.pickFork(opt.dataset.side === 'left' ? -1 : 1);
+    });
     this.caption = mk('caption title-font', root); this.skip = mk('skiphint click hide', root);
     this.skip.addEventListener('pointerdown', e => { e.preventDefault(); this.input.press('jump'); });
     this.fade = mk('', root); this.fade.id = 'fade'; this.flashEl = mk('', root); this.flashEl.id = 'flash';
@@ -204,18 +210,19 @@ export class UI {
     if (pk !== this.promptKey) {
       this.promptKey = pk; this.prompt.classList.toggle('hide', !pr); this.prompt.classList.toggle('touch', this.input.device === 'touch');
       if (pr) {
-        const tl = ({ grip: 'GRIP', release: 'LET GO', talk: 'TALK', read: 'READ', lever: 'PULL', board: 'RIDE' } as Record<string, string>)[g.prompt!.kind] ?? 'ACT';
+        const tl = PROMPT[g.prompt!.kind] ?? 'ACT';   // the same word as the touch button
         this.prompt.innerHTML = `<b>${esc(this.input.device === 'touch' ? tl : this.input.label('interact'))}</b> ${esc(pr)}`;
       }
     }
     // rail fork
     const f = g.mode === 'rail' ? g.cart.fork : null;
-    const fkey = f ? `${f.left}|${f.right}|${f.choice}` : '';
+    const fkey = f ? `${f.left}|${f.right}|${f.choice}|${this.input.device}` : '';
     if (fkey !== this.forkKey) {
       this.forkKey = fkey; this.fork.classList.toggle('hide', !f);
       if (f) {
         const def = (id: string) => (id === 'seg_direct' || (id === 'si_fright' && [f.left,f.right].includes('si_drop')) ? ' (default)' : '');
-        const opt = (side: 'left' | 'right', label: string, id: string) => `<div class="opt ${f.choice === side ? 'sel' : ''}"><b>${side === 'left' ? '&#9664; LEFT' : 'RIGHT &#9654;'}</b><small>${esc(label)}${def(id)}</small><div class="tick">${f.choice === side ? '&#10004; SELECTED' : ''}</div></div>`;
+        const pick = this.input.device === 'kbm' ? 'click to pick' : this.input.device === 'touch' ? 'tap to pick' : '';
+        const opt = (side: 'left' | 'right', label: string, id: string) => `<div class="opt ${f.choice === side ? 'sel' : ''}" data-side="${side}" role="button" aria-pressed="${f.choice === side}"><b>${side === 'left' ? '&#9664; LEFT' : 'RIGHT &#9654;'}</b><small>${esc(label)}${def(id)}</small><div class="tick">${f.choice === side ? '&#10004; SELECTED' : pick}</div></div>`;
         this.fork.innerHTML = opt('left', f.leftLabel, f.left) + opt('right', f.rightLabel, f.right);
       }
     }
@@ -256,8 +263,8 @@ export class UI {
   // (a menu scrolls to its focused row when it opens, unless it is a long page that should start at its top,
   //  and whenever keys or a pad move the focus; a redraw for any other reason leaves the scroll where it was)
   private push(m: Menu) { this.stack.push(m); this.fixFocus(m, 1); this.wantScroll = !m.top; this.render(); this.audio.sfx('ui_ok'); }
-  pop() { this.input.captureKey = null; this.cancelRebind = null; this.stack.pop(); this.wantScroll = true; this.render(); }
-  closeAll() { this.input.captureKey = null; this.cancelRebind = null; this.stack.length = 0; this.render(); }
+  pop() { this.input.captureKey = null; this.input.capturePad = null; this.cancelRebind = null; this.stack.pop(); this.wantScroll = true; this.render(); }
+  closeAll() { this.input.captureKey = null; this.input.capturePad = null; this.cancelRebind = null; this.stack.length = 0; this.render(); }
   private fixFocus(m: Menu, dir: number) {
     const n = m.items.length; if (!n) return;
     for (let k = 0; k < n; k++) { const it = m.items[(m.focus + n) % n]; if (it.kind !== 'text' && !it.disabled) { m.focus = (m.focus + n) % n; return; } m.focus += dir; }
@@ -313,6 +320,25 @@ export class UI {
           it.set!(+(Math.round(raw / it.step!) * it.step!).toFixed(4)); m.focus = i; this.audio.sfx('ui_tick'); this.render();
         };
         tr.addEventListener('click', e => { e.stopPropagation(); setFrom(e); });
+        // dragging along the track sets the value continuously; the rows are only rebuilt on release (a rebuild
+        // under the finger would end the drag)
+        let dragging = -1;
+        const valueAt = (x: number): number | null => {
+          const r = tr.getBoundingClientRect(); if (!(r.width > 0)) return null;
+          const k = Math.min(1, Math.max(0, (x - r.left) / r.width));
+          return +(Math.round((it.min! + k * (it.max! - it.min!)) / it.step!) * it.step!).toFixed(4);
+        };
+        tr.addEventListener('pointerdown', e => { e.stopPropagation(); dragging = e.pointerId; try { tr.setPointerCapture(e.pointerId); } catch { /* ignore */ } });
+        tr.addEventListener('pointermove', e => {
+          if (e.pointerId !== dragging) return;
+          const nv = valueAt(e.clientX); if (nv === null || nv === it.get!()) return;
+          it.set!(nv); m.focus = i;
+          (tr.firstElementChild as HTMLElement).style.width = ((nv - it.min!) / (it.max! - it.min!)) * 100 + '%';
+          const val = el.querySelector('.val'); if (val) val.textContent = it.fmt ? it.fmt(nv) : pct(nv);
+          el.setAttribute('aria-valuenow', String(nv));
+        });
+        const endDrag = (e: PointerEvent) => { if (e.pointerId === dragging) dragging = -1; };
+        tr.addEventListener('pointerup', endDrag); tr.addEventListener('pointercancel', endDrag);
       } else if (it.kind === 'toggle') el.innerHTML = `<span>${esc(it.label)}</span><span class="val">${it.get!() ? 'ON' : 'OFF'}</span>`;
       else if (it.kind === 'key') el.innerHTML = `<span>${esc(it.label)}</span><span class="val">${esc(String(it.get!()))}</span>`;
       // Rows act on a click, not on the press: a finger landing on a row to scroll the list must not flip it, and a
@@ -322,6 +348,7 @@ export class UI {
     });
     const hint = document.createElement('p'); hint.className = 'menu-help';
     hint.textContent = this.input.captureKey ? 'Waiting for a keyboard key. Tap Cancel key change or press controller B to cancel.'
+      : this.input.capturePad ? 'Waiting for a controller button. Press View, Esc or tap Cancel to keep the current button.'
       : menuHelp(this.input.device, !!m.top && m.items.filter(it => it.kind !== 'text' && !it.disabled).length === 1);
     panel.appendChild(hint);
     if (m.foot) { const f = document.createElement('div'); f.className = 'foot'; f.innerHTML = m.foot; panel.appendChild(f); }
@@ -347,6 +374,7 @@ export class UI {
     const m = this.stack[this.stack.length - 1];
     if (!m) return;
     if (this.input.captureKey) { if (u.back || u.pause || u.confirm) this.cancelRebind?.(); return; }
+    if (this.input.capturePad) { if (u.back || u.pause) this.cancelRebind?.(); return; }
     if (u.up || u.down) {
       const before = m.focus;
       m.focus += u.up ? -1 : 1; this.fixFocus(m, u.up ? -1 : 1);
@@ -414,9 +442,11 @@ export class UI {
       title: 'Options', focus: 0, back: () => this.pop(), items: [
         { kind: 'text', label: '', html: `<small>${BUILD_ID}</small>` },
         sl('Music', 'music', 0, 1, 0.1), sl('Sound effects', 'sfx', 0, 1, 0.1), sl('Dialogue blips', 'voice', 0, 1, 0.1),
-        sl('Camera sensitivity', 'sens', 0.3, 2.5, 0.1, x), tg('Invert camera Y', 'invertY'), tg('Invert camera X', 'invertX'), tg('Camera follows movement', 'autoCam'), tg('Overhead camera when cornered', 'overheadCam'),
-        sl('Camera distance', 'camDist', 3, 7, 0.5, v => v.toFixed(1) + ' m'), sl('Text speed', 'textSpeed', 0.5, 3, 0.25, x), sl('Screen shake', 'shake', 0, 1, 0.25),
-        tg('Rumble / touch haptics', 'rumble'), tg('Gentle Poke aim help', 'aimAssist'), sl('Touch control size', 'touchScale', 0.7, 1.5, 0.1, x),
+        sl('Camera sensitivity', 'sens', 0.3, 2.5, 0.1, x), sl('Touch camera drag speed', 'touchSens', 0.5, 2, 0.1, x), sl('Controller stick dead zone', 'deadzone', 0.1, 0.4, 0.05, pct),
+        tg('Invert camera Y', 'invertY'), tg('Invert camera X', 'invertX'), tg('Camera follows movement', 'autoCam'), tg('Overhead camera when cornered', 'overheadCam'),
+        sl('Camera distance', 'camDist', 3, 7, 0.5, v => v.toFixed(1) + ' m'), sl('Text speed', 'textSpeed', 0.5, 3, 0.25, x), sl('Subtitle and dialogue text size', 'textSize', 1, 1.6, 0.1, pct), tg('High-contrast text backing', 'highContrast'),
+        sl('Screen shake', 'shake', 0, 1, 0.25),
+        tg('Rumble / touch haptics', 'rumble'), tg('Gentle Poke aim help', 'aimAssist'), tg('Boss lock: tap to toggle (keys and controller)', 'lockTap'), sl('Touch control size', 'touchScale', 0.7, 1.5, 0.1, x),
         sl('Render scale', 'renderScale', 0.5, 1, 0.1), tg('Retro pixel mode', 'retro'), tg('Show frame rate', 'showFps'),
         { kind: 'btn', label: 'Legacy Jank', act: () => this.showLegacyJank() },
         ...(this.app.canFullscreen() ? [{ kind: 'toggle' as const, label: 'Fullscreen', get: () => this.app.isFullscreen(), set: () => { this.app.toggleFullscreen(); setTimeout(() => { if (this.menuOpen) this.render(); }, 350); } }] : []),
@@ -449,7 +479,7 @@ export class UI {
   showControls() {
     this.push({
       title: 'Controls', focus: 1 + CONTROL_DEVICES.findIndex(d => d.id === this.input.device), back: () => this.pop(), items: [
-        { kind: 'text', label: 'Choose help for any input. Abilities become available as you recover bones. Keyboard actions can be rebound; controller and touch mappings are fixed.' },
+        { kind: 'text', label: 'Choose help for any input. Abilities become available as you recover bones. Keyboard keys and controller buttons can be changed; touch buttons stay in place.' },
         ...CONTROL_DEVICES.map(d => ({ kind: 'btn' as const, label: d.label, act: () => this.showControlDevice(d.id) })),
         { kind: 'btn', label: 'Back', act: () => this.pop() },
       ],
@@ -459,7 +489,7 @@ export class UI {
   private showControlDevice(device: Device) {
     const s = this.app.settings;
     const items: Item[] = [];
-    const menu: Menu = { title: CONTROL_DEVICES.find(d => d.id === device)!.label, items, focus: 0, wide: true, top: device !== 'kbm', back: () => this.pop() };
+    const menu: Menu = { title: CONTROL_DEVICES.find(d => d.id === device)!.label, items, focus: 0, wide: true, top: device === 'touch', back: () => this.pop() };
     if (device === 'kbm') {
       items.push({ kind: 'text', label: 'Move: WASD / arrows. Camera: mouse (click the game to capture it). Left click also pokes; right click holds boss camera lock; middle click re-centres. Select an action to replace its keyboard keys. Movement and mouse controls stay fixed.' });
       for (const a of ACTIONS) {
@@ -472,11 +502,18 @@ export class UI {
         s.bindings = JSON.parse(JSON.stringify(DEFAULT_BINDINGS)); this.app.applySettings();
         this.controlFeedback(menu, 'Keyboard defaults restored.'); this.render();
       } });
+    } else if (device === 'pad') {
+      items.push({ kind: 'text', label: 'Move: left stick or D-pad. Camera: right stick. Select an action, then press the controller button you want for it. Menus always use A to choose and B to go back. Hold jump to glide while standing with the Bone Wing. Stick dead zone and lock style are in Options.' });
+      for (const a of ACTIONS) {
+        items.push({ kind: 'key', label: ACTION_NAMES[a], action: a, get: () => padButtonName(s.padBindings[a]) + padHow(a, s.lockTap), act: () => this.beginPadRebind(a, menu) });
+      }
+      items.push({ kind: 'btn', label: 'Reset controller buttons to defaults', act: () => {
+        s.padBindings = { ...DEFAULT_PAD }; this.app.applySettings(); this.refreshLabels();
+        this.controlFeedback(menu, 'Controller defaults restored.'); this.render();
+      } });
     } else {
-      items.push({ kind: 'text', label: '', html: `<table class="keys controls-keys"><caption>${device === 'pad' ? 'Xbox-style mapping' : 'Touch gestures and buttons'}</caption>${controlHelp(device).map(r => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</table>` });
-      items.push({ kind: 'text', label: device === 'pad'
-        ? 'Hold jump to glide while standing with the Bone Wing. Boss lock-on frames the camera. Button names use the Xbox layout.'
-        : 'Use separate fingers to move, look and press an action together. REV becomes BRAKE when standing. Buttons appear when usable. POKE fills back up when ready. Boss LOCK toggles camera framing. Touch control size is in Options.' });
+      items.push({ kind: 'text', label: '', html: `<table class="keys controls-keys"><caption>Touch gestures and buttons</caption>${controlHelp(device).map(r => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</table>` });
+      items.push({ kind: 'text', label: 'Use separate fingers to move, look and press an action together. REV becomes BRAKE when standing. Buttons appear when usable. POKE fills back up when ready. Boss LOCK toggles camera framing. Touch control size and camera drag speed are in Options.' });
     }
     items.push({ kind: 'btn', label: 'Back', act: () => this.pop() });
     this.push(menu);
@@ -495,12 +532,20 @@ export class UI {
     const cancel = () => finish(`Key change cancelled. ${ACTION_NAMES[action]} remains ${current}.`);
     this.cancelRebind = cancel;
     this.input.clearPresses();
-    this.input.captureKey = code => {
+    const handler = (code: string) => {
       if (code === 'Escape' && action !== 'pause') { cancel(); return; }
+      if (MOVE_KEYS.includes(code)) {
+        // a movement key would walk as well as act: keep waiting for another key
+        this.input.captureKey = handler;
+        const top = this.stack[this.stack.length - 1];
+        if (top) { top.status = `${prettyKey(code)} moves the hero. Choose another key for ${ACTION_NAMES[action]}.`; this.announcement.textContent = top.status; this.render(); }
+        return;
+      }
       const feedback = rebindKey(s.bindings, action, code);
       this.app.applySettings(); this.refreshLabels();
       finish(feedback);
     };
+    this.input.captureKey = handler;
     this.push({
       title: 'Press a key', focus: 1, back: cancel, items: [
         { kind: 'text', label: `${ACTION_NAMES[action]} is currently ${current}. Press and release a new key. If another action uses it, that action keeps its other keys or swaps to your old key. ${action === 'pause' ? 'Esc assigns Escape to Pause; use Cancel below or controller B to cancel.' : 'Esc or controller B cancels.'}` },
@@ -508,6 +553,28 @@ export class UI {
       ],
     });
     this.announcement.textContent = `Waiting for a new key for ${ACTION_NAMES[action]}.`;
+  }
+
+  private beginPadRebind(action: Action, parent: Menu) {
+    const s = this.app.settings;
+    const current = padButtonName(s.padBindings[action]);
+    const finish = (message: string) => { this.controlFeedback(parent, message); this.pop(); };
+    const cancel = () => finish(`Button change cancelled. ${ACTION_NAMES[action]} stays on ${current}.`);
+    this.cancelRebind = cancel;
+    this.input.clearPresses();
+    this.input.capturePad = button => {
+      if (button === PAD_CANCEL) { cancel(); return; }
+      const feedback = rebindPad(s.padBindings, action, button);
+      this.app.applySettings(); this.refreshLabels();
+      finish(feedback);
+    };
+    this.push({
+      title: 'Press a button', focus: 1, back: cancel, items: [
+        { kind: 'text', label: `${ACTION_NAMES[action]} is on ${current}. Press the controller button you want. If another action uses it, the two swap. The D-pad stays for movement. View cancels.` },
+        { kind: 'btn', label: 'Cancel button change', act: cancel },
+      ],
+    });
+    this.announcement.textContent = `Waiting for a controller button for ${ACTION_NAMES[action]}.`;
   }
 
   private showRegionalJournal(g: Game) {
