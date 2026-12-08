@@ -99,7 +99,7 @@ export const TUTORIALS: Record<string, string> = {
   tut_updraft: 'Glide into the updraft to rise.',
   tut_heart: 'Press {ability} near heart locks and loose things. They come when you call.',
   ac_tut_grip: 'Your arms are attached while standing. Use {interact} beside the striped timber handle, then {move} along its runners. Press {interact} or {form} to let go.',
-  tut_rail: 'On the Franken Line: steer {move} left or right before a fork. {jump} hops the cart.',
+  tut_rail: 'On the Franken Line: pick each fork with {fork} before you reach it. {jump} hops the cart.',
   tut_lock: 'Hold {lock} to keep the camera on a boss.',
   tut_block: 'Roll into a block to push it. Buttons do not care who is heavy.',
 };

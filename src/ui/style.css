@@ -181,6 +181,9 @@ table.controls-keys th { width: 44%; text-align: left; font-weight: 600; }
   .b-ability { bottom: calc(212px * var(--ts) + var(--safe-b)); }
   .b-lock { bottom: calc(298px * var(--ts) + var(--safe-b)); }
   .prompt.touch { bottom: calc(364px * var(--ts, 1) + var(--safe-b)); }
+  /* rail forks sit above JUMP, the only thumb button shown while riding */
+  .fork { bottom: calc(150px * var(--ts, 1) + var(--safe-b)); width: calc(100vw - 16px - var(--safe-l) - var(--safe-r)); gap: .5em; }
+  .fork .opt { min-width: 0; flex: 1; padding: .45em .6em; }
 }
 
 /* short screens (a folded phone in landscape): tighter menus, smaller logo */

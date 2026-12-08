@@ -6,15 +6,17 @@ export const PROMPT: Record<string, string> = { grip: 'GRIP', release: 'LET GO',
 
 export function touchButtons(g: Game): { show: Record<string, boolean>; labels: Record<string, string> } {
   const p = g.player;
+  // riding the cart reads only the hop (JUMP) and left / right for forks: the rest would be inert buttons
+  const riding = g.mode === 'rail';
   return {
     show: {
-      attack: g.bones.has('sword'),
-      // the same button revs as a torso and brakes in either shape, so it never goes away
-      charge: true,
-      ability: g.bones.has('kissmark'),
-      form: g.bones.has('legs'),
-      lock: !!g.activeBoss(),
-      interact: !!g.prompt || g.mode === 'dialogue',
+      attack: !riding && g.bones.has('sword'),
+      // the same button revs as a torso and brakes in either shape, so it stays while on foot
+      charge: !riding,
+      ability: !riding && g.bones.has('kissmark'),
+      form: !riding && g.bones.has('legs'),
+      lock: !riding && !!g.activeBoss(),
+      interact: (g.mode === 'play' && !!g.prompt) || g.mode === 'dialogue',
     },
     labels: {
       attack: p.attackLabel,

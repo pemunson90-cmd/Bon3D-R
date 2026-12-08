@@ -291,6 +291,7 @@ export class Input {
     return text.replace(/\{(\w+)\}/g, (_, k: string) => {
       if (k === 'move') return this.device === 'pad' ? 'Left Stick' : this.device === 'touch' ? 'the left stick' : 'WASD';
       if (k === 'look') return this.device === 'pad' ? 'Right Stick' : this.device === 'touch' ? 'a drag on the right side' : 'the mouse';
+      if (k === 'fork') return this.device === 'pad' ? 'Left Stick left or right' : this.device === 'touch' ? 'the left stick or a tap on a sign' : 'A / D or a click on a sign';
       return (ACTIONS as string[]).includes(k) ? `[${this.label(k as Action)}]` : k;
     });
   }
