@@ -7,10 +7,12 @@ import { Bot } from './bot';
 
 function fromSave(checkpointId: string, defeatedBossIds: string[] = [], favors: string[] = []) {
   const kv = new MemoryKV();
+  const seed = new Game(kv);
+  seed.newGame();
+  // Load a prior visit or progression state without replaying the opening act. The save is written before the
+  // tested game opens it: a write behind an open game is another tab, and SaveSession then refuses that game's saves.
+  writeSave(kv, { ...seed.serialize(), checkpointId, defeatedBossIds, flags: ['gong_arena', ...favors] });
   const game = new Game(kv);
-  game.newGame();
-  // Load a prior visit or progression state without replaying the opening act.
-  writeSave(kv, { ...game.serialize(), checkpointId, defeatedBossIds, flags: ['gong_arena', ...favors] });
   expect(game.continueGame()).toBe(true);
   const bot = new Bot(game);
   bot.idle(0.25);

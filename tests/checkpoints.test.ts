@@ -150,6 +150,11 @@ describe('checkpoint recovery', () => {
     const game = fresh();
     for (const id of ['francis', 'bat', 'lilith']) game.defeated.add(id);
     for (const flag of ['gong_arena', 'lever_tower', 'latch_gate']) game.flags.add(flag);
+    // Later regions add posts that need their own earned flag (Crypt permit, bank dock, finale readiness).
+    // Earn them all here; the unearned fallback is covered in tests/save-persistence.test.ts.
+    for (const cp of game.level.checkpoints) if (cp.needFlag) game.flags.add(cp.needFlag);
+    for (const bone of ['lumbar', 'sword', 'arms']) game.bones.add(bone);
+    game.flags.add('gb_upper_reached');
     game.repairDerived();
     game.recomputeCaps();
     for (const cp of game.level.checkpoints) {
@@ -160,8 +165,9 @@ describe('checkpoint recovery', () => {
         expect(game.checkpointId).toBe(cp.id);
         expect(game.player.form).toBe(form);
         idle(game, 15);
-        expect(game.player.grounded).toBe(true);
-        expect(game.player.pos.y - game.player.r).toBeCloseTo(cp.pos.y, 1);
+        expect(game.player.grounded, cp.id).toBe(true);
+        // Same tolerance as Game.checkpointLanding: a post may sit up to 0.2 m off its floor (some floors are at 0.05).
+        expect(Math.abs(game.player.pos.y - game.player.r - cp.pos.y), cp.id).toBeLessThanOrEqual(0.2);
       }
     }
   });

@@ -55,6 +55,11 @@ const CHECKPOINT_FLOOR_TOLERANCE = 0.7;
 const RESPAWN_GRACE = 1.5;
 const LANDING_MARGIN = 0.08;
 
+/** Where a saved post resumes when its own flag is not earned: the post outside that area (see placeAtCheckpoint). */
+const CHECKPOINT_OUTSIDE: Record<string, string> = {
+  cp_crypt: 'cp_central', cp_counting_roof: 'cp_counting', gb_cp_approach: 'gb_cp_upper',
+};
+
 export class Game implements BossHost {
   level: Level;
   cols: Collider[];
@@ -219,6 +224,8 @@ export class Game implements BossHost {
     if (this.collected.has('bone_lumbar')) this.grantQuiet('lumbar');
     if (this.collected.has('bone_sword')) this.grantQuiet('sword');
     if (this.collected.has('ac_bone_arms')) this.grantQuiet('arms');
+    // Region restores read bones (the finale needs every core bone). Run them again after the quiet repairs above.
+    gbRestore(this);
   }
   private grantQuiet(id: string) {
     if (!BONES[id]) return;
@@ -369,8 +376,11 @@ export class Game implements BossHost {
   private placeAtCheckpoint() {
     let cp = this.level.checkpoints.find(c => c.id === this.checkpointId);
     if (cp?.needFlag && !this.flags.has(cp.needFlag)) {
-      const fallback = cp.id === 'cp_threshold' && this.defeated.has('bat') ? 'cp_lilith' : 'cp_town';
-      cp = this.level.checkpoints.find(c => c.id === fallback);
+      // A door can leave the player at a post whose own flag is not earned yet (for example the Crypt platform,
+      // reached by Wing before the permit). Resume at that area's own outside post when it is earned; else Dead End.
+      const outside = cp.id === 'cp_threshold' ? (this.defeated.has('bat') ? 'cp_lilith' : 'cp_town') : CHECKPOINT_OUTSIDE[cp.id];
+      const near = outside ? this.level.checkpoints.find(c => c.id === outside) : undefined;
+      cp = near && (!near.needFlag || this.flags.has(near.needFlag)) ? near : this.level.checkpoints.find(c => c.id === 'cp_town');
     }
     const floor = cp ? this.checkpointLanding(cp.pos) : null;
     const p = this.player;
@@ -746,11 +756,13 @@ export class Game implements BossHost {
     const cr = this.level.crates.find(c => c.id === id)!;
     if (this.broken.has(id)) return;
     this.broken.add(id); cr.col.on = false;
-    if (cr.kind !== 'crate') this.flags.add('broken:' + id);
+    const durable = cr.kind !== 'crate';
+    if (durable) this.flags.add('broken:' + id);
     this.sfx(cr.kind === 'bramble' ? 'slash' : 'smash', cr.home.x, cr.home.y, cr.home.z);
     this.fx(cr.kind === 'bramble' ? 'leaves' : 'debris', cr.home.x, cr.home.y, cr.home.z);
     for (const p of this.pickups) if (p.def.inCrate === id && !this.collected.has(p.def.id)) p.visible = true;
     if (this.player.isRamming()) { this.player.vel.x *= 0.82; this.player.vel.z *= 0.82; }
+    if (durable) this.save();
   }
 
   private killEnemy(e: EnemyState) {
@@ -984,7 +996,7 @@ export class Game implements BossHost {
         this.toast('The Spare Spare Rib! Maximum health is now five ribs.');
         break;
       }
-      case 'bone': this.acquireBone(def.ref!, () => this.afterBone(def.ref!)); return;
+      case 'bone': if (!this.acquireBone(def.ref!, () => this.afterBone(def.ref!))) this.save(); return;
     }
     this.save();
   }

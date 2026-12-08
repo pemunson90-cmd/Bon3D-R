@@ -4,7 +4,30 @@ export interface KV { getItem(k: string): string | null; setItem(k: string, v: s
 export const SAVE_KEY = 'bon3dr.save.v1';
 export const BACKUP_KEY = 'bon3dr.save.bak';
 export const CORRUPT_KEY = 'bon3dr.save.corrupt';
+/** Bytes of a save written by a newer build. Kept aside so this older build never erases them. */
+export const NEWER_KEY = 'bon3dr.save.newer';
 export const SCHEMA = 1;
+
+/** Upgrade steps keyed by the schema version they upgrade from (PDD 8.3 "save version migration").
+ * Before raising SCHEMA, add the step for the old version here. Never change a released step. */
+export const MIGRATIONS: Record<number, (d: any) => any> = {};
+
+/** Brings an older parsed save up to SCHEMA. Anything it cannot upgrade is returned unchanged and fails validation. */
+export function migrate(d: any): any {
+  if (!d || typeof d !== 'object' || !Number.isInteger(d.schemaVersion) || d.schemaVersion >= SCHEMA) return d;
+  let out = d;
+  for (let v = d.schemaVersion; v < SCHEMA; v++) {
+    const step = MIGRATIONS[v];
+    if (!step) return d;
+    out = { ...step(out), schemaVersion: v + 1 };
+  }
+  return out;
+}
+
+function newerSchema(raw: string | null): boolean {
+  if (!raw) return false;
+  try { const d = JSON.parse(raw); return !!d && typeof d === 'object' && Number.isInteger(d.schemaVersion) && d.schemaVersion > SCHEMA; } catch { return false; }
+}
 
 export interface SaveData {
   schemaVersion: number;
@@ -91,22 +114,26 @@ export function validate(d: any): d is SaveData {
     && (d.playTime === undefined || (typeof d.playTime === 'number' && isFinite(d.playTime) && d.playTime >= 0));
 }
 
-export type LoadStatus = 'none' | 'ok' | 'recovered' | 'corrupt';
+export type LoadStatus = 'none' | 'ok' | 'recovered' | 'corrupt' | 'newer';
 
 function parse(raw: string | null): SaveData | null {
   if (!raw) return null;
-  try { const d = JSON.parse(raw); return validate(d) ? d : null; } catch { return null; }
+  try { const d = migrate(JSON.parse(raw)); return validate(d) ? d : null; } catch { return null; }
 }
 
-/** Reads the save. A broken main slot falls back to the backup; a broken everything is kept aside, never silently erased. */
+/** Reads the save. A broken main slot falls back to the backup; a broken everything is kept aside, never silently erased.
+ * A save from a newer build is kept aside under NEWER_KEY instead, so starting a game here cannot destroy it. */
 export function loadSave(kv: KV): { data: SaveData | null; status: LoadStatus } {
   let raw: string | null = null, bak: string | null = null;
   try { raw = kv.getItem(SAVE_KEY); bak = kv.getItem(BACKUP_KEY); } catch { return { data: null, status: 'none' }; }
   if (!raw && !bak) return { data: null, status: 'none' };
   const main = parse(raw);
   if (main) return { data: main, status: 'ok' };
+  const newer = newerSchema(raw);
+  if (newer) { try { kv.setItem(NEWER_KEY, raw!); } catch { /* ignore */ } }
   const b = parse(bak);
   if (b) return { data: b, status: 'recovered' };
+  if (newer) return { data: null, status: 'newer' };
   try { if (raw) kv.setItem(CORRUPT_KEY, raw); } catch { /* ignore */ }
   return { data: null, status: 'corrupt' };
 }
