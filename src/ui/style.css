@@ -215,3 +215,4 @@ table.controls-keys th { width: 44%; text-align: left; font-weight: 600; }
 #ui.hc .shape span { opacity: 1; }
 #ui.hc .item.text, #ui.hc .menu-help, #ui.hc .foot { color: #fff; }
 #ui.hc .panel { background: #120d16; }
+.opt-sec { margin: .9em 0 .1em; font-size: .85em; letter-spacing: .14em; text-transform: uppercase; color: var(--green); border-bottom: 1px solid var(--bone2); padding-bottom: .15em; }

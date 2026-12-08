@@ -15,10 +15,12 @@ export interface Settings {
   bindings: Bindings;
   padBindings: PadBindings;
 }
+/** A system 'reduce motion' preference starts screen shake at zero (it stays adjustable in Options). */
+const prefersReducedMotion = (): boolean => { try { return !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
 export const SETTINGS_KEY = 'bon3dr.settings.v1';
 export const defaultSettings = (): Settings => ({
   music: 0.7, sfx: 0.8, voice: 0.8, sens: 1, invertY: false, invertX: false, autoCam: true, camDist: 5,
-  textSpeed: 1, shake: 1, renderScale: 1, retro: false, rumble: true, touchScale: 1, showFps: false, overheadCam: false, aimAssist: true,
+  textSpeed: 1, shake: prefersReducedMotion() ? 0 : 1, renderScale: 1, retro: false, rumble: true, touchScale: 1, showFps: false, overheadCam: false, aimAssist: true,
   touchSens: 1, deadzone: 0.2, lockTap: false, textSize: 1, highContrast: false,
   legacyJank: defaultLegacyJank(),
   bindings: JSON.parse(JSON.stringify(DEFAULT_BINDINGS)),

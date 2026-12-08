@@ -438,15 +438,22 @@ export class UI {
       ({ kind: 'slider', label, min, max, step, fmt, get: () => s[key] as number, set: v => { (s as any)[key] = v; ap(); } });
     const tg = (label: string, key: keyof Settings): Item => ({ kind: 'toggle', label, get: () => s[key] as boolean, set: v => { (s as any)[key] = v; ap(); } });
     const x = (v: number) => v.toFixed(1) + 'x';
+    const sec = (name: string): Item => ({ kind: 'text', label: name, html: `<h3 class="opt-sec">${esc(name)}</h3>` });
     this.push({
       title: 'Options', focus: 0, back: () => this.pop(), items: [
         { kind: 'text', label: '', html: `<small>${BUILD_ID}</small>` },
+        sec('Sound'),
         sl('Music', 'music', 0, 1, 0.1), sl('Sound effects', 'sfx', 0, 1, 0.1), sl('Dialogue blips', 'voice', 0, 1, 0.1),
-        sl('Camera sensitivity', 'sens', 0.3, 2.5, 0.1, x), sl('Touch camera drag speed', 'touchSens', 0.5, 2, 0.1, x), sl('Controller stick dead zone', 'deadzone', 0.1, 0.4, 0.05, pct),
+        sec('Camera'),
+        sl('Camera sensitivity', 'sens', 0.3, 2.5, 0.1, x), sl('Touch camera drag speed', 'touchSens', 0.5, 2, 0.1, x),
         tg('Invert camera Y', 'invertY'), tg('Invert camera X', 'invertX'), tg('Camera follows movement', 'autoCam'), tg('Overhead camera when cornered', 'overheadCam'),
-        sl('Camera distance', 'camDist', 3, 7, 0.5, v => v.toFixed(1) + ' m'), sl('Text speed', 'textSpeed', 0.5, 3, 0.25, x), sl('Subtitle and dialogue text size', 'textSize', 1, 1.6, 0.1, pct), tg('High-contrast text backing', 'highContrast'),
-        sl('Screen shake', 'shake', 0, 1, 0.25),
-        tg('Rumble / touch haptics', 'rumble'), tg('Gentle Poke aim help', 'aimAssist'), tg('Boss lock: tap to toggle (keys and controller)', 'lockTap'), sl('Touch control size', 'touchScale', 0.7, 1.5, 0.1, x),
+        sl('Camera distance', 'camDist', 3, 7, 0.5, v => v.toFixed(1) + ' m'), sl('Screen shake', 'shake', 0, 1, 0.25),
+        sec('Text and subtitles'),
+        sl('Text speed', 'textSpeed', 0.5, 3, 0.25, x), sl('Subtitle and dialogue text size', 'textSize', 1, 1.6, 0.1, pct), tg('High-contrast text backing', 'highContrast'),
+        sec('Controls'),
+        sl('Touch control size', 'touchScale', 0.7, 1.5, 0.1, x), sl('Controller stick dead zone', 'deadzone', 0.1, 0.4, 0.05, pct),
+        tg('Boss lock: tap to toggle (keys and controller)', 'lockTap'), tg('Rumble / touch haptics', 'rumble'), tg('Gentle Poke aim help', 'aimAssist'),
+        sec('Display'),
         sl('Render scale', 'renderScale', 0.5, 1, 0.1), tg('Retro pixel mode', 'retro'), tg('Show frame rate', 'showFps'),
         { kind: 'btn', label: 'Legacy Jank', act: () => this.showLegacyJank() },
         ...(this.app.canFullscreen() ? [{ kind: 'toggle' as const, label: 'Fullscreen', get: () => this.app.isFullscreen(), set: () => { this.app.toggleFullscreen(); setTimeout(() => { if (this.menuOpen) this.render(); }, 350); } }] : []),
