@@ -15,6 +15,7 @@
 | c8dd627 | While riding the cart, touch shows only JUMP, II and CAM (BRAKE, POKE and a stale RIDE were inert). Portrait phone: fork signs sit above JUMP instead of covering BRAKE. Rail tutorial uses a new `{fork}` token that names the active device's way to choose. |
 | 216e2e8 | Options grouped under Sound, Camera, Text and subtitles, Controls, Display. Screen shake defaults to 0 under prefers-reduced-motion. |
 | ccc1930 | Left-handed touch layout option (stick zone right, thumb buttons mirrored left). |
+| (next) | Hints on screen relabel when the left-handed layout or lock style changes; the disconnect message names the controller. Browser check: hint changed from "left stick" to "right-hand stick"; toast "Controller disconnected: Xbox Wireless Controller. Its held buttons were released." |
 
 Files: `src/input/input.ts`, `src/input/touch-layout.ts`, `src/ui/ui.ts`, `src/ui/settings.ts`, `src/ui/controls.ts`, `src/ui/style.css`, plus two shared files kept minimal:
 - `src/main.ts`: `applySettings` passes the new settings to input and the UI root; `onPad` toast text.
@@ -55,7 +56,7 @@ Not run: no Vitest files, replay or tape (AGENTS.md and docs/HANDOFF.md require 
 ## Remaining issues and next steps
 
 1. Real-hardware acceptance still open: Fold7 unfolded and cover screen, Xbox Series controller over Bluetooth (remap, dead zone, rumble, hotplug), Windows keyboard/mouse pointer lock.
-2. `visualViewport` resize also releases all input (`src/input/input.ts`, `viewportChanged`). On Android Chrome an address-bar show/hide could drop a held stick. Unverified on device; if Pat sees the stick cut out without rotating or folding, limit the release to width or orientation changes.
+2. Left as is on purpose: `tests/input.test.ts:190-207` (Lane C) expects every resize event to release input, and `docs/checkpoints/viewport-input-20261202.md` made that choice deliberately. The page does not scroll (`overflow: hidden`), so the address bar may never toggle in play (unverified). `visualViewport` resize also releases all input (`src/input/input.ts`, `viewportChanged`). On Android Chrome an address-bar show/hide could drop a held stick. Unverified on device; if Pat sees the stick cut out without rotating or folding, limit the release to width or orientation changes.
 3. Touch buttons are not remappable (layout is spatial; size and handedness are adjustable).
 4. Shared docs (DECISIONS, QA_REPORT, MASTER_TEAM_BOARD, docs/HANDOFF.md) were not edited, to avoid collisions with lanes A and C. Proposed decision entries for the integrator: controller remapping keeps menu A/B fixed; a remap swaps rather than unbinds; touch riding shows only working buttons; high-contrast text is an option, not the default.
 5. A local, uncommitted `.claude/launch.json` and a `node_modules` junction to the main clone exist in this worktree for the dev server.

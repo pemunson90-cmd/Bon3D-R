@@ -90,7 +90,10 @@ async function boot() {
       input.bindings = settings.bindings; input.padBindings = settings.padBindings; input.rumbleOn = settings.rumble;
       input.deadzone = settings.deadzone; input.touchSens = settings.touchSens;
       if (input.lockTap !== settings.lockTap) input.lockToggle = false;   // a switch of lock style starts unlocked
+      // hints already on screen name the stick's side and the lock style: relabel them when either changes
+      const relabel = input.lefty !== settings.leftHanded || input.lockTap !== settings.lockTap;
       input.lockTap = settings.lockTap; input.lefty = settings.leftHanded; touchRoot.classList.toggle('lefty', settings.leftHanded);
+      if (relabel) ui.refreshLabels();
       uiRoot.style.setProperty('--sub', String(settings.textSize)); uiRoot.classList.toggle('hc', settings.highContrast);
       gfx.setScale(settings.renderScale, settings.retro);
       touchRoot.style.setProperty('--ts', String(settings.touchScale)); uiRoot.style.setProperty('--ts', String(settings.touchScale));
@@ -133,7 +136,10 @@ async function boot() {
   // Device labels are presentation, not a gameplay interruption.
   input.onDevice = () => { ui.refreshLabels(); };
   input.onGesture = () => { void audio.unlock(); };
-  input.onPad = (on, id, standard) => ui.toast(on ? `Controller connected: ${id.split('(')[0].trim()}${standard === false ? '. Its buttons are not in the standard layout, so prompts may name the wrong buttons; remap them under Controls.' : ''}` : 'Controller disconnected.', 'sys', on && standard === false ? 8 : 3.6);
+  input.onPad = (on, id, standard) => {
+    const name = id.split('(')[0].trim() || 'controller';
+    ui.toast(on ? `Controller connected: ${name}${standard === false ? '. Its buttons are not in the standard layout, so prompts may name the wrong buttons; remap them under Controls.' : ''}` : `Controller disconnected: ${name}. Its held buttons were released.`, 'sys', on && standard === false ? 8 : 3.6);
+  };
   gfx.onLost = msg => {
     // stop everything under the message: the frame loop, the simulation and the sound
     gfx.renderer.setAnimationLoop(null); audio.suspend(true); input.releaseAll();
