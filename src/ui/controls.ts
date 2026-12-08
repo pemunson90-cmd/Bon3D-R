@@ -8,13 +8,13 @@ export const CONTROL_DEVICES: { id: Device; label: string }[] = [
 export const padHow = (a: Action, lockTap = false): string =>
   a === 'lock' ? (lockTap ? ' (tap to toggle)' : ' (hold)') : a === 'jump' ? ' (hold to glide)' : a === 'charge' ? ' (hold to brake / rev, release to launch)' : '';
 
-export function controlHelp(device: 'pad' | 'touch', pad: PadBindings = DEFAULT_PAD, lockTap = false): [string, string][] {
+export function controlHelp(device: 'pad' | 'touch', pad: PadBindings = DEFAULT_PAD, lockTap = false, lefty = false): [string, string][] {
   if (device === 'pad') return [
     ['Move', 'Left stick / D-pad'], ['Camera', 'Right stick'],
     ...ACTIONS.map((a): [string, string] => [ACTION_NAMES[a], padButtonName(pad[a]) + padHow(a, lockTap)]),
   ];
   return [
-    ['Move', 'Drag on the left side'], ['Camera', 'Drag on the right side'],
+    ['Move', lefty ? 'Drag on the right side' : 'Drag on the left side'], ['Camera', lefty ? 'Drag on the left side' : 'Drag on the right side'],
     ['Jump / extra jump / glide', 'JUMP (hold to glide)'], ['Pelvic Thrust', 'POKE'],
     ['Rev / brake', 'REV / BRAKE (hold, release to launch a charged rev)'],
     ['Interact / talk', 'Green button: TALK, READ, PULL, RIDE, ENTER, TRY or NEXT'],

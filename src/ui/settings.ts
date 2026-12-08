@@ -8,7 +8,7 @@ export interface Settings {
   textSpeed: number; shake: number; renderScale: number; retro: boolean; rumble: boolean; touchScale: number;
   showFps: boolean; overheadCam: boolean; aimAssist: boolean;
   /** Touch camera drag multiplier, controller stick dead zone, tap-to-toggle boss lock for keys and controller. */
-  touchSens: number; deadzone: number; lockTap: boolean;
+  touchSens: number; deadzone: number; lockTap: boolean; leftHanded: boolean;
   /** Subtitle and dialogue text size, and solid high-contrast backing behind text. */
   textSize: number; highContrast: boolean;
   legacyJank: LegacyJankSettings;
@@ -21,7 +21,7 @@ export const SETTINGS_KEY = 'bon3dr.settings.v1';
 export const defaultSettings = (): Settings => ({
   music: 0.7, sfx: 0.8, voice: 0.8, sens: 1, invertY: false, invertX: false, autoCam: true, camDist: 5,
   textSpeed: 1, shake: prefersReducedMotion() ? 0 : 1, renderScale: 1, retro: false, rumble: true, touchScale: 1, showFps: false, overheadCam: false, aimAssist: true,
-  touchSens: 1, deadzone: 0.2, lockTap: false, textSize: 1, highContrast: false,
+  touchSens: 1, deadzone: 0.2, lockTap: false, leftHanded: false, textSize: 1, highContrast: false,
   legacyJank: defaultLegacyJank(),
   bindings: JSON.parse(JSON.stringify(DEFAULT_BINDINGS)),
   padBindings: { ...DEFAULT_PAD },

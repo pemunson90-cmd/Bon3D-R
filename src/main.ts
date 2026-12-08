@@ -90,7 +90,7 @@ async function boot() {
       input.bindings = settings.bindings; input.padBindings = settings.padBindings; input.rumbleOn = settings.rumble;
       input.deadzone = settings.deadzone; input.touchSens = settings.touchSens;
       if (input.lockTap !== settings.lockTap) input.lockToggle = false;   // a switch of lock style starts unlocked
-      input.lockTap = settings.lockTap;
+      input.lockTap = settings.lockTap; input.lefty = settings.leftHanded; touchRoot.classList.toggle('lefty', settings.leftHanded);
       uiRoot.style.setProperty('--sub', String(settings.textSize)); uiRoot.classList.toggle('hc', settings.highContrast);
       gfx.setScale(settings.renderScale, settings.retro);
       touchRoot.style.setProperty('--ts', String(settings.touchScale)); uiRoot.style.setProperty('--ts', String(settings.touchScale));

@@ -452,7 +452,7 @@ export class UI {
         sl('Text speed', 'textSpeed', 0.5, 3, 0.25, x), sl('Subtitle and dialogue text size', 'textSize', 1, 1.6, 0.1, pct), tg('High-contrast text backing', 'highContrast'),
         sec('Controls'),
         sl('Touch control size', 'touchScale', 0.7, 1.5, 0.1, x), sl('Controller stick dead zone', 'deadzone', 0.1, 0.4, 0.05, pct),
-        tg('Boss lock: tap to toggle (keys and controller)', 'lockTap'), tg('Rumble / touch haptics', 'rumble'), tg('Gentle Poke aim help', 'aimAssist'),
+        tg('Left-handed touch layout', 'leftHanded'), tg('Boss lock: tap to toggle (keys and controller)', 'lockTap'), tg('Rumble / touch haptics', 'rumble'), tg('Gentle Poke aim help', 'aimAssist'),
         sec('Display'),
         sl('Render scale', 'renderScale', 0.5, 1, 0.1), tg('Retro pixel mode', 'retro'), tg('Show frame rate', 'showFps'),
         { kind: 'btn', label: 'Legacy Jank', act: () => this.showLegacyJank() },
@@ -519,8 +519,8 @@ export class UI {
         this.controlFeedback(menu, 'Controller defaults restored.'); this.render();
       } });
     } else {
-      items.push({ kind: 'text', label: '', html: `<table class="keys controls-keys"><caption>Touch gestures and buttons</caption>${controlHelp(device).map(r => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</table>` });
-      items.push({ kind: 'text', label: 'Use separate fingers to move, look and press an action together. REV becomes BRAKE when standing. Buttons appear when usable. POKE fills back up when ready. Boss LOCK toggles camera framing. Touch control size and camera drag speed are in Options.' });
+      items.push({ kind: 'text', label: '', html: `<table class="keys controls-keys"><caption>Touch gestures and buttons</caption>${controlHelp('touch', undefined, false, s.leftHanded).map(r => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</table>` });
+      items.push({ kind: 'text', label: 'Use separate fingers to move, look and press an action together. REV becomes BRAKE when standing. Buttons appear when usable. POKE fills back up when ready. Boss LOCK toggles camera framing. Touch control size, camera drag speed and a left-handed layout are in Options.' });
     }
     items.push({ kind: 'btn', label: 'Back', act: () => this.pop() });
     this.push(menu);

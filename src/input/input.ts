@@ -49,6 +49,8 @@ export class Input {
   /** Waiting for a controller button to remap; receives the button index (PAD_CANCEL means cancel). */
   capturePad: ((button: number) => void) | null = null;
   private forkPick = 0;
+  /** Left-handed touch layout: the stick on the right, the action buttons on the left. */
+  lefty = false;
   moveX = 0; moveY = 0; lookX = 0; lookY = 0;
   held: Record<string, boolean> = {};
   lockToggle = false;
@@ -289,9 +291,9 @@ export class Input {
   /** Replaces {jump}-style tokens with the label for the active device. */
   tokens(text: string): string {
     return text.replace(/\{(\w+)\}/g, (_, k: string) => {
-      if (k === 'move') return this.device === 'pad' ? 'Left Stick' : this.device === 'touch' ? 'the left stick' : 'WASD';
-      if (k === 'look') return this.device === 'pad' ? 'Right Stick' : this.device === 'touch' ? 'a drag on the right side' : 'the mouse';
-      if (k === 'fork') return this.device === 'pad' ? 'Left Stick left or right' : this.device === 'touch' ? 'the left stick or a tap on a sign' : 'A / D or a click on a sign';
+      if (k === 'move') return this.device === 'pad' ? 'Left Stick' : this.device === 'touch' ? (this.lefty ? 'the right-hand stick' : 'the left stick') : 'WASD';
+      if (k === 'look') return this.device === 'pad' ? 'Right Stick' : this.device === 'touch' ? (this.lefty ? 'a drag on the left side' : 'a drag on the right side') : 'the mouse';
+      if (k === 'fork') return this.device === 'pad' ? 'Left Stick left or right' : this.device === 'touch' ? 'the stick or a tap on a sign' : 'A / D or a click on a sign';
       return (ACTIONS as string[]).includes(k) ? `[${this.label(k as Action)}]` : k;
     });
   }

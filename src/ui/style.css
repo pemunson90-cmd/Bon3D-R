@@ -142,21 +142,26 @@ table.controls-keys th { width: 44%; text-align: left; font-weight: 600; }
 .t-knob { position: absolute; left: 50%; top: 50%; width: 46%; height: 46%; border-radius: 50%; background: rgba(239, 230, 201, .8); border: 3px solid var(--ink); transform: translate(-50%, -50%); }
 .t-btn { position: absolute; width: calc(70px * var(--ts)); height: calc(70px * var(--ts)); min-width: 44px; min-height: 44px; border-radius: 50%; border: 4px solid var(--ink); outline: 2px solid rgba(239, 230, 201, .85); background: rgba(58, 44, 64, .92); color: var(--bone); font-weight: 900; font-size: max(12px, 13px * var(--ts)); display: flex; align-items: center; justify-content: center; pointer-events: auto; touch-action: none; text-shadow: 0 2px 0 var(--ink); }
 .t-btn.down { background: rgba(226, 170, 63, .85); transform: scale(.93); }
-.b-jump { right: calc(22px * var(--ts) + var(--safe-r)); bottom: calc(26px * var(--ts) + var(--safe-b)); width: calc(96px * var(--ts)); height: calc(96px * var(--ts)); font-size: max(14px, 17px * var(--ts)); background: rgba(122, 45, 66, .9); }
-.b-attack { right: calc(132px * var(--ts) + var(--safe-r)); bottom: calc(22px * var(--ts) + var(--safe-b)); width: calc(82px * var(--ts)); height: calc(82px * var(--ts)); outline-color: var(--gold); background: conic-gradient(var(--gold) calc(var(--poke-ready, 1) * 1turn), #3a2c40 0); }
+.b-jump { --x: calc(22px * var(--ts)); bottom: calc(26px * var(--ts) + var(--safe-b)); width: calc(96px * var(--ts)); height: calc(96px * var(--ts)); font-size: max(14px, 17px * var(--ts)); background: rgba(122, 45, 66, .9); }
+.b-attack { --x: calc(132px * var(--ts)); bottom: calc(22px * var(--ts) + var(--safe-b)); width: calc(82px * var(--ts)); height: calc(82px * var(--ts)); outline-color: var(--gold); background: conic-gradient(var(--gold) calc(var(--poke-ready, 1) * 1turn), #3a2c40 0); }
 .b-attack::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; }
 .b-attack span { display: grid; place-items: center; width: 100%; height: 100%; border: 5px solid transparent; border-radius: 50%; background: #3a2c40; background-clip: padding-box; pointer-events: none; }
 .b-attack.cooling { color: var(--bone2); outline-color: var(--bone2); }
-.b-charge { right: calc(26px * var(--ts) + var(--safe-r)); bottom: calc(136px * var(--ts) + var(--safe-b)); }
-.b-interact { right: calc(120px * var(--ts) + var(--safe-r)); bottom: calc(124px * var(--ts) + var(--safe-b)); background: rgba(47, 90, 60, .94); font-size: max(12px, 12px * var(--ts)); }
-.b-ability { right: calc(234px * var(--ts) + var(--safe-r)); bottom: calc(28px * var(--ts) + var(--safe-b)); font-size: calc(26px * var(--ts)); color: var(--pink); }
-.b-form { right: calc(30px * var(--ts) + var(--safe-r)); bottom: calc(222px * var(--ts) + var(--safe-b)); width: calc(60px * var(--ts)); height: calc(60px * var(--ts)); }
-.b-lock { right: calc(120px * var(--ts) + var(--safe-r)); bottom: calc(216px * var(--ts) + var(--safe-b)); width: calc(56px * var(--ts)); height: calc(56px * var(--ts)); font-size: max(12px, 11px * var(--ts)); }
+.b-charge { --x: calc(26px * var(--ts)); bottom: calc(136px * var(--ts) + var(--safe-b)); }
+.b-interact { --x: calc(120px * var(--ts)); bottom: calc(124px * var(--ts) + var(--safe-b)); background: rgba(47, 90, 60, .94); font-size: max(12px, 12px * var(--ts)); }
+.b-ability { --x: calc(234px * var(--ts)); bottom: calc(28px * var(--ts) + var(--safe-b)); font-size: calc(26px * var(--ts)); color: var(--pink); }
+.b-form { --x: calc(30px * var(--ts)); bottom: calc(222px * var(--ts) + var(--safe-b)); width: calc(60px * var(--ts)); height: calc(60px * var(--ts)); }
+.b-lock { --x: calc(120px * var(--ts)); bottom: calc(216px * var(--ts) + var(--safe-b)); width: calc(56px * var(--ts)); height: calc(56px * var(--ts)); font-size: max(12px, 11px * var(--ts)); }
 .poke-meter { align-self: flex-start; max-width: calc(100vw - 28px - var(--safe-l) - var(--safe-r)); overflow-wrap: anywhere; font-size: clamp(24px, 1.2em, 30px); line-height: 1.25; font-weight: 900; letter-spacing: .03em; padding: .3em .6em; border: 2px solid var(--gold); border-radius: 6px; background: linear-gradient(90deg, #674e20 calc(var(--poke-ready, 1) * 100%), #241a2c 0); text-shadow: 0 1px #000; }
 .poke-meter.cooling { border-color: var(--bone2); }
 .poke-meter.hit { color: var(--green); border-color: var(--green); }
 .activity-hud { position: absolute; top: calc(18px + var(--safe-t)); left: 50%; transform: translateX(-50%); max-width: 48%; padding: .5em .7em; border: 2px solid var(--gold); border-radius: 10px; background: #241a2ced; font-size: .85em; font-weight: 800; text-align: center; }
 @media (max-width: 700px) { .activity-hud { top: calc(11.8em + var(--safe-t)); max-width: 90%; width: max-content; } }
+/* the thumb cluster sits --x from the right edge, or from the left edge in the left-handed layout */
+.b-jump, .b-attack, .b-charge, .b-interact, .b-ability, .b-form, .b-lock { right: calc(var(--x) + var(--safe-r)); }
+#touch.lefty :is(.b-jump, .b-attack, .b-charge, .b-interact, .b-ability, .b-form, .b-lock) { right: auto; left: calc(var(--x) + var(--safe-l)); }
+#touch.lefty .t-move { left: 58%; right: 0; width: auto; }
+#touch.lefty .t-look { left: 0; right: 42%; }
 .b-cam { right: calc(32px + max(44px, 52px * var(--ts)) + var(--safe-r)); top: calc(10px + var(--safe-t)); width: calc(48px * var(--ts)); height: calc(48px * var(--ts)); font-size: max(12px, 11px * var(--ts)); }
 .b-pause { right: calc(14px + var(--safe-r)); top: calc(10px + var(--safe-t)); width: calc(52px * var(--ts)); height: calc(52px * var(--ts)); border-radius: 12px; font-size: max(16px, 16px * var(--ts)); }
 
@@ -176,8 +181,8 @@ table.controls-keys th { width: 44%; text-align: left; font-weight: 600; }
 
 /* a phone held upright: the talk/read prompt sits above the thumb buttons instead of across them */
 @media (max-width: 560px) {
-  .b-attack { right: calc(128px * var(--ts) + var(--safe-r)); }
-  .b-interact, .b-ability, .b-lock { right: calc(126px * var(--ts) + var(--safe-r)); }
+  .b-attack { --x: calc(128px * var(--ts)); }
+  .b-interact, .b-ability, .b-lock { --x: calc(126px * var(--ts)); }
   .b-ability { bottom: calc(212px * var(--ts) + var(--safe-b)); }
   .b-lock { bottom: calc(298px * var(--ts) + var(--safe-b)); }
   .prompt.touch { bottom: calc(364px * var(--ts, 1) + var(--safe-b)); }
