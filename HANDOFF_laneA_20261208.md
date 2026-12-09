@@ -4,7 +4,7 @@ Session: Claude Opus 5.5, Lane A (player/world/boot). Worktree `Documents\Claude
 
 ## Identity
 
-- Branch: `claude/bon3dr-laneA-20261208` (local only, **not pushed**; see "Not done").
+- Branch: `claude/bon3dr-laneA-20261208`, pushed to `origin` on Pat's written instruction in chat (8 December 2026). Branch push only: no main merge, no deploy, no force push.
 - Base: `db7251e` "Record completed Campaign04 development-master reception" (tip of `design/master-layout-20261202` and `integrate/campaign04-recovery-20261205`, the current packaged candidate per `docs/HANDOFF.md`). Lane C uses the same base.
 - Commits:
   - `ba061dd` Core fixes from the release review: steep slopes, Lilith dash warning, boot error title.
@@ -68,5 +68,5 @@ Not verified: no screenshots (the browser pane cannot be shown in a dispatched s
 
 ## Not done
 
-- **Branch not pushed.** The repo is public, and Pat's account rule says a general backup instruction is not a written yes for public output; nobody could answer in this dispatched session. To push: `git push -u origin claude/bon3dr-laneA-20261208` from this worktree (author identity is the GitHub noreply address).
+- Pushed only this branch; nothing merged, deployed or opened as a pull request.
 - Shared docs (`docs/MASTER_TEAM_BOARD.md`, `QA_REPORT.md`, `docs/TEST_INVENTORY.md`) not edited, to avoid collisions; this file is the record.
