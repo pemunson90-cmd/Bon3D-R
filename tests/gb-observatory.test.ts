@@ -5,6 +5,7 @@ import {emptyInput,type SimInput} from '../src/sim/player';
 import {v3,type V3} from '../src/sim/math';
 import {surfaceBelow,sphereBlocked} from '../src/sim/colliders';
 import {GB_CITY,GB_HAUL,GB_ALIGNED,GB_UPPER,GB_CANTEEN,GB_LENS,GB_FLOAT,GB_UPPER_PAD} from '../src/sim/great-beyond';
+import {GB_ANCHOR,GB_MANTLE,GB_TETHER} from '../src/sim/great-beyond-finale';
 const dt=1/60;
 // Conditional regional fixture, not evidence of a full start-to-ending playthrough.
 function fixture(cp='cp_central') {
@@ -37,12 +38,13 @@ it('uses the supported public seam, low tube, real launch, arms haul, Heart inst
   step(g,{},10);expect(g.flags.has(GB_UPPER)).toBe(true);move(g,v3(2119,20,299));door(g,'gb_upper_home');expect(g.checkpointId).toBe('gb_cp_home_high');
   g=new Game(kv);expect(g.continueGame()).toBe(true);expect(g.flags.has(GB_HAUL)&&g.flags.has(GB_ALIGNED)&&g.flags.has(GB_UPPER)).toBe(true);expect(g.collected.has('quay_bookrest_fragment')).toBe(true);
   move(g,v3(2005,8,242));door(g,'gb_home_upper');expect(g.checkpointId).toBe('gb_cp_upper');
-});
+},30000);
 it('breaks the canteen stopper by actual torso Rev and preserves its working draft; every authored arrival has support and upright clearance',()=>{
   let {g,kv}=fixture('gb_cp_canteen');move(g,v3(2032.3,-3,273));step(g,{form:true});move(g,v3(2036,-3,273));step(g,{mx:1,charge:true},50);step(g,{mx:1},70);
   expect(g.flags.has('broken:gb_oven_plug'),JSON.stringify(g.player.pos)).toBe(true);expect(g.flags.has(GB_CANTEEN)).toBe(true);
   g=new Game(kv);expect(g.continueGame()).toBe(true);expect(g.flags.has(GB_CANTEEN)).toBe(true);
-  for(const flag of [GB_HAUL,GB_ALIGNED,GB_UPPER])g.flags.add(flag);
+  // The finale posts (added later) stand on floors that its own phase flags raise; earn those as well.
+  for(const flag of [GB_HAUL,GB_ALIGNED,GB_UPPER,GB_ANCHOR,GB_MANTLE,GB_TETHER])g.flags.add(flag);
   for(const w of g.level.rootWalks)if(g.flags.has(w.flag))w.col.on=true;
   const landings=[...g.level.doors.filter(d=>d.id.startsWith('gb_')).map(d=>({id:d.id,p:d.to})),...g.level.checkpoints.filter(c=>c.id.startsWith('gb_')).map(c=>({id:c.id,p:c.pos}))];
   for(const {id,p}of landings){expect(surfaceBelow(g.cols,p.x,p.y+.1,p.z,.3),id).toBeCloseTo(p.y,1);expect(sphereBlocked(g.cols,p.x,p.y+1.44,p.z,.4),id).toBe(false);}

@@ -70,7 +70,7 @@ async function boot() {
   const app: App = {
     settings, gfx: gfx.info,
     hasSave: () => game.hasSave(),
-    saveNote: () => (game.loadStatus === 'corrupt' ? 'A damaged save was found and set aside. Starting a new game is safe.' : game.loadStatus === 'recovered' ? 'The main save was damaged, so the backup copy will be used.' : kv instanceof MemoryKV ? 'Browser storage is blocked: progress will not survive closing this tab.' : ''),
+    saveNote: () => (game.loadStatus === 'corrupt' ? 'A damaged save was found and set aside. Starting a new game is safe.' : game.loadStatus === 'recovered' ? 'The main save was damaged, so the backup copy will be used.' : game.loadStatus === 'newer' ? 'This save was made by a newer build. It is kept aside, and starting a new game here will not erase it.' : kv instanceof MemoryKV ? 'Browser storage is blocked: progress will not survive closing this tab.' : ''),
     newGame() {
       ui.closeAll(); state = 'play';
       game.newGame();

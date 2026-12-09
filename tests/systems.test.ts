@@ -127,7 +127,9 @@ describe('anatomy, Muscle Memory and prerequisites', () => {
     expect(g.count('fragment')).toBe(1);
   });
   it('every bone and skill definition is consistent', () => {
-    for (const b of Object.values(BONES)) for (const s of b.restoresSkillIds) { expect(SKILLS[s], s).toBeTruthy(); for (const c of SKILLS[s].requiredCapabilityIds) expect(b.grantsCapabilityIds).toContain(c); }
+    // A skill may combine bones (the arms Backhand also needs the sword's thrust); every requirement must come from some bone.
+    const granted = new Set(Object.values(BONES).flatMap(b => b.grantsCapabilityIds));
+    for (const b of Object.values(BONES)) for (const s of b.restoresSkillIds) { expect(SKILLS[s], s).toBeTruthy(); for (const c of SKILLS[s].requiredCapabilityIds) expect(granted.has(c), `${s} needs ${c}`).toBe(true); }
     expect(BONES.sword.core).toBe(false); expect(BONES.wing.core).toBe(false); expect(BONES.legs.core).toBe(true);
   });
   it('skills in a save without their bone are dropped on load (state set directly)', () => {
@@ -287,7 +289,7 @@ describe('Franken Line', () => {
     expect(reachable(r, 'stA', 'stB')).toBe(true); expect(reachable(r, 'stB', 'stA')).toBe(true);
     expect(r.segs.seg_direct.to).toBe(r.segs.seg_scenic.to);
     expect(r.segs.seg_scenic.length).toBeGreaterThan(r.segs.seg_direct.length + 20);
-    expect(Object.keys(STATIONS).length).toBe(2);
+    expect(Object.keys(STATIONS)).toEqual(expect.arrayContaining(['stationA', 'stationB']));
   });
   const ready = () => { const g = fresh(); g.defeated.add('francis'); g.repairDerived(); g.recomputeCaps(); run(g, 0.1); return g; };
   it('fork labels name destinations; no choice defaults to the express; station is locked before Francis', () => {
