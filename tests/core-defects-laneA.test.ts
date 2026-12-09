@@ -83,6 +83,22 @@ it('every haul handle can be taken from where its prompt first shows, including 
   }
 });
 
+it('the Scareground loading bridge can be walked and rolled up onto its deck once dispatch runs', () => {
+  for (const form of ['torso', 'upright'] as const) {
+    const g = new Game(new MemoryKV());
+    g.newGame();
+    g.flags.add('si_dispatch_running');
+    for (const w of g.level.rootWalks) if (w.flag.startsWith('si_')) w.col.on = g.flags.has(w.flag);
+    const p = g.player;
+    p.teleport(2762, 1, 356);
+    if (form === 'upright') p.setForm('upright', g.cols, true);
+    for (let i = 0; i < 30; i++) p.step(DT, emptyInput(), g.cols, () => { });
+    for (let i = 0; i < 600 && p.pos.z < 376; i++) p.step(DT, { ...emptyInput(), mz: 1 }, g.cols, () => { });
+    expect(p.pos.y - p.r, form).toBeGreaterThan(4.9);
+    expect(p.pos.z, form).toBeGreaterThan(374);
+  }
+});
+
 it("Lilith's blink-dash warning ends where the dash actually stops", () => {
   const g = new Game(new MemoryKV());
   g.newGame();
