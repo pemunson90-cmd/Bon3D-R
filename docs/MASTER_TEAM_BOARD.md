@@ -1,6 +1,8 @@
 # Bon3D/R shared master team board
 
-Current checkpoint: **5 December 2026, Eastern time**. Marlow completed the Campaign04
+Current checkpoint: **9 December 2026, Eastern time**. Lanes A, B and C were merged into the
+development master; see "Lane merge, 9 December 2026" below. The 5 December record follows.
+Marlow completed the Campaign04
 recovery integration under Pat's instruction to finish and keep documentation
 current. This is the single mutable status record. The [handoff](HANDOFF.md)
 routes here; the [Campaign04 receipt](checkpoints/connected-campaign-04-20261205.md)
@@ -28,6 +30,25 @@ replay, browser/native gameplay or device checks ran. Source inspection and
 production packaging are the new evidence; neither is runtime acceptance. The
 [testing inventory](TEST_INVENTORY.md) retains the existing opt-in commands.
 No new tests were added, and absent tests do not block this integration.
+
+## Lane merge, 9 December 2026
+
+Pat approved the merge on 9 December. Lanes A, B and C (8 December, all based on `db7251e`)
+were merged with `--no-ff` into `design/master-layout-20261202` in that order, head `f272cbf`.
+No conflicts: lanes A, B and C all edit `src/main.ts`, and lanes A and C both edit
+`src/sim/game.ts`, but on different lines. `integrate/campaign04-recovery-20261205`, `main` and
+`gh-pages` are unchanged. No build, package, test, browser or device run was made for the merge.
+
+| Lane | Branch head | Changes received |
+|---|---|---|
+| A, player/world/boot | `6f01c24` | Grounded contacts steeper than 48 degrees act as walls unless a walkable top lies within 0.3 m. Lilith's blink shows her dash lane; the sweep arc shows only for the sweep. Boot errors after the renderer starts read "The game could not start". Haul prompt range equals take range (`grip.ts` `reach()`). Scareground loading bridge rebuilt to meet the deck's south face square-on. |
+| B, input/touch/controller/settings | `706a38e` | Controller remap per action, stick dead zone, touch camera drag speed, text size, high-contrast text, tap-to-toggle boss lock, tappable rail forks, draggable sliders. Riding shows only JUMP, II and CAM on touch. Left-handed touch layout. Options grouped into sections; screen shake starts at 0 under reduced motion. On-screen hints relabel when handedness or lock style changes; the disconnect message names the controller. |
+| C, saves/checkpoints | `16f489e` | Unearned saved posts resume at their area's outside post, else Dead End; Crypt platform resumes in place with the Wing (Pat, 8 December). Skull kept on load after core bone repair. Rubble and bramble breaks save at once. A pickup of an owned bone saves. Save schema `migrate()` step; a save from a newer build is kept in `bon3dr.save.newer` and reported, not overwritten. |
+
+Open items the lanes reported, not fixed:
+- Lane A: the moved loading bridge has not been looked at by eye (render-only pillars at x 2740 and 2758, z 359); the haul refusal text says "timber handle" for every target; F12 reduced-flash option and the F14 Quit button (needs standalone display mode, no manifest) belong to settings/UI.
+- Lane B: every `visualViewport` resize releases all input, so an Android address-bar show or hide could drop a held stick (unverified on device); touch buttons are not remappable.
+- Lane C: the multi-tab warning appears only at the stale tab's next save; the `bank_lift` door sets `cp_counting_roof` (needs `DOCKED`) while requiring `CITY_WALK`, safe under the fallback; after an ending interrupted during its dialogue, results stay in the pause menu instead of showing on Continue.
 
 ## Branch reconciliation result
 

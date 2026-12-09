@@ -1,6 +1,14 @@
 # Delivery test inventory
 
-Current consolidation update, 4 December 2026: **37 retained opt-in Vitest source files**.
+Lane merge update, 9 December 2026: **40 retained opt-in Vitest source files**. The merge of
+lanes A and C adds `tests/core-defects-laneA.test.ts`, `tests/save-persistence.test.ts` and
+`tests/save-journey.test.ts`, plus the save audit helpers `tests/save-audit.ts`,
+`tests/save-audit-setup.ts` and `scripts/save-audit.config.mjs`. Lane C also repaired stale
+fixtures in `checkpoints`, `expansion-state`, `systems` and `gb-observatory` (they failed the
+same way on untouched `db7251e`). The lanes ran these files under their own assignments; no
+tests were run for the merge, and none is a new requirement.
+
+Earlier consolidation update, 4 December 2026: **37 retained opt-in Vitest source files**.
 Campaign02 adds the existing `tests/coast-galley.test.ts`; this is preservation of
 a delivered component's check, not a new test requirement or approval. No tests
 were run for consolidation. Production packaging is recorded separately in the
@@ -39,6 +47,7 @@ Ask Pat only when a specific intended deliverable needs unresolved runtime evide
 | `tests/collider-identities.test.ts` | Retained, opt-in | Unique authored collider identities after the accepted Plot Twist repair |
 | `tests/combat.test.ts` | Retained, opt-in | Current deliberate targeting, Poke buffering and obstruction |
 | `tests/commons.test.ts` | Retained, opt-in | Current town optional progression |
+| `tests/core-defects-laneA.test.ts` | Retained, opt-in (added 8 December, lane A) | Slope limit, dead-hero jump, Lilith dash lane length, haul prompt reach, Scareground loading bridge walk and roll |
 | `tests/connected-campaign.test.ts` | Retained, opt-in | Current earned New Game to finale path; simulation evidence only |
 | `tests/connected-review.test.ts` | Retained, opt-in | Interactions between existing factory/quay branches and audio routing |
 | `tests/expansion-state.test.ts` | Retained, opt-in | Current in-progress activities, room copies and continuation |
@@ -62,6 +71,8 @@ Ask Pat only when a specific intended deliverable needs unresolved runtime evide
 | `tests/regional-journal.test.ts` | Retained, opt-in | Current earned outcomes, deduplication and hidden discoveries |
 | `tests/regress.test.ts` | Retained, opt-in | Current session/encounter/gate recovery cases, selected only for affected delivery |
 | `tests/route.test.ts` | Retained, opt-in | Opening-specific earned route and reusable browser tape |
+| `tests/save-journey.test.ts` | Retained, opt-in (added 8 December, lane C) | Every save on the earned route reloads identically; copies the route from `connected-campaign`, so change both if the route changes |
+| `tests/save-persistence.test.ts` | Retained, opt-in (added 8 December, lane C) | Save round-trip, checkpoint restore, damaged, newer and migrated saves, idempotent acquisition, interrupted rewards, completion. Helpers `tests/save-audit.ts`, `tests/save-audit-setup.ts` and `scripts/save-audit.config.mjs` run the opt-in region save audit |
 | `tests/smoke.test.ts` | Archived | Redundant startup/roll checks overlap the retained route and systems checks. Its fixed content/speed expectations belong to the original slice and must not constrain expanded production. |
 | `tests/stale-save.test.ts` | Retained, opt-in | Current stale-tab write ownership behavior, never a routine backup gate |
 | `tests/systems.test.ts` | Retained, opt-in | Current bounded simulation/world behaviors, select relevant case names |

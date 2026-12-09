@@ -1,6 +1,6 @@
 # Bon3D/R current handoff
 
-Updated 5 December 2026, Eastern time. Marlow leads the requested integration and documentation maintenance. The [master board](MASTER_TEAM_BOARD.md) is the single current record of receiving state, ownership, remaining work and next actions. Read its checkpoint, the PDD front amendment and the source relevant to your task.
+Updated 9 December 2026, Eastern time (lane merge section below). The 5 December text that follows is otherwise unchanged. Marlow leads the requested integration and documentation maintenance. The [master board](MASTER_TEAM_BOARD.md) is the single current record of receiving state, ownership, remaining work and next actions. Read its checkpoint, the PDD front amendment and the source relevant to your task.
 
 ## Current packaged candidate
 
@@ -13,6 +13,12 @@ Updated 5 December 2026, Eastern time. Marlow leads the requested integration an
 Campaign04 packages the recovered Scareground attraction and Industrial seat-dispatch floor with the earlier connected campaign. The shared rail, arms/grip, clutch, Wing, journal and saves serve the new component. The source corrections address attraction routing and completion, cart restoration at station checkpoints and overlapping floor surfaces. The board records the actual development-master receiving result; later documentation commits do not change the packaged source.
 
 Source inspection and packaging are complete. No tests, type diagnostics, replay, browser or device play were run for this integration. Prior play receipts keep their original scope. The broader regional depth, missing systems, meaningful 30-hour content and Pat's full-game acceptance remain open.
+
+## Lane merge, 9 December 2026
+
+On Pat's go-ahead (9 December), the three 8 December lanes were merged with `--no-ff` into `design/master-layout-20261202`: lane A `claude/bon3dr-laneA-20261208` (`6f01c24`, core gameplay fixes), lane B `claude/bon3dr-laneB-20261208` (`706a38e`, input, touch, controller, settings, readability), lane C `claude/bon3dr-laneC-20261208` (`16f489e`, saves and checkpoints). All three started from `db7251e`. The merges had no conflicts; merge head `f272cbf`. `integrate/campaign04-recovery-20261205` stays at `db7251e`. `main` and the lane branches are unchanged.
+
+The development head now holds unpackaged source past the Campaign04 package source `e032785`. No build, package, test, browser or device run was made for the merge. Each lane's record is its `HANDOFF_lane{A,B,C}_20261208.md` at the repository root; the [master board](MASTER_TEAM_BOARD.md) lists what each lane changed and left open.
 
 ## Resume rules
 

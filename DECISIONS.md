@@ -415,3 +415,25 @@ Current status remains on the one master board. Current docs and route layers
 are updated together, with exact prior snapshots under Scrap/docs-20261205.
 Historical receipts retain their original dates and limits. GitHub reception
 does not imply that the Windows MetaWeave checkout was synchronized again.
+
+
+## FG19 | Lane A, B and C merge | 9 December 2026
+
+Pat approved merging the three 8 December lanes into `design/master-layout-20261202`
+(head `f272cbf`). No main merge, deployment, build or test run.
+
+Pat's ruling (8 December): the Crypt platform resumes in place when the player owns
+the Wing, because a walk back to Central by the canal shelf steps and towpath exists
+(`CHECKPOINT_KEPT_WITH` in `src/sim/game.ts`). Without the Wing and the permit it
+resumes at Central.
+
+Lane implementation choices, reversible and not creative-canon rulings:
+- An unearned saved post resumes at its area's outside post (fixed table in
+  `game.ts`), else Dead End. A fixed table, not the nearest post, avoids resuming
+  past a locked gate.
+- A save from a newer build is kept aside and reported, not treated as damaged.
+- Grounded contacts steeper than 48 degrees are walls unless a walkable top lies
+  within 0.3 m. The haul prompt shows only where taking hold works.
+- Controller remapping keeps menu A and B fixed, and a remap swaps rather than
+  unbinds. Touch riding shows only working buttons. High-contrast text is an
+  option, not the default.
