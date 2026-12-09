@@ -1232,7 +1232,7 @@ export class Game implements BossHost {
     if (!this.grips.consumedInteract) for (const target of this.level.gripTargets) {
       if (this.flags.has(target.flag)) continue;
       const h=this.grips.handle(target);
-      if (Math.abs(p.pos.y-p.r-target.start.y)<.55) consider(v3(h.x,target.start.y,h.z),1.5,target.label,'grip',()=>{
+      if (Math.abs(p.pos.y-p.r-target.start.y)<.55) consider(v3(h.x,target.start.y,h.z),this.grips.reach(target),target.label,'grip',()=>{
         const reason=this.grips.take(target,p,this.flags);
         if (reason) { this.hint(reason); this.sfx('deny'); }
         else { this.sfx('ac_grab'); this.toast('Hands on. Move along the runners. Interact or a form change lets go.'); }

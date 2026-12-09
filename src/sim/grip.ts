@@ -29,6 +29,12 @@ export class GripSystem {
     const a = this.amount(t);
     return v3(t.start.x + t.axis.x * a, t.start.y + 1.15, t.start.z + t.axis.z * a);
   }
+  /** How far from the handle a standing body may take hold. A deep solid (the seat jig) keeps the body further
+   *  from its centre, so the reach extends past its face. The prompt uses the same distance. */
+  reach(t: GripTarget) {
+    const depth = t.solid ? Math.abs(t.axis.x) * t.solid.h.x + Math.abs(t.axis.z) * t.solid.h.z : 0;
+    return Math.max(.95, depth + .7);
+  }
   release() { this.hold = null; }
   take(t: GripTarget, p: Player, flags: ReadonlySet<string>): string | null {
     if (flags.has(t.flag)) return 'The timber is pinned in place. The way stays open.';
@@ -36,7 +42,7 @@ export class GripSystem {
     if (p.form !== 'upright') return 'Stand to attach your arms and take both handholds.';
     if (!p.grounded || p.knockT > 0 || p.frozen) return 'Put both feet on the ground before taking hold.';
     const h = this.handle(t);
-    if (hyp(h.x - p.pos.x, h.z - p.pos.z) > .95 || Math.abs(p.pos.y - p.r - t.start.y) > .4) return 'Move beside the timber handle.';
+    if (hyp(h.x - p.pos.x, h.z - p.pos.z) > this.reach(t) || Math.abs(p.pos.y - p.r - t.start.y) > .4) return 'Move beside the timber handle.';
     if ((p.pos.x-h.x)*t.axis.x+(p.pos.z-h.z)*t.axis.z < .45) return 'Take the handholds from the arrow-marked side of the runners.';
     p.cancelPendingPoke();
     this.hold = {id:t.id, offset:v3(p.pos.x-h.x,0,p.pos.z-h.z), before:{...p.pos}};

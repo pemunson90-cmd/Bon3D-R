@@ -61,6 +61,28 @@ it('a fatal hit with a jump already buffered never hops during the death timer',
   }
 });
 
+it('every haul handle can be taken from where its prompt first shows, including the Scareground seat jig', () => {
+  const g = new Game(new MemoryKV());
+  g.newGame();
+  for (let i = 0; i < 1200 && g.mode !== 'play'; i++) g.step(DT, { ...emptyInput(), jump: i % 8 === 0 });
+  for (const id of ['legs', 'arms']) (g as any).grantQuiet(id);
+  g.recomputeCaps();
+  for (const t of g.level.gripTargets) {
+    g.grips.reset(new Set());
+    const p = g.player, h = g.grips.handle(t);
+    p.teleport(h.x + t.axis.x * 2.5, t.start.y + 1, h.z + t.axis.z * 2.5);
+    p.setForm('upright', g.cols, true);
+    let shown = false;
+    for (let i = 0; i < 240 && !shown; i++) {
+      g.step(DT, { ...emptyInput(), mx: -t.axis.x * 0.3, mz: -t.axis.z * 0.3 });
+      shown = g.prompt?.label === t.label;
+    }
+    expect(shown, t.id).toBe(true);
+    expect(g.grips.take(t, p, g.flags), t.id).toBeNull();
+    g.grips.release();
+  }
+});
+
 it("Lilith's blink-dash warning ends where the dash actually stops", () => {
   const g = new Game(new MemoryKV());
   g.newGame();
