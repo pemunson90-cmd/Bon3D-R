@@ -1,13 +1,16 @@
 // Lane C QA tool (opt-in). Attaches tests/save-audit.ts to every Game in a run, so existing region play scripts
-// also prove that each save they make reloads to the same durable state. Run it through tests/save-audit.config.ts:
+// also prove that each save they make reloads to the same durable state. Run it through scripts/save-audit.config.mjs:
 //   PAT_TEST_APPROVED=1 PAT_TEST_SCOPE='["tests/x.test.ts"]' SAVE_AUDIT_OUT=<file> \
-//     node node_modules/vitest/vitest.mjs run --config tests/save-audit.config.ts
+//     node node_modules/vitest/vitest.mjs run --config scripts/save-audit.config.mjs
 // The report lists only unexpected findings (see SaveAudit.unexpected). It never changes the audited game.
 import { afterAll, expect } from 'vitest';
+// @ts-ignore Node types are not installed in this project; Vitest runs this setup in Node.
 import { appendFileSync } from 'node:fs';
 import { Game } from '../src/sim/game';
 import { MemoryKV, SAVE_KEY } from '../src/sim/save';
 import { SaveAudit } from './save-audit';
+
+declare const process: { env: Record<string, string | undefined> };
 
 const audit = new SaveAudit();
 let file = '', busy = false;
