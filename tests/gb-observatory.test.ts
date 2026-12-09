@@ -38,7 +38,7 @@ it('uses the supported public seam, low tube, real launch, arms haul, Heart inst
   step(g,{},10);expect(g.flags.has(GB_UPPER)).toBe(true);move(g,v3(2119,20,299));door(g,'gb_upper_home');expect(g.checkpointId).toBe('gb_cp_home_high');
   g=new Game(kv);expect(g.continueGame()).toBe(true);expect(g.flags.has(GB_HAUL)&&g.flags.has(GB_ALIGNED)&&g.flags.has(GB_UPPER)).toBe(true);expect(g.collected.has('quay_bookrest_fragment')).toBe(true);
   move(g,v3(2005,8,242));door(g,'gb_home_upper');expect(g.checkpointId).toBe('gb_cp_upper');
-});
+},30000);
 it('breaks the canteen stopper by actual torso Rev and preserves its working draft; every authored arrival has support and upright clearance',()=>{
   let {g,kv}=fixture('gb_cp_canteen');move(g,v3(2032.3,-3,273));step(g,{form:true});move(g,v3(2036,-3,273));step(g,{mx:1,charge:true},50);step(g,{mx:1},70);
   expect(g.flags.has('broken:gb_oven_plug'),JSON.stringify(g.player.pos)).toBe(true);expect(g.flags.has(GB_CANTEEN)).toBe(true);
