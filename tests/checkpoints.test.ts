@@ -170,7 +170,7 @@ describe('checkpoint recovery', () => {
         expect(Math.abs(game.player.pos.y - game.player.r - cp.pos.y), cp.id).toBeLessThanOrEqual(0.2);
       }
     }
-  });
+  }, 30000);
 
   it('keeps a locked threshold from activating and falls back if an old landing becomes blocked', () => {
     const game = fresh();

@@ -59,6 +59,9 @@ const LANDING_MARGIN = 0.08;
 const CHECKPOINT_OUTSIDE: Record<string, string> = {
   cp_crypt: 'cp_central', cp_counting_roof: 'cp_counting', gb_cp_approach: 'gb_cp_upper',
 };
+/** A saved post that still resumes in place, without its flag, when the player owns this capability (Pat, 8 Dec 2026).
+ * The Crypt platform is reached by Wing before the permit; the canal shelf steps walk back to Central. */
+const CHECKPOINT_KEPT_WITH: Record<string, string> = { cp_crypt: 'glide' };
 
 export class Game implements BossHost {
   level: Level;
@@ -375,7 +378,8 @@ export class Game implements BossHost {
   }
   private placeAtCheckpoint() {
     let cp = this.level.checkpoints.find(c => c.id === this.checkpointId);
-    if (cp?.needFlag && !this.flags.has(cp.needFlag)) {
+    const kept = cp && CHECKPOINT_KEPT_WITH[cp.id] && this.player.caps.has(CHECKPOINT_KEPT_WITH[cp.id]);
+    if (cp?.needFlag && !this.flags.has(cp.needFlag) && !kept) {
       // A door can leave the player at a post whose own flag is not earned yet (for example the Crypt platform,
       // reached by Wing before the permit). Resume at that area's own outside post when it is earned; else Dead End.
       const outside = cp.id === 'cp_threshold' ? (this.defeated.has('bat') ? 'cp_lilith' : 'cp_town') : CHECKPOINT_OUTSIDE[cp.id];

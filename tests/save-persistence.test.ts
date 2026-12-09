@@ -10,6 +10,7 @@ import {
 } from '../src/sim/save';
 import { BONES } from '../src/data/defs';
 import { STATIONS } from '../src/sim/rail';
+import { Bot } from './bot';
 import { OVERLOOK } from '../src/sim/level';
 import { GB_CLAIM, GB_DEFEATED, GB_RECONCILED } from '../src/sim/great-beyond-finale';
 
@@ -98,7 +99,8 @@ describe('save round-trip', () => {
   it('resumes an unearned area post at that area\'s outside post, not Dead End', () => {
     const base = fresh();
     const cases: [string, string[], string[], string][] = [
-      ['cp_crypt', ['rail_unlocked'], ['francis', 'bat'], 'cp_central'], // Crypt platform reached by Wing before the permit (hn/si/wood return doors)
+      ['cp_crypt', ['rail_unlocked'], ['francis', 'bat'], 'cp_crypt'],   // Wing owned: resume on the Crypt platform itself (Pat, 8 Dec)
+      ['cp_crypt', ['rail_unlocked'], ['francis'], 'cp_central'],        // no Wing and no permit: the outside post
       ['cp_crypt', [], [], 'cp_town'],                                   // the outside post is itself unearned
       ['cp_counting_roof', ['civic_permit', 'rail_unlocked'], ['francis', 'bat'], 'cp_counting'],
     ];
@@ -109,6 +111,23 @@ describe('save round-trip', () => {
       expect(Math.hypot(game.player.pos.x - at.x, game.player.pos.z - at.z)).toBeLessThan(1.5);
     }
   });
+
+  it('a player resumed on the Crypt platform without the permit can walk back to Central (simulated play)', () => {
+    const base = fresh();
+    const { game } = boot(data(base, { checkpointId: 'cp_crypt', form: 'upright', flags: ['gong_arena'],
+      boneIds: ['ribcage', 'pelvis', 'lumbar', 'sword', 'legs', 'wing', 'kissmark'], defeatedBossIds: ['francis', 'bat', 'lilith'] }));
+    expect(game.checkpointId).toBe('cp_crypt');
+    expect(game.flags.has('civic_permit')).toBe(false);
+    const bot = new Bot(game); bot.idle(0.3);
+    // Off the east bank onto the tidal shelf, up its two steps and the towpath ramp, then to the Central platform.
+    const hop = { jumpIf: (x: Bot) => x.p.grounded && Math.floor(x.t * 4) % 2 === 0, timeout: 12 };
+    const route: [number, number, object?][] = [[180, -62], [176, -70], [170, -70, hop], [167, -67.7, hop], [165, -67.7, hop],
+      [165, -65.5, hop], [161, -65.5, hop], [161, -60], [141, -61], [145, -57.5]];
+    for (const [x, z, o] of route) bot.go(x, z, o ?? {});
+    expect(game.zone).toBe('civic');
+    const central = game.level.checkpoints.find(c => c.id === 'cp_central')!.pos;
+    expect(Math.hypot(game.player.pos.x - central.x, game.player.pos.z - central.z)).toBeLessThan(2);
+  }, 60000);
 
   it('keeps progress when a saved checkpoint no longer exists', () => {
     const base = fresh();
