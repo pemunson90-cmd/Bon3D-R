@@ -9,6 +9,7 @@ Session: Claude Opus 5.5, Lane A (player/world/boot). Worktree `Documents\Claude
 - Commits:
   - `ba061dd` Core fixes from the release review: steep slopes, Lilith dash warning, boot error title.
   - `8c0927b` Haul handles: the prompt only shows where taking hold works.
+  - `031bbc8` Scareground loading bridge meets its deck square-on.
 - Source of the defect list: `Claude Cowork Homebase C\reports\carry-packets\BON3DR_RELEASE_REVIEW_HANDOFF_20261202.md` (findings F7, F8, F12, F14, cited against Preview 4 `d83027c`).
 
 ## What changed
@@ -19,9 +20,10 @@ Session: Claude Opus 5.5, Lane A (player/world/boot). Worktree `Documents\Claude
 | F8 grounded slope limit about 69 degrees | Still live (`player.ts` "walkNy = wasGrounded && !jumped ? 0.35"). Torso rolled 17.8 m up a 60 degree slope. | `player.ts`: a grounded contact steeper than 48 degrees is stepped over only when a walkable top lies just past it within 0.3 m (`isLip`, new `TUNE.stepUp`). Otherwise it is a wall. |
 | F12 Lilith blink shows the sweep arc | Still live (`src/render/world.ts`). | `bosses.ts`: Lilith projects her dash (`dashTravel`, same fixed steps as the dash). `world.ts`: during `blinkTele` a steady pink lane shows the dash path and stop; the sweep arc shows only for the sweep. No flashing. |
 | F14 boot error | `innerHTML` part already fixed (recovery screen uses `textContent`). Remaining: every boot error was titled "Graphics could not start". | `main.ts`: errors after the renderer started are titled "The game could not start". |
+| New: Scareground loading bridge | The ramp ran diagonally into the deck's west face; most of its width ended in a 0.24-1.13 m wall. Same on base. | `src/sim/scareground-industrial.ts`: ramp now runs north into the deck's south face at x 2762, z 359.2 to 373.3, same width and slope; ends 8 cm under the deck top. Mesh follows the collider. |
 | New: haul prompt vs take | Prompt showed up to 1.5 m, take needed 0.95 m, so pressing at first prompt failed everywhere; at the Scareground seat jig the jig's collision kept the body at 0.90 m (5 cm window). | `grip.ts` `reach()`, used by both `take()` and the prompt in `game.ts`: 0.95 m, or the solid's depth + 0.7 m (1.2 m at the jig). |
 
-Targeted checks: new file `tests/core-defects-laneA.test.ts` (5 cases). It is not yet listed in `docs/TEST_INVENTORY.md` (Lane C owns that doc).
+Targeted checks: new file `tests/core-defects-laneA.test.ts` (6 cases; "Tests 6 passed (6)"). The bridge case fails on the old ramp: "torso: expected 0 to be greater than 4.9". It is not yet listed in `docs/TEST_INVENTORY.md` (Lane C owns that doc).
 
 Shared files touched minimally: `src/sim/game.ts` (one line, grip prompt range), `src/main.ts` (boot catch title). No input, settings, save or test-tool files edited.
 
@@ -44,6 +46,9 @@ Test runs used `PAT_TEST_APPROVED=1` with exact `PAT_TEST_SCOPE` files, under th
 | Lilith dash lane length equals the actual dash | headless, three player positions | within 0.25 m |
 | Door and checkpoint landings, New Game and all-earned | headless scan | all valid except `gb_cp_resolution` before the finale (its floor appears with the finale; it is only assigned after the win) |
 | Scareground/Industrial journey: Crypt door, ride, unload, factory door, seat jig haul, belt with clutch, drive catch, fan updraft, high walk | headless bot, ordinary inputs, prerequisites granted | completes (`SI_RIDE`, `SI_JIG`, `SI_WORKS`, `SI_HIGH` all true) after the grip fix |
+| Moved bridge, walk and roll up and down | headless bot | torso up to y 5.50 and back down; upright up to y 5.40 at (2762, 375.4); fan and high walk still reached (`SI_HIGH=true`) |
+| Moved bridge in the running build | browser (WebGL2), state | hero stood at y 1.51 at (2762, 361.9), on the new ramp; a frame read back from the canvas was not blank (brightness spread 24.8) but I did not view it |
+| `tests/connected-review.test.ts`, `tests/regional-journal.test.ts` after the bridge move | headless | "Tests 12 passed (12)" with the lane A file |
 | `npm run build`, `tsc --noEmit` | build | both clean |
 | Browser console after boot | browser | no errors |
 
@@ -57,7 +62,7 @@ Not verified: no screenshots (the browser pane cannot be shown in a dispatched s
 
 ## Remaining issues (found, not fixed)
 
-1. **Scareground loading bridge cannot be walked up along its centre.** The ramp `si_loading_bridge` runs diagonally from (2744, 0, 369) to (2758, 5.03, 377) into an axis-aligned deck whose west face is at x 2756, top 5.0 (`src/sim/scareground-industrial.ts`, `bridge(...)` and the following `b.floor(2756,373,2767,383,5,1,...)`). Where the ramp meets that face its height runs from 3.87 (south edge) to 4.76 (north edge), so most of the width ends in a 0.24-1.13 m wall. A jump clears it; hugging the north edge just walks. Same on base. A clean fix needs the last ramp piece to meet the deck square-on (or a diagonal deck edge) and an eye check of the result, which this session could not do. Needs a decision on layout; not changed blind.
+1. The moved loading bridge has not been looked at by eye. Render-only steel pillars stand at (2740, 359) and (2758, 359) (`src/render/scareground-industrial.ts:46`); the ramp's west edge is at x 2759.5, 1.3 m clear of the nearer one. Worth a glance in play.
 2. F12's reduced-flash option and F14's dead Quit button (`src/ui/ui.ts`, `canQuit` needs standalone display mode, which has no manifest) are settings/UI work: Lane B.
 3. The haul refusal text still says "timber handle" for every target, including the seat jig and the observatory counterweight. Wording only.
 
