@@ -121,6 +121,9 @@ export class WorldView {
   private chargeLane!: THREE.Mesh;
   private chargeEnd!: THREE.Mesh;
   private chargeStop!: THREE.Mesh;
+  private dashPath = new THREE.Group();
+  private dashLane!: THREE.Mesh;
+  private dashEnd!: THREE.Mesh;
   private dropMeshes: THREE.Mesh[] = [];
   private updraftRings: THREE.Mesh[] = [];
   private acc = 0; private steamAcc = 0; private r = rng(4242);
@@ -355,6 +358,14 @@ export class WorldView {
     this.chargePath.visible = false; S.add(this.chargePath);
     this.sweepArc = new THREE.Mesh(new THREE.RingGeometry(0.6, 3.8, 20, 1, Math.PI / 2 - 1.9, 3.8).rotateX(Math.PI / 2) /* centred on +Z, her forward: it used to lie behind her */, new THREE.MeshBasicMaterial({ color: 0xff5a8a, transparent: true, opacity: 0.4, depthWrite: false, side: THREE.DoubleSide }));
     this.sweepArc.visible = false; S.add(this.sweepArc);
+    // Lilith's blink dash is a straight rush, so it gets a lane like Francis's charge instead of the sweep arc.
+    const dashPaint = new THREE.MeshBasicMaterial({ color: 0xff5a8a, transparent: true, opacity: 0.4, depthWrite: false });
+    this.dashLane = new THREE.Mesh(new THREE.PlaneGeometry(2, 1).rotateX(-Math.PI / 2).translate(0, 0, 0.5), dashPaint);
+    this.dashEnd = new THREE.Mesh(new THREE.CircleGeometry(1, 10, Math.PI, Math.PI).rotateX(-Math.PI / 2), dashPaint);
+    const dashHeel = new THREE.Mesh(new THREE.CircleGeometry(1, 10, 0, Math.PI).rotateX(-Math.PI / 2), dashPaint);
+    dashHeel.scale.setScalar(game.bosses.lilith.dashReach);
+    this.dashPath.add(dashHeel, this.dashLane, this.dashEnd);
+    this.dashPath.visible = false; S.add(this.dashPath);
 
     S.add(this.shadows.mesh, this.glows.mesh, this.fx.group);
   }
@@ -739,7 +750,15 @@ export class WorldView {
       cue.scale.set(radius,1,radius);
     }
 
-    this.sweepArc.visible = li.state === 'sweepTele' || (li.state === 'blinkTele' && Math.floor(time * 10) % 2 === 0);
+    this.sweepArc.visible = li.state === 'sweepTele';
+    this.dashPath.visible = li.state === 'blinkTele';
+    if (this.dashPath.visible) {
+      this.dashPath.position.set(li.pos.x, HOLLOW.y + 0.08, li.pos.z);
+      this.dashPath.rotation.y = li.yaw;
+      this.dashLane.scale.set(li.dashReach, 1, li.dashTravel);
+      this.dashEnd.position.z = li.dashTravel;
+      this.dashEnd.scale.set(li.dashReach, 1, li.dashReach);
+    }
     if (this.sweepArc.visible) { this.sweepArc.position.set(li.pos.x, HOLLOW.y + 0.08, li.pos.z); this.sweepArc.rotation.y = li.yaw; }
     for (let i = 0; i < this.kisses.length; i++) {
       const k = li.kisses[i], mm = this.kisses[i]; mm.visible = !!k;

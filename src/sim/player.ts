@@ -1,6 +1,6 @@
 // Character motor: deterministic kinematic sphere(s) against the level colliders (PDD §4.3).
 // Torso = one rolling sphere. Upright = feet sphere + head sphere (so low pipes block it).
-import { Collider, Contact, sphereVs, sphereBlocked } from './colliders';
+import { Collider, Contact, sphereVs, sphereBlocked, surfaceBelow } from './colliders';
 import { AC_BACKHAND } from './arms-combat';
 import { V3, v3, hyp, angleApproach, yawOf, lerp, approach } from './math';
 
@@ -32,10 +32,23 @@ export const TUNE = {
   glideFall: 1.5, glideSpeed: 6, glideTime: 3,
   torsoR: 0.5, uprightR: 0.4, headUp: 1.0,
   walkNy: 0.67,                  // cos(48°)
+  stepUp: 0.3,                   // tallest lip a grounded body steps onto without jumping
   ramSpeed: 7.0,
 };
 
 const _c: Contact = { nx: 0, ny: 0, nz: 0, depth: 0 };
+const _n = { x: 0, y: 1, z: 0 };
+
+/** A grounded contact steeper than the walk limit is a lip only when a walkable top lies just past it within
+ *  step height. A steep slope or wall has no such top, so it must not be climbed like a stair. */
+function isLip(cols: Collider[], x: number, y: number, z: number, r: number, c: Contact): boolean {
+  const hl = Math.hypot(c.nx, c.nz);
+  if (hl < 1e-6) return true;
+  const reach = r - c.depth;
+  const qx = x - c.nx * reach - c.nx / hl * 0.05, qz = z - c.nz * reach - c.nz / hl * 0.05;
+  const top = surfaceBelow(cols, qx, y - c.ny * reach + 0.05, qz, TUNE.stepUp + 0.1, _n);
+  return top !== null && _n.y > TUNE.walkNy && top - (y - r) <= TUNE.stepUp;
+}
 
 export class Player {
   pos: V3 = v3(); prev: V3 = v3(); vel: V3 = v3();
@@ -321,7 +334,7 @@ export class Player {
           const c = cols[i];
           if (!c.on) continue;
           if (sphereVs(c, this.pos.x, this.pos.y, this.pos.z, this.r, _c)) {
-            if (_c.ny > walkNy) {
+            if (_c.ny > T.walkNy || _c.ny > walkNy && isLip(cols, this.pos.x, this.pos.y, this.pos.z, this.r, _c)) {
               this.pos.y += _c.depth / _c.ny;
               if (v.y < 0) v.y = 0;
               ground = true; gnx = _c.nx; gny = _c.ny; gnz = _c.nz;

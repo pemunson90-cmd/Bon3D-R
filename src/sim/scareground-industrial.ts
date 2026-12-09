@@ -121,7 +121,8 @@ export function appendScaregroundIndustrial(level:Level){
   b.box(2738.5,.7,350,.25,.7,2.3,'iron');
   const jig=b.box(2724,.6,365,.50,.6,1.4,'metal');jig.hidden=true;
   level.gripTargets.push({...SI_JIG_TARGET,solid:jig});
-  bridge('si_loading_bridge',SI_WORKS,v3(2744,0,369),v3(2758,5.03,377),5);
+  // Square-on to the deck's south face: a diagonal approach left most of its width ending in a 0.2-1.1 m wall.
+  bridge('si_loading_bridge',SI_WORKS,v3(2762,0,359.2),v3(2762,5.03,373.3),5);
   b.floor(2756,373,2767,383,5,1,'plank');
   b.floor(2758,373,2766,381,10,.6,'plank');
   // Step clear of the fan column before landing on either elevated deck.
