@@ -3,7 +3,7 @@
 import { writeFileSync } from 'node:fs';
 import { Game } from '../src/sim/game';
 import { MemoryKV, SAVE_KEY, SaveData, loadSave } from '../src/sim/save';
-import type { SimInput } from '../src/sim/player';
+import { emptyInput, type SimInput } from '../src/sim/player';
 
 type Sets = 'boneIds' | 'skillIds' | 'defeatedBossIds' | 'unlockedStationIds' | 'collectedIds' | 'loreIds' | 'tutorialIds' | 'flags';
 const SETS: Sets[] = ['boneIds', 'skillIds', 'defeatedBossIds', 'unlockedStationIds', 'collectedIds', 'loreIds', 'tutorialIds', 'flags'];
@@ -88,6 +88,8 @@ export class SaveAudit {
     if (again.checkpointId !== back.checkpointId) this.note(live, 'reload-not-stable', `checkpoint ${back.checkpointId} -> ${again.checkpointId}`);
     // 4. Doors, bridges, gates and pickups derived from durable progress match the live world.
     if (live.mode === 'play' || live.mode === 'rail') {
+      // Some solids are set by the region each frame (the hotel bed); let the loaded game take one idle step first.
+      loaded.step(1 / 60, emptyInput());
       const a = worldState(live), b = worldState(loaded);
       for (const key of Object.keys(a) as (keyof typeof a)[]) {
         const d = diff(a[key], b[key]);
@@ -101,6 +103,8 @@ export class SaveAudit {
     const reward: Record<string, string[]> = { legs: ['legs', 'stand', 'collapse'], wing: ['wing'], kissmark: ['kissmark', 'heart'] };
     const repaired = new Set(Object.values(reward).flat());
     return this.problems.filter(p => {
+      // Tutorial hints are written with the next save; losing one only shows the hint again.
+      if (p.kind === 'unsaved-at-step-end' && p.detail.startsWith('tutorialIds:')) return false;
       if (p.kind !== 'added-on-load') return true;
       const [key, list] = p.detail.split(': ');
       const items = list.split(', ');

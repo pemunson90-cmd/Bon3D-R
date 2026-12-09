@@ -78,6 +78,16 @@ describe('save round-trip', () => {
     expect(moved).toEqual([]);
   }, 60000);
 
+  it('parks the rail car at the saved station on Continue (release review F13)', () => {
+    const base = fresh();
+    const full = data(base, { boneIds: Object.keys(BONES).filter(b => b !== 'skull'), defeatedBossIds: ['francis', 'bat', 'lilith'],
+      flags: everyUnlockFlag(base), unlockedStationIds: Object.keys(STATIONS) });
+    for (const st of Object.values(STATIONS)) {
+      const { game } = boot({ ...full, checkpointId: st.checkpoint });
+      expect(game.cart.at, st.id).toBe(st.id);
+    }
+  }, 30000);
+
   it('only assigns checkpoints that exist (doors, stations)', () => {
     const g = fresh(), ids = new Set(g.level.checkpoints.map(c => c.id));
     const missing = [...g.level.doors.map(d => `door ${d.id}:${d.checkpoint}`), ...Object.values(STATIONS).map(s => `station ${s.id}:${s.checkpoint}`)]
