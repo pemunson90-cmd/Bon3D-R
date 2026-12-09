@@ -15,8 +15,17 @@ export const DEFAULT_BINDINGS: Bindings = {
   // (no Ctrl here: with Ctrl held, W / S / D / P become browser shortcuts, and Ctrl+W closes the tab)
   form: ['KeyC'], lock: ['Tab'], recenter: ['KeyV'], pause: ['Escape', 'KeyP'],
 };
-const PAD: Record<Action, number> = { jump: 0, interact: 1, attack: 2, ability: 3, form: 4, lock: 6, charge: 7, pause: 9, recenter: 11 };
-export const PAD_LABEL: Record<Action, string> = { jump: 'A', interact: 'B', attack: 'X', ability: 'Y', form: 'LB', lock: 'LT', charge: 'RT', pause: 'Menu', recenter: 'R3' };
+/** Controller buttons by standard-mapping index, named as on an Xbox pad. */
+export const PAD_BUTTON_NAMES = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'View', 'Menu', 'L3', 'R3', 'D-pad up', 'D-pad down', 'D-pad left', 'D-pad right', 'Guide'];
+export const padButtonName = (i: number): string => PAD_BUTTON_NAMES[i] ?? `Button ${i}`;
+export type PadBindings = Record<Action, number>;
+export const DEFAULT_PAD: PadBindings = { jump: 0, interact: 1, attack: 2, ability: 3, form: 4, lock: 6, charge: 7, pause: 9, recenter: 11 };
+/** Buttons an action can be moved to. The D-pad moves, View cancels a button change, Guide belongs to the system. */
+export const PAD_REMAPPABLE = [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11];
+export const PAD_CANCEL = 8;
+export const PAD_LABEL: Record<Action, string> = Object.fromEntries(Object.entries(DEFAULT_PAD).map(([a, i]) => [a, padButtonName(i)])) as Record<Action, string>;
+/** Keys that always move the hero; an action bound to one of them would also walk. */
+export const MOVE_KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
 const TOUCH_LABEL: Record<Action, string> = { jump: 'JUMP', interact: 'the green button', attack: 'POKE', ability: 'HEART', form: 'FORM', lock: 'LOCK', charge: 'REV', pause: 'II', recenter: 'CAM' };
 
 export const prettyKey = (code: string): string =>
@@ -28,8 +37,20 @@ export interface UiPress { up: boolean; down: boolean; left: boolean; right: boo
 export class Input {
   device: Device = 'kbm';
   onDevice: ((d: Device) => void) | null = null;
-  onPad: ((connected: boolean, id: string) => void) | null = null;
+  onPad: ((connected: boolean, id: string, standard?: boolean) => void) | null = null;
   bindings: Bindings = JSON.parse(JSON.stringify(DEFAULT_BINDINGS));
+  padBindings: PadBindings = { ...DEFAULT_PAD };
+  /** Stick dead zone (0.1 to 0.4): raise it for a worn controller that drifts. */
+  deadzone = 0.2;
+  /** Extra multiplier for camera drags on a touch screen. */
+  touchSens = 1;
+  /** Keyboard and controller lock-on: false = hold the button, true = each press toggles it (touch always toggles). */
+  lockTap = false;
+  /** Waiting for a controller button to remap; receives the button index (PAD_CANCEL means cancel). */
+  capturePad: ((button: number) => void) | null = null;
+  private forkPick = 0;
+  /** Left-handed touch layout: the stick on the right, the action buttons on the left. */
+  lefty = false;
   moveX = 0; moveY = 0; lookX = 0; lookY = 0;
   held: Record<string, boolean> = {};
   lockToggle = false;
@@ -87,7 +108,7 @@ export class Input {
     window.addEventListener('mousemove', e => {
       if (document.pointerLockElement === canvas) { this.mouseDX += e.movementX; this.mouseDY += e.movementY; }
     });
-    window.addEventListener('gamepadconnected', e => { this.onPad?.(true, (e as GamepadEvent).gamepad.id); });
+    window.addEventListener('gamepadconnected', e => { const gp = (e as GamepadEvent).gamepad; this.onPad?.(true, gp.id, gp.mapping === 'standard'); });
     window.addEventListener('gamepaddisconnected', e => { this.onPad?.(false, (e as GamepadEvent).gamepad.id); this.dropPad(); this.padHad = false; });
     this.buildTouch();
   }
@@ -109,7 +130,10 @@ export class Input {
     for (const c of this.bindings[a]) if (this.keys.has(c)) return true;
     return false;
   }
-  get lock(): boolean { return this.isHeld('lock') || !!this.held['m_lock'] || this.lockToggle; }
+  get lock(): boolean { return (!this.lockTap && this.isHeld('lock')) || !!this.held['m_lock'] || this.lockToggle; }
+  /** A tap on a rail-fork sign: picks that branch on the next simulation step. */
+  pickFork(side: -1 | 1) { this.forkPick = side; }
+  private toggleLock() { this.lockToggle = !this.lockToggle; this.btns.lock?.classList.toggle('down', this.lockToggle); }
 
   /** Forget everything a controller was holding (it was unplugged, ran flat or dropped off Bluetooth). */
   private dropPad() {
@@ -153,7 +177,7 @@ export class Input {
       }
       if (!this.menuOpen) {
         this.keys.add(code);
-        for (const a of ACTIONS) if (this.bindings[a].includes(code)) this.pressed.add(a);
+        for (const a of ACTIONS) if (this.bindings[a].includes(code)) { this.pressed.add(a); if (a === 'lock' && this.lockTap) this.toggleLock(); }
       }
       if (code === 'ArrowUp' || code === 'KeyW') this.ui.up = true; if (code === 'ArrowDown' || code === 'KeyS') this.ui.down = true;
       if (code === 'ArrowLeft' || code === 'KeyA') this.ui.left = true; if (code === 'ArrowRight' || code === 'KeyD') this.ui.right = true;
@@ -180,10 +204,21 @@ export class Input {
     // a pad that has gone, with or without a disconnect event, must not leave its buttons held
     if (!gp && this.padHad) this.dropPad();
     this.padHad = !!gp;
+    if (gp && this.capturePad) {
+      // remapping: the first fresh press is the answer, and it does nothing else
+      const g = gp, b = (i: number) => !!g.buttons[i] && (g.buttons[i].pressed || g.buttons[i].value > 0.4);
+      let got = -1;
+      for (const i of [...PAD_REMAPPABLE, PAD_CANCEL]) if (b(i) && !this.padPrev[i]) { got = i; break; }
+      for (let i = 0; i < g.buttons.length; i++) this.padPrev[i] = b(i);
+      for (const a of ACTIONS) this.held['pad_' + a] = false;
+      if (got >= 0) { this.setDevice('pad'); const cb = this.capturePad; this.capturePad = null; this.clearPresses(); this.navHold = true; cb(got); }
+      gp = null;
+    }
     if (gp) {
-      const dz = (x: number, y: number): [number, number] => { const m = Math.hypot(x, y); if (m < 0.2) return [0, 0]; const k = Math.min(1, (m - 0.2) / 0.75) / m; return [x * k, y * k]; };
-      const [mx, my] = dz(gp.axes[0] ?? 0, gp.axes[1] ?? 0), [lx, ly] = dz(gp.axes[2] ?? 0, gp.axes[3] ?? 0);
       const b = (i: number) => !!gp!.buttons[i] && (gp!.buttons[i].pressed || gp!.buttons[i].value > 0.4);
+      const d = Math.min(0.5, Math.max(0.05, this.deadzone));
+      const dz = (x: number, y: number): [number, number] => { const m = Math.hypot(x, y); if (m < d) return [0, 0]; const k = Math.min(1, (m - d) / (0.95 - d)) / m; return [x * k, y * k]; };
+      const [mx, my] = dz(gp.axes[0] ?? 0, gp.axes[1] ?? 0), [lx, ly] = dz(gp.axes[2] ?? 0, gp.axes[3] ?? 0);
       let active = Math.abs(mx) + Math.abs(my) + Math.abs(lx) + Math.abs(ly) > 0.05;
       let fresh = false;
       for (let i = 0; i < gp.buttons.length; i++) if (b(i) && !this.padPrev[i]) fresh = true;
@@ -191,10 +226,13 @@ export class Input {
       this.padMove.x = mx + (dR ? 1 : 0) - (dL ? 1 : 0); this.padMove.y = -my + (dU ? 1 : 0) - (dD ? 1 : 0);
       this.padLook.x = lx; this.padLook.y = ly;
       for (const a of ACTIONS) {
-        const now = b(PAD[a]), was = !!this.padPrev[PAD[a]];
+        const i = this.padBindings[a], now = b(i), was = !!this.padPrev[i];
         this.held['pad_' + a] = now;
-        if (now && !was) { this.pressed.add(a); active = true; if (a === 'jump') this.ui.confirm = true; if (a === 'interact') this.ui.back = true; if (a === 'pause') this.ui.pause = true; }
+        if (now && !was) { this.pressed.add(a); active = true; if (a === 'pause') this.ui.pause = true; if (a === 'lock' && this.lockTap) this.toggleLock(); }
       }
+      // menus keep the Xbox convention whatever the gameplay mapping: A chooses, B goes back
+      if (b(0) && !this.padPrev[0]) this.ui.confirm = true;
+      if (b(1) && !this.padPrev[1]) this.ui.back = true;
       // menu navigation with repeat
       const nx = Math.abs(this.padMove.x) > 0.55 ? Math.sign(this.padMove.x) : 0, ny = Math.abs(this.padMove.y) > 0.55 ? Math.sign(this.padMove.y) : 0;
       if (this.navHold) { if (!nx && !ny) this.navHold = false; this.padNav.x = nx; this.padNav.y = ny; this.padNav.t = 0.36; }
@@ -213,8 +251,9 @@ export class Input {
     const m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; }
     this.moveX = x; this.moveY = y;
     // look
-    this.lookX = this.mouseDX * 0.0024 * sens + this.padLook.x * dt * 2.7 * sens + this.touchLook.dx * 0.0062 * sens;
-    this.lookY = this.mouseDY * 0.0024 * sens + this.padLook.y * dt * 1.9 * sens + this.touchLook.dy * 0.0062 * sens;
+    const ts = 0.0062 * sens * this.touchSens;
+    this.lookX = this.mouseDX * 0.0024 * sens + this.padLook.x * dt * 2.7 * sens + this.touchLook.dx * ts;
+    this.lookY = this.mouseDY * 0.0024 * sens + this.padLook.y * dt * 1.9 * sens + this.touchLook.dy * ts;
     this.mouseDX = this.mouseDY = 0; this.touchLook.dx = this.touchLook.dy = 0;
   }
   private navPulse(nx: number, ny: number) { if (nx < 0) this.ui.left = true; if (nx > 0) this.ui.right = true; if (ny > 0) this.ui.up = true; if (ny < 0) this.ui.down = true; }
@@ -230,7 +269,7 @@ export class Input {
     s.jump = this.take('jump'); s.jumpHeld = this.isHeld('jump');
     s.attack = this.take('attack'); s.charge = this.isHeld('charge'); this.take('charge');
     s.interact = this.take('interact'); s.ability = this.take('ability'); s.form = this.take('form');
-    s.railX = this.moveX; s.menuY = this.moveY;
+    s.railX = this.forkPick || this.moveX; s.menuY = this.moveY; this.forkPick = 0;
     this.take('lock');   // lock is read as a hold. Re-centre is NOT taken here: the camera takes it after the step.
     return s;
   }
@@ -244,7 +283,7 @@ export class Input {
   }
 
   label(a: Action): string {
-    if (this.device === 'pad') return PAD_LABEL[a];
+    if (this.device === 'pad') return padButtonName(this.padBindings[a]);
     if (this.device === 'touch') return TOUCH_LABEL[a];
     if (a === 'attack') return prettyKey(this.bindings.attack[0]) + ' / Click';
     return prettyKey(this.bindings[a][0]);
@@ -252,8 +291,9 @@ export class Input {
   /** Replaces {jump}-style tokens with the label for the active device. */
   tokens(text: string): string {
     return text.replace(/\{(\w+)\}/g, (_, k: string) => {
-      if (k === 'move') return this.device === 'pad' ? 'Left Stick' : this.device === 'touch' ? 'the left stick' : 'WASD';
-      if (k === 'look') return this.device === 'pad' ? 'Right Stick' : this.device === 'touch' ? 'a drag on the right side' : 'the mouse';
+      if (k === 'move') return this.device === 'pad' ? 'Left Stick' : this.device === 'touch' ? (this.lefty ? 'the right-hand stick' : 'the left stick') : 'WASD';
+      if (k === 'look') return this.device === 'pad' ? 'Right Stick' : this.device === 'touch' ? (this.lefty ? 'a drag on the left side' : 'a drag on the right side') : 'the mouse';
+      if (k === 'fork') return this.device === 'pad' ? 'Left Stick left or right' : this.device === 'touch' ? 'the stick or a tap on a sign' : 'A / D or a click on a sign';
       return (ACTIONS as string[]).includes(k) ? `[${this.label(k as Action)}]` : k;
     });
   }
