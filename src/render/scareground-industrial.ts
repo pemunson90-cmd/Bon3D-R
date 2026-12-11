@@ -24,6 +24,21 @@ function person(kind:number){
   }
   g.add(mesh(parts));return g;
 }
+function inspectionReturnMarker() {
+  // A stepped sheet-metal housing bolted to the outside of the inspection deck.
+  // Local x=0 is the deck rim; the cream face looks back onto the walk.
+  const marker = mesh([
+    at(box(.56,.48,2.5,steel),.28,-.29,0),
+    at(box(.7,1.64,1.9,ink),.96,.77,0),
+    at(box(.94,.82,1.9,steel),.59,.61,0),
+    at(box(1.28,.22,2.12,steel),.72,1.12,0),
+    at(box(.86,.2,2.04,steel),1.02,1.63,0),
+    at(box(.06,.38,1.48,cream),.09,.72,0),
+    at(box(.06,.1,1.48,red),.09,.44,0),
+  ]);
+  marker.name = 'Inspection walk return marker';
+  return marker;
+}
 export class ScaregroundIndustrialView{
   readonly group=new THREE.Group();
   private readonly people=[person(0),person(1),person(2)];
@@ -34,6 +49,7 @@ export class ScaregroundIndustrialView{
   private readonly fan=new THREE.Group();
   private readonly cargo=[seat(),seat(),seat()];
   private readonly bridge:THREE.Mesh;
+  private readonly inspectionMarker = inspectionReturnMarker();
   constructor(g:Game){
     for(const [i,p]of [SI_RING,SI_HUMAN,SI_FOREWOMAN].entries()){this.people[i].position.set(p.x,p.y,p.z);this.group.add(this.people[i]);}
     for(const side of [-1,1])this.arms.add(mesh([at(box(.17,.9,.17,steel),side*.55,0,0,0,0,-side*.9),at(sph(.14,0xc8a58c),side*.85,.35,.02)]));
@@ -52,11 +68,19 @@ export class ScaregroundIndustrialView{
     for(const c of this.cargo)this.group.add(c);
     const col=g.level.rootWalks.find(w=>w.col.id==='si_loading_bridge')!.col;
     this.bridge=new THREE.Mesh(box(col.h.x*2,col.h.y*2,col.h.z*2,steel),material);this.bridge.position.set(col.c.x,col.c.y,col.c.z);this.bridge.rotation.set(col.pitch,col.yaw,0,'YXZ');this.group.add(this.bridge);
+    const passage = g.level.doors.find(door => door.id === 'si_high_park');
+    if (passage) {
+      // The passage is three metres inside the east rim of the elevated deck.
+      this.inspectionMarker.position.set(passage.at.x + 3, passage.at.y, passage.at.z);
+      this.inspectionMarker.visible = g.flags.has(SI_WORKS);
+      this.group.add(this.inspectionMarker);
+    }
     // A stretched cloth face makes the covered route a specific place, with a visible exit.
     const face=mesh([at(box(9,4,.15,cream),2540,7.8,281),...[-2.1,2.1].map(x=>at(sph(.9,ink),2540+x,8.4,281.1,0,0,0,1,1,.2)),at(box(3.4,.3,.2,red),2540,6.9,281.2)]);this.group.add(face);
   }
   update(g:Game,time:number){
     const running=g.flags.has(SI_WORKS),jigged=g.flags.has(SI_JIG);
+    this.inspectionMarker.visible = running;
     for(const [i,p]of [SI_RING,SI_HUMAN,SI_FOREWOMAN].entries()){
       const dx=g.player.pos.x-p.x,dz=g.player.pos.z-p.z;
       this.people[i].rotation.y=Math.hypot(dx,dz)<7?Math.atan2(dx,dz):i===1?Math.PI/2:0;
