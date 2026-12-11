@@ -1,6 +1,6 @@
 # Bon3D/R current handoff
 
-On the local review branch `codex/scareground-workbook-wing-return-20261211`, the [Wing return art pilot receipt](checkpoints/scareground-wing-return-art-pilot.md) records the renderer change, source baseline and three views reserved for later approval.
+The [Wing return receipt](checkpoints/scareground-wing-return-art-pilot.md) records the paired-portal refinement on `codex/scareground-workbook-wing-return-20261211`. The earlier comparison covers the single housing at `c785fc5`. The refined pair awaits visual review and a separate decision on publishing its exact commit.
 
 Updated 9 December 2026, Eastern time (lane merge section below). The 5 December text that follows is otherwise unchanged. Marlow leads the requested integration and documentation maintenance. The [master board](MASTER_TEAM_BOARD.md) is the single current record of receiving state, ownership, remaining work and next actions. Read its checkpoint, the PDD front amendment and the source relevant to your task.
 

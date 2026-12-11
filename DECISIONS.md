@@ -437,3 +437,7 @@ Lane implementation choices, reversible and not creative-canon rulings:
 - Controller remapping keeps menu A and B fixed, and a remap swaps rather than
   unbinds. Touch riding shows only working buttons. High-contrast text is an
   option, not the default.
+
+## Scareground upper passage | paired portals
+
+Pat approved matching powered portals at the two existing Wing return endpoints and one Forewoman line explaining the crew's shortcut back to the ride. The approval covers art and dialogue on the review branch. The [branch receipt](docs/checkpoints/scareground-wing-return-art-pilot.md) records the scope and comparison criteria.

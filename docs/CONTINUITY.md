@@ -204,3 +204,7 @@ SI source and Campaign04 assembly, not a new predecessor plot, native observatio
 or Pat's final creative approval. The Ringmaster's line about an earlier
 conversation establishes no specific past adventure or relationship. Exact
 source and package membership are in the [Campaign04 receipt](checkpoints/connected-campaign-04-20261205.md).
+
+## Scareground crew shortcut | Wing return review branch
+
+The press crew built the upper passage as a shortcut back to the ride. The two portals draw power from the repaired dispatch machinery. The seats travel on the dispatch belt. The Forewoman explains the crew's shortcut in the [Wing return refinement](checkpoints/scareground-wing-return-art-pilot.md).

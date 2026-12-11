@@ -1,5 +1,26 @@
 # Wing return art pilot
 
+## Paired portal refinement | local source review
+
+The preserved single-housing pilot is `c785fc544be785607d2177bffcce3e1ce36251da`. The six private stills compare that commit with `c87b48413315d68d6799fed46ba3843163780a9f`. In the decision view, the yellow collectible appeared against the cream panel. At the threshold the box appeared detached. Those observations apply to the single housing.
+
+The Workbook's decision-angle walkthrough caught a problem the source description missed. The prop made the landing recognizable, but its brightest face made it look like equipment for the pickup. Pat supplied the missing purpose. The crew built a shortcut back to the ride and tapped the repaired dispatch machinery to power it. The matching frame at the ride end gives the factory apparatus a destination the player can recognize.
+
+The regional renderer owns both frames. Both apertures show their translucent field and moving bands only with dispatch running and the inspection walk earned. The former housing mounts to the factory jamb on a bracket. Its panel is muted. At the recorded turn the pickup center is about 1.41 metres off the portal centerline in frame-local coordinates. The lit opening extends 0.86 metres each way. Glow and apparent separation still require visual review.
+
+### Criteria for a separately approved comparison
+
+Reuse the original staged player poses, 1280 × 720 viewport, 62-degree vertical field of view and fixed camera coordinates from the saved capture script. Compare against the single-housing pilot with the collectible still present.
+
+- **Approach from the extraction draft.** Can you identify the upper installation above the service deck before earning the high walk? Its inactive opening should read as unpowered.
+- **Turn on the upper walk.** With the passage earned, point to the place you would use. The brightest portal detail should sit within the opening, clear of the yellow collectible and checkpoint post. A pull toward the pickup or the deck rim counts against the design.
+- **At the threshold.** Look for a visible mechanical joint between the housing and the frame. The shimmer should remain inside a traversable-looking opening and let the far side show through.
+- **At the ride end, if separately approved.** Look for the same construction and powered aperture on the overhead landing. The ground-level public door and lower service corridor should retain their distinct markings.
+
+Source inspection is the only evidence for this revision. Its contrast, mounting and shimmer still need visual judgment.
+
+## Original single-housing pilot
+
 Local source review on `codex/scareground-workbook-wing-return-20261211`. The base is `design/master-layout-20261202` at `c87b48413315d68d6799fed46ba3843163780a9f`, including the December 9 lane merges. The Campaign04 HTML predates this pilot.
 
 ## Change and ownership

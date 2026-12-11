@@ -5,6 +5,7 @@ import type { Game } from '../sim/game';
 import type { ActivityDef, DoorDef } from '../sim/expansion-types';
 import { surfaceBelow } from '../sim/colliders';
 import { at, box, merge } from './geo';
+import { hasInspectionPortal } from './scareground-industrial';
 
 interface DoorView { def: DoorDef; frame: THREE.Mesh; lock: THREE.Mesh }
 interface StageView { group: THREE.Group; ring: THREE.Mesh; signal: THREE.Mesh }
@@ -66,6 +67,7 @@ export class ActivityView {
       ...upArrow(1.28, 0.85),
     ]);
     for (const def of game.level.doors) {
+      if (hasInspectionPortal(def.id)) continue;
       const doorway = new THREE.Group();
       doorway.position.set(def.at.x, def.at.y, def.at.z);
       const frame = new THREE.Mesh(def.marker === 'lift' ? liftGeometry : def.marker === 'draft' ? draftGeometry : entranceGeometry, this.colors.entrance);
