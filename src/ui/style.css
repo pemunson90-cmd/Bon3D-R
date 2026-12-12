@@ -251,3 +251,17 @@ table.controls-keys th { width: 44%; text-align: left; font-weight: 600; }
   #menu.title .item.btn { margin: .28em 0; padding-block: .2em; font-size: 1em; }
   #menu.title .panel { padding-block: .4em; }
 }
+
+/* In landscape the orbit puts Bon at mid-height. Use the spare line between
+   the health strip and camera controls until the boss takes that space. */
+@media (max-height: 540px) and (min-aspect-ratio: 6/5) {
+  #hud .boss.hide + .zone {
+    top: calc(9px + var(--safe-t)); left: 50%; right: auto;
+    width: max-content; max-width: 49vw; transform: translateX(-50%);
+    font-size: clamp(15px, 3.7vw, 22px); line-height: 1.06; text-wrap: balance;
+  }
+  #hud .boss:not(.hide) + .zone { top: 28%; font-size: 1.35em; }
+}
+@media (min-aspect-ratio: 6/5) and (min-width: 590px) {
+  #menu.title ~ #notice:not(.corner) { left: 28%; max-width: 48vw; text-align: center; }
+}
