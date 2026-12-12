@@ -1,24 +1,41 @@
-// Shared original-arm pose and hit phase. Coordinates are local to the upright body.
-import { clamp, v3, type V3 } from './math';
+// Original-arm wind-up, sweep and follow-through in upright body coordinates.
+import { clamp, lerp, smooth, v3, type V3 } from './math';
+import { strikeLocalToWorld, type StrikeContact, type StrikeSide } from './strike-motor';
 
-export const AC_BACKHAND = { duration: .34, cooldown: .5, window: .85, radius: .28 };
+export const AC_BACKHAND = { duration: .4, cooldown: .55, window: 1.08, radius: .39 };
+const SHOULDER_X = .35, SHOULDER_Y = 1.32, SHOULDER_Z = .01;
+const HUMERUS = .4, TO_KNUCKLES = .46;
 
-export function backhandPose(remaining: number) {
+export function backhandPose(remaining: number, side: StrikeSide = 1) {
   const phase = clamp(1 - remaining / AC_BACKHAND.duration, 0, 1);
-  const sweep = clamp((phase - .1) / .7, 0, 1);
-  const yaw = -1.25 + 2.7 * sweep * sweep * (3 - 2 * sweep);
-  const shoulderX = -.6, elbowX = -.55;
-  // .4m humerus, .38m to the palm, .05m to its striking knuckles.
-  const reach = -.4 * Math.sin(shoulderX) - .43 * Math.sin(shoulderX + elbowX);
-  const shoulder = v3(.35, 1.32, .01);
-  const hand = v3(shoulder.x + Math.sin(yaw) * reach,
-    shoulder.y - .4 * Math.cos(shoulderX) - .43 * Math.cos(shoulderX + elbowX),
-    shoulder.z + Math.cos(yaw) * reach);
-  return { shoulderX, elbowX, yaw, hand, shoulder, active: phase >= .2 && phase <= .8 };
+  const wind = smooth(phase / .22);
+  const sweep = smooth((phase - .22) / .54);
+  const recover = smooth((phase - .76) / .24);
+  const extend = smooth((phase - .15) / .19) * (1 - recover);
+  const yaw = side * (lerp(.4, 1.8, wind) - 3.14 * sweep + 1.34 * recover);
+  const shoulderX = lerp(-.48, -1.32, extend);
+  const elbowX = lerp(-.85, -.23, extend);
+  const reach = -HUMERUS * Math.sin(shoulderX) - TO_KNUCKLES * Math.sin(shoulderX + elbowX);
+  const crouch = .40 * extend;
+  const shoulder = v3(side * SHOULDER_X, SHOULDER_Y - crouch, SHOULDER_Z);
+  const hand = v3(
+    shoulder.x + Math.sin(yaw) * reach,
+    shoulder.y - HUMERUS * Math.cos(shoulderX) - TO_KNUCKLES * Math.cos(shoulderX + elbowX),
+    shoulder.z + Math.cos(yaw) * reach,
+  );
+  return {
+    side, phase, shoulderX, elbowX, yaw, hand, shoulder, crouch,
+    braceShoulderX: -.55 - .25 * wind * (1 - recover),
+    braceYaw: -side * (.22 + .22 * sweep * (1 - recover)),
+    braceElbowX: -1.1,
+    active: remaining > 0 && phase >= .28 && phase <= .72,
+  };
 }
 
-export function backhandStrike(pos: V3, yaw: number, remaining: number) {
-  const pose = backhandPose(remaining), c = Math.cos(yaw), s = Math.sin(yaw);
-  const world = (p: V3) => v3(pos.x + c * p.x + s * p.z, pos.y + p.y, pos.z - s * p.x + c * p.z);
-  return { center: world(pose.hand), origin: world(pose.shoulder), radius: AC_BACKHAND.radius, active: pose.active };
+export function backhandStrike(pos: V3, yaw: number, remaining: number, side: StrikeSide = 1): StrikeContact & { active: boolean } {
+  const pose = backhandPose(remaining, side);
+  return {
+    kind: 'backhand', yaw, center: strikeLocalToWorld(pos, yaw, pose.hand),
+    origin: strikeLocalToWorld(pos, yaw, pose.shoulder), radius: AC_BACKHAND.radius, active: pose.active,
+  };
 }

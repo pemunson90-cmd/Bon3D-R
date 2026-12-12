@@ -1,5 +1,6 @@
 // All sound is synthesised at runtime with Web Audio: original note sequences, envelopes, noise and
 // filters. No samples, no downloads (PDD §7.4, P13).
+import { makeRegionalJourneyScore } from './regional-journey-score';
 import { GainFade } from './mix';
 import { makeRootSeat } from './root-seat';
 
@@ -52,6 +53,7 @@ const W_BASS = `E2 . . E2 . . E2 . . E2 . . G2 . A2 . | E2 . . E2 . . E2 . . E2 
   C2 . . C2 . . C2 . . C2 . . D2 . D#2 . | B1 . . B1 . . B1 . B1 . . F#2 . B1 . .`;
 
 const TRACKS: Record<string, Track> = {
+  ...makeRegionalJourneyScore(part),
   title: { bpm: 112, parts: [part('brass', 0.5, A_LEAD), part('bass', 0.55, A_BASS), part('pluck', 0.3, A_ARP), part('drums', 0.5, rep('k . h . r . h . k . h r r . h .', 4))] },
   arena: {
     bpm: 92, parts: [part('bassoon', 0.5, A_LEAD + ' ' + B_LEAD), part('bass', 0.5, A_BASS + ' ' + B_BASS),
@@ -374,6 +376,14 @@ export class AudioSys {
     this.lastSfx[id] = t;
     const v = Math.min(1, gain);
     switch (id) {
+      case 'foot_l': case 'foot_r': {
+        // Short heel click followed by the smaller toe joint. Same bus and mute as landing.
+        const f = id === 'foot_l' ? 454 : 526;
+        this.tone(b, 'triangle', f, t, .023, .088*v, {f2: f*.62, a:.002, d:.018, s:.14, r:.026});
+        this.nz(b, t, .041, .047*v, 'bandpass', 950, .72);
+        this.tone(b, 'sine', f*2.37, t+.019, .012, .034*v, {a:.001,d:.01,s:.1,r:.013});
+        break;
+      }
       case 'jump': this.tone(b, 'triangle', 300, t, 0.09, 0.3 * v, { f2: 620, a: 0.004, s: 0.5 }); this.rattle(b, t, 2, 0.14 * v); break;
       case 'flap': this.nz(b, t, 0.2, 0.4 * v, 'bandpass', 700, 0.8, 1800); this.tone(b, 'triangle', 420, t, 0.1, 0.22 * v, { f2: 760 }); break;
       case 'land': this.tone(b, 'sine', 120, t, 0.06, 0.4 * v, { f2: 60 }); this.rattle(b, t + 0.01, 3, 0.2 * v, 2000); break;
@@ -402,6 +412,10 @@ export class AudioSys {
       case 'plate_down': this.tone(b, 'square', 200, t, 0.04, 0.25 * v, { lp: 900 }); this.tone(b, 'triangle', 660, t + 0.05, 0.05, 0.25 * v); break;
       case 'plate_up': this.tone(b, 'triangle', 500, t, 0.05, 0.2 * v, { f2: 300 }); break;
       case 'scrape': this.nz(b, t, 0.16, 0.3 * v, 'bandpass', 420, 2.5); break;
+      case 'heel_drop': this.nz(b,t,.15,.22*v,'highpass',1100,.6); this.rattle(b,t,2,.15*v,1240,.03); break;
+      case 'slam': this.tone(b,'sine',105,t,.28,.52*v,{ f2: 36 }); this.nz(b,t,.16,.32*v,'lowpass',950,.7); break;
+      case 'heel_land': this.tone(b,'triangle',150,t,.16,.42*v,{ f2: 58 }); this.rattle(b,t+.025,3,.17*v,900,.027); break;
+      case 'bone_bowl': this.rattle(b,t,5,.23*v,1450,.035); this.tone(b,'triangle',240,t,.16,.20*v,{ f2: 88 }); break;
       case 'ac_backhand': this.nz(b,t,.12,.3*v,'bandpass',1100,.7); this.rattle(b,t,2,.12*v,1500,.025); break;
       case 'ac_grab': this.rattle(b,t,3,.22*v,1900,.028); break;
       case 'ac_haul': this.nz(b,t,.16,.16*v,'bandpass',520,3,340); this.tone(b,'triangle',105,t,.12,.11*v,{f2:85,lp:650}); break;

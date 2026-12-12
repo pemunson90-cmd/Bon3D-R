@@ -1,13 +1,14 @@
 // One input layer for keyboard/mouse, Xbox-style gamepads and multi-touch (PDD §4.2, §8.1.1).
 // Gameplay reads actions, never devices; prompts follow whichever device was used last.
 import { SimInput, emptyInput } from '../sim/player';
+import type { CombatResult } from '../sim/combat-feedback';
 
 export type Device = 'kbm' | 'pad' | 'touch';
 export type Action = 'jump' | 'attack' | 'charge' | 'interact' | 'ability' | 'form' | 'lock' | 'pause' | 'recenter';
 export const ACTIONS: Action[] = ['jump', 'attack', 'charge', 'interact', 'ability', 'form', 'lock', 'recenter', 'pause'];
 export const ACTION_NAMES: Record<Action, string> = {
-  jump: 'Jump / extra jump / glide', attack: 'Pelvic Thrust', charge: 'Rev / brake', interact: 'Interact / talk',
-  ability: 'Heart On', form: 'Stand up / fall to pieces', lock: 'Boss lock-on', recenter: 'Re-centre camera', pause: 'Pause',
+  jump: 'Jump / extra jump / glide', attack: 'Attack / Poke / form moves', charge: 'Rev / brake', interact: 'Interact / talk',
+  ability: 'Heart On', form: 'Stand up / fall to pieces', lock: 'Boss view lock', recenter: 'Re-centre camera', pause: 'Pause',
 };
 export type Bindings = Record<Action, string[]>;
 export const DEFAULT_BINDINGS: Bindings = {
@@ -26,7 +27,7 @@ export const PAD_CANCEL = 8;
 export const PAD_LABEL: Record<Action, string> = Object.fromEntries(Object.entries(DEFAULT_PAD).map(([a, i]) => [a, padButtonName(i)])) as Record<Action, string>;
 /** Keys that always move the hero; an action bound to one of them would also walk. */
 export const MOVE_KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
-const TOUCH_LABEL: Record<Action, string> = { jump: 'JUMP', interact: 'the green button', attack: 'POKE', ability: 'HEART', form: 'FORM', lock: 'LOCK', charge: 'REV', pause: 'II', recenter: 'CAM' };
+const TOUCH_LABEL: Record<Action, string> = { jump: 'JUMP', interact: 'the green button', attack: 'ATTACK', ability: 'HEART', form: 'FORM', lock: 'LOCK', charge: 'REV', pause: 'II', recenter: 'CAM' };
 
 export const prettyKey = (code: string): string =>
   code.replace(/^Key/, '').replace(/^Digit/, '').replace('ShiftLeft', 'Shift').replace('ShiftRight', 'R-Shift').replace('ControlLeft', 'Ctrl').replace('ControlRight', 'R-Ctrl')
@@ -37,6 +38,7 @@ export interface UiPress { up: boolean; down: boolean; left: boolean; right: boo
 export class Input {
   device: Device = 'kbm';
   onDevice: ((d: Device) => void) | null = null;
+  onViewportInterrupt: (() => void) | null = null;
   onPad: ((connected: boolean, id: string, standard?: boolean) => void) | null = null;
   bindings: Bindings = JSON.parse(JSON.stringify(DEFAULT_BINDINGS));
   padBindings: PadBindings = { ...DEFAULT_PAD };
@@ -54,6 +56,10 @@ export class Input {
   moveX = 0; moveY = 0; lookX = 0; lookY = 0;
   held: Record<string, boolean> = {};
   lockToggle = false;
+  private lockSource: Device | null = null;
+  private lockedViewTarget: string | null = null;
+  private lockNeedsRelease = false;
+  private manualCameraLook = false;
   rumbleOn = true;
   wantPointerLock = false;
   captureKey: ((code: string) => void) | null = null;
@@ -64,6 +70,8 @@ export class Input {
   private viewportPadHold = false;
   private navHold = false;     // a menu has just opened: ignore a stick that is still held until it is let go
   private pressed = new Set<string>();
+  private touchCombatEdges = new Map<number, string>();
+  private releasedTouchCombatEdges = new Set<string>();
   private keys = new Set<string>();
   private mouseDX = 0; private mouseDY = 0;
   private ui: UiPress = { up: false, down: false, left: false, right: false, confirm: false, back: false, pause: false };
@@ -83,14 +91,22 @@ export class Input {
     window.addEventListener('keyup', e => this.onKey(e, false));
     window.addEventListener('blur', () => this.releaseAll());
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.releaseAll(); });
-    const viewportChanged = () => {
+    // Mobile browser bars can resize both viewports vertically while a finger is down.
+    const viewportLayout = () => [window.innerWidth, window.screen.width, window.screen.height].join(':');
+    let lastLayout = viewportLayout();
+    const interruptViewport = () => {
+      lastLayout = viewportLayout();
       this.releaseAll(); this.clearPresses(); this.dropPad();
       this.lookX = this.lookY = 0;
       this.viewportPadHold = true;
+      this.onViewportInterrupt?.();
     };
-    window.addEventListener('resize', viewportChanged);
-    window.visualViewport?.addEventListener('resize', viewportChanged);
-    window.addEventListener('orientationchange', viewportChanged);
+    const checkViewportLayout = () => {
+      if (viewportLayout() !== lastLayout) interruptViewport();
+    };
+    window.addEventListener('resize', checkViewportLayout);
+    window.visualViewport?.addEventListener('resize', checkViewportLayout);
+    window.addEventListener('orientationchange', interruptViewport);
     // Mouse only. A finger tap on bare canvas also produces a synthesised mousedown a moment later; listening
     // for that used to flip the game to keyboard prompts, hide the touch controls and queue a poke.
     canvas.addEventListener('pointerdown', e => {
@@ -104,6 +120,15 @@ export class Input {
       e.preventDefault();
     });
     window.addEventListener('pointerup', e => { if (e.pointerType === 'mouse' && e.button === 2) this.held['m_lock'] = false; });
+    window.addEventListener('pointercancel', e => {
+      if (e.pointerType === 'mouse') this.held['m_lock'] = false;
+    });
+    document.addEventListener('pointerlockchange', () => {
+      if (document.pointerLockElement !== canvas) {
+        this.clearBossViewLock();
+        this.held['m_lock'] = false;
+      }
+    });
     canvas.addEventListener('contextmenu', e => e.preventDefault());
     window.addEventListener('mousemove', e => {
       if (document.pointerLockElement === canvas) { this.mouseDX += e.movementX; this.mouseDY += e.movementY; }
@@ -121,22 +146,78 @@ export class Input {
   }
 
   press(a: string) { this.pressed.add(a); }
-  /** True once per press. */
-  take(a: string): boolean { if (this.pressed.has(a)) { this.pressed.delete(a); return true; } return false; }
-  clearPresses() { this.pressed.clear(); this.ui = { up: false, down: false, left: false, right: false, confirm: false, back: false, pause: false }; }
+  /** Input sources coalesce to the existing one edge per action per simulation step. */
+  take(a: string): boolean {
+    const other = this.pressed.delete(a);
+    return this.takeTouchCombatEdge(a) || other;
+  }
+
+  private takeTouchCombatEdge(action: string): boolean {
+    let pending = this.releasedTouchCombatEdges.delete(action);
+    for (const [id, queued] of this.touchCombatEdges) {
+      if (queued !== action) continue;
+      this.touchCombatEdges.delete(id);
+      pending = true;
+    }
+    return pending;
+  }
+
+  private clearTouchCombatEdges() {
+    this.touchCombatEdges.clear();
+    this.releasedTouchCombatEdges.clear();
+  }
+
+  clearPresses() {
+    this.pressed.clear();
+    this.clearTouchCombatEdges();
+    this.ui = { up: false, down: false, left: false, right: false, confirm: false, back: false, pause: false };
+  }
   isHeld(a: Action): boolean {
     if (this.touchHeld[a]) return true;
     if (this.held['pad_' + a]) return true;
     for (const c of this.bindings[a]) if (this.keys.has(c)) return true;
     return false;
   }
-  get lock(): boolean { return (!this.lockTap && this.isHeld('lock')) || !!this.held['m_lock'] || this.lockToggle; }
+  private get lockHeld(): boolean { return (!this.lockTap && this.isHeld('lock')) || !!this.held['m_lock']; }
+  get lock(): boolean { return this.lockToggle || (!this.lockNeedsRelease && this.lockHeld); }
+
+  /** Call once per rendered play frame, after the simulation may have lost or changed its boss. */
+  resolveBossViewLock(target: string | null, recenter: boolean): boolean {
+    if (!this.lockHeld) this.lockNeedsRelease = false;
+    const changed = this.lockedViewTarget !== null && this.lockedViewTarget !== target;
+    this.lockedViewTarget = target;
+    if (!target || changed || recenter || (this.lock && this.manualCameraLook)) this.clearBossViewLock();
+    this.paintViewLock();
+    return !!target && this.lock;
+  }
+
+  clearBossViewLock() {
+    this.lockNeedsRelease ||= this.lockHeld;
+    this.lockToggle = false;
+    this.lockSource = null;
+    this.pressed.delete('lock');
+    this.paintViewLock();
+  }
+
+  private paintViewLock() {
+    const button = this.btns.lock;
+    if (!button) return;
+    const active = this.lockedViewTarget !== null && this.lock;
+    button.classList.toggle('down', active);
+    button.setAttribute('aria-label', 'Boss view lock');
+    button.setAttribute('aria-pressed', String(active));
+  }
   /** A tap on a rail-fork sign: picks that branch on the next simulation step. */
   pickFork(side: -1 | 1) { this.forkPick = side; }
-  private toggleLock() { this.lockToggle = !this.lockToggle; this.btns.lock?.classList.toggle('down', this.lockToggle); }
+  private toggleLock(source: Device) {
+    if (this.menuOpen) return;
+    if (this.lockToggle) this.clearBossViewLock();
+    else { this.lockToggle = true; this.lockSource = source; this.paintViewLock(); }
+  }
 
   /** Forget everything a controller was holding (it was unplugged, ran flat or dropped off Bluetooth). */
   private dropPad() {
+    if (this.lockSource === 'pad') this.clearBossViewLock();
     for (const a of ACTIONS) this.held['pad_' + a] = false;
     this.padMove.x = this.padMove.y = this.padLook.x = this.padLook.y = 0;
     this.padPrev = []; this.padNav.x = this.padNav.y = 0; this.padIndex = -1;
@@ -145,14 +226,18 @@ export class Input {
   holdNav() { this.navHold = true; }
 
   releaseAll() {
+    this.clearBossViewLock();
+    this.lockedViewTarget = null;
+    this.manualCameraLook = false;
     this.navHold = true;
     this.touchLook.dx = this.touchLook.dy = 0;
     this.keys.clear(); this.held = {}; this.touchHeld = {}; this.touchPointers.clear();
+    this.clearTouchCombatEdges();
     this.touchMove.id = -1; this.touchMove.x = this.touchMove.y = 0; this.touchLook.id = -1;
     this.moveX = this.moveY = 0; this.mouseDX = this.mouseDY = 0;
     this.stickBase.style.opacity = '0';
     for (const k in this.btns) this.btns[k].classList.remove('down');
-    if (this.lockToggle) this.btns.lock?.classList.add('down');   // the toggle itself is still on
+    this.paintViewLock();
   }
 
   private onKey(e: KeyboardEvent, down: boolean) {
@@ -177,7 +262,7 @@ export class Input {
       }
       if (!this.menuOpen) {
         this.keys.add(code);
-        for (const a of ACTIONS) if (this.bindings[a].includes(code)) { this.pressed.add(a); if (a === 'lock' && this.lockTap) this.toggleLock(); }
+        for (const a of ACTIONS) if (this.bindings[a].includes(code)) { this.pressed.add(a); if (a === 'lock' && this.lockTap) this.toggleLock('kbm'); }
       }
       if (code === 'ArrowUp' || code === 'KeyW') this.ui.up = true; if (code === 'ArrowDown' || code === 'KeyS') this.ui.down = true;
       if (code === 'ArrowLeft' || code === 'KeyA') this.ui.left = true; if (code === 'ArrowRight' || code === 'KeyD') this.ui.right = true;
@@ -228,7 +313,7 @@ export class Input {
       for (const a of ACTIONS) {
         const i = this.padBindings[a], now = b(i), was = !!this.padPrev[i];
         this.held['pad_' + a] = now;
-        if (now && !was) { this.pressed.add(a); active = true; if (a === 'pause') this.ui.pause = true; if (a === 'lock' && this.lockTap) this.toggleLock(); }
+        if (now && !was) { this.pressed.add(a); active = true; if (a === 'pause') this.ui.pause = true; if (a === 'lock' && this.lockTap) this.toggleLock('pad'); }
       }
       // menus keep the Xbox convention whatever the gameplay mapping: A chooses, B goes back
       if (b(0) && !this.padPrev[0]) this.ui.confirm = true;
@@ -250,10 +335,14 @@ export class Input {
     let x = kx + this.padMove.x + this.touchMove.x, y = ky + this.padMove.y + this.touchMove.y;
     const m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; }
     this.moveX = x; this.moveY = y;
-    // look
+    // Detect a deliberate drag or stick movement before frame time and sensitivity scale the deltas.
+    this.manualCameraLook = Math.hypot(this.mouseDX, this.mouseDY) >= 1
+      || Math.hypot(this.touchLook.dx, this.touchLook.dy) >= 1
+      || Math.hypot(this.padLook.x, this.padLook.y) >= .16;
     const ts = 0.0062 * sens * this.touchSens;
     this.lookX = this.mouseDX * 0.0024 * sens + this.padLook.x * dt * 2.7 * sens + this.touchLook.dx * ts;
     this.lookY = this.mouseDY * 0.0024 * sens + this.padLook.y * dt * 1.9 * sens + this.touchLook.dy * ts;
+    this.manualCameraLook ||= Math.hypot(this.lookX, this.lookY) > .002;
     this.mouseDX = this.mouseDY = 0; this.touchLook.dx = this.touchLook.dy = 0;
   }
   private navPulse(nx: number, ny: number) { if (nx < 0) this.ui.left = true; if (nx > 0) this.ui.right = true; if (ny > 0) this.ui.up = true; if (ny < 0) this.ui.down = true; }
@@ -270,8 +359,14 @@ export class Input {
     s.attack = this.take('attack'); s.charge = this.isHeld('charge'); this.take('charge');
     s.interact = this.take('interact'); s.ability = this.take('ability'); s.form = this.take('form');
     s.railX = this.forkPick || this.moveX; s.menuY = this.moveY; this.forkPick = 0;
-    this.take('lock');   // lock is read as a hold. Re-centre is NOT taken here: the camera takes it after the step.
+    this.take('lock');   // View lock is resolved after the step. Re-center is consumed by the camera.
     return s;
+  }
+
+  combatRumble(result: CombatResult, strength?: number) {
+    if (result === 'hit') this.rumble(strength ?? .5, 68);
+    else if (result === 'blocked') this.rumble(strength ?? .32, 42);
+    else if (result === 'interrupted') this.rumble(strength ?? .24, 48);
   }
 
   rumble(strength: number, ms = 160) {
@@ -279,7 +374,11 @@ export class Input {
     if (this.device === 'touch') { try { navigator.vibrate?.(Math.min(45, ms * strength)); } catch { /* unsupported */ } return; }
     if (this.device !== 'pad' || this.padIndex < 0) return;
     const gp = navigator.getGamepads?.()[this.padIndex] as any;
-    try { gp?.vibrationActuator?.playEffect?.('dual-rumble', { duration: ms, strongMagnitude: Math.min(1, strength), weakMagnitude: Math.min(1, strength * 0.7) }); } catch { /* unsupported */ }
+    try {
+      const pulse = gp?.vibrationActuator?.playEffect?.('dual-rumble',
+        { duration: ms, strongMagnitude: Math.min(1, strength), weakMagnitude: Math.min(1, strength * 0.7) });
+      pulse?.catch?.(() => {});
+    } catch { /* unsupported */ }
   }
 
   label(a: Action): string {
@@ -291,6 +390,7 @@ export class Input {
   /** Replaces {jump}-style tokens with the label for the active device. */
   tokens(text: string): string {
     return text.replace(/\{(\w+)\}/g, (_, k: string) => {
+      if (k === 'lockGesture') return `${this.device === 'touch' || this.lockTap ? 'Tap' : 'Hold'} [${this.label('lock')}]`;
       if (k === 'move') return this.device === 'pad' ? 'Left Stick' : this.device === 'touch' ? (this.lefty ? 'the right-hand stick' : 'the left stick') : 'WASD';
       if (k === 'look') return this.device === 'pad' ? 'Right Stick' : this.device === 'touch' ? (this.lefty ? 'a drag on the left side' : 'a drag on the right side') : 'the mouse';
       if (k === 'fork') return this.device === 'pad' ? 'Left Stick left or right' : this.device === 'touch' ? 'the stick or a tap on a sign' : 'A / D or a click on a sign';
@@ -346,22 +446,36 @@ export class Input {
       b.addEventListener('pointerdown', e => {
         e.preventDefault(); e.stopPropagation(); this.setDevice('touch');
         try { b.setPointerCapture(e.pointerId); } catch { /* ignore */ }
-        if (toggle) { this.lockToggle = !this.lockToggle; b.classList.toggle('down', this.lockToggle); return; }
+        if (toggle) { this.toggleLock('touch'); return; }
         const pointers = this.touchPointers.get(a) ?? new Set<number>();
         pointers.add(e.pointerId); this.touchPointers.set(a, pointers);
-        this.touchHeld[a] = true; this.pressed.add(a); b.classList.add('down');
+        this.touchHeld[a] = true;
+        if (a === 'attack' || a === 'jump') this.touchCombatEdges.set(e.pointerId, a);
+        else this.pressed.add(a);
+        b.classList.add('down');
         if (a === 'pause') this.ui.pause = true;
       });
-      const up = (e: PointerEvent) => {
+      const end = (e: PointerEvent) => {
         e.preventDefault(); if (toggle) return;
         const pointers = this.touchPointers.get(a);
-        if (!pointers?.delete(e.pointerId) || pointers.size) return;
-        this.touchHeld[a] = false; b.classList.remove('down');
+        if (!pointers?.delete(e.pointerId)) return;
+        if (this.touchCombatEdges.get(e.pointerId) === a) {
+          this.touchCombatEdges.delete(e.pointerId);
+          // A completed quick tap survives automatic capture loss after pointerup.
+          if (e.type === 'pointerup') this.releasedTouchCombatEdges.add(a);
+        }
+        if (pointers.size === 0) {
+          this.touchPointers.delete(a);
+          this.touchHeld[a] = false;
+          b.classList.remove('down');
+        }
       };
-      b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('lostpointercapture', up as any);
+      b.addEventListener('pointerup', end);
+      b.addEventListener('pointercancel', end);
+      b.addEventListener('lostpointercapture', end);
       b.addEventListener('contextmenu', e => e.preventDefault());
     };
-    button('jump', 'b-jump', 'JUMP'); button('attack', 'b-attack', 'POKE'); button('charge', 'b-charge', 'REV');
+    button('jump', 'b-jump', 'JUMP'); button('attack', 'b-attack', TOUCH_LABEL.attack); button('charge', 'b-charge', 'REV');
     button('interact', 'b-interact', 'ACT'); button('ability', 'b-ability', '&#9829;'); button('form', 'b-form', 'FORM');
     button('lock', 'b-lock', 'LOCK', true); button('pause', 'b-pause', 'II'); button('recenter', 'b-cam', 'CAM');
     // any touch anywhere switches prompts to touch
@@ -374,17 +488,22 @@ export class Input {
     for (const k in v) {
       const b = this.btns[k];
       if (b) b.style.display = v[k] ? '' : 'none';
-      if (!v[k]) { this.touchPointers.delete(k); this.touchHeld[k] = false; }
+      if (!v[k]) {
+        this.touchPointers.delete(k);
+        this.touchHeld[k] = false;
+        this.takeTouchCombatEdge(k);
+        b?.classList.remove('down');
+      }
     }
     for (const k in labels) { const el = this.btns[k]?.firstElementChild; if (el && el.textContent !== labels[k]) el.textContent = labels[k]!; }
-    this.btns.lock?.classList.toggle('down', this.lockToggle);
+    this.paintViewLock();
   }
 
-  setAttackReady(fraction: number, queued: boolean, label = 'POKE') {
+  setAttackReady(fraction: number, queued: boolean) {
     const button = this.btns.attack;
     button.style.setProperty('--poke-ready', String(fraction));
     button.classList.toggle('cooling', fraction < 1);
-    const name = label[0] + label.slice(1).toLowerCase();
-    button.setAttribute('aria-label', queued ? `${name} queued` : fraction >= 1 ? `${name} ready` : `${name} recovering`);
+    button.classList.toggle('queued', queued);
+    button.setAttribute('aria-label', queued ? 'Attack queued' : fraction >= 1 ? 'Attack ready' : 'Attack recovering');
   }
 }

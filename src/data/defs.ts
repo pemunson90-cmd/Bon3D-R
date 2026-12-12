@@ -1,6 +1,10 @@
 // Data contracts and authored definitions (PDD §8.3): bones, Muscle Memory skills, lore, dialogue.
 // Text tokens like {jump} are swapped for the active device's button label by the UI.
 
+import { FRANKEN_LINE_KEEPSAKE_LORE } from '../sim/franken-line-keepsake';
+import { FOREST_FIELD_LORE } from '../sim/forest-field-keepsake';
+import { COAST_SHELF_KEEPSAKE_LORE } from '../sim/coast-shelf-keepsake';
+
 export interface BoneDef {
   id: string; displayName: string; core: boolean; attachmentSlot: string;
   grantsCapabilityIds: string[]; restoresSkillIds: string[]; sourceEncounterId?: string;
@@ -10,7 +14,12 @@ export interface SkillDef {
   actionId: string; tooltip: string; how: string; history: string;
 }
 export interface LoreDef { id: string; title: string; text: string }
-export interface Line { who: string; text: string }
+export interface Line {
+  who: string;
+  text: string;
+  /** Visible face in world space and the speaking actor's forward yaw in radians. */
+  focus?: { readonly face: { readonly x: number; readonly y: number; readonly z: number }; readonly yaw: number };
+}
 
 export const BONES: Record<string, BoneDef> = {
   skull: { id: 'skull', displayName: 'Your Skull', core: true, attachmentSlot: 'head', grantsCapabilityIds: ['speech'], restoresSkillIds: [] },
@@ -27,8 +36,8 @@ export const BONES: Record<string, BoneDef> = {
 export const SKILLS: Record<string, SkillDef> = {
   ac_backhand: {
     id: 'ac_backhand', name: 'Backhand', requiredCapabilityIds: ['ac_backhand', 'thrust'], forms: ['upright'], actionId: 'attack',
-    tooltip: 'Follow a Poke with a short sweep of your original right hand. The sword still cuts brambles.',
-    how: 'Standing: Poke with {attack}, then press it again when BACKHAND is ready. A slightly early press queues it. Wait longer for another ordinary Poke.',
+    tooltip: 'Follow a Poke with a sweep from either hand. The sword still cuts brambles.',
+    how: 'Stand, Poke with {attack}, then flick sideways and press {attack} again to sweep that side. Repeat straight for Poke. Classic follow-up in Options makes the second tap a Backhand.',
     history: 'Your wrist remembers the return trip.',
   },
   ac_grip: {
@@ -64,18 +73,21 @@ export const SKILLS: Record<string, SkillDef> = {
   wing: {
     id: 'wing', name: 'Wing It', requiredCapabilityIds: ['airjump'], forms: ['torso', 'upright'], actionId: 'jump',
     tooltip: 'A second jump in mid-air. Standing tall, hold to glide and ride updrafts.',
-    how: 'Press {jump} again in the air. Standing up: HOLD {jump} to glide.',
+    how: 'Press {jump} again in the air. Stand and hold {jump} to glide. Just above the floor, release {jump}, let go of movement and press {attack} to land heels first.',
     history: 'Your shoulder blades remember: the high road over the Belfry, and Nose Fur Alpha 2 shouting "flap, idiot, flap".',
   },
   heart: {
     id: 'heart', name: 'Heart On', requiredCapabilityIds: ['heart'], forms: ['torso', 'upright'], actionId: 'ability',
     tooltip: 'A pulse of pure attraction. Pulls loose things toward you, trips heart locks, staggers pests.',
-    how: 'Press {ability}. Things come when you call.',
+    how: 'Press {ability} in sight of a pest to draw it close and stun it. In torso form, Rev through the stunned pest to bowl it along the ground into another one.',
     history: 'Your sternum remembers: nothing. This one is new. She says that is the point.',
   },
 };
 
 export const LORE: Record<string, LoreDef> = {
+  [FRANKEN_LINE_KEEPSAKE_LORE.id]: FRANKEN_LINE_KEEPSAKE_LORE,
+  [FOREST_FIELD_LORE.id]: FOREST_FIELD_LORE,
+  [COAST_SHELF_KEEPSAKE_LORE.id]: COAST_SHELF_KEEPSAKE_LORE,
   lore_lunchbox: {
     id: 'lore_lunchbox', title: 'Damaged Lunchbox',
     text: 'A dented tin lunchbox with a peeling picture of a mine cart full of meatballs. Scratched inside the lid: "PROPERTY OF F. — if found, return to the other one\'s owner." There were two of these once. Something in your ribs is sure of it.',
@@ -95,12 +107,12 @@ export const TUTORIALS: Record<string, string> = {
   tut_lever: 'Levers need someone tall. Stand up, then press {interact}.',
   tut_lowpipe: 'Too tall for the pipe. Press {form} to fall to pieces.',
   tut_step: 'Too short for the step. Press {form} to stand up, then jump.',
-  tut_wing: 'In the air, press {jump} again. Standing tall, HOLD {jump} to glide.',
+  tut_wing: 'In the air, press {jump} again. Stand and hold {jump} to glide. Release just above the floor and press {attack} with movement neutral for Heel Drop.',
   tut_updraft: 'Glide into the updraft to rise.',
-  tut_heart: 'Press {ability} near heart locks and loose things. They come when you call.',
+  tut_heart: 'Press {ability} near a lock, loose part or pest. A drawn-in pest makes a fine bowling ball. Roll into it at speed.',
   ac_tut_grip: 'Your arms are attached while standing. Use {interact} beside the striped timber handle, then {move} along its runners. Press {interact} or {form} to let go.',
   tut_rail: 'On the Franken Line: pick each fork with {fork} before you reach it. {jump} hops the cart.',
-  tut_lock: 'Hold {lock} to keep the camera on a boss.',
+  tut_lock: '{lockGesture} to keep the camera on a boss.',
   tut_block: 'Roll into a block to push it. Buttons do not care who is heavy.',
 };
 
@@ -213,7 +225,7 @@ export const DIALOGUE: Record<string, Line[]> = {
   ],
   bat_friend: [
     { who: 'Nose Fur Alpha 2', text: 'Flight instructor log: student glides adequately. Student still does not laugh at my name. Logging this as "grief".' },
-    { who: 'Nose Fur Alpha 2', text: 'The overlook on the works faces The Big Finish. With a wing, the north ledge is reachable again. You used to sulk there. I timed it.' },
+    { who: 'Nose Fur Alpha 2', text: 'Take the upper seats on the wash road back to The Big Finish. The last stone lip points at the north ledge. Hold Jump on the way down. You used to sulk there. I timed it.' },
   ],
   lilith_intro: [
     { who: 'Lilith', text: 'Well, well. Look what Nose Fur Alpha 2 dragged in. Half a boyfriend.' },

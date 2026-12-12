@@ -1,9 +1,17 @@
+import { coastHeightsPassengerBoardInteract } from './coast-heights-passenger-board';
+import { worksPassengerBoardInteract } from './works-passenger-board';
+import { deadEndRailDiscoveryInteract, deadEndRailDiscoveryLines } from './dead-end-rail-discovery';
+import { deadEndTicketRoomInteract, restoreDeadEndTicketRoom } from './dead-end-ticket-room';
 // Game simulation: progression, interactables, encounters, rail, dialogue and saving.
 // No rendering or browser APIs in here, so the whole thing can be stepped headless in tests.
 import { Collider, Contact, makeBox, sphereVs, sphereBlocked, surfaceBelow } from './colliders';
 import { V3, v3, hyp, dist3, clamp, approach, rng, yawOf, angleApproach } from './math';
 import { Player, SimInput, emptyInput, Form, TUNE } from './player';
-import { AimTarget, assistedThrustYaw, clearThrustPath } from './combat';
+import { type AimTarget, selectThrustAim, clearThrustPath } from './combat';
+import { POKE_CONTACT, strikeLocalToWorld } from './strike-motor';
+import { beginCombatAttempt, finishCombatAttempt, noteCombatAim, noteCombatContact, resetCombatFeedback } from './combat-feedback';
+import { gbFinaleClaspTarget, gbFinalePokeReceiver } from './great-beyond-finale';
+import { resolveCampaign14EnemyContact, resetCampaign14Enemy, stepCampaign14Enemy, mayStartCampaign14EnemyTell } from './campaign14-enemies';
 import type { ActivityDef, DoorDef } from './expansion-types';
 import {
   Level, buildLevel, KILL_Y, zoneAt, CollectibleDef, GateDef, BlockDef, CheckpointDef, EnemyDef, OVERLOOK, YARD, BELFRY, HOLLOW, ZONE_NAMES,
@@ -13,17 +21,80 @@ import { CITY_WALK, SITES, SITE_LABEL, tendSite, tributaryObjective, type Site }
 import { countingRoomStatus, DOCK, DOCKED, tellerLine, TROLLEY } from './counting-room';
 import { AIRFLOW, CLUTCH, ROTOR, FREIGHT, SERVICE, SERVICE_CATCH, SOCKET, PRESS, WINCH, conveyor, industrialObjective } from './industrial';
 import { GripSystem } from './grip';
-import { backhandStrike } from './arms-combat';
+import type { DiveMode } from './dive';
+import { drainCombInteract, syncDrainComb } from './forest-drain-comb';
+import { boneAppetitPlatePassInteract, boneAppetitPlatePassGripAvailable } from './bone-appetit-plate-pass';
+import { pubCaskReturnGripAvailable } from './dead-end-pub-cask-return';
+import { rootwardGraftingInteract, rootwardGraftingLines } from './forest-rootward-grafting';
+import { moonTableLevelGripAvailable, syncMoonTableLevel } from './moon-table-level';
+import { moonChairShiftInteract, restoreMoonChairShift, stepMoonChairShift } from './moon-chair-shift';
+import { castingsReturnContains, castingsReturnBeltAt, resetCastingsReturnFork, stepCastingsReturnFork } from './industrial-castings-return';
+import { restoreForestCanopyHouse, stepForestCanopyHouse, forestCanopyHouseInteract } from './forest-canopy-house';
+import { guestLaunchDeck } from './coast-guest-launch';
+import { forestFieldKeepsakeInteract } from './forest-field-keepsake';
+import { withCoastShelfKeepsakeDive } from './coast-shelf-keepsake';
+import { withCoastBathingStepsDive, coastBathingStepsInteract, stepCoastBathingSteps, resetCoastBathingSteps } from './coast-bathing-steps';
+import { coastSpillwayDiveLookup } from './coast-service-spillway';
+import { lunarLampWalkInteract, lunarLampResidentTalk, restoreLunarLampWalk, LUNAR_LAMP_TALK_RANGE } from './moon-lamp-walk';
+import { deadEndWestBankInteract, deadEndWestBankResidentLines } from './dead-end-west-bank-interact';
+import { resetSortingFanTimber, sortingFanTimberInteract, stepSortingFanTimber } from './forest-sorting-fan-timber';
+import { deadEndCircuitInteract, deadEndCircuitResidentLines } from './dead-end-circuit-delivery';
+import { outboardWorksInteract } from './coast-outboard-salvage';
+import { outboardWithBaselineVolumeAt, restoreOutboardWorks } from './coast-outboard-works';
+import { coastDiveVolumeAt } from './coast-ballast-course';
 import { armsObjective } from './arms-grove';
 import { forestSettle, forestObjective, forestLines, forestHeart, forestInteract } from './forest-society';
+import { coastGuestBerthInteract } from './coast-guest-berth';
+import { millFreightInteract, resetMillFreight, stepMillFreight, syncMillFreight } from './forest-timber-mill-freight';
+import { moonFreightInteract, restoreMoonFreight, stepMoonFreight } from './moon-service-freight';
+import { moonCasinoTableInteract } from './moon-casino-table';
+import { timberMillObjective, timberMillSync, TIMBER_MILL_ZONE } from './forest-timber-mill';
+import { centralConcourseInteract, CENTRAL_CLERK, resetCentralConcourse } from './necropolis-central-concourse';
+import { necropolisResidenceCourtsInteract } from './necropolis-residence-courts';
+import { necropolisCourtHouseholdInteract, restoreNecropolisCourtHousehold, stepNecropolisCourtHousehold } from './necropolis-court-household';
+import { ARCHIVE_RESIDENT, necropolisArchiveInteract, restoreNecropolisArchive, stepNecropolisArchive } from './necropolis-archive';
+import { necropolisTrayLatchInteract, resetNecropolisTrayLatch, stepNecropolisTrayLatch } from './necropolis-tray-latch';
+import { parcelDepotLines, parcelDepotZone, parcelDispatchInteract, parcelDispatchObjective, PARCEL_DEPOT_DELIVERED, PARCEL_DISPATCH_ACTIVITY_ID, PARCEL_DISPATCHED, settleParcelDepot } from './necropolis-parcel-depot';
+import { timberCountryObjective, TIMBER_COUNTRY_ZONE } from './forest-timber-country';
 import { rootyardSync, rootyardLines, rootyardObjective } from './forest-rootyard';
 import { civicStatus, POSTAL_BOARD, POSTAL_ORDERS } from './civic';
-import { coastKitchenObjective, coastKitchenLines, coastKitchenStageReady } from './coast-kitchen';
+import { CHEF_BASTE_DIALOGUE_FOCUS, coastKitchenObjective, coastKitchenLines, coastKitchenStageReady } from './coast-kitchen';
 import { coastHotelInteract } from './coast-hotel';
-import { hnObjective, hnInteract, hnHeart } from './heights-nile';
+import { cryptBookGalleryInteract, restoreCryptBookGallery, stepCryptBookGallery } from './crypt-book-gallery';
+import { observatoryPublicNightInteract, resetObservatoryPublicNight } from './observatory-public-night';
+import { bigFinishAfterhouseGripAvailable } from './big-finish-afterhouse';
+import { sightingWalkInteract } from './great-beyond-sighting-walk';
+import { isOnWingdingRecovery, syncWingdingRecovery, wingdingRecoveryInteract } from './wingding-terrace-recovery';
+import { oldFlameCornerHeart, oldFlameCornerInteract, restoreOldFlameCorner, stepOldFlameCorner } from './old-flame-fighters-corner';
+import { belfryCableShopInteract, resetBelfryCableShop, stepBelfryCableShop } from './belfry-cable-shop';
+import { dryCaveGalleryInteract, DRY_GALLERY_KEEPER, resetDryCaveGallery } from './heights-dry-cave-gallery';
+import { forestSporeHouseInteract, resetForestSporeHouse, stepForestSporeHouse } from './forest-spore-house';
+import { forestTramTurnoutInteract, resetForestTramTurnout } from './forest-tram-turnout';
+import { resetWorldsEdgeGatehouse, syncWorldsEdgeGatehouse, worldsEdgeGatehouseInteract } from './worlds-edge-gatehouse';
+import { forestIntakePerchInteract } from './forest-intake-perch';
+import { forestClinicWaitingRoomInteract, stepForestClinicWaitingRoom, resetForestClinicWaitingRoom } from './forest-clinic-waiting-room';
+import { resetTowSiding, stepTowSiding } from './heights-tow-siding';
+import { resetResidenceDormer, stepResidenceDormer, residenceDormerInteract } from './dead-end-residence-dormer';
+import { deNilePublicChamberInteract, stepDeNilePublicChamber, resetDeNilePublicChamber } from './de-nile-public-chamber';
+import { deNileLinenPressInteract, stepDeNileLinenPress, syncDeNileLinenPress } from './de-nile-linen-press';
+import { nightCanteenInteract } from './great-beyond-night-canteen';
+import { hnObjective, hnInteract, hnHeart, HN_SHIFT } from './heights-nile';
+import { ALLOTMENT_FITTER_ID, allotmentFittingsInteract, restoreAllotmentFittings } from './dead-end-allotment-fittings';
+import { resetScaregroundPublicAttraction, stepScaregroundPublicAttraction, scaregroundPublicAttractionInteract, scaregroundPublicAttractionPokeReceiver } from './scareground-public-attraction';
+import { resetScaregroundPropStores, stepScaregroundPropStores, scaregroundPropStoresInteract } from './scareground-prop-stores';
+import { resetScaregroundBackstage, scaregroundBackstageInteract, stepScaregroundBackstage } from './scareground-backstage';
+import { resetScaregroundDispatchRoad, scaregroundDispatchRoadInteract, stepScaregroundDispatchRoad } from './scareground-dispatch-road';
 import {siObjective,siInteract,siStep,siRestore,siStation,siArrive} from './scareground-industrial';
 import { gbObjective, gbInteract, gbHeart, gbStep, gbRestore } from './great-beyond';
-import { RailSeg, railPos, STATIONS } from './rail';
+import { BIG_FINISH } from './dead-end-region-origin';
+import { deadEndHandbarrowInteract, resetDeadEndHandbarrows, stepDeadEndHandbarrows } from './dead-end-handbarrow';
+import { cartwrightWheelwrightLines, deadEndCartwrightInteract, resetDeadEndCartwright, stepDeadEndCartwright } from './dead-end-cartwright';
+import { chainYardInteract, resetChainYard } from './big-finish-chain-yard';
+import { deadEndArenaReturnInteract, restoreDeadEndArenaReturn } from './dead-end-region-arena-return';
+import { deadEndActiveRevisitInteract, deadEndActiveRevisitLines, observeDeadEndRevisitLanding } from './dead-end-active-revisits';
+import { deadEndWorkDirection } from './dead-end-work-rounds';
+import { deadEndDiscoveryInteract, isDeadEndRegionalResident, talkToDeadEndResident, deadEndExistingResidentRevisit } from './dead-end-region-residents';
+import { RailSeg, railPos, STATIONS, TERRACE_STATION, TERRACE_SPUR } from './rail';
 import { CART_COLLISION_BOXES, cartRiderLocal, cartPoint, cartPose } from './cart';
 import { KV, MemoryKV, SaveSession, SaveData, SCHEMA, loadSave, writeSave, clearSave, LoadStatus } from './save';
 import { BONES, SKILLS, DIALOGUE, LORE, TUTORIALS, Line, SkillDef } from '../data/defs';
@@ -59,7 +130,7 @@ const LANDING_MARGIN = 0.08;
 const CHECKPOINT_OUTSIDE: Record<string, string> = {
   cp_crypt: 'cp_central', cp_counting_roof: 'cp_counting', gb_cp_approach: 'gb_cp_upper',
 };
-/** A saved post that still resumes in place, without its flag, when the player owns this capability (Pat, 8 Dec 2026).
+/** A saved post that still resumes in place, without its flag, when the player owns this capability (8 Dec 2026).
  * The Crypt platform is reached by Wing before the permit; the canal shelf steps walk back to Central. */
 const CHECKPOINT_KEPT_WITH: Record<string, string> = { cp_crypt: 'glide' };
 
@@ -106,16 +177,23 @@ export class Game implements BossHost {
   deadT = 0;
   textSpeed = 48;
   aimAssist = true;
+  diveAscentMode: DiveMode = 'hold-to-rise';
   legacyJank = defaultLegacyJank();
   activity: { id: string; stage: number; elapsed: number; leftGround?: boolean } | null = null;
+  carryingBerthSlats = false;
   hintCool = 0;
   hazardHot: Record<string, boolean> = {};
   crusherOff: Record<string, number> = {};
   bannerZone = '';
 
   constructor(kv?: KV) {
-    this.kv = new SaveSession(kv ?? new MemoryKV());
+    this.kv = kv instanceof SaveSession ? kv : new SaveSession(kv ?? new MemoryKV());
     this.level = buildLevel();
+    this.player.diveAdapter = {
+      volumeAt: withCoastShelfKeepsakeDive(this.level, withCoastBathingStepsDive(this.level,
+        coastSpillwayDiveLookup(this.level, outboardWithBaselineVolumeAt(this.level, coastDiveVolumeAt)))),
+      modeForEntry: () => this.diveAscentMode,
+    };
     this.grips = new GripSystem(this.level.gripTargets);
     this.cols = [...this.level.colliders, ...this.cartSolids];
     this.bosses = { francis: new Francis(), bat: new Bat(), lilith: new Lilith() };
@@ -130,6 +208,9 @@ export class Game implements BossHost {
 
   // ───────────────────────── setup / persistence ─────────────────────────
   private resetRuntime() {
+    restoreLunarLampWalk(this);
+    restoreMoonChairShift(this);
+    resetCombatFeedback(this);
     const L = this.level;
     // every session starts from the same random sequence, so a second New Game or Continue on the same page
     // plays out exactly like a first one (found when an in-app replay on a used page drifted from its tape)
@@ -142,6 +223,7 @@ export class Game implements BossHost {
     this.broken.clear();
     for (const c of L.crates) c.col.on = true;
     for (const g of L.gates) { this.gateAmt[g.id] = 0; for (const c of g.cols) c.on = true; }
+    resetWorldsEdgeGatehouse(this);
     for (const p of L.plates) this.plateDown[p.id] = false;
     for (const b of this.bossList) b.reset();
     this.drops.length = 0;
@@ -150,14 +232,52 @@ export class Game implements BossHost {
     this.player.resetTransient(); this.fleeT = 0;
     gbRestore(this,true);
     siRestore(this);
+    restoreDeadEndArenaReturn(this);
+    resetChainYard(this);
+    restoreDeadEndTicketRoom(this);
+    restoreNecropolisArchive(this);
+    resetCentralConcourse(this);
+    resetDryCaveGallery(this);
+    resetBelfryCableShop(this);
+    resetCoastBathingSteps(this);
+    resetResidenceDormer(this);
+    resetObservatoryPublicNight(this);
+    resetCastingsReturnFork(this);
+    restoreOldFlameCorner(this);
+    restoreCryptBookGallery(this);
+    resetForestClinicWaitingRoom(this);
+    resetForestSporeHouse(this);
+    resetForestTramTurnout(this);
+    restoreForestCanopyHouse(this);
+    restoreNecropolisCourtHousehold(this);
+    restoreAllotmentFittings(this);
+    resetScaregroundBackstage(this);
+    resetScaregroundPropStores(this);
+    resetScaregroundPublicAttraction(this);
+    resetScaregroundDispatchRoad(this);
+    syncDeNileLinenPress(this);
+    resetDeNilePublicChamber(this);
+    resetNecropolisTrayLatch(this);
     this.grips.reset(this.flags);
+    syncMoonTableLevel(this);
+    this.resetCargo();
     this.activity = null;
     this.events.length = 0;
   }
 
+  private resetCargo() {
+    resetTowSiding(this);
+    this.carryingBerthSlats = false;
+    resetMillFreight(this);
+    resetSortingFanTimber(this);
+    resetDeadEndHandbarrows(this);
+    resetDeadEndCartwright(this);
+    restoreMoonFreight(this);
+  }
+
   hasSave(): boolean { const r = loadSave(this.kv); this.loadStatus = r.status; return !!r.data; }
 
-  newGame() {
+  newGame(replace = false) {
     this.bones = new Set(['ribcage', 'pelvis']); this.skills.clear(); this.defeated.clear(); this.stations.clear();
     this.collected.clear(); this.lore.clear(); this.tutorials.clear(); this.flags.clear();
     this.checkpointId = 'cp_spawn'; this.sliceComplete = false; this.playTime = 0;
@@ -168,7 +288,7 @@ export class Game implements BossHost {
     this.recomputeCaps();
     this.refreshWorld(true);
     this.zone = 'arena'; this.bannerZone = '';
-    this.save();
+    this.save(replace);
     this.mode = 'cutscene'; this.cutscene = { id: 'opening', t: 0, dur: 11 };
     this.emit({ t: 'cutscene', id: 'opening' });
   }
@@ -250,7 +370,11 @@ export class Game implements BossHost {
   }
 
   private refreshWorld(snap: boolean) {
-    forestSettle(this); rootyardSync(this);
+    syncWingdingRecovery(this);
+    restoreOutboardWorks(this.level, this.flags);
+    forestSettle(this);
+    this.settleRegionalLoads();
+    syncMillFreight(this);
     for (const c of this.level.crates) {
       if (this.flags.has('broken:' + c.id)) { this.broken.add(c.id); c.col.on = false; }
     }
@@ -268,8 +392,8 @@ export class Game implements BossHost {
       form: this.player.form, maxHealth: this.player.maxHealth, playTime: Math.round(this.playTime),
     };
   }
-  save(): boolean {
-    const ok = writeSave(this.kv, this.serialize());
+  save(replace = false): boolean {
+    const ok = writeSave(this.kv, this.serialize(), replace);
     this.saveFailed = !ok;
     if (!ok) this.emit({ t: 'toast', text: this.kv instanceof SaveSession && this.kv.conflicted
       ? 'Another tab changed this save. This tab cannot save. Reload to continue the saved progress; unsaved changes here will be lost.'
@@ -308,8 +432,20 @@ export class Game implements BossHost {
 
   /** One-line nudge toward the next step, shown in the pause menu. Derived from progress, never stored. */
   objective(): string {
+    const localRound = this.activity && deadEndWorkDirection(this.activity.id, this.activity.stage);
+    if (localRound) return localRound;
+    const dispatch = parcelDispatchObjective(this);
+    if (dispatch) return dispatch;
+    if (this.carryingBerthSlats) return 'Carry the slats east along the tide walk. The parts rack is inside Berth Six.';
+    if (this.zone === TIMBER_MILL_ZONE) return timberMillObjective(this.flags);
+    if (this.zone === 'civic' && parcelDepotZone(this.player.pos)) return this.flags.has(PARCEL_DEPOT_DELIVERED)
+      ? (this.flags.has(PARCEL_DISPATCHED) ? 'Low Yard Repairs has its parcel. The public street and west service ramp are open.'
+        : 'A repair parcel waits on the outgoing shelf. Compare its tag with the upstairs Receiving docket.')
+      : 'The returns examiner keeps a crate on the sorting rails. From the brass mark, use Heart On to pull it onto the acceptance plate.';
+    if (this.zone === TIMBER_COUNTRY_ZONE) return timberCountryObjective(this.flags);
     const scareground=siObjective(this);if(scareground)return scareground;
     if (this.zone === 'ac_rootyard') return rootyardObjective(this.flags);
+    if (this.zone === 'moon_casino') return 'Cross the casino floor to the chair beside the house desk for the appointment deck. The exterior landing returns to the Observatory.';
     const beyond = gbObjective(this); if (beyond) return beyond;
     if (this.zone === 'ac_grove') return forestObjective(this.bones,this.flags,this.collected) ?? armsObjective(this.bones,this.flags);
     if (this.zone === 'ck_pair') return coastKitchenObjective(this.flags, this.player.caps);
@@ -320,6 +456,8 @@ export class Game implements BossHost {
       ? 'The repaired freight winch now links this Yard directly to the Works. Use either landing to travel.'
       : this.flags.has(CLUTCH) ? 'Fit the magnetic clutch to the freight winch on the east side of Francis\'s Yard.' : 'The fitting line in Industrial Reanimation supplies a clutch for the Yard freight winch. Its entrance is on the west side of this Yard.';
     if (this.zone === 'counting') return countingRoomStatus(this.flags);
+    if (this.zone === 'civic' && this.player.caps.has('ac_grip') && !this.flags.has('gb_upper_reached')) return 'With your original arms back, take the night chair near Central to the Great Beyond. The north cart street leads to the repair hall and its two-handed sorting bridge.';
+    if (this.zone === 'tributary' && this.player.caps.has('ac_grip')) return 'The timber landing returns to the Crypt. Cross back to Central for the night chair to the Observatory, or climb east from the crown for the Crossed Stems skid road.';
     if (this.zone === 'tributary' || (this.zone === 'financial' && this.flags.has('wood_crown'))) return tributaryObjective(this.flags);
     if (this.zone === 'financial' && this.flags.has('civic_permit') && this.player.caps.has('heart')) return 'A timber run leaves from the Crypt platform for Mourning Wood. Look for the landing south of the bank steps.';
     if (['civic', 'financial', 'office'].includes(this.zone)) return civicStatus(this.flags);
@@ -330,7 +468,7 @@ export class Game implements BossHost {
     if (!this.bones.has('lumbar')) return 'There is a piece of you up on the rubble in The Big Finish. Take the ramp and bounce the gap.';
     if (!this.flags.has('gong_arena')) return 'Rev up and smash the rubble by the east wall, then ring the bell behind it.';
     if (!this.bones.has('sword')) return 'The east gate is open. Something pointy is stuck in a stone on the causeway.';
-    if (!this.defeated.has('francis')) return 'Francis is sulking in his yard, south of Dead End. Go and be caught. Or not caught.';
+    if (!this.defeated.has('francis')) return 'Follow the paved wash road to Dead End. Take the south street out of the old square for Francis’s yard.';
     if (!this.stations.has('stationB')) return 'The Franken Line is running. Board at Dead End station, on the east side of town.';
     if (!this.defeated.has('bat')) return 'Climb Belfry Works: fold up for the pipe, stand up for the step, mind the crushers. Nose Fur Alpha 2 is at the top.';
     if (!this.defeated.has('lilith')) return 'Wing it down the terraces from the Belfry to The Old Flame. Someone there is not happy with you.';
@@ -365,6 +503,8 @@ export class Game implements BossHost {
   hurtPlayer(fromX: number, fromZ: number, power = 6): boolean {
     const p = this.player;
     if (p.invuln > 0 || this.mode !== 'play' || this.deadT > 0) return false;
+    finishCombatAttempt(this, true);
+    p.cancelPendingPoke();
     p.health--; p.invuln = 1.0; p.hurtFlash = 1;
     p.knock(fromX, fromZ, power);
     this.sfx('hurt'); this.shake(0.6); this.emit({ t: 'rumble', a: 0.6 });
@@ -399,7 +539,12 @@ export class Game implements BossHost {
     p.teleport(spawn.x, spawn.y, spawn.z, spawnYaw);
   }
   respawn() {
+    resetScaregroundPublicAttraction(this);
+    resetDeNilePublicChamber(this);
+    resetCastingsReturnFork(this);
+    resetCombatFeedback(this);
     this.grips.release();
+    this.resetCargo();
     const p = this.player;
     this.activity = null;
     this.deadT = 0;
@@ -409,6 +554,7 @@ export class Game implements BossHost {
     p.form = 'torso'; p.r = TUNE.torsoR;
     for (const b of this.bossList) if (b.active) b.reset();
     this.updateGates(99);
+    resetWorldsEdgeGatehouse(this);
     for (const e of this.enemies) { e.alive = true; this.resetEnemy(e); }
     this.placeAtCheckpoint();
     if (wantUpright) p.setForm('upright', this.cols);
@@ -448,7 +594,7 @@ export class Game implements BossHost {
     for (const e of this.enemies) { e.prev.x = e.pos.x; e.prev.y = e.pos.y; e.prev.z = e.pos.z; }
     { const c = this.cart; c.prev.x = c.pos.x; c.prev.y = c.pos.y; c.prev.z = c.pos.z; c.prevHop = c.hopY; c.prevYaw = c.yaw; c.prevPitch = c.pitch; }
     for (const col of this.cartSolids) col.on = !this.cart.riding && this.flags.has('rail_unlocked');
-    if (this.mode !== 'play') this.player.cancelPendingPoke();
+    if (this.mode !== 'play') { this.player.cancelPendingPoke(); resetCombatFeedback(this); }
     if (this.mode === 'rail') { const p = this.player; p.prev.x = p.pos.x; p.prev.y = p.pos.y; p.prev.z = p.pos.z; }
     if (this.hintCool > 0) this.hintCool -= dt;
     this.updateGates(dt);
@@ -525,6 +671,7 @@ export class Game implements BossHost {
 
   // ───────────────────────── play ─────────────────────────
   private stepPlay(dt: number, inp: SimInput) {
+    syncWingdingRecovery(this);
     const p = this.player;
     if (this.deadT > 0) {
       this.deadT -= dt; this.settle(dt);
@@ -544,21 +691,50 @@ export class Game implements BossHost {
     inp = this.grips.input(p, inp);
     if (inp.form && this.bones.has('legs') && p.knockT <= 0) {
       const next: Form = p.form === 'torso' ? 'upright' : 'torso';
-      if (p.setForm(next, this.cols)) { this.sfx(next === 'upright' ? 'assemble' : 'collapse'); this.fx('bonehit', p.pos.x, p.pos.y, p.pos.z); }
+      if (p.setForm(next, this.cols)) { finishCombatAttempt(this, true); this.sfx(next === 'upright' ? 'assemble' : 'collapse'); this.fx('bonehit', p.pos.x, p.pos.y, p.pos.z); }
       else { this.sfx('deny'); this.hint('No room to stand up here.'); }
     }
-    const before = p.health;
-    p.step(dt, inp, this.cols, id => this.onPlayerSfx(id), yaw => this.aimThrust(yaw));
+    const diveBefore = p.diveState;
+    p.step(dt, inp, this.cols, id => this.onPlayerSfx(id), (yaw, context) => this.aimThrust(yaw, context.origin),
+      probe => this.receivesPoke(probe.origin, probe.manualYaw));
+    if (p.landedGliding) observeDeadEndRevisitLanding(this);
     const hauled = this.grips.step(p,dt,this.flags,id=>this.onPlayerSfx(id));
+    syncMoonTableLevel(this);
     if (hauled) { this.refreshWorld(false); this.save(); this.toast(hauled.reward); this.emit({t:'rumble',a:.3}); }
-    const belt = conveyor(p, inp, this.flags);
+    const belt = conveyor(p, inp, this.flags, castingsReturnBeltAt(p, this.flags));
+    stepCastingsReturnFork(this, dt, belt);
     if (belt) this.shove(Math.sign(belt), 0, Math.abs(belt) * dt);
-    void before;
+    const dive = p.diveState;
+    if (dive && !diveBefore) {
+      this.toast(dive.mode === 'hold-to-rise'
+        ? 'Ballast attached. Hold {jump} to rise. Release to settle.'
+        : 'Ballast attached. Tap {jump} to drop it and float up.');
+    } else if (diveBefore?.ballastAttached && dive && !dive.ballastAttached) {
+      this.toast('Ballast released. Steer toward a marked grade to walk ashore.');
+    }
 
     if (inp.ability && p.caps.has('heart') && p.heartCd <= 0) this.doHeart();
     this.updateBlocks(dt, inp);
-    this.updatePlates(); rootyardSync(this);
+    this.updatePlates();
+    this.settleRegionalLoads();
+    stepMillFreight(this, dt);
+    stepSortingFanTimber(this, dt);
+    stepNecropolisArchive(this, dt);
+    stepNecropolisCourtHousehold(this, dt);
+    stepMoonChairShift(this, dt);
+    stepForestClinicWaitingRoom(this, dt);
+    stepForestSporeHouse(this, dt);
+    stepBelfryCableShop(this, dt);
+    stepCoastBathingSteps(this, dt);
+    stepResidenceDormer(this, dt);
+    stepCryptBookGallery(this, dt);
+    stepNecropolisTrayLatch(this, dt);
+    stepDeadEndHandbarrows(this, dt);
+    stepDeadEndCartwright(this, dt);
+    stepMoonFreight(this, dt);
     this.hitChecks();
+    const attractionHit = stepScaregroundPublicAttraction(this, dt);
+    if (attractionHit) noteCombatContact(this, 'hit', attractionHit);
     this.updatePads();
     this.updateHazards();
     this.updateCheckpoints();
@@ -570,22 +746,40 @@ export class Game implements BossHost {
     this.updateInteract(inp);
     this.updateActivity(dt);
     gbStep(this,dt);
+    if (p.thrustT <= 0 && p.heelDescentT <= 0 && p.heelImpactT <= 0) finishCombatAttempt(this);
+    stepScaregroundBackstage(this, dt);
+    stepScaregroundPropStores(this, dt);
+    stepScaregroundDispatchRoad(this, dt);
     siStep(this,dt);
+    stepTowSiding(this,dt);
+    stepDeNileLinenPress(this,dt);
+    stepDeNilePublicChamber(this, dt);
+    stepForestCanopyHouse(this, dt);
+    stepOldFlameCorner(this, dt);
 
     if (p.pos.y < KILL_Y) { this.sfx('fall'); this.respawn(); this.toast('Mind the gap.'); }
-    const z = zoneAt(p.pos, this.zone);
+    const z = castingsReturnContains(this.level, p.pos) ? 'industrial'
+      : isOnWingdingRecovery(this) ? 'terraces' : zoneAt(p.pos, this.zone);
+    if (this.carryingBerthSlats && (z !== 'ck_pair' || p.diveState || this.mode === 'rail')) {
+      this.carryingBerthSlats = false;
+      this.toast('The loose slats are back at the Receiving gauge.');
+    }
     if (z !== this.zone) { this.zone = z; }
     if (this.zone !== this.bannerZone) { this.bannerZone = this.zone; this.emit({ t: 'zone', id: this.zone, text: ZONE_NAMES[this.zone] }); }
   }
 
   private onPlayerSfx(id: string) {
     const p = this.player;
+    if (id === 'thrust') beginCombatAttempt(this, 'poke');
+    if (id === 'ac_backhand') beginCombatAttempt(this, 'backhand');
+    if (id === 'heel_drop') beginCombatAttempt(this, 'heel_drop');
+    if (id === 'heel_land') this.fx('dust', p.pos.x, p.pos.y - p.r + .1, p.pos.z);
     this.sfx(id, p.pos.x, p.pos.y, p.pos.z);
     if (id === 'land') this.fx('dust', p.pos.x, p.pos.y - p.r + 0.1, p.pos.z);
     if (id === 'rev_go') { this.fx('dust', p.pos.x, p.pos.y - p.r + 0.1, p.pos.z); this.emit({ t: 'rumble', a: 0.3 }); }
     if (id === 'flap') this.fx('feather', p.pos.x, p.pos.y + 0.6, p.pos.z);
   }
-  private hint(text: string) { if (this.hintCool <= 0) { this.toast(text); this.hintCool = 2.5; } }
+  hint(text: string) { if (this.hintCool <= 0) { this.toast(text); this.hintCool = 2.5; } }
 
   // ───────────────────────── gates / plates / blocks ─────────────────────────
   gateWantsOpen(g: GateDef): boolean {
@@ -608,6 +802,14 @@ export class Game implements BossHost {
       const on = amt < 0.6;
       for (const c of g.cols) c.on = on;
     }
+    syncWorldsEdgeGatehouse(this, dt);
+  }
+
+  private settleRegionalLoads() {
+    rootyardSync(this);
+    settleParcelDepot(this);
+    timberMillSync(this);
+    syncDrainComb(this);
   }
 
   private updatePlates() {
@@ -669,81 +871,121 @@ export class Game implements BossHost {
     return v3(p.pos.x, p.pos.y + (p.form === 'upright' ? 0.5 : 0.1), p.pos.z);
   }
 
-  private aimThrust(yaw: number): number | undefined {
-    if (!this.aimAssist) return;
+  private receivesPoke(origin: V3, manualYaw: number): boolean {
+    if (gbFinalePokeReceiver(this, origin, manualYaw) || scaregroundPublicAttractionPokeReceiver(this, origin, manualYaw)) return true;
+    const center = strikeLocalToWorld(origin, manualYaw, v3(0, 0, POKE_CONTACT.forward));
+    return this.level.crates.some(cr => cr.kind === 'bramble' && !this.broken.has(cr.id)
+      && sphereVs(cr.col, center.x, center.y, center.z, POKE_CONTACT.radius, _c)
+      && clearThrustPath(this.cols, origin, center, cr.col.id)
+      && clearThrustPath(this.cols, origin, cr.col.c, cr.col.id)
+      && clearThrustPath(this.cols, center, cr.col.c, cr.col.id));
+  }
+
+  private aimThrust(yaw: number, origin: V3): number | undefined {
     const targets: AimTarget[] = [];
-    for (const e of this.enemies) if (e.alive && this.enemyActive(e)) targets.push({ pos: v3(e.pos.x, e.pos.y + 0.4, e.pos.z) });
-    for (const b of this.bossList) if (b.active && b.vulnerable && !(b as any).hidden) targets.push({ pos: v3(b.pos.x, b.pos.y + (b.id === 'bat' ? 0 : 1.1), b.pos.z) });
-    for (const c of this.level.crates) if (!this.broken.has(c.id)) targets.push({ pos: c.col.c, colliderId: c.col.id });
-    for (const g of this.level.gongs) if (!this.flags.has(g.flag)) targets.push({ pos: g.pos });
-    return assistedThrustYaw(this.thrustOrigin(), yaw, targets, this.cols);
+    if (!this.aimAssist || this.receivesPoke(origin, yaw)) {
+      noteCombatAim(this, undefined);
+      return;
+    }
+    for (const e of this.enemies) if (e.alive && this.enemyActive(e) && e.state !== 'bowled') {
+      targets.push({ pos: v3(e.pos.x, e.pos.y + .4, e.pos.z), kind: 'threat' });
+    }
+    for (const b of this.bossList) if (b.active && b.vulnerable && !('hidden' in b && b.hidden)) {
+      targets.push({ pos: v3(b.pos.x, b.pos.y + (b.id === 'bat' ? 0 : 1.1), b.pos.z), kind: 'threat' });
+    }
+    for (const cr of this.level.crates) if (!this.broken.has(cr.id)) {
+      targets.push({ pos: cr.col.c, colliderId: cr.col.id, kind: 'object' });
+    }
+    for (const g of this.level.gongs) if (!this.flags.has(g.flag)) targets.push({ pos: g.pos, kind: 'object' });
+    const clasp = gbFinaleClaspTarget(this);
+    if (clasp) targets.push({ pos: clasp.pos, kind: 'object' });
+    const aim = selectThrustAim(origin, yaw, targets, this.cols, POKE_CONTACT.forward);
+    noteCombatAim(this, aim);
+    return aim?.yaw;
   }
 
   private hitChecks() {
-    const p = this.player;
-    const fx = Math.sin(p.yaw), fz = Math.cos(p.yaw);
-    const hand = p.strikeKind === 'backhand' ? backhandStrike(p.pos, p.yaw, p.thrustT) : null;
-    const thrust = p.thrustT > 0 && (!hand || hand.active);
-    const ram = p.isRamming();
-    if (!thrust && !ram) {
-      // a plain roll still rings a gong if you hit it with some speed
-      if (p.speedH() > 3.5) for (const g of this.level.gongs) if (!this.flags.has(g.flag) && dist3(p.pos, g.pos) < p.r + 0.8) this.ringGong(g.id);
-      return;
-    }
-    const tx = hand ? hand.center.x : p.pos.x + fx * 1.15;
-    const ty = hand ? hand.center.y : p.pos.y + (p.form === 'upright' ? 0.5 : 0.1);
-    const tz = hand ? hand.center.z : p.pos.z + fz * 1.15;
-    const tR = hand ? hand.radius : 1.0;
-    const origin = hand ? hand.origin : this.thrustOrigin();
-    const sp = p.speedH() || 1;
-    const vx = p.vel.x / sp, vz = p.vel.z / sp;
-
+    const p = this.player, strike = p.strikeContact(), ram = p.isRamming();
+    if (!strike && !ram && p.speedH() <= 3.5) return;
+    const openStrike = !!strike && clearThrustPath(this.cols, strike.origin, strike.center);
+    const reaches = (target: V3, radius: number) => openStrike && !!strike && dist3(strike.center, target) < strike.radius + radius
+      && clearThrustPath(this.cols, strike.origin, target) && clearThrustPath(this.cols, strike.center, target);
+    const bodyReaches = (target: V3, radius: number) => dist3(p.pos, target) < p.r + radius
+      && clearThrustPath(this.cols, p.pos, target);
+    const speed = p.speedH() || 1;
+    const nose = v3(p.pos.x + p.vel.x / speed * .3, p.pos.y, p.pos.z + p.vel.z / speed * .3);
     for (const cr of this.level.crates) {
       if (this.broken.has(cr.id)) continue;
-      const allowThrust = thrust && (!hand || cr.kind !== 'bramble');
-      const allowRam = ram && cr.kind !== 'bramble';
-      let hit = false;
-      if (allowThrust && sphereVs(cr.col, tx, ty, tz, tR, _c) && clearThrustPath(this.cols, origin, cr.col.c, cr.col.id)) hit = true;
-      if (!hit && allowRam && sphereVs(cr.col, p.pos.x + vx * 0.3, p.pos.y, p.pos.z + vz * 0.3, p.r + 0.3, _c)) hit = true;
-      if (hit) this.breakCrate(cr.id);
-      else if (ram && cr.kind === 'bramble' && sphereVs(cr.col, p.pos.x + vx * 0.3, p.pos.y, p.pos.z + vz * 0.3, p.r + 0.2, _c)) this.hint('Brambles shrug off rolling. Something pointy, perhaps.');
+      const blade = strike && (cr.kind !== 'bramble' || strike.kind === 'poke')
+        && sphereVs(cr.col, strike.center.x, strike.center.y, strike.center.z, strike.radius, _c)
+        && clearThrustPath(this.cols, strike.origin, strike.center, cr.col.id)
+        && clearThrustPath(this.cols, strike.origin, cr.col.c, cr.col.id)
+        && clearThrustPath(this.cols, strike.center, cr.col.c, cr.col.id);
+      const body = ram && sphereVs(cr.col, nose.x, nose.y, nose.z, p.r + .3, _c)
+        && clearThrustPath(this.cols, p.pos, cr.col.c, cr.col.id);
+      if (blade || (body && cr.kind !== 'bramble')) {
+        this.breakCrate(cr.id);
+        noteCombatContact(this, 'hit', blade ? strike!.kind : 'ram');
+      } else if (body && cr.kind === 'bramble') {
+        noteCombatContact(this, 'blocked', 'ram');
+        this.hint('Brambles shrug off rolling. Something pointy, perhaps.');
+      }
     }
     for (const g of this.level.gongs) {
       if (this.flags.has(g.flag)) continue;
-      if ((thrust && Math.hypot(tx - g.pos.x, ty - g.pos.y, tz - g.pos.z) < tR + 0.7 && clearThrustPath(this.cols, origin, g.pos)) || dist3(p.pos, g.pos) < p.r + 0.9) this.ringGong(g.id);
+      const blade = reaches(g.pos, .7);
+      if (blade || (p.speedH() > 3.5 && bodyReaches(g.pos, .8))) {
+        this.ringGong(g.id);
+        if (blade || ram) noteCombatContact(this, 'hit', blade ? strike!.kind : 'ram');
+      }
     }
+    if (!strike && !ram) return;
     for (const e of this.enemies) {
-      if (!e.alive || !this.enemyActive(e)) continue;
-      const ey = e.pos.y + 0.4;
-      const hit = (thrust && Math.hypot(tx - e.pos.x, ty - ey, tz - e.pos.z) < tR + 0.6 && clearThrustPath(this.cols, origin, v3(e.pos.x, ey, e.pos.z)))
-        || (ram && Math.hypot(p.pos.x - e.pos.x, p.pos.y - ey, p.pos.z - e.pos.z) < p.r + 0.75);
-      if (hit) this.killEnemy(e);
+      if (!e.alive || !this.enemyActive(e) || e.state === 'bowled') continue;
+      const center = v3(e.pos.x, e.pos.y + .4, e.pos.z);
+      const swung = strike && !p.thrustHit.has(e.def.id) && reaches(center, .6) ? strike : null;
+      const body = !swung && ram && bodyReaches(center, .75);
+      if (!swung && !body) continue;
+      const move = swung?.kind ?? 'ram';
+      const clean = resolveCampaign14EnemyContact(this, e, body, swung?.kind ?? null, swung?.origin ?? p.pos);
+      if (swung) p.thrustHit.add(e.def.id);
+      noteCombatContact(this, clean ? 'hit' : 'blocked', move);
+      if (clean) {
+        if (swung) p.preserveStrikeExit(center, swung.kind);
+        if (body && p.speedH() >= 3.5 && e.state === 'stun' && p.caps.has('heart')) this.bowlEnemy(e);
+        else this.killEnemy(e);
+      } else if (body) {
+        p.knock(e.pos.x, e.pos.z, 4);
+        p.knockT = .14; p.boostT = 0;
+      }
     }
     const lil = this.bosses.lilith;
-    if (thrust && lil.kisses.length) {
-      if (!hand) lil.popKisses(tx, ty, tz, tR, this);
-      else for (let i = lil.kisses.length - 1; i >= 0; i--) {
-        const k = lil.kisses[i];
-        if (Math.hypot(k.x - tx, k.y - ty, k.z - tz) < tR + .5 && clearThrustPath(this.cols, origin, k)) {
-          this.fx('heartpop', k.x, k.y, k.z); this.sfx('pop', k.x, k.y, k.z); lil.kisses.splice(i, 1);
-        }
-      }
+    if (openStrike && strike && strike.kind !== 'heel_drop' && lil.kisses.length) {
+      const count = lil.kisses.length;
+      lil.popKisses(strike.center.x, strike.center.y, strike.center.z, strike.radius, this, strike.origin);
+      if (lil.kisses.length < count) noteCombatContact(this, 'hit', strike.kind);
     }
     for (const b of this.bossList) {
-      if (!b.active || b.state === 'hurt') continue;
-      if ((b as any).hidden) continue;
-      const by = b.pos.y + (b.id === 'bat' ? 0 : 1.1);
-      const key = b.id;
-      let hit = false;
-      if (thrust && !p.thrustHit.has(key) && Math.hypot(tx - b.pos.x, (ty - by) * 0.6, tz - b.pos.z) < tR + b.hitR && clearThrustPath(this.cols, origin, v3(b.pos.x, by, b.pos.z))) hit = true;
-      if (!hit && ram && Math.hypot(p.pos.x - b.pos.x, (p.pos.y - by) * 0.6, p.pos.z - b.pos.z) < p.r + b.hitR + 0.15) hit = true;
-      if (hit) {
-        p.thrustHit.add(key);
-        const res = b.takeHit(this);
-        // bounce off either way; a clean hit also grants a moment of safety
-        p.knock(b.pos.x, b.pos.z, 5.5); p.vel.y = 4.5; p.knockT = 0.18; p.boostT = 0;
-        if (res === 'hit') { p.invuln = Math.max(p.invuln, 0.8); this.emit({ t: 'rumble', a: 0.5 }); this.emit({ t: 'pokehit' }); }
-      }
+      if (!b.active || b.state === 'hurt' || ('hidden' in b && b.hidden)) continue;
+      const target = v3(b.pos.x, b.pos.y + (b.id === 'bat' ? 0 : 1.1), b.pos.z);
+      const weapon = strike && !p.thrustHit.has(b.id) && reaches(target, b.hitR);
+      const body = !weapon && ram && p.knockT <= 0 && bodyReaches(target, b.hitR + .15);
+      if (!weapon && !body) continue;
+      if (weapon) p.thrustHit.add(b.id);
+      const result = b.takeHit(this);
+      noteCombatContact(this, result === 'hit' ? 'hit' : 'blocked', weapon ? strike!.kind : 'ram', body ? .5 : .32);
+      if (body || result === 'block') {
+        p.knock(b.pos.x, b.pos.z, body ? 5.5 : 2.1);
+        p.vel.y = body ? 4.5 : 1;
+        p.knockT = body ? .18 : .10;
+        p.boostT = 0;
+      } else if (weapon) p.preserveStrikeExit(target, strike!.kind);
+      if (result === 'hit') p.invuln = Math.max(p.invuln, .8);
+    }
+    if (strike && !p.thrustHit.has('solid') && !openStrike && !clearThrustPath(this.cols, strike.origin, strike.center)) {
+      p.thrustHit.add('solid');
+      noteCombatContact(this, 'blocked', strike.kind);
+      this.sfx('clang', strike.origin.x, strike.origin.y, strike.origin.z);
     }
   }
 
@@ -771,7 +1013,6 @@ export class Game implements BossHost {
 
   private killEnemy(e: EnemyState) {
     e.alive = false;
-    this.emit({ t: 'pokehit' }); this.emit({ t: 'rumble', a: 0.2 });
     this.sfx('enemy_die', e.pos.x, e.pos.y, e.pos.z); this.fx('debris', e.pos.x, e.pos.y + 0.4, e.pos.z);
     if (this.player.health < this.player.maxHealth) this.drops.push({ pos: v3(e.pos.x, e.pos.y + 0.7, e.pos.z), life: 12, pull: false });
   }
@@ -872,6 +1113,7 @@ export class Game implements BossHost {
   enemyActive(e: EnemyState): boolean { return !e.def.needFlag || this.flags.has(e.def.needFlag); }
 
   private resetEnemy(e: EnemyState) {
+    resetCampaign14Enemy(e);
     e.pos = { ...e.def.home };
     e.prev = { ...e.pos };
     e.state = 'idle'; e.t = 1; e.vx = 0; e.vz = 0; e.hop = 0; e.yaw = 0;
@@ -895,12 +1137,47 @@ export class Game implements BossHost {
     const gy = surfaceBelow(this.cols, x, e.pos.y + 0.4, z, 1.2);
     return gy !== null && Math.abs(gy - e.pos.y) < 0.35;
   }
+  private bowlEnemy(e: EnemyState) {
+    const p = this.player, speed = p.speedH();
+    e.state = 'bowled'; e.t = .48;
+    const carry = Math.min(speed, 12) / speed;
+    e.vx = p.vel.x * carry; e.vz = p.vel.z * carry;
+    e.yaw = yawOf(e.vx, e.vz);
+    this.sfx('bone_bowl', e.pos.x, e.pos.y, e.pos.z);
+  }
+
+  private stepBowledEnemy(e: EnemyState, dt: number) {
+    const travel = Math.min(dt, e.t);
+    const steps = Math.max(1, Math.ceil(hyp(e.vx, e.vz) * travel / .18));
+    for (let i = 0; i < steps; i++) {
+      const x = e.pos.x + e.vx * travel / steps, z = e.pos.z + e.vz * travel / steps;
+      if (!this.pestCanBe(e, x, z)) { this.killEnemy(e); return; }
+      const floor = surfaceBelow(this.cols, x, e.pos.y + .4, z, 1.2);
+      if (floor === null) { this.killEnemy(e); return; }
+      e.pos = v3(x, floor, z);
+      const center = v3(x, floor + .45, z);
+      for (const other of this.enemies) {
+        if (other === e || !other.alive || other.state === 'bowled' || !this.enemyActive(other)) continue;
+        const target = v3(other.pos.x, other.pos.y + .45, other.pos.z);
+        if (dist3(center, target) >= .93 || !clearThrustPath(this.cols, center, target)) continue;
+        if (resolveCampaign14EnemyContact(this, other, true, null, center)) this.killEnemy(other);
+        this.killEnemy(e); return;
+      }
+    }
+    e.t -= dt;
+    if (e.t <= 0) this.killEnemy(e);
+  }
+
   private updateEnemies(dt: number) {
     const p = this.player;
     const cp = this.level.checkpoints.find(c => c.id === this.checkpointId);
     const safe = !!cp && this.insideCheckpointShelter(cp, p.pos.x, p.pos.y - p.r, p.pos.z);
+    const clearLine = (a: V3, b: V3) => this.clearLine(a, b);
+    const hurt = (x: number, z: number, power: number) => this.hurtPlayer(x, z, power);
     for (const e of this.enemies) {
       if (!e.alive || !this.enemyActive(e)) continue;
+      if (e.state === 'bowled') { this.stepBowledEnemy(e, dt); continue; }
+      if (stepCampaign14Enemy(this, e, dt, safe, clearLine, hurt)) continue;
       if (safe && (e.state === 'tele' || e.state === 'lunge')) {
         e.state = 'recover'; e.t = 1.1; e.vx = 0; e.vz = 0;
       }
@@ -910,7 +1187,7 @@ export class Game implements BossHost {
       switch (e.state) {
         case 'idle': {
           e.t -= dt;
-          if (near) { e.state = 'tele'; e.t = 0.65; this.sfx('enemy_tele', e.pos.x, e.pos.y, e.pos.z); break; }
+          if (near && mayStartCampaign14EnemyTell(this, e, clearLine)) { e.state = 'tele'; e.t = 0.65; this.sfx('enemy_tele', e.pos.x, e.pos.y, e.pos.z); break; }
           if (e.t <= 0) {
             const a = this.rand() * Math.PI * 2;
             e.vx = Math.sin(a) * 1.2; e.vz = Math.cos(a) * 1.2; e.t = 1 + this.rand() * 1.5;
@@ -1081,8 +1358,8 @@ export class Game implements BossHost {
     this.bossTrigger(this.bosses.bat, 8.2);
     this.bossTrigger(this.bosses.lilith, 8.0);
 
-    if (!this.tutorials.has('tut_bounce') && hyp(p.pos.x + 2, p.pos.z - 8) < 4) this.tut('tut_bounce');
-    if (!this.tutorials.has('tut_block') && hyp(p.pos.x + 12, p.pos.z - 2.5) < 3) this.tut('tut_block');
+    if (!this.tutorials.has('tut_bounce') && hyp(p.pos.x - BIG_FINISH.x + 2, p.pos.z - BIG_FINISH.z - 8) < 4) this.tut('tut_bounce');
+    if (!this.tutorials.has('tut_block') && hyp(p.pos.x - BIG_FINISH.x + 12, p.pos.z - BIG_FINISH.z - 2.5) < 3) this.tut('tut_block');
     if (this.bones.has('legs')) {
       if (p.form === 'upright' && p.pos.x > 7.6 && p.pos.x < 11 && Math.abs(p.pos.z + 50) < 2.4 && p.pos.y > 13) this.tut('tut_lowpipe');
       if (p.form === 'torso' && p.pos.x > -5 && p.pos.x < -2.6 && p.pos.z < -39 && p.pos.y > 13 && p.pos.y < 15) this.tut('tut_step');
@@ -1132,7 +1409,10 @@ export class Game implements BossHost {
     }
     run.elapsed += dt;
     if ((def.seconds && run.elapsed > def.seconds) || this.activeBoss() || zoneAt(this.player.pos, this.zone) !== def.zone) {
-      this.activity = null; this.toast('Practice paused. Start at the first marker whenever you like.'); return;
+      this.activity = null;
+      this.toast(def.id === PARCEL_DISPATCH_ACTIVITY_ID ? 'The repair parcel is back on the outgoing shelf.'
+        : 'Practice paused. Start at the first marker whenever you like.');
+      return;
     }
     if (!coastKitchenStageReady(def.id, run.stage, this.hazardHot)) return;
     const target = def.stages[run.stage], p = this.player;
@@ -1143,7 +1423,12 @@ export class Game implements BossHost {
       || !this.clearLine(p.pos, v3(target.pos.x, target.pos.y + p.r, target.pos.z), 0.1)) return;
     this.fx('ring', target.pos.x, target.pos.y + 0.5, target.pos.z); this.sfx('frag');
     run.stage++;
-    if (run.stage < def.stages.length) return;
+    if (run.stage < def.stages.length) {
+      const cue = deadEndWorkDirection(def.id, run.stage);
+      if (cue) this.toast(cue);
+      if (def.id === PARCEL_DISPATCH_ACTIVITY_ID) this.toast(parcelDispatchObjective(this)!);
+      return;
+    }
     this.activity = null;
     const fresh = !this.flags.has(def.flag);
     this.flags.add(def.flag); p.health = p.maxHealth;
@@ -1159,8 +1444,10 @@ export class Game implements BossHost {
     if (this.checkpointLanding(door.to) === null) { this.hint('The landing is blocked. Try again once it is clear.'); this.sfx('deny'); return false; }
     const p = this.player, wasStanding = p.form === 'upright';
     this.grips.release();
+    this.resetCargo();
     this.activity = null; this.prompt = null; p.resetTransient(); p.form = 'torso'; p.r = TUNE.torsoR;
     this.checkpointId = door.checkpoint;
+    resetCombatFeedback(this);
     p.teleport(door.to.x, door.to.y + p.r + LANDING_MARGIN, door.to.z, door.yaw);
     if (wasStanding) p.setForm('upright', this.cols);
     p.invuln = RESPAWN_GRACE;
@@ -1177,7 +1464,10 @@ export class Game implements BossHost {
   }
 
   private npcLines(id: string): Line[] {
-    const ward = rootyardLines(id,this); if (ward) return ward;
+    if (id === 'moon_house_witch') return [{ who: 'House witch', text: 'Appointment? Chair by my left elbow. Anyone can take the gallery. Only people who say they came for the view ever use it.' }];
+    if (id === 'moon_table_witch') return [{ who: 'Table mechanic', text: 'A level table stays upstairs. A table that keeps paying out comes down here. You can see which ones lean from the gallery.' }];
+    const depot = parcelDepotLines(id, this.flags); if (depot) return depot;
+    const ward = rootyardLines(id,this); if (ward) return [...ward, ...rootwardGraftingLines(id, this.flags)];
     const local=forestLines(id,this);if(local) return local;
     if (id === 'industrial_fitter' && this.flags.has(AIRFLOW)) return [{who:'Shift fitter',text:'Extraction is running. From the marked south lip of the grate, jump and hold Jump toward the upper belt. No more walking the whole ramp after a dropped part. Or a dropped customer.'}];
     if (id === 'industrial_fitter' && this.player.caps.has('glide')) return [{who:'Shift fitter',text:'You brought wings back. The inspection starts on the upper edge: three airborne gauges, no landings between them. Clear it and I can leave extraction running. Miss it and the catch floor will take you safely.'}];
@@ -1246,7 +1536,8 @@ export class Game implements BossHost {
       return;
     }
     if (!this.grips.consumedInteract) for (const target of this.level.gripTargets) {
-      if (this.flags.has(target.flag)) continue;
+      if (this.flags.has(target.flag) || !moonTableLevelGripAvailable(this, target)
+          || !bigFinishAfterhouseGripAvailable(this, target) || !pubCaskReturnGripAvailable(this, target) || !boneAppetitPlatePassGripAvailable(this, target)) continue;
       const h=this.grips.handle(target);
       if (Math.abs(p.pos.y-p.r-target.start.y)<.55) consider(v3(h.x,target.start.y,h.z),this.grips.reach(target),target.label,'grip',()=>{
         const reason=this.grips.take(target,p,this.flags);
@@ -1255,10 +1546,28 @@ export class Game implements BossHost {
       });
     }
     hnInteract(this, consider);
+    deNileLinenPressInteract(this, consider);
+    boneAppetitPlatePassInteract(this, consider);
     gbInteract(this, consider);
+    sightingWalkInteract(this, consider);
+    observatoryPublicNightInteract(this, consider);
+    cryptBookGalleryInteract(this, consider);
+    nightCanteenInteract(this, consider);
+    scaregroundBackstageInteract(this, consider);
+    scaregroundPropStoresInteract(this, consider);
+    scaregroundDispatchRoadInteract(this, consider);
     siInteract(this,consider);
     forestInteract(this,consider);
+    forestCanopyHouseInteract(this, consider);
+    forestFieldKeepsakeInteract(this, consider);
+    oldFlameCornerInteract(this, consider);
+    if (this.zone === 'ac_rootyard') rootwardGraftingInteract(this, consider);
     coastHotelInteract(this, consider);
+    coastGuestBerthInteract(this, consider);
+    if (this.zone === TIMBER_MILL_ZONE || this.zone === TIMBER_COUNTRY_ZONE) millFreightInteract(this, consider);
+    if (this.zone === TIMBER_COUNTRY_ZONE) forestTramTurnoutInteract(this, consider);
+    if (this.zone === 'moon_casino') moonFreightInteract(this, consider);
+    if (this.zone === 'civic') parcelDispatchInteract(this, consider);
     const plantSite = this.nearbyPlantSite();
     const fitting = (pos: V3, label: string, fn: () => void) => {
       if (Math.abs(p.pos.y-p.r-pos.y)<.65) consider(pos,1.8,label,'lever',fn);
@@ -1298,17 +1607,86 @@ export class Game implements BossHost {
     }
     for (const door of this.level.doors) {
       if (Math.abs(p.pos.y - p.r - door.at.y) < 1.2) consider(door.at, 1.9, door.label, 'door', () => this.travelDoor(door));
+      const deck = guestLaunchDeck(this.level, door.id);
+      if (deck && p.grounded && Math.abs(p.pos.y - p.r - deck.y) < .32) {
+        consider(deck, 1.35, door.label, 'door', () => this.travelDoor(door));
+      }
     }
     for (const activity of this.level.activities) {
+      if (activity.id === PARCEL_DISPATCH_ACTIVITY_ID) continue;
       const start = activity.stages[0];
       if (Math.abs(p.pos.y - p.r - start.pos.y) < 1.2) consider(start.pos, 1.8, `${this.flags.has(activity.flag) ? 'Replay' : 'Try'} ${activity.name}`, 'practice', () => this.startActivity(activity));
     }
     consider(POSTAL_BOARD, 1.85, 'Board night post to Necropolis', 'board', () => {
       if (!this.bones.has('legs') || !this.flags.has('rail_unlocked')) { this.hint('Postal service resumes when Francis reopens the line.'); return; }
-      this.board('stationA', 'seg_post');
+      this.board('stationA', 'seg_post', 'seg_post_central');
     });
-    for (const n of this.level.npcs) consider(n.pos, 2.6, `Talk to ${n.name}`, 'talk', () => this.say([...npcReturnDialogue(n.id, this.flags), ...this.npcLines(n.id)]));
-    for (const s of this.level.signs) consider(s.pos, 2.1, 'Read', 'read', () => this.say((coastKitchenLines(s.id, this.flags) ?? s.text).map(t => ({ who: s.title, text: t }))));
+    if (this.zone === 'moon_casino') moonCasinoTableInteract(this, consider);
+    const clearLine = (from: V3, to: V3) => this.clearLine(from, to);
+    worldsEdgeGatehouseInteract(this, consider, clearLine);
+    coastHeightsPassengerBoardInteract(this, consider, clearLine);
+    worksPassengerBoardInteract(this, consider, clearLine);
+    forestClinicWaitingRoomInteract(this, consider, clearLine);
+    forestIntakePerchInteract(this, consider, clearLine);
+    forestSporeHouseInteract(this, consider, clearLine);
+    coastBathingStepsInteract(this, consider, clearLine);
+    belfryCableShopInteract(this, consider, clearLine);
+    wingdingRecoveryInteract(this, consider, clearLine);
+    scaregroundPublicAttractionInteract(this, consider, clearLine);
+    deNilePublicChamberInteract(this, consider, clearLine);
+    residenceDormerInteract(this, consider, clearLine);
+    dryCaveGalleryInteract(this, consider, clearLine, this.flags.has(HN_SHIFT));
+    if (this.zone === 'civic') {
+      necropolisArchiveInteract(this, consider, clearLine);
+      centralConcourseInteract(this, consider, clearLine);
+      necropolisResidenceCourtsInteract(this, consider, clearLine);
+      necropolisCourtHouseholdInteract(this, consider);
+    }
+    necropolisTrayLatchInteract(this, consider, clearLine);
+    deadEndDiscoveryInteract(this, consider, clearLine);
+    deadEndCircuitInteract(this, consider, clearLine);
+    deadEndWestBankInteract(this, consider, clearLine);
+    if (this.zone === TIMBER_MILL_ZONE) {
+      sortingFanTimberInteract(this, consider);
+      drainCombInteract(this, consider);
+    }
+    outboardWorksInteract(this, consider, clearLine);
+    deadEndRailDiscoveryInteract(this, consider, clearLine);
+    deadEndTicketRoomInteract(this, consider);
+    allotmentFittingsInteract(this, consider, clearLine);
+    deadEndHandbarrowInteract(this, consider, clearLine);
+    deadEndCartwrightInteract(this, consider, clearLine);
+    deadEndActiveRevisitInteract(this, consider, clearLine);
+    deadEndArenaReturnInteract(this, consider);
+    chainYardInteract(this, consider);
+    if (this.zone === 'moon_casino') {
+      lunarLampWalkInteract(this, consider);
+      moonChairShiftInteract(this, consider);
+    }
+    for (const n of this.level.npcs) {
+      if (n.id === DRY_GALLERY_KEEPER.id || n.id === CENTRAL_CLERK.id || n.id === ARCHIVE_RESIDENT.id || n.id === ALLOTMENT_FITTER_ID) continue;
+      const staffTalk = lunarLampResidentTalk(this, n);
+      if (staffTalk !== undefined) {
+        if (staffTalk) consider(n.pos, LUNAR_LAMP_TALK_RANGE, 'Talk to ' + n.name, 'talk', staffTalk);
+        continue;
+      }
+      if (isDeadEndRegionalResident(n.id) && (!p.grounded || Math.abs(p.pos.y - p.r - n.pos.y) > .75
+        || Math.hypot(p.pos.x - n.pos.x, p.pos.z - n.pos.z) >= 2.6
+        || !this.clearLine(p.pos, v3(n.pos.x, n.pos.y + 1.15, n.pos.z)))) continue;
+      consider(n.pos, 2.6, 'Talk to ' + n.name, 'talk', () => {
+        const lines = talkToDeadEndResident(this, n.id) ?? [
+          ...npcReturnDialogue(n.id, this.flags), ...this.npcLines(n.id), ...deadEndExistingResidentRevisit(this, n.id),
+        ];
+        this.say([...lines, ...deadEndActiveRevisitLines(this, n.id), ...deadEndRailDiscoveryLines(this, n.id), ...cartwrightWheelwrightLines(this, n.id), ...deadEndCircuitResidentLines(this, n.id), ...deadEndWestBankResidentLines(this, n.id)]);
+      });
+    }
+    for (const s of this.level.signs) {
+      const cook = s.id === 'ck_cook_talk';
+      consider(s.pos, 2.1, cook ? 'Talk to Chef Baste' : 'Read', cook ? 'talk' : 'read', () => {
+        const words = coastKitchenLines(s.id, this.flags) ?? s.text;
+        this.say(words.map(text => ({ who: s.title, text, focus: cook ? CHEF_BASTE_DIALOGUE_FOCUS : undefined })));
+      });
+    }
     for (const l of this.level.levers) {
       if (this.flags.has(l.flag)) continue;
       consider(l.pos, 2.2, 'Pull lever', 'lever', () => {
@@ -1335,6 +1713,20 @@ export class Game implements BossHost {
 
   private stationMenu(id: string) {
     if(siStation(this,id))return;
+    if (id === TERRACE_STATION) { this.board(id); return; }
+    if (id === 'stationA') {
+      const returnTicket = this.stations.has('stationB') && this.stations.has(id);
+      const options = ['Ride to Belfry Works', 'Ride to Rail Terrace'];
+      if (returnTicket) options.push('Quick travel to Belfry Works');
+      options.push('Stay here');
+      this.choice = { title: 'Dead End Station', i: 0, cool: .3, options, onPick: i => {
+        if (i === 0) this.board(id);
+        if (i === 1) this.board(id, 'seg_post', TERRACE_SPUR);
+        if (i === 2 && returnTicket) this.quickTravel('stationB');
+      } };
+      this.mode = 'choice';
+      return;
+    }
     if (id === 'crypt') { this.board(id); return; }
     if (id === 'central') {
       const cleared = this.flags.has('civic_permit');
@@ -1348,7 +1740,7 @@ export class Game implements BossHost {
       };
       this.mode = 'choice'; return;
     }
-    const other = id === 'stationA' ? 'stationB' : 'stationA';
+    const other = 'stationA';
     if (this.stations.has(other) && this.stations.has(id)) {
       this.choice = {
         title: `${STATIONS[id].name} Station`, i: 0, cool: 0.3,
@@ -1386,6 +1778,7 @@ export class Game implements BossHost {
     if (hnHeart(this)) return;
     if (gbHeart(this)) return;
     if (forestHeart(this)) { this.refreshWorld(false); this.save(); return; }
+    if (oldFlameCornerHeart(this, (a, b) => this.clearLine(a, b))) return;
     const site = this.nearbyPlantSite();
     if (site) {
       const count = this.flags.size;
@@ -1427,11 +1820,22 @@ export class Game implements BossHost {
     for (const e of this.enemies) {
       if (!e.alive || !this.enemyActive(e)) continue;
       const dx = p.pos.x - e.pos.x, dz = p.pos.z - e.pos.z, d = hyp(dx, dz);
-      if (d < 7.5 && d > 0.1) {
-        const pull = Math.min(2.6, Math.max(0, d - 1.6));
-        for (let k = 0, st = pull / 8; k < 8; k++) { const nx = e.pos.x + dx / d * st, nz = e.pos.z + dz / d * st; if (!this.pestCanBe(e, nx, nz)) break; e.pos.x = nx; e.pos.z = nz; }
+      if (e.state === 'bowled') continue;
+      const chest = v3(e.pos.x, e.pos.y + .5, e.pos.z);
+      if (dist3(p.pos, chest) >= 7.5 || !clearThrustPath(this.cols, this.thrustOrigin(), chest)) continue;
+      const pull = Math.min(2.6, Math.max(0, d - 1.6));
+      const steps = Math.ceil(pull / .18);
+      let reached = true;
+      for (let i = 0; i < steps; i++) {
+        const nx = e.pos.x + dx / d * pull / steps, nz = e.pos.z + dz / d * pull / steps;
+        if (!this.pestCanBe(e, nx, nz)) { reached = false; break; }
+        e.pos.x = nx; e.pos.z = nz;
+      }
+      if (reached) {
+        resetCampaign14Enemy(e);
         e.state = 'stun'; e.t = 2.4; e.vx = e.vz = 0;
-        this.fx('heartpop', e.pos.x, e.pos.y + 0.8, e.pos.z);
+        noteCombatContact(this, 'hit', 'heart');
+        this.fx('heartpop', e.pos.x, e.pos.y + .8, e.pos.z);
       }
     }
   }
@@ -1468,10 +1872,15 @@ export class Game implements BossHost {
     p.grounded = floor !== null; p.gnx = normal.x; p.gny = normal.y; p.gnz = normal.z;
   }
 
-  board(stationId: string, departure?: string) {
+  private bookedBranch: string | undefined;
+  get railBookedBranch() { return this.bookedBranch; }
+
+  board(stationId: string, departure?: string, bookedBranch?: string) {
     if (!this.flags.has('rail_unlocked')) return;
     const c = this.cart;
-    c.at = stationId; c.from = stationId; this.parkCart(departure);
+    this.bookedBranch = bookedBranch;
+    const firstLeg = stationId === 'central' && departure === 'seg_post' ? 'seg_post_central' : departure;
+    c.at = stationId; c.from = stationId; this.parkCart(firstLeg);
     c.riding = true; c.hopHit.clear();
     for (const col of this.cartSolids) col.on = false;
     const seat = cartPoint(cartPose(c), cartRiderLocal(this.player.form === 'upright'), v3());
@@ -1510,7 +1919,8 @@ export class Game implements BossHost {
     if (opts.length !== 2) return null;
     const [a, b] = opts;
     const left = a.cross < b.cross ? a.id : b.id, right = left === a.id ? b.id : a.id;
-    return { left, right, leftLabel: g.segs[left].label, rightLabel: g.segs[right].label, choice: null, dist: 0 };
+    return { left, right, leftLabel: g.segs[left].label, rightLabel: g.segs[right].label,
+      choice: this.bookedBranch === left ? 'left' : this.bookedBranch === right ? 'right' : null, dist: 0 };
   }
 
   private stepRail(dt: number, inp: SimInput) {
@@ -1523,7 +1933,7 @@ export class Game implements BossHost {
     if (c.hopV !== 0 || c.hopY > 0) { c.hopY += c.hopV * dt; c.hopV -= 22 * dt; if (c.hopY <= 0) { c.hopY = 0; c.hopV = 0; this.sfx('clack'); } }
     // fork
     const remaining = c.dir > 0 ? seg.length - c.s : c.s;
-    if (!c.fork || (c.fork.left !== c.fork.left)) c.fork = c.fork ?? this.forkFor(seg, c.dir);
+    if (!c.fork) c.fork = this.forkFor(seg, c.dir);
     if (c.fork) {
       c.fork.dist = remaining;
       const prev = c.fork.choice;

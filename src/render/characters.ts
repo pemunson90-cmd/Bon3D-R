@@ -2,6 +2,10 @@
 // lathed and swept bodies, a painted texture atlas per character for clothing detail, and face plates
 // that swap for expressions and for talking. Poses are driven procedurally from simulation state.
 import { finalSkull } from './final-skull';
+import { attachSkullHolder } from './skull-holder-acting';
+import { STRIDE_RADIANS } from '../sim/locomotion';
+import { BonGait } from './bon-gait';
+import { BonSkullAttachment } from './bon-skull-attachment';
 import * as THREE from 'three/webgpu';
 import { box, cyl, sph, cone, torus, at, merge, shade, paint } from './geo';
 import { Atlas, Face, fit, skin, place, lathe, tube, blob, capsule, eye, brow, mouth, faceBase, spiral, arcEye } from './model';
@@ -12,7 +16,17 @@ import { Francis, Bat, Lilith, Boss } from '../sim/bosses';
 import { lerp, clamp, smooth, wrapAngle } from '../sim/math';
 import { TUNE } from '../sim/player';
 import { backhandPose } from '../sim/arms-combat';
+import { heelDropPose } from '../sim/strike-motor';
+import { BonGripActing, gripJointBend } from './bon-grip-pose';
+import { setGripHandPoint } from './bon-grip-sockets';
+import { BonWingActing, boneWingPose } from './bon-wing-acting';
+import { BonBallastActing } from './bon-ballast-acting';
+import { francisActingPose } from './francis-reunion-pose';
+import { LilithActing } from './lilith-reunion-pose';
+import { batActingPose } from './bat-reunion-pose';
+import { BON_FORM_SECONDS, BON_REV_ACCENT_SECONDS, bonGroundedFormPose, bonRevPose } from './bon-locomotion-pose';
 import { CART_BODY_BOXES, RAIL_HALF_GAUGE } from '../sim/cart';
+import { fitFrankenCart, type FrankenCartArt } from './franken-line-cart-acting';
 export { CART_RIDER_HEIGHT, RAIL_HALF_GAUGE, RAIL_HEIGHT } from '../sim/cart';
 
 export interface Mats { vc: THREE.Material; vc2: THREE.Material; glow: THREE.Material }
@@ -46,17 +60,27 @@ function ribcage(): THREE.BufferGeometry[] {
     const end = i < 4 ? 0.94 : 0.66;                       // the lowest ribs float free at the front
     const pts: number[][] = [];
     for (let k = 0; k <= 6; k++) { const t = (k / 6) * end * Math.PI; pts.push([s * RX[i] * Math.sin(t), Y[i] - 0.08 * (t / Math.PI) - 0.02 * Math.sin(t), -RZ[i] * Math.cos(t) + 0.02]); }
-    parts.push(bone(tube(pts, [0.034, 0.03, 0.022], 5, 2)));
+    parts.push(bone(tube(pts, [.042, .036, .028, .034, .022], 7, 3)));
   }
+  // The upper facets catch the key light as each vertebra comes over the wheel.
+  // Shaded discs and tapering processes keep the spine legible from the rear.
   for (let i = 0; i < 7; i++) {
-    parts.push(bone(place(new THREE.CylinderGeometry(0.05, 0.056, 0.07, 7), 0, -0.28 + i * 0.105, -0.19)));
-    parts.push(bone(place(new THREE.BoxGeometry(0.03, 0.04, 0.1), 0, -0.29 + i * 0.105, -0.26, 0.45)));
+    const y = -.28 + i * .105;
+    const z = -.185 - Math.sin(i * Math.PI / 6) * .04;
+    parts.push(bone(place(lathe([[.005,-.042],[.064,-.035],[.048,0],[.061,.036],[.009,.044]], 8), 0, y, z)));
+    if (i !== 6) parts.push(at(cyl(.043,.046,.034,8,0xa58764,0x776152),0,y+.052,z));
+    parts.push(bone(tube([[0,y,z],[0,y-.019,z-.069],[0,y-.042,z-.114]], [.044,.028,.012],6,2)));
+    for (const side of [-1,1]) {
+      parts.push(bone(tube([[0,y,z],[side*.053,y+.012,z-.029],[side*.091,y+.027,z-.026]], [.032,.024,.016],5,2)));
+    }
   }
   parts.push(bone(place(new THREE.CylinderGeometry(0.062, 0.03, 0.36, 6), 0, 0.055, 0.262, -0.29, 0, 0, 1, 1, 0.45)));
   parts.push(bone(place(blob(0.075, 0.05, 0.03, 6, 5), 0, 0.235, 0.215, -0.29)));
   for (const s of [1, -1]) {
     parts.push(bone(tube([[0, 0.27, 0.27], [s * 0.16, 0.31, 0.2], [s * 0.3, 0.3, 0.02]], [0.03, 0.026, 0.034], 5, 3)));
-    parts.push(bone(place(blob(0.1, 0.13, 0.03, 7, 5), s * 0.25, 0.16, -0.2, 0.2, s * 0.5, 0)));
+    parts.push(bone(place(blob(.105, .137, .038, 9, 6), s*.235, .164, -.208, .2, s*.5, 0)));
+    parts.push(bone(tube([[s*.147,.214,-.253],[s*.23,.203,-.252],[s*.32,.257,-.184]], [.014,.025,.032], 6, 2)));
+    parts.push(bone(tube([[s*.25,.21,-.211],[s*.31,.29,-.121],[s*.31,.30,.01]], [.034,.041,.032], 7, 2)));
     parts.push(bone(place(blob(0.05, 0.05, 0.05, 6, 5), s * 0.31, 0.3, 0.01)));
   }
   parts.push(bone(place(new THREE.CylinderGeometry(0.04, 0.05, 0.07, 6), 0.01, 0.43, -0.18, 0, 0, 0.15)));
@@ -69,20 +93,36 @@ function heroWing(): { arm: THREE.BufferGeometry; fore: THREE.BufferGeometry } {
   const tips: number[][] = [[1.0, 0, -0.06], [0.84, 0, -0.52], [0.46, 0, -0.78]];
   const parts: THREE.BufferGeometry[] = [bone(tube([[0, 0, 0], [0.3, 0.03, 0], [0.6, 0, 0]], [0.04, 0.03, 0.03], 5, 2))];
   for (const t of tips) parts.push(bone(tube([[0.6, 0, 0], [(0.6 + t[0]) / 2, 0.02, t[2] / 2], t], [0.026, 0.02, 0.012], 4, 2)));
-  // tattered membrane, sagging between the finger bones
-  const P: number[] = [], Cc: number[] = [], N: number[] = [];
-  const cc = new THREE.Color(0x5e2439), edge = new THREE.Color(0x2e1220);
-  const tri = (a: number[], b: number[], c: number[], ea: number, eb: number, ec: number) => {
-    for (const [p, e] of [[a, ea], [b, eb], [c, ec]] as [number[], number][]) { P.push(p[0], p[1] - 0.005, p[2]); N.push(0, 1, 0); const k = new THREE.Color().copy(cc).lerp(edge, e); Cc.push(k.r, k.g, k.b); }
+  // The membrane cups between each pair of spread fingers. Alternating
+  // folds and a ragged trailing edge share the original wrist draw call.
+  const points: number[] = [], colors: number[] = [];
+  const root = new THREE.Color(0x421936), light = new THREE.Color(0xc65561), edge = new THREE.Color(0x601e36);
+  const all = [...tips, [-.08, 0, -.5]];
+  points.push(0, -.008, 0, .6, -.008, 0, 1, -.008, -.06);
+  colors.push(root.r, root.g, root.b, root.r, root.g, root.b, edge.r, edge.g, edge.b);
+  const cell = (i: number, u: number, v: number) => {
+    const a = all[i], b = all[i + 1];
+    const fold = Math.sin(Math.PI * u);
+    const cut = .17 * fold + .067 * Math.pow(Math.sin(3 * Math.PI * u), 6);
+    const reach = v * (1 - cut * v);
+    const bulge = Math.sin(Math.PI * v) * fold;
+    points.push(lerp(a[0], b[0], u) * reach,
+      -.008 - .096 * bulge + .018 * Math.sin(3 * Math.PI * u) * v,
+      lerp(a[2], b[2], u) * reach);
+    const tint = root.clone().lerp(light, .35 * fold + .65 * bulge).lerp(edge, v ** 6);
+    colors.push(tint.r, tint.g, tint.b);
   };
-  const O = [0, 0, 0], Wp = [0.6, 0, 0], all = [...tips, [-0.08, 0, -0.5]];
-  tri(O, Wp, tips[0], 0, 0, 0.5);
-  for (let i = 0; i < all.length - 1; i++) {
-    const a = all[i], b = all[i + 1], mid = [(a[0] + b[0]) / 2 * 0.86 + 0.04, 0, (a[2] + b[2]) / 2 * 0.84];
-    tri(O, a, mid, 0, 0.6, 1); tri(O, mid, b, 0, 1, 0.6);
+  for (let i = 0; i < all.length - 1; ++i) {
+    for (let j = 0; j < 8; ++j) for (let k = 0; k < 4; ++k) {
+      const u = j / 8, v = k / 4;
+      if (k) { cell(i,u,v); cell(i,u,v+.25); cell(i,u+.125,v); }
+      cell(i,u+.125,v); cell(i,u,v+.25); cell(i,u+.125,v+.25);
+    }
   }
   const mem = new THREE.BufferGeometry();
-  mem.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); mem.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); mem.setAttribute('color', new THREE.Float32BufferAttribute(Cc, 3));
+  mem.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+  mem.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  mem.computeVertexNormals();
   parts.push(mem);
   return { arm, fore: merge(parts) };
 }
@@ -93,14 +133,29 @@ export class PlayerView {
   pelvis = new THREE.Group();
   swordPivot = new THREE.Group();
   ribs: THREE.Mesh; lumbar: THREE.Mesh; pelvisMesh: THREE.Mesh; sword: THREE.Mesh; kiss: THREE.Mesh; bundle: THREE.Mesh;
-  legs: { hip: THREE.Group; knee: THREE.Group }[] = [];
+  legs: { hip: THREE.Group; knee: THREE.Group; ankle: THREE.Group }[] = [];
+  private readonly gait = new BonGait();
   wings: { root: THREE.Group; fore: THREE.Group; side: number }[] = [];
   arms: ArmRig[] = [];
   skull: THREE.Group;
-  visRoll = 0; lastRoll = 0; walk = 0; flapT = 0; lastAir = 0; rb = 0; heading = 0; glideK = 0; standK = 0; lastForm = '';
+  private readonly skullAttachment = new BonSkullAttachment();
+  visRoll = 0; lastRoll = 0; walk = 0; rb = 0; heading = 0; standK = 0; lastForm = '';
   assembleT = 0; idleT = 0; showK = 0;
+  private readonly wingActing = new BonWingActing();
+  readonly ballastActing: BonBallastActing;
   private startStandK = 0;
+  private legK = 0;
+  private bundleK = 1;
+  private startLegK = 0;
+  private startBundleK = 1;
+  private groundedAssembly = false;
+  private lastBoostT = 0;
+  private revT = 0;
+  private revStrength = 0;
   private readonly gripPoint = new THREE.Vector3();
+  private readonly gripEuler = new THREE.Euler();
+  private readonly gripRotation = new THREE.Quaternion();
+  private readonly gripActing = new BonGripActing();
   private assemblyPose = [this.torso, this.pelvis, this.swordPivot].map(part => ({
     part, position: new THREE.Vector3(), rotation: new THREE.Quaternion(),
   }));
@@ -118,6 +173,7 @@ export class PlayerView {
     this.bundle = mk([place(femur(), 0.17, 0.24, -0.31, 0, 0, 0.7), place(femur(), -0.17, 0.24, -0.33, 0, 0, -0.7)], m.vc);
     this.torso.add(this.ribs, this.kiss, this.bundle);
     this.skull=finalSkull(m.vc);this.torso.add(this.skull);
+    this.ballastActing = new BonBallastActing(this.torso, m.vc);
     for (const side of [-1,1]) {
       const arm=originalArm(m.vc,side);arm.shoulder.position.set(side*.35,.29,.01);
       this.torso.add(arm.shoulder);this.arms.push(arm);
@@ -147,10 +203,19 @@ export class PlayerView {
     for (const side of [1, -1]) {
       const shin = mk([bone(tube([[0, 0, 0], [0.005, -0.21, 0.012], [0, -0.42, 0]], [0.036, 0.03, 0.03], 5, 2)), bone(tube([[0.04 * side, -0.03, -0.01], [0.045 * side, -0.4, -0.01]], 0.016, 4, 2)),
         bone(place(blob(0.058, 0.058, 0.058, 6, 5), 0, 0, 0)), bone(place(blob(0.05, 0.045, 0.06, 6, 5), 0, -0.43, 0)),
-        ...[-0.036, 0, 0.036].map(x => bone(tube([[x * 0.5, -0.44, 0.01], [x, -0.455, 0.13], [x * 1.2, -0.46, 0.24]], [0.022, 0.018, 0.014], 4, 2)))], m.vc);
-      const knee = grp(shin); knee.position.y = -0.46;
+        bone(place(blob(.043,.052,.026,7,5),0,.001,.041))], m.vc);
+      const toes = [bone(place(blob(.059,.044,.077,8,5),0,-.006,.012))];
+      for (let i = -2; i <= 2; ++i) {
+        const x = i * .038;
+        const length = .225 - .014 * (side * i + 2);
+        const tip = x * 1.17;
+        toes.push(bone(tube([[x*.27,0,.012],[x,-.017,.087],[tip,-.024,length]], [.022,.015,.019], 5, 2)));
+        toes.push(bone(place(blob(.021,.024,.034,6,4),tip,-.026,length+.018)));
+      }
+      const ankle = grp(mk(toes,m.vc)); ankle.position.y = -.43;
+      const knee = grp(shin,ankle); knee.position.y = -.46;
       const hip = grp(new THREE.Mesh(femur(), m.vc), knee); hip.position.set(0.17 * side, 0.5, 0);
-      this.root.add(hip); this.legs.push({ hip, knee });
+      this.root.add(hip); this.legs.push({ hip, knee, ankle });
     }
     this.root.add(this.torso, this.pelvis);
   }
@@ -164,100 +229,124 @@ export class PlayerView {
   update(g: Game, dt: number, alpha: number, time: number, sp0: Speech | null = null) {
     const p = g.player;
     const has = (id: string) => g.bones.has(id);
+    const jumpedLocation = this.lastForm !== '' && Math.hypot(
+      p.pos.x - this.root.position.x, p.pos.y - this.root.position.y, p.pos.z - this.root.position.z,
+    ) > 2.5;
     between(this.root, p.prev, p.pos, alpha);
     const upright = p.form === 'upright';
-    const sp = p.speedH(), riding = g.cart.riding;
-    if (riding) {
-      // Boarding finishes the on-foot pose before seating; a tumble must not sweep through the tub.
+    const wet = p.diveState !== null;
+    const sp = wet ? 0 : p.speedH(), riding = g.cart.riding;
+    if (riding || jumpedLocation) {
+      // Start from a clean pose after travel or boarding.
       this.heading = p.yaw; this.rb = 0; this.visRoll = 0; this.lastRoll = p.rollPhase;
-      this.glideK = 0; this.flapT = 0; this.assembleT = 0; this.showK = 0;
+      this.assembleT = 0; this.showK = 0;
       for (const l of this.legs) { l.hip.rotation.x = 0; l.knee.rotation.x = 0; }
     }
     const rolling = !upright && !p.charging && p.thrustT <= 0 && sp > 0.65;
     this.heading = dampAngle(this.heading, rolling ? Math.atan2(p.vel.x, p.vel.z) : p.yaw, 18, dt);
     const handStrike = p.strikeKind === 'backhand' && p.thrustT > 0 && upright && !riding;
-    if (handStrike) this.heading = p.yaw;
+    if (p.thrustT > 0 && !riding) this.heading = p.strikeYaw;
     this.root.rotation.set(0, this.heading, 0, 'YXZ');
-    const blink = p.invuln > 0 && g.mode === 'play' && Math.floor(time * 18) % 2 === 0;
+    const blink = p.hurtFlash > 0 && g.mode === 'play' && Math.floor(time * 18) % 2 === 0;
     this.root.visible = g.deadT <= 0 && !blink;
     const thrust = p.strikeKind === 'poke' && p.thrustT > 0 && !riding ? Math.sin((1 - p.thrustT / TUNE.thrustDuration) * Math.PI) : 0;
     this.sword.rotation.x = riding ? -1.1 : -0.16;
+    const poseOccupied = riding || jumpedLocation || p.thrustT > 0 || p.heelDescentT > 0 || p.heelImpactT > 0
+      || p.gliding || !!g.grips.hold || !!p.diveState || p.knockT > 0 || p.frozen || g.deadT > 0;
     if (p.form !== this.lastForm) {
-      this.assembleT = this.lastForm && !riding ? 0.3 : 0;
+      const oldRadius = this.lastForm === 'upright' ? TUNE.uprightR : TUNE.torsoR;
+      this.assembleT = this.lastForm && !poseOccupied ? BON_FORM_SECONDS : 0;
+      this.groundedAssembly = p.grounded && g.mode === 'play' && has('legs');
       this.lastForm = p.form;
       this.startStandK = this.standK;
+      this.startLegK = this.legK;
+      this.startBundleK = this.bundleK;
       for (const pose of this.assemblyPose) {
         pose.position.copy(pose.part.position);
+        if (pose.part !== this.swordPivot) pose.position.y += oldRadius - p.r;
         pose.rotation.copy(pose.part.quaternion);
       }
     }
-    if (this.assembleT > 0) this.assembleT -= dt;
-    const pop = this.assembleT > 0 ? 1 + Math.sin(this.assembleT / 0.3 * Math.PI) * 0.25 : 1;
-    const previousWeight = smooth(this.assembleT / 0.3);
-    this.standK = lerp(upright ? 1 : 0, this.startStandK, previousWeight);
+    if (poseOccupied) this.assembleT = 0;
+    this.assembleT = Math.max(0, this.assembleT - dt);
+    const progress = 1 - this.assembleT / BON_FORM_SECONDS;
+    const formPose = this.assembleT > 0 && this.groundedAssembly && p.grounded
+      ? bonGroundedFormPose(progress, upright, sp) : null;
+    const previousWeight = 1 - (formPose?.weight ?? smooth(progress));
+    this.standK = lerp(this.startStandK, upright ? 1 : 0, 1 - previousWeight);
+    this.legK = formPose ? lerp(this.startLegK, upright ? 1 : 0, upright ? formPose.legs : 1 - formPose.legs) : this.standK;
+    this.bundleK = formPose ? lerp(this.startBundleK, upright ? 0 : 1, upright ? 1 - formPose.bundle : formPose.bundle) : 1 - this.standK;
+
+    this.revT = Math.max(0, this.revT - dt);
+    if (upright || poseOccupied || p.charging || p.boostT <= 0) this.revT = 0;
+    else if (p.boostT > this.lastBoostT + .04 && sp >= TUNE.chargeMin * .8) {
+      this.revT = BON_REV_ACCENT_SECONDS;
+      this.revStrength = .4 + .6 * clamp((p.boostT - .5) / .8, 0, 1);
+    }
+    this.lastBoostT = p.boostT;
     // restless when left alone: he looks about, fidgets, taps a foot (personality without a face, P19)
-    this.idleT = (sp < 0.25 && p.grounded && g.mode === 'play' && !p.charging && thrust === 0) ? this.idleT + dt : 0;
+    this.idleT = (!wet && sp < 0.25 && p.grounded && g.mode === 'play' && !p.charging && !g.grips.hold && thrust === 0) ? this.idleT + dt : 0;
     const fid = this.idleT > 3 ? Math.min(1, (this.idleT - 3) / 0.6) : 0;
     // when it is his "line", he rattles: the only way he can talk
     const rattle = !has('skull') && sp0 && sp0.who === 'You' && sp0.open ? 1 : 0;
     const look = fid * Math.sin(this.idleT * 1.7) * 0.55 + rattle * Math.sin(time * 40) * 0.12, hopF = fid * Math.max(0, Math.sin(this.idleT * 2.4 + 1) - 0.86) * 0.9 + rattle * Math.abs(Math.sin(time * 30)) * 0.03;
 
-    this.skull.visible=has('skull');
-    const skullAttach=g.mode==='card'&&g.card?.boneName==='Your Skull'?Math.max(0,1-g.card.t/1.2):0;
-    this.skull.position.set(0,lerp(.07,.66,this.standK)+skullAttach*1.2,lerp(-.1,-.15,this.standK));
-    this.skull.scale.setScalar(lerp(.66,1,this.standK));this.skull.rotation.y=skullAttach*Math.PI*2;
-    this.skull.getObjectByName('jaw')!.rotation.x=sp0?.who==='You'&&sp0.open ? .12+Math.abs(Math.sin(time*16))*.2 : 0;
     this.lumbar.visible = has('lumbar');
     this.sword.visible = has('sword');
     this.kiss.visible = has('kissmark');
-    this.bundle.visible = has('legs') && this.standK < 0.99;
-    this.bundle.scale.setScalar(1 - this.standK);
+    this.walk = p.motion.stride * STRIDE_RADIANS;
+    this.bundle.rotation.z = 0;
+    this.bundle.visible = has('legs') && this.bundleK > .01;
+    this.bundle.scale.setScalar(this.bundleK);
     for (const l of this.legs) {
-      l.hip.visible = has('legs') && this.standK > 0.01;
-      l.hip.scale.setScalar(this.standK);
+      l.hip.position.x = l === this.legs[0] ? .17 : -.17;
+      l.hip.rotation.z = 0;
+      l.ankle.rotation.set(0, 0, 0);
+      l.hip.visible = has('legs') && this.legK > .01;
+      l.hip.scale.setScalar(this.legK);
     }
     for (const w of this.wings) w.root.visible = has('wing');
     for (const arm of this.arms) {
       arm.shoulder.visible=has('arms');
-      const standing=this.standK, holding=!!g.grips.hold;
+      const standing=this.standK;
       const show=g.mode==='card' && !!g.card && /Original Arms/.test(g.card.boneName);
       arm.shoulder.position.set(arm.side*lerp(.2,.35,standing),lerp(-.1,.29,standing),lerp(-.34,.01,standing));
       const swing=Math.sin(this.walk+(arm.side>0?Math.PI:0))*.45*clamp(sp/5,0,1);
-      arm.shoulder.rotation.set(lerp(-2.7,holding?-1.05:show?-.8:swing,standing),0,arm.side*lerp(.3,show?.65:.1,standing));
-      arm.elbow.rotation.x=lerp(-2.4,holding?-.65:show?-.9:-.18,standing);
-      arm.hand.rotation.x=holding?.45:0;
+      arm.shoulder.rotation.set(lerp(-2.7,show?-.8:swing,standing),0,arm.side*lerp(.3,show?.65:.1,standing));
+      arm.elbow.rotation.x=lerp(-2.4,show?-.9:-.18,standing);
+      arm.hand.rotation.x=0;
     }
 
-    if (p.airJumps > this.lastAir) this.flapT = 0.36;
-    this.lastAir = p.airJumps;
-    if (this.flapT > 0) this.flapT -= dt;
-    this.glideK = damp(this.glideK, p.gliding ? 1 : 0, 12, dt);
-    const flap = this.flapT > 0 ? Math.sin((1 - this.flapT / 0.36) * Math.PI * 2) : 0;
-    // the acquisition card for the wing shows it off, spread and beating slowly
-    this.showK = damp(this.showK, g.mode === 'card' && !!g.card && /wing/i.test(g.card.boneName) ? 1 : 0, 6, dt);
+    const wingAvailable = has('wing') && g.mode === 'play' && !riding && !jumpedLocation
+      && p.thrustT <= 0 && p.heelDescentT <= 0 && p.heelImpactT <= 0 && !g.grips.hold
+      && !p.diveState && p.knockT <= 0 && !p.frozen && g.deadT <= 0;
+    const flight = this.wingActing.update(p, dt, wingAvailable);
+    // The Wing card has a display pose even when gameplay poses are suspended.
+    const wingCard = g.mode === 'card' && !!g.card && /wing/i.test(g.card.boneName);
+    this.showK = wingCard || wingAvailable ? damp(this.showK, wingCard ? 1 : 0, 6, dt) : 0;
     for (const w of this.wings) {
-      const open = Math.max(this.glideK, this.flapT > 0 ? 0.9 : 0, this.showK);
-      const wob = this.glideK * Math.sin(time * 9 + w.side) * 0.06;
-      // folded: upper bone hangs down the back, forearm doubles back up, membrane pleats shut
-      // (the mirrored wing's own z and y turns are negated, or it would fold the opposite way)
-      w.root.rotation.z = w.side * (lerp(-1.15, 0.12, open) + flap * 0.7 + wob + this.showK * Math.sin(time * 4.5) * 0.22);
-      w.root.rotation.y = w.side * lerp(0.5, 0.0, open);
-      w.fore.rotation.z = lerp(2.45, 0.1, open);
-      w.fore.scale.set(lerp(0.62, 1, open), 1, lerp(0.42, 1, open));
-      w.root.scale.set(w.side, 1, lerp(0.8, 1, open));
+      const pose = boneWingPose(flight, this.showK, w.side, time);
+      w.root.rotation.z = pose.shoulderZ;
+      w.root.rotation.y = pose.shoulderY;
+      w.fore.rotation.z = pose.wristZ;
+      // A shallow delayed pitch at the wrist keeps the web trailing the
+      // leading edge. Folded wings keep their authored pitch.
+      w.fore.rotation.x = flight.motion * flight.glide * (.064 * Math.sin(time * 9 + w.side - .85)
+        + .095 * flight.flutter + .072 * flight.bank * w.side);
+      w.fore.scale.set(pose.span, 1, pose.membrane);
+      w.root.scale.set(w.side, 1, pose.rootDepth);
     }
 
     if (upright) {
       const air = !p.grounded && !riding;
-      this.walk += sp * dt * 3.4;
       const stride = clamp(sp / 5, 0, 1);
       const bob = p.grounded ? Math.abs(Math.sin(this.walk)) * 0.05 * stride : 0;
-      const lean = this.glideK * 1.05 + stride * 0.12 - thrust * 0.45;
-      this.torso.position.set(0, 1.03 + bob - this.glideK * 0.25 + hopF, this.glideK * 0.3 - thrust * 0.1);
-      this.torso.rotation.set(lean, look, Math.sin(this.walk) * 0.06 * stride + fid * Math.sin(this.idleT * 3.1) * 0.04);
-      this.torso.scale.set(pop, (1 - p.landSquash * 0.15) * pop, pop);
+      const lean = flight.glide * 1.05 + stride * 0.12 - thrust * 0.45 - flight.catchWing * .08;
+      this.torso.position.set(0, 1.03 + bob - flight.glide * 0.25 + hopF, flight.glide * 0.3 - thrust * 0.1);
+      this.torso.rotation.set(lean, look, Math.sin(this.walk) * 0.06 * stride + fid * Math.sin(this.idleT * 3.1) * 0.04 - flight.bank * .12);
+      this.torso.scale.set(1, 1 - p.landSquash * 0.15, 1);
       this.pelvis.position.set(0, 0.5 + bob * 0.6, thrust * 0.3);
-      this.pelvis.rotation.set(-thrust * 0.55 + this.glideK * 0.5, 0, 0);
+      this.pelvis.rotation.set(-thrust * 0.55 + flight.glide * 0.5, 0, 0);
       this.swordPivot.rotation.y = 0;
       this.lumbar.scale.y = 1.25;
       for (let i = 0; i < 2; i++) {
@@ -272,55 +361,122 @@ export class PlayerView {
       this.rb = 0; this.visRoll = 0; this.lastRoll = p.rollPhase;
     } else {
       // torso: sits upright when still, tumbles as a ball when moving, sword swings sideways to become the axle
-      const dRoll = p.rollPhase - this.lastRoll; this.lastRoll = p.rollPhase;
+      const dRoll = wet ? 0 : p.rollPhase - this.lastRoll; this.lastRoll = p.rollPhase;
       const want = thrust > 0 ? 0 : smooth((sp - 0.4) / 1.8);
-      this.rb = damp(this.rb, p.charging ? 1 : want, 10, dt);
-      this.visRoll += dRoll + (p.charging ? dt * (12 + 34 * p.charge) : 0);
-      if (this.rb < 0.98) this.visRoll = dampAngle(this.visRoll, 0, (1 - this.rb) * 14, dt);
-      const squash = 1 - p.landSquash * 0.22 - (p.charging ? 0.1 : 0);
-      const jig = p.charging ? Math.sin(time * 60) * 0.02 * p.charge : 0;
-      this.torso.position.set(jig, lerp(0.1, 0, this.rb) - (1 - squash) * 0.3 + hopF, 0);
-      this.torso.rotation.set(this.visRoll, look, fid * Math.sin(this.idleT * 2.9) * 0.08);
-      this.torso.scale.set((1 + (1 - squash) * 0.5) * pop, squash * pop, pop);
-      const oy = lerp(-0.3, -0.08, this.rb);
-      this.pelvis.position.set(jig, oy * Math.cos(this.visRoll) - thrust * 0.02, oy * Math.sin(this.visRoll) + thrust * 0.32);
-      this.pelvis.rotation.set(this.visRoll - thrust * 0.5, 0, 0);
+      const chargingPose = p.charging && !poseOccupied;
+      const rev = bonRevPose(chargingPose ? p.charge : 0, this.revT, this.revStrength);
+      this.rb = damp(this.rb, chargingPose ? .5 + .5 * rev.coil : want, this.revT > 0 ? 18 : 10, dt);
+      if (chargingPose) this.visRoll = dampAngle(this.visRoll, rev.pitch, 18, dt);
+      else {
+        this.visRoll += dRoll;
+        if (this.rb < .98 && this.revT <= 0) this.visRoll = dampAngle(this.visRoll, 0, (1 - this.rb) * 14, dt);
+      }
+      const squash = 1 - p.landSquash * .22 - rev.compression;
+      this.torso.position.set(0, lerp(.1, 0, this.rb) - p.landSquash * .066 + rev.clearance + hopF, rev.surge);
+      this.torso.rotation.set(this.visRoll, look, fid * Math.sin(this.idleT * 2.9) * .08);
+      this.torso.scale.set(1 + (1 - squash) * .5, squash, 1 + rev.stretch);
+      const oy = lerp(-.3, -.08, this.rb);
+      this.pelvis.position.set(0, oy * Math.cos(this.visRoll) - thrust * .02 + rev.clearance,
+        oy * Math.sin(this.visRoll) + thrust * .32 + rev.surge * .35);
+      this.pelvis.rotation.set(this.visRoll - thrust * .5, 0, 0);
       this.swordPivot.rotation.y = this.rb * Math.PI / 2;
       this.lumbar.scale.y = 0.6;
     }
+    this.gait.pose(this, g, dt, time, poseOccupied, hopF);
     if (this.assembleT > 0) {
       for (const pose of this.assemblyPose) {
         pose.part.position.lerp(pose.position, previousWeight);
         pose.part.quaternion.slerp(pose.rotation, previousWeight);
       }
-      for (const leg of this.legs) leg.hip.position.y = this.pelvis.position.y;
+      if (formPose) {
+        this.pelvis.position.y -= formPose.sink * .72;
+        this.pelvis.position.z -= formPose.reach * .25;
+        this.torso.position.y -= formPose.sink;
+        this.torso.position.z += formPose.reach;
+        this.torso.rotateX(formPose.pitch);
+      }
+      for (const leg of this.legs) {
+        leg.hip.position.y = this.pelvis.position.y;
+        leg.hip.position.z = this.pelvis.position.z;
+        if (formPose && this.legK > .01) {
+          const bend = Math.acos(clamp((this.pelvis.position.y + p.r - .018) / (.92 * this.legK), .22, 1));
+          leg.hip.rotation.x = lerp(leg.hip.rotation.x, lerp(-bend, -1.32, formPose.fold), formPose.plant);
+          leg.knee.rotation.x = lerp(leg.knee.rotation.x, lerp(2 * bend, 1.76, formPose.fold), formPose.plant);
+        }
+      }
     }
     if (handStrike) {
-      const pose = backhandPose(p.thrustT);
-      this.torso.position.set(0, 1.03, 0); this.torso.rotation.set(0, 0, 0); this.torso.scale.setScalar(1);
+      const pose = backhandPose(p.thrustT, p.strikeSide);
+      this.torso.position.set(0, 1.03 - pose.crouch, 0);
+      this.pelvis.position.y = .5 - pose.crouch;
+      for (const leg of this.legs) {
+        leg.hip.position.y = this.pelvis.position.y;
+        const bend = Math.acos(clamp((.90 - pose.crouch) / .92, 0, 1));
+        leg.hip.rotation.x = -bend; leg.knee.rotation.x = 2 * bend;
+      }
+      this.torso.rotation.set(0, 0, 0); this.torso.scale.setScalar(1);
       for (const arm of this.arms) {
         arm.shoulder.position.set(arm.side * .35, .29, .01);
-        arm.shoulder.rotation.set(arm.side > 0 ? pose.shoulderX : -.7, arm.side > 0 ? pose.yaw : -.25, 0, 'YXZ');
-        arm.elbow.rotation.x = arm.side > 0 ? pose.elbowX : -1.25;
+        const striking = arm.side === pose.side;
+        arm.shoulder.rotation.set(striking ? pose.shoulderX : pose.braceShoulderX, striking ? pose.yaw : pose.braceYaw, 0, 'YXZ');
+        arm.elbow.rotation.x = striking ? pose.elbowX : pose.braceElbowX;
         arm.hand.rotation.x = 0;
       }
     }
-    if (g.grips.hold && upright) {
-      const target=g.level.gripTargets.find(t=>t.id===g.grips.hold!.id)!;
-      const handle=g.grips.handle(target);
-      this.root.updateMatrixWorld(true);
-      for (const arm of this.arms) {
-        this.gripPoint.set(handle.x+Math.cos(this.heading)*arm.side*.35,handle.y,
-          handle.z-Math.sin(this.heading)*arm.side*.35);
-        this.torso.worldToLocal(this.gripPoint).sub(arm.shoulder.position);
-        const dy=this.gripPoint.y,dz=this.gripPoint.z;
-        const upper=.4,lower=.49,d=Math.min(upper+lower-.001,Math.hypot(dy,dz));
-        const bend=Math.acos(clamp((upper*upper+lower*lower-d*d)/(2*upper*lower),-1,1));
-        const elbow=Math.PI-bend;
-        const shoulder=-Math.atan2(dz,-dy)-Math.atan2(lower*Math.sin(elbow),upper+lower*Math.cos(elbow));
-        arm.shoulder.rotation.set(shoulder,0,0);arm.elbow.rotation.x=elbow;arm.hand.rotation.x=0;
+    if (upright && !riding && (p.heelDescentT > 0 || p.heelImpactT > 0)) {
+      const pose = heelDropPose(p.heelDescentT, p.heelImpactT);
+      this.pelvis.rotation.x = pose.pelvisPitch;
+      this.torso.position.y -= pose.torsoLower;
+      this.pelvis.position.y -= pose.torsoLower;
+      for (const leg of this.legs) {
+        leg.hip.position.y = this.pelvis.position.y;
+        leg.hip.rotation.x = pose.hipPitch; leg.knee.rotation.x = pose.kneePitch;
       }
     }
+    const canPoseGrip = upright && has('arms') && p.caps.has('ac_grip') && p.grounded
+      && !riding && !jumpedLocation && !p.gliding && !p.diveState && !p.frozen && p.knockT <= 0
+      && p.thrustT <= 0 && p.heelDescentT <= 0 && p.heelImpactT <= 0 && g.mode === 'play' && g.deadT <= 0;
+    const grip = this.gripActing.update(g, dt, canPoseGrip);
+    if (grip) {
+      const cos = Math.cos(this.heading), sin = Math.sin(this.heading);
+      const alongX = grip.target.axis.x * cos - grip.target.axis.z * sin;
+      const alongZ = grip.target.axis.x * sin + grip.target.axis.z * cos;
+      const sink = grip.crouch + grip.settle;
+      this.torso.position.lerp(this.gripPoint.set(0, 1.03, 0), grip.weight);
+      this.torso.position.x += alongX * grip.shift + alongZ * grip.side;
+      this.torso.position.y -= sink;
+      this.torso.position.z += alongZ * grip.shift - alongX * grip.side;
+      this.torso.rotation.x = lerp(this.torso.rotation.x, 0, grip.weight) + .14 * alongZ * grip.weight;
+      this.torso.rotation.y *= 1 - grip.weight;
+      this.torso.rotation.z = lerp(this.torso.rotation.z, 0, grip.weight) - .14 * alongX * grip.weight;
+      this.pelvis.position.y = lerp(this.pelvis.position.y, .5, grip.weight) - sink;
+      this.pelvis.position.z *= 1 - grip.weight;
+      for (const [i, leg] of this.legs.entries()) {
+        const phase = grip.phase + i * Math.PI;
+        const footZ = (i ? -.055 : .055) - Math.sin(phase) * alongZ * .12 * grip.stride;
+        const lift = .065 * grip.stride * Math.max(0, -Math.cos(phase) * grip.direction);
+        leg.hip.position.y = this.pelvis.position.y;
+        leg.hip.position.z = this.pelvis.position.z;
+        const knee = gripJointBend(-p.r + .018 + lift - leg.hip.position.y, footZ, .46, .455);
+        leg.hip.rotation.x = lerp(leg.hip.rotation.x, knee.shoulder, grip.weight);
+        leg.knee.rotation.x = lerp(leg.knee.rotation.x, knee.elbow, grip.weight);
+      }
+
+      this.root.updateMatrixWorld(true);
+      for (const arm of this.arms) {
+        setGripHandPoint(this.gripPoint, grip.target, grip.handle, grip.sockets, arm.side, cos, sin);
+        this.torso.worldToLocal(this.gripPoint).sub(arm.shoulder.position);
+        const { x, y, z } = this.gripPoint;
+        const pitch = gripJointBend(y, Math.hypot(x, z), .4, .49);
+        this.gripEuler.set(pitch.shoulder, Math.atan2(x, z), 0, 'YXZ');
+        arm.shoulder.quaternion.slerp(this.gripRotation.setFromEuler(this.gripEuler), grip.hands);
+        arm.elbow.rotation.x = lerp(arm.elbow.rotation.x, pitch.elbow, grip.hands);
+        arm.hand.rotation.x = grip.weight * (1 - grip.hands) * .22;
+      }
+    }
+    this.ballastActing.update(g, this, dt, !riding && !jumpedLocation);
+    this.skullAttachment.update(g, this.torso, this.skull, this.standK, time, sp0?.who === 'You' && sp0.open);
+    if (!poseOccupied && this.assembleT <= 0) this.gait.finish(this, g, time);
   }
 }
 
@@ -328,7 +484,12 @@ export class PlayerView {
 export class FrancisView {
   root = new THREE.Group(); body = new THREE.Group(); head = new THREE.Group();
   arms: THREE.Group[] = []; fore: THREE.Group[] = []; legs: THREE.Group[] = [];
-  face: Face; walk = 0; sit = 0; blinkT = 2;
+  face: Face;
+  private readonly boots: THREE.Group[] = [];
+  private sit = 0;
+  private lastState = '';
+  private reunionSpeech = false;
+  private greetingAge = 1;
   constructor(_m: Mats) {
     const A = new Atlas(256), c = A.c, Wt = A.white();
     const SK = '#86a85f', skinC = 0x86a85f, skinD = 0x5d7a40, coat = 0x3a4a6a, coatD = 0x26324a, dk = 0x1c1a22;
@@ -377,9 +538,15 @@ export class FrancisView {
     const w = (g: THREE.BufferGeometry, top: number, bot: number = shade(top, 0.68)) => skin(g, Wt, top, bot);
 
     for (const s of [1, -1]) {
-      const leg = grp(mk([w(place(capsule(0.27, 0.42), 0, -0.44, 0), 0x2f3344, 0x1e2130), w(place(new THREE.CylinderGeometry(0.31, 0.34, 0.42, 9), 0, -0.82, 0.02), dk, 0x0e0d12),
-        w(place(blob(0.35, 0.21, 0.5), 0, -1.0, 0.16), 0x2a2628, 0x0e0d12), w(place(new THREE.BoxGeometry(0.66, 0.1, 0.98), 0, -1.12, 0.14), 0x0e0d12)], mat));
-      leg.position.set(0.42 * s, 1.13, 0); this.root.add(leg); this.legs.push(leg);
+      const boot = grp(mk([
+        w(place(new THREE.CylinderGeometry(0.31, 0.34, 0.42, 9), 0, 0, 0), dk, 0x0e0d12),
+        w(place(blob(0.35, 0.21, 0.5), 0, -.18, .14), 0x2a2628, 0x0e0d12),
+        w(place(new THREE.BoxGeometry(0.66, 0.1, 0.98), 0, -.30, .12), 0x0e0d12),
+      ], mat));
+      boot.position.set(0, -.82, .02);
+      const leg = grp(mk([w(place(capsule(0.27, 0.42), 0, -0.44, 0), 0x2f3344, 0x1e2130)], mat), boot);
+      leg.position.set(0.42 * s, 1.13, 0);
+      this.root.add(leg); this.legs.push(leg); this.boots.push(boot);
     }
     this.body.add(mk([
       fit(paint(place(lathe([[0.001, 0], [0.6, 0.0], [0.74, 0.18], [0.88, 0.75], [0.98, 1.22], [0.86, 1.48], [0.5, 1.64], [0.28, 1.7], [0.001, 1.72]], 14), 0, 0, 0, 0, 0, 0, 1, 1, 0.62), 0xffffff, 0xa8a8a8), coatR),
@@ -409,41 +576,53 @@ export class FrancisView {
     this.head.position.y = 1.72; this.body.add(this.head);
     this.root.add(this.body);
   }
-  update(b: Francis, dt: number, time: number, sp: Speech | null = null, alpha = 1) {
+  update(b: Francis, dt: number, _time: number, sp: Speech | null = null, alpha = 1) {
     between(this.root, b.prev, b.pos, alpha);
-    this.root.rotation.y = dampAngle(this.root.rotation.y, b.yaw, 14, dt);
-    const st = b.state;
-    let lean = 0, armX = [0.1, 0.1], armZ = [0.12, -0.12], foreX = [-0.15, -0.15], headX = 0, headZ = 0, bodyY = 1.1, legX = [0, 0], sitT = 0, face = 0;
-    const breathe = Math.sin(time * 2) * 0.03;
-    switch (st) {
-      case 'teleCharge':
-        lean = b.aimLocked ? 0.62 : 0.35;
-        armX = b.aimLocked ? [-0.9, 0.65] : [0.9, 0.9];
-        foreX = [-0.6, -0.6]; headX = -0.2; face = 2;
-        legX = b.aimLocked ? [0, -0.38] : [Math.sin(time * 16) * 0.4, 0];
-        break;
-      case 'charge': lean = 0.6; armX = [-1.4, -1.4]; armZ = [0.5, -0.5]; this.walk += dt * 16; legX = [Math.sin(this.walk) * 0.9, -Math.sin(this.walk) * 0.9]; face = 2; break;
-      case 'teleStomp': { const k = Math.sin(time * 20) * 0.05; lean = -0.2; armX = [-2.9 + k, -2.9 - k]; armZ = [0.3, -0.3]; legX = [-0.7, 0]; bodyY = 1.2; face = 2; break; }
-      case 'tired': lean = 0.55; armX = [0.3, 0.3]; foreX = [-0.1, -0.1]; headX = 0.4 + Math.sin(time * 5) * 0.08; bodyY = 1.0 + Math.sin(time * 5) * 0.04; face = 1; break;
-      case 'stunned': lean = Math.sin(time * 4) * 0.2; headZ = Math.sin(time * 6) * 0.35; armX = [0.2, 0.2]; armZ = [0.7, -0.7]; face = 3; break;
-      case 'hurt': lean = -0.5; armX = [-1.0, -1.0]; armZ = [1.0, -1.0]; headX = -0.4; face = 3; break;
-      case 'defeated': sitT = 1; armX = [-0.5, -0.5]; foreX = [-0.9, -0.9]; headX = 0.25; face = 0; break;
-      case 'friend': { const wave = Math.sin(time * 1.3) > 0.82 ? Math.sin(time * 9) * 0.4 : 0; armX = [0.1, wave ? -2.6 : 0.1]; armZ = [0.12, -0.3 - wave]; headZ = Math.sin(time * 0.8) * 0.08; face = 4; break; }
-      case 'dormant': armX = [0.5, 0.5]; armZ = [0.5, -0.5]; foreX = [-1.6, -1.6]; headX = 0.2; break;
+    const state = b.state;
+    this.root.rotation.y = state === 'charge' ? b.yaw
+      : dampAngle(this.root.rotation.y, b.yaw, b.aimLocked ? 24 : 14, dt);
+
+    const speaking = sp?.who === 'Francis';
+    const reunion = state === 'defeated' || state === 'friend';
+    const reunionSpeech = reunion && speaking;
+    if ((reunionSpeech && !this.reunionSpeech) || (state === 'friend' && this.lastState === 'defeated')) {
+      this.greetingAge = 0;
+    } else this.greetingAge = reunion ? Math.min(1, this.greetingAge + dt) : 1;
+    this.lastState = state;
+    this.reunionSpeech = reunionSpeech;
+
+    const remaining = (b.chargeStop.x - this.root.position.x) * b.dirX
+      + (b.chargeStop.z - this.root.position.z) * b.dirZ;
+    const traveled = state === 'charge' ? clamp(b.chargeTravel - remaining, 0, b.chargeTravel) : 0;
+    const pose = francisActingPose(b, traveled, this.greetingAge);
+    if (speaking) {
+      if (sp?.open) { pose.face = 1; pose.headPitch -= .06; }
+      else if (reunion) pose.face = state === 'friend' ? 4 : 0;
     }
-    if (sp && sp.who === 'Francis') { face = sp.open ? 1 : (st === 'friend' ? 4 : 0); headX += sp.open ? -0.06 : 0; }
-    this.face.show(face);
-    this.sit = damp(this.sit, sitT, 6, dt);
-    bodyY = lerp(bodyY, 0.42, this.sit);
-    const r = 12;
-    this.body.position.y = damp(this.body.position.y, bodyY + breathe, r, dt);
-    this.body.rotation.x = damp(this.body.rotation.x, lean, r, dt);
-    this.head.rotation.x = damp(this.head.rotation.x, headX, r, dt); this.head.rotation.z = damp(this.head.rotation.z, headZ, r, dt);
+    this.face.show(pose.face);
+    this.sit = damp(this.sit, pose.seat, 6, dt);
+    const breathe = reunion || state === 'idle' || state === 'dormant' ? Math.sin(b.animT * 1.8) * .018 : 0;
+    const rate = state === 'tired' || state === 'hurt' ? 24 : 12;
+    this.body.position.y = damp(this.body.position.y, lerp(1.1 - pose.drop, .42, this.sit) + breathe, rate, dt);
+    this.body.rotation.x = damp(this.body.rotation.x, pose.pitch, rate, dt);
+    this.body.rotation.z = damp(this.body.rotation.z, pose.roll, rate, dt);
+    this.head.rotation.x = damp(this.head.rotation.x, pose.headPitch, rate, dt);
+    this.head.rotation.z = damp(this.head.rotation.z, pose.headRoll, rate, dt);
+    const stompBoots = state === 'teleStomp' || state === 'tired';
     for (let i = 0; i < 2; i++) {
-      this.arms[i].rotation.x = damp(this.arms[i].rotation.x, armX[i], r, dt); this.arms[i].rotation.z = damp(this.arms[i].rotation.z, armZ[i], r, dt);
-      this.fore[i].rotation.x = damp(this.fore[i].rotation.x, foreX[i], r, dt);
-      this.legs[i].rotation.x = damp(this.legs[i].rotation.x, lerp(legX[i], -1.5, this.sit), r, dt);
-      this.legs[i].position.y = lerp(1.13, 0.5, this.sit);
+      this.arms[i].rotation.x = damp(this.arms[i].rotation.x, pose.armX[i], rate, dt);
+      this.arms[i].rotation.z = damp(this.arms[i].rotation.z, pose.armZ[i], rate, dt);
+      this.fore[i].rotation.x = damp(this.fore[i].rotation.x, pose.elbow[i], rate, dt);
+      const hip = this.legs[i];
+      const target = lerp(pose.legX[i], -1.5, this.sit);
+      const angle = stompBoots ? target : damp(hip.rotation.x, target, rate, dt);
+      hip.rotation.x = angle;
+      const plant = pose.plant[i] * (1 - this.sit);
+      const ankle = this.boots[i];
+      ankle.rotation.x = -angle * plant;
+      // Counter-rotate the boot and compensate its hip arc to keep the sole on the same ground plane.
+      const support = -(1 - Math.cos(angle)) * .82 + .02 * Math.sin(angle);
+      hip.position.y = lerp(1.13, .5, this.sit) + support * plant + pose.lift[i];
     }
   }
 }
@@ -455,7 +634,13 @@ export class FrancisView {
 export class BatView {
   root = new THREE.Group(); body = new THREE.Group();
   wings: { a: THREE.Group; b: THREE.Group; c: THREE.Group; s: number }[] = [];
-  head = new THREE.Group(); jaw = new THREE.Group(); face: Face; ears: THREE.Mesh[] = []; lamp: THREE.Mesh;
+  head = new THREE.Group(); jaw = new THREE.Group(); face: Face; ears: THREE.Mesh[] = [];
+  lamp: THREE.Mesh<THREE.SphereGeometry, THREE.MeshBasicMaterial>;
+  private readonly feet: { joint: THREE.Group; toes: THREE.Vector3[] }[] = [];
+  private readonly toeProbe = new THREE.Vector3();
+  private reunionAge = 1;
+  private lastState = '';
+  private reunionSpeech = false;
   constructor(m: Mats) {
     const A = new Atlas(256), c = A.c, Wt = A.white();
     const st = 0x7a78a6, dk = 0x403e62, cu = C.copper, cud = 0x6a3a20;
@@ -514,9 +699,21 @@ export class BatView {
       w(place(new THREE.TorusGeometry(0.565, 0.045, 5, 16), 0, -0.3, 0, Math.PI / 2, 0, 0, 1, 0.9, 1), cu), w(place(new THREE.TorusGeometry(0.55, 0.045, 5, 16), 0, 0.38, 0, Math.PI / 2, 0, 0, 1, 0.9, 1), cu),
       w(place(blob(0.2, 0.17, 0.2, 8, 6), -0.47, 0.36, -0.06), dk), w(place(blob(0.2, 0.17, 0.2, 8, 6), 0.47, 0.36, -0.06), dk),
       w(place(new THREE.CylinderGeometry(0.07, 0.09, 0.42, 7), -0.2, 0.5, -0.42, -0.6), dk), w(place(new THREE.CylinderGeometry(0.07, 0.09, 0.42, 7), 0.2, 0.5, -0.42, -0.6), dk),
-      w(place(new THREE.CylinderGeometry(0.05, 0.05, 0.34, 6), -0.2, -0.86, 0.05), dk), w(place(new THREE.CylinderGeometry(0.05, 0.05, 0.34, 6), 0.2, -0.86, 0.05), dk),
-      ...[-0.2, 0.2].flatMap(x => [-0.07, 0, 0.07].map(o => w(place(new THREE.ConeGeometry(0.04, 0.24, 4), x + o, -1.06, 0.13 - Math.abs(o) * 0.5, Math.PI - 0.6), cu, cud))),
       w(tube([[0, 0.2, -0.5], [0, 0.6, -0.86], [0, 1.0, -0.9]], [0.03, 0.02, 0.014], 4, 3), dk)], mat));
+    for (const x of [-.2, .2]) {
+      const toeAngle = Math.PI - .6;
+      const offsets = [-.07, 0, .07];
+      const joint = grp(mk([
+        w(place(new THREE.CylinderGeometry(.05, .05, .34, 6), 0, -.17, 0), dk),
+        ...offsets.map(o => w(place(new THREE.ConeGeometry(.04, .24, 4),
+          o, -.37, .08 - Math.abs(o) * .5, toeAngle), cu, cud)),
+      ], mat));
+      joint.position.set(x, -.69, .05);
+      const toes = offsets.map(o => new THREE.Vector3(o, -.37 + .12 * Math.cos(toeAngle),
+        .08 - Math.abs(o) * .5 + .12 * Math.sin(toeAngle)));
+      this.feet.push({ joint, toes });
+      this.body.add(joint);
+    }
     // the high collar: dark outside, copper lining
     this.body.add(mk([
       w(lathe([[0.4, 0.5], [0.47, 0.72], [0.6, 1.08], [0.64, 1.3]], 12, Math.PI - 2.05, 4.1), 0x2c2748, 0x16122a),
@@ -574,45 +771,62 @@ export class BatView {
     this.root.add(this.body); this.root.scale.setScalar(1.35);
     void m;
   }
-  update(b: Bat, dt: number, time: number, sp: Speech | null = null, alpha = 1) {
+  update(b: Bat, dt: number, _time: number, sp: Speech | null = null, alpha = 1) {
     between(this.root, b.prev, b.pos, alpha);
-    this.root.rotation.y = dampAngle(this.root.rotation.y, b.yaw, 12, dt);
-    const st = b.state;
-    // wing pose: shoulder lift, shoulder sweep (back), elbow, wrist, finger spread
-    let flapAmp = 0.5, flapSp = 11, lift = 0.12, sweep = 0.1, elbow = -0.25, wrist = -0.15, spread = 1;
-    let pitch = 0, headZ = 0, headX = 0, face = 0, bob = Math.sin(time * 3) * 0.12, roll = 0, jaw = 0.05, ear = 0;
-    const cloak = () => { flapAmp = 0.015; lift = -0.95; sweep = -0.3; elbow = -0.95; wrist = -2.55; spread = 0.3; bob = 0; };
-    switch (st) {
-      case 'sonar': face = 2; flapSp = 16; lift = 0.5; elbow = -0.1; pitch = 0.4; ear = 0.25; jaw = 0.5; break;
-      case 'swoop': flapAmp = 0.06; lift = 0.05; sweep = 0.75; elbow = -0.35; wrist = -0.5; spread = 0.7; pitch = 1.0; bob = 0; ear = -0.3; jaw = 0.6; break;
-      case 'stall': case 'overheat': flapAmp = 0.03; lift = -0.85; sweep = 0.15; elbow = -0.55; wrist = -0.4; spread = 0.8; pitch = 0.25; bob = 0; headZ = Math.sin(time * 5) * 0.4; face = 3; roll = Math.sin(time * 9) * 0.05; ear = -0.5; jaw = 0.5; break;
-      case 'pulseTele': flapAmp = 0.08; lift = 0.95; elbow = 0.1; wrist = 0; face = Math.floor(time * 16) % 2 ? 2 : 0; bob = 0; jaw = 0.7; headX = -0.25; break;
-      case 'toCenter': pitch = 0.6; flapSp = 15; sweep = 0.3; break;
-      case 'hurt': flapAmp = 0.9; flapSp = 26; roll = Math.sin(time * 30) * 0.3; face = 3; jaw = 0.6; break;
-      case 'defeated': case 'friend': cloak(); face = 4; headZ = Math.sin(time * 1.1) * 0.2; ear = Math.sin(time * 2.3) > 0.9 ? 0.3 : 0; break;
-      case 'dormant': cloak(); headX = 0.12; break;
+    const state = b.state;
+    // During the dangerous dive, the lead follows the committed target, not visual banking.
+    const tx = b.target.x - b.pos.x, tz = b.target.z - b.pos.z;
+    const diveYaw = Math.hypot(tx, tz) > .05 ? Math.atan2(tx, tz) : b.yaw;
+    this.root.rotation.y = state === 'swoop' ? diveYaw
+      : dampAngle(this.root.rotation.y, b.yaw, state === 'sonar' && b.t <= .35 ? 21 : 12, dt);
+    const speaking = sp?.who === 'Nose Fur Alpha 2';
+    const reunion = state === 'friend' || state === 'defeated';
+    const reunionSpeech = reunion && speaking;
+    if ((reunionSpeech && !this.reunionSpeech) || (state === 'friend' && this.lastState === 'defeated')) {
+      this.reunionAge = 0;
+    } else this.reunionAge = reunion ? Math.min(1, this.reunionAge + dt) : 1;
+    this.lastState = state;
+    this.reunionSpeech = reunionSpeech;
+
+    const pose = batActingPose(b, this.reunionAge);
+    if (speaking) {
+      if (sp?.open) { pose.face = 1; pose.jaw = .55; }
+      else if (reunion) { pose.face = 4; pose.jaw = .08; }
     }
-    if (sp && sp.who === 'Nose Fur Alpha 2') { face = sp.open ? 1 : (st === 'friend' ? 4 : 0); jaw = sp.open ? 0.55 : 0.08; }
-    this.face.show(face);
-    this.lamp.visible = Math.floor(time * (st === 'overheat' || st === 'stall' ? 8 : 1.5)) % 2 === 0;
-    const f = Math.sin(time * flapSp) * flapAmp, f2 = Math.sin(time * flapSp - 0.9) * flapAmp;
+    this.face.show(pose.face);
+    this.lamp.material.color.setHex(pose.lamp);
+
+    // Free flight may flap; the locked and grounded poses are legible without a pulse or flash.
+    const phase = b.animT * pose.rate;
+    const up = Math.sin(phase) * pose.flap, follow = Math.sin(phase - .9) * pose.flap;
+    const rate = state === 'swoop' || state === 'stall' || state === 'overheat' ? 24 : 16;
     for (const w of this.wings) {
-      w.a.rotation.z = damp(w.a.rotation.z, w.s * (lift + f), 20, dt);
-      w.a.rotation.y = damp(w.a.rotation.y, w.s * sweep, 12, dt);
-      w.b.rotation.z = damp(w.b.rotation.z, elbow + f2 * 0.7, 20, dt);
-      w.c.rotation.z = damp(w.c.rotation.z, wrist + f2 * 0.5, 20, dt);
-      w.c.scale.z = damp(w.c.scale.z, spread, 10, dt);
+      w.a.rotation.z = damp(w.a.rotation.z, w.s * (pose.lift + up) + pose.bias, rate, dt);
+      w.a.rotation.y = damp(w.a.rotation.y, w.s * pose.sweep, rate, dt);
+      w.b.rotation.z = damp(w.b.rotation.z, pose.elbow + follow * .7, rate, dt);
+      w.c.rotation.z = damp(w.c.rotation.z, pose.wrist + follow * .5, rate, dt);
+      w.c.scale.z = damp(w.c.scale.z, pose.spread, rate, dt);
     }
-    this.ears.forEach((e, i) => { e.rotation.z = damp(e.rotation.z, (i ? 0.5 : -0.5) * (1 + ear), 10, dt); });
-    this.jaw.rotation.x = damp(this.jaw.rotation.x, jaw, 18, dt);
-    // near the floor the body rides up so he stands on his talons (the simulation rests him 0.9 m up, and his
-    // legs reach 1.56 m below his centre: without this they, and the bottom of the boiler, were under the deck)
-    const stand = Math.max(0, (1.56 - (b.pos.y - b.floorY)) / 1.35);
-    this.body.position.y = damp(this.body.position.y, bob + stand, 8, dt);
-    this.body.rotation.x = damp(this.body.rotation.x, pitch, 10, dt);
-    this.body.rotation.z = roll;
-    this.head.rotation.z = damp(this.head.rotation.z, headZ, 8, dt);
-    this.head.rotation.x = damp(this.head.rotation.x, headX - this.body.rotation.x * 0.7, 12, dt);
+    this.ears.forEach((ear, i) => {
+      ear.rotation.z = damp(ear.rotation.z, (i ? .5 : -.5) * (1 + pose.ear), 10, dt);
+    });
+    this.jaw.rotation.x = damp(this.jaw.rotation.x, pose.jaw, 18, dt);
+    this.body.rotation.x = damp(this.body.rotation.x, pose.pitch, rate, dt);
+    this.body.rotation.z = damp(this.body.rotation.z, pose.roll, rate, dt);
+    this.head.rotation.z = damp(this.head.rotation.z, pose.headRoll, 12, dt);
+    this.head.rotation.x = damp(this.head.rotation.x, pose.headPitch - this.body.rotation.x * .7, 12, dt);
+
+    let lowest = Infinity;
+    for (const { joint, toes } of this.feet) {
+      joint.rotation.x = damp(joint.rotation.x, pose.claw - this.body.rotation.x * pose.brace, rate, dt);
+      joint.rotation.z = damp(joint.rotation.z, -this.body.rotation.z * pose.brace, rate, dt);
+      for (const toe of toes) {
+        this.toeProbe.copy(toe).applyEuler(joint.rotation).add(joint.position).applyEuler(this.body.rotation);
+        lowest = Math.min(lowest, this.toeProbe.y);
+      }
+    }
+    const footClearance = (b.floorY - this.root.position.y) / this.root.scale.y - lowest;
+    this.body.position.y = Math.max(footClearance, damp(this.body.position.y, pose.bob, 9, dt));
   }
 }
 
@@ -620,7 +834,8 @@ export class BatView {
 export class LilithView {
   root = new THREE.Group(); body = new THREE.Group(); head = new THREE.Group();
   arms: THREE.Group[] = []; fore: THREE.Group[] = []; legs: THREE.Group[] = []; tail: THREE.Group[] = []; wings: THREE.Group[] = [];
-  face: Face; spin = 0; walk = 0; blinkT = 0;
+  face: Face; spin = 0;
+  private readonly acting = new LilithActing();
   constructor(_m: Mats) {
     const A = new Atlas(256), c = A.c, Wt = A.white();
     const SK = '#cba9dc', skinC = 0xcba9dc, sk2 = 0x9a7fb4, coat = 0x8f2f49, cd = 0x4f1a2a, dk = 0x241a22, hair = 0x3a1232, hl = 0x9a2a66;
@@ -728,43 +943,35 @@ export class LilithView {
   update(b: Lilith, dt: number, time: number, sp: Speech | null = null, alpha = 1) {
     between(this.root, b.prev, b.pos, alpha);
     this.root.visible = !b.hidden;
-    const st = b.state;
-    let lean = 0, armX = [0.3, 0.3], armZ = [0.6, -0.6], foreX = [-1.82, -1.82], foreZ = [-1.03, 1.03], headX = 0, headZ = Math.sin(time * 0.9) * 0.06, hover = 0, legX = [0, 0], tailCurl = 0.35, tailWag = 0.25, sway = Math.sin(time * 1.6) * 0.05, wing = 0.2, face = 0;
-    let spinning = false;
-    switch (st) {
-      case 'approach': lean = 0.3; hover = 0.12; armX = [0.7, 0.7]; armZ = [0.3, -0.3]; foreX = [-0.4, -0.4]; foreZ = [0, 0]; this.walk += dt * 9; legX = [Math.sin(this.walk) * 0.5, -Math.sin(this.walk) * 0.5]; wing = 0.7; face = 2; break;
-      case 'sweepTele': lean = -0.15; armX = [-0.6, 0.9]; armZ = [1.0, -0.4]; foreX = [-0.5, -0.5]; foreZ = [0, 0]; tailCurl = -0.5; tailWag = 0; headX = -0.1; face = 2; break;
-      case 'sweep': spinning = true; tailCurl = 0; tailWag = 0; armX = [0, 0]; armZ = [1.4, -1.4]; foreX = [0, 0]; foreZ = [0, 0]; face = 2; break;
-      case 'recover': lean = 0.5; armX = [0.6, 0.6]; armZ = [0.2, -0.2]; foreX = [-0.2, -0.2]; foreZ = [0, 0]; headX = 0.35 + Math.sin(time * 6) * 0.08; tailCurl = 0.7; hover = -0.06; face = 3; break;
-      case 'toCenter': hover = 0.5; lean = 0.2; wing = 0.9; face = 2; break;
-      case 'waveTele': hover = 0.9 + Math.sin(time * 20) * 0.03; armX = [-2.8, -2.8]; armZ = [0.4, -0.4]; foreX = [-0.3, -0.3]; foreZ = [0, 0]; headX = -0.3; wing = 1.0; tailCurl = -0.2; face = 2; break;
-      case 'kissTele': armX = [-1.5, 0.3]; armZ = [0.2, -0.6]; foreX = [-1.6, -1.82]; foreZ = [0, 1.03]; headX = -0.15; lean = 0.15; face = 0; break;
-      case 'blinkTele': lean = 0.45; armX = [0.9, 0.9]; armZ = [0.3, -0.3]; foreX = [-0.3, -0.3]; foreZ = [0, 0]; hover = 0.15; wing = 1.0; face = 2; break;
-      case 'dash': lean = 1.2; armX = [1.4, 1.4]; armZ = [0.2, -0.2]; foreX = [0, 0]; foreZ = [0, 0]; hover = 0.5; legX = [0.9, 1.1]; wing = 1.0; tailCurl = 0.05; face = 2; break;
-      case 'hurt': lean = -0.45; armX = [-0.8, -0.8]; armZ = [1.1, -1.1]; foreX = [-0.5, -0.5]; foreZ = [0, 0]; headX = -0.4; face = 3; break;
-      case 'defeated': case 'friend': armX = [0.5, 0.5]; armZ = [0.25, -0.25]; foreX = [-1.75, -1.75]; foreZ = [-1.25, 1.25]; headZ = 0.14 + Math.sin(time * 0.7) * 0.06; sway = Math.sin(time * 1.2) * 0.07; tailWag = 0.5; face = 4; break;
-    }
-    if (sp && sp.who === 'Lilith') { face = sp.open ? 1 : (st === 'friend' ? 4 : 0); headX -= sp.open ? 0.05 : 0; }
-    this.face.show(face);
-    if (spinning) this.spin += dt * (Math.PI * 2 / 0.32); else this.spin = dampAngle(this.spin, 0, 14, dt);
+    const speaker = sp?.who === 'Lilith';
+    const p = this.acting.sample(b, dt, time, speaker, speaker && sp?.open === true);
+    this.face.show(p.face);
+    this.spin = p.spin ?? dampAngle(this.spin, 0, 14, dt);
     this.root.rotation.y = dampAngle(this.root.rotation.y, b.yaw, 14, dt);
     this.body.rotation.y = this.spin;
     const r = 13;
-    this.body.position.y = damp(this.body.position.y, 1.0 + hover + Math.sin(time * 2.2) * 0.015, r, dt);
-    this.body.rotation.x = damp(this.body.rotation.x, lean, r, dt);
-    this.body.rotation.z = sway;
-    this.head.rotation.x = damp(this.head.rotation.x, headX, r, dt); this.head.rotation.z = damp(this.head.rotation.z, headZ, r, dt);
+    this.body.position.y = damp(this.body.position.y, 1 + p.hover, r, dt);
+    this.body.rotation.x = damp(this.body.rotation.x, p.lean, r, dt);
+    this.body.rotation.z = damp(this.body.rotation.z, p.sway, r, dt);
+    this.head.rotation.x = damp(this.head.rotation.x, p.headX, r, dt);
+    this.head.rotation.y = damp(this.head.rotation.y, p.headY, r, dt);
+    this.head.rotation.z = damp(this.head.rotation.z, p.headZ, r, dt);
     for (let i = 0; i < 2; i++) {
-      this.arms[i].rotation.x = damp(this.arms[i].rotation.x, armX[i], r, dt); this.arms[i].rotation.z = damp(this.arms[i].rotation.z, armZ[i], r, dt);
-      this.fore[i].rotation.x = damp(this.fore[i].rotation.x, foreX[i], r, dt); this.fore[i].rotation.z = damp(this.fore[i].rotation.z, foreZ[i], r, dt);
-      this.legs[i].position.y = this.body.position.y + 0.03; this.legs[i].rotation.x = damp(this.legs[i].rotation.x, legX[i] + lean * 0.5, r, dt);
+      const side = i ? -1 : 1;
+      this.arms[i].rotation.x = damp(this.arms[i].rotation.x, p.armX[i], r, dt);
+      this.arms[i].rotation.z = damp(this.arms[i].rotation.z, p.armZ[i], r, dt);
+      this.fore[i].rotation.x = damp(this.fore[i].rotation.x, p.foreX[i], r, dt);
+      this.fore[i].rotation.z = damp(this.fore[i].rotation.z, p.foreZ[i], r, dt);
+      this.legs[i].position.y = this.body.position.y + .03;
+      this.legs[i].rotation.x = damp(this.legs[i].rotation.x, p.legX[i] + p.lean * .5, r, dt);
       this.legs[i].rotation.y = this.spin;
-      this.legs[i].position.x = Math.cos(this.spin) * 0.11 * (i ? -1 : 1); this.legs[i].position.z = -Math.sin(this.spin) * 0.11 * (i ? -1 : 1);
-      this.wings[i].rotation.y = (i ? 1 : -1) * (0.6 - wing * 0.5 + Math.sin(time * 14) * 0.15 * wing);
+      this.legs[i].position.x = Math.cos(this.spin) * .11 * side;
+      this.legs[i].position.z = -Math.sin(this.spin) * .11 * side;
+      this.wings[i].rotation.y = damp(this.wings[i].rotation.y, -side * (.68 - .56 * p.wing[i]), r, dt);
     }
     for (let i = 0; i < this.tail.length; i++) {
-      this.tail[i].rotation.x = damp(this.tail[i].rotation.x, tailCurl * (i === 0 ? 1.4 : 0.55), 10, dt);
-      this.tail[i].rotation.y = Math.sin(time * 3 - i * 0.6) * tailWag * 0.5;
+      this.tail[i].rotation.x = damp(this.tail[i].rotation.x, p.tailCurl * (i === 0 ? 1.4 : .55), 10, dt);
+      this.tail[i].rotation.y = damp(this.tail[i].rotation.y, p.tailSide * (i === 0 ? .5 : 1), 9 - i * .6, dt);
     }
   }
 }
@@ -806,6 +1013,19 @@ export function npcModel(kind: string, m: Mats): THREE.Group {
   const w = (geo: THREE.BufferGeometry, top: number, bot: number = shade(top, 0.66)) => skin(geo, K.W, top, bot);
   let face: Face | null = null;
   switch (kind) {
+    case 'lunar_witch': {
+      const felt = 0x3e3a64, brass = 0xd8b677, skinColor = 0xb6a6bb;
+      g.add(mk([
+        w(place(lathe([[.48, 0], [.44, .48], [.27, 1.18], [.17, 1.32]], 12), 0, 0, 0), felt),
+        w(place(blob(.25, .26, .24), 0, 1.51, 0), skinColor),
+        w(place(new THREE.CylinderGeometry(.47, .46, .07, 14), 0, 1.75, 0), felt),
+        w(place(new THREE.ConeGeometry(.28, .64, 12), -.06, 2.05, 0, 0, 0, .18), felt),
+        w(place(new THREE.CylinderGeometry(.26, .28, .07, 12), -.01, 1.81, 0), brass),
+        ...[-1, 1].map(side => w(place(capsule(.085, .46, 6), side * .32, .94, .12, .28, 0, side * .13), felt)),
+      ], mat));
+      face = new Face(g, mat, .25, 1.6, 1.5, K.cells.zombie, 0, 1.51, .008, 1, 1, .97);
+      break;
+    }
     case 'ghoul': {
       const sk = 0x7f9a84, ov = 0x4a5a7a;
       g.add(mk([w(place(blob(0.42, 0.5, 0.4), 0, 0.62, 0, 0.25), ov, 0x2e3a52), w(place(blob(0.3, 0.3, 0.29, 10, 8), 0, 1.18, 0.16), sk, 0x6c8672),
@@ -899,7 +1119,7 @@ export class EnemyView {
 }
 
 // ───────────────────────── Mine cart, villain ─────────────────────────
-export function cartModel(m: Mats): { cart: THREE.Group; wheels: THREE.Mesh } {
+export function cartModel(m: Mats): FrankenCartArt {
   const ir = 0x565a68, cu = C.copper;
   const cart = new THREE.Group();
   const parts = [...CART_BODY_BOXES.map(b => at(box(b.w, b.h, b.d, b.copper ? cu : ir, b.copper ? 0x7a4a26 : undefined), b.x, b.y, b.z)),
@@ -910,21 +1130,58 @@ export function cartModel(m: Mats): { cart: THREE.Group; wheels: THREE.Mesh } {
     for (const x of [-RAIL_HALF_GAUGE, RAIL_HALF_GAUGE]) wheelParts.push(at(cyl(0.3, 0.3, 0.12, 10, 0x3a3d46), x, 0.3, z, 0, 0, Math.PI / 2), at(cyl(0.1, 0.1, 0.14, 6, 0x9aa0a8), x, 0.3, z, 0, 0, Math.PI / 2));
   }
   const wheels = mk(wheelParts, m.vc);
-  cart.add(mk(parts, m.vc), mk([at(box(0.2, 0.24, 0.2, 0xffe0a0, 0xf2a03a), 0, 1.62, 1.15)], m.glow), wheels);
-  return { cart, wheels };
+  const tub = grp(mk(parts, m.vc), mk([at(box(0.2, 0.24, 0.2, 0xffe0a0, 0xf2a03a), 0, 1.62, 1.15)], m.glow));
+  return fitFrankenCart(cart, wheels, tub, m.vc);
 }
 
 export function villainModel(m: Mats): THREE.Group {
-  const dk = 0x120e1c, d2 = 0x1e1630;
+  const velvet = 0x572647, ink = 0x1b142b, brass = 0xf9b25b, piping = 0xb47051;
   const g = new THREE.Group();
-  g.add(mk([at(cone(2.3, 7, 9, d2, dk), 0, 3.5, 0), at(sph(1.0, d2, dk, 9, 7), 0, 7.0, 0.1), at(cone(1.1, 1.6, 7, dk), 0, 7.9, -0.1),
-    at(cone(0.22, 0.9, 4, 0x3a2a14), -0.5, 8.5, 0.1, 0, 0, 0.25), at(cone(0.22, 0.9, 4, 0x3a2a14), 0.5, 8.5, 0.1, 0, 0, -0.25), at(cone(0.26, 1.2, 4, 0x3a2a14), 0, 8.8, 0.1),
-    at(cyl(0.22, 0.3, 3.2, 6, d2, dk), 2.0, 6.6, 0.6, 0.2, 0, -0.9)], m.vc));
-  g.add(mk([at(sph(0.13, 0xff3a2a, 0xff3a2a, 5, 4), -0.36, 7.1, 0.92), at(sph(0.13, 0xff3a2a, 0xff3a2a, 5, 4), 0.36, 7.1, 0.92)], m.glow));
-  // the skull he is walking off with
-  const skull = mk([at(sph(0.34, 0xf4efd8, 0xc9c0a0, 8, 6), 0, 0, 0), at(box(0.34, 0.2, 0.3, 0xe9e2c8), 0, -0.3, 0.06), at(sph(0.09, 0x16141c, 0x16141c, 5, 4), -0.13, 0.02, 0.27), at(sph(0.09, 0x16141c, 0x16141c, 5, 4), 0.13, 0.02, 0.27)], m.glow);
-  skull.position.set(3.3, 8.3, 1.2); skull.name = 'skull';
-  g.add(skull);
+  // A pleated mourning coat. Each ridge travels from the clasp to a separate
+  // point on the hem. Keep the centre front open around the brass fastenings.
+  const coat: THREE.BufferGeometry[] = [];
+  const folds = 52;
+  const cloth = new THREE.CylinderGeometry(1,1,1,folds,6,true).toNonIndexed();
+  const pos = cloth.getAttribute('position');
+  const rows = [[6.58,1.09],[6.12,1.46],[5.38,.98],[4.6,.8],[3.3,1.19],[1.27,1.8],[.27,2.19]];
+  for (let i=0;i<pos.count;i++) {
+    const u=cloth.getAttribute('uv').getX(i), theta=u*Math.PI*2;
+    const row=Math.round((.5-pos.getY(i))*6);
+    const [y,r]=rows[row];
+    const ripple=Math.cos(theta*13);
+    const wide=r*(1+.11*ripple);
+    const hem=row===6 ? .26*ripple : 0;
+    pos.setXYZ(i,Math.sin(theta)*wide,y+hem,Math.cos(theta)*wide*.77-(row/6)**3*.35);
+  }
+  cloth.computeVertexNormals();
+  coat.push(paint(cloth,0x693956,ink));
+  // High folded collar, hood, crescent brow, three points on the old crown.
+  coat.push(at(cyl(1.46,.82,.91,12,velvet,ink),0,6.68,-.24,.32,0,0,1,1,.84),
+    at(torus(1.46,.062,piping,Math.PI*2,5,20),0,7.11,-.1,Math.PI/2+.32,0,0,1,.84,1),
+    at(sph(1,0x392749,ink,12,9),0,7.14,.1,0,0,0,1,1.12,1),
+    at(sph(.84,0x170f25,0x100a18,10,9),0,7.06,.53,0,0,0,1,1,.82),
+    at(cyl(.94,.86,.36,12,brass,0x844434),0,7.95,.04,.05,0,-.1),
+    at(cyl(.92,.94,.15,12,0x942b49,velvet),0,7.98,.04,.05,0,-.1));
+  for(const side of [-1,0,1]) {
+    const h=side ? .99 : 1.42, z=side ? .46 : .84;
+    coat.push(at(cone(.34,h,4,brass,0x975035),side*.78,8.04+h/2-.08*side,z,.04,Math.PI/4,-side*.24),
+      at(sph(.11,brass),side*.9,8.04+h-.08*side,z+.04));
+  }
+  for(const s of [-1,1]) {
+    coat.push(at(sph(.47,0x50304e,ink,7,5),s*.44,7.28,1,0,0,s*.32,1,.29,.47),
+      at(sph(.68,velvet,ink,8,6),s*1.08,6.24,.06,0,0,-s*.28,1.12,.63,1.07),
+      at(torus(.67,.055,piping),s*1.08,6.2,.06,Math.PI/2,0,-s*.27,1.12,1.04,1));
+    coat.push(paint(tube([[s*1.24,6.47,.52],[s*.9,6.08,.89],[s*.49,5.91,1.12],[0,5.99,1.18]],
+      [.05,.067,.055,.048],6,4),brass,0x934839));
+    coat.push(paint(tube([[s*.54,5.99,1.07],[s*.28,5.36,.82],[s*.17,4.63,.64],
+      [s*.38,3.31,.87],[s*.82,1.32,1.08],[s*1.16,.35,1.21]],[.08,.064,.045,.064,.086,.032],6,4),piping,velvet));
+  }
+  for(let i=0;i<4;i++) coat.push(at(sph(.097,brass),0,5.53-i*.31,.91-i*.075));
+  coat.push(at(torus(.23,.069,brass),0,6,1.21),at(sph(.19,0xd74c5b,0x651629),0,6,1.22));
+  g.add(mk(coat,m.vc));
+  const eyes = [-1,1].map(s=>at(sph(.176,0xffd77d,0xff3620,7,5),s*.345,7.07,1.13,0,s*.31,s*.3,1.25,.6,.53));
+  g.add(mk(eyes,m.glow));
+  attachSkullHolder(g, m.vc, m.glow);
   return g;
 }
 void cyl; void fit;

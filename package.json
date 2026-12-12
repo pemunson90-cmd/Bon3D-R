@@ -1,6 +1,6 @@
 {
   "name": "bon3d-r",
-  "version": "0.2.0-campaign.4",
+  "version": "0.2.0-campaign.46",
   "description": "Bon3D/R connected offline campaign prototype",
   "directories": {
     "doc": "docs"
@@ -13,8 +13,9 @@
     "typecheck": "tsc --noEmit",
     "deploy": "npm run build && node scripts/deploy-pages.mjs",
     "check": "tsc --noEmit",
-    "single": "npm run build && node scripts/single-file.mjs",
-    "review:entry": "node scripts/run-approved.mjs scripts/review-connected-entry.mjs"
+    "single": "npm run single:campaign46",
+    "review:entry": "node scripts/run-approved.mjs scripts/review-connected-entry.mjs",
+    "single:campaign46": "node scripts/pack-campaign05.mjs 46"
   },
   "repository": {
     "type": "git",

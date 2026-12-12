@@ -1,0 +1,107 @@
+.poke-meter .combat-ready {
+  min-height: 1.2em;
+}
+
+.poke-meter .combat-result {
+  font-size: .72em;
+  line-height: 1.22;
+  letter-spacing: .01em;
+}
+
+.poke-meter .combat-result:empty,
+.poke-meter .combat-ready:empty {
+  display: none;
+}
+
+.poke-meter[data-queued="true"],
+.b-attack.queued {
+  outline: 2px dashed var(--gold);
+  outline-offset: 2px;
+}
+
+.poke-meter[data-outcome="hit"] {
+  border-color: var(--green);
+}
+
+.poke-meter[data-outcome="hit"] .combat-result {
+  color: var(--green);
+}
+
+.poke-meter[data-outcome="blocked"],
+.poke-meter[data-outcome="interrupted"] {
+  border-color: #ffce93;
+}
+
+.poke-meter[data-outcome="blocked"] .combat-result,
+.poke-meter[data-outcome="interrupted"] .combat-result {
+  color: #ffce93;
+}
+
+.boss .boss-tell {
+  margin-top: .35em;
+  color: #ffe2af;
+  font-weight: 800;
+  line-height: 1.16;
+}
+
+.boss .boss-view,
+.boss .boss-objective {
+  margin-top: .22em;
+  line-height: 1.18;
+  font-size: .84em;
+}
+
+.boss .boss-view {
+  color: #d0e7f1;
+}
+
+[data-combat-motion="reduced"] .boss .vuln {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hud .boss .vuln {
+    animation: none;
+  }
+}
+
+@media (max-width: 690px) and (max-aspect-ratio: 4/5) {
+  #hud .poke-meter {
+    max-width: calc(46vw - var(--safe-l));
+    font-size: clamp(14px, 4vw, 19px);
+  }
+
+  .poke-meter .combat-result {
+    font-size: max(12px, .78em);
+  }
+
+  #hud .boss {
+    left: auto;
+    right: calc(14px + var(--safe-r));
+    top: calc(70px + var(--safe-t));
+    transform: none;
+    box-sizing: border-box;
+    width: calc(46vw - var(--safe-r));
+    padding: .36rem .43rem;
+    border-radius: 6px;
+    background: rgba(28, 20, 33, .87);
+    font-size: clamp(13px, 3.6vw, 17px);
+    text-align: right;
+  }
+
+  .boss .name {
+    font-size: 1em;
+    overflow-wrap: anywhere;
+  }
+
+  .boss .pips {
+    gap: 3px;
+    justify-content: flex-end;
+  }
+
+  .boss .pip {
+    width: min(20px, 4.6vw);
+    height: .58em;
+    border-width: 2px;
+  }
+}

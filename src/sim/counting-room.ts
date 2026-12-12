@@ -1,3 +1,4 @@
+import { appendCryptGalleryLobbyWall } from './crypt-book-gallery';
 import type { Builder, Level } from './level';
 import { v3 } from './math';
 import { CITY_WALK } from './tributary';
@@ -30,7 +31,7 @@ export function appendCountingRoom(level: Level, b: Builder) {
   // A straight run from the public door to the wicket. The player can see the lift through its bars.
   b.floor(493, 339, 512, 357, 0, 0.65, 'plank');
   b.box(493, 3.4, 348, 0.23, 3.4, 9.2, 'tower');
-  b.box(512, 3.4, 348, 0.23, 3.4, 9.2, 'tower');
+  appendCryptGalleryLobbyWall(b);
   for (const z of [339, 357]) b.box(502.5, 3.4, z, 9.5, 3.4, 0.23, 'tower');
   b.floor(493, 339, 512, 357, 7.1, 0.3, 'plank');
   for (const x of [497.52, 498.48]) b.floor(x - 0.055, 345, x + 0.055, 352, 0.045, 0.045, 'copper');

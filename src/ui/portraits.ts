@@ -2,7 +2,13 @@
 // and redrawn with the mouth open or shut so the speaker's head talks along with the text.
 import { eye, brow, mouth, arcEye } from './face2d';
 
+import { paintCoastPortrait } from './portraits-coast';
+import { paintCivicPortrait } from './portraits-civic';
+import { drawWoodlandPortrait, type WoodlandPortraitState } from './portraits-woodland';
+import { drawRestoredBonPortrait } from './portrait-restored-bon';
+
 type C2 = CanvasRenderingContext2D;
+type PortraitState = WoodlandPortraitState & { skullRestored?: boolean };
 const ell = (c: C2, col: string | CanvasGradient, x: number, y: number, rx: number, ry = rx) => { c.fillStyle = col; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 6.3); c.fill(); };
 const poly = (c: C2, col: string | CanvasGradient, pts: number[]) => { c.fillStyle = col; c.beginPath(); c.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) c.lineTo(pts[i], pts[i + 1]); c.closePath(); c.fill(); };
 const rect = (c: C2, col: string | CanvasGradient, x: number, y: number, w: number, h: number) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
@@ -21,7 +27,7 @@ function backdrop(c: C2, a: string, b: string) {
 }
 
 /** Paint `who` into a square canvas. `open` is the talking mouth position. */
-export function drawPortrait(cv: HTMLCanvasElement, who: string, open = false) {
+export function drawPortrait(cv: HTMLCanvasElement, who: string, open = false, state: PortraitState = {}) {
   const c = cv.getContext('2d')!;
   c.save(); c.setTransform(cv.width / 64, 0, 0, cv.height / 64, 0, 0); c.clearRect(0, 0, 64, 64);
   switch (who) {
@@ -89,6 +95,10 @@ export function drawPortrait(cv: HTMLCanvasElement, who: string, open = false) {
       break;
     }
     case 'You': {
+      if (state.skullRestored) {
+        drawRestoredBonPortrait(c, open);
+        break;
+      }
       backdrop(c, '#4a4458', '#1c1824');
       const j = open ? 1 : 0;
       rect(c, '#f2ebd4', 30, 22, 4, 40); for (let i = 0; i < 6; i++) rect(c, '#b5a988', 30, 26 + i * 6, 4, 1);
@@ -162,6 +172,7 @@ export function drawPortrait(cv: HTMLCanvasElement, who: string, open = false) {
       break;
     }
     default: {
+      if (paintCivicPortrait(c, who, open) || drawWoodlandPortrait(c, who, open, state) || paintCoastPortrait(c, who, open)) break;
       // a notice, a sign or the narrator: a scrap of parchment
       backdrop(c, '#4a4030', '#1c1810');
       c.fillStyle = '#d9cda6'; c.beginPath(); c.roundRect(12, 10, 40, 44, 3); c.fill();

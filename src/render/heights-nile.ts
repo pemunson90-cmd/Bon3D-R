@@ -1,19 +1,24 @@
 import * as THREE from 'three/webgpu';
 import { at, box, cyl, sph, cone, torus, merge } from './geo';
 import type { Game } from '../sim/game';
-import { HN_SHIFT, HN_BRIDGE } from '../sim/heights-nile';
+import { surfaceBelow } from '../sim/colliders';
+import { HN_DESCENT, HN_SHIFT, HN_BRIDGE } from '../sim/heights-nile';
+import { playerCameraOpacity } from './characters';
+import { buildLoftWear, loftLandmarkProp } from './heights-loft-landmarks';
 
+import { DeNileLinenPressView } from './de-nile-linen-press';
+import { towSidingTrayPose } from '../sim/heights-tow-siding';
 import { HnLinenView, hnLinenProp } from './heights-nile-linen';
 
 const snow=0xe4e9e2,shade=0x98b5bd,ink=0x334f62,linen=0xe8d4a1,sand=0xc59058;
 const textures=new Map<string,THREE.Texture>();
 export function hnTexture(key:string):THREE.Texture|undefined {
-  if(!['hn_snow','hn_packed','hn_sandstone'].includes(key)) return;
+  if(!['hn_snow','hn_packed','hn_worked','hn_sandstone'].includes(key)) return;
   if(textures.has(key)) return textures.get(key);
   const c=document.createElement('canvas');c.width=c.height=64;
   const ctx=c.getContext('2d')!;
   const image=ctx.createImageData(64,64);
-  const base=key==='hn_snow'?[220,234,230]:key==='hn_packed'?[113,166,182]:[197,151,99];
+  const base=key==='hn_snow'?[220,234,230]:key==='hn_packed'?[113,166,182]:key==='hn_worked'?[175,193,187]:[197,151,99];
   for(let y=0;y<64;y++) for(let x=0;x<64;x++) {
     const noise=((x*73+y*151+x*y*7)%41)/41-.5;
     const grain=key==='hn_sandstone'?Math.sin(y*.66+x*.018)*.06:key==='hn_packed'?Math.cos(x*.46+Math.sin(y*.13))*0.07:0;
@@ -29,8 +34,16 @@ export function hnTexture(key:string):THREE.Texture|undefined {
   texture.colorSpace=THREE.SRGBColorSpace;textures.set(key,texture);return texture;
 }
 
+function trayParts() {
+  return [
+    ...[-1,1].flatMap(s=>[at(box(.12,.19,2.4,ink),s*.64,.2,0),at(box(.12,.65,.18,ink),s*.64,.4,1.22,-.5),at(cyl(.055,.055,1.7,5,0xa46d3d),s*.62,.62,0,Math.PI/2)]),
+    at(box(1.45,.16,1.9,0xb37b42),0,.43,0),
+    ...[-.6,0,.6].map(z=>at(box(1.5,.08,.06,0xe7c28b),0,.54,z)),
+  ];
+}
+
 export function hnProp(type:string):THREE.BufferGeometry[]|undefined {
-  const extra=hnLinenProp(type);if(extra)return extra;
+  const extra=loftLandmarkProp(type)??hnLinenProp(type);if(extra)return extra;
   switch(type) {
     case 'hn_snow_crag': return [
       at(cone(2.1,7,5,0x6b7381),0,3.4,0,0,.3,-.14,1,1,.8),
@@ -38,12 +51,7 @@ export function hnProp(type:string):THREE.BufferGeometry[]|undefined {
       at(cone(1.1,3.4,5,0x8a939f),1.2,1.6,.5,0,.8,.2),
       at(cone(.74,1.8,5,snow),1.35,2.5,.5,0,.8,.2),
     ];
-    case 'hn_sled': return [
-      ...[-1,1].flatMap(s=>[at(box(.12,.19,2.4,ink),s*.64,.2,0),at(box(.12,.65,.18,ink),s*.64,.4,1.22,-.5),at(cyl(.055,.055,1.7,5,0xa46d3d),s*.62,.62,0,Math.PI/2)]),
-      at(box(1.45,.16,1.9,0xb37b42),0,.43,0),
-      ...[-.6,0,.6].map(z=>at(box(1.5,.08,.06,0xe7c28b),0,.54,z)),
-      at(box(1.25,.64,.14,0x9a5d39),0,.84,-.8),
-    ];
+    case 'hn_sled': return [...trayParts(), at(box(1.25,.64,.14,0x9a5d39),0,.84,-.8)];
     case 'hn_shelter': return [
       ...[-1,1].flatMap(s=>[at(cyl(.16,.22,3.2,7,0x895c41),s*2.1,1.6,-1.7),at(cyl(.16,.22,3.2,7,0x895c41),s*2.1,1.6,1.7)]),
       at(box(4.7,.3,4.2,0x897070),0,3.25,0),at(box(4.9,.22,4.5,snow),-.05,3.52,0),
@@ -91,6 +99,11 @@ export function hnProp(type:string):THREE.BufferGeometry[]|undefined {
       ...[-1,1].map(s=>at(sph(.2,0xf5b9a6),s*.14,1.61,0)),
     ];
     case 'hn_runoff': return [at(box(1.2,.035,3.3,0x5a9cae),0,0,0),at(box(.13,.02,2.9,0xc7e6e2),-.3,.03,0),at(box(.07,.02,1.6,0xc7e6e2),.23,.03,.4)];
+    case 'hn_snow_bank_marker': return [
+      ...[-.44,.44].map(x=>at(box(.12,1,.12,0x895c41),x,.36,0)),
+      at(box(1.04,.26,.12,0xcc9871),0,.58,0),
+      at(box(1.04,.05,.17,snow),0,.735,0),
+    ];
     case 'hn_vent': return [at(cyl(.8,.95,.22,9,ink),0,.1,0),...[-.4,0,.4].map(x=>at(box(.07,.03,1.25,linen),x,.24,0))];
     case 'hn_chute_lip': return [at(box(5.6,.11,.25,ink),0,0,0),...[-1,1].map(s=>at(box(.2,1.1,.2,ink),s*2.8,.45,0))];
   }
@@ -99,11 +112,21 @@ export function hnProp(type:string):THREE.BufferGeometry[]|undefined {
 export class HeightsNileView {
   readonly group=new THREE.Group();
   private readonly linen=new HnLinenView();
+  private readonly linenPress = new DeNileLinenPressView();
+  private loftWearLevel?: Game['level'];
+  private loftWear?: THREE.Mesh;
   private readonly bridge:THREE.Mesh;
   private readonly water:THREE.Mesh;
   private readonly flow:THREE.Mesh[]=[];
+  private readonly trayMaterial=new THREE.MeshBasicMaterial({vertexColors:true,transparent:true});
+  private readonly tray=new THREE.Mesh(merge(trayParts()),this.trayMaterial);
+  private readonly trayNormal=new THREE.Vector3();
+  private readonly trayTilt=new THREE.Quaternion();
+  private readonly up=new THREE.Vector3(0,1,0);
   constructor() {
-    this.group.add(this.linen.group);
+    this.tray.scale.set(.72,.38,.72);
+    this.tray.visible=false;
+    this.group.add(this.linen.group,this.linenPress.group,this.tray);
     const mat=new THREE.MeshBasicMaterial({vertexColors:true});
     const bridgeParts:THREE.BufferGeometry[]=[];
     const n=8,length=(HN_BRIDGE.from.x-HN_BRIDGE.to.x)/n;
@@ -123,6 +146,16 @@ export class HeightsNileView {
     this.group.add(new THREE.Mesh(merge(supports),mat));
   }
   update(game:Game,time:number) {
+    if (this.loftWearLevel !== game.level) {
+      if (this.loftWear) {
+        this.group.remove(this.loftWear);
+        this.loftWear.geometry.dispose();
+        (this.loftWear.material as THREE.Material).dispose();
+      }
+      this.loftWearLevel = game.level;
+      this.loftWear = buildLoftWear(game.level);
+      if (this.loftWear) this.group.add(this.loftWear);
+    }
     const shifted=game.flags.has(HN_SHIFT);
     this.bridge.visible=shifted;
     this.water.visible=!shifted;
@@ -130,6 +163,47 @@ export class HeightsNileView {
       mesh.visible=!shifted;mesh.position.z=383+((time*.9+i*1.2)%8);
     }
     this.linen.update(game,time);
+    this.linenPress.update(game);
   }
-  followPlayer(root:THREE.Object3D,game:Game,distance:number) {this.linen.followPlayer(root,game,distance);}
+  followPlayer(root:THREE.Object3D,game:Game,distance:number) {
+    this.linen.followPlayer(root,game,distance);
+    const returning=game.activity?.id==='hn_tray_descent';
+    const parked=!returning&&game.flags.has(HN_DESCENT);
+    this.tray.visible=parked||(returning&&root.visible&&!game.cart.riding);
+    if(!this.tray.visible) return;
+    if(parked) {
+      const siding = towSidingTrayPose(game);
+      if (siding) {
+        this.tray.position.set(siding.pos.x,siding.pos.y,siding.pos.z);
+        this.tray.rotation.set(siding.pitch,siding.yaw,0,'YXZ');
+      } else {
+        this.tray.position.set(1726,.025,317.4);
+        this.tray.rotation.set(0,Math.PI/2,0);
+      }
+      this.trayMaterial.opacity=1;
+      return;
+    }
+    const player=game.player;
+    const upright=player.form==='upright';
+    const yaw=root.rotation.y;
+    this.tray.position.copy(root.position);
+    this.tray.rotation.set(0,yaw,0,'YXZ');
+    this.trayMaterial.opacity=playerCameraOpacity(distance,upright);
+    if(upright) {
+      this.tray.position.x-=Math.sin(yaw)*.88;
+      this.tray.position.z-=Math.cos(yaw)*.88;
+      this.tray.position.y+=.32;
+      this.tray.rotation.x=Math.PI/2;
+      return;
+    }
+    const feet=root.position.y-player.r;
+    this.tray.position.y=feet+.02;
+    if(!player.grounded) return;
+    const {x,z}=this.tray.position;
+    const surface=surfaceBelow(game.cols,x,feet+.45,z,1.15,this.trayNormal);
+    if(surface===null) return;
+    this.tray.position.y=surface+.02;
+    this.trayTilt.setFromUnitVectors(this.up,this.trayNormal);
+    this.tray.quaternion.premultiply(this.trayTilt);
+  }
 }

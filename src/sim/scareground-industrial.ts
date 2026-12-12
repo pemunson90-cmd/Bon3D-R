@@ -47,6 +47,7 @@ export function siInteract(g:Game,c:SiConsider){
     {who:'Press forewoman',text:g.flags.has(SI_WORKS)?'Forward seats on the forward belt. We can deliver a fright without turning the customer round by hand. The bridge is yours; the new stock has room to pass underneath.':'That jig is facing the wrong way. I told them to build a reversible seat. They reversed the instructions.'},
     {who:'Press forewoman',text:'Stand east of the striped handles and haul the jig to its stop. Then fold through RETURNS, resist the belt with the clutch, and use the inside drive catch. The fitting floor you came through still handles clutch work.'},
     {who:'Press forewoman',text:'Once dispatch runs, its fan lifts Wing to the inspection walk. That walk returns above the park entrance. Keep your hands out of the press; I count mine at the end of every shift.'},
+    {who:'Press forewoman',text:'My crew built that shortcut back to the ride. Dispatch powers it.'},
   ]));
   if(near(g,SI_DRIVE,2.6))c(SI_DRIVE,1.8,g.flags.has(SI_WORKS)?'Inspect working seat dispatch':'Release inside drive catch','use',()=>{
     if(g.flags.has(SI_WORKS)){g.toast('The drive stays running. The loading bridge and both-way service corridor are open.');return;}

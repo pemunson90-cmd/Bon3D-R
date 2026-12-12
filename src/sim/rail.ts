@@ -1,5 +1,6 @@
 // Franken Line: authored spline graph (stations, junctions, segments) and arc-length sampling.
 import { V3, v3 } from './math';
+import { deadEndAt } from './dead-end-region-terrain-anchors';
 
 export interface RailSeg {
   id: string; from: string; to: string;
@@ -54,6 +55,20 @@ export function railPos(seg: RailSeg, s: number, out: V3, tan?: V3): V3 {
   return out;
 }
 
+// Split an existing sampled line at an authored control point. The express keeps its original curve.
+function postalSection(line: RailSeg, start: number, end: number, id: string, from: string, to: string): RailSeg {
+  const a = line.samples.findIndex(p => p.x === line.pts[start].x && p.z === line.pts[start].z);
+  const b = line.samples.findIndex(p => p.x === line.pts[end].x && p.z === line.pts[end].z);
+  const cum = line.cum.slice(a, b + 1).map(distance => distance - line.cum[a]);
+  return { id, from, to, label: line.label, pts: line.pts.slice(start, end + 1), samples: line.samples.slice(a, b + 1),
+    cum, length: cum[cum.length - 1], speed: line.speed };
+}
+
+export const TERRACE_STATION = 'dead_end_rail_terrace';
+export const TERRACE_SPUR = 'seg_terrace';
+export const TERRACE_STOP = deadEndAt('eastRailTerrace', 5.5, .72, 0);
+export const TERRACE_PLATFORM = deadEndAt('eastRailTerrace', 3.25, .56, 0);
+
 export function buildRail(): RailGraph {
   const segs: Record<string, RailSeg> = {};
   const add = (s: RailSeg) => { segs[s.id] = s; };
@@ -71,11 +86,21 @@ export function buildRail(): RailGraph {
     [111, 7, -40], [126, 2, -53], [134, 0.6, -54], [141, 0.6, -54]], 11);
   const crypt = buildSeg('seg_crypt', 'stCentral', 'stCrypt', 'Financial Crypt', [
     [141, 0.6, -54], [156, 0.6, -54], [175, 0.6, -54], [188, 0.6, -54]], 8);
-  add(postal);
+  const junction = 'postPoints';
+  const points = postal.pts[4];
+  add(postalSection(postal, 0, 4, 'seg_post', 'stA', junction));
+  add(postalSection(postal, 4, postal.pts.length - 1, 'seg_post_central', junction, 'stCentral'));
+  add(buildSeg(TERRACE_SPUR, junction, 'terraceStop', 'Rail Terrace local', [
+    [points.x, points.y, points.z], [103, 7, -18.5], [111, 7.8, -18.8],
+    [119, 7.35, TERRACE_STOP.z], [124, TERRACE_STOP.y, TERRACE_STOP.z],
+    [TERRACE_STOP.x, TERRACE_STOP.y, TERRACE_STOP.z],
+  ], 7));
   add(crypt);
   const nodes: Record<string, RailNode> = {
     stA: { id: 'stA', station: 'stationA', pos: v3(61, 0.6, 0), segs: ['seg_a', 'seg_post'] },
-    stCentral: { id: 'stCentral', station: 'central', pos: postal.pts[postal.pts.length - 1], segs: ['seg_post', 'seg_crypt'] },
+    postPoints: { id: junction, pos: points, segs: ['seg_post', 'seg_post_central', TERRACE_SPUR] },
+    terraceStop: { id: 'terraceStop', station: TERRACE_STATION, pos: TERRACE_STOP, segs: [TERRACE_SPUR] },
+    stCentral: { id: 'stCentral', station: 'central', pos: postal.pts[postal.pts.length - 1], segs: ['seg_post_central', 'seg_crypt'] },
     stCrypt: { id: 'stCrypt', station: 'crypt', pos: crypt.pts[crypt.pts.length - 1], segs: ['seg_crypt'] },
     junction: { id: 'junction', pos: v3(56, 5, -38), segs: ['seg_a', 'seg_direct', 'seg_scenic'] },
     merge: { id: 'merge', pos: v3(26, 14.6, -50), segs: ['seg_direct', 'seg_scenic', 'seg_b'] },
@@ -85,6 +110,8 @@ export function buildRail(): RailGraph {
 }
 
 export const STATIONS: Record<string, { id: string; name: string; node: string; platform: V3; checkpoint: string; arrivalYaw?: number }> = {
+  [TERRACE_STATION]: { id: TERRACE_STATION, name: 'Rail Terrace', node: 'terraceStop',
+    platform: TERRACE_PLATFORM, checkpoint: 'cp_dead_end_rail_terrace', arrivalYaw: 0 },
   stationA: { id: 'stationA', name: 'Dead End', node: 'stA', platform: v3(58.2, 1.1, 0), checkpoint: 'cp_stationA' },
   central: { id: 'central', name: 'Last Stop Central', node: 'stCentral', platform: v3(143, 0.5, -57.5), arrivalYaw: Math.PI, checkpoint: 'cp_central' },
   crypt: { id: 'crypt', name: 'Financial Crypt', node: 'stCrypt', platform: v3(190, 0.5, -57.5), arrivalYaw: Math.PI, checkpoint: 'cp_crypt' },

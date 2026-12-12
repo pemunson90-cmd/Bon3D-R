@@ -1,4 +1,11 @@
+import { publicPassengerGuideHtml } from './public-passenger-guide';
+import { coastHeightsPassengerGuide } from '../sim/coast-heights-passenger-board';
+import { worksPassengerLines } from '../sim/works-passenger-board';
+import { FOREST_FIELD_LORE } from '../sim/forest-field-keepsake';
+import { forestFieldKeepsakeMiniature } from '../render/forest-field-keepsake';
+import { RAIL_DISCOVERY } from '../sim/dead-end-rail-discovery';
 // DOM user interface: HUD, dialogue, acquisition card, menus, options, log, completion (PDD §6).
+import { parcelDispatchObjective } from '../sim/necropolis-parcel-depot';
 import { civicStatus } from '../sim/civic';
 import { CLUTCH, FREIGHT, SERVICE, industrialObjective } from '../sim/industrial';
 import { Game } from '../sim/game';
@@ -9,27 +16,36 @@ import { Settings } from './settings';
 import { BONES, SKILLS, LORE } from '../data/defs';
 import { defaultLegacyJank, LEGACY_JANK } from '../data/legacy-jank';
 import { GfxInfo } from '../render/renderer';
+import { AC_UPPER_WATER } from '../sim/forest-society';
 import { drawPortrait } from './portraits';
 import { TUNE } from '../sim/player';
 import { BUILD_ID } from '../build';
 import { showGraphicsRecovery } from './graphics-recovery';
 import { CONTROL_DEVICES, controlHelp, menuHelp, padHow, rebindKey, rebindPad } from './controls';
 import { regionalJournal } from '../data/regional-journal';
+import { deadEndWorkDirection } from '../sim/dead-end-work-rounds';
+import { DEAD_END_PLANS, deadEndGuideHtml, type DeadEndPlan } from './dead-end-guide';
 import { regionalJournalHtml } from './regional-journal';
+import { gbFight } from '../sim/great-beyond-finale';
+import { readCombatFeedback, strikeInProgress, type CombatMove, type CombatResult, type CombatViewStatus } from '../sim/combat-feedback';
+import './combat-hud.css';
+import { SAVE_SLOTS, type LoadStatus, type SaveSlot } from '../sim/save';
 
 export interface App {
   settings: Settings;
   gfx: GfxInfo;
-  hasSave(): boolean;
+  selectedSlot(): SaveSlot;
+  slotStatus(slot: SaveSlot): LoadStatus;
+  selectSlot(slot: SaveSlot): LoadStatus | undefined;
   saveNote(): string;
-  newGame(): void; continueGame(): void; resume(): void; quitToTitle(): void; restartCheckpoint(): void;
+  newGame(slot?: SaveSlot, replace?: boolean): void; continueGame(slot?: SaveSlot): void; resume(): void; quitToTitle(): void; restartCheckpoint(): void;
   applySettings(): void; reloadWith(forceGL: boolean): void; canQuit(): boolean; quit(): void;
   fps(): number;
   canFullscreen(): boolean; isFullscreen(): boolean; toggleFullscreen(): void;
 }
 
 interface Item {
-  kind: 'btn' | 'slider' | 'toggle' | 'text' | 'key';
+  kind: 'btn' | 'slider' | 'toggle' | 'cycle' | 'text' | 'key';
   label: string; html?: string; disabled?: boolean;
   act?: () => void; get?: () => number | boolean | string; set?: (v: any) => void;
   min?: number; max?: number; step?: number; fmt?: (v: number) => string; action?: Action;
@@ -41,10 +57,31 @@ const BONE = (c: string) => `<svg viewBox="0 0 32 32"><g fill="${c}" stroke="#17
 const esc = (s: string) => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c] as string));
 const pct = (v: number) => Math.round(v * 100) + '%';
 
+const resultLabels: Record<CombatResult, string> = {
+  hit: 'HIT', blocked: 'BLOCKED', missed: 'MISSED', interrupted: 'INTERRUPTED',
+};
+const moveLabels: Record<CombatMove, string> = {
+  poke: 'Poke', backhand: 'Backhand', heel_drop: 'Heel Drop', ram: 'Ram', heart: 'Heart On',
+};
+const bossTells: Readonly<Record<string, string>> = {
+  'francis/teleCharge': 'Draw the charge into a coil', 'francis/charge': 'Charge · Step sideways',
+  'francis/teleStomp': 'Stomp · Jump the wave',
+  'bat/sonar': 'Leave the sonar ring. Watch for skid prints', 'bat/swoop': 'Swoop · Step sideways',
+  'bat/pulseTele': 'Pulse · Jump the wave',
+  'lilith/sweepTele': 'Sweep · Back away', 'lilith/sweep': 'Sweep · Back away',
+  'lilith/kissTele': 'Swat the ringed kiss to open her guard',
+  'lilith/waveTele': 'Wave · Jump as it reaches you',
+  'lilith/blinkTele': 'Dash · Step sideways', 'lilith/dash': 'Dash · Step sideways',
+};
+const finalePhases = ['Rev into the anchor', 'Stand and haul the guard', 'Call the tether with Heart On', 'Poke the exposed clasp'];
+
 export class UI {
   root: HTMLElement;
   private shape!: HTMLElement; private shapeKey = '';
   private poke: HTMLElement;
+  private combatReady: HTMLElement;
+  private combatResult: HTMLElement;
+  private bossView: CombatViewStatus = 'off';
   private pokeHitT = 0;
   private activityHud: HTMLElement;
   private hud: HTMLElement; private ribs: HTMLElement; private frag: HTMLElement; private funny: HTMLElement; private wing: HTMLElement; private wingBar: HTMLElement;
@@ -68,6 +105,10 @@ export class UI {
     this.ribs = mk('ribs', tl); this.frag = mk('counter', tl); this.funny = mk('counter gold', tl); this.shape = mk('shape hide', tl); this.wing = mk('wing hide', tl);
     this.wing.innerHTML = '<span>WING</span><div class="bar"><i></i></div><span class="pip"></span>'; this.wingBar = this.wing.querySelector('i')!;
     this.poke = mk('poke-meter hide', tl);
+    this.combatReady = mk('combat-ready', this.poke);
+    this.combatResult = mk('combat-result', this.poke);
+    this.combatResult.setAttribute('role', 'status');
+    this.combatResult.setAttribute('aria-atomic', 'true');
     this.activityHud = mk('activity-hud hide', this.hud);
     this.tr = mk('hud-tr', this.hud);
     this.boss = mk('boss hide', this.hud); this.zone = mk('zone title-font', this.hud);
@@ -102,11 +143,68 @@ export class UI {
 
   get menuOpen(): boolean { return this.stack.length > 0; }
 
+  private updateCombatHud(g: Game, dt: number) {
+    const p = g.player;
+    const ready = Math.max(0, Math.min(1, 1 - p.thrustCd / TUNE.thrustCooldown));
+    const attackName = p.attackLabel;
+    const sword = p.caps.has('thrust');
+    const ram = p.isRamming();
+    const active = strikeInProgress(p);
+    const play = g.mode === 'play' && g.deadT <= 0 && !this.menuOpen;
+    const feedback = readCombatFeedback(g);
+    this.pokeHitT = play ? Math.max(0, this.pokeHitT - dt) : 0;
+    const outcome = feedback.result ?? (this.pokeHitT > 0 ? 'hit' : undefined);
+    this.input.setAttackReady(ready, p.pokeQueued);
+    this.poke.classList.toggle('hide', !play || (!sword && !ram && !outcome));
+    this.poke.style.setProperty('--poke-ready', String(sword ? ready : 1));
+    this.poke.classList.toggle('cooling', sword && ready < 1);
+    this.poke.dataset.outcome = outcome ?? '';
+    this.poke.dataset.queued = String(p.pokeQueued);
+    const touch = this.input.device === 'touch';
+    const button = touch ? '' : `${this.input.label('attack')} · `;
+    const readinessName = touch ? 'ATTACK' : attackName;
+    const state = p.pokeQueued ? `${readinessName} QUEUED` : active ? attackName
+      : ram ? 'RAM READY' : sword ? (ready >= 1 ? `${button}${readinessName} READY` : `${readinessName} RECOVERING`) : '';
+    if (this.combatReady.textContent !== state) this.combatReady.textContent = state;
+    const aim = !outcome && active && feedback.aim ? (feedback.aim === 'threat' ? 'Aim helped toward threat' : 'Aim helped toward object') : '';
+    const result = outcome ? `${feedback.move ? moveLabels[feedback.move] + ' · ' : ''}${resultLabels[outcome]}` : aim;
+    const reported = play ? result : '';
+    if (this.combatResult.textContent !== reported) this.combatResult.textContent = reported;
+  }
+
+  private updateCombatBoss(g: Game) {
+    const play = g.mode === 'play' && g.deadT <= 0 && !this.menuOpen;
+    const b = play ? g.activeBoss() : null;
+    const finale = play && g.zone === 'gb_final' ? gbFight(g) : null;
+    const last = finale?.active ? finale : null;
+    const tell = b?.wave2 && b.wave2 > 0 ? 'Second wave · Get ready to jump'
+      : b ? bossTells[`${b.id}/${b.state}`] ?? '' : last && last.warning > 0 ? 'Strike marked · Move clear' : '';
+    const view = b && this.bossView !== 'off' ? (this.bossView === 'blocked' ? 'View obstructed' : 'View locked') : '';
+    const objective = last ? finalePhases[last.phase] ?? '' : '';
+    const key = b ? `${b.id}|${b.hits}|${b.vulnerable}|${tell}|${view}`
+      : last ? `finale|${last.phase}|${tell}` : '';
+    if (key === this.bossKey) return;
+    this.bossKey = key;
+    this.boss.classList.toggle('hide', !key); this.toasts.classList.toggle('low', !!key);
+    if (!key) { this.boss.textContent = ''; return; }
+
+    let pips = '';
+    const total = b?.maxHits ?? 4, hits = b?.hits ?? last?.phase ?? 0;
+    for (let i = 0; i < total; i++) pips += `<div class="pip ${i < total - hits ? '' : 'gone'}"></div>`;
+    const open = b?.vulnerable ? '<div class="vuln">OPEN</div>' : '';
+    this.boss.innerHTML = `<div class="name title-font">${esc(b?.name ?? 'Great Beyond')}</div>
+      <div class="pips" aria-label="${total - hits} ${b ? 'hits' : 'phases'} left">${pips}</div>
+      ${open}${objective ? `<div class="boss-objective">${esc(objective)}</div>` : ''}
+      ${tell ? `<div class="boss-tell" role="status">${esc(tell)}</div>` : ''}
+      ${view ? `<div class="boss-view">${view}</div>` : ''}`;
+  }
+
   // ───────────────────────── HUD ─────────────────────────
   setHudVisible(v: boolean) { this.hud.classList.toggle('hide', !v); }
   setFade(on: boolean) { this.fade.style.opacity = on ? '1' : '0'; }
   flash() { this.flashEl.style.transition = 'none'; this.flashEl.style.opacity = '0.85'; requestAnimationFrame(() => { this.flashEl.style.transition = 'opacity .5s'; this.flashEl.style.opacity = '0'; }); }
   pokeHit() { this.pokeHitT = 0.28; }
+  setBossViewStatus(status: CombatViewStatus) { this.bossView = status; }
   travelFade() {
     this.fade.style.transition = 'none'; this.fade.style.opacity = '1';
     requestAnimationFrame(() => requestAnimationFrame(() => { this.fade.style.transition = 'opacity .35s'; this.fade.style.opacity = '0'; }));
@@ -147,19 +245,14 @@ export class UI {
     this.toasts.classList.toggle('reading', reading);
     if (!inGame) { this.dlg.classList.add('hide'); this.card.classList.add('hide'); this.skip.classList.add('hide'); return; }
     const p = g.player;
-    const ready = Math.max(0, Math.min(1, 1 - p.thrustCd / TUNE.thrustCooldown));
-    const attackName = p.attackLabel;
-    this.input.setAttackReady(ready, p.pokeQueued, attackName);
-    this.poke.classList.toggle('hide', !g.bones.has('sword') || g.mode !== 'play');
-    this.poke.style.setProperty('--poke-ready', String(ready));
-    this.poke.classList.toggle('cooling', ready < 1);
-    this.pokeHitT = Math.max(0, this.pokeHitT - dt);
-    this.poke.classList.toggle('hit', this.pokeHitT > 0);
-    const readyLabel = this.input.device === 'touch' ? `${attackName} READY` : `${this.input.label('attack')} ${attackName} READY`;
-    this.poke.textContent = this.pokeHitT > 0 ? 'HIT!' : p.pokeQueued ? `${attackName} QUEUED` : ready >= 1 ? readyLabel : `${attackName} ${Math.max(0, p.thrustCd).toFixed(1)}s`;
+    const motion = this.app.settings.shake === 0 ? 'reduced' : '';
+    if (this.root.dataset.combatMotion !== motion) this.root.dataset.combatMotion = motion;
+    this.updateCombatHud(g, dt);
     const run = g.activity, trial = run && g.level.activities.find(a => a.id === run.id);
     this.activityHud.classList.toggle('hide', !trial || g.mode !== 'play');
-    if (run && trial) {
+    const carryDirection = parcelDispatchObjective(g) ?? (run && deadEndWorkDirection(run.id, run.stage));
+    if (carryDirection) this.activityHud.textContent = carryDirection;
+    else if (run && trial) {
       const next = trial.stages[run.stage];
       const how = next?.gliding ? 'GLIDE through the ring' : next?.form === 'torso' ? 'ROLL through the ring'
         : next?.form === 'upright' ? (next.grounded ? 'STAND on the ground inside the ring' : 'STAND and reach the ring')
@@ -193,17 +286,7 @@ export class UI {
       (this.wing.querySelector('.pip') as HTMLElement).textContent = p.airJumps < 1 ? '+1 jump' : (p.form === 'upright' ? 'hold to glide' : 'stand up to glide');
     }
     this.tr.textContent = this.app.settings.showFps ? `${this.app.fps()} fps · ${this.app.gfx.backend}` : '';
-    // boss
-    const b = g.activeBoss();
-    const bk = b ? `${b.id}|${b.hits}|${b.vulnerable}` : '';
-    if (bk !== this.bossKey) {
-      this.bossKey = bk; this.boss.classList.toggle('hide', !b); this.toasts.classList.toggle('low', !!b);
-      if (b) {
-        let pips = '';
-        for (let i = 0; i < b.maxHits; i++) pips += `<div class="pip ${i < b.maxHits - b.hits ? '' : 'gone'}"></div>`;
-        this.boss.innerHTML = `<div class="name title-font">${esc(b.name)}</div><div class="pips" aria-label="${b.maxHits - b.hits} hits left">${pips}</div>${b.vulnerable ? '<div class="vuln">&#9733; OPEN! HIT NOW &#9733;</div>' : ''}`;
-      }
-    }
+    this.updateCombatBoss(g);
     // prompt
     const pr = g.mode === 'play' && g.prompt ? g.prompt.label : '';
     const pk = pr + this.input.device;
@@ -239,7 +322,13 @@ export class UI {
       const n = Math.floor(d.shown);
       // the portrait talks along with the text, like the speaker's 3D face does
       const open = n < line.text.length && Math.floor(d.shown / 3) % 2 === 0;
-      if (open !== this.lastOpen) { this.lastOpen = open; drawPortrait(this.portrait, line.who, open); }
+      if (open !== this.lastOpen) {
+        this.lastOpen = open;
+        drawPortrait(this.portrait, line.who, open, {
+          skullRestored: g.bones.has('skull'),
+          alfBeakFree: g.flags.has(AC_UPPER_WATER),
+        });
+      }
       if (n !== this.lastShown) {
         if (n > this.lastShown && n % 3 === 0 && n < line.text.length) this.audio.chirp(line.who);
         this.lastShown = n; this.dlgText.textContent = line.text.slice(0, n);
@@ -293,7 +382,10 @@ export class UI {
       if (it.kind === 'text') { el.innerHTML = it.html ?? esc(it.label); panel.appendChild(el); return; }
       el.tabIndex = !it.disabled && i === m.focus ? 0 : -1;
       el.setAttribute('role', it.kind === 'slider' ? 'slider' : it.kind === 'toggle' ? 'switch' : 'button');
-      el.setAttribute('aria-label', it.kind === 'key' ? `${it.label}: ${it.get!()}. Select to change key.` : it.label);
+      const accessibleLabel = it.kind === 'key' ? `${it.label}: ${it.get!()}. Select to change key.`
+        : it.kind === 'cycle' ? `${it.label}: ${it.get!()}. Select to change for the next dive.`
+        : it.label;
+      el.setAttribute('aria-label', accessibleLabel);
       if (it.disabled) el.setAttribute('aria-disabled', 'true');
       if (it.kind === 'toggle') el.setAttribute('aria-checked', String(it.get!()));
       if (it.kind === 'slider') {
@@ -340,7 +432,7 @@ export class UI {
         const endDrag = (e: PointerEvent) => { if (e.pointerId === dragging) dragging = -1; };
         tr.addEventListener('pointerup', endDrag); tr.addEventListener('pointercancel', endDrag);
       } else if (it.kind === 'toggle') el.innerHTML = `<span>${esc(it.label)}</span><span class="val">${it.get!() ? 'ON' : 'OFF'}</span>`;
-      else if (it.kind === 'key') el.innerHTML = `<span>${esc(it.label)}</span><span class="val">${esc(String(it.get!()))}</span>`;
+      else if (it.kind === 'key' || it.kind === 'cycle') el.innerHTML = `<span>${esc(it.label)}</span><span class="val">${esc(String(it.get!()))}</span>`;
       // Rows act on a click, not on the press: a finger landing on a row to scroll the list must not flip it, and a
       // click is what browsers accept as the user gesture that fullscreen needs.
       el.addEventListener('click', e => { e.preventDefault(); if (it.disabled) return; m.focus = i; this.activate(m, it, 1); });
@@ -365,6 +457,7 @@ export class UI {
     if (it.kind === 'btn') { this.audio.sfx('ui_ok'); it.act?.(); return; }
     if (it.kind === 'toggle') { it.set!(!it.get!()); this.audio.sfx('ui_tick'); }
     else if (it.kind === 'slider') { const v = Math.min(it.max!, Math.max(it.min!, (it.get!() as number) + dir * it.step!)); it.set!(+(Math.round(v / it.step!) * it.step!).toFixed(4)); this.audio.sfx('ui_tick'); }
+    else if (it.kind === 'cycle') { it.act?.(); this.audio.sfx('ui_tick'); }
     else if (it.kind === 'key') { it.act?.(); }
     if (this.stack[this.stack.length - 1] === m) this.render();
   }
@@ -387,27 +480,47 @@ export class UI {
       this.audio.sfx('ui_tick'); this.wantScroll = true; this.render(); return;
     }
     const it = m.items[m.focus];
-    if (it && (u.left || u.right) && (it.kind === 'slider' || it.kind === 'toggle')) { this.activate(m, it, u.left ? -1 : 1); return; }
+    if (it && (u.left || u.right) && (it.kind === 'slider' || it.kind === 'toggle' || it.kind === 'cycle')) { this.activate(m, it, u.left ? -1 : 1); return; }
     if (u.confirm && it && !it.disabled) { this.activate(m, it, 1); return; }
     if (u.back || u.pause) { if (m.back) { this.audio.sfx('ui_back'); m.back(); } }
   }
 
   showTitle() {
     this.stack.length = 0;
-    const a = this.app, has = a.hasSave();
-    const items: Item[] = [];
-    if (has) items.push({ kind: 'btn', label: 'Continue', act: () => a.continueGame() });
-    items.push({ kind: 'btn', label: 'New Game', act: () => { if (has) this.confirm('Start over?', 'This replaces your saved game. The old save cannot be brought back.', 'Start a new game', () => a.newGame()); else a.newGame(); } });
+    const a = this.app;
+    const labels: Record<LoadStatus, string> = { none: 'Empty', ok: 'Occupied', recovered: 'Occupied (backup)', corrupt: 'Damaged save', newer: 'Newer save' };
+    const items: Item[] = SAVE_SLOTS.map(slot => ({
+      kind: 'btn', label: `Slot ${slot} - ${labels[a.slotStatus(slot)]}`, act: () => this.showSlot(slot),
+    }));
     items.push({ kind: 'btn', label: 'Options', act: () => this.showOptions() });
     items.push({ kind: 'btn', label: 'Controls', act: () => this.showControls() });
     if (a.canFullscreen() && !a.isFullscreen()) items.push({ kind: 'btn', label: 'Fullscreen', act: () => { a.toggleFullscreen(); setTimeout(() => { if (this.menuOpen) this.showTitle(); }, 400); } });
     if (a.canQuit()) items.push({ kind: 'btn', label: 'Quit', act: () => a.quit() });
-    const note = a.saveNote();
     this.push({
-      title: '', items, cls: 'title', focus: 0,
+      title: '', items, cls: 'title', focus: a.selectedSlot() - 1,
       head: `<div class="logo"><div class="big title-font">Bon<em>3</em>D<i>/</i>R</div><div class="sub">The third one. You remember the first two. (Nobody does.)</div></div>`,
-      foot: `${note ? esc(note) + '<br>' : ''}${BUILD_ID} &middot; ${esc(a.gfx.backend)}`,
+      foot: `${BUILD_ID} &middot; ${esc(a.gfx.backend)}`,
     });
+  }
+
+  private showSlot(slot: SaveSlot) {
+    const a = this.app;
+    const status = a.selectSlot(slot);
+    if (!status) return;
+    const items: Item[] = [];
+    if (status === 'ok' || status === 'recovered') {
+      items.push({ kind: 'btn', label: 'Continue', act: () => a.continueGame(slot) });
+    }
+    if (status === 'none') {
+      items.push({ kind: 'btn', label: 'New Game', act: () => a.newGame(slot) });
+    } else {
+      items.push({ kind: 'btn', label: 'Start Over', act: () => this.confirm(
+        `Start over in slot ${slot}?`, `Replace the progress in slot ${slot} with a new game?`,
+        `Replace slot ${slot}`, () => a.newGame(slot, true)) });
+    }
+    const back = () => this.showTitle();
+    items.push({ kind: 'btn', label: 'Back to slots', act: back });
+    this.push({ title: `Slot ${slot}`, items, status: a.saveNote(), focus: 0, back });
   }
 
   confirm(title: string, text: string, yes: string, onYes: () => void) {
@@ -420,11 +533,15 @@ export class UI {
       { kind: 'text', label: '', html: `<small style="opacity:.75;letter-spacing:.1em">WHAT NOW</small><br>${esc(g.objective())}` },
       { kind: 'btn', label: 'Resume', act: () => a.resume() },
       { kind: 'btn', label: 'Bones & Memories', act: () => this.showLog(g) },
+      { kind: 'btn', label: 'Public passenger guide', act: () => this.showPublicPassengerGuide(g) },
       { kind: 'btn', label: 'Regional Progress Journal', act: () => this.showRegionalJournal(g) },
       { kind: 'btn', label: 'Controls', act: () => this.showControls() },
       { kind: 'btn', label: 'Options', act: () => this.showOptions() },
       { kind: 'btn', label: 'Restart from checkpoint', act: () => this.confirm('Back to the checkpoint?', 'You keep every bone, memory and collectible. You only lose your position.', 'Restart from checkpoint', () => a.restartCheckpoint()) },
     ];
+    if (['town', 'yard', 'arena', 'causeway', 'commons', 'pub', 'attic', 'rail'].includes(g.zone)) {
+      items.splice(4, 0, { kind: 'btn', label: 'Dead End street guide', act: () => this.showDeadEndGuide(g) });
+    }
     if (g.sliceComplete) items.splice(2, 0, { kind: 'btn', label: 'Opening act results', act: () => { this.closeAll(); g.showComplete(); } });
     if (g.activity) items.push({ kind: 'btn', label: 'Stop optional activity', act: () => { g.activity = null; a.resume(); } });
     if (g.localFavors() >= 3 && !g.activeBoss() && g.mode === 'play' && g.deadT <= 0) items.push({ kind: 'btn', label: 'Guest badge: return to Dead End', act: () => { if (g.returnToTown()) a.resume(); } });
@@ -452,7 +569,17 @@ export class UI {
         sl('Text speed', 'textSpeed', 0.5, 3, 0.25, x), sl('Subtitle and dialogue text size', 'textSize', 1, 1.6, 0.1, pct), tg('High-contrast text backing', 'highContrast'),
         sec('Controls'),
         sl('Touch control size', 'touchScale', 0.7, 1.5, 0.1, x), sl('Controller stick dead zone', 'deadzone', 0.1, 0.4, 0.05, pct),
-        tg('Left-handed touch layout', 'leftHanded'), tg('Boss lock: tap to toggle (keys and controller)', 'lockTap'), tg('Rumble / touch haptics', 'rumble'), tg('Gentle Poke aim help', 'aimAssist'),
+        tg('Left-handed touch layout', 'leftHanded'), tg('Boss view lock: tap to toggle (keys and controller)', 'lockTap'), tg('Rumble / touch haptics', 'rumble'), tg('Poke aim help', 'aimAssist'),
+        tg('Classic follow-up: repeat Attack for Backhand', 'classicStrikeChain'),
+        {
+          kind: 'cycle', label: 'Underwater ascent',
+          get: () => s.diveAscentMode === 'tap-to-float' ? 'Tap to Float' : 'Hold to Rise',
+          act: () => {
+            s.diveAscentMode = s.diveAscentMode === 'hold-to-rise' ? 'tap-to-float' : 'hold-to-rise';
+            ap();
+          },
+        },
+        { kind: 'text', label: 'Applies on your next dive. Hold Jump to rise with ballast, or tap Jump once to drop ballast and float.' },
         sec('Display'),
         sl('Render scale', 'renderScale', 0.5, 1, 0.1), tg('Retro pixel mode', 'retro'), tg('Show frame rate', 'showFps'),
         { kind: 'btn', label: 'Legacy Jank', act: () => this.showLegacyJank() },
@@ -520,9 +647,13 @@ export class UI {
       } });
     } else {
       items.push({ kind: 'text', label: '', html: `<table class="keys controls-keys"><caption>Touch gestures and buttons</caption>${controlHelp('touch', undefined, false, s.leftHanded).map(r => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</table>` });
-      items.push({ kind: 'text', label: 'Use separate fingers to move, look and press an action together. REV becomes BRAKE when standing. Buttons appear when usable. POKE fills back up when ready. Boss LOCK toggles camera framing. Touch control size, camera drag speed and a left-handed layout are in Options.' });
+      items.push({ kind: 'text', label: 'Use separate fingers to move, look and press an action together. REV becomes BRAKE when standing. Buttons appear when usable. ATTACK fills back up when ready. Boss LOCK toggles camera framing. Touch control size, camera drag speed and a left-handed layout are in Options.' });
     }
-    items.push({ kind: 'btn', label: 'Back', act: () => this.pop() });
+    items.push(
+      { kind: 'text', label: 'Boss view lock frames the boss. Look manually or recenter to release it.' },
+      { kind: 'text', label: 'With Original Arms, follow a standing Poke by flicking movement sideways and pressing Attack for Backhand. While descending in a Wing glide, release Jump and let movement go neutral, then press Attack for Heel Drop.' },
+      { kind: 'btn', label: 'Back', act: () => this.pop() },
+    );
     this.push(menu);
   }
 
@@ -584,6 +715,37 @@ export class UI {
     this.announcement.textContent = `Waiting for a controller button for ${ACTION_NAMES[action]}.`;
   }
 
+  private showDeadEndGuide(g: Game, plan?: DeadEndPlan) {
+    const items: Item[] = [{ kind: 'text', label: '', html: deadEndGuideHtml(g.player.pos, g.zone, g.flags, plan, g.level) }];
+    if (!plan) {
+      for (const id of Object.keys(DEAD_END_PLANS) as DeadEndPlan[]) {
+        items.push({ kind: 'btn', label: DEAD_END_PLANS[id].name, act: () => this.showDeadEndGuide(g, id) });
+      }
+    }
+    items.push({ kind: 'btn', label: 'Back', act: () => this.pop() });
+    this.push({ title: plan ? DEAD_END_PLANS[plan].name : 'Dead End street guide',
+      wide: true, top: true, focus: 1, back: () => this.pop(), items });
+  }
+
+  private showPublicPassengerGuide(g: Game) {
+    const railwayOpen = g.flags.has('rail_unlocked');
+    const cityOpen = g.flags.has('civic_permit');
+    const coast = coastHeightsPassengerGuide(g).filter(line =>
+      line.id.startsWith('ck_') ? railwayOpen : cityOpen && g.player.caps.has('heart'));
+    const works = worksPassengerLines(g, true);
+    const lines = [...works, ...coast.map(line => ({
+      label: line.label, from: line.from, to: line.to, available: line.available,
+      departure: line.heldReason ? line.departure + ' ' + line.heldReason : line.departure,
+      returnHint: line.returnHint,
+    }))];
+    const note = railwayOpen ? 'Read the board at the departure point. Use the usual boarding control to ride.'
+      : 'Francis posts the first passenger departures when the railway reopens.';
+    this.push({ title: 'Public passenger guide', wide: true, top: true, focus: 1, back: () => this.pop(), items: [
+      { kind: 'text', label: '', html: publicPassengerGuideHtml({ lines, note }) },
+      { kind: 'btn', label: 'Back', act: () => this.pop() },
+    ] });
+  }
+
   private showRegionalJournal(g: Game) {
     this.push({ title: 'Regional Progress Journal', wide: true, top: true, focus: 1, back: () => this.pop(), items: [
       { kind: 'text', label: '', html: regionalJournalHtml(regionalJournal(g.level, g)) },
@@ -604,10 +766,19 @@ export class UI {
     h += `<h3>MUSCLE MEMORY (what the bones remember)</h3>`;
     h += [...g.skills].map(id => SKILLS[id]).filter(Boolean).map(s => `<div class="e"><b>${esc(s.name)}</b><span class="tag ${eff.has(s.id) ? '' : 'off'}">${eff.has(s.id) ? 'usable now' : 'needs the other shape'}</span><br>${this.fmt(esc(s.how))}<small>${esc(s.history)}</small></div>`).join('') || '<div class="e">Nothing yet. The gut is working on it.</div>';
     h += `<h3>MEMORABILIA (what the world remembers)</h3>`;
-    h += [...g.lore].map(id => LORE[id]).filter(Boolean).map(l => `<div class="e"><b>${esc(l.title)}</b><br>${esc(l.text)}</div>`).join('') || '<div class="e">Nothing found yet.</div>';
+    h += [...g.lore].map(id => LORE[id]).filter(Boolean).map(l => {
+      const image = l.id === FOREST_FIELD_LORE.id
+        ? `<img src="${forestFieldKeepsakeMiniature()}" width="96" height="72" alt="A bark rubbing with a bent split and three holes">` : '';
+      return `<div class="e">${image}<b>${esc(l.title)}</b><br>${esc(l.text)}</div>`;
+    }).join('') || '<div class="e">Nothing found yet.</div>';
     if (g.knowsNightPost()) h += `<h3>NECROPOLIS NIGHT POST</h3><div class="e">${esc(civicStatus(g.flags))}</div>`;
     h += `<h3>DEAD END FAVORS (${g.localFavors()} / ${g.level.activities.filter(a=>a.localFavor!==false).length})</h3><div class="e">Help around town for shortcut keys. Three favors earn a guest badge that returns you to Dead End from the pause menu. All optional.</div>`;
     h += g.level.activities.filter(a=>a.localFavor!==false).map(a => `<div class="e"><b>${esc(a.name)}</b><span class="tag ${g.flags.has(a.flag) ? '' : 'off'}">${g.flags.has(a.flag) ? 'done' : 'open'}</span><br>${esc(g.flags.has(a.flag) ? a.reward : a.description)}</div>`).join('');
+    if (g.flags.has(RAIL_DISCOVERY.read) && !g.flags.has(RAIL_DISCOVERY.returned)) {
+      const status = g.flags.has(RAIL_DISCOVERY.carrying) ? 'Bring the blue-strapped case to the booking counter.'
+        : 'Find the blue-strapped case with the missing brass corner at Mislaid Luggage.';
+      h += '<div class="e"><b>Booking Hall luggage claim</b><br>' + status + '</div>';
+    }
     const knownActivities = g.level.activities.filter(a => a.localFavor === false && (g.flags.has(a.flag) || g.flags.has('seen:' + a.id)));
     if (knownActivities.length) h += `<h3>REGION INSPECTIONS</h3>` + knownActivities.map(a=>`<div class="e"><b>${esc(a.name)}</b><br>${esc(g.flags.has(a.flag)?a.reward:a.description)}</div>`).join('');
     h += `<h3>COLLECTED</h3><div class="e">Bone fragments ${st.fragments} / ${st.fragmentsTotal} &middot; Funny Bones ${st.funny} / ${st.funnyTotal} &middot; Friends won back ${st.bosses} / 3</div></div>`;

@@ -114,6 +114,25 @@ class Tex {
       this.mix(this.i(x - 1, y - 1), hi, 0.9); this.mix(this.i(x, y), hi, 0.35);
     }
   }
+  // A second, wider brush picks out worn lips and traps blue shade in the
+  // hollows. Read the sculpted height, never the paint, so stains stay flat.
+  rake(key: string) {
+    const metallic = key==='iron' || key==='copper';
+    if (!metallic && !['stone','cobble','plank','brick','arena','ruin','roof','yard','column','tower','rock','belfry','gothic'].includes(key)) return;
+    const h=this.h, n=this.n;
+    for (let y=0; y<n; y++) for (let x=0; x<n; x++) {
+      const i=y*n+x;
+      const nw=h[this.i(x-2,y-2)], se=h[this.i(x+2,y+2)];
+      const cavity=Math.min(.38,Math.max(0,(nw+se+h[this.i(x+2,y-2)]+h[this.i(x-2,y+2)])*.25-h[i]));
+      const lip=Math.min(.65,Math.max(0,h[i]-nw));
+      const fleck=.67+.33*this.noise(x,y,26,17);
+      const lit=lip*fleck*(metallic?94:53);
+      const ochre=key==='copper'||key==='plank'||key==='brick';
+      this.r[i]=this.r[i]*(1-.79*cavity)+lit*(ochre?1.13:.81);
+      this.g[i]=this.g[i]*(1-.62*cavity)+lit*.93;
+      this.b[i]=this.b[i]*(1-.35*cavity)+lit*(ochre?.64:1.19);
+    }
+  }
   canvas(): HTMLCanvasElement {
     const cv = document.createElement('canvas'); cv.width = cv.height = this.n;
     const ctx = cv.getContext('2d')!, img = ctx.createImageData(this.n, this.n);
@@ -241,7 +260,8 @@ const cache = new Map<string, THREE.Texture>();
 export function worldTexture(key: string): THREE.Texture {
   let tex = cache.get(key);
   if (!tex) {
-    tex = new THREE.CanvasTexture(make(key).canvas());
+    const tile=make(key); tile.rake(key);
+    tex = new THREE.CanvasTexture(tile.canvas());
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
     tex.magFilter = THREE.LinearFilter;
     tex.minFilter = THREE.LinearMipmapLinearFilter;
@@ -256,15 +276,15 @@ export function worldTexture(key: string): THREE.Texture {
 // ───────────────────────── sky panorama, clouds, mist ─────────────────────────
 /** A painted night-sky panorama: gradient, cloud banks lit along their edges, stars. Wraps horizontally. */
 export function skyTexture(): THREE.Texture {
-  const W = 1024, H = 512;
+  const W = 2048, H = 1024;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const c = cv.getContext('2d')!;
   const g = c.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, '#05061a'); g.addColorStop(0.22, '#0c1036'); g.addColorStop(0.36, '#1d1c52'); g.addColorStop(0.45, '#3a2a68'); g.addColorStop(0.5, '#6a3f72'); g.addColorStop(0.53, '#3a2a55'); g.addColorStop(1, '#141024');
+  g.addColorStop(0, '#05061a'); g.addColorStop(0.22, '#0c1036'); g.addColorStop(0.34, '#163461'); g.addColorStop(0.41, '#535186'); g.addColorStop(0.468, '#ca7f81'); g.addColorStop(0.498, '#ffb479'); g.addColorStop(0.53, '#3a2a55'); g.addColorStop(1, '#141024');
   c.fillStyle = g; c.fillRect(0, 0, W, H);
   const t = new Tex(128, 4242);
   // stars: more of them high up, a few bright ones with a soft halo
-  for (let k = 0; k < 520; k++) {
+  for (let k = 0; k < 1030; k++) {
     const x = t.rnd() * W, y = Math.pow(t.rnd(), 1.5) * H * 0.47, s = t.rnd();
     c.fillStyle = `rgba(${220 + s * 35},${225 + s * 30},255,${0.35 + s * 0.65})`;
     c.fillRect(x, y, s > 0.93 ? 2.4 : 1.3, s > 0.93 ? 2.4 : 1.3);
@@ -280,7 +300,8 @@ export function skyTexture(): THREE.Texture {
     if (a <= 0) continue;
     const rim = Math.max(0, t.fbm(u + 1.2, v - 2.2, 8, 3) * 0.7 + t.fbm(u * 2 + 2.4, v * 2 + 26, 8, 9) * 0.3 - n) * 9;
     const i = (y * W + x) * 4, k = Math.min(0.92, a);
-    const cr = 44 + rim * 150, cg = 40 + rim * 130, cb = 82 + rim * 150;
+    const dusk = Math.max(0, Math.min(1,(y/H-.36)*10));
+    const cr = 35 + dusk*68 + rim * 230, cg = 46 + dusk*7 + rim * 157, cb = 88 + rim * 135;
     d[i] += (cr - d[i]) * k; d[i + 1] += (cg - d[i + 1]) * k; d[i + 2] += (cb - d[i + 2]) * k;
   }
   c.putImageData(img, 0, 0);

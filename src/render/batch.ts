@@ -3,6 +3,7 @@
 // as-is. Everything is merged into chunked meshes per material, and lit once in build().
 import * as THREE from 'three/webgpu';
 import { Collider } from '../sim/colliders';
+import { heightsRenderMaterialKey, heightsRockWallUv } from './heights-materials';
 import { Baker } from './bake';
 
 interface Chunk { mat: string; pos: number[]; nor: number[]; uv: number[]; col: number[]; q: number[]; index: number[] }
@@ -78,11 +79,14 @@ export class Batcher {
     if (c.kind === 'terrain') {
       // The same triangles define the walkable surface and closed cliff sides.
       for (const f of c.terrain!.faces) {
-        const ch = this.chunk(f.mat, (f.a.x + f.b.x + f.c.x) / 3, (f.a.z + f.b.z + f.c.z) / 3);
+        const key = heightsRenderMaterialKey(f.mat, c);
+        const ch = this.chunk(key, (f.a.x + f.b.x + f.c.x) / 3, (f.a.z + f.b.z + f.c.z) / 3);
         for (const p of [f.a, f.b, f.c]) {
           ch.index.push(ch.pos.length / 3);
           ch.pos.push(p.x, p.y, p.z); ch.nor.push(f.n.x, f.n.y, f.n.z);
-          ch.uv.push((f.n.y > 0.2 ? p.x : p.x + p.z) * 0.28, (f.n.y > 0.2 ? p.z : p.y) * 0.28);
+          const uv = heightsRockWallUv(key, p, f.n);
+          if (uv) ch.uv.push(uv[0], uv[1]);
+          else ch.uv.push((f.n.y > 0.2 ? p.x : p.x + p.z) * 0.28, (f.n.y > 0.2 ? p.z : p.y) * 0.28);
           ch.col.push(1, 1, 1); ch.q.push(1);
         }
         this.verts += 3;
@@ -93,8 +97,9 @@ export class Batcher {
     // islands show only a lip of their sides (a rock underside is added elsewhere); slabs are thin
     const yLo = c.skirt > 0 ? top - 1.3 : c.slab > 0 ? top - c.slab : c.c.y - c.h.y;
     const opts: BoxOpts = { uvTop: c.uv === 1 ? 0.33 : c.uv, q: 2, yLo, bottom: c.skirt <= 0 };
-    if (c.kind === 'cyl') this.cyl(c.mat, c.c.x, c.c.z, c.h.x, top, yLo, opts);
-    else this.box(c.mat, c, opts);
+    const key = heightsRenderMaterialKey(c.mat, c);
+    if (c.kind === 'cyl') this.cyl(key, c.c.x, c.c.z, c.h.x, top, yLo, opts);
+    else this.box(key, c, opts);
   }
 
   /** A box given like a collider (centre, half extents, yaw/pitch trig). Also used for visual-only dressing. */

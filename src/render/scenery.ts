@@ -1,3 +1,4 @@
+import { BIG_FINISH } from '../sim/dead-end-region-origin';
 // Scenery generated around the collision layout (PDD §3 starter-location contract, §7.2 "ground
 // meshes ... vegetation, props and environmental boundaries"): rocky undersides for the floating
 // islands, wall dressing, half-timbered house fronts, scattered vegetation and bones.
@@ -97,9 +98,9 @@ export function dressWorld(level: Level, b: Batcher, lights: BakeLight[]) {
         const w = c.h.z * 2 / 3;
         b.box('ruin', frame(c.c.x + tx * j * w, top + hgt / 2, c.c.z + tz * j * w, c.h.x * (0.8 + r() * 0.25), hgt / 2, w * 0.44, c.yaw), { q: 1 });
       }
-      if (Math.round(Math.atan2(c.c.z, c.c.x) / (Math.PI * 2) * 28 + 28) % 3 === 0) {
+      if (Math.round(Math.atan2(c.c.z - BIG_FINISH.z, c.c.x - BIG_FINISH.x) / (Math.PI * 2) * 28 + 28) % 3 === 0) {
         // inner buttress: toward the arena centre
-        const s = Math.sign(-(c.c.x * ox + c.c.z * oz)) || 1;
+        const s = Math.sign(-((c.c.x - BIG_FINISH.x) * ox + (c.c.z - BIG_FINISH.z) * oz)) || 1;
         b.box('ruin', frame(c.c.x + ox * s * (c.h.x + 0.35), c.c.y - 0.5, c.c.z + oz * s * (c.h.x + 0.35), 0.4, c.h.y - 0.5, 0.5, c.yaw), { q: 1 });
         b.box('ruin', frame(c.c.x + ox * s * (c.h.x + 0.5), c.c.y - c.h.y + 0.5, c.c.z + oz * s * (c.h.x + 0.5), 0.55, 0.5, 0.65, c.yaw), { q: 1 });
       }
@@ -129,10 +130,10 @@ export function dressWorld(level: Level, b: Batcher, lights: BakeLight[]) {
       b.box('stone', frame(c.c.x, c.c.y + c.h.y + 0.1, c.c.z, c.h.x + 0.1, 0.1, c.h.z + 0.1, c.yaw), { q: 1 });
     }
     // half-timbered houses
-    if ((c.mat === 'plaster' || c.mat === 'plaster2') && c.h.y > 1.5) house(c, b, lights, r);
+    if (!c.id.startsWith('de_build_') && (c.mat === 'plaster' || c.mat === 'plaster2') && c.h.y > 1.5) house(c, b, lights, r);
   }
   // causeway and bridge piers reaching down into the mist
-  for (const [x, z] of [[21.5, 0], [27, 0], [-21, 0], [38, 18.8]]) {
+  for (const [x, z] of [[BIG_FINISH.x + 21.5, BIG_FINISH.z], [BIG_FINISH.x + 27, BIG_FINISH.z], [-21, 0], [38, 18.8]]) {
     b.box('stone', frame(x, -8.6, z, 0.9, 7.5, 0.9), { q: 0, cell: 3 });
     b.box('stone', frame(x, -1.4, z, 1.5, 0.3, 2.6), { q: 1 });
   }
@@ -237,7 +238,7 @@ export function hangVines(level: Level, b: Batcher): void {
   const u0 = (FOLIAGE.vine % FOLIAGE.cols) / FOLIAGE.cols, u1 = u0 + 1 / FOLIAGE.cols, v1 = 1 - Math.floor(FOLIAGE.vine / FOLIAGE.cols) / FOLIAGE.rows, v0 = v1 - 1 / FOLIAGE.rows;
   for (const c of level.colliders) {
     if (c.hidden || c.kind !== 'box' || !c.id.startsWith('w_') || c.mat !== 'ruin' || r() < 0.35) continue;
-    const ox = c.cy, oz = -c.sy, s = Math.sign(-(c.c.x * ox + c.c.z * oz)) || 1;
+    const ox = c.cy, oz = -c.sy, s = Math.sign(-((c.c.x - BIG_FINISH.x) * ox + (c.c.z - BIG_FINISH.z) * oz)) || 1;
     const w = 1.6 + r() * 1.2, h = 1.8 + r() * 1.6, top = c.c.y + c.h.y;
     const cx = c.c.x + ox * s * (c.h.x + 0.06), cz = c.c.z + oz * s * (c.h.x + 0.06), tx = c.sy, tz = c.cy, off = (r() - 0.5) * c.h.z;
     const P: number[] = [], U: number[] = [], N: number[] = [];
@@ -253,8 +254,8 @@ export function hangVines(level: Level, b: Batcher): void {
 export function moodLights(): BakeLight[] {
   const L = (x: number, y: number, z: number, hex: number, k: number, radius: number): BakeLight => { const c = lin(hex); return { x, y, z, r: c[0] * k, g: c[1] * k, b: c[2] * k, radius }; };
   return [
-    L(-7, 1.6, -7, 0x7dffb0, 0.75, 10), L(-7, 6, -7, 0x7dffb0, 0.5, 9),
-    L(0, 3.5, -12, 0xff5a3a, 0.5, 9),                                    // the abandoned throne smoulders
+    L(BIG_FINISH.x - 7, 1.6, BIG_FINISH.z - 7, 0x7dffb0, 0.75, 10), L(BIG_FINISH.x - 7, 6, BIG_FINISH.z - 7, 0x7dffb0, 0.5, 9),
+    L(BIG_FINISH.x, 3.5, BIG_FINISH.z - 12, 0xff5a3a, 0.5, 9),                                    // the abandoned throne smoulders
     L(38, 3.2, 32, 0x7fc0ff, 0.35, 15),                                  // coil glow over the yard
     L(-60, 9.6, 0, 0xffa85a, 0.55, 14), L(-69.4, 10.4, 0, 0xff5a8a, 0.8, 7),
     L(-30, 23, -50, 0xb0a0ff, 0.4, 14), L(-8, 16.5, -55.4, 0xff5a3a, 0.5, 5),

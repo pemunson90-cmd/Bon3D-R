@@ -4,24 +4,83 @@ import { v3, type V3 } from './math';
 
 export const CK_GALLEY = { active: 'ck_galley_bins_open', done: 'ck_galley_proofing_clear', counter: v3(1260, 0, 420) };
 export const CK_GALLEY_RATS = ['ck_galley_rat_west', 'ck_galley_rat_flour', 'ck_galley_rat_dough'];
+const GALLEY_RAT_HOMES = [
+  { name: 'west mixing bowl', pos: v3(1266, 0, 391) },
+  { name: 'low flour rack', pos: v3(1289, 0, 404) },
+  { name: 'high dough bench', pos: v3(1308, 3, 373) },
+] as const;
+
+export const GALLEY_PROOFING = {
+  mother: v3(1262, 0, 420),
+  head: { y: 2.55, z: .15 },
+  bench: { x: 1262.73, y: 0, z: 417.94, width: 3.2, depth: 1.11, top: 1.31 },
+  read: v3(1260.08, 0, 417.83),
+  check: v3(1262.11, 1.50, 418.22),
+  settled: v3(1262.83, 1.54, 418.18),
+  hatch: v3(1256, 0, 430),
+} as const;
+
+type GalleyStage = 'resting' | 'disturbed' | 'awaiting-report' | 'cleared';
+
+export function coastGalleyWork(game: Game) {
+  const done = game.flags.has(CK_GALLEY.done);
+  const active = game.flags.has(CK_GALLEY.active);
+  const remaining = active && !done
+    ? GALLEY_RAT_HOMES.filter((_, i) => game.enemies.some(enemy => enemy.def.id === CK_GALLEY_RATS[i] && enemy.alive))
+    : [];
+  const stage: GalleyStage = done ? 'cleared' : !active ? 'resting' : remaining.length ? 'disturbed' : 'awaiting-report';
+  return { stage, active, done, remaining };
+}
+
+function sayStarter(game: Game, texts: string[]) {
+  const { mother, head } = GALLEY_PROOFING;
+  const yaw = Math.atan2(game.player.pos.x - mother.x, game.player.pos.z - mother.z);
+  const focus = { face: v3(mother.x + Math.sin(yaw) * head.z, mother.y + head.y, mother.z + Math.cos(yaw) * head.z), yaw };
+  game.say(texts.map(text => ({ who: 'Mother Starter', text, focus })));
+}
+
+function remainingWork(remaining: readonly (typeof GALLEY_RAT_HOMES[number])[]) {
+  const names = remaining.map(home => home.name);
+  if (names.length === 1) return 'One left, by the ' + names[0] + '.';
+  return 'Rats remain by the ' + names.slice(0, -1).join(', the ') + ' and the ' + names[names.length - 1] + '.';
+}
+
+function inspectProofing(game: Game) {
+  const { stage, remaining } = coastGalleyWork(game);
+  const line = stage === 'resting' ? 'These rounds are resting under flour. I check the soft edge and leave the rest covered.'
+    : stage === 'disturbed' ? 'Leave the split rounds where they are. ' + remainingWork(remaining)
+      : stage === 'awaiting-report' ? 'The bins are quiet. Tell me at the counter before I set the flour rack across the room.'
+        : 'The fresh rounds are back in their tins. The settled rack leads to the upper kitchen hatch.';
+  sayStarter(game, [line, 'To return on foot, take the wide side of the mixer and use the same hatch you came in.']);
+}
+
 export function coastGalleyInteract(game: Game, consider: (pos: V3, range: number, label: string, kind: string, action: () => void) => void) {
   const p = game.player, flags = game.flags;
   if (p.pos.x < 1250 || p.pos.x > 1321 || p.pos.z < 349 || p.pos.z > 435) return;
-  const live = game.enemies.filter(e => CK_GALLEY_RATS.includes(e.def.id) && e.alive);
-  const active = flags.has(CK_GALLEY.active), done = flags.has(CK_GALLEY.done);
-  consider(CK_GALLEY.counter, 2.6, done ? 'Talk to Mother Starter' : active && live.length === 0 ? 'Report the cleared crumb bins' : 'Talk to Mother Starter', 'talk', () => {
+  const { stage, active, done, remaining } = coastGalleyWork(game);
+  const read = GALLEY_PROOFING.read;
+  if (p.grounded && Math.abs(p.pos.y - p.r - read.y) <= .6) {
+    consider(read, 1.26, 'Ask about the proofing rounds', 'talk', () => inspectProofing(game));
+  }
+
+  consider(CK_GALLEY.counter, 2.6, stage === 'awaiting-report' ? 'Report the cleared crumb bins' : 'Talk to Mother Starter', 'talk', () => {
     if (done) {
-      game.say([{ who: 'Mother Starter', text: 'No more footprints in the dough. I can rise without taking a rat upstairs with me.' },
-        { who: 'Mother Starter', text: 'The flour rack is fixed across the room. Its upper hatch goes straight to the kitchen; the bone in the little bread cupboard is yours. The low sack passage still hides a dry shelf.' }]); return;
+      sayStarter(game, ['No more footprints in the dough. I can rise without taking a rat upstairs with me.',
+        'The flour rack is fixed across the room. Its upper hatch goes straight to the kitchen; the bone in the little bread cupboard is yours. The low sack passage still hides a dry shelf.']);
+      return;
     }
     if (active) {
-      if (live.length) { game.say([{ who: 'Mother Starter', text: `Still ${live.length} of them. One by the west mixing bowl, one beyond the low flour rack, and one up on the dough bench. Fold under the rack; the broad ramp reaches the bench. The door behind me is always open.` }]); return; }
+      if (remaining.length) {
+        sayStarter(game, [remainingWork(remaining),
+          'Fold under the flour rack or take the broad ramp to the high bench. The door behind me is always open.']);
+        return;
+      }
       flags.add(CK_GALLEY.done); flags.delete(CK_GALLEY.active);
       for (const walk of game.level.rootWalks) if (walk.flag === CK_GALLEY.done) walk.col.on = true;
       game.sfx('unlock', 1260, 1, 420); game.emit({ t: 'rumble', a: .25 }); game.save();
       game.toast('Proofing cellar clear. Mother Starter closes the crumb bins and sets the flour rack across the room. Its kitchen return and the bread cupboard stay open.'); return;
     }
-    if (!p.caps.has('thrust')) { game.say([{ who: 'Mother Starter', text: 'Three rats have declared themselves ingredients. Come back with that pointy pelvic utensil and we will discuss pest control. The kitchen door behind me stays open.' }]); return; }
+    if (!p.caps.has('thrust')) { sayStarter(game, ['Three rats have declared themselves ingredients. Come back with that pointy pelvic utensil and we will discuss pest control. The kitchen door behind me stays open.']); return; }
     game.choice = { title: 'Mother Starter: proofing cellar', i: 0, cool: .25,
       options: ['Open the crumb bins', 'Leave the cellar quiet'],
       onPick: i => {
@@ -75,13 +134,19 @@ export function appendCoastGalley(level: Level, b: Builder) {
   box('tip_roof', 1285, 10.2, 356, 2.6, .2, 2.2, 'plank');
   const cupboard = box('tip_gate', 1285, 8, 358, 2.5, 2, .2, 'gate'); cupboard.hidden = true; cupboard.tag = 'gate';
   level.gates.push({ id: 'ck_galley_tip_gate', cols: [cupboard], pos: v3(1285, 6, 358), yaw: Math.PI / 2, w: 5, h: 4, style: 'bars', rule: { flag: CK_GALLEY.done } });
-  const mother = b.cyl(1262, 3.2, 420, 1.1, 3.2, 'stone', 'ck_galley_mother'); mother.hidden = true; mother.noCam = true;
-  for (const [i, home] of [v3(1266, 0, 391), v3(1289, 0, 404), v3(1308, 3, 373)].entries()) level.enemies.push({ id: CK_GALLEY_RATS[i], kind: 'rat', home, roam: 2.3, needFlag: CK_GALLEY.active });
+  const { mother: p, bench } = GALLEY_PROOFING;
+  const mother = b.cyl(p.x, p.y + 3.2, p.z, 1.1, 3.2, 'stone', 'ck_galley_mother');
+  mother.hidden = true; mother.noCam = true;
+  b.box(bench.x, bench.y + bench.top / 2, bench.z, bench.width / 2, bench.top / 2, bench.depth / 2,
+    'plank', 0, 'ck_galley_checking_bench').hidden = true;
+  for (const [i, { pos: home }] of GALLEY_RAT_HOMES.entries()) {
+    level.enemies.push({ id: CK_GALLEY_RATS[i], kind: 'rat', home, roam: 2.3, needFlag: CK_GALLEY.active });
+  }
   for (const [id, pos, type] of [['funny', v3(1285, 7.1, 356), 'funny'], ['sack_fragment', v3(1276, .8, 404.5), 'fragment'], ['dough_fragment', v3(1314, 4.1, 357), 'fragment']] as const) level.collectibles.push({ id: 'ck_galley_' + id, pos, type, zone: 'ck_pair', optional: true });
   level.checkpoints.push({ id: 'ck_cp_galley', pos: v3(1256, 0, 426), yaw: Math.PI, name: 'Bone Appetit / Proofing Cellar' });
   level.doors.push(
     { id: 'ck_galley_in', at: v3(1264, 6, 314), to: v3(1256, 0, 426), yaw: Math.PI, checkpoint: 'ck_cp_galley', label: 'Enter the proofing cellar' },
-    { id: 'ck_galley_out', at: v3(1256, 0, 430), to: v3(1264, 6, 314), yaw: Math.PI, checkpoint: 'ck_cp_kitchen', label: 'Return to the kitchen floor' },
+    { id: 'ck_galley_out', at: GALLEY_PROOFING.hatch, to: v3(1264, 6, 314), yaw: Math.PI, checkpoint: 'ck_cp_kitchen', label: 'Return to the kitchen floor' },
     { id: 'ck_galley_return', at: v3(1290, 6, 362), to: v3(1288, 6, 314), yaw: Math.PI, checkpoint: 'ck_cp_kitchen', label: 'Use the flour-rack kitchen return', needFlag: CK_GALLEY.done, hint: 'Clear the bins and report to Mother Starter first.' },
     { id: 'ck_galley_return_in', at: v3(1288, 6, 314), to: v3(1290, 6, 362), yaw: Math.PI, checkpoint: 'ck_cp_galley', label: 'Return to the proofing balcony', needFlag: CK_GALLEY.done, hint: 'Mother Starter opens this receiving line after the cellar is clear.' },
   );

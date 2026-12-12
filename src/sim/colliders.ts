@@ -134,7 +134,9 @@ export function sphereBlocked(cols: Collider[], x: number, y: number, z: number,
  * Height of the highest solid top surface directly under (x, z) that is not above `y` (+ a small tolerance),
  * or null. Primitive tests are analytic, and terrain only checks the relevant spatial cell.
  */
-export function surfaceBelow(cols: Collider[], x: number, y: number, z: number, maxDrop = 40, nOut?: V3): number | null {
+export function surfaceBelow(cols: Collider[], x: number, y: number, z: number, maxDrop = 40, nOut?: V3,
+  support?: { collider: Collider | null }): number | null {
+  let winner: Collider | null = null;
   let best = -Infinity, bnx = 0, bny = 1, bnz = 0;
   const limit = y + 0.25;
   for (let i = 0; i < cols.length; i++) {
@@ -167,9 +169,15 @@ export function surfaceBelow(cols: Collider[], x: number, y: number, z: number, 
       if (Math.abs(x1) > c.h.x || Math.abs(lz) > c.h.z) continue;
       nx = ux; ny = uy; nz = uz;
     }
-    if (top <= limit && top > best) { best = top; bnx = nx; bny = ny; bnz = nz; }
+    if (top <= limit && top > best) {
+      best = top; bnx = nx; bny = ny; bnz = nz; winner = c;
+    }
   }
-  if (best === -Infinity || best < y - maxDrop) return null;
+  if (best === -Infinity || best < y - maxDrop) {
+    if (support) support.collider = null;
+    return null;
+  }
+  if (support) support.collider = winner;
   if (nOut) { nOut.x = bnx; nOut.y = bny; nOut.z = bnz; }
   return best;
 }

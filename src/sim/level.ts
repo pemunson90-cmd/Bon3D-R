@@ -1,3 +1,27 @@
+import { appendCoastHeightsPassengerBoards } from './coast-heights-passenger-board';
+import { appendChainYard } from './big-finish-chain-yard';
+import { appendPubCaskReturn } from './dead-end-pub-cask-return';
+import { appendRootwardGrafting } from './forest-rootward-grafting';
+import { appendDeadEndHandbarrows } from './dead-end-handbarrow';
+import { appendDeadEndFreightWayfinding } from './dead-end-freight-wayfinding';
+import { appendCastingsReturn } from './industrial-castings-return';
+import { appendResidenceDormer } from './dead-end-residence-dormer';
+import { appendForestCanopyHouse } from './forest-canopy-house';
+import { appendGuestLaunch } from './coast-guest-launch';
+import { appendCoastBathingSteps } from './coast-bathing-steps';
+import { appendCoastSpillway } from './coast-service-spillway';
+import { appendMoonTableLevel } from './moon-table-level';
+import { appendMoonChairShift } from './moon-chair-shift';
+import { appendDeadEndWestBank } from './dead-end-west-bank';
+import { appendDeadEndCircuit } from './dead-end-circuit';
+import { appendOutboardWorks } from './coast-outboard-works';
+import { appendDrainCombServiceWalk } from './forest-drain-comb';
+import { appendMourningWoodSortingFan } from './forest-sorting-fan';
+import { containsSortingFan } from './forest-sorting-fan-terrain';
+import { appendDeadEndNeighborhood } from './dead-end-neighborhood';
+import { appendDeadEndRailDiscovery } from './dead-end-rail-discovery';
+import { appendDeadEndTicketRoom } from './dead-end-ticket-room';
+import { appendCampaign14Enemies } from './campaign14-enemies';
 // Authored world layout for the opening act. Everything here is plain data built in code:
 // colliders double as the visible level geometry, plus decorative props and gameplay objects.
 import { Collider, makeBox, makeCyl } from './colliders';
@@ -5,18 +29,72 @@ import { V3, v3 } from './math';
 import { buildRail, railPos, RailGraph } from './rail';
 import type { ActivityDef, DoorDef } from './expansion-types';
 import { appendArmsGrove } from './arms-grove';
+import { appendForestClinicWaitingRoom, forestClinicZone } from './forest-clinic-waiting-room';
+import { appendForestSporeHouse } from './forest-spore-house';
+import { appendForestTramTurnout } from './forest-tram-turnout';
+import { installWorldsEdgeGatehouse } from './worlds-edge-gatehouse';
+import { appendForestIntakePerch } from './forest-intake-perch';
 import { appendForestSociety } from './forest-society';
 import { appendRootyard } from './forest-rootyard';
 import type { GripTarget } from './grip';
 import { appendTributary, type RootWalk } from './tributary';
+import { appendCryptBookGallery } from './crypt-book-gallery';
+import { appendObservatoryPublicNight } from './observatory-public-night';
+import { appendBigFinishAfterhouse, bigFinishAfterhouseContains } from './big-finish-afterhouse';
+import { appendSightingWalk } from './great-beyond-sighting-walk';
+import { appendWingdingRecovery } from './wingding-terrace-recovery';
+import { appendOldFlameFightersCorner, oldFlameCornerZone } from './old-flame-fighters-corner';
+import { appendBelfryCableShop } from './belfry-cable-shop';
 import { appendCountingRoom } from './counting-room';
 import { appendIndustrial } from './industrial';
+import { towSidingZone } from './heights-tow-siding';
+import { appendDeNilePublicChamber, deNilePublicChamberZone } from './de-nile-public-chamber';
+import { appendDeNileLinenPress } from './de-nile-linen-press';
+import { appendNightCanteen } from './great-beyond-night-canteen';
 import { appendHeightsNile, hnZone } from './heights-nile';
 import {appendScaregroundIndustrial,siZone} from './scareground-industrial';
+import { appendLunarLampWalk, moonLampWalkZone } from './moon-lamp-walk';
+import { appendMoonCasinoTable } from './moon-casino-table';
+import { appendMoonFreight } from './moon-service-freight';
+import { appendTimberMillFreight } from './forest-timber-mill-freight';
+import { appendMoonService, moonServiceZone } from './moon-service';
+import { appendTimberMill, timberMillZone, TIMBER_MILL_ZONE, TIMBER_MILL_NAME } from './forest-timber-mill';
+import { appendAllotmentFittings } from './dead-end-allotment-fittings';
+import { appendCoastCliffServicePath } from './coast-cliff-service-path';
+import { appendScaregroundPublicAttraction } from './scareground-public-attraction';
+import { appendScaregroundPropStores } from './scareground-prop-stores';
+import { appendScaregroundBackstage } from './scareground-backstage';
+import { appendScaregroundDispatchRoad } from './scareground-dispatch-road';
+import { appendFrankenLineKeepsake } from './franken-line-keepsake';
+import { appendForestFieldKeepsake } from './forest-field-keepsake';
+import { appendCoastShelfKeepsake } from './coast-shelf-keepsake';
+import { appendCentralConcourse } from './necropolis-central-concourse';
+import { appendNecropolisCourtHousehold } from './necropolis-court-household';
+import { appendNecropolisResidenceCourts, NECROPOLIS_HOUSEHOLD_BAY, residenceCourtsZone } from './necropolis-residence-courts';
+import { appendNecropolisArchive } from './necropolis-archive';
+import { appendNecropolisTrayLatch } from './necropolis-tray-latch';
+import { appendNecropolisParcelDepot, parcelDepotZone } from './necropolis-parcel-depot';
+import { moonCasinoZone, MOON_CASINO_NAME, MOON_CASINO_ZONE } from './moon-casino';
 import { appendGreatBeyond, gbZone } from './great-beyond';
 import { appendCivic } from './civic';
+import { appendNecropolisReceivingDistrict, receivingDistrictZone } from './necropolis-receiving-district';
+import { appendTimberCountry, TIMBER_COUNTRY_NAME, TIMBER_COUNTRY_ZONE, timberCountryZone } from './forest-timber-country';
+import { appendNecropolisReturn } from './necropolis-return';
+import { appendBoneAppetitPeelStore } from './bone-appetit-peel-store';
+import { appendBoneAppetitPlatePass } from './bone-appetit-plate-pass';
 import { appendCoastKitchen } from './coast-kitchen';
 import { appendInteriors } from './interiors';
+import { BIG_FINISH, arenaAt } from './dead-end-region-origin';
+import { appendDeadEndArenaRegion, deadEndArenaApproachContains } from './dead-end-region-arena';
+import { deadEndAt } from './dead-end-region-terrain-anchors';
+import { appendDeadEndRegionTerrain, deadEndTerrainZone } from './dead-end-region-terrain';
+import { deadEndLotFoundations } from './dead-end-region-buildings-sites';
+import { appendDeadEndArenaReturn, deadEndArenaReturnContains } from './dead-end-region-arena-return';
+import { appendDeadEndCartwright } from './dead-end-cartwright';
+import { appendDeadEndHousingCourts } from './dead-end-housing-courts';
+import { appendDeadEndActiveRevisits } from './dead-end-active-revisits';
+import { appendDeadEndDistricts } from './dead-end-districts';
+import { appendDeadEndRailPlatform } from './dead-end-rail-platform';
 import { appendCommons } from './commons';
 import { appendLastBellCommon } from './last-bell-common';
 
@@ -64,7 +142,8 @@ export interface Level {
 }
 
 export const KILL_Y = -14;
-export const ARENA = v3(0, 0, 0);
+export const ARENA = BIG_FINISH;
+const arenaApproach = { arenaOrigin: ARENA, causewayTown: deadEndAt('causewayTown') };
 export const YARD = v3(38, 0, 32);
 export const BELFRY = v3(-30, 20, -50);
 export const HOLLOW = v3(-60, 8, 0);
@@ -76,6 +155,9 @@ export const ZONE_NAMES: Record<string, string> = {
   ac_grove: 'Mourning Wood / Graft Beds',
   ac_rootyard: 'Mourning Wood / Root Ward',
   ck_pair: 'Dead Sea Resort / Bone Appetit',
+  [TIMBER_MILL_ZONE]: TIMBER_MILL_NAME,
+  [TIMBER_COUNTRY_ZONE]: TIMBER_COUNTRY_NAME,
+  [MOON_CASINO_ZONE]: MOON_CASINO_NAME,
   gb_observatory: 'The Great Beyond / Night Observatory', gb_final: 'The Great Beyond / Appointment Deck',
   hn_heights: 'Bone Chilling Heights', hn_nile: 'De Nile / Cold Store', hn_linen: 'De Nile / Drying Rooms',
   industrial: 'Industrial Reanimation / Fitting Line',
@@ -98,10 +180,16 @@ export const ZONE_NAMES: Record<string, string> = {
 export function zoneAt(p: V3, prev: string): string {
   if (p.x >= 394 && p.x <= 450 && p.z >= -378 && p.z <= -332) return 'ac_rootyard';
   const scareground=siZone(p);if(scareground)return scareground;
+  const timber = timberCountryZone(p); if (timber) return timber;
+  const mill = timberMillZone(p); if (mill) return mill;
+  if (containsSortingFan(p)) return TIMBER_MILL_ZONE;
+  const receiving = receivingDistrictZone(p) ?? parcelDepotZone(p) ?? residenceCourtsZone(p); if (receiving) return receiving;
+  const casino = moonCasinoZone(p) ?? moonServiceZone(p) ?? moonLampWalkZone(p); if (casino) return casino;
   const beyond = gbZone(p); if (beyond) return beyond;
   if (p.x > 1090 && p.x < 1400 && p.z > 200 && p.z < 450) return 'ck_pair';
-  const heightsNile = hnZone(p); if (heightsNile) return heightsNile;
+  const heightsNile = hnZone(p) ?? deNilePublicChamberZone(p) ?? towSidingZone(p); if (heightsNile) return heightsNile;
   if (p.x > 590 && p.z > -5 && p.z < 45) return 'industrial';
+  const clinic = forestClinicZone(p); if (clinic) return clinic;
   if (p.x >= 330 && p.x <= 450 && p.z < -198 && p.z >= -310) return 'ac_grove';
   if (p.x > 275 && p.z < -145) return 'tributary';
   if (p.x > 488 && p.z > 330 && p.z < 365) return 'counting';
@@ -111,19 +199,25 @@ export function zoneAt(p: V3, prev: string): string {
   if (p.x > 55 && p.x < 150 && p.z > 5 && p.z < 74 && p.y < 12) return 'town';
   if (p.x > -2 && p.x < 34 && p.z > 17 && p.z < 48 && p.y < 12) return 'commons';
   const d = (c: V3) => Math.hypot(p.x - c.x, p.z - c.z);
-  if (p.x < -68.5 && p.y > 4) return 'threshold';
+  const localX = p.x - ARENA.x, localZ = p.z - ARENA.z;
+  if (localX >= 19 && localX <= 30 && Math.abs(localZ) <= 4) return 'causeway';
+  if (Math.hypot(localX, localZ) < 23 || (localX >= -29 && localX < -18 && Math.abs(localZ) <= 4)) return 'arena';
+  if (deadEndArenaReturnContains(p)) return deadEndTerrainZone(p) ?? 'causeway';
+  if (bigFinishAfterhouseContains(p)) return 'causeway';
+  if (deadEndArenaApproachContains(p, arenaApproach)
+    || (localX > 6 && localX < 53 && localZ > -39 && localZ < -10)) return 'causeway';
+  if (p.x >= -102 && p.x < -68.5 && Math.abs(p.z) < 12 && p.y > 4) return 'threshold';
   if (d(HOLLOW) < 11.5 && p.y > 5) return 'hollow';
   const porch = HOLLOW_PORCH;
   if (p.x >= porch.x0 && p.x <= porch.x1 && p.z >= porch.z0 && p.z <= porch.z1 && p.y >= porch.y && p.y < porch.y + 2.5) return 'hollow';
+  if (oldFlameCornerZone(p)) return 'hollow';
   if (d(BELFRY) < 10.6 && p.y > 18.5) return 'belfry';
-  if (p.x < -35 && p.z < -8 && p.y > 9) return 'terraces';
-  if (p.y > 12 && p.x > -36 && p.z < -30) return 'works';
+  if (p.x >= -69 && p.x < -35 && p.z < -8 && p.z > -63 && p.y > 9) return 'terraces';
+  if (p.y > 12 && p.x > -36 && p.x < 35 && p.z < -30 && p.z > -70) return 'works';
   if (d(YARD) < 10.6) return 'yard';
   if (p.x > 29.5 && p.x < 62 && p.z > -16 && p.z < 23) return 'town';
-  if (p.x >= 19 && p.x <= 29.5 && Math.abs(p.z) < 5) return 'causeway';
-  if (d(ARENA) < 22.5 && p.y < 12) return 'arena';
   if (p.x < -19 && p.x > -51 && Math.abs(p.z) < 5 && p.y < 9.5) return 'hollow';
-  return prev;
+  return deadEndTerrainZone(p) ?? prev;
 }
 
 export class Builder {
@@ -344,11 +438,20 @@ export function buildLevel(): Level {
   frag(20, 0.7, -2); frag(24, 0.7, 2);
 
   // ───────────────────────── Town: Dead End ─────────────────────────
-  { const c = B.floor(30, -15, 60, 15, 0, 6, 'cobble'); c.uv = 0.3; c.skirt = 12; }
+  // Everything built above belongs to the original ring and its sword bridge.
+  // Move collider centers once; the crate and gate records refer to those same colliders.
+  const placeCore = (point: V3) => Object.assign(point, arenaAt(point.x, point.y, point.z));
+  for (const col of B.cols) placeCore(col.c);
+  for (const prop of B.props) placeCore(prop);
+  for (const def of [...collectibles, ...plates, ...gates, ...gongs, ...checkpoints, ...signs, ...npcs]) placeCore(def.pos);
+  for (const def of crates) placeCore(def.home);
+  for (const def of blocks) { placeCore(def.home); placeCore(def.min); placeCore(def.max); }
+  // The continuous street mesh supplies the old town square and the south approach.
   // boundary walls (leave openings: west causeway, south road, east station)
   B.box(30.3, 1.2, -9.3, 0.3, 1.2, 5.7, 'brick'); B.box(30.3, 1.2, 9.3, 0.3, 1.2, 5.7, 'brick');
-  B.box(45, 1.2, -14.7, 15, 1.2, 0.3, 'brick');
-  B.box(32.4, 1.2, 14.7, 2.4, 1.2, 0.3, 'brick'); B.box(48.1, 1.2, 14.7, 6.9, 1.2, 0.3, 'brick');
+  B.box(36, 1.2, -14.7, 6, 1.2, .3, 'brick');
+  B.box(52.5, 1.2, -14.7, 7.5, 1.2, .3, 'brick');
+  B.box(32.4, 1.2, 14.7, 2.4, 1.2, 0.3, 'brick'); B.box(52.5, 1.2, 14.7, 2.5, 1.2, 0.3, 'brick');
   B.box(59.7, 1.2, -10, 0.3, 1.2, 5, 'brick');
   B.box(59.7, 1.2, 6, 0.3, 1.2, 1, 'brick'); B.box(59.7, 1.2, 14, 0.3, 1.2, 1, 'brick');
   // buildings
@@ -409,7 +512,7 @@ export function buildLevel(): Level {
   checkpoint('cp_stationA', 56.8, 0.5, -0.9, Math.PI / 2, 'Dead End Station', 'rail_unlocked');
 
   // road south + crate nook
-  B.floor(34, 15, 42, 22.6, 0, 6, 'dirt').slab = 1.2;
+  // Cartwrights share the level southern street up to the yard gate.
   B.box(34.2, 0.6, 16.25, 0.2, 0.6, 1.45, 'brick').noCam = true;
   B.box(34.2, 0.6, 22.0, 0.2, 0.6, 0.4, 'brick').noCam = true;
   B.box(41.8, 0.6, 18.6, 0.2, 0.6, 3.8, 'brick').noCam = true;
@@ -533,8 +636,8 @@ export function buildLevel(): Level {
   B.floor(-34.5, -64, -30, -59.2, 20, 0.8, 'deck');
   B.box(-23, 8, -61.5, 0.6, 9.6, 0.6, 'iron').noCam = true;
   checkpoint('cp_bat', -32, 20, -62, Math.PI, 'Belfry Door');
-  for (const [x, z, s] of [[24, -60, 1.3], [-11, -40.5, 1.0], [0.5, -61, 1.2], [12, -38.6, 0.9]] as number[][]) B.prop('gear', x, 14 + (x < -5 ? 1.3 : 0) + 1, z, x, s);
-  B.prop('chimney', 22, 14, -61, 0, 1); B.prop('chimney', -1, 14, -40, 0, 0.8);
+  for (const [x, z, s] of [[-11, -40.5, 1.0], [0.5, -61, 1.2], [12, -38.6, 0.9]] as number[][]) B.prop('gear', x, 14 + (x < -5 ? 1.3 : 0) + 1, z, x, s);
+  B.prop('chimney', -1, 14, -40, 0, 0.8);
 
   // ───────────────────────── The Belfry (bat arena) ─────────────────────────
   B.cyl(BELFRY.x, 20, BELFRY.z, 10, 2, 'belfry').uv = 0.3;
@@ -595,6 +698,7 @@ export function buildLevel(): Level {
   B.ramp(-50.4, 8.45, -2.65, -24, 0.45, -2.65, 0.3, 'gothic', 0.5).noCam = true;
   B.ramp(-50.4, 8.45, 2.65, -24, 0.45, 2.65, 0.3, 'gothic', 0.5).noCam = true;
   B.floor(-24, -2.7, -18.2, 2.7, 0, 5, 'stone').slab = 1.1;
+  B.box(-18.28, .52, 0, .13, .52, 2.7, 'iron');
   levers.push({ id: 'lever_west', pos: v3(-21, 0, 1.9), flag: 'lever_west', yaw: Math.PI });
   sign('sign_west', -22.4, 0, -1.9, 0, 'Shortcut',
     ['"THE BIG FINISH (rear entrance). Pull lever. Tall customers only."']);
@@ -631,6 +735,7 @@ export function buildLevel(): Level {
   B.prop('worldarch', -91.4, 8, 0, Math.PI / 2, 1);
   B.prop('marker', OVERLOOK.x - 2, 8, 0, Math.PI / 2, 1);
   frag(-84, 8.7, 3.4, 'threshold');
+  installWorldsEdgeGatehouse(B);
 
   // rail supports + far scenery
   for (const sid of ['seg_a', 'seg_direct', 'seg_scenic']) {
@@ -641,10 +746,10 @@ export function buildLevel(): Level {
       B.prop('trestle', p.x, p.y, p.z, Math.atan2(t.x, t.z), 1, { a: p.y + 14 });
     }
   }
-  for (const [x, y, z, s] of [[121, -6, 59, 9], [-20, -8, 70, 12], [-110, -4, -60, 10], [60, -8, -110, 11], [110, -5, -40, 8], [-70, -9, 60, 10], [-120, -6, 30, 12]] as number[][])
+  for (const [x, y, z, s] of [[96, -10, 185, 9], [-54, -10, 132, 12], [-110, -4, -60, 10], [60, -8, -110, 11], [110, -5, -40, 8], [-70, -9, 130, 10], [-132, -6, 143, 12]] as number[][])
     B.prop('farrock', x, y, z, x, s);
 
-  checkpoint('cp_spawn', 0, 0, 13, Math.PI, 'The Big Finish');
+  checkpoint('cp_spawn', ARENA.x, ARENA.y, ARENA.z + 13, Math.PI, 'The Big Finish');
   for (const n of npcs) { const c = makeCyl('npc_' + n.id, n.pos.x, n.pos.y + 0.9, n.pos.z, 0.46, 0.9, 'stone'); c.hidden = true; c.noCam = true; B.cols.push(c); }
   for (const cp of checkpoints) {
     if (cp.id === 'cp_spawn') continue;
@@ -654,22 +759,93 @@ export function buildLevel(): Level {
   for (const c of collectibles) if (!c.zone) c.zone = zoneAt(c.pos, 'works');
   const level: Level = {
     colliders: B.cols, props: B.props, collectibles, crates, plates, gates, gongs, levers, blocks, pads, updrafts,
-    checkpoints, latches, signs, npcs, hazards, enemies, railHops, rail, spawn: v3(0, 0.6, 13), spawnYaw: Math.PI,
+    checkpoints, latches, signs, npcs, hazards, enemies, railHops, rail, spawn: arenaAt(0, .6, 13), spawnYaw: Math.PI,
     doors: [], activities: [], rootWalks: [], gripTargets: [],
   };
   appendInteriors(level);
+  appendResidenceDormer(level, B);
+  appendPubCaskReturn(level);
   appendCommons(level);
   appendLastBellCommon(level);
+  appendDeadEndArenaRegion(level, arenaApproach);
+  appendChainYard(level);
+  appendDeadEndRegionTerrain(level, B, deadEndLotFoundations());
+  appendAllotmentFittings(level, B);
+  appendDeadEndRailPlatform(level, B);
+  appendDeadEndDistricts(level, B);
+  appendDeadEndArenaReturn(level);
+  appendBigFinishAfterhouse(level);
+  appendDeadEndHousingCourts(level, B);
+  appendDeadEndCartwright(level, B);
+  appendDeadEndActiveRevisits(level, B);
+  appendDeadEndNeighborhood(level, B);
+  appendDeadEndRailDiscovery(level, B);
+  appendDeadEndTicketRoom(level);
+  appendDeadEndCircuit(level, B);
+  appendDeadEndWestBank(level, B);
+  appendDeadEndFreightWayfinding(level, B);
+  appendDeadEndHandbarrows(level, B);
   appendCivic(level, B);
+  appendNecropolisReceivingDistrict(level, B);
+  appendNecropolisArchive(level, B);
+  appendCentralConcourse(level, B);
+  appendFrankenLineKeepsake(level, B);
+  appendNecropolisResidenceCourts(level, B);
+  appendNecropolisCourtHousehold(level, B, { ...NECROPOLIS_HOUSEHOLD_BAY.origin, yaw: NECROPOLIS_HOUSEHOLD_BAY.yaw });
+  appendNecropolisParcelDepot(level, B);
+  appendNecropolisTrayLatch(level, B);
+  appendNecropolisReturn(level, B);
   appendTributary(level, B);
+  appendTimberCountry(level, B);
+  appendTimberMill(level, B);
+  appendTimberMillFreight(level, B);
+  appendForestTramTurnout(level);
+  appendMourningWoodSortingFan(level, B);
+  appendDrainCombServiceWalk(level, B);
   appendArmsGrove(level, B);
   appendForestSociety(level, B);
+  appendForestIntakePerch(level, B);
+  appendForestFieldKeepsake(level, B);
+  appendForestCanopyHouse(level, B);
+  appendForestClinicWaitingRoom(level, B);
+  appendForestSporeHouse(level, B);
   appendRootyard(level, B);
+  appendRootwardGrafting(B);
   appendCountingRoom(level, B);
+  appendBelfryCableShop(level, B);
+  appendWingdingRecovery(level);
+  appendOldFlameFightersCorner(level, B);
+  appendCryptBookGallery(level, B);
   appendIndustrial(level, B);
+  appendCastingsReturn(level, B);
   appendCoastKitchen(level, B);
+  appendCoastBathingSteps(level, B);
+  appendGuestLaunch(level, B);
+  appendBoneAppetitPlatePass(level, B);
+  appendBoneAppetitPeelStore(level, B);
+  appendOutboardWorks(level, B);
+  appendCoastSpillway(level, B);
+  appendCoastCliffServicePath(level, B);
+  appendCoastShelfKeepsake(level, B);
   appendHeightsNile(level);
+  appendDeNileLinenPress(level, B);
+  appendDeNilePublicChamber(level, B);
   appendGreatBeyond(level);
+  appendSightingWalk(level);
+  appendNightCanteen(level);
+  appendObservatoryPublicNight(level);
+  appendMoonService(level);
+  appendMoonFreight(level);
+  appendMoonCasinoTable(level);
+  appendLunarLampWalk(level);
+  appendMoonChairShift(level);
+  appendMoonTableLevel(level);
   appendScaregroundIndustrial(level);
+  appendScaregroundBackstage(level);
+  appendScaregroundDispatchRoad(level);
+  appendScaregroundPropStores(level, B);
+  appendScaregroundPublicAttraction(level, B);
+  appendCampaign14Enemies(level);
+  appendCoastHeightsPassengerBoards(level, B);
   return level;
 }

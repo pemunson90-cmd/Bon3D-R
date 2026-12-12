@@ -2,6 +2,8 @@ import {Builder,type Level} from './level';
 import type {Game} from './game';
 import type {GripTarget} from './grip';
 import {v3,type V3} from './math';
+import { makeTerrain } from './colliders';
+import { createTerrain, terrainFace } from './terrain';
 import {appendGbFinale,gbFinaleObjective,gbFinaleInteract,gbFinaleHeart,gbFinaleStep,gbFinaleRestore} from './great-beyond-finale';
 
 export const GB_CITY=v3(154,0,-60.5),GB_ENTRY=v3(2015,0,230);
@@ -14,6 +16,54 @@ export const GB_ROUTE=[GB_ENTRY,v3(2021,0,235),v3(2033,2,244),v3(2036,2,246),v3(
 export const GB_COMPLETION_IDS=[GB_UPPER,GB_CANTEEN,'gb_funny_oven'];
 export type GbConsider=(pos:V3,range:number,label:string,kind:string,fn:()=>void)=>void;
 
+// The porter uses this trough to roll sprung-pad ballast back from the catch bowl.
+// Sections run from the bowl to the launch apron. The shallow bed has walkable shoulders.
+const ballastSections = [
+  { x: 2042, y: -2.96, z: 268, bank: .03 },
+  { x: 2042, y: -2.72, z: 264, bank: .25 },
+  { x: 2043, y: -1.3, z: 260, bank: .48 },
+  { x: 2045, y: .24, z: 256, bank: .48 },
+  { x: 2047, y: 1.8, z: 252.5, bank: .24 },
+  { x: 2048, y: 1.98, z: 250, bank: .04 },
+];
+
+const ballastRows = ballastSections.map(({ x, y, z, bank }) => [
+  v3(x - 4.6, -3.08, z),
+  v3(x - 2.65, y + bank, z),
+  v3(x - 1.35, y, z),
+  v3(x + 1.35, y, z),
+  v3(x + 2.65, y + bank, z),
+  v3(x + 4.6, -3.08, z),
+]);
+
+// Riveted wear strips sit on the same inner edges used to build the trough.
+export const GB_BALLAST_MARKS = ballastRows.slice(1, -1).flatMap(row => row.slice(2, 4));
+
+function ballastReturn() {
+  const land = createTerrain(-3.5);
+  const base = (p: V3) => v3(p.x, land.bottom, p.z);
+  const quad = (a: V3, b: V3, c: V3, d: V3, mat: string) => {
+    terrainFace(land, a, b, c, mat);
+    terrainFace(land, a, c, d, mat);
+  };
+  const last = ballastRows.length - 1;
+  for (let i = 0; i < last; i++) {
+    const a = ballastRows[i], b = ballastRows[i + 1];
+    const right = a.length - 1;
+    for (let j = 0; j < right; j++) {
+      quad(a[j], a[j + 1], b[j + 1], b[j], j === 2 ? 'metal' : 'stone');
+    }
+    quad(a[0], b[0], base(b[0]), base(a[0]), 'rock');
+    quad(a[right], base(a[right]), base(b[right]), b[right], 'rock');
+  }
+  const first = ballastRows[0], end = ballastRows[last];
+  for (let j = 0; j < first.length - 1; j++) {
+    quad(first[j], base(first[j]), base(first[j + 1]), first[j + 1], 'rock');
+    quad(end[j], end[j + 1], base(end[j + 1]), base(end[j]), 'rock');
+  }
+  return makeTerrain('gb_ballast_return', land);
+}
+
 export function gbZone(p:V3):string|null {
   if(p.x>=2000&&p.x<=2380&&p.z>=200&&p.z<=520) return p.x>=2170?'gb_final':'gb_observatory';
   return null;
@@ -21,7 +71,7 @@ export function gbZone(p:V3):string|null {
 export function gbObjective(game:Game):string|null {
   const finale=gbFinaleObjective(game);if(finale)return finale;
   if(!gbZone(game.player.pos))return null;
-  if(game.flags.has(GB_UPPER))return 'The upper landing returns above the receiving terrace. The observer can point out the far appointment deck; the canteen still has a blocked chimney below the launch route.';
+  if(game.flags.has(GB_UPPER))return 'The upper landing returns above the receiving terrace. The far chair serves the lunar casino. Cross its public hall for the appointment deck; the porter keeps the city chair below.';
   if(game.flags.has(GB_ALIGNED))return 'The eyecup is seated. Walk to the open air bellows, jump, hold Wing and drift onto the striped upper receiving pad. The homeward chair is there.';
   if(game.flags.has(GB_HAUL))return 'Cross the lowered viewing bridge. The pink eyecup on the telescope answers Heart On from the upper instrument deck.';
   return 'Follow the low inspection tube to the launch pad. Land on the wide counterweight deck, stand at its marked handholds and pull along the runners.';
@@ -37,7 +87,7 @@ export function gbInteract(game:Game,consider:GbConsider) {
   if(atFeet(game,GB_PORTER,3.4))consider(GB_PORTER,2.7,'Talk to night porter','talk',()=>game.say([
     {who:'Night porter',text:game.flags.has(GB_UPPER)?'There you are. Above the chair you arrived in. I keep telling people the return is overhead; they insist I mean heaven.':"We sight the islands before the night deliveries leave. The telescope is pointing at its own counterweight. Very accurate. Completely useless."},
     {who:'Night porter',text:'The inspector tube fits a ribcage. Beyond it, the sprung pad throws you toward the broad landing. Stand at the striped handles and pull the weight away from the bridge.'},
-    {who:'Night porter',text:'Miss the landing and you fall into our receiving bowl. Walk up the wide ramp to try again. The city chair behind you always goes home.'},
+    {who:'Night porter',text:'Miss the landing and you fall into our receiving bowl. Follow the ballast trough back to the pad, or walk up the wide stone ramp. The city chair behind you always goes home.'},
   ]));
   if(atFeet(game,GB_OBSERVER,3.4))consider(GB_OBSERVER,2.7,'Talk to junior astronomer','talk',()=>game.say([
     {who:'Junior astronomer',text:game.flags.has(GB_ALIGNED)?'There. A whole island, right way up. I was beginning to think the universe was made of my own eyelid.':"Somebody pulled the eyecup out and left it hanging from the lens. That pink fitting is ours. Call it back with your heart; I have tried shouting."},
@@ -91,6 +141,7 @@ export function appendGreatBeyond(level:Level) {
   b.prop('gb_tube',2041,2,246,Math.PI/2,1);
   b.ramp(2023,-3,258,2018,.03,242,6,'stone');
   b.ramp(2056,-3,268,2049,2.03,250,6,'stone');
+  b.cols.push(ballastReturn());
   level.pads.push({id:'gb_first_launch',pos:v3(2049,2,247),r:1.2,power:14});
   b.floor(2053,244,2068,261,5,1.3,'stone');
   const weight=b.box(2061,5.38,252,.62,.38,.22,'metal');weight.hidden=true;weight.noCam=true;
@@ -130,6 +181,10 @@ export function appendGreatBeyond(level:Level) {
   sign('arrival',v3(2019,0,231),'NIGHT SIGHTING / OBSERVATORY',[
     'The staff sight the floating islands before night deliveries. The telescope bridge hangs above its counterweight landing.',
     'The upper chair above this terrace is the return. The ordinary city chair is beside the porter. Failed launches land in the receiving bowl, with broad ramps back up.',
+  ]);
+  sign('ballast_return',v3(2038,-3,267),'SPRUNG PAD / BALLAST RETURN',[
+    'The porter rolls the sprung pad ballast back uphill through this trough.',
+    'Fold and Rev up the metal bed. Slow at the lip to line up with the pad. On foot, take the stone shoulder or the wide ramp to the east.',
   ]);
   sign('launch',v3(2047,2,244),'SPRUNG PAD / WIDE LANDING',[
     'The pad throws you up. Steer east toward the broad counterweight deck. Standing Wing can slow the fall; the lower bowl catches a miss.',

@@ -48,14 +48,51 @@ export function tendSite(site: Site, flags: Set<string>): string {
   return tributaryObjective(flags);
 }
 
+// The drag follows the lower edge of the existing footpath. Each station is a
+// section of the west bank, shared by the rendered mesh and terrain contacts.
+const haulRoad = {
+  halfWidth: 2.2,
+  shoulder: 2.7,
+  stations: [
+    { x: 294, centerZ: -167.5, height: 0 },
+    { x: 298, centerZ: -165.4, height: -0.85 },
+    { x: 302, centerZ: -163.8, height: -1.65 },
+    { x: 306, centerZ: -164.8, height: -0.48 },
+    { x: 310, centerZ: -167.8, height: 0 },
+  ],
+};
+
+// The two fixed rows tie the shaped strip into the untouched, level bank.
+// Across the road the flat bed gives way to a continuous walkable shoulder.
+function haulVertex(x: number, z: number) {
+  if (z <= -174 || z >= -158) return;
+  const station = haulRoad.stations.find(row => row.x === x);
+  if (!station) return;
+  const { centerZ, height } = station;
+  const edge = haulRoad.halfWidth + haulRoad.shoulder;
+  switch (z) {
+    case -172: return v3(x, 0, centerZ - edge);
+    case -170: return v3(x, height, centerZ - haulRoad.halfWidth);
+    case -168: return v3(x, height, centerZ);
+    case -166: return v3(x, height, centerZ + haulRoad.halfWidth);
+    case -164: return v3(x, 0, centerZ + edge);
+    default: {
+      const outside = centerZ + edge;
+      return v3(x, 0, outside + (-158 - outside) * (z + 164) / 6);
+    }
+  }
+}
+
 // Section lines follow the creek. One closed triangulation supplies the banks, streambed and paths.
 function carveCreek(level: Level) {
   const ground = createTerrain(-6);
-  const section = [280, 285, 290, 294, 298, 302, 306, 310, 313, 316, 317.5, 322, 326, 329.5, 331, 335, 340, 345, 350, 356];
+  const section = [280, 285, 290, ...haulRoad.stations.map(station => station.x), 313, 316, 317.5, 322, 326, 329.5, 331, 335, 340, 345, 350, 356];
   const rows = [];
   for (let z = -196; z <= -148; z += 2) {
     const bend = Math.sin((z + 168) * .23) * 1.25;
     const row = section.map(x => {
+      const road = haulVertex(x, z);
+      if (road) return road;
       const edge = Math.min(1, Math.max(0, (x - 311) / 4), Math.max(0, (336 - x) / 4));
       const px = x + bend * edge;
       const height = x >= 331 ? 3.2 : x > 316 ? -3.15 : 0;
@@ -69,7 +106,11 @@ function carveCreek(level: Level) {
     const a=rows[j-1][i-1], b=rows[j][i-1], c=rows[j][i], d=rows[j-1][i];
     const midX=(a.x+c.x)/2, midZ=(a.z+c.z)/2;
     const pathZ=-168-3*Math.sin((midX-293)*.18);
-    const mat=section[i] > 316 && section[i] <= 331 ? 'rock' : Math.abs(midZ-pathZ) < 2.1 ? 'dirt' : 'grass';
+    const zRow = rows[j - 1][0].z;
+    const onDrag = section[i - 1] >= 290 && section[i] <= 313;
+    const roadBed = onDrag && zRow >= -170 && zRow < -166;
+    const ridge = onDrag && zRow === -174;
+    const mat=section[i] > 316 && section[i] <= 331 ? 'rock' : roadBed || ridge || Math.abs(midZ-pathZ) < 2.1 ? 'dirt' : 'grass';
     terrainFace(ground,a,b,c,mat); terrainFace(ground,a,c,d,mat);
   }
   const last = rows.length-1;
@@ -105,7 +146,7 @@ export function appendTributary(level: Level, b: Builder) {
   // Offset the open soil beside the approach, so the standing body does not hide it.
   b.prop('tributary_quay_bed', 175.4, 0, -82.5);
   b.prop('tributary_stream', 323.5, -3.06, -172.5);
-  for (const [x,z,s] of [[296,-181,0.7],[298,-178,0.45],[304,-162,0.7],[332,-174,0.6],[335,-167,.45]]) {
+  for (const [x,z,s] of [[296,-181,0.7],[298,-178,0.45],[304,-158.5,0.7],[332,-174,0.6],[335,-167,.45]]) {
     b.prop('tributary_shelf', x, x >= 331 ? 3.2 : 0, z, x, s);
   }
   // The route's visible footing uses the same ramp transform as player and camera contacts.
@@ -116,6 +157,10 @@ export function appendTributary(level: Level, b: Builder) {
     col.hidden = true; col.on = false; level.rootWalks.push({flag, col});
   }
   level.checkpoints.push({id:'cp_tributary', name:'Mourning Wood / Timber Landing', pos:v3(293,0,-168), yaw:Math.PI/2});
+  const dragMarker = v3(294, 0, -164);
+  level.signs.push({id:'wood_drag_marker', pos:dragMarker, yaw:-2.6, title:'Old log drag',
+    text:['Cutters walked the high side. Their logs wore the low bend on the way to the nursery.']});
+  b.prop('sign', dragMarker.x, dragMarker.y, dragMarker.z, -2.6, 1, {text:'OLD LOG DRAG'});
   // The freight sits behind the boarding marks. Step the collision in with each row of logs.
   for (const [x, z, yaw, destination] of [
     [189, -70.15, -0.17, 'TO MOURNING WOOD'],

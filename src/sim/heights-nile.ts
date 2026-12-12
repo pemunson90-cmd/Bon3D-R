@@ -3,6 +3,10 @@ import type { Game } from './game';
 import { makeTerrain } from './colliders';
 import { createTerrain, terrainFace, terrainHeight } from './terrain';
 import { v3, type V3 } from './math';
+import { appendHeightsDescentCave, heightsDescentCaveHeight } from './heights-descent-cave';
+import { appendDryCaveGallery, dryCaveGalleryHeight } from './heights-dry-cave-gallery';
+import { appendTowSiding, appendTowSidingTerrain, replacesTowSidingRim, towSidingHeight, towSidingMaterial, towSidingInteract } from './heights-tow-siding';
+import { appendLoftRunoutLandmarks, makeLoftRunoutSurface } from './heights-nile-loft-runout';
 import { appendHnLinen, hnLinenHeart, hnLinenInteract, hnLinenObjective, HN_LINEN_DONE } from './heights-nile-linen';
 
 export const HN_SHIFT = 'hn_tomb_shifted';
@@ -21,6 +25,11 @@ export const HN_ASCENT = [
 export const HN_CHUTE = [
   HN_SUMMIT, v3(1690,20,241), v3(1708,14,249), v3(1722,8,265),
   v3(1714,3,287), v3(1716,0,306), v3(1730,0,320),
+];
+const HN_RETURN_GRADE = [
+  HN_BASE, v3(1643,0,262), v3(1652,.5,278), v3(1664,1.25,289),
+  v3(1682,1.25,292), v3(1697,.6,303), v3(1704,.35,317),
+  v3(1712,0,321), v3(1722,0,321),
 ];
 export const HN_BRIDGE = { from:v3(1813,4,380), to:v3(1791,4,380), width:3.2 };
 export const HN_PERCH = v3(1651,14,252);
@@ -41,12 +50,13 @@ export function hnObjective(zone: string, flags: ReadonlySet<string>): string | 
     : 'Follow the meltwater into the lower burial store. Fold under the coffin rack or take the high Wing route. Pull the drain heart from its dry ledge.';
   if (zone !== 'hn_heights') return null;
   if (flags.has(HN_DONE)) return 'The upper tomb exit joins the first ridge. Try the tray descent or glide from the dry cave to the little shelf below the summit.';
-  if (flags.has(HN_SHIFT)) return 'The upper exit is open. Tell the thaw porter at the lower shelter that the burial store is draining.';
+  if (flags.has(HN_SHIFT)) return 'Tell the thaw porter at the lower shelter that the burial store is draining. From the lower inlet, follow the packed return grade west.';
   return 'Walk the broad snow ridge up, then fold for the separate chute down. Follow the blue runoff to De Nile; the thaw porter needs its drain cleared.';
 }
 
 export type HnConsider = (pos:V3, range:number, label:string, kind:string, fn:()=>void) => void;
 export function hnInteract(game: Game, consider: HnConsider) {
+  towSidingInteract(game, consider, game.flags.has(HN_DESCENT));
   hnLinenInteract(game,consider);
   const p = game.player;
   const nearLevel = (at:V3) => Math.abs(p.pos.y-p.r-at.y) < 1.25;
@@ -100,6 +110,7 @@ function nearestPath(x:number,z:number,points:V3[]) {
 
 function sculptHeights(level:Level) {
   const ground=createTerrain(-8), rows:V3[][]=[];
+  const loftRunout=makeLoftRunoutSurface(HN_CHUTE);
   for(let z=228;z<=332;z+=2) {
     const row:V3[]=[];
     for(let x=1616;x<=1740;x+=2) {
@@ -110,13 +121,22 @@ function sculptHeights(level:Level) {
       const bank=Math.max(0,path.distance-3.3);
       let y=path.y+Math.min(8,bank*.62)+Math.max(0,bank-10)*.17;
       if(path.distance<3.3) y+=.035*Math.sin(x*.37+z*.19)*Math.min(1,path.distance/1.7);
+      const grade=nearestPath(x,z,HN_RETURN_GRADE);
+      const shoulder=Math.max(0,grade.distance-3.2);
+      const blend=Math.max(0,1-shoulder/7);
+      // Keep the existing ridge and chute profiles through both shared approaches.
+      const clearance=Math.max(0,Math.min(1,(path.distance-3.3)/3));
+      const bankedGrade=grade.y+shoulder*.32;
+      y+=(bankedGrade-y)*blend*clearance;
       const basin=Math.hypot((x-HN_BASE.x)/11,(z-HN_BASE.z)/11);
       if(basin<1) y=Math.min(y,Math.max(0,(basin-.72)*2));
       // Clear the whole shelf, including the arrival camera side, below its solid deck.
       if(x>=1658&&x<=1668&&z>=238&&z<=248) y=Math.min(y,18.7);
       const perch=Math.hypot((x-1651)/6,(z-252)/6);
       if(perch<1.5) y=Math.min(y,6+Math.max(0,perch-1)*18);
-      row.push(v3(x,y,z));
+      const slope = towSidingHeight(x,z,loftRunout.height(x,z,y));
+      const base = dryCaveGalleryHeight(x, z, slope);
+      row.push(v3(x, heightsDescentCaveHeight(x, z, base, HN_ASCENT, HN_CHUTE), z));
     }
     rows.push(row);
   }
@@ -124,16 +144,26 @@ function sculptHeights(level:Level) {
     const a=rows[z-1][x-1],b=rows[z][x-1],c=rows[z][x],d=rows[z-1][x];
     const cx=(a.x+c.x)/2,cz=(a.z+c.z)/2;
     const down=nearestPath(cx,cz,HN_CHUTE),up=nearestPath(cx,cz,HN_ASCENT);
-    const mat=down.distance<2.7&&down.distance<up.distance?'hn_packed':Math.min(up.distance,down.distance)>7?'rock':'hn_snow';
+    const grade=nearestPath(cx,cz,HN_RETURN_GRADE);
+    const mountainDistance=Math.min(up.distance,down.distance);
+    let mat='hn_snow';
+    if(down.distance<2.7&&down.distance<up.distance) mat='hn_packed';
+    else if(grade.distance<3.2&&mountainDistance>2.7) mat='hn_worked';
+    else if(Math.min(mountainDistance,grade.distance)>7) mat='rock';
+    mat=towSidingMaterial(cx,cz)??loftRunout.material(cx,cz)??mat;
     terrainFace(ground,a,b,c,mat);terrainFace(ground,a,c,d,mat);
   }
   const last=rows.length-1;
   const rim=[...rows[0],...rows.slice(1).map(r=>r[r.length-1]),...rows[last].slice(0,-1).reverse(),...rows.slice(1,-1).reverse().map(r=>r[0])];
   for(let i=0;i<rim.length;i++) {
     const a=rim[i],b=rim[(i+1)%rim.length],la=v3(a.x,-8,a.z),lb=v3(b.x,-8,b.z);
-    terrainFace(ground,a,b,lb,'rock');terrainFace(ground,a,lb,la,'rock');
+    if (!replacesTowSidingRim(a,b)) {
+      terrainFace(ground,a,b,lb,'rock');
+      terrainFace(ground,a,lb,la,'rock');
+    }
     terrainFace(ground,v3(1678,-8,280),la,lb,'rock');
   }
+  appendTowSidingTerrain(ground, rows[last]);
   level.colliders.push(makeTerrain('hn_mountain',ground));
   return ground;
 }
@@ -164,7 +194,7 @@ export function appendHeightsNile(level:Level) {
   b.cyl(HN_KEEPER.x,2.2,HN_KEEPER.z,.72,2.2,'hn_snow').hidden=true;
   b.prop('hn_yeti',HN_KEEPER.x,0,HN_KEEPER.z,Math.PI/2,1);
   sign('arrival',v3(1630,0,264),'RIDGE UP / CHUTE DOWN',[
-    'The broad snowy path climbs clockwise. The polished tray chute descends on the other side. Both end at the blue runoff.',
+    'The broad snowy path climbs clockwise. The polished tray chute descends to blue runoff. The packed grade east of the shelter walks straight to the inlet.',
     'Use your current FORM control to fold and roll. Brake with REV. The mountain adds no new button or ice power.',
   ]);
   for(let i=1;i<HN_ASCENT.length-1;i++) {
@@ -188,14 +218,22 @@ export function appendHeightsNile(level:Level) {
   b.floor(1719,315,1735,325,0,.5,'hn_sandstone');
   b.prop('hn_tomb_mouth',1731,0,322,Math.PI,1);
   pathPost(v3(1727,0,316),'DE NILE / MELTWATER INLET');
+  pathPost(v3(1720,0,323),'THAW SHELTER / RETURN GRADE',Math.PI/2);
+  for(const [x,z,yaw] of [[1656,277,.6],[1672,287,1.5],[1699,299,.7],[1708,315,.6]]) {
+    b.prop('hn_snow_bank_marker',x,terrainHeight(ground,x,z)!,z,yaw,1);
+  }
   sign('channel',v3(1724,0,322),'FOLLOW THE WATER',[
     'The inlet has a wide landing on both sides. No swimming bone is needed: the runoff is ankle deep.',
-    'De Nile has a second exit above the first. The coffins move when the drain opens, so the way back is a new route.',
+    'Follow the packed grade west to the thaw shelter. De Nile also has an upper exit that opens when the drain clears.',
   ]);
+  appendLoftRunoutLandmarks(level,b,ground);
+  appendHeightsDescentCave(level, b, ground);
+  appendTowSiding(level,b,ground);
   // The return shelf was visible on the first climb. Its path meets the summit without repeating the ridge.
   b.floor(1658,239,1667,247,19,1,'rock');
   b.ramp(1665,19,243,1675,23.02,240,3.4,'hn_snow');
   b.prop('hn_cave_mouth',1660,19,242,Math.PI/2,.9);
+  appendDryCaveGallery(level,b,ground);
   b.floor(1648,249,1654,255,14,1.2,'rock');
   level.collectibles.push({id:'hn_funny_dry_ledge',type:'funny',pos:v3(HN_PERCH.x,14.65,HN_PERCH.z),zone:'hn_heights',optional:true});
   pathPost(v3(1665,19,245),'LOW SHELF / WING',0);

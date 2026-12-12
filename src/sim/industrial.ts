@@ -30,9 +30,9 @@ export function industrialObjective(flags: ReadonlySet<string>) {
   return 'Ride the lower belt folded under the sizing hood. Use Interact while folded in the round drive socket, then climb to the release bench.';
 }
 
-export function conveyor(p: Player, inp: SimInput, flags: ReadonlySet<string>) {
+export function conveyor(p: Player, inp: SimInput, flags: ReadonlySet<string>, extension?: { speed: number }) {
   if (!p.grounded) return 0;
-  const belt = BELTS.find(b => p.pos.x > b.x0 && p.pos.x < b.x1 && p.pos.z > b.z0 && p.pos.z < b.z1 && Math.abs(p.pos.y - p.r - b.y) < .16);
+  const belt = BELTS.find(b => p.pos.x > b.x0 && p.pos.x < b.x1 && p.pos.z > b.z0 && p.pos.z < b.z1 && Math.abs(p.pos.y - p.r - b.y) < .16) ?? extension;
   if (!belt) return 0;
   const gripping = flags.has(CLUTCH) && p.form === 'torso' && inp.mx * belt.speed < -.1;
   return belt.speed * (gripping ? .12 : 1);

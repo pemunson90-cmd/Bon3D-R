@@ -1,13 +1,50 @@
+import { BIG_FINISH } from '../sim/dead-end-region-origin';
 // Third-person orbit camera with collision pull-in, boss lock-on, rail chase and scripted shots (PDD §4.4).
 import * as THREE from 'three/webgpu';
-import { Game } from '../sim/game';
+import type { DialogueState, Game } from '../sim/game';
+import type { CombatViewStatus } from '../sim/combat-feedback';
 import { wrapAngle, clamp, smooth, lerp } from '../sim/math';
 import type { V3 } from '../sim/math';
 import { cameraBlocked, cameraObstacles, clearBoom, clearTo } from './camera-obstacles';
+import { resolveRegionalDialogueFocus } from './regional-dialogue-focus';
 
 /** `overhead`: the optional style that swings up over a cornered hero. Off (the default), the camera keeps the angle the player chose and only comes closer, as most third-person games do. */
-export interface CamOpts { sens: number; invertY: boolean; invertX: boolean; auto: boolean; lock: boolean; shakeScale: number; dist: number; overhead?: boolean }
+export interface CamOpts { moveX?: number; moveY?: number; sens: number; invertY: boolean; invertX: boolean; auto: boolean; lock: boolean; shakeScale: number; dist: number; overhead?: boolean }
 
+function bossForView(game: Game, boss = game.activeBoss()) {
+  if (game.mode !== 'play' || game.deadT > 0 || !boss || boss.friendly || ('hidden' in boss && boss.hidden)) return null;
+  const p = game.player.pos;
+  if (Math.hypot(p.x - boss.center.x, p.z - boss.center.z) > boss.arenaR + 2.5
+    || p.y < boss.floorY - 3) return null;
+  return boss;
+}
+
+/** Shared with Input. Lock selection stays out of the motor and strike queries. */
+export function bossViewTargetId(game: Game): string | null { return bossForView(game)?.id ?? null; }
+
+const LOCK_YAW_SPEED = 1.64;
+const LOCK_PITCH_SPEED = .74;
+// An elapsed-time response keeps the same composition on the two Fold screens
+// and on a high refresh monitor. The simulation still owns all player motion.
+function response(rate: number, dt: number) { return -Math.expm1(-rate * dt); }
+
+/** Analytic critically damped follower. Steering can change between any two
+ * frames, so carry velocity across the change instead of restarting an ease. */
+class FollowAxis {
+  value = 0;
+  private velocity = 0;
+
+  reset(value = 0) { this.value = value; this.velocity = 0; }
+
+  follow(goal: number, rate: number, dt: number) {
+    const error = this.value - goal;
+    const impulse = this.velocity + rate * error;
+    const decay = Math.exp(-rate * dt);
+    this.velocity = (this.velocity - rate * impulse * dt) * decay;
+    this.value = goal + (error + dt * impulse) * decay;
+    return this.value;
+  }
+}
 const OPENING: { t: number; p: number[]; l: number[] }[] = [
   { t: 0, p: [14, 20, 34], l: [0, 6, -6] },
   { t: 3.2, p: [7, 10, 24], l: [-4, 6, -2] },
@@ -22,15 +59,26 @@ export class CameraRig {
   cam = new THREE.PerspectiveCamera(62, 16 / 9, 0.15, 900);
   yaw = Math.PI; pitch = 0.36; distCur = 5;
   target = new THREE.Vector3(0, 1, 13);
+  bossViewStatus: CombatViewStatus = 'off';
+  private viewBossId: string | null = null;
+  private viewNeedsRelease = false;
+  private viewGain = 0;
   private quayLookOverridden = false;
+  private holdBearing = 0;
   private shake = 0; private sinceLook = 9;
   private blend = 1; private fromP = new THREE.Vector3(); private fromL = new THREE.Vector3(); private lastMode = '';
   private curL = new THREE.Vector3();
   private lift = 0;   // extra pitch while something solid is right behind the hero
   private fwd = 0;    // how far in front of the hero the boom pivots while they are pressed against it
   private extendDelay = 0;
+  private readonly leadX = new FollowAxis();
+  private readonly leadZ = new FollowAxis();
+  private readonly descent = new FollowAxis();
+  private readonly travelPivot = new THREE.Vector3();
+  private resetOrbit = true;
   private cardYaw = 0;   // which side the bone-card shot is taken from
-  private dialogueShot: { speaker: object; position: THREE.Vector3; look: THREE.Vector3; clear: boolean } | null = null;
+  private dialogueContext: DialogueState | null = null;
+  private dialogueShot: { speaker: object | string; position: THREE.Vector3; look: THREE.Vector3; clear: boolean } | null = null;
 
   setAspect(a: number) {
     if (this.cam.aspect !== a) this.dialogueShot = null;
@@ -39,20 +87,90 @@ export class CameraRig {
     this.cam.updateProjectionMatrix();
   }
   addShake(a: number) { this.shake = Math.min(1.2, this.shake + a); }
-  snapBehind(yaw: number) { this.yaw = yaw; this.pitch = 0.36; this.sinceLook = 9; }
+  snapBehind(yaw: number) {
+    this.yaw = yaw; this.pitch = 0.36; this.sinceLook = 9; this.holdBearing = 0;
+    this.resetOrbit = true;
+    this.viewNeedsRelease = this.viewBossId !== null;
+    this.viewBossId = null;
+    this.viewGain = 0;
+    this.bossViewStatus = 'off';
+  }
   /** Forward (x, z) of the camera on the ground plane, for camera-relative movement. */
   forward(): [number, number] { return [Math.sin(this.yaw), Math.cos(this.yaw)]; }
 
   title(time: number) {
     const a = time * 0.07 + 0.6;
-    this.cam.position.set(Math.sin(a) * 36, 13 + Math.sin(time * 0.11) * 2, Math.cos(a) * 36);
-    this.cam.lookAt(-2, 7, -3);
+    this.cam.position.set(BIG_FINISH.x + Math.sin(a) * 36, 13 + Math.sin(time * 0.11) * 2, BIG_FINISH.z + Math.cos(a) * 36);
+    this.cam.lookAt(BIG_FINISH.x - 2, 7, BIG_FINISH.z - 3);
     this.lastMode = 'title';
+    this.dialogueContext = null;
+    this.dialogueShot = null;
+    this.viewBossId = null; this.viewNeedsRelease = false; this.viewGain = 0; this.bossViewStatus = 'off';
   }
 
   private clearance(): number {
     const t = Math.tan(this.cam.fov * Math.PI / 360);
     return Math.max(0.3, this.cam.near * Math.sqrt(1 + t * t * (1 + this.cam.aspect ** 2)) + 0.025);
+  }
+
+  /** Track the rendered body, with bounded slack for short hops and steps.
+   * Lead translates the whole boom. It cannot change the camera-relative
+   * control axes, the player's chosen horizon, or the requested distance. */
+  private followOrbit(g: Game, hero: THREE.Vector3, obstacles: Game['cols'], o: CamOpts,
+    dt: number, recenter: boolean, lock: boolean, clearance: number) {
+    const p = g.player;
+    const reset = this.resetOrbit || this.target.distanceToSquared(hero) > 6.25;
+    if (reset || recenter) {
+      this.target.copy(hero);
+      this.leadX.reset(); this.leadZ.reset(); this.descent.reset();
+      if (reset) {
+        this.lift = this.fwd = this.extendDelay = 0;
+        this.distCur = o.dist;
+      }
+      this.resetOrbit = false;
+    } else {
+      // Keep the vertical response soft during takeoff. Bound lag on a deep
+      // drop so the last ledge cannot hold the camera above the next landing.
+      const dx = hero.x - this.target.x, dz = hero.z - this.target.z;
+      const lag = Math.min(Math.exp(-20 * dt), .42 / Math.max(.42, Math.hypot(dx, dz)));
+      this.target.x = hero.x - dx * lag;
+      this.target.z = hero.z - dz * lag;
+      const rising = !p.grounded && !p.diveState && p.vel.y > 0;
+      const rate = rising ? 7.2 : p.grounded ? 11 : 13;
+      const heightLag = (this.target.y - hero.y) * Math.exp(-rate * dt);
+      this.target.y = hero.y + clamp(heightLag, -.54, .36);
+      if (clearTo(obstacles, hero, this.target, .1) < 1) this.target.copy(hero);
+    }
+
+    const speed = p.speedH();
+    const assist = o.auto && !lock && g.mode === 'play' && g.deadT <= 0 && p.knockT <= 0 && !p.frozen;
+    // Settle travel lead when looking manually, then restore it gradually.
+    const gain = assist && !recenter ? smooth((this.sinceLook - .52) / .78) : 0;
+    const amount = smooth((speed - .6) / 3.6) * gain;
+    const direction = (p.vel.x * Math.sin(this.yaw) + p.vel.z * Math.cos(this.yaw)) / Math.max(.01, speed);
+    const room = smooth((this.distCur - 1.7) / 1.3) * (1 - smooth(this.lift / .5));
+    const leadSeconds = p.gliding ? .24 : p.form === 'torso' ? .21 : .17;
+    const maxLead = Math.min(1.32, o.dist * .24) * clamp(this.cam.aspect, .61, 1);
+    const weight = Math.min(leadSeconds, maxLead / Math.max(speed, .01)) * amount
+      * (.26 + .74 * smooth((direction + .92) / 1.1));
+    const rate = gain === 0 || speed < .6 ? 25 : 13;
+    const x = this.leadX.follow(p.vel.x * weight, rate, dt);
+    const z = this.leadZ.follow(p.vel.z * weight, rate, dt);
+    // The camera stays above Bon. Tilt the sight line independently below the
+    // usual centre when the floor falls away, including controlled heel drops.
+    const falling = !p.grounded && !p.diveState && !p.gliding;
+    const drop = falling ? smooth((-p.vel.y - 1) / 6) * Math.min(.76, o.dist * .15) : 0;
+    const down = this.descent.follow(drop * gain, drop > 0 ? 17 : 22, dt);
+    this.travelPivot.copy(this.target);
+    if (room > 0 && (Math.abs(x) + Math.abs(z)) > .001) {
+      this.travelPivot.x += x * room;
+      this.travelPivot.z += z * room;
+      // Forward framing must never drive the pivot through a doorway or
+      // around a blind corner. Trim just the extra reach at the first prop.
+      const fraction = clearTo(obstacles, hero, this.travelPivot, clearance);
+      if (fraction < 1) this.travelPivot.lerpVectors(hero, this.travelPivot, fraction);
+    }
+    return down * room;
   }
 
   /** For the bone-card shot: the side of the hero with the clearest view (not inside a boss, a wall or a fence). */
@@ -80,7 +198,7 @@ export class CameraRig {
     return best;
   }
 
-  private pickDialogueShot(g: Game, hero: V3, face: V3, speaker: object, facing: number) {
+  private pickDialogueShot(g: Game, hero: V3, face: V3, speaker: object | string, facing: number) {
     const obstacles = cameraObstacles(g.level, g.cols, hero, 22, true);
     const mid = new THREE.Vector3(lerp(hero.x, face.x, 0.52), lerp(hero.y, face.y, 0.52) - 0.35, lerp(hero.z, face.z, 0.52));
     const dx = face.x - hero.x, dz = face.z - hero.z, span = Math.hypot(dx, dz);
@@ -134,25 +252,51 @@ export class CameraRig {
   /** `alpha` is how far the display is between the last two simulation steps (the hero is drawn there too). */
   update(g: Game, lookX: number, lookY: number, dt: number, o: CamOpts, time: number, recenter: boolean, alpha = 1) {
     const p = g.player, cam = this.cam;
-    const dialogue = g.mode === 'dialogue' ? g.dialogue : null;
-    let speaker = null;
-    if (dialogue) for (let i = dialogue.i; i >= 0 && !speaker; i--) {
-      const who = dialogue.lines[i]?.who;
-      speaker = g.bossList.find(b => b.name === who && !('hidden' in b && b.hidden)) ?? g.level.npcs.find(n => n.name === who) ?? null;
-    }
-    if (!speaker) this.dialogueShot = null;
-    const mode = g.mode === 'cutscene' ? 'cut' : g.mode === 'card' ? 'card' : g.mode === 'rail' ? 'rail' : speaker ? 'dialogue' : 'orbit';
     // the hero where they are drawn: between the last two steps (a teleport is not interpolated)
     const ia = Math.hypot(p.pos.x - p.prev.x, p.pos.y - p.prev.y, p.pos.z - p.prev.z) > 2.5 ? 1 : alpha;
     const hx = lerp(p.prev.x, p.pos.x, ia), hy = lerp(p.prev.y, p.pos.y, ia), hz = lerp(p.prev.z, p.pos.z, ia);
     const hero = new THREE.Vector3(hx, hy + (p.form === 'upright' ? 1.15 : 0.55), hz);
+    const dialogue = g.mode === 'dialogue' ? g.dialogue : null;
+    const regional = resolveRegionalDialogueFocus(dialogue?.lines[dialogue.i], hero);
+    let speaker = null;
+    if (dialogue && !regional) for (let i = dialogue.i; i >= 0 && !speaker; i--) {
+      const who = dialogue.lines[i]?.who;
+      speaker = g.bossList.find(b => b.name === who && !('hidden' in b && b.hidden)) ?? g.level.npcs.find(n => n.name === who) ?? null;
+    }
+    let dialogueFocus: { identity: object | string; face: V3; yaw: number } | null = regional;
+    if (speaker) {
+      const { x, y, z } = speaker.pos;
+      const dx = hero.x - x, dz = hero.z - z;
+      // Nearby townsfolk turn to the hero. The seated Count and bosses retain their authored heading.
+      const turnsToHero = 'kind' in speaker && speaker.kind !== 'vampire' && dx * dx + dz * dz < 49;
+      dialogueFocus = {
+        identity: speaker,
+        face: { x, y: y + ('bodyR' in speaker ? Math.max(1.65, speaker.bodyR * 1.9) : 1.4), z },
+        yaw: turnsToHero ? Math.atan2(dx, dz) : speaker.yaw,
+      };
+    }
+    if (!dialogueFocus || this.dialogueContext !== dialogue) this.dialogueShot = null;
+    this.dialogueContext = dialogue;
+    const mode = g.mode === 'cutscene' ? 'cut' : g.mode === 'card' ? 'card' : g.mode === 'rail' ? 'rail' : dialogueFocus ? 'dialogue' : 'orbit';
     const subject = hero.clone();
     const clearance = this.clearance();
     const boss = g.activeBoss();
+    const viewBoss = bossForView(g, boss);
+    const manual = Math.hypot(lookX, lookY) > .002;
+    this.bossViewStatus = 'off';
+    if (!o.lock) {
+      this.viewBossId = null;
+      this.viewNeedsRelease = false;
+    } else if (!viewBoss || recenter || manual || (this.viewBossId !== null && this.viewBossId !== viewBoss.id)) {
+      this.viewBossId = null;
+      this.viewNeedsRelease = true;
+    } else if (!this.viewNeedsRelease) this.viewBossId = viewBoss.id;
+    if (!this.viewBossId) this.viewGain = 0;
     const outsideArena = boss ? (x: number, z: number) => Math.hypot(x - boss.center.x, z - boss.center.z) > boss.arenaR : undefined;
     if (mode === 'card' && this.lastMode !== 'card') this.cardYaw = this.pickCardYaw(g, p.pos.x, p.pos.y, p.pos.z, p.yaw);
     if (mode !== this.lastMode) {
       this.extendDelay = 0;
+      this.resetOrbit = true;
       // ease between camera modes instead of cutting
       this.fromP.copy(cam.position); this.fromL.copy(this.curL);
       this.blend = this.lastMode === 'title' || this.lastMode === '' || cam.position.distanceTo(hero) > 14 ? 1 : 0;
@@ -166,8 +310,8 @@ export class CameraRig {
       const t = g.cutscene.t;
       let i = 0; while (i < OPENING.length - 2 && OPENING[i + 1].t <= t) i++;
       const a = OPENING[i], b = OPENING[i + 1], k = smooth((t - a.t) / (b.t - a.t));
-      wantP.set(lerp(a.p[0], b.p[0], k), lerp(a.p[1], b.p[1], k), lerp(a.p[2], b.p[2], k));
-      wantL.set(lerp(a.l[0], b.l[0], k), lerp(a.l[1], b.l[1], k), lerp(a.l[2], b.l[2], k));
+      wantP.set(BIG_FINISH.x + lerp(a.p[0], b.p[0], k), lerp(a.p[1], b.p[1], k), BIG_FINISH.z + lerp(a.p[2], b.p[2], k));
+      wantL.set(BIG_FINISH.x + lerp(a.l[0], b.l[0], k), lerp(a.l[1], b.l[1], k), BIG_FINISH.z + lerp(a.l[2], b.l[2], k));
       this.yaw = Math.PI; this.pitch = 0.36; this.distCur = 5;
       this.target.set(hx, hy + 0.6, hz);
     } else if (mode === 'card') {
@@ -178,25 +322,21 @@ export class CameraRig {
       subject.set(hx, hy + (p.form === 'upright' ? 0.5 : -0.1), hz);
     } else if (mode === 'rail') {
       const c = g.cart;
-      this.yaw += wrapAngle(c.yaw - this.yaw) * Math.min(1, dt * 3.2);
-      this.pitch += (0.3 - this.pitch) * Math.min(1, dt * 3);
+      this.yaw += wrapAngle(c.yaw - this.yaw) * response(3.4, dt);
+      this.pitch += (0.3 - this.pitch) * response(3.1, dt);
       const ca = Math.hypot(c.pos.x - c.prev.x, c.pos.z - c.prev.z) > 2.5 ? 1 : alpha;
       const cx = lerp(c.prev.x, c.pos.x, ca), cyy = lerp(c.prev.y, c.pos.y, ca), cz = lerp(c.prev.z, c.pos.z, ca);
       subject.set(cx, cyy + 1.3 + lerp(c.prevHop, c.hopY, ca), cz);
       const lx = cx + Math.sin(c.yaw) * 4, lz = cz + Math.cos(c.yaw) * 4;
       if (this.target.distanceTo(subject) > 10) this.target.set(lx, cyy + 1.5, lz);
-      else this.target.lerp(new THREE.Vector3(lx, cyy + 1.5, lz), Math.min(1, dt * 8));
+      else this.target.lerp(new THREE.Vector3(lx, cyy + 1.5, lz), response(8.6, dt));
       const d = 9.5;
       wantL.copy(this.target);
       wantP.set(this.target.x - Math.sin(this.yaw) * d * Math.cos(this.pitch), this.target.y + d * Math.sin(this.pitch), this.target.z - Math.cos(this.yaw) * d * Math.cos(this.pitch));
-    } else if (speaker) {
-      const face = { x: speaker.pos.x, y: speaker.pos.y + ('bodyR' in speaker ? Math.max(1.65, speaker.bodyR * 1.9) : 1.4), z: speaker.pos.z };
-      if (!this.dialogueShot || this.dialogueShot.speaker !== speaker) {
-        const dx = hero.x - face.x, dz = hero.z - face.z;
-        // Nearby townsfolk turn to the hero. The seated Count and bosses retain their authored heading.
-        const facing = 'kind' in speaker && speaker.kind !== 'vampire' && dx * dx + dz * dz < 49
-          ? Math.atan2(dx, dz) : speaker.yaw;
-        this.dialogueShot = this.pickDialogueShot(g, hero, face, speaker, facing);
+    } else if (dialogueFocus) {
+      const { face, identity, yaw } = dialogueFocus;
+      if (!this.dialogueShot || this.dialogueShot.speaker !== identity) {
+        this.dialogueShot = this.pickDialogueShot(g, hero, face, identity, yaw);
       }
       if (this.dialogueShot.clear) {
         wantP.copy(this.dialogueShot.position); wantL.copy(this.dialogueShot.look);
@@ -210,38 +350,62 @@ export class CameraRig {
       if (!atQuay) this.quayLookOverridden = false;
       else if (recenter || Math.abs(lookX) > 1e-4 || Math.abs(lookY) > 1e-4) this.quayLookOverridden = true;
       const sx = (o.invertX ? -1 : 1) * lookX, sy = (o.invertY ? -1 : 1) * lookY;
+      // A held strafe is a request for a line across the screen. Turning the
+      // camera into that line also rotates next frame's input, making a circle.
+      // Keep the bearing through the short coast when a thumb or key releases.
+      const stickX = o.moveX ?? 0, stickY = o.moveY ?? 0;
+      const crossing = Math.abs(stickX) > Math.max(.08, .65*stickY) || stickY < -.08;
+      this.holdBearing = crossing ? .44 : Math.max(0, this.holdBearing - dt);
       if (!inMenu && (Math.abs(sx) > 1e-4 || Math.abs(sy) > 1e-4)) { this.yaw = wrapAngle(this.yaw - sx * o.sens); this.pitch = clamp(this.pitch + sy * o.sens, -0.4, 1.3); this.sinceLook = 0; }
       else this.sinceLook += dt;
       if (recenter) { this.yaw = p.yaw; this.pitch = 0.36; this.sinceLook = 9; }
-      if (o.lock && boss && !('hidden' in boss && boss.hidden)) {
-        const want = Math.atan2(boss.pos.x - p.pos.x, boss.pos.z - p.pos.z);
-        this.yaw += wrapAngle(want - this.yaw) * Math.min(1, dt * 6);
-        const dy = boss.pos.y - p.pos.y, dh = Math.hypot(boss.pos.x - p.pos.x, boss.pos.z - p.pos.z);
-        const wp = clamp(0.42 - Math.atan2(dy, dh + 3) * 0.75, -0.2, 0.75);
-        this.pitch += (wp - this.pitch) * Math.min(1, dt * 4);
+      if (this.viewBossId && viewBoss) {
+        const dx = viewBoss.pos.x - hx, dz = viewBoss.pos.z - hz;
+        const dh = Math.hypot(dx, dz);
+        const by = viewBoss.pos.y + (viewBoss.id === 'bat' ? .12 : 1.15);
+        const aim = { x: viewBoss.pos.x, y: by, z: viewBoss.pos.z };
+        // Keep the chosen angle on an occluded crest. Resume the same view gently once the ray clears.
+        if (clearTo(obstacles, hero, aim, .13) < 1) {
+          this.viewGain = 0;
+          this.bossViewStatus = 'blocked';
+        } else {
+          this.viewGain = Math.min(1, this.viewGain + dt * 3.3);
+          this.bossViewStatus = 'tracking';
+          // The heading is undefined when the boss is directly above or on top of the hero.
+          if (dh > .55) {
+            const error = wrapAngle(Math.atan2(dx, dz) - this.yaw);
+            const yawLimit = LOCK_YAW_SPEED * dt * this.viewGain;
+            this.yaw = wrapAngle(this.yaw + clamp(error * dt * 4.2, -yawLimit, yawLimit));
+          }
+          const wp = clamp(0.42 - Math.atan2(by - hero.y, dh + 3) * 0.75, -0.2, 0.75);
+          const pitchLimit = LOCK_PITCH_SPEED * dt * this.viewGain;
+          this.pitch += clamp((wp - this.pitch) * dt * 3.2, -pitchLimit, pitchLimit);
+        }
       } else if (o.auto && !inMenu && !recenter && this.sinceLook > 1.3
         && atQuay && !this.quayLookOverridden && p.speedH() < 1.6) {
         // Resting at the planter reveals the roof across the gap. Manual look still wins.
-        this.yaw += wrapAngle(-1.78 - this.yaw) * Math.min(1, dt * 1.8);
-        this.pitch += (0.12 - this.pitch) * Math.min(1, dt * 1.8);
-      } else if (o.auto && !inMenu && this.sinceLook > 1.3 && p.speedH() > 1.6) {
+        this.yaw += wrapAngle(-1.78 - this.yaw) * response(1.8, dt);
+        this.pitch += (0.12 - this.pitch) * response(1.8, dt);
+      } else if (o.auto && !inMenu && !recenter && this.sinceLook > 1.3 && p.speedH() > 1.6
+        && p.knockT <= 0 && !p.frozen && g.deadT <= 0) {
         const d = wrapAngle(Math.atan2(p.vel.x, p.vel.z) - this.yaw);
-        if (Math.abs(d) < 2.5) this.yaw = wrapAngle(this.yaw + Math.sin(d) * dt * 1.15);
-        if (this.sinceLook > 3) this.pitch += (0.36 - this.pitch) * Math.min(1, dt * 0.6);
+        // Feather out on a reverse so a braking turn cannot drag the player's
+        // stick direction around. Keep the view steady during precision steps.
+        const resume = smooth((this.sinceLook - 1.3) / .46);
+        const run = smooth((p.speedH() - 1.6) / 2.35);
+        const follow = 1 - smooth(this.holdBearing / .22);
+        const steer = (1 - smooth((Math.abs(d) - 1.91) / .59)) * resume * run * follow;
+        this.yaw = wrapAngle(this.yaw + Math.sin(d) * response(1.15, dt) * steer);
+        if (this.sinceLook > 3) this.pitch += (0.36 - this.pitch) * response(.6, dt) * run;
       }
-      if (this.target.distanceTo(hero) > 2.5) this.target.copy(hero);
-      else {
-        const k = Math.min(1, dt * 14);
-        this.target.x += (hx - this.target.x) * k; this.target.z += (hz - this.target.z) * k;
-        this.target.y += (hero.y - this.target.y) * Math.min(1, dt * 9);
-        if (clearTo(obstacles, hero, this.target, 0.1) < 1) this.target.copy(hero);
-      }
+      const down = this.followOrbit(g, hero, obstacles, o, dt, recenter, !!this.viewBossId, clearance);
+      const pivot = this.travelPivot;
       // how far the boom can reach at a given pitch before geometry is in the way, from a pivot `fw` metres in front of the hero
       const sy0 = Math.sin(this.yaw), cy0 = Math.cos(this.yaw);
       const reach = (fw: number, pitch: number): number => {
         const c = Math.cos(pitch), s = Math.sin(pitch);
-        const pivot = { x: this.target.x + sy0 * fw, y: this.target.y, z: this.target.z + cy0 * fw };
-        return clearBoom(obstacles, pivot, -sy0 * c, s, -cy0 * c, o.dist, clearance, outsideArena);
+        const start = { x: pivot.x + sy0 * fw, y: pivot.y, z: pivot.z + cy0 * fw };
+        return clearBoom(obstacles, start, -sy0 * c, s, -cy0 * c, o.dist, clearance, outsideArena);
       };
       // backed against a wall: rather than sitting inside the hero, swing the boom up and look down over them
       const swing = (fw: number): [number, number] => {
@@ -261,13 +425,13 @@ export class CameraRig {
       if (best < 2.4) {
         const want = 0.7 * clamp((2.4 - best) / 1.1, 0, 1);
         for (let f = 0.1; f <= 0.701; f += 0.1) {
-          if (cameraBlocked(obstacles, this.target.x + sy0 * f, this.target.y, this.target.z + cy0 * f, clearance)) break;
+          if (cameraBlocked(obstacles, pivot.x + sy0 * f, pivot.y, pivot.z + cy0 * f, clearance)) break;
           wantFwd = Math.min(want, f);
         }
       }
-      this.fwd += (wantFwd - this.fwd) * Math.min(1, dt * (wantFwd > this.fwd ? 7 : 2.5));
+      this.fwd += (wantFwd - this.fwd) * response(wantFwd > this.fwd ? 7.5 : 2.5, dt);
       if (o.overhead && this.fwd > 0.01) [best, wantLift] = swing(this.fwd);
-      this.lift += (wantLift - this.lift) * Math.min(1, dt * (wantLift > this.lift ? 7 : 2.5));
+      this.lift += (wantLift - this.lift) * response(wantLift > this.lift ? 7.5 : 2.5, dt);
       const ep = Math.min(1.4, this.pitch + this.lift);
       // pull in when geometry is in the way; ease back out
       // (swung up, the boom stays shorter: straight overhead from five metres the hero is a dot)
@@ -278,13 +442,13 @@ export class CameraRig {
       if (free < this.distCur - 0.02) this.extendDelay = 0.14;
       this.extendDelay = Math.max(0, this.extendDelay - dt);
       if (free < this.distCur) this.distCur = free;
-      else if (this.extendDelay === 0) this.distCur += (free - this.distCur) * Math.min(1, dt * 3.5);
-      const pvx = this.target.x + sy0 * this.fwd, pvz = this.target.z + cy0 * this.fwd;
-      wantP.set(pvx + dx * this.distCur, this.target.y + dy * this.distCur, pvz + dz * this.distCur);
+      else if (this.extendDelay === 0) this.distCur += (free - this.distCur) * response(3.7, dt);
+      const pvx = pivot.x + sy0 * this.fwd, pvz = pivot.z + cy0 * this.fwd;
+      wantP.set(pvx + dx * this.distCur, pivot.y + dy * this.distCur, pvz + dz * this.distCur);
       // looking down from above, aim ahead of the hero rather than at their head: they sit low in the frame and the
       // ground in front (a boss, usually) stays in view. Never aim straight down, where "up" has no meaning.
       let ahead = 0;
-      const bF = (this.target.x - wantP.x) * sy0 + (this.target.z - wantP.z) * cy0, H = wantP.y - this.target.y;
+      const bF = (pivot.x - wantP.x) * sy0 + (pivot.z - wantP.z) * cy0, H = wantP.y - pivot.y;
       if (H > 0.3) {
         // (no further than keeps their feet well on the screen; measured to the hero as drawn, who runs ahead of the eased target)
         const bH = (hx - wantP.x) * sy0 + (hz - wantP.z) * cy0;
@@ -292,7 +456,8 @@ export class CameraRig {
         const th = Math.min(1.25, Math.max(a - 0.35 * clamp(this.lift / 0.6, 0, 1), feet - 0.4));
         if (th > 0.2 && th < a - 1e-3) ahead = H / Math.tan(th) - bF;
       }
-      wantL.set(this.target.x + sy0 * ahead, this.target.y, this.target.z + cy0 * ahead);
+      const lower = down * smooth((this.distCur - 1.65) / 1.35) * (1 - smooth((ep - .65) / .55));
+      wantL.set(pivot.x + sy0 * ahead, pivot.y - lower, pivot.z + cy0 * ahead);
       if (wantP.distanceToSquared(wantL) < 0.01) wantL.set(wantP.x - dx, wantP.y - dy, wantP.z - dz);
     }
 
@@ -309,7 +474,11 @@ export class CameraRig {
     if (this.shake > 0) {
       this.shake = Math.max(0, this.shake - dt * 2.4);
       const s = mode === 'dialogue' ? 0 : this.shake * this.shake * 0.35 * o.shakeScale;
-      wantP.x += (Math.random() - 0.5) * s; wantP.y += (Math.random() - 0.5) * s; wantP.z += (Math.random() - 0.5) * s;
+      // Band-limited impact instead of a fresh random displacement per frame.
+      // No roll, no FOV pulse, and no movement at the zero shake setting.
+      wantP.x += (.31 * Math.sin(57 * time) + .13 * Math.sin(87 * time)) * s;
+      wantP.y += (.28 * Math.sin(68 * time) + .16 * Math.cos(92 * time)) * s;
+      wantP.z += .19 * Math.cos(49 * time) * s;
     }
     if (mode !== 'cut' && mode !== 'dialogue') {
       const cols = mode === 'rail' ? cameraObstacles(g.level, g.cols, subject, 17) : obstacles;
@@ -319,7 +488,18 @@ export class CameraRig {
         const r = (boss.arenaR - 0.025) / Math.hypot(vx, vz);
         wantP.x = boss.center.x + vx * r; wantP.z = boss.center.z + vz * r;
       }
-      wantP.lerpVectors(subject, wantP, clearTo(cols, subject, wantP, clearance, stayInside));
+      const visible = clearTo(cols, subject, wantP, clearance, stayInside);
+      wantP.lerpVectors(subject, wantP, visible);
+      // A side post can intercept the hero ray even when the moving pivot
+      // had full reach. Feed that pull-in back to the boom so clearing the
+      // edge does not restore several metres in a single frame.
+      if (mode === 'orbit' && this.blend === 1 && visible < 1) {
+        const actual = wantP.distanceTo(subject);
+        if (actual < this.distCur - .02) {
+          this.distCur = actual;
+          this.extendDelay = .14;
+        }
+      }
     }
     if (wantP.distanceToSquared(wantL) < 0.0001) wantL.set(wantP.x + Math.sin(this.yaw), wantP.y - 0.13, wantP.z + Math.cos(this.yaw));
     cam.position.copy(wantP);

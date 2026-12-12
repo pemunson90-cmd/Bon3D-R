@@ -68,11 +68,24 @@ export function blobTexture(): THREE.Texture {
 }
 
 export function moonTexture(): THREE.Texture {
-  return spriteCanvas(128, (c, s) => {
+  return spriteCanvas(384, (c, size) => {
+    c.scale(3,3);
+    const s=128;
     let g = c.createRadialGradient(s / 2, s / 2, 20, s / 2, s / 2, s / 2);
     g.addColorStop(0, 'rgba(255,244,200,0.55)'); g.addColorStop(1, 'rgba(255,244,200,0)');
     c.fillStyle = g; c.fillRect(0, 0, s, s);
-    c.fillStyle = '#fff3c4'; c.beginPath(); c.arc(s / 2, s / 2, 34, 0, 6.3); c.fill();
+    g=c.createRadialGradient(49,44,4,60,58,42);
+    g.addColorStop(0,'#fffef1'); g.addColorStop(.68,'#fff2be'); g.addColorStop(.94,'#f2af77'); g.addColorStop(1,'#ffebaa');
+    c.fillStyle = g; c.beginPath(); c.arc(s / 2, s / 2, 34, 0, 6.3); c.fill();
+    c.save(); c.clip();
+    for(let i=1;i<=87;i++){
+      const x=64+Math.cos(i*2.4)*Math.sqrt(i)*3.64, y=64+Math.sin(i*2.4)*Math.sqrt(i)*3.64;
+      const r=.34+(i%7)*.36;
+      c.fillStyle='rgba(152,86,64,.12)'; c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fill();
+      c.strokeStyle='rgba(255,255,218,.65)'; c.lineWidth=.55;
+      c.beginPath(); c.arc(x,y,r,.23,2.45); c.stroke();
+    }
+    c.restore();
     c.fillStyle = 'rgba(190,170,120,0.55)';
     for (const [x, y, r] of [[52, 54, 8], [76, 70, 6], [70, 48, 4], [56, 78, 5]]) { c.beginPath(); c.arc(x, y, r, 0, 6.3); c.fill(); }
     // a very small grin, because the moon knows

@@ -1,9 +1,31 @@
+import { Slipstream } from './slipstream';
+import { ReadingSigns } from './props';
+import { arenaSkyline } from './arena-skyline';
+import { DeadEndNeighborhoodView } from './dead-end-neighborhood';
+import { AllotmentFittingsView } from './dead-end-allotment-fittings';
+import { DeadEndStationPlatformArt } from './dead-end-station-platform-art';
+import { DeadEndRailDiscoveryView } from './dead-end-rail-discovery';
+import { DeadEndTicketRoomView } from './dead-end-ticket-room';
+import { Campaign14EnemyView } from './campaign14-enemies';
+import { campaign14EnemyKind } from '../sim/campaign14-enemies';
+import { arenaAt } from '../sim/dead-end-region-origin';
+import { DeadEndHandbarrowView } from './dead-end-handbarrow';
+import { DeadEndPubCaskReturnView } from './dead-end-pub-cask-return';
+import { DeadEndCartwrightView } from './dead-end-cartwright';
+import { DeadEndHousingCourtsView } from './dead-end-housing-courts';
+import { DeadEndActiveRevisitView } from './dead-end-active-revisits';
+import { ChainYardView } from './big-finish-chain-yard';
+import { DeadEndArenaReturnView } from './dead-end-region-arena-return';
+import { DeadEndTicketWallet } from './dead-end-work-rounds';
+import { DeadEndArenaView } from './dead-end-region-arena';
 // Scene assembly (PDD §7.1, §7.2). The static world is unlit geometry with lighting baked into vertex
 // colours (see bake.ts); characters and moving objects are lit by three real lights that follow a
 // probe of the same baked data, so everything sits in the same light.
 import * as THREE from 'three/webgpu';
-import { LILITH_WAVE } from '../sim/bosses';
+import { LILITH_WAVE, LILITH_SWEEP } from '../sim/bosses';
 import { box, cyl, sph, cone, torus, at, merge } from './geo';
+import { Horizon } from './horizon';
+import { BonShadow } from './bon-shadow';
 import { Batcher } from './batch';
 import { Baker, BakeLight, MOON_DIR } from './bake';
 import { worldTexture, skyTexture, mistTexture, foliageTexture } from './paint';
@@ -13,12 +35,74 @@ import { buildSkirts, dressWorld, scatterFoliage, hangVines, moodLights } from '
 import { Effects, Glows, Shadows } from './effects';
 import { bookScale, bookTrolley } from './book-trolley';
 import { DOCKED, TROLLEY } from '../sim/counting-room';
+import { MoonFreightView } from './moon-service-freight';
+import { TimberMillFreightView } from './forest-timber-mill-freight';
+import { DispatchParcelView } from './necropolis-dispatch-parcel';
+import { guestBerthSlatPair } from './coast-guest-berth';
+import { BalanceTableView } from './moon-casino-table';
+import { RETURNED_POST_CRATE } from '../sim/necropolis-parcel-depot';
+import { MILL_COUNTERWEIGHT } from '../sim/forest-timber-mill';
+import { OldFlameFightersCornerView } from './old-flame-fighters-corner';
+import { WingdingRecoveryView } from './wingding-terrace-recovery';
+import { FrankenLineCartActing } from './franken-line-cart-acting';
+import { ForestCanopyHouseView } from './forest-canopy-house';
+import { CastingsReturnView } from './industrial-castings-return';
+import { BelfryCableShopView } from './belfry-cable-shop';
+import { RailRouteIndicatorsView } from './rail-route-indicators';
+import { GreatBeyondSightingWalkView } from './great-beyond-sighting-walk';
+import { CryptBookGalleryView } from './crypt-book-gallery';
+import { CentralConcourseView } from './necropolis-central-concourse';
+import { NecropolisResidenceCourtsView } from './necropolis-residence-courts';
+import { NecropolisCourtHouseholdView } from './necropolis-court-household';
+import { NecropolisArchiveView } from './necropolis-archive';
+import { NecropolisTrayLatchView } from './necropolis-tray-latch';
+import { NecropolisReceivingView } from './necropolis-receiving-district';
+import { RECEIVING_FOREST_VISTA } from '../sim/necropolis-receiving-district';
 import { CITY_WALK } from '../sim/tributary';
 import { ActivityView } from './activities';
+import { RailLandscapeView } from './rail-landscape';
+import { BigFinishAfterhouseView } from './big-finish-afterhouse';
+import { ObservatoryPublicNightView } from './observatory-public-night';
+import { buildFrankenLineKeepsakePickup, FrankenLineKeepsakeView } from './franken-line-keepsake';
+import { FRANKEN_LINE_KEEPSAKE_ID } from '../sim/franken-line-keepsake';
+import { ForestFieldKeepsakeView } from './forest-field-keepsake';
+import { COAST_SHELF_KEEPSAKE_MEMO } from '../sim/coast-shelf-keepsake';
+import { coastShelfKeepsakePickup } from './coast-shelf-keepsake';
+import { CoastHeightsPassengerBoardView } from './coast-heights-passenger-board';
+import { WorksPassengerBoardsView } from './works-passenger-board';
+import { BoneAppetitPeelStoreView } from './bone-appetit-peel-store';
+import { CoastGuestLaunchView } from './coast-guest-launch';
+import { BonSurfaceContactView } from './bon-surface-contact';
+import { heightsMaterialTexture } from './heights-materials';
+import { MillWorkActingView } from './mill-work-acting';
+import { ResidenceDormerView } from './dead-end-residence-dormer';
+import { DeNilePublicChamberView } from './de-nile-public-chamber';
+import { ScaregroundPublicAttractionView } from './scareground-public-attraction';
+import { ScaregroundPropStoresView } from './scareground-prop-stores';
+import { buildHeightsDescentCaveView } from './heights-descent-cave';
+import { ScaregroundBackstageView } from './scareground-backstage';
+import { ScaregroundDispatchRoadView } from './scareground-dispatch-road';
 import {ScaregroundIndustrialView} from './scareground-industrial';
 import { IndustrialView } from './industrial';
 import { ArmsGroveView, armsPickup } from './arms';
+import { DrainCombView } from './forest-drain-comb';
+import { MoonTableLevelView } from './moon-table-level';
+import { MoonChairShiftView } from './moon-chair-shift';
+import { LunarLampWalkView } from './moon-lamp-walk';
+import { DeadEndWestBankView } from './dead-end-west-bank';
+import { SortingFanTimberView } from './forest-sorting-fan-timber';
+import { DeadEndCircuitView } from './dead-end-circuit';
+import { sortingFanTexture } from './forest-sorting-fan-textures';
 import { CoastKitchenView, coastTexture } from './coast-kitchen';
+import { HN_DESCENT, HN_SHIFT } from '../sim/heights-nile';
+import { DryCaveGalleryView } from './heights-dry-cave-gallery';
+import { ForestSporeHouseView } from './forest-spore-house';
+import { ForestTramTurnoutView } from './forest-tram-turnout';
+import { WorldsEdgeGatehouseView } from './worlds-edge-gatehouse';
+import { ForestIntakePerchView } from './forest-intake-perch';
+import { ForestClinicWaitingRoomView } from './forest-clinic-waiting-room';
+import { HeightsTowSidingView } from './heights-tow-siding';
+import { NightCanteenView, poseNightCanteenSeat } from './great-beyond-night-canteen';
 import { HeightsNileView, hnTexture } from './heights-nile';
 import { GreatBeyondView } from './great-beyond';
 import { ForestSocietyView } from './forest-society';
@@ -26,7 +110,7 @@ import { RootyardView } from './forest-rootyard';
 import { ROOT_CART } from '../sim/forest-rootyard';
 import { buildTurnouts, railSpan, RAIL_WIDTH } from './rail-turnouts';
 import { PlayerView, FrancisView, BatView, LilithView, EnemyView, Mats, Speech, npcModel, cartModel, villainModel, vulnerableStars, bossTop } from './characters';
-import { RAIL_HALF_GAUGE, RAIL_HEIGHT, cartRiderLocal, cartPoint, cartPose } from '../sim/cart';
+import { RAIL_HALF_GAUGE, RAIL_HEIGHT, cartPose } from '../sim/cart';
 import { Game, SimEvent } from '../sim/game';
 import { legacyJankEnabled } from '../data/legacy-jank';
 import { surfaceBelow } from '../sim/colliders';
@@ -38,6 +122,7 @@ interface Zone { fog: number; tint: number; near: number; far: number }
 const ZONES: Record<string, Zone> = {
   si_scareground:{fog:0x564753,tint:0xf5dca6,near:55,far:195},
   si_factory:{fog:0x585b57,tint:0xe8d4a4,near:40,far:130},
+  moon_casino: { fog: 0x38344b, tint: 0xf1d8c5, near: 50, far: 200 },
   gb_observatory: {fog:0x273b50,tint:0xe2d4b0,near:55,far:225},
   gb_final: {fog:0x343348,tint:0xf0c5a6,near:50,far:200},
   ck_pair: { fog: 0x859fa8, tint: 0xf4e4ba, near: 70, far: 235 },
@@ -49,6 +134,7 @@ const ZONES: Record<string, Zone> = {
   town: { fog: 0x2c2238, tint: 0xe6c0c8, near: 38, far: 190 },
   commons: { fog: 0x343729, tint: 0xe2d2a1, near: 33, far: 180 },
   pub: { fog: 0x312221, tint: 0xffc582, near: 8, far: 40 },
+  wood_timber_country: { fog: 0x485c50, tint: 0xe3dbb6, near: 62, far: 245 },
   tributary: { fog: 0x334a43, tint: 0xdbe6aa, near: 27, far: 105 },
   civic: { fog: 0x303047, tint: 0xdfbbc1, near: 40, far: 172 },
   financial: { fog: 0x303447, tint: 0xc8c9a6, near: 35, far: 160 },
@@ -60,6 +146,7 @@ const ZONES: Record<string, Zone> = {
   works: { fog: 0x262046, tint: 0xc6baf4, near: 40, far: 200 },
   hollow: { fog: 0x3a1e32, tint: 0xf4b6c0, near: 36, far: 185 },
 };
+ZONES.wood_split_rock_mill = ZONES.wood_timber_country;
 ZONES.ac_grove = ZONES.tributary; ZONES.ac_rootyard = ZONES.tributary;
 ZONES.causeway = ZONES.arena; ZONES.belfry = ZONES.works; ZONES.terraces = ZONES.works; ZONES.threshold = ZONES.hollow;
 
@@ -67,10 +154,15 @@ const mk = (parts: THREE.BufferGeometry[], mat: THREE.Material) => new THREE.Mes
 const damp = (a: number, b: number, rate: number, dt: number) => a + (b - a) * (1 - Math.exp(-rate * dt));
 const lin = (hex: number): number[] => { const c = new THREE.Color(hex); return [c.r, c.g, c.b]; };
 
-const TITLE_PROBE = { x: 0, y: 0.5, z: 13 };   // where the title screen samples its light: the arena floor
+const TITLE_PROBE = arenaAt(0, .5, 13);   // where the title screen samples its light: the arena floor
 
 export class WorldView {
   scene = new THREE.Scene();
+  private horizon = new Horizon(this.scene);
+  private silhouette = new BonShadow();
+  private edge = new THREE.DirectionalLight(0xffd697, 1);
+  private edgeDirection = new THREE.Vector3();
+  detail = true;
   mats: Mats;
   baker: Baker;
   fx = new Effects(); glows = new Glows(130); shadows = new Shadows(40);
@@ -83,11 +175,76 @@ export class WorldView {
   private readonly industrial = new IndustrialView();
   private readonly armsGrove: ArmsGroveView;
   private readonly coastKitchen: CoastKitchenView;
+  private readonly dryGallery = new DryCaveGalleryView();
+  private readonly sporeHouse: ForestSporeHouseView;
+  private readonly tramTurnout: ForestTramTurnoutView;
+  private readonly worldsEdgeGatehouse: WorldsEdgeGatehouseView;
+  private readonly intakePerch: ForestIntakePerchView;
+  private readonly forestClinic: ForestClinicWaitingRoomView;
+  private readonly towSiding = new HeightsTowSidingView();
+  private readonly nightCanteen = new NightCanteenView();
   private readonly heightsNile = new HeightsNileView();
   private readonly greatBeyond:GreatBeyondView;
+  private readonly dormer: ResidenceDormerView;
+  private readonly publicChamber = new DeNilePublicChamberView();
+  private readonly publicAttraction = new ScaregroundPublicAttractionView();
+  private readonly propStores = new ScaregroundPropStoresView();
+  private readonly backstage: ScaregroundBackstageView;
+  private readonly dispatchRoad: ScaregroundDispatchRoadView;
   private readonly scaregroundIndustrial:ScaregroundIndustrialView;
+  private readonly moonFreight = new MoonFreightView();
+  private readonly millFreight = new TimberMillFreightView();
+  private readonly parcel = new DispatchParcelView();
+  private readonly berthSlats = new THREE.Mesh(guestBerthSlatPair(), new THREE.MeshBasicMaterial({ vertexColors: true }));
+  private readonly moonTableLevel: MoonTableLevelView;
+  private readonly chairShift: MoonChairShiftView;
+  private readonly lampWalk: LunarLampWalkView;
+  private readonly balanceTable = new BalanceTableView();
+  private readonly flameCorner = new OldFlameFightersCornerView();
+  private readonly terraceRecovery: WingdingRecoveryView;
+  private readonly cartActing: FrankenLineCartActing;
+  private readonly canopyHouse = new ForestCanopyHouseView();
+  private readonly castings = new CastingsReturnView();
+  private readonly cableShop: BelfryCableShopView;
+  private readonly railIndicators: RailRouteIndicatorsView;
+  private readonly sightingWalk: GreatBeyondSightingWalkView;
+  private readonly bookGallery = new CryptBookGalleryView();
+  private readonly centralConcourse = new CentralConcourseView();
+  private readonly residenceCourts: NecropolisResidenceCourtsView;
+  private readonly courtHousehold: NecropolisCourtHouseholdView;
+  private readonly archive = new NecropolisArchiveView();
+  private readonly trayLatch = new NecropolisTrayLatchView();
+  private readonly receiving: NecropolisReceivingView;
   private readonly forestSociety: ForestSocietyView;
   private readonly rootyard = new RootyardView();
+  private readonly handbarrows: DeadEndHandbarrowView;
+  private readonly cartwright: DeadEndCartwrightView;
+  private readonly housingCourts: DeadEndHousingCourtsView;
+  private readonly pubCask: DeadEndPubCaskReturnView;
+  private readonly activeRevisits: DeadEndActiveRevisitView;
+  private readonly neighborhood: DeadEndNeighborhoodView;
+  private readonly allotment = new AllotmentFittingsView();
+  private readonly stationPlatform = new DeadEndStationPlatformArt();
+  private readonly luggage: DeadEndRailDiscoveryView;
+  private readonly westBank: DeadEndWestBankView;
+  private readonly drainComb: DrainCombView;
+  private readonly afterhouse: BigFinishAfterhouseView;
+  private readonly observingNight = new ObservatoryPublicNightView();
+  private readonly forestField: ForestFieldKeepsakeView;
+  private readonly coastalBoards: CoastHeightsPassengerBoardView;
+  private readonly worksBoards: WorksPassengerBoardsView;
+  private readonly peelStore: BoneAppetitPeelStoreView;
+  private readonly guestLaunch: CoastGuestLaunchView;
+  private readonly surfaceContact = new BonSurfaceContactView();
+  private readonly millWorkActing: MillWorkActingView;
+  private readonly sortingTimber = new SortingFanTimberView();
+  private readonly wedgeCircuit: DeadEndCircuitView;
+  private readonly ticketRoom: DeadEndTicketRoomView;
+  private readonly chainYard: ChainYardView;
+  private readonly spectatorWalk: DeadEndArenaReturnView;
+  private readonly ticketWallet: DeadEndTicketWallet;
+  private readonly slipstream = new Slipstream();
+  private readonly readingSigns = new ReadingSigns();
   private readonly farScenery = new THREE.Group();
   hemi: THREE.HemisphereLight; sun: THREE.DirectionalLight; key: THREE.PointLight;
   sky: THREE.Mesh; moon: THREE.Mesh; mist: THREE.Mesh[] = []; clouds: THREE.Mesh;
@@ -111,11 +268,12 @@ export class WorldView {
   private cps: { id: string; mat: THREE.MeshBasicMaterial; glow: { on: number; color: number } }[] = [];
   private fragMesh!: THREE.InstancedMesh; private fragIdx: number[] = [];
   private items: { i: number; obj: THREE.Object3D; glow?: { on: number; x: number; y: number; z: number } }[] = [];
-  private enemies: EnemyView[] = [];
+  private enemies: (EnemyView | Campaign14EnemyView)[] = [];
   private npcs: { obj: THREE.Group; baseY: number; yaw: number; x: number; z: number; kind: string; name: string }[] = [];
   private crushers: { id: string; obj: THREE.Object3D; axis: string; x: number; z: number }[] = [];
   private waves: THREE.Group[] = []; private sparkDecals: THREE.Mesh[] = []; private kisses: THREE.Mesh[] = [];
   private waveCharge: THREE.Group[] = [];
+  private readonly openingMark = new THREE.Group();
   private target!: THREE.Mesh; private sweepArc!: THREE.Mesh;
   private chargePath = new THREE.Group();
   private chargeLane!: THREE.Mesh;
@@ -127,7 +285,7 @@ export class WorldView {
   private dropMeshes: THREE.Mesh[] = [];
   private updraftRings: THREE.Mesh[] = [];
   private acc = 0; private steamAcc = 0; private r = rng(4242);
-  private _n3 = v3(0, 1, 0);
+  private _n3 = new THREE.Vector3(0, 1, 0);
   private _m = new THREE.Matrix4(); private _q = new THREE.Quaternion(); private _e = new THREE.Euler(); private _p = new THREE.Vector3(); private _s = new THREE.Vector3();
   staticMeshes: THREE.Mesh[] = [];
 
@@ -137,13 +295,81 @@ export class WorldView {
     const glow = new THREE.MeshBasicMaterial({ vertexColors: true });
     this.mats = { vc, vc2, glow };
     const L = game.level, S = this.scene;
+    this.ticketWallet = new DeadEndTicketWallet(game);
+    this.handbarrows = new DeadEndHandbarrowView(game);
+    S.add(this.handbarrows.group);
+    this.cartwright = new DeadEndCartwrightView(game);
+    this.housingCourts = new DeadEndHousingCourtsView(game);
+    S.add(this.cartwright.group, this.housingCourts.group);
+    this.pubCask = new DeadEndPubCaskReturnView(L);
+    S.add(this.pubCask.group);
+    this.activeRevisits = new DeadEndActiveRevisitView(game, this.mats);
+    this.chainYard = new ChainYardView(game);
+    S.add(this.chainYard.group);
+    this.spectatorWalk = new DeadEndArenaReturnView(L);
+    this.neighborhood = new DeadEndNeighborhoodView(game);
+    this.luggage = new DeadEndRailDiscoveryView();
+    this.ticketRoom = new DeadEndTicketRoomView(game);
+    this.westBank = new DeadEndWestBankView(game);
+    this.drainComb = new DrainCombView(game.level);
+    S.add(this.westBank.group, this.sortingTimber.group, this.drainComb.group);
+    this.wedgeCircuit = new DeadEndCircuitView(game);
+    S.add(this.stationPlatform.group, this.allotment.group);
+    S.add(this.neighborhood.group, this.luggage.group, this.ticketRoom.group, this.wedgeCircuit.group);
+    S.add(new DeadEndArenaView(L).group, this.ticketWallet.mesh, this.activeRevisits.group, this.spectatorWalk.group);
     this.activities = new ActivityView(game);
     this.greatBeyond=new GreatBeyondView(game);S.add(this.greatBeyond.group);
+    this.afterhouse = new BigFinishAfterhouseView(L);
+    S.add(this.afterhouse.group, this.observingNight.group);
+    this.forestField = new ForestFieldKeepsakeView(L);
+    S.add(this.forestField.group, new FrankenLineKeepsakeView(L).group);
+    this.peelStore = new BoneAppetitPeelStoreView(L);
+    S.add(this.peelStore.group);
+    this.guestLaunch = new CoastGuestLaunchView(L);
+    this.coastalBoards = new CoastHeightsPassengerBoardView(L);
+    this.worksBoards = new WorksPassengerBoardsView(L);
+    S.add(this.guestLaunch.group, this.coastalBoards.group, this.worksBoards.group);
+    this.dormer = new ResidenceDormerView(L);
+    S.add(this.dormer.group);
+    this.backstage = new ScaregroundBackstageView(L);
+    S.add(this.publicAttraction.group, this.publicChamber.group, this.backstage.group, this.propStores.group, buildHeightsDescentCaveView(L));
+    this.dispatchRoad = new ScaregroundDispatchRoadView(L);
+    S.add(this.dispatchRoad.group);
     this.scaregroundIndustrial=new ScaregroundIndustrialView(game);S.add(this.scaregroundIndustrial.group);
     S.add(this.activities.group, this.farScenery);
     this.coastKitchen = new CoastKitchenView(game);
     S.add(this.industrial.group, this.coastKitchen.group, this.heightsNile.group);
+    S.add(this.towSiding.group, this.nightCanteen.group);
+    this.sporeHouse = new ForestSporeHouseView(L);
+    this.tramTurnout = new ForestTramTurnoutView(game);
+    S.add(this.sporeHouse.group, this.tramTurnout.group);
+    this.worldsEdgeGatehouse = new WorldsEdgeGatehouseView(L);
+    S.add(this.worldsEdgeGatehouse.group);
+    this.intakePerch = new ForestIntakePerchView(L);
+    S.add(this.intakePerch.group);
+    this.forestClinic = new ForestClinicWaitingRoomView(L);
+    S.add(this.dryGallery.group, this.forestClinic.group);
     this.armsGrove = new ArmsGroveView(game); S.add(this.armsGrove.group);
+    this.lampWalk = new LunarLampWalkView(game);
+    this.moonTableLevel = new MoonTableLevelView(game);
+    S.add(this.moonTableLevel.group);
+    this.chairShift = new MoonChairShiftView(game, this.mats);
+    S.add(this.chairShift.group);
+    S.add(this.lampWalk.group, this.balanceTable.group, this.moonFreight.group, this.millFreight.group, this.parcel.group);
+    S.add(this.archive.group, this.trayLatch.group);
+    this.railIndicators = new RailRouteIndicatorsView(L);
+    this.millWorkActing = new MillWorkActingView(L);
+    S.add(new RailLandscapeView(L).group, this.millWorkActing.group);
+    this.cableShop = new BelfryCableShopView(L);
+    S.add(this.cableShop.group, this.castings.group, this.canopyHouse.group);
+    this.terraceRecovery = new WingdingRecoveryView(L);
+    S.add(this.flameCorner.group, this.terraceRecovery.group);
+    this.sightingWalk = new GreatBeyondSightingWalkView(L);
+    S.add(this.railIndicators.group, this.sightingWalk.group, this.bookGallery.group);
+    this.residenceCourts = new NecropolisResidenceCourtsView(L);
+    this.courtHousehold = new NecropolisCourtHouseholdView(L);
+    S.add(this.centralConcourse.group, this.residenceCourts.group, this.courtHousehold.group);
+    this.receiving = new NecropolisReceivingView(game); S.add(this.receiving.group);
     this.forestSociety = new ForestSocietyView(game); S.add(this.forestSociety.group, this.rootyard.group);
     const t0 = performance.now();
 
@@ -151,7 +377,7 @@ export class WorldView {
     this.hemi = new THREE.HemisphereLight(0xffffff, 0x444444, Math.PI);
     this.sun = new THREE.DirectionalLight(0xffffff, Math.PI); this.sun.position.set(MOON_DIR[0] * 60, MOON_DIR[1] * 60, MOON_DIR[2] * 60);
     this.key = new THREE.PointLight(0xffaa55, 0, 0, 0);
-    S.add(this.hemi, this.sun, this.key);
+    S.add(this.hemi, this.sun, this.key, this.edge, this.silhouette.mesh, this.slipstream.mesh);
     S.fog = new THREE.Fog(0x1b2a38, 40, 200);
     S.background = this.fogC;
 
@@ -177,10 +403,10 @@ export class WorldView {
     const b = new Batcher();
     for (const c of L.colliders) b.addCollider(c);
     const glowDefs: Glow[] = [];
-    const ctx: PropCtx = { b, scene: S, glows: glowDefs, spinners: this.spinners, emitters: this.emitters, vcMat: vc };
+    const ctx: PropCtx = { b, signs: this.readingSigns, scene: S, glows: glowDefs, spinners: this.spinners, emitters: this.emitters, vcMat: vc };
     for (const p of L.props) { if (p.type === 'puddle') this.buildPuddle(p); else buildProp(ctx, p); }
     this.buildRail(b, game, ctx);
-    this.buildFar();
+    this.farScenery.add(arenaSkyline());
     for (const h of L.hazards) {
       if (h.kind !== 'steam') continue;
       b.add('vc', merge([at(cyl(0.18, 0.24, 0.5, 6, C.copper), 0, -h.half.y + 0.1, -h.half.z - 0.2, 0.4), at(cyl(0.18, 0.24, 0.5, 6, C.copper), 0, -h.half.y + 0.1, h.half.z + 0.2, -0.4),
@@ -228,6 +454,17 @@ export class WorldView {
         const trolley = bookTrolley(vc);
         obj = trolley.obj;
         this.trolleyBooks = trolley.books;
+      } else if (block.id === RETURNED_POST_CRATE) {
+        obj = mk([
+          box(1.17, 1.17, 1.17, 0x936849),
+          ...[-.38, .38].map(x => at(box(.09, 1.2, 1.2, 0x6b584a), x)),
+          at(box(.42, .29, .018, 0xe7cf9b), 0, .1, .59),
+        ], vc);
+      } else if (block.id === MILL_COUNTERWEIGHT) {
+        obj = mk([
+          ...[-.4, 0, .4].map(y => at(box(1.18, .36, 1.16, 0x54606a), 0, y)),
+          at(box(.21, 1.2, 1.19, 0xb69454), 0),
+        ], vc);
       } else obj = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 1.2), this.dynMat('block'));
       S.add(obj);
       this.blocks.push({ i, obj });
@@ -273,7 +510,7 @@ export class WorldView {
       this.cps.push({ id: cp.id, mat, glow: glow2 });
     }
     // pickups
-    const fragGeo = merge([at(cyl(0.045, 0.045, 0.3, 6, C.bone, 0xc9bf9c), 0, 0, 0, 0, 0, 0.6), at(sph(0.07, C.bone, 0xc9bf9c, 6, 5), 0.085, 0.125, 0), at(sph(0.07, C.bone, 0xc9bf9c, 6, 5), -0.085, -0.125, 0),
+    const fragGeo = merge([at(cyl(0.045, 0.045, 0.3, 6, 0xfff9da, 0xc49d76), 0, 0, 0, 0, 0, -0.6), at(sph(0.07, C.bone, 0xc9bf9c, 6, 5), 0.085, 0.125, 0), at(sph(0.07, C.bone, 0xc9bf9c, 6, 5), -0.085, -0.125, 0),
       at(sph(0.06, C.bone, 0xc9bf9c, 6, 5), 0.12, 0.07, 0), at(sph(0.06, C.bone, 0xc9bf9c, 6, 5), -0.12, -0.07, 0)]);
     game.pickups.forEach((pk, i) => { if (pk.def.type === 'fragment') this.fragIdx.push(i); });
     this.fragMesh = new THREE.InstancedMesh(fragGeo, glow, this.fragIdx.length);
@@ -287,7 +524,11 @@ export class WorldView {
       this.items.push(it);
     });
     for (let i = 0; i < 6; i++) { const m = mk([at(torus(0.22, 0.05, 0xfff4d0, Math.PI * 1.2, 4, 8), 0, 0, 0)], glow); m.visible = false; S.add(m); this.dropMeshes.push(m); }
-    for (const e of game.enemies) { const v = new EnemyView(e.def.kind, this.mats); S.add(v.root); this.enemies.push(v); }
+    for (const e of game.enemies) {
+      const kind = campaign14EnemyKind(e.def.id);
+      const view = kind ? new Campaign14EnemyView(kind, this.mats) : new EnemyView(e.def.kind, this.mats);
+      S.add(view.root); this.enemies.push(view);
+    }
     for (const n of L.npcs) {
       if (ForestSocietyView.ownsNpc(n.id) || RootyardView.ownsNpc(n.id)) continue;
       const obj = npcModel(n.kind, this.mats);
@@ -311,12 +552,20 @@ export class WorldView {
     }
 
     // characters
-    this.player = new PlayerView(this.mats); S.add(this.player.root);
+    // A narrow satin highlight on the hero, including all of his moving joints.
+    const enamel = new THREE.MeshPhongMaterial({ vertexColors: true, specular: 0x574733, shininess: 24 });
+    const membrane = new THREE.MeshPhongMaterial({ vertexColors: true, specular: 0x39344d, shininess: 16, side: THREE.DoubleSide });
+    this.player = new PlayerView({vc: enamel, vc2: membrane, glow}); S.add(this.player.root);
+    this.berthSlats.rotation.set(.16, 0, .92);
+    this.berthSlats.visible = false;
+    this.player.root.add(this.berthSlats);
     this.francis = new FrancisView(this.mats); this.bat = new BatView(this.mats); this.lilith = new LilithView(this.mats);
     S.add(this.francis.root, this.bat.root, this.lilith.root);
     this.stars = vulnerableStars(this.mats); this.stars.visible = false; S.add(this.stars);
     this.villain = villainModel(this.mats); this.villain.visible = false; S.add(this.villain);
-    const { cart, wheels } = cartModel(this.mats);
+    const cartArt = cartModel(this.mats);
+    const { cart, wheels } = cartArt;
+    this.cartActing = new FrankenLineCartActing(cartArt);
     this.cart = cart; this.cartWheels = wheels; S.add(this.cart);
 
     // Two contracting charges announce the two pending pulses, not a safe zone.
@@ -343,10 +592,22 @@ export class WorldView {
     for (let i = 0; i < 6; i++) {
       const m = new THREE.Mesh(merge([at(new THREE.SphereGeometry(0.2, 8, 6), -0.13, 0.08, 0), at(new THREE.SphereGeometry(0.2, 8, 6), 0.13, 0.08, 0), at(new THREE.ConeGeometry(0.31, 0.42, 4), 0, -0.2, 0, Math.PI, Math.PI / 4, 0, 1, 1, 0.6)]),
         new THREE.MeshBasicMaterial({ color: 0xff5a8a }));
+      const lipRing = new THREE.Mesh(new THREE.TorusGeometry(.44, .055, 5, 14),
+        new THREE.MeshBasicMaterial({ color: 0xffefb8 }));
+      lipRing.visible = false; m.add(lipRing);
       m.visible = false; S.add(m); this.kisses.push(m);
     }
     this.target = new THREE.Mesh(new THREE.RingGeometry(0.75, 1.0, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x7dffff, transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide }));
     this.target.visible = false; S.add(this.target);
+    // Two boot prints mark openings. A forward bar gives the blink footprint its bearing.
+    const chalk = new THREE.MeshBasicMaterial({ color: 0xe5f1b7 });
+    for (const side of [-1, 1]) {
+      const print = new THREE.Mesh(new THREE.BoxGeometry(.23, .035, .64), chalk);
+      print.position.set(side * .27, 0, side * .12); this.openingMark.add(print);
+    }
+    const bearing = new THREE.Mesh(new THREE.BoxGeometry(.11, .035, 1.1), chalk);
+    bearing.position.z = .68; this.openingMark.add(bearing);
+    this.openingMark.visible = false; S.add(this.openingMark);
     const chargePaint = new THREE.MeshBasicMaterial({ color: 0xec8652, transparent: true, opacity: 0.48, depthWrite: false });
     this.chargeLane = new THREE.Mesh(new THREE.PlaneGeometry(2, 1).rotateX(-Math.PI / 2).translate(0, 0, 0.5), chargePaint);
     this.chargeEnd = new THREE.Mesh(new THREE.CircleGeometry(1, 10, Math.PI, Math.PI).rotateX(-Math.PI / 2), chargePaint);
@@ -356,7 +617,7 @@ export class WorldView {
     chargeHeel.scale.setScalar(game.bosses.francis.chargeReach);
     this.chargePath.add(chargeHeel, this.chargeLane, this.chargeEnd, this.chargeStop);
     this.chargePath.visible = false; S.add(this.chargePath);
-    this.sweepArc = new THREE.Mesh(new THREE.RingGeometry(0.6, 3.8, 20, 1, Math.PI / 2 - 1.9, 3.8).rotateX(Math.PI / 2) /* centred on +Z, her forward: it used to lie behind her */, new THREE.MeshBasicMaterial({ color: 0xff5a8a, transparent: true, opacity: 0.4, depthWrite: false, side: THREE.DoubleSide }));
+    this.sweepArc = new THREE.Mesh(new THREE.RingGeometry(0.6, LILITH_SWEEP.reach, 24, 1, Math.PI / 2 - LILITH_SWEEP.halfAngle, LILITH_SWEEP.halfAngle * 2).rotateX(Math.PI / 2) /* centred on +Z, her forward: it used to lie behind her */, new THREE.MeshBasicMaterial({ color: 0xff5a8a, transparent: true, opacity: 0.4, depthWrite: false, side: THREE.DoubleSide }));
     this.sweepArc.visible = false; S.add(this.sweepArc);
     // Lilith's blink dash is a straight rush, so it gets a lane like Francis's charge instead of the sweep arc.
     const dashPaint = new THREE.MeshBasicMaterial({ color: 0xff5a8a, transparent: true, opacity: 0.4, depthWrite: false });
@@ -367,7 +628,7 @@ export class WorldView {
     this.dashPath.add(dashHeel, this.dashLane, this.dashEnd);
     this.dashPath.visible = false; S.add(this.dashPath);
 
-    S.add(this.shadows.mesh, this.glows.mesh, this.fx.group);
+    S.add(this.surfaceContact.group, this.shadows.mesh, this.glows.mesh, this.fx.group);
   }
 
   private place<T extends THREE.Object3D>(o: T, x: number, y: number, z: number, ry = 0): T { o.position.set(x, y, z); o.rotation.y = ry; return o; }
@@ -378,7 +639,7 @@ export class WorldView {
     if (!m) {
       if (key === 'vc' || key === 'glow') m = new THREE.MeshBasicMaterial({ vertexColors: true });
       else if (key === 'foliage') m = new THREE.MeshBasicMaterial({ map: foliageTexture(), vertexColors: true, alphaTest: 0.5, side: THREE.DoubleSide });
-      else m = new THREE.MeshBasicMaterial({ map: coastTexture(key) ?? hnTexture(key) ?? worldTexture(key), vertexColors: true });
+      else m = new THREE.MeshBasicMaterial({ map: coastTexture(key) ?? heightsMaterialTexture(key) ?? hnTexture(key) ?? sortingFanTexture(key) ?? worldTexture(key), vertexColors: true });
       this.statMats.set(key, m);
     }
     return m;
@@ -421,6 +682,8 @@ export class WorldView {
       at(sph(0.12, 0xffe27a, 0xd99a20, 8, 6), -0.2, -0.27, 0), at(sph(0.12, 0xffe27a, 0xd99a20, 8, 6), -0.1, -0.33, 0)], glow);
     if (type === 'upgrade') return mk([at(torus(0.34, 0.06, 0xfff4d0, Math.PI * 1.15, 6, 12), 0, 0, 0), at(sph(0.08, 0xfff4d0), 0.34, 0, 0)], glow);
     if (type === 'memo') {
+      if (id === FRANKEN_LINE_KEEPSAKE_ID) return buildFrankenLineKeepsakePickup(vc);
+      if (id === COAST_SHELF_KEEPSAKE_MEMO.id) return coastShelfKeepsakePickup(vc);
       if (id === 'memo_lunchbox') return mk([at(box(0.55, 0.34, 0.3, 0xb83a3a, 0x7a2222), 0, 0, 0), at(torus(0.12, 0.025, 0x9aa0a8, Math.PI, 4, 6), 0, 0.17, 0), at(box(0.3, 0.18, 0.02, 0xe6dcb8), 0, 0, 0.16), at(box(0.12, 0.08, 0.03, 0x8a5a3a), 0, 0, 0.17)], vc);
       return mk([at(box(0.5, 0.64, 0.03, C.paper, 0xc9bd92), 0, 0, 0, 0.2, 0, 0.1), at(box(0.34, 0.04, 0.04, 0x3a3340), 0, 0.18, 0.02, 0.2, 0, 0.1), at(box(0.34, 0.03, 0.04, 0x6a6a78), 0, 0.05, 0.02, 0.2, 0, 0.1), at(box(0.3, 0.03, 0.04, 0x6a6a78), -0.02, -0.06, 0.02, 0.2, 0, 0.1)], vc);
     }
@@ -510,20 +773,6 @@ export class WorldView {
     textBoard(ctx, 'SCENIC SKULL LOOP >>', tp.x + rx * 1.95, tp.y + 4.72, tp.z + rz * 1.95, gyaw, 3.4, 0.5, { tw: 384, th: 56, bg: '#3a1c2c', fg: '#f1e2b8', border: '#d9a441' });
   }
 
-  private buildFar() {
-    // the greater world beyond World's Edge: unlit silhouettes with a few lit windows
-    const sil = new THREE.MeshBasicMaterial({ color: 0x1a1226, fog: false });
-    const parts: THREE.BufferGeometry[] = [];
-    const tower = (x: number, z: number, w: number, h: number) => { parts.push(at(new THREE.BoxGeometry(w, h, w), x, h / 2 - 20, z), at(new THREE.ConeGeometry(w * 0.8, w * 1.6, 4), x, h - 20 + w * 0.8, z, 0, Math.PI / 4)); };
-    tower(-250, 10, 16, 70); tower(-262, 40, 12, 50); tower(-240, -24, 12, 56); tower(-270, -10, 20, 40); tower(-255, 70, 9, 36);
-    parts.push(at(new THREE.BoxGeometry(30, 28, 110), -258, -6, 20));
-    for (const [x, z, r] of [[-300, 150, 80], [-320, -140, 100], [-230, -230, 70], [-210, 230, 60]]) parts.push(at(new THREE.ConeGeometry(r, r * 1.1, 5), x, r * 0.55 - 25, z));
-    const m = new THREE.Mesh(merge(parts), sil); m.frustumCulled = false; this.farScenery.add(m);
-    const win: THREE.BufferGeometry[] = [];
-    for (let i = 0; i < 16; i++) win.push(at(box(1.6, 2.4, 1.6, 0xffc04a, 0xffc04a), -241.5 + (i % 2) * 0.1, 4 + (i * 7.3) % 40, -20 + ((i * 13.7) % 80)));
-    const wm = new THREE.Mesh(merge(win), new THREE.MeshBasicMaterial({ vertexColors: true, fog: false })); wm.frustumCulled = false; this.farScenery.add(wm);
-  }
-
   handleEvent(e: SimEvent) {
     if (e.t === 'fx' && e.id) this.fx.burst(e.id, e.x ?? 0, e.y ?? 0, e.z ?? 0);
     if (e.t === 'sfx' && e.id === 'gong') for (const g of this.gongs) g.swing = 1;
@@ -535,13 +784,21 @@ export class WorldView {
     const z = title ? ZONES.arena : (ZONES[game.zone] ?? ZONES.arena), k = 1 - Math.exp(-1.6 * dt);
     const tmp = this.colorScratch;
     this.fogC.lerp(tmp.setHex(z.fog), k); this.tintC.lerp(tmp.setHex(z.tint), k);
-    this.near += (z.near - this.near) * k; this.far += (z.far - this.far) * k;
+    // The crossed trunks are actual timber-country geometry beyond the bank.
+    const vista = RECEIVING_FOREST_VISTA.approach, eye = game.player.pos;
+    const atVista = !title && game.zone === 'civic' && Math.abs(eye.x - vista.x) < 6
+      && Math.abs(eye.z - vista.z) < 7 && eye.y > vista.y;
+    this.near += (z.near - this.near) * k;
+    this.far += ((atVista ? 425 : z.far) - this.far) * k;
     const fog = this.scene.fog as THREE.Fog; fog.color.copy(this.fogC); fog.near = this.near; fog.far = this.far;
     const exterior = title || (game.zone !== 'pub' && game.zone !== 'attic' && game.zone !== 'office' && game.zone !== 'hn_nile' && game.zone !== 'hn_linen');
-    this.sky.visible = this.moon.visible = this.clouds.visible = this.farScenery.visible = exterior;
+    const lunarSurface = !title && game.zone === 'moon_casino';
+    this.sky.visible = exterior;
+    this.horizon.update(cam, title ? 'arena' : game.zone, this.detail && exterior, dt, this.tintC);
+    this.moon.visible = this.clouds.visible = this.farScenery.visible = exterior && !lunarSurface;
     (this.sky.material as THREE.MeshBasicMaterial).color.copy(this.tintC);
     // the sea of mist: the floor matches the fog, the drifting layers catch a little moonlight
-    this.mist.forEach((m, i) => { m.visible = exterior; const c = (m.material as THREE.MeshBasicMaterial).color; c.copy(this.fogC); if (i > 0) c.lerp(this.tintC, 0.3 + i * 0.08); });
+    this.mist.forEach((m, i) => { m.visible = exterior && !lunarSurface; const c = (m.material as THREE.MeshBasicMaterial).color; c.copy(this.fogC); if (i > 0) c.lerp(this.tintC, 0.3 + i * 0.08); });
     (this.clouds.material as THREE.MeshBasicMaterial).color.copy(this.tintC).multiplyScalar(0.55);
     this.sky.position.copy(cam.position); this.sky.rotation.y = time * 0.002;
     this.moon.position.set(cam.position.x + MOON_DIR[0] * 380, cam.position.y + MOON_DIR[1] * 380, cam.position.z + MOON_DIR[2] * 380); this.moon.lookAt(cam.position);
@@ -556,6 +813,13 @@ export class WorldView {
     this.pSky.lerp(tmp.setRGB(pr.sky[0], pr.sky[1], pr.sky[2]), kl); this.pGround.lerp(tmp.setRGB(pr.ground[0], pr.ground[1], pr.ground[2]), kl); this.pSun.lerp(tmp.setRGB(pr.sun[0], pr.sun[1], pr.sun[2]), kl);
     this.hemi.color.copy(this.pSky); this.hemi.groundColor.copy(this.pGround); this.sun.color.copy(this.pSun);
     this.sun.position.set(p.x + MOON_DIR[0] * 60, p.y + MOON_DIR[1] * 60, p.z + MOON_DIR[2] * 60); this.sun.target.position.set(p.x, p.y, p.z); this.sun.target.updateMatrixWorld();
+    // Keep the silhouette legible against dark roofs even with the lamp behind the camera.
+    // Side bias keeps the two shoulders distinct. Interior light is picked up from the walls.
+    this.edgeDirection.set(-.48,.48,-1).applyQuaternion(cam.quaternion);
+    this.edgeDirection.y = Math.max(.17, this.edgeDirection.y);
+    this.edge.position.copy(this.edgeDirection);
+    this.edge.color.copy(this.tintC).lerp(tmp.setHex(exterior ? 0xbbebff : 0xffac63), .58);
+    this.edge.intensity = this.detail ? .73 + .68*this.pSun.b : 0;
     const key = pr.key;
     if (key.k > 0.02) {
       this.key.position.lerp(this._p.set(key.x, key.y, key.z), this.key.intensity < 0.05 ? 1 : kl);
@@ -573,13 +837,55 @@ export class WorldView {
     if (!title) this.armsGrove.update(game);
     this.forestSociety.group.visible = !title;
     if (!title) this.forestSociety.update(game,time);
+    this.moonTableLevel.update(game, title);
+    this.chairShift.update(game, dt, title);
+    this.lampWalk.group.visible = !title && game.zone === 'moon_casino';
+    if (this.lampWalk.group.visible) this.lampWalk.update(game);
+    this.balanceTable.update(game, title);
+    this.moonFreight.update(game, title);
+    this.millFreight.group.visible = !title && (game.zone === 'wood_split_rock_mill' || game.zone === 'wood_timber_country');
+    if (this.millFreight.group.visible) this.millFreight.update(game);
+    this.archive.update(game, title);
+    this.railIndicators.update(game, dt, title, game.railBookedBranch);
+    this.cableShop.update(game, title);
+    this.castings.update(game, dt, title);
+    this.canopyHouse.update(game, time, title);
+    this.forestField.update(game, title);
+    this.flameCorner.update(game, time, title);
+    this.terraceRecovery.update(game, time, title);
+    this.sightingWalk.update(game, title);
+    this.bookGallery.update(game, time, title);
+    this.centralConcourse.update(game, title, time);
+    this.courtHousehold.update(game, time, title);
+    this.trayLatch.update(game, title);
+    if (title) this.receiving.group.visible = false; else this.receiving.update(game);
     this.rootyard.group.visible = !title;
     if (!title) this.rootyard.update(game,time);
     this.industrial.group.visible = !title;
     if (!title) this.industrial.update(game, time);
-    if (!title) this.coastKitchen.update(game, time);
     this.greatBeyond.group.visible=!title;
+    this.nightCanteen.update(game, title);
+    this.observingNight.update(game, title);
+    this.afterhouse.update(game);
+    this.dryGallery.update(game, title, game.flags.has(HN_SHIFT));
+    this.forestClinic.update(game, title);
+    this.intakePerch.update(game, title);
+    this.sporeHouse.update(game, time, title);
+    this.worldsEdgeGatehouse.update(game, title);
+    this.tramTurnout.group.visible = !title && game.zone === 'wood_timber_country';
+    if (this.tramTurnout.group.visible) this.tramTurnout.update(game);
+    this.towSiding.update(game, title, game.flags.has(HN_DESCENT));
     if(!title)this.greatBeyond.update(game,time);
+    this.backstage.update(game, title);
+    this.propStores.update(game, title);
+    this.publicAttraction.update(game, time, title);
+    this.publicChamber.update(game, time, title);
+    this.dormer.update(game, title);
+    this.guestLaunch.update(game, title);
+    this.peelStore.update(game, title);
+    this.coastalBoards.update(game, title);
+    this.worksBoards.update(game, title);
+    this.dispatchRoad.update(game, title);
     this.scaregroundIndustrial.group.visible=!title;
     if(!title)this.scaregroundIndustrial.update(game,time);
     this.heightsNile.group.visible = !title;
@@ -617,13 +923,15 @@ export class WorldView {
 
     // pickups
     const m = this._m, q = this._q, e = this._e, pp = this._p, ss = this._s;
+    let drawnFragments = 0;
     for (let k = 0; k < this.fragIdx.length; k++) {
       const pk = game.pickups[this.fragIdx[k]];
-      const vis = pk.visible;
+      if (!pk.visible || cam.position.distanceToSquared(pk.pos) > (this.far + 2)**2) continue;
       e.set(0.4, time * 2.4 + pk.bob, 0); q.setFromEuler(e);
-      pp.set(pk.pos.x, pk.pos.y + Math.sin(time * 2.2 + pk.bob) * 0.1, pk.pos.z); ss.setScalar(vis ? 1.25 : 0);
-      m.compose(pp, q, ss); this.fragMesh.setMatrixAt(k, m);
+      pp.set(pk.pos.x, pk.pos.y + Math.sin(time * 2.2 + pk.bob) * 0.1, pk.pos.z); ss.setScalar(1.25);
+      m.compose(pp, q, ss); this.fragMesh.setMatrixAt(drawnFragments++, m);
     }
+    this.fragMesh.count = drawnFragments;
     this.fragMesh.instanceMatrix.needsUpdate = true;
     for (const it of this.items) {
       const pk = game.pickups[it.i];
@@ -666,7 +974,11 @@ export class WorldView {
     });
 
     // enemies and townsfolk
-    game.enemies.forEach((en, i) => this.enemies[i].update(en, game.enemyActive(en), time, alpha));
+    game.enemies.forEach((en, i) => {
+      const view = this.enemies[i];
+      view.update(en, game.enemyActive(en), time, alpha);
+      view.root.rotation.x = en.state === 'bowled' ? (.48 - en.t) * 18 : 0;
+    });
     // who is talking, and is their mouth open this instant (PDD §7.3: simple facial movement)
     const dlg = game.mode === 'dialogue' ? game.dialogue : null;
     const line = dlg ? dlg.lines[dlg.i] : null;
@@ -692,16 +1004,45 @@ export class WorldView {
     this.cartWheels.rotation.z = wobble * 0.055;
     this.cartWheels.position.y = looseWheels ? -0.04 + wobble * 0.02 : 0;
     this.cartWheels.scale.x = looseWheels ? 1.16 : 1;
+    this.cartActing.update(game, title, alpha);
     this.player.update(game, dt, alpha, time, speech);
+    this.slipstream.update(game, this.player, dt, this.detail && !title);
+    this.readingSigns.update(cam.position, this.player.root.position, !title && game.mode==='play', dt, this.far);
+    poseNightCanteenSeat(game, this.player);
     const r = this.player.root.position, upright = p.form === 'upright';
-    if (c.riding) {
-      cartPoint(pose, cartRiderLocal(upright), r);
-      this.player.root.rotation.copy(this.cart.rotation);
-    }
+    this.cartActing.posePassenger(this.player, upright);
     const cameraDistance = Math.hypot(cam.position.x - r.x, cam.position.y - r.y - (upright ? 1 : 0.3), cam.position.z - r.z);
     this.player.fadeNearCamera(cameraDistance, upright, legacyJankEnabled(game.legacyJank, 'closeHeroPop'));
     const B = game.bosses;
     if (title) this.player.root.visible = false;
+    this.parcel.update(game, this.player.root, title);
+    this.ticketWallet.update(game, this.player.root, title);
+    this.westBank.update(game, title);
+    this.drainComb.update(game, !title);
+    if (title) this.sortingTimber.group.visible = false;
+    else this.sortingTimber.update(game);
+    this.millWorkActing.update(game, title);
+    this.wedgeCircuit.update(game, this.player.root, title);
+    this.pubCask.update(game, title);
+    this.activeRevisits.update(game, title);
+    this.neighborhood.update(game, this.player.root, title);
+    this.luggage.update(game, title);
+    this.allotment.update(game, title);
+    this.stationPlatform.update(game, title);
+    this.ticketRoom.group.visible = !title;
+    this.ticketRoom.update(game);
+    this.handbarrows.update(game, this.player.root, title);
+    this.cartwright.update(game, title);
+    this.housingCourts.update(game, title);
+    this.spectatorWalk.update();
+    this.chainYard.update(game);
+    this.berthSlats.visible = game.carryingBerthSlats && !c.riding;
+    this.berthSlats.position.set(upright ? .4 : .22, upright ? .55 : .42, .16);
+    if (title) this.coastKitchen.group.visible = false;
+    else {
+      const ballast = this.player.ballastActing.bundlePose(game, this.player);
+      this.coastKitchen.update(game, time, ballast);
+    }
     this.industrial.followPlayer(this.player.root, game, cameraDistance);
     this.heightsNile.followPlayer(this.player.root, game, cameraDistance);
     this.francis.update(B.francis, dt, time, speech, alpha); this.bat.update(B.bat, dt, time, speech, alpha); this.lilith.update(B.lilith, dt, time, speech, alpha);
@@ -737,6 +1078,17 @@ export class WorldView {
       this.chargeStop.scale.x = fr.chargeReach;
     }
     const li = B.lilith;
+    const bat = B.bat;
+    const coil = (fr.aimLocked || fr.state === 'charge') && fr.chargeCoil ? fr.chargeRecovery : null;
+    const skid = bat.state === 'sonar' || bat.state === 'swoop' || bat.state === 'stall' ? bat.recoveryMark : null;
+    const blink = li.state === 'blinkOut' || li.state === 'blinkTele' ? li.blinkArrival : null;
+    const mark = coil ?? skid ?? blink;
+    this.openingMark.visible = !!mark;
+    if (mark) {
+      this.openingMark.position.set(mark.x, (coil ? fr.floorY : skid ? bat.floorY : li.floorY) + .10, mark.z);
+      this.openingMark.rotation.y = blink ? li.blinkYaw : skid ? Math.atan2(skid.x - bat.target.x, skid.z - bat.target.z) : fr.yaw;
+      this.openingMark.children[2].visible = !!blink;
+    }
     const winding = li.active && li.state === 'waveTele';
     for (let i=0;i<this.waveCharge.length;i++) {
       const cue=this.waveCharge[i];
@@ -762,7 +1114,7 @@ export class WorldView {
     if (this.sweepArc.visible) { this.sweepArc.position.set(li.pos.x, HOLLOW.y + 0.08, li.pos.z); this.sweepArc.rotation.y = li.yaw; }
     for (let i = 0; i < this.kisses.length; i++) {
       const k = li.kisses[i], mm = this.kisses[i]; mm.visible = !!k;
-      if (k) { mm.position.set(k.x, k.y, k.z); mm.rotation.y = time * 4; mm.scale.setScalar(1 + Math.sin(time * 10 + i) * 0.12); }
+      if (k) { mm.children[0].visible = !!k.opensGuard; mm.position.set(k.x, k.y, k.z); mm.rotation.y = time * 4; mm.scale.setScalar(1 + Math.sin(time * 10 + i) * 0.12); }
     }
     if (fr.state === 'stunned' && tick) fx.spawn({ shape: 'soft', x: fr.pos.x + fx.rand(1), y: fr.pos.y + 1 + this.r() * 2.5, z: fr.pos.z + fx.rand(1), life: 0.25, size: 0.6, size2: 0.1, color: 0x8fd0ff });
     if ((B.bat.state === 'stall' || B.bat.state === 'overheat') && tick) fx.spawn({ shape: 'puff', x: B.bat.pos.x + fx.rand(0.6), y: B.bat.pos.y + 0.6, z: B.bat.pos.z + fx.rand(0.6), vy: 1.6, life: 0.7, size: 0.4, size2: 1.2, color: B.bat.state === 'overheat' ? 0xffa060 : 0x8a88a8 });
@@ -778,12 +1130,21 @@ export class WorldView {
       if (p.heartCd > 0.9 && tick) fx.spawn({ shape: 'heart', x: p.pos.x + fx.rand(0.5), y: p.pos.y + 0.6, z: p.pos.z + fx.rand(0.5), vy: 1.5, life: 0.5, size: 0.3, size2: 0.05, color: 0xff5a8a });
     }
 
+    this.surfaceContact.update(game, title);
+
     // blob shadows
     const cols = L.colliders, sh = this.shadows;
     sh.begin();
     // shadows go where things are drawn (between steps), lie on the slope under them, and the hero has none on the title screen
     const N = this._n3;
-    if (!title && game.deadT <= 0) { const hp = this.player.root.position, gy = surfaceBelow(cols, hp.x, hp.y, hp.z, 40, N); sh.put(hp.x, gy, hp.z, 1.25, gy === null ? 0 : hp.y - p.r - gy, N.x, N.y, N.z); }
+    if (title || game.deadT > 0) this.silhouette.mesh.visible = false;
+    if (!title && game.deadT <= 0) {
+      const hp = this.player.root.position, gy = surfaceBelow(cols, hp.x, hp.y, hp.z, 40, N);
+      const height = gy === null ? 0 : hp.y - p.r - gy;
+      this.silhouette.update(this.player.root, gy, height, N, this.pSun, dt,
+        this.detail && !game.cart.riding && !p.diveState);
+      sh.put(hp.x, gy, hp.z, this.silhouette.mesh.visible && p.grounded ? .94 : 1.25, height, N.x, N.y, N.z);
+    }
     const bossRoot: Record<string, THREE.Object3D> = { francis: this.francis.root, bat: this.bat.root, lilith: this.lilith.root };
     for (const boss of game.bossList) {
       if ((boss as unknown as { hidden?: boolean }).hidden) continue;

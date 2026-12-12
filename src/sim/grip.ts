@@ -6,6 +6,8 @@ import { clamp, hyp, type V3, v3, yawOf } from './math';
 export interface GripTarget {
   id: string; label: string; start: V3; axis: V3; length: number;
   flag: string; reward: string; solid?: Collider;
+  /** Maximum body-center distance while hauling equipment with handholds on its outer face. */
+  maxHoldDistance?: number;
 }
 export interface GripHold { id: string; offset: V3; before: V3 }
 
@@ -37,12 +39,12 @@ export class GripSystem {
   }
   release() { this.hold = null; }
   take(t: GripTarget, p: Player, flags: ReadonlySet<string>): string | null {
-    if (flags.has(t.flag)) return 'The timber is pinned in place. The way stays open.';
+    if (flags.has(t.flag)) return t.reward;
     if (!p.caps.has('ac_grip')) return 'Two handholds. Your original arms are still missing.';
     if (p.form !== 'upright') return 'Stand to attach your arms and take both handholds.';
     if (!p.grounded || p.knockT > 0 || p.frozen) return 'Put both feet on the ground before taking hold.';
     const h = this.handle(t);
-    if (hyp(h.x - p.pos.x, h.z - p.pos.z) > this.reach(t) || Math.abs(p.pos.y - p.r - t.start.y) > .4) return 'Move beside the timber handle.';
+    if (hyp(h.x - p.pos.x, h.z - p.pos.z) > this.reach(t) || Math.abs(p.pos.y - p.r - t.start.y) > .4) return 'Move closer to the handholds.';
     if ((p.pos.x-h.x)*t.axis.x+(p.pos.z-h.z)*t.axis.z < .45) return 'Take the handholds from the arrow-marked side of the runners.';
     p.cancelPendingPoke();
     this.hold = {id:t.id, offset:v3(p.pos.x-h.x,0,p.pos.z-h.z), before:{...p.pos}};
@@ -76,7 +78,7 @@ export class GripSystem {
     this.amounts.set(t.id,next); this.syncSolid(t);
     const h=this.handle(t);
     p.yaw=yawOf(h.x-p.pos.x,h.z-p.pos.z);
-    if (hyp(h.x-p.pos.x,h.z-p.pos.z)>1.65 || Math.abs(p.pos.y-p.r-t.start.y)>.55) { this.release(); return null; }
+    if (hyp(h.x-p.pos.x,h.z-p.pos.z)>(t.maxHoldDistance ?? 1.65) || Math.abs(p.pos.y-p.r-t.start.y)>.55) { this.release(); return null; }
     this.creak-=dt;
     if (Math.abs(next-before)>.001 && this.creak<=0) { sound('ac_haul'); this.creak=.34; }
     if (next<t.length-.025) return null;

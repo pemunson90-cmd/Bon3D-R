@@ -1,9 +1,44 @@
 import * as THREE from 'three/webgpu';
 import { at, box, cyl, sph, torus, merge, plane } from './geo';
-import { CK, CK_RESIDENTS, CK_WRECK_GRIP } from '../sim/coast-kitchen';
+import { CK, CK_RESIDENTS, CK_SUPPLY_EDGE_MARKS, CK_WRECK_GRIP } from '../sim/coast-kitchen';
 import type { Game } from '../sim/game';
+import { buildCoastShelfKeepsakeView } from './coast-shelf-keepsake';
+import { CoastLiftLandingsView } from './coast-lift-landings';
 import { CoastHotelView } from './coast-hotel';
 import { CoastGalleyView } from './coast-galley';
+import { COAST_BALLAST_COURSE, type CoastBallastPose } from '../sim/coast-ballast-course';
+import { COAST_SALVAGE } from '../sim/coast-salvage';
+import { CoastReceivingAnnexView } from './coast-receiving-annex';
+import { buildCoastCliffServicePathView } from './coast-cliff-service-path';
+import { bathingStepsSeaOpenings, CoastBathingStepsView } from './coast-bathing-steps';
+import { buildCoastSpillwayView, spillwaySeaOpenings } from './coast-service-spillway';
+import { outboardSeaOpenings, OutboardWorksView } from './coast-outboard-works';
+import { CoastSalvageView } from './coast-salvage';
+import { BoneAppetitBurnerSignals } from './bone-appetit-burner-signals';
+import { ChefBasteWorkView } from './chef-baste-work';
+
+const BREAKFAST_PICKUP = new THREE.Vector3(1128, .7, 266);
+// Set the dish at the back of the counter, clear of the pass and pantry approach.
+const BREAKFAST_RECEIVING = new THREE.Vector3(1293, 10.06, 280.25);
+
+const COURSE = COAST_BALLAST_COURSE;
+const COURSE_OPENING = {
+  west: COURSE.volume.minX - COURSE.wall.thickness,
+  east: COURSE.volume.maxX + COURSE.wall.thickness,
+  south: COURSE.volume.minZ - COURSE.wall.thickness,
+  north: COURSE.entry.pos.z + COURSE.entry.radius,
+};
+const SALVAGE_OPENING = {
+  west: COAST_SALVAGE.bounds.minX - COAST_SALVAGE.wall.thickness,
+  east: COAST_SALVAGE.bounds.maxX + COAST_SALVAGE.wall.thickness,
+  south: COAST_SALVAGE.bounds.minZ - COAST_SALVAGE.wall.thickness,
+  north: COAST_SALVAGE.receiver.z + .95,
+};
+import type { SeaOpening } from './coast-outboard-works';
+const SEA_OPENINGS = [SALVAGE_OPENING, COURSE_OPENING];
+const WAVE_DEPTH = .23;
+const outsideOpening = (z: number, opening: SeaOpening) =>
+  z + WAVE_DEPTH / 2 < opening.south || z - WAVE_DEPTH / 2 > opening.north;
 
 const textures = new Map<string, THREE.Texture>();
 // Small painted surfaces are generated here, never fetched from an asset service.
@@ -45,15 +80,23 @@ export function coastTexture(key: string): THREE.Texture | undefined {
   textures.set(key, texture); return texture;
 }
 
+import { BoneAppetitPlatePassView } from './bone-appetit-plate-pass';
+
 export class CoastKitchenView {
   readonly group = new THREE.Group();
   private readonly mat = new THREE.MeshBasicMaterial({ vertexColors: true });
   private readonly residents: THREE.Group[] = [];
-  private readonly sea: THREE.Mesh;
-  private readonly waves: THREE.Mesh[] = [];
-  private readonly burnerMats: THREE.MeshBasicMaterial[] = [];
+  private readonly waves: { group: THREE.Group; masked: { mesh: THREE.Mesh; opening: SeaOpening }[]; restZ: number }[] = [];
+  private readonly platePass = new BoneAppetitPlatePassView();
+  private readonly annex = new CoastReceivingAnnexView();
+  private readonly salvage = new CoastSalvageView();
+  private readonly bath: CoastBathingStepsView;
+  private readonly outboard: OutboardWorksView;
+  private readonly ballast = new THREE.Group();
+  private readonly burners: BoneAppetitBurnerSignals;
+  private readonly chef: ChefBasteWorkView;
   private readonly tray = new THREE.Group();
-  private readonly liftWheels: THREE.Group[] = [];
+  private readonly liftLandings: CoastLiftLandingsView;
   private readonly cloths: THREE.Mesh[] = [];
   private readonly breakfast = new THREE.Group();
   private readonly wreckDrawbar = new THREE.Group();
@@ -65,18 +108,107 @@ export class CoastKitchenView {
   private readonly galley: CoastGalleyView;
   constructor(game: Game) {
     this.galley = new CoastGalleyView(game);
-    this.group.add(this.hotel.group, this.galley.group);
+    this.outboard = new OutboardWorksView(game.level);
+    this.liftLandings = new CoastLiftLandingsView(game.level);
+    this.group.add(this.liftLandings.group, buildCoastShelfKeepsakeView(game.level));
+    this.bath = new CoastBathingStepsView(game.level);
+    this.group.add(this.bath.group);
+    const seaOpenings = bathingStepsSeaOpenings(game.level, spillwaySeaOpenings(game.level, outboardSeaOpenings(game.level, SEA_OPENINGS)));
+    this.group.add(buildCoastSpillwayView(game.level), buildCoastCliffServicePathView(game.level));
+    this.group.add(this.hotel.group, this.galley.group, this.salvage.group, this.annex.group, this.outboard.group);
+    this.group.add(this.platePass.group);
     const add = (parts: THREE.BufferGeometry[], x: number, y: number, z: number, yaw = 0, s = 1) => {
       const obj = new THREE.Mesh(merge(parts), this.mat);
       obj.position.set(x, y, z); obj.rotation.y = yaw; obj.scale.setScalar(s); this.group.add(obj); return obj;
     };
-    // The bay has an authored wet shelf with a walk-out slope; deep water is scenic.
-    this.sea = new THREE.Mesh(plane(132, 35, 0x4d9fa6), new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: .82, side: THREE.DoubleSide }));
-    this.sea.rotation.x = -Math.PI / 2; this.sea.position.set(1158, -1.5, 230); this.group.add(this.sea);
-    for (let i = 0; i < 8; i++) {
-      const wave = new THREE.Mesh(plane(102 - i * 4, .23, 0xd3e7d7), new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: .5, side: THREE.DoubleSide }));
-      wave.rotation.x = -Math.PI / 2; wave.position.set(1155 + i, -1.44, 218 + i * 3.1); this.group.add(wave); this.waves.push(wave);
+    const { volume, entry, walkOut } = COURSE;
+    const { minX, maxX, minZ, maxZ, floorY, surfaceY } = volume;
+
+    const waterPlane = (w: number, d: number, color: number, material: THREE.MeshBasicMaterial) => {
+      const mesh = new THREE.Mesh(plane(w, d, color), material);
+      mesh.rotation.x = -Math.PI / 2;
+      return mesh;
+    };
+    // Leave a hole in the scenic bay so the lower waterline and dry mouth read from either side.
+    const seaMat = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: .82, side: THREE.DoubleSide });
+    const seaPatch = (x0: number, z0: number, x1: number, z1: number) => {
+      if (x0 >= x1 || z0 >= z1) return;
+      const mesh = waterPlane(x1 - x0, z1 - z0, 0x4d9fa6, seaMat);
+      mesh.position.set((x0 + x1) / 2, -1.5, (z0 + z1) / 2);
+      this.group.add(mesh);
+    };
+    const bay = { west: 1092, east: 1224, south: 212.5, north: 247.5 };
+    let west = bay.west;
+    for (const opening of seaOpenings) {
+      seaPatch(west, bay.south, opening.west, bay.north);
+      seaPatch(opening.west, bay.south, opening.east, opening.south);
+      seaPatch(opening.west, opening.north, opening.east, bay.north);
+      west = opening.east;
     }
+    seaPatch(west, bay.south, bay.east, bay.north);
+    const waveMat = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: .5, side: THREE.DoubleSide });
+    for (let i = 0; i < 8; i++) {
+      const group = new THREE.Group();
+      const center = 1155 + i;
+      const half = (102 - i * 4) / 2;
+      const makeStrip = (fromX: number, toX: number) => {
+        const x0 = Math.max(center - half, fromX);
+        const x1 = Math.min(center + half, toX);
+        if (x1 <= x0) return undefined;
+        const strip = waterPlane(x1 - x0, WAVE_DEPTH, 0xd3e7d7, waveMat);
+        strip.position.x = (x0 + x1) / 2;
+        group.add(strip);
+        return strip;
+      };
+      const restZ = 218 + i * 3.1;
+      const masked: { mesh: THREE.Mesh; opening: SeaOpening }[] = [];
+      let west = center - half;
+      for (const opening of seaOpenings) {
+        makeStrip(west, opening.west);
+        const mesh = makeStrip(opening.west, opening.east);
+        if (mesh) {
+          mesh.visible = outsideOpening(restZ, opening);
+          masked.push({ mesh, opening });
+        }
+        west = opening.east;
+      }
+      makeStrip(west, center + half);
+      group.position.set(0, -1.44, restZ);
+      this.group.add(group);
+      this.waves.push({ group, masked, restZ });
+    }
+    const waterMat = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: .44, side: THREE.DoubleSide, depthWrite: false });
+    const courseWater = waterPlane(maxX - minX, maxZ - minZ, 0x68bec5, waterMat);
+    courseWater.position.set((minX + maxX) / 2, surfaceY, (minZ + maxZ) / 2);
+    this.group.add(courseWater);
+
+    const exitPitch = -Math.atan2(walkOut.endY - floorY, walkOut.endZ - walkOut.startZ);
+    for (const x of [minX + .5, maxX - .5]) {
+      for (const t of [.22, .48, .74, .94]) {
+        const z = walkOut.startZ + (walkOut.endZ - walkOut.startZ) * t;
+        const y = floorY + (walkOut.endY - floorY) * t;
+        add([at(box(.55, .035, .22, 0xf1e1a8), 0, 0, 0, exitPitch)], x, y + .034, z);
+      }
+    }
+    const stripeLength = maxZ - minZ - 1;
+    for (const x of [minX + .008, maxX - .008]) {
+      add([box(.022, .11, stripeLength, 0xe4d7a6)], x, surfaceY, (minZ + maxZ) / 2);
+    }
+    add([box(maxX - minX - 1, .11, .022, 0xe4d7a6)], (minX + maxX) / 2, surfaceY, minZ + .008);
+    const weights = [
+      at(box(.7, .14, .13, 0x594d43), 0, 0, .04),
+      ...[-.28, .28].flatMap(x => [
+        at(cyl(.135, .17, .24, 8, 0xb98848, 0x624d36), x, -.06, 0),
+        at(torus(.066, .022, 0xeee0ae), x, .093, 0),
+      ]),
+    ];
+    const ballastGeometry = merge(weights);
+    const spareWeights = new THREE.Mesh(ballastGeometry, this.mat);
+    spareWeights.position.set(entry.pos.x - 2.3, entry.pos.y + .18, entry.pos.z);
+    this.group.add(spareWeights);
+    this.ballast.add(new THREE.Mesh(ballastGeometry, this.mat));
+    this.ballast.visible = false;
+    this.group.add(this.ballast);
     // Faceted headlands and coral pieces make an enclosed bay rather than an isolated grass disk.
     for (const [x, z, s] of [[1103, 236, 5], [1180, 235, 7], [1212, 241, 11]]) {
       add([at(sph(1, 0x7f8d8a, 0x4d686b, 7, 5), 0, 0, 0, 0, .3, 0, 1, .75, 1), at(sph(.8, 0xb5c0a5, 0x708279, 6, 4), .4, .5, -.3)], x, -2, z, .2, s);
@@ -93,13 +225,8 @@ export class CoastKitchenView {
       add(umbrella, x, 0, 254);
       add([at(box(1.1, .15, 2.4, 0xe1ccaa), 1.8, .5, .2), at(box(1.1, .15, 1, 0xe1ccaa), 1.8, .95, -.8, -.65), at(box(.15, .5, .15, 0x796b58), 1.4, .2, .8), at(box(.15, .5, .15, 0x796b58), 2.2, .2, .8)], x, 0, 254);
     }
-    // Larger-than-human kitchen props are deliberate landmarks, not collision substitutes.
-    for (const [x, z, color] of [[1280, 304, 0x754b45], [1285, 304, 0x9d7454], [1290, 304, 0x557870]]) {
-      const mat = new THREE.MeshBasicMaterial({ color: 0x406a66 }); this.burnerMats.push(mat);
-      const glow = new THREE.Mesh(new THREE.TorusGeometry(1.05, .14, 5, 18), mat); glow.rotation.x = Math.PI / 2; glow.position.set(x, 7.55, z); this.group.add(glow);
-      // Pots stand on the back half of the stove, clear of the playable inspection plates.
-      add([at(cyl(1.6, 1.25, 2.7, 12, color), 0, 1.35, 0), at(torus(1.6, .14, 0xe0c5a4), 0, 2.7, 0, Math.PI / 2), at(box(.3, .25, 1.1, 0x3e4c4d), 1.85, 1.8, 0), at(box(.3, .25, 1.1, 0x3e4c4d), -1.85, 1.8, 0)], x, 7.5, z + 3.5);
-    }
+    this.burners = new BoneAppetitBurnerSignals(game.level);
+    this.group.add(this.burners.group);
     for (const [i, x] of [1259, 1263, 1273].entries()) {
       add([at(cyl(1.3, 1.5, .28, 12, 0xcdd4bd), 0, .15, 0), at(torus(1.15, .09, 0x638b86), 0, .32, 0, Math.PI / 2)], x, 10, 280.5, 0, .75);
       if (i !== 1) add([at(sph(.7, i ? 0x8ca364 : 0xc87b51), 0, .8, 0, 0, 0, 0, 1, .6, 1)], x, 10, 280.5);
@@ -113,13 +240,16 @@ export class CoastKitchenView {
     for (const [x, y, z] of [[1140, 0, 270], [1228, 6, 310]]) {
       add([at(box(.2, 4.6, .2, 0xe1cfab), -1.9, 2.3, 0), at(box(.2, 4.6, .2, 0xe1cfab), 1.9, 2.3, 0), at(box(4, .3, .3, 0x647e79), 0, 4.4, 0)], x, y, z);
       const wheel = new THREE.Group(); wheel.add(new THREE.Mesh(merge([at(torus(.62, .12, 0xc59460), 0, 0, 0), box(1.15, .12, .12, 0xc59460)]), this.mat));
-      wheel.position.set(x, y + 4.25, z); this.group.add(wheel); this.liftWheels.push(wheel);
+      wheel.position.set(x, y + 4.25, z); this.group.add(wheel);
     }
     const cableA = new THREE.Vector3(1140, 4.3, 270), cableB = new THREE.Vector3(1228, 10.3, 310);
     const cable = new THREE.Mesh(cyl(.035, .035, cableA.distanceTo(cableB), 5, 0x687777), this.mat);
     cable.position.copy(cableA).lerp(cableB, .5); cable.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), cableB.clone().sub(cableA).normalize()); this.group.add(cable);
-    // Shore-to-kitchen direction is conveyed in geometry, not only in an objective label.
-    for (const [x, y, z, yaw] of [[1161, .15, 293, .4], [1190, 3.9, 306, 1.57], [1220, 6.06, 308, 1.57], [1248, 6.06, 294, 1.57]]) {
+    // Pale edging follows the high side of the grade and leaves the low shoulder clear.
+    for (const { x, y, z } of CK_SUPPLY_EDGE_MARKS) {
+      add([cyl(.22, .3, .2, 6, 0xe2c9a1)], x, y, z);
+    }
+    for (const [x, y, z, yaw] of [[1220, 6.06, 308, 1.57], [1248, 6.06, 294, 1.57]]) {
       add([at(box(.25, .03, 1.7, 0xf5db9b), -.38, 0, 0, 0, -.6), at(box(.25, .03, 1.7, 0xf5db9b), .38, 0, 0, 0, .6)], x, y, z, yaw);
     }
     // The high hotel service tower has windows, laundry rails and visible structural feet.
@@ -182,7 +312,10 @@ export class CoastKitchenView {
       const wash = new THREE.Mesh(plane(w, d, 0x578c8b), new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: .6, side: THREE.DoubleSide }));
       wash.rotation.x = -Math.PI / 2; wash.position.set(x, -2.91, z); this.group.add(wash);
     }
+    this.chef = new ChefBasteWorkView(game, BREAKFAST_RECEIVING);
+    this.group.add(this.chef.group);
     for (const resident of CK_RESIDENTS) {
+      if (resident.kind === 'cook') continue;
       const model = new THREE.Group();
       const parts: THREE.BufferGeometry[] = [];
       if (resident.kind === 'crab') {
@@ -203,29 +336,32 @@ export class CoastKitchenView {
         for (let i = 0; i < 5; i++) parts.push(at(sph(.06, 0x567541), -.24 + i * .12, .9 + (i % 3) * .28, .45));
         parts.push(at(box(.75, .45, .1, 0xe8d8ae), 0, 1.25, .5));
       } else {
-        const cook = resident.kind === 'cook';
-        parts.push(at(cyl(cook ? .6 : .34, cook ? .85 : .5, 1.4, 8, cook ? 0x8fa8a0 : 0x6d8d9d), 0, 1, 0));
-        parts.push(at(sph(.45, cook ? 0x9cbaa6 : 0xded4b7), 0, 2, 0), at(box(.8, 1.1, .12, 0xe5ddbe), 0, 1.1, .45));
-        parts.push(at(cyl(cook ? .6 : .5, .45, cook ? .7 : .18, 8, cook ? 0xf0e7c9 : 0x425d6a), 0, 2.5, 0));
+        parts.push(at(cyl(.34, .5, 1.4, 8, 0x6d8d9d), 0, 1, 0));
+        parts.push(at(sph(.45, 0xded4b7), 0, 2, 0), at(box(.8, 1.1, .12, 0xe5ddbe), 0, 1.1, .45));
+        parts.push(at(cyl(.5, .45, .18, 8, 0x425d6a), 0, 2.5, 0));
         for (const side of [-1, 1]) {
           parts.push(at(sph(.085, 0x253b44), side * .17, 2.1, .42));
           parts.push(at(cyl(.13, .13, .7, 6, 0xcec1a6), side * .58, 1.3, .1, 0, 0, side * .7));
           parts.push(at(box(.3, .3, .5, 0x415965), side * .3, .15, .12));
         }
-        if (cook) for (let i = 0; i < 3; i++) parts.push(at(sph(.13, 0xa36445), -.23 + i * .21, .8 + i * .13, .53, 0, 0, 0, 1, 1, .2));
       }
       model.add(new THREE.Mesh(merge(parts), this.mat)); model.position.set(resident.x, resident.y, resident.z); model.rotation.y = resident.yaw; this.group.add(model); this.residents.push(model);
     }
     const dish = merge([at(cyl(.62, .7, .1, 14, 0xe3d5ae), 0, 0, 0), at(sph(.55, 0x91a9a4), 0, .14, 0, 0, 0, 0, 1, .62, 1), at(sph(.08, 0xe6cf9c), 0, .49, 0)]);
     this.tray.add(new THREE.Mesh(dish, this.mat)); this.group.add(this.tray);
-    this.breakfast.add(new THREE.Mesh(dish.clone(), this.mat)); this.breakfast.position.set(1128, .7, 266); this.group.add(this.breakfast);
+    this.breakfast.add(new THREE.Mesh(dish.clone(), this.mat)); this.breakfast.position.copy(BREAKFAST_PICKUP); this.group.add(this.breakfast);
   }
-  update(game: Game, time: number) {
+  update(game: Game, time: number, ballast: CoastBallastPose | null = null) {
     const nearby = game.zone === CK.zone || game.player.pos.x > 1050;
     this.group.visible = nearby;
     if (!nearby) return;
     this.hotel.update(game, time);
     this.galley.update(game, time);
+    this.salvage.update(game, time);
+    this.outboard.update(game);
+    this.bath.update(game, false);
+    this.annex.update(game, time);
+    this.platePass.update(game, time, false);
     const draw = game.grips.amount(CK_WRECK_GRIP);
     this.wreckDrawbar.position.set(CK_WRECK_GRIP.start.x, CK_WRECK_GRIP.start.y, CK_WRECK_GRIP.start.z + draw);
     this.wreckTowpath.visible = game.flags.has(CK.tow);
@@ -234,14 +370,32 @@ export class CoastKitchenView {
     this.salvageCable.scale.y = 14.5 - cableBottom;
     this.salvageCable.position.set(1379, (14.5 + cableBottom) / 2, 237.5);
     if (this.salvageArm) this.salvageArm.rotation.z = game.flags.has(CK.wreck) ? -.8 + Math.sin(time * 2) * .06 : -.12;
-    this.waves.forEach((wave, i) => { wave.position.z = 218 + i * 3.1 + Math.sin(time * .6 + i * .7) * .65; });
+    this.waves.forEach(({ group, masked, restZ }, i) => {
+      const z = restZ + Math.sin(time * .6 + i * .7) * .65;
+      group.position.z = z;
+      for (const { mesh, opening } of masked) mesh.visible = outsideOpening(z, opening);
+    });
+    this.ballast.visible = ballast !== null;
+    if (ballast) {
+      const back = ballast.form === 'upright' ? .32 : .43;
+      this.ballast.position.set(
+        ballast.position.x - Math.sin(ballast.yaw) * back,
+        ballast.position.y + (ballast.form === 'upright' ? .31 : .12),
+        ballast.position.z - Math.cos(ballast.yaw) * back,
+      );
+      this.ballast.rotation.y = ballast.yaw;
+    }
     this.residents.forEach((model, i) => { model.rotation.z = Math.sin(time * 1.1 + i) * .025; });
-    this.burnerMats.forEach((mat, i) => mat.color.setHex(game.hazardHot['ck_steam_' + i] ? 0xf2aa56 : 0x497e77));
-    this.liftWheels.forEach(wheel => { wheel.rotation.z = game.flags.has(CK.meal) ? time * .4 : 0; });
+    this.burners.update(game);
+    this.chef.update(game, time);
+    const breakfastDelivered = game.flags.has(CK.meal);
+    this.liftLandings.update(game);
     this.cloths.forEach((cloth, i) => { cloth.rotation.x = .2 + Math.sin(time * 3 + i) * .15; });
-    this.tray.visible = game.activity?.id === 'ck_breakfast';
+    const carryingBreakfast = game.activity?.id === 'ck_breakfast';
+    this.tray.visible = carryingBreakfast;
     this.tray.position.set(game.player.pos.x, game.player.pos.y + (game.player.form === 'upright' ? 1.25 : .65), game.player.pos.z);
     this.tray.rotation.y = game.player.yaw;
-    this.breakfast.visible = game.activity?.id !== 'ck_breakfast' && !game.flags.has(CK.meal);
+    this.breakfast.visible = !carryingBreakfast;
+    this.breakfast.position.copy(breakfastDelivered ? BREAKFAST_RECEIVING : BREAKFAST_PICKUP);
   }
 }

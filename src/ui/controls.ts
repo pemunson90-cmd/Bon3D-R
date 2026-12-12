@@ -15,7 +15,7 @@ export function controlHelp(device: 'pad' | 'touch', pad: PadBindings = DEFAULT_
   ];
   return [
     ['Move', lefty ? 'Drag on the right side' : 'Drag on the left side'], ['Camera', lefty ? 'Drag on the left side' : 'Drag on the right side'],
-    ['Jump / extra jump / glide', 'JUMP (hold to glide)'], ['Pelvic Thrust', 'POKE'],
+    ['Jump / extra jump / glide', 'JUMP (hold to glide)'], ['Attack', 'ATTACK'],
     ['Rev / brake', 'REV / BRAKE (hold, release to launch a charged rev)'],
     ['Interact / talk', 'Green button: TALK, READ, PULL, RIDE, ENTER, TRY or NEXT'],
     ['Heart On', 'Heart symbol'], ['Stand up / fall to pieces', 'FORM'],

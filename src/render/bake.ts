@@ -1,3 +1,5 @@
+import { sampleRegionalLight, type RegionalLightSample } from './regional-light';
+import { BIG_FINISH } from '../sim/dead-end-region-origin';
 // Baked vertex lighting, N64 style (PDD §7.1: "vertex-color/baked-look shading").
 // The static world is drawn unlit; every vertex colour is computed once at load from:
 //   zone ambience (blended sky/ground tints) + moonlight with cast shadows + coloured lamp pools
@@ -10,7 +12,7 @@ interface Probe { x: number; y: number; z: number; R: number; sky: number[]; gro
 
 // Zone ambience. Colours are linear multipliers on the textures.
 const PROBES: Probe[] = [
-  { x: 0, y: 0, z: 0, R: 38, sky: [0.46, 0.60, 0.70], ground: [0.20, 0.29, 0.25], moon: 0.80 },      // The Big Finish: cool, mossy
+  { ...BIG_FINISH, R: 38, sky: [0.46, 0.60, 0.70], ground: [0.20, 0.29, 0.25], moon: 0.80 },      // The Big Finish: cool, mossy
   { x: 44, y: 0, z: 2, R: 30, sky: [0.60, 0.48, 0.52], ground: [0.30, 0.22, 0.20], moon: 0.42 },     // Dead End: warm dusk
   { x: 38, y: 0, z: 32, R: 20, sky: [0.44, 0.60, 0.55], ground: [0.26, 0.26, 0.17], moon: 0.60 },    // Francis's yard: copper green
   { x: 62, y: 6, z: -45, R: 40, sky: [0.44, 0.50, 0.74], ground: [0.20, 0.20, 0.30], moon: 0.85 },   // the line
@@ -46,7 +48,8 @@ const sstep = (a: number, b: number, v: number) => { const t = Math.min(1, Math.
 
 // Worn footpaths along the critical route: a faint lighter trail on floors, like an N64 dirt path.
 const PATHS: number[][] = [
-  [0, 13, -2.4, 8], [10, 2, 13, 2.5], [13, 2.5, 6, -6], [6, -6, 17, 0], [17, 0, 30, 0],
+  ...[[0, 13, -2.4, 8], [10, 2, 13, 2.5], [13, 2.5, 6, -6], [6, -6, 17, 0], [17, 0, 30, 0]]
+    .map(([x, z, endX, endZ]) => [BIG_FINISH.x + x, BIG_FINISH.z + z, BIG_FINISH.x + endX, BIG_FINISH.z + endZ]),
   [30, 0, 38, 0], [38, 0, 53, 0], [38, 0, 38, 22], [38, 22, 38, 27],
 ];
 function pathDist(x: number, z: number): number {
@@ -84,7 +87,7 @@ export function paintTint(mat: string, x: number, y: number, z: number, ny: numb
   }
   if (mat === 'arena' && ny > 0.7 && y < 0.5) {
     // the scorch where the last fight ended: baked into the floor rather than laid on top of it
-    const d = Math.hypot(x, z - 13) + (vnoise(x * 1.7, z * 1.7) - 0.5) * 0.9;
+    const d = Math.hypot(x - BIG_FINISH.x, z - BIG_FINISH.z - 13) + (vnoise(x * 1.7, z * 1.7) - 0.5) * 0.9;
     const k = 1 - sstep(0.9, 3.3, d), rim = sstep(1.6, 2.6, d) * (1 - sstep(2.6, 3.6, d));
     r *= 1 - 0.62 * k + 0.5 * rim; g *= 1 - 0.66 * k + 0.16 * rim; b *= 1 - 0.66 * k;
   }
@@ -107,6 +110,7 @@ export class Baker {
   private cache = new Map<string, number[]>();
   /** Drop the per-vertex cache once the static world has been built (it was several MB kept for nothing). */
   releaseCache() { this.cache.clear(); }
+  private readonly regional: RegionalLightSample = { sky: [0, 0, 0], ground: [0, 0, 0], moon: 0 };
   private amb = { sky: [0, 0, 0], ground: [0, 0, 0], moon: 0 };
   private tint = [1, 1, 1];
   bakes = 0;
@@ -161,6 +165,9 @@ export class Baker {
   }
 
   private ambient(x: number, y: number, z: number) {
+    const regional = this.regional;
+    const blend = sampleRegionalLight(x, y, z, regional);
+    if (blend === 1) return regional;
     const a = this.amb; let wsum = 0, bestD = 1e9, best = PROBES[0];
     a.sky[0] = a.sky[1] = a.sky[2] = a.ground[0] = a.ground[1] = a.ground[2] = 0; a.moon = 0;
     for (const p of PROBES) {
@@ -173,6 +180,13 @@ export class Baker {
     }
     if (wsum < 1e-4) { for (let i = 0; i < 3; i++) { a.sky[i] = best.sky[i]; a.ground[i] = best.ground[i]; } a.moon = best.moon; }
     else { for (let i = 0; i < 3; i++) { a.sky[i] /= wsum; a.ground[i] /= wsum; } a.moon /= wsum; }
+    if (blend > 0) {
+      for (let i = 0; i < 3; i++) {
+        a.sky[i] += (regional.sky[i] - a.sky[i]) * blend;
+        a.ground[i] += (regional.ground[i] - a.ground[i]) * blend;
+      }
+      a.moon += (regional.moon - a.moon) * blend;
+    }
     return a;
   }
 
@@ -197,11 +211,21 @@ export class Baker {
     const a = this.ambient(x, y, z);
     const h = ny * 0.5 + 0.5;
     let r = a.ground[0] + (a.sky[0] - a.ground[0]) * h, g = a.ground[1] + (a.sky[1] - a.ground[1]) * h, b = a.ground[2] + (a.sky[2] - a.ground[2]) * h;
+    // Soft directional sky fill even on low-detail props. Warm reflected light
+    // under the cornice and cool light on its outer edge separate the planes.
+    const side = (nx * .55 - nz * .83) * .15;
+    const bounce = (1 - h) * (1 - h);
+    r *= .98 + side + .13 * bounce;
+    g *= .97 + side;
+    b *= 1.045 + side * .56 - .12 * bounce;
     if (q >= 1) {
       const ox = x + nx * 0.14, oy = y + ny * 0.14 + 0.02, oz = z + nz * 0.14;
       const ndl = nx * MOON_DIR[0] + ny * MOON_DIR[1] + nz * MOON_DIR[2];
       if (ndl > 0.02) {
-        const s = this.shadow(ox, oy, oz, q >= 2 ? 3 : 1) * ndl * a.moon;
+        const lit = this.shadow(ox, oy, oz, q >= 2 ? 3 : 1);
+        const occluded = (1 - lit) * a.moon;
+        r *= 1 - .29 * occluded; g *= 1 - .18 * occluded; b *= 1 - .065 * occluded;
+        const s = lit * ndl * a.moon * 1.12;
         r += MOON_COL[0] * s; g += MOON_COL[1] * s; b += MOON_COL[2] * s;
       }
       const ls = this.lcells.get((Math.floor(x / this.lcs) + 2048) * 4096 + (Math.floor(z / this.lcs) + 2048));
@@ -211,7 +235,7 @@ export class Baker {
         if (d >= l.radius) continue;
         const f = 1 - (d / l.radius) * (d / l.radius);
         const nl = d > 1e-3 ? Math.max(0, (nx * dx + ny * dy + nz * dz) / d) * 0.78 + 0.22 : 1;
-        const k = f * f * nl * this.visible(ox, oy, oz, l, d);
+        const k = (1.24 - .18 * f) * f * f * nl * this.visible(ox, oy, oz, l, d);
         r += l.r * k; g += l.g * k; b += l.b * k;
       }
     }
@@ -219,7 +243,7 @@ export class Baker {
       let ao = 1;
       if (this.blocked(x + nx * 0.46, y + ny * 0.46, z + nz * 0.46, 0.38)) ao -= 0.34;
       if (this.blocked(x + nx * 1.1, y + ny * 1.1, z + nz * 1.1, 0.82)) ao -= 0.16;
-      r *= ao; g *= ao; b *= ao;
+      r *= ao * ao; g *= ao * (.4 + .6 * ao); b *= ao;
     }
     const res = [Math.min(2.6, Math.max(0.07, r)), Math.min(2.6, Math.max(0.07, g)), Math.min(2.6, Math.max(0.07, b))];
     this.cache.set(key, res);

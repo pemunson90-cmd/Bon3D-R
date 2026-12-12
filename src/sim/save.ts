@@ -7,6 +7,9 @@ export const CORRUPT_KEY = 'bon3dr.save.corrupt';
 /** Bytes of a save written by a newer build. Kept aside so this older build never erases them. */
 export const NEWER_KEY = 'bon3dr.save.newer';
 export const SCHEMA = 1;
+export const SAVE_SLOTS = [1, 2, 3] as const;
+export type SaveSlot = typeof SAVE_SLOTS[number];
+const RESET_KEY = 'profile.reset';
 
 /** Upgrade steps keyed by the schema version they upgrade from (PDD 8.3 "save version migration").
  * Before raising SCHEMA, add the step for the old version here. Never change a released step. */
@@ -56,7 +59,7 @@ export class SaveSession implements KV {
   }
   getItem(key: string) { return this.source.getItem(key); }
   private check(key: string) {
-    if (key !== SAVE_KEY && key !== BACKUP_KEY) return;
+    if (key !== SAVE_KEY && key !== BACKUP_KEY && key !== RESET_KEY) return;
     if (this.unavailable) throw new Error('Save storage unavailable');
     if (this.source.getItem(SAVE_KEY) !== this.expected[0] || this.source.getItem(BACKUP_KEY) !== this.expected[1]) this.conflicted = true;
     if (this.conflicted) throw new Error('Save changed in another session');
@@ -73,17 +76,21 @@ export class SaveSession implements KV {
   }
 }
 
-/** The tributary may share an origin with the pinned campaign. Give it private progress slots. */
-export function tributaryStorage(source: KV, prefix = 'tributary.', importPrefix: string | readonly string[] = ''): KV {
-  const local: KV = {
+export function prefixedStorage(source: KV, prefix: string): KV {
+  return {
     getItem: key => source.getItem(prefix + key),
     setItem: (key, value) => source.setItem(prefix + key, value),
     removeItem: key => source.removeItem(prefix + key),
   };
+}
+
+/** Copy compatible legacy progress into a separate namespace on the same origin. */
+export function tributaryStorage(source: KV, prefix = 'tributary.', importPrefix: string | readonly string[] = ''): KV {
+  const local = prefixedStorage(source, prefix);
   try {
     // Old profile.ready markers may predate any save. Either valid local slot owns
     // this profile; otherwise retry import on boot, even after an empty first visit.
-    if (!parse(local.getItem(SAVE_KEY)) && !parse(local.getItem(BACKUP_KEY))) {
+    if (local.getItem(RESET_KEY) === null && !parse(local.getItem(SAVE_KEY)) && !parse(local.getItem(BACKUP_KEY))) {
       const preferred = typeof importPrefix === 'string' ? [importPrefix] : importPrefix;
       const origin = [...preferred, ''].find(p =>
         parse(source.getItem(p + SAVE_KEY)) || parse(source.getItem(p + BACKUP_KEY)));
@@ -123,32 +130,35 @@ function parse(raw: string | null): SaveData | null {
 
 /** Reads the save. A broken main slot falls back to the backup; a broken everything is kept aside, never silently erased.
  * A save from a newer build is kept aside under NEWER_KEY instead, so starting a game here cannot destroy it. */
-export function loadSave(kv: KV): { data: SaveData | null; status: LoadStatus } {
+export function loadSave(kv: KV, archive = true): { data: SaveData | null; status: LoadStatus } {
   let raw: string | null = null, bak: string | null = null;
   try { raw = kv.getItem(SAVE_KEY); bak = kv.getItem(BACKUP_KEY); } catch { return { data: null, status: 'none' }; }
   if (!raw && !bak) return { data: null, status: 'none' };
   const main = parse(raw);
   if (main) return { data: main, status: 'ok' };
   const newer = newerSchema(raw);
-  if (newer) { try { kv.setItem(NEWER_KEY, raw!); } catch { /* ignore */ } }
+  if (newer && archive) { try { kv.setItem(NEWER_KEY, raw!); } catch { /* ignore */ } }
   const b = parse(bak);
   if (b) return { data: b, status: 'recovered' };
   if (newer) return { data: null, status: 'newer' };
-  try { if (raw) kv.setItem(CORRUPT_KEY, raw); } catch { /* ignore */ }
+  try { if (archive && raw) kv.setItem(CORRUPT_KEY, raw); } catch { /* ignore */ }
   return { data: null, status: 'corrupt' };
 }
 
 /** Writes the save, first copying the previous valid save into the backup slot. Returns false on failure. */
-export function writeSave(kv: KV, d: SaveData): boolean {
+export function writeSave(kv: KV, d: SaveData, replace = false): boolean {
   try {
     const next = JSON.stringify(d);
     const prev = kv.getItem(SAVE_KEY);
-    if (prev && parse(prev)) kv.setItem(BACKUP_KEY, prev);
+    if (replace) {
+      kv.setItem(RESET_KEY, '1');
+      kv.setItem(BACKUP_KEY, next);
+    } else if (prev && parse(prev)) kv.setItem(BACKUP_KEY, prev);
     kv.setItem(SAVE_KEY, next);
     return true;
   } catch { return false; }
 }
 
 export function clearSave(kv: KV) {
-  try { kv.removeItem(SAVE_KEY); kv.removeItem(BACKUP_KEY); } catch { /* ignore */ }
+  try { kv.setItem(RESET_KEY, '1'); kv.removeItem(SAVE_KEY); kv.removeItem(BACKUP_KEY); } catch { /* ignore */ }
 }

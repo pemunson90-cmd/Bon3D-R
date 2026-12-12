@@ -1,8 +1,14 @@
 // Character motor: deterministic kinematic sphere(s) against the level colliders (PDD §4.3).
 // Torso = one rolling sphere. Upright = feet sphere + head sphere (so low pipes block it).
 import { Collider, Contact, sphereVs, sphereBlocked, surfaceBelow } from './colliders';
-import { AC_BACKHAND } from './arms-combat';
-import { V3, v3, hyp, angleApproach, yawOf, lerp, approach } from './math';
+import { AC_BACKHAND, backhandStrike } from './arms-combat';
+import { boundDiveDepth, DiveMotor, type DiveAdapter, type DiveState } from './dive';
+import { V3, v3, hyp, angleApproach, yawOf, lerp, approach, clamp, smooth } from './math';
+import { carve, Motion } from './locomotion';
+import {
+  BACKHAND_GESTURE, HEEL_DROP, POKE_CONTACT, heelDropContact, pokeContact, pokeOrigin,
+  type PokeAim, type PokeReceiver, type StrikeContact, type StrikeKind, type StrikeSide,
+} from './strike-motor';
 
 export interface SimInput {
   mx: number; mz: number;        // desired move direction in world space (camera-relative already applied)
@@ -19,15 +25,22 @@ export const emptyInput = (): SimInput => ({
 
 export type Form = 'torso' | 'upright';
 
+type AttackChoice = { kind: 'poke' } | { kind: 'backhand'; side: StrikeSide } | { kind: 'heel_drop' };
+type SideGesture = { side: StrikeSide; x: number; z: number; time: number };
+
+const attackNames: Record<StrikeKind, string> = { poke: 'POKE', backhand: 'BACKHAND', heel_drop: 'HEEL DROP' };
+
 export const TUNE = {
   gravity: 22,
   torsoSpeed: 6.5, uprightSpeed: 5,
   torsoAccel: 18, torsoDecel: 22, torsoSteer: 32, torsoDrag: 11, torsoBrake: 24,
   uprightAccel: 34, uprightDecel: 42, uprightSteer: 42, uprightDrag: 34, uprightBrake: 48,
+  torsoPivot: 29, uprightPivot: 55,
+  uprightAirSteer: 13, torsoAirSteer: 9, glideSteer: 13,
   airAccel: 8,
   torsoJump: 6, uprightJump: 8, airJump: 7.5,
   coyote: 0.10, buffer: 0.12,
-  chargeTime: 0.7, chargeMin: 7.5, chargeMax: 11.5,
+  chargeTime: 0.7, chargeMin: 7.5, chargeMax: 14,
   thrustDuration: 0.28, thrustCooldown: 0.5, thrustBufferTicks: 6,
   glideFall: 1.5, glideSpeed: 6, glideTime: 3,
   torsoR: 0.5, uprightR: 0.4, headUp: 1.0,
@@ -52,25 +65,159 @@ function isLip(cols: Collider[], x: number, y: number, z: number, r: number, c: 
 
 export class Player {
   pos: V3 = v3(); prev: V3 = v3(); vel: V3 = v3();
+  readonly motion = new Motion();
   yaw = 0;
   form: Form = 'torso';
   r = TUNE.torsoR;
+  diveAdapter?: DiveAdapter;
+  private readonly dive = new DiveMotor();
+  get diveState(): DiveState | null { return this.dive.state; }
   grounded = false; gnx = 0; gny = 1; gnz = 0;
   coyote = 0; jumpBuf = 0; airJumps = 0;
+  landedGliding = false;
   gliding = false; glideT = 0; inUpdraft = false;
   charge = 0; charging = false; boostT = 0;
   thrustT = 0; thrustCd = 0; thrustHit = new Set<string>();
-  strikeKind: 'poke' | 'backhand' = 'poke';
+  strikeKind: StrikeKind = 'poke';
+  strikeYaw = 0;
+  strikeSide: StrikeSide = 1;
+  heelDescentT = 0;
+  heelImpactT = 0;
+  private heelLanding: V3 | null = null;
+  private wingReleaseT = 0;
   private backhandWindow = 0;
+  private backhandGesture: SideGesture | null = null;
+  private bufferedStrike: AttackChoice | null = null;
   private pokeTicks = 0;
   get pokeQueued() { return this.pokeTicks > 0; }
-  get backhandReady() { return this.backhandWindow > 0 && this.form === 'upright' && this.caps.has('ac_backhand'); }
-  get attackLabel() {
-    return this.backhandReady || !this.pokeQueued && this.strikeKind === 'backhand' && this.thrustCd > 0 ? 'BACKHAND' : 'POKE';
+  classicStrikeChain = false;
+  get backhandReady() {
+    return this.backhandWindow > 0 && this.grounded && this.form === 'upright' && this.caps.has('ac_backhand') && !this.dive.state;
   }
+  get attackLabel() {
+    if (this.bufferedStrike) return attackNames[this.bufferedStrike.kind];
+    if (this.thrustT > 0 || this.heelDescentT > 0 || this.heelImpactT > 0) return attackNames[this.strikeKind];
+    return this.backhandReady && (this.classicStrikeChain || this.backhandGesture) ? attackNames.backhand : attackNames.poke;
+  }
+
+  private clearBufferedStrike() {
+    this.pokeTicks = 0;
+    this.bufferedStrike = null;
+  }
+
+  private clearAdvancedStrike() {
+    this.backhandWindow = 0;
+    this.backhandGesture = null;
+    this.wingReleaseT = 0;
+    this.heelDescentT = 0;
+    this.heelImpactT = 0;
+    this.heelLanding = null;
+    if (this.bufferedStrike && this.bufferedStrike.kind !== 'poke') this.clearBufferedStrike();
+    if (this.strikeKind !== 'poke') {
+      this.strikeKind = 'poke';
+      this.thrustT = 0;
+    }
+  }
+
   cancelPendingPoke() {
-    this.pokeTicks = 0; this.backhandWindow = 0;
-    if (this.strikeKind === 'backhand') { this.thrustT = 0; this.strikeKind = 'poke'; }
+    this.clearBufferedStrike();
+    this.clearAdvancedStrike();
+    this.thrustT = 0;
+  }
+
+  /** Current contact is independent of the HUD label and of recovery. */
+  strikeContact(): StrikeContact | null {
+    if (this.strikeKind === 'heel_drop') {
+      return this.heelImpactT > 0 && this.heelLanding ? heelDropContact(this.heelLanding, this.strikeYaw) : null;
+    }
+    if (this.thrustT <= 0) return null;
+    if (this.strikeKind === 'poke') return pokeContact(this.pos, this.form === 'upright', this.strikeYaw);
+    const sweep = backhandStrike(this.pos, this.strikeYaw, this.thrustT, this.strikeSide);
+    return sweep.active ? sweep : null;
+  }
+
+  /** Clean hits shave only some speed into the receiver. The tangent and vertical motion remain steerable. */
+  preserveStrikeExit(receiver: V3, kind: StrikeKind) {
+    if (this.strikeKind !== kind || this.knockT > 0) return;
+    const dx = receiver.x - this.pos.x, dz = receiver.z - this.pos.z;
+    const distance = hyp(dx, dz);
+    if (distance < .001) return;
+    const nx = dx / distance, nz = dz / distance;
+    const inward = this.vel.x * nx + this.vel.z * nz;
+    const amount = Math.max(0, inward) * (kind === 'poke' ? .2 : .12);
+    this.vel.x -= nx * amount;
+    this.vel.z -= nz * amount;
+  }
+
+  private trackBackhandGesture(dirX: number, dirZ: number, magnitude: number, dt: number) {
+    const gesture = this.backhandGesture;
+    if (!this.backhandReady || magnitude < BACKHAND_GESTURE.stickMin) {
+      this.backhandGesture = null;
+      return;
+    }
+    if (gesture && gesture.x * dirX + gesture.z * dirZ > .89 && gesture.time > dt) {
+      gesture.time -= dt;
+      return;
+    }
+    this.backhandGesture = null;
+    const s = Math.sin(this.yaw), c = Math.cos(this.yaw);
+    const lateral = dirX * c - dirZ * s, forward = dirX * s + dirZ * c;
+    if (Math.abs(lateral) >= BACKHAND_GESTURE.sideMin && Math.abs(forward) <= BACKHAND_GESTURE.forwardMax) {
+      this.backhandGesture = { side: lateral < 0 ? -1 : 1, x: dirX, z: dirZ, time: BACKHAND_GESTURE.grace };
+    }
+  }
+
+  private canHeelDrop(cols: Collider[], dry: boolean, jumpHeld: boolean) {
+    if (!dry || jumpHeld || this.form !== 'upright' || !this.caps.has('glide') || this.grounded || this.inUpdraft
+      || this.vel.y > -HEEL_DROP.minFall || this.wingReleaseT <= 0) return false;
+    const feet = this.pos.y - this.r;
+    const floor = surfaceBelow(cols, this.pos.x, feet, this.pos.z, HEEL_DROP.nearFloor, _n);
+    return floor !== null && feet - floor > .17 && _n.y >= TUNE.walkNy;
+  }
+
+  private startStrike(choice: AttackChoice, water: boolean, approachSpeed: number, emit: (id: string) => void, aim?: PokeAim) {
+    const v = this.vel;
+    this.thrustHit.clear();
+    this.strikeKind = choice.kind;
+    this.strikeYaw = this.yaw;
+    this.backhandWindow = 0;
+    this.backhandGesture = null;
+    this.wingReleaseT = 0;
+    this.thrustT = 0;
+    this.heelDescentT = 0;
+    this.heelImpactT = 0;
+    this.heelLanding = null;
+    if (choice.kind === 'backhand') {
+      this.strikeSide = choice.side;
+      this.thrustT = AC_BACKHAND.duration;
+      this.thrustCd = AC_BACKHAND.cooldown;
+      emit('ac_backhand');
+      return;
+    }
+    if (choice.kind === 'heel_drop') {
+      this.heelDescentT = HEEL_DROP.descendTime;
+      this.thrustCd = HEEL_DROP.cooldown;
+      v.y = Math.min(v.y, -HEEL_DROP.initialFall);
+      emit('heel_drop');
+      return;
+    }
+    const upright = this.form === 'upright';
+    const manualYaw = this.yaw;
+    const aimed = aim?.(manualYaw, { manualYaw, origin: pokeOrigin(this.pos, upright) });
+    if (aimed !== undefined && Number.isFinite(aimed)) this.yaw = angleApproach(manualYaw, aimed, POKE_CONTACT.correction);
+    this.strikeYaw = this.yaw;
+    this.thrustT = TUNE.thrustDuration;
+    this.thrustCd = TUNE.thrustCooldown;
+    if (upright && this.grounded && !water && this.caps.has('ac_backhand')) this.backhandWindow = AC_BACKHAND.window;
+
+    // Keep the existing launch-speed budget. Carry some transverse approach into the same strike line.
+    const fx = Math.sin(this.strikeYaw), fz = Math.cos(this.strikeYaw);
+    const budget = water ? 4.5 : Math.max(approachSpeed, this.grounded ? (upright ? 7 : 8) : approachSpeed + 1.5);
+    const cross = water ? 0 : clamp((v.x * fz - v.z * fx) * .7, -budget * .45, budget * .45);
+    const along = Math.sqrt(budget * budget - cross * cross);
+    v.x = fx * along + fz * cross;
+    v.z = fz * along - fx * cross;
+    emit('thrust');
   }
   invuln = 0; knockT = 0;
   health = 4; maxHealth = 4;
@@ -87,6 +234,8 @@ export class Player {
   /** Clear everything that only makes sense in the middle of play. A new or loaded game starts clean: dying,
    *  quitting to the title inside the death timer and coming back used to leave the hero frozen for good. */
   resetTransient() {
+    this.motion.reset();
+    this.dive.reset();
     this.carryingRoll = false;
     this.cancelPendingPoke();
     this.frozen = false; this.invuln = 0; this.knockT = 0; this.charging = false; this.charge = 0; this.boostT = 0;
@@ -101,6 +250,10 @@ export class Player {
   headY(): number { return this.pos.y + TUNE.headUp; }
 
   teleport(x: number, y: number, z: number, yaw?: number) {
+    // A held ascent must be released before it can become a dry glide after transfer.
+    this.dive.exit(true);
+    this.motion.reset();
+    this.coyote = this.jumpBuf = this.airTime = this.landSquash = 0;
     this.carryingRoll = false;
     this.cancelPendingPoke();
     this.pos.x = x; this.pos.y = y; this.pos.z = z;
@@ -134,12 +287,14 @@ export class Player {
       this.gliding = false;
       this.rollOnLanding = !this.grounded && this.airTime > 0;
     }
-    if (this.backhandWindow > 0 || this.strikeKind === 'backhand') this.cancelPendingPoke();
+    this.clearAdvancedStrike();
     this.carryingRoll = form === 'upright' && this.speedH() > TUNE.uprightSpeed;
     return true;
   }
 
   knock(fromX: number, fromZ: number, power = 6) {
+    this.jumpBuf = this.coyote = 0;
+    if (this.health <= 0) this.dive.reset();
     this.carryingRoll = false;
     this.cancelPendingPoke();
     let dx = this.pos.x - fromX, dz = this.pos.z - fromZ;
@@ -151,22 +306,43 @@ export class Player {
   }
 
   step(dt: number, inp: SimInput, cols: Collider[], emit: (id: string) => void,
-    aim?: (manualYaw: number) => number | undefined) {
+    aim?: PokeAim, receivesPoke?: PokeReceiver) {
     const T = TUNE;
+    this.landedGliding = false;
     this.prev.x = this.pos.x; this.prev.y = this.pos.y; this.prev.z = this.pos.z;
     const upright = this.form === 'upright';
     if (this.invuln > 0) this.invuln -= dt;
     if (this.knockT > 0) this.knockT -= dt;
     if (this.boostT > 0) this.boostT -= dt;
-    if (this.thrustT > 0) this.thrustT -= dt;
-    if (this.thrustCd > 0) this.thrustCd -= dt;
+    if (this.thrustT > 0) this.thrustT = Math.max(0, this.thrustT - dt);
+    if (this.thrustCd > 0) this.thrustCd = Math.max(0, this.thrustCd - dt);
     if (this.backhandWindow > 0) this.backhandWindow = Math.max(0, this.backhandWindow - dt);
-    if (!upright || !this.caps.has('ac_backhand')) this.backhandWindow = 0;
+    if (this.wingReleaseT > 0) this.wingReleaseT = Math.max(0, this.wingReleaseT - dt);
+    if (this.heelDescentT > 0) this.heelDescentT = Math.max(0, this.heelDescentT - dt);
+    if (this.heelImpactT > 0) this.heelImpactT = Math.max(0, this.heelImpactT - dt);
     if (this.heartCd > 0) this.heartCd -= dt;
     if (this.hurtFlash > 0) this.hurtFlash -= dt;
-    if (this.landSquash > 0) this.landSquash -= dt * 4;
-    if (this.jumpBuf > 0) this.jumpBuf -= dt;
-    if (this.coyote > 0) this.coyote -= dt;
+    if (this.landSquash > 0) this.landSquash = Math.max(0, this.landSquash - dt * 4);
+    if (this.jumpBuf > 0) this.jumpBuf = Math.max(0, this.jumpBuf - dt);
+    if (this.coyote > 0) this.coyote = Math.max(0, this.coyote - dt);
+
+    const previousDive = this.dive.state;
+    const water = this.health > 0
+      ? this.dive.updateVolume(this.diveAdapter, this.pos, this.r, !this.frozen, inp.jumpHeld || this.frozen)
+      : undefined;
+    if (water && previousDive?.volumeId !== water.id) {
+      if (this.gliding) emit('glide_end');
+      this.gliding = false; this.glideT = 0; this.inUpdraft = false;
+      this.airJumps = 0; this.coyote = 0; this.jumpBuf = 0;
+      this.charging = false; this.charge = 0; this.boostT = 0; this.carryingRoll = false;
+      this.clearAdvancedStrike();
+    }
+    const dryJump = !water && !this.dive.suppressDryJump(inp.jumpHeld, !this.frozen);
+    const jumpHeld = dryJump && inp.jumpHeld;
+    const canAttack = this.health > 0 && this.caps.has('thrust') && this.knockT <= 0 && !this.frozen;
+    if (!canAttack) this.cancelPendingPoke();
+    if (water || !upright || this.grounded || inp.jumpHeld || this.inUpdraft) this.wingReleaseT = 0;
+    else if (canAttack && this.gliding && !jumpHeld) this.wingReleaseT = HEEL_DROP.releaseGrace;
 
     let ix = inp.mx, iz = inp.mz;
     let im = hyp(ix, iz);
@@ -176,6 +352,7 @@ export class Player {
     const moving = im > 1e-5;
     const dirx = moving ? ix / im : 0, dirz = moving ? iz / im : 0;
     const v = this.vel;
+    const initialX = v.x, initialZ = v.z;
     const sp = hyp(v.x, v.z);
     const forwardSpeed = v.x * dirx + v.z * dirz;
     if (this.carryingRoll && (sp <= T.uprightSpeed || inp.charge || im < 0.5 || forwardSpeed < sp * 0.75)) {
@@ -183,13 +360,22 @@ export class Player {
     }
     const maxSp = upright ? T.uprightSpeed : T.torsoSpeed;
 
-    // Once airborne, a light torso correction turns both the body and its momentum gently.
-    const airRoll = !upright && !this.grounded;
-    const steerAmount = airRoll ? im : 1;
-    if (moving) this.yaw = angleApproach(this.yaw, yawOf(ix, iz), (this.charging ? 14 : upright ? 16 : 9) * dt * steerAmount);
+    // Preserve raw gesture thresholds. Shape only the requested dry travel speed,
+    // leaving the last quarter of stick travel available for full run and roll.
+    const demand = im * (.73 + .27 * smooth(im / .75));
+    const light = smooth(im / .44);
+    const steerAmount = water ? 1 : upright ? .55 + .45 * light : this.grounded ? .42 + .58 * light : im;
+    const pivot = sp > .01 ? smooth(-forwardSpeed / sp) : 0;
+    this.trackBackhandGesture(dirx, dirz, im, dt);
+    // The committed arm/sword keeps its bearing while movement can still steer.
+    if (this.thrustT > 0) this.yaw = this.strikeYaw;
+    else if (moving) {
+      const rate = this.charging ? 14 : upright ? 16 + 6 * pivot : 9 + 3 * pivot;
+      this.yaw = angleApproach(this.yaw, yawOf(ix, iz), rate * dt * steerAmount);
+    }
 
     // ── rev / brake ──
-    const braking = inp.charge && this.grounded && this.knockT <= 0 && !this.frozen;
+    const braking = !water && inp.charge && this.grounded && this.knockT <= 0 && !this.frozen;
     // braking comes first: the wind-up only starts once the torso has nearly stopped
     const canCharge = braking && !upright && this.caps.has('charge') && (this.charging || sp < 1.5);
     if (canCharge) {
@@ -200,14 +386,22 @@ export class Player {
       if (this.charge > 0.25 && !upright && !this.frozen) {
         const s = lerp(T.chargeMin, T.chargeMax, this.charge);
         v.x = Math.sin(this.yaw) * s; v.z = Math.cos(this.yaw) * s;
-        this.boostT = 0.5 + 0.6 * this.charge;
+        this.boostT = 0.5 + 0.8 * this.charge;
         emit('rev_go');
       }
       this.charge = 0;
     }
 
     // ── horizontal control ──
-    if (this.grounded) {
+    if (water) {
+      if (this.knockT <= 0) {
+        const speed = inp.charge ? 0 : 3.6;
+        const dx = ix * speed - v.x, dz = iz * speed - v.z;
+        const distance = hyp(dx, dz);
+        const amount = distance ? Math.min(1, 12 * dt / distance) : 0;
+        v.x += dx * amount; v.z += dz * amount;
+      }
+    } else if (this.grounded) {
       const speed = hyp(v.x, v.z);
       if (braking || !moving) {
         const drag = braking ? (upright ? T.uprightBrake : T.torsoBrake)
@@ -220,38 +414,31 @@ export class Player {
         // A rev keeps its carry after release. Less stick asks to slow a regular roll down.
         const overspeedDrag = this.boostT > 0 ? 1.5 : upright && !this.carryingRoll ? 14 : 4;
         const excess = Math.max(0, speed - maxSp - overspeedDrag * dt);
-        const target = excess > 0 && this.boostT > 0 ? maxSp + excess : maxSp * im + excess * im * im;
-        const along = v.x * dirx + v.z * dirz;
-        const across = v.x * dirz - v.z * dirx;
-        const speedRate = along < 0 || along > target
-          ? (upright ? T.uprightDecel : T.torsoDecel)
-          : (upright ? T.uprightAccel : T.torsoAccel);
-        const forward = approach(along, target, speedRate * dt);
-        const lateral = approach(across, 0, (upright ? T.uprightSteer : T.torsoSteer) * dt);
-        // Simultaneous acceleration and turning must never add speed above the current roll or stick target.
-        const next = hyp(forward, lateral);
-        const carry = next > 0 ? Math.min(1, Math.max(speed, target) / next) : 1;
-        v.x = (dirx * forward + dirz * lateral) * carry;
-        v.z = (dirz * forward - dirx * lateral) * carry;
+        const target = excess > 0 && this.boostT > 0 ? maxSp + excess : maxSp * demand + excess * demand * demand;
+        const steer = upright ? T.uprightSteer : T.torsoSteer;
+        const slow = upright ? lerp(T.uprightDecel, T.uprightPivot, pivot) : lerp(T.torsoDecel, T.torsoPivot, pivot);
+        // Legs bite immediately on the first push. The rolling torso builds speed on its old curve.
+        const push = upright ? T.uprightAccel * (1 + .35 * (1 - smooth(speed / 3))) : T.torsoAccel;
+        carve(v, dirx, dirz, speed, target, push, slow, steer * steerAmount, dt);
       }
       // rolling torsos pick up speed on slopes
       if (!upright && this.gny < 0.999 && !braking) {
         v.x += T.gravity * this.gny * this.gnx * dt;
         v.z += T.gravity * this.gny * this.gnz * dt;
       }
-    } else if (!this.gliding && (airRoll ? moving : im > 0.05)) {
-      const cap = Math.max(maxSp * im, sp);
-      const tx = dirx * cap, tz = dirz * cap;
-      const a = T.airAccel * dt * steerAmount;
-      const ddx = tx - v.x, ddz = tz - v.z;
-      const dl = hyp(ddx, ddz);
-      if (dl <= a) { v.x = tx; v.z = tz; } else { v.x += ddx / dl * a; v.z += ddz / dl * a; }
+    } else if (!this.gliding && moving) {
+      // Air steering redirects the launch. Pushing back spends speed, neutral coasts.
+      // Standing legs have a little more authority on descent for landing corrections.
+      const steer = upright ? T.uprightAirSteer + 3 * smooth(-v.y / 5) : T.torsoAirSteer;
+      const authority = upright ? light : im;
+      carve(v, dirx, dirz, sp, Math.max(maxSp * demand, sp), T.airAccel * authority,
+        steer * authority, steer * authority, dt);
     }
 
     // ── jump / extra jump ──
     let jumped = false;
     const canJump = this.health > 0 && !this.frozen && this.knockT <= 0;
-    if (!canJump) this.jumpBuf = 0;
+    if (!canJump || !dryJump || this.heelDescentT > 0) this.jumpBuf = 0;
     else if (inp.jump) this.jumpBuf = T.buffer;
     if (this.jumpBuf > 0) {
       if (this.grounded || this.coyote > 0) {
@@ -265,61 +452,64 @@ export class Player {
         emit('flap');
       }
     }
-    if (!inp.jumpHeld && v.y > 2.5 && !this.grounded) v.y -= 26 * dt; // short hop when released early
+    if (!water && !jumpHeld && v.y > 2.5 && !this.grounded) v.y -= 26 * dt; // short hop when released early
 
-    // ── thrust ──
-    const canPoke = this.caps.has('thrust') && this.knockT <= 0 && !this.frozen;
-    const startPoke = canPoke && this.thrustCd <= 0 && (inp.attack || this.pokeTicks > 0);
-    // Remember only a press. Facing, form, targets and occlusion are sampled when the strike starts.
-    if (!canPoke) this.cancelPendingPoke();
-    else if (startPoke) this.pokeTicks = 0;
-    else if (inp.attack && this.thrustCd <= T.thrustBufferTicks * dt) this.pokeTicks = T.thrustBufferTicks;
-    else if (this.pokeTicks > 0) this.pokeTicks--;
-    if (startPoke) {
-      this.carryingRoll = false;
-      this.strikeKind = this.backhandReady ? 'backhand' : 'poke';
-      this.thrustHit.clear();
-      if (this.strikeKind === 'backhand') {
-        this.backhandWindow = 0;
-        this.thrustT = AC_BACKHAND.duration; this.thrustCd = AC_BACKHAND.cooldown;
-        emit('ac_backhand');
-      } else {
-        const aimed = aim?.(this.yaw);
-        if (aimed !== undefined) this.yaw = aimed;
-        this.thrustT = T.thrustDuration; this.thrustCd = T.thrustCooldown;
-        this.backhandWindow = upright && this.caps.has('ac_backhand') ? AC_BACKHAND.window : 0;
-        const s = Math.max(sp, this.grounded ? (upright ? 7 : 8) : sp + 1.5);
-        v.x = Math.sin(this.yaw) * s; v.z = Math.cos(this.yaw) * s;
-        emit('thrust');
+    // Remember the press's selection. Poke still samples current facing and aim when it starts.
+    const fresh = canAttack && inp.attack && this.thrustCd <= T.thrustBufferTicks * dt;
+    let pressed: AttackChoice | null = null;
+    if (fresh) {
+      if (this.backhandReady && (this.classicStrikeChain || this.backhandGesture)) {
+        pressed = { kind: 'backhand', side: this.backhandGesture?.side ?? 1 };
       }
+      else if (im <= HEEL_DROP.neutralMax && this.canHeelDrop(cols, dryJump, jumpHeld)) pressed = { kind: 'heel_drop' };
+      else pressed = { kind: 'poke' };
+    }
+    let attack = canAttack && this.thrustCd <= 0 ? pressed ?? this.bufferedStrike : null;
+    if (attack) {
+      this.clearBufferedStrike();
+      if (attack.kind !== 'poke' && receivesPoke?.({
+        candidate: attack.kind, manualYaw: this.yaw, origin: pokeOrigin(this.pos, upright),
+      })) attack = { kind: 'poke' };
+      const stillFits = attack.kind === 'poke'
+        || (attack.kind === 'backhand' && this.backhandReady)
+        || (attack.kind === 'heel_drop' && this.canHeelDrop(cols, dryJump, jumpHeld));
+      if (stillFits) {
+        this.carryingRoll = false;
+        this.startStrike(attack, !!water, sp, emit, aim);
+      }
+    } else if (pressed) {
+      this.bufferedStrike = pressed;
+      this.pokeTicks = T.thrustBufferTicks;
+    } else if (this.pokeTicks > 0 && --this.pokeTicks === 0) {
+      this.clearBufferedStrike();
     }
 
     // ── glide ──
     // an updraft may push a glider upward, so rising is only disallowed outside one
-    const canGlide = upright && this.caps.has('glide') && !this.grounded && inp.jumpHeld && (v.y <= 0 || (this.gliding && this.inUpdraft))
-      && (this.glideT < T.glideTime || this.inUpdraft) && this.knockT <= 0 && !jumped;
-    if (canGlide) {
+    const canGlide = upright && this.caps.has('glide') && !this.grounded && jumpHeld && (v.y <= 0 || (this.gliding && this.inUpdraft))
+      && (this.glideT < T.glideTime || this.inUpdraft) && this.knockT <= 0 && !jumped && this.heelDescentT <= 0;
+    if (water) {
+      this.rollOnLanding = false;
+      v.y = this.dive.verticalSpeed(v.y, canJump && previousDive?.volumeId === water.id && inp.jump, canJump && inp.jumpHeld, dt);
+    } else if (canGlide) {
       if (!this.gliding) { this.gliding = true; emit('glide'); }
       if (!this.inUpdraft) this.glideT += dt;
       const gx = im > 0.05 ? dirx : Math.sin(this.yaw), gz = im > 0.05 ? dirz : Math.cos(this.yaw);
       // Keep only velocity already travelling down the chosen line; banking or braking sheds it.
       const glideSpeed = this.carryingRoll ? Math.max(T.glideSpeed, forwardSpeed - 4 * dt) : T.glideSpeed;
-      const tx = gx * glideSpeed, tz = gz * glideSpeed;
-      const a = 10 * dt;
-      const ddx = tx - v.x, ddz = tz - v.z;
-      const dl = hyp(ddx, ddz);
-      if (dl <= a) { v.x = tx; v.z = tz; } else { v.x += ddx / dl * a; v.z += ddz / dl * a; }
+      carve(v, gx, gz, hyp(v.x, v.z), glideSpeed, 10, 10, T.glideSteer, dt);
       if (this.inUpdraft) v.y = approach(v.y, 6, 30 * dt);
       else v.y = Math.max(v.y - T.gravity * 0.3 * dt, -T.glideFall);
     } else {
       if (this.gliding) { this.gliding = false; emit('glide_end'); }
       v.y -= T.gravity * dt;
-      if (v.y < -30) v.y = -30;
+      const terminal = this.heelDescentT > 0 ? -HEEL_DROP.maxFall : -30;
+      if (v.y < terminal) v.y = terminal;
     }
 
     // ── integrate + collide (two substeps) ──
     const wasGrounded = this.grounded;
-    const stick = wasGrounded && !jumped && v.y <= 0;
+    const stick = !water && wasGrounded && !jumped && v.y <= 0;
     if (stick) v.y = -(hyp(v.x, v.z) * 0.9 + 2);
     const fallSpeed = -v.y;
     let ground = false, gnx = 0, gny = 1, gnz = 0;
@@ -328,7 +518,10 @@ export class Player {
     const walkNy = wasGrounded && !jumped ? 0.35 : T.walkNy;
     const sub = 2, h = dt / sub;
     for (let s = 0; s < sub; s++) {
+      const previousY = this.pos.y;
       this.pos.x += v.x * h; this.pos.y += v.y * h; this.pos.z += v.z * h;
+      if (water && this.diveAdapter?.volumeAt(this.pos.x, this.pos.z)?.id === water.id
+        && boundDiveDepth(water, previousY, this.pos, v, this.r)) ground = true;
       for (let it = 0; it < 2; it++) {
         for (let i = 0; i < cols.length; i++) {
           const c = cols[i];
@@ -354,9 +547,44 @@ export class Player {
         }
       }
     }
+    if (stick && !ground && v.y <= 0) {
+      // Follow a shallow descending seam only while the foot centre still has a
+      // walkable support. Never magnetize a jump to a lip or reach across a gap.
+      const feet = this.pos.y - this.r;
+      const floor = surfaceBelow(cols, this.pos.x, feet, this.pos.z, T.stepUp, _n);
+      if (floor !== null && _n.y > T.walkNy) {
+        const center = floor + this.r / _n.y;
+        const drop = this.pos.y - center;
+        if (drop >= 0 && drop <= .09 && this.prev.y - center <= T.stepUp
+          && !sphereBlocked(cols, this.pos.x, center, this.pos.z, this.r - .002)
+          && (!upright || !sphereBlocked(cols, this.pos.x, center + T.headUp, this.pos.z, this.r - .002))) {
+          this.pos.y = center;
+          v.y = 0;
+          ground = true; gnx = _n.x; gny = _n.y; gnz = _n.z;
+        }
+      }
+    }
     if (ground) {
+      this.coyote = 0;
+      if (!wasGrounded && !water && this.heelDescentT > 0) {
+        // Resolve only on the first dry landing. A drop that runs past the floor is an ordinary fall.
+        const volume = this.diveAdapter?.volumeAt(this.pos.x, this.pos.z);
+        const submerged = volume && this.pos.y >= volume.bottomY && this.pos.y <= volume.surfaceY;
+        this.heelDescentT = 0;
+        if (!submerged) {
+          this.strikeYaw = this.yaw;
+          this.heelLanding = v3(this.pos.x, this.pos.y - this.r, this.pos.z);
+          this.heelImpactT = HEEL_DROP.impactTime;
+          this.landSquash = 1;
+          emit('heel_land');
+        }
+      }
       if (!wasGrounded) {
-        if (fallSpeed > 5 && this.airTime > 0.15) {
+        // The last buffered tick may coincide with touchdown. Keep that press for
+        // the next motor step so the real landing, pads and triggers resolve first.
+        if (this.jumpBuf > 0 && dryJump && canJump) this.jumpBuf = Math.max(this.jumpBuf, dt * 2);
+        this.landedGliding = this.gliding;
+        if (!water && fallSpeed > 5 && this.airTime > 0.15) {
           if (this.rollOnLanding && !inp.charge && im >= 0.5) {
             // A moving jump can land in a roll. Use the post-collision direction and cap at normal roll speed.
             const speed = hyp(v.x, v.z);
@@ -365,7 +593,8 @@ export class Player {
               v.x *= carry; v.z *= carry;
             }
           }
-          emit('land'); this.landSquash = 1;
+          if (this.heelImpactT <= 0) emit('land');
+          this.landSquash = 1;
         }
         this.airJumps = 0; this.glideT = 0;
         if (this.gliding) { this.gliding = false; emit('glide_end'); }
@@ -374,12 +603,27 @@ export class Player {
       this.grounded = true; this.gnx = gnx; this.gny = gny; this.gnz = gnz;
       this.airTime = 0;
     } else {
-      if (wasGrounded) {
-        if (!jumped) { v.y = 0; this.coyote = T.coyote; }
+      if (wasGrounded && !water) {
+        if (!jumped) {
+          // Ground adhesion should not spend jump height on the first frame over a gap.
+          // Restore only a free pose. Low exits still obey the standing head clearance.
+          if (stick && v.y < 0 && this.pos.y < this.prev.y
+            && !sphereBlocked(cols, this.pos.x, this.prev.y, this.pos.z, this.r - .002)
+            && (!upright || !sphereBlocked(cols, this.pos.x, this.prev.y + T.headUp, this.pos.z, this.r - .002))) {
+            this.pos.y = this.prev.y;
+          }
+          v.y = 0; this.coyote = T.coyote;
+        }
       }
       this.grounded = false; this.gnx = 0; this.gny = 1; this.gnz = 0;
       this.airTime += dt;
     }
-    if (!upright) this.rollPhase += hyp(this.pos.x - this.prev.x, this.pos.z - this.prev.z) / this.r;
+    if (water) this.dive.updateVolume(this.diveAdapter, this.pos, this.r, false, inp.jumpHeld || this.frozen);
+    const travel = hyp(this.pos.x - this.prev.x, this.pos.z - this.prev.z);
+    if (!upright) this.rollPhase += travel / this.r;
+    const walking = upright && wasGrounded && ground && !water && canJump && !braking
+      && this.thrustT <= 0 && this.heelImpactT <= 0;
+    this.motion.resolve(dt, initialX, initialZ, v, travel, walking,
+      ground && !wasGrounded && !water && canJump ? fallSpeed : 0, emit);
   }
 }

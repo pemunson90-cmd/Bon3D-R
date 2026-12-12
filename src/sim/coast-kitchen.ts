@@ -5,6 +5,9 @@ import { appendCoastGalley, CK_GALLEY } from './coast-galley';
 import { makeTerrain, makeBox } from './colliders';
 import { createTerrain, terrainFace } from './terrain';
 import { v3 } from './math';
+import { COAST_BALLAST_COURSE } from './coast-ballast-course';
+import { appendCoastReceivingAnnex } from './coast-receiving-annex';
+import { appendCoastSalvage, COAST_SALVAGE } from './coast-salvage';
 
 // One authored physical site. All durable state uses the existing level contracts.
 export const CK = {
@@ -18,19 +21,60 @@ export const CK_WRECK_GRIP: GripTarget = {
   id: 'ck_wreck_drawbar', label: 'Take the wreck-deck drawbar', start: v3(1339, 0, 319), axis: v3(0, 0, 1), length: 4,
   flag: CK.tow, reward: 'The salvage deck is pinned across the basin. The wreck and the first landing now share a permanent towpath.',
 };
+export const CHEF_BASTE = { id: 'ck_cook', name: 'Chef Baste', x: 1284, y: 6, z: 296, yaw: -1.0, kind: 'cook' } as const;
+export const CHEF_HEAD_Y = 2.04;
+export const CHEF_BASTE_DIALOGUE_FOCUS = {
+  face: v3(CHEF_BASTE.x, CHEF_BASTE.y + CHEF_HEAD_Y, CHEF_BASTE.z),
+  yaw: -Math.PI / 2,
+} as const;
 export const CK_RESIDENTS = [
   { id: 'ck_crab', name: 'Mrs. Clack, long-stay guest', x: 1133, y: 0, z: 274, yaw: 0.8, kind: 'crab' },
   { id: 'ck_porter', name: 'Ludo, breakfast porter', x: 1127, y: 0, z: 262, yaw: 1.0, kind: 'porter' },
   { id: 'ck_souse', name: 'Souse, cold-store attendant', x: 1372, y: 0, z: 394, yaw: -.8, kind: 'pickle' },
   { id: 'ck_salvager', name: 'Wreck salvager', x: 1332, y: 0, z: 326, yaw: .6, kind: 'eel' },
-  { id: 'ck_cook', name: 'Chef Baste', x: 1284, y: 6, z: 296, yaw: -1.0, kind: 'cook' },
+  CHEF_BASTE,
 ] as const;
 
+// Cross-sections follow the four-metre shore grid, from the hotel apron to the court.
+const supplyGrade = [
+  { x: 1152, y: 0, z: 292 }, { x: 1160, y: .35, z: 292 },
+  { x: 1168, y: 1.1, z: 296 }, { x: 1176, y: 1.95, z: 296 },
+  { x: 1184, y: 2.9, z: 300 }, { x: 1192, y: 3.95, z: 304 },
+  { x: 1200, y: 5, z: 308 }, { x: 1208, y: 5.94, z: 308 },
+];
+
+function supplySection(x: number) {
+  const next = supplyGrade.findIndex(section => section.x > x);
+  const a = supplyGrade[next - 1], b = supplyGrade[next];
+  const t = (x - a.x) / (b.x - a.x);
+  return { y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t };
+}
+
 export function coastHeight(x: number, z: number) {
-  // The public delivery road curves around the cliff; the shore remains broad and low.
   const east = Math.max(0, Math.min(1, (x - 1168) / 42));
   const bank = Math.max(0, Math.min(1, (z - 272) / 23));
-  return 6 * east * bank;
+  const shore = 6 * east * bank;
+  const first = supplyGrade[0], last = supplyGrade[supplyGrade.length - 1];
+  // The court slab owns its finished surface. Keep the buried shore mesh clear of it.
+  if (x === last.x && Math.abs(z - last.z) <= 8) return last.y;
+  if (x >= last.x && z >= 288 && z <= 316) return Math.min(shore, last.y);
+  if (x < first.x || x >= last.x) return shore;
+
+  const section = supplySection(x);
+  const offset = z - section.z;
+  // The low shoulder catches a wide turn, then grades back into the walkable shore.
+  const camber = Math.min(1, (x - first.x) / 16, (last.x - x) / 12);
+  const bed = section.y + Math.max(-.5, Math.min(.74, offset * .105)) * camber;
+  const blend = Math.max(0, Math.min(1, (12 - Math.abs(offset)) / 4));
+  return shore + (bed - shore) * blend;
+}
+
+export const CK_SUPPLY_EDGE_MARKS = supplyGrade.slice(1, -1).map(({ x, z }) =>
+  v3(x, coastHeight(x, z + 4), z + 4));
+
+function supplyWaypoint(x: number, lift = 0) {
+  const { z } = supplySection(x);
+  return v3(x, coastHeight(x, z) + lift, z);
 }
 
 export function coastKitchenObjective(flags: ReadonlySet<string>, caps: ReadonlySet<string>) {
@@ -47,6 +91,7 @@ export function coastKitchenObjective(flags: ReadonlySet<string>, caps: Readonly
   if (!flags.has(CK.wreck) && wing && heart) return 'The wreck salvager waits through the low shore hatch east of the hotel. Fold through the hull, catch the vent across its broken deck, then pull the high pink ring to free the baggage net.';
   if (!wing || !heart) return 'The coast work available to your current body is done. Take the guest launch to Necropolis and continue the Franken Line reunions. Return with the Bone Wing and Heart On for the high hotel road and ferry salvage.';
   if (!flags.has(CK.tow)) return 'The coast and kitchen services are restored. Original arms can still draw the wreck towpath across its basin. The guest launch returns to Necropolis; finite shelf and tide rewards remain yours to find.';
+  if (!flags.has(COAST_SALVAGE.done)) return 'Follow the tide shelf west to the loading board. The brass grade leads to a submerged cradle, and the pale grade climbs back to receiving.';
   return 'The working coast routes stay open. The guest launch returns to Necropolis; any remaining shelf, tide and cave rewards are yours to find.';
 }
 
@@ -78,6 +123,9 @@ export function coastKitchenLines(id: string, flags: ReadonlySet<string>): strin
     'The net is clear. Three suitcases, a bent parasol, and a guest who insists he booked a submerged room. The shore hatch on the far landing is open for us both.',
     flags.has(CK.tow) ? 'And the deck is pinned across the basin. That short line moves the salvage back to the landing without another trip through the hull.' : 'Those two handholds at this landing draw the old deck across the basin. Bring your original arms and we can stop taking the long way round.',
   ];
+  if (id === COAST_SALVAGE.board && flags.has(COAST_SALVAGE.done)) return [
+    'The crate is in the receiving rack. Follow the boardwalk west to Weights & Claims. Its screen is open and the berth slats are on the gauge. The high catch is still out in the basin.',
+  ];
   return coastHotelLines(id, flags);
 }
 
@@ -107,7 +155,9 @@ export function appendCoastKitchen(level: Level, b: Builder) {
   for (let x = 1104; x < 1224; x += 4) for (let z = 244; z < 320; z += 4) {
     const a = v3(x, coastHeight(x, z), z), c = v3(x + 4, coastHeight(x + 4, z + 4), z + 4);
     const east = v3(x + 4, coastHeight(x + 4, z), z), south = v3(x, coastHeight(x, z + 4), z + 4);
-    const mat = z < 272 ? 'ck_sand' : Math.abs(z - 294) < 5 ? 'dirt' : 'arena';
+    const onGrade = x >= supplyGrade[0].x && x < supplyGrade[supplyGrade.length - 1].x;
+    const offset = onGrade ? z + 2 - supplySection(x + 2).z : Infinity;
+    const mat = z < 272 ? 'ck_sand' : Math.abs(offset) <= 4 ? 'dirt' : offset < -4 && offset >= -8 ? 'stone' : 'arena';
     terrainFace(land, a, south, c, mat); terrainFace(land, a, c, east, mat);
   }
   const perimeter = [v3(1104, 0, 244), v3(1224, 6, 244), v3(1224, 6, 320), v3(1104, 0, 320)];
@@ -126,6 +176,26 @@ export function appendCoastKitchen(level: Level, b: Builder) {
   // The tide shelf is solid, shallow and has an obvious walk-out slope. No swim ability is invented.
   floor('tide_shelf', 1112, 232, 1175, 244, -2, 7, 'stone');
   ramp('tide_walkout', 1144, -2, 238, 1144, .06, 249, 7, 'ck_sand');
+  appendCoastSalvage(level, b, CK.zone);
+  appendCoastReceivingAnnex(level, b);
+
+  // The practice cut projects seaward from the shelf. Its north mouth stays open.
+  const { volume, entry, walkOut, wall } = COAST_BALLAST_COURSE;
+  const { minX, maxX, minZ, maxZ, floorY } = volume;
+  const width = maxX - minX;
+  const depth = maxZ - minZ;
+  const centerX = (minX + maxX) / 2;
+  const wallHeight = wall.topY - floorY + .4;
+  const wallY = wall.topY - wallHeight / 2;
+  floor('ballast_bed', minX, minZ, maxX, walkOut.startZ, floorY, 1.1, 'ck_sand');
+  ramp('ballast_walkout', centerX, floorY, walkOut.startZ, centerX, walkOut.endY, walkOut.endZ, width, 'cobble');
+  for (const [side, x] of [['west', minX - wall.thickness / 2], ['east', maxX + wall.thickness / 2]] as const) {
+    box('ballast_wall_' + side, x, wallY, (minZ + maxZ) / 2, wall.thickness / 2, wallHeight / 2, depth / 2, 'stone');
+  }
+  box('ballast_wall_sea', centerX, wallY, minZ - wall.thickness / 2, width / 2 + wall.thickness, wallHeight / 2, wall.thickness / 2, 'stone');
+  sign('ballast_cut', entry.pos.x - 5.3, entry.pos.y, entry.pos.z, 'BALLAST PRACTICE', [
+    'The shallow cut starts beside the brass weights. Follow the pale bands up the slope to walk back onto the tide shelf.',
+  ]);
   for (const [i, x, z, r] of [[0, 1122, 239, 2], [1, 1158, 237, 2.6], [2, 1171, 244, 2.3]]) {
     const c = b.cyl(x, -.4, z, r, 4, 'rock', 'ck_tide_rock_' + i); c.slab = .5;
   }
@@ -137,9 +207,7 @@ export function appendCoastKitchen(level: Level, b: Builder) {
     b.prop('shopsign', x, 2.25, 287.25, Math.PI, .7, { text: x === 1133 ? 'OCCUPIED SINCE 1998' : 'SEA VIEW / CLOUD INCLUDED' });
     box('room_step_' + x, x, .35, 286.8, 1.4, .35, .7, 'stone');
   }
-  // The main service road climbs the north side. It is useful in both body forms.
-  ramp('cliff_first', 1160, .02, 293, 1191, 3.8, 306, 7, 'dirt');
-  ramp('cliff_second', 1190, 3.8, 306, 1208, 6.08, 306, 7, 'dirt');
+  // The supply grade meets the court directly. Its road and shoulders are part of the shore mesh.
   floor('service_court', 1208, 288, 1244, 316, 6, 4, 'cobble');
   box('cliff_back', 1207, 10, 319.5, 15, 5, .8, 'rock');
   b.prop('shopsign', 1218, 9, 315.6, Math.PI, 1.1, { text: 'BONE APPETIT / STAFF & STOCK' });
@@ -205,7 +273,7 @@ export function appendCoastKitchen(level: Level, b: Builder) {
       reward: 'Chef Baste sends the guest lift into service. Its two stops link the shore with the kitchen court permanently.',
       stages: [
         { pos: v3(1128, 0, 266), radius: 1.5 }, { pos: v3(1146, 0, 255), radius: 2.2, grounded: true },
-        { pos: v3(1160, 0, 293), radius: 2.2, form: 'torso' }, { pos: v3(1190, 3.7, 306), radius: 2.3 },
+        { pos: supplyWaypoint(1160), radius: 2.2, form: 'torso' }, { pos: supplyWaypoint(1192), radius: 2.3 },
         { pos: v3(1220, 6, 308), radius: 2.3, form: 'upright' }, { pos: v3(1257, 10, 284), radius: 2 },
         { pos: v3(1268, 10, 283.5), radius: 1.3, form: 'torso', grounded: true },
         { pos: v3(1291, 10, 284), radius: 1.8, form: 'upright', grounded: true },
@@ -230,7 +298,8 @@ export function appendCoastKitchen(level: Level, b: Builder) {
   pickup('tide_fragment', 1122, .5, 239);
   pickup('roof_fragment', 1201, 22, 302);
   pickup('kitchen_fragment', 1262, 11, 281);
-  pickup('cliff_fragment', 1192, 5, 306);
+  const cliffFragment = supplyWaypoint(1192, 1);
+  pickup('cliff_fragment', cliffFragment.x, cliffFragment.y, cliffFragment.z);
   level.checkpoints.push(
     { id: 'ck_cp_shore', pos: CK.shore, yaw: Math.PI / 2, name: 'Dead Sea Resort / Guest Landing' },
     { id: 'ck_cp_kitchen', pos: CK.kitchen, yaw: Math.PI / 2, name: 'Bone Appetit / Service Court' },
@@ -249,7 +318,7 @@ export function appendCoastKitchen(level: Level, b: Builder) {
   sign('porter_talk', 1125.3, 0, 262, 'Ludo, breakfast porter', ['The guests ordered breakfast in bed. Then they took the beds into the sea. We have stopped asking.', 'Try the covered-tray marker beside me. Get it past the hotel, up the cliff road, through the kitchen dish rack and onto the serving counter. The chef will restart our guest lift.']);
   sign('crab_talk', 1131.2, 0, 274, 'Mrs. Clack', ['My old shell had a sea view. This one has room service. The housing market has finally done something for crustaceans.', 'Someone stole the artificial sun. Good. Check my shade cloth along those hotel steps and I will lend you the private veranda hatch.']);
   sign('cook_talk', 1282.3, 6, 296, 'Chef Baste', ['A skeleton carrying breakfast? Please keep the lid on. The soup staff are already taking measurements.', 'The broad board is prep. Fold through the dish rack, then stand at the far serving counter. The burner plates need a separate inspection between steam bursts.']);
-  sign('cliff_way', 1160, 0, 290, 'PUBLIC CLIFF ROAD', ['The wide ramp climbs east to the service courtyard. The kitchen roof and coast wind are above it.', 'No specialist swimming bone is needed here. The pale tide shelf has a walk-out ramp back to this shore.']);
+  sign('cliff_way', 1160, coastHeight(1160, 288), 288, 'PUBLIC CLIFF ROAD', ['Follow the packed road uphill to the service courtyard. If you drift wide, the stone shoulder gives you room to turn back onto the road.', 'No specialist swimming bone is needed here. The pale tide shelf has a walk-out ramp back to this shore.']);
   sign('kitchen_way', 1246, 6, 295, 'STAFF / STOCK / GUESTS', ['The bread ramp climbs to prep and the dish rack. The floor catches missed counter jumps. Before the Wing, take the far pantry ramp back to the serving counter. The long ramp against the west wall reaches the roof.', 'Every route returns to the service courtyard. The guest lift and lower service cage become permanent shortcuts when earned.']);
   for (const [i, x] of [1280, 1285, 1290].entries()) {
     const c = b.cyl(x, 10.2, 307.5, 1.55, 2.7, 'iron', 'ck_pot_' + i); c.hidden = true;

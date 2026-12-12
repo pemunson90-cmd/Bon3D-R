@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu';
 import type {Game} from '../sim/game';
-import {GB_HAUL,GB_ALIGNED,GB_CANTEEN,GB_WEIGHT,GB_PORTER,GB_OBSERVER,GB_COOK} from '../sim/great-beyond';
+import {GB_HAUL,GB_ALIGNED,GB_CANTEEN,GB_WEIGHT,GB_PORTER,GB_OBSERVER,GB_COOK,GB_BALLAST_MARKS} from '../sim/great-beyond';
 import {at,box,cyl,sph,torus,cone,merge} from './geo';
 import {GbFinaleView} from './great-beyond-finale';
 const ivory=0xf0e4c5,ink=0x353847,copper=0xb27a49,blue=0x607e8d;
@@ -51,6 +51,10 @@ export class GreatBeyondView {
     }
     this.hauler.add(new THREE.Mesh(merge([at(box(1.5,.65,.38,copper),0,.45,0),...[-.48,.48].map(x=>at(torus(.22,.06,ivory),x,1.13,.02))]),mat));
     this.group.add(this.hauler,new THREE.Mesh(merge(parts),mat));
+    const ballastRivets = GB_BALLAST_MARKS.map(({ x, y, z }) =>
+      at(cyl(.13, .17, .16, 8, copper), x, y, z)
+    );
+    this.group.add(new THREE.Mesh(merge(ballastRivets), mat));
     const c=game.level.rootWalks.find(w=>w.flag===GB_HAUL)!.col;
     this.bridge=new THREE.Mesh(box(c.h.x*2,c.h.y*2,c.h.z*2,blue),mat);this.bridge.position.set(c.c.x,c.c.y,c.c.z);this.bridge.rotation.set(c.pitch,c.yaw,0,'YXZ');this.group.add(this.bridge);
     const barrel=new THREE.Mesh(merge([at(cyl(.9,.66,7.5,14,blue),0,0,0,Math.PI/2),at(torus(.91,.14,copper),0,0,3.8),at(torus(.67,.12,copper),0,0,-3.8),at(cyl(.7,.7,.08,16,0xb2d2d0),0,0,3.84,Math.PI/2)]),mat);

@@ -34,6 +34,7 @@ export interface AudioScene {
   zone: string;
   boss: string | null;
   reunited: boolean;
+  coastGalley?: boolean;
 }
 
 /** Keep preview 1's cue priority and compositions; only trim the mix for the current activity. */
@@ -45,9 +46,12 @@ export function audioCue(s: AudioScene): { track: string; level: number } {
   else if (s.mode === 'rail') track = 'rail';
   else if (s.mode === 'complete') track = 'reunion';
   else switch (s.zone) {
+    case 'ck_pair': track = s.coastGalley ? 'bone_appetit_galley' : 'resort_shore'; break;
+    case 'hn_heights': track = 'heights_ridge'; break;
+    case 'hn_nile': case 'hn_linen': track = 'de_nile_interior'; break;
     case 'town': case 'yard': case 'pub': case 'civic': case 'financial': case 'counting': case 'office': track = 'town'; break;
     case 'si_scareground': case 'commons': track = 'arena'; break;
-    case 'ac_grove': case 'tributary':
+    case 'wood_split_rock_mill': case 'wood_timber_country': case 'ac_grove': case 'tributary':
     case 'attic': track = 'hollow'; break;
     case 'si_factory': case 'industrial': case 'works': case 'belfry': case 'terraces': track = 'works'; break;
     case 'hollow': case 'threshold': track = s.reunited ? 'reunion' : 'hollow'; break;

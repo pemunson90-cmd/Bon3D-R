@@ -1,3 +1,4 @@
+import { deadEndBuildingProp } from './dead-end-region-buildings';
 // Decorative props, all built from primitives in code and merged into the static batches.
 import * as THREE from 'three/webgpu';
 import { box, cyl, sph, cone, torus, plane, at, merge, shade } from './geo';
@@ -28,6 +29,7 @@ export interface PropCtx {
   spinners: Spinner[];
   emitters: Emitter[];
   vcMat: THREE.Material;
+  signs?: ReadingSigns;
 }
 
 /** Flat text board (unlit so it stays readable at night). `yaw` faces the text along (sin yaw, cos yaw). */
@@ -61,6 +63,7 @@ function gearGeo(r: number, color: number): THREE.BufferGeometry {
 export function buildProp(ctx: PropCtx, p: PropDef) {
   const { b } = ctx;
   const add = (parts: THREE.BufferGeometry[], mat = 'vc') => b.add(mat, merge(parts), p.x, p.y, p.z, p.yaw, p.s);
+  const workshop = deadEndBuildingProp(p.type); if (workshop) { add(workshop); return; }
   const beyond = gbProp(p.type); if (beyond) { add(beyond); return; }
   const heightsNile = hnProp(p.type);
   if (heightsNile) { add(heightsNile); return; }
@@ -114,6 +117,7 @@ export function buildProp(ctx: PropCtx, p: PropDef) {
       break;
     }
     case 'sign': {
+      if (ctx.signs) { ctx.signs.add(ctx,p); break; }
       add([at(cyl(0.07, 0.09, 1.5, 6, C.dwood), 0, 0.75, 0), at(box(1.6, 0.62, 0.08, C.wood), 0, 1.3, 0)]);
       textBoard(ctx, p.text ?? '', p.x, p.y + 1.3, p.z, p.yaw, 1.5, 0.52, { tw: 256, th: 88 });
       break;
@@ -371,4 +375,58 @@ export function buildProp(ctx: PropCtx, p: PropDef) {
     }
   }
   void plane;
+}
+
+// Only free-standing reading signs can fade. A signboard between the eye and
+// Bon must yield immediately, including the post and text on its reverse.
+export class ReadingSigns {
+  private boards: { group: THREE.Group; ink: THREE.Material; wood: THREE.Material; inverse: THREE.Matrix4 }[] = [];
+  private ray = new THREE.Ray();
+  private target = new THREE.Vector3();
+  private hit = new THREE.Vector3();
+  private plank = new THREE.Box3(new THREE.Vector3(-1,.81,-.26),new THREE.Vector3(1,1.79,.26));
+  private post = new THREE.Box3(new THREE.Vector3(-.28,0,-.26),new THREE.Vector3(.28,1.17,.26));
+
+  add(ctx: PropCtx, p: PropDef) {
+    const group = new THREE.Group();
+    group.position.set(p.x,p.y,p.z);
+    group.rotation.y = p.yaw;
+    const wood = new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false});
+    const parts = [at(cyl(.07,.09,1.58,6,0x7b4f31,C.dwood),0,.79),
+      at(box(1.62,.64,.08,0x956a42,C.dwood),0,1.3),
+      at(cyl(.1,.105,.12,6,C.copper),0,.91)];
+    for (const s of [-1,1]) {
+      parts.push(at(box(.068,.66,.102,C.copper),s*.78,1.3));
+      for (const y of [1.06,1.54]) parts.push(at(sph(.036,C.gold),s*.78,y,.056));
+    }
+    const frame = new THREE.Mesh(merge(parts),wood);
+    group.add(frame);
+    const label = textBoard({...ctx,scene:group},p.text ?? '',0,1.3,0,0,1.5,.52,{tw:384,th:132});
+    label.material.transparent = true;
+    label.material.depthWrite = false;
+    for (const face of group.children) face.renderOrder = face===frame ? 0 : 1;
+    ctx.scene.add(group);
+    group.updateMatrix();
+    this.boards.push({group,ink:label.material,wood,inverse:group.matrix.clone().invert()});
+  }
+
+  update(eye: THREE.Vector3, hero: THREE.Vector3, active: boolean, dt: number, far: number) {
+    const {ray,hit,target} = this;
+    for (const b of this.boards) {
+      const dist = eye.distanceToSquared(b.group.position);
+      b.group.visible = dist < (far+3)**2;
+      if (!b.group.visible) continue;
+      let blocks = false;
+      if (active && dist < 18*18) {
+        ray.origin.copy(eye).applyMatrix4(b.inverse);
+        target.copy(hero).applyMatrix4(b.inverse);
+        ray.direction.subVectors(target,ray.origin);
+        const length = ray.direction.lengthSq();
+        ray.direction.normalize();
+        blocks = (!!ray.intersectBox(this.plank,hit) && hit.distanceToSquared(ray.origin)<length)
+          || (!!ray.intersectBox(this.post,hit) && hit.distanceToSquared(ray.origin)<length);
+      }
+      b.wood.opacity = b.ink.opacity = blocks ? .16 : active ? Math.min(1,b.ink.opacity+dt*5) : 1;
+    }
+  }
 }
