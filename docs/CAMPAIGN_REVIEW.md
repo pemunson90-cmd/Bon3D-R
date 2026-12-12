@@ -26,6 +26,8 @@ Evidence for the inventory is the level, interiors, commons, inspection definiti
 
 ## Repeat the opening replay
 
+Archived 12 December 2026 under Pat's 9 December test rule: `tests/route.test.ts`, `scripts/review-campaign.mjs` and the `review:campaign` script now sit in `Scrap/test-purge-20261212/`, so the commands below are history. The one kept launch check is listed in [the delivery inventory](TEST_INVENTORY.md).
+
 Use Node 24, the locked development dependencies, Chrome and a local installation of `playwright-core`. The review driver uses `LAB_PLAYWRIGHT` when the browser library is outside the checkout. It opens the packed file offline in a disposable browser profile. On this MetaWeave worktree use the following PowerShell commands. Generate the critical-path tape when it is missing or the route has changed.
 
 ```powershell

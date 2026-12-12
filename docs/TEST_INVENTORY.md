@@ -1,5 +1,25 @@
 # Delivery test inventory
 
+## Current inventory, 12 December 2026
+
+Pat's 9 December rule: "I want the literal actual bare minimum amount of testing." Tests must be audited before every run, and duplicate, redundant and prove-a-point tests go to the archive with a reason. Saves are not tested unless Pat asks, except backing out and resuming in the same build.
+
+Audit on `design/master-layout-20261202` at `c87b4841`, static only; nothing was run.
+
+- **Kept, one check:** `scripts/review-connected-entry.mjs`. It opens a packed build offline in Chrome, fails on any page error or network request, then reloads and presses Continue on a seeded save. It is the smallest existing launch check and also covers resume in the same build. It needs `review-approval.mjs` and a local Playwright Core (`LAB_PLAYWRIGHT`). It currently points at `build/Bon3D-R-Connected-Playtest-20261202.html`, not the newest candidate, and writes screenshots into `docs/qa/connected-review/final-entry/`.
+- **Kept plumbing, not tests:** `scripts/run-approved.mjs`, `scripts/review-approval.mjs`, `scripts/require-test-approval.cjs` and `scripts/test-approval-setup.mjs`. `vite.config.ts` imports the last two, so moving them would break the build.
+- **Active Vitest files: 0.** All 40 test files, the five helpers in `tests/`, 13 review scripts, `tape.mjs`, `save-audit.config.mjs` and `audit-connected-source.py` moved to `Scrap/test-purge-20261212/` under their original paths. `Scrap/test-purge-20261212/WHY.md` gives one reason per file.
+
+After Pat's actual approval for a deliverable, run the kept check with:
+
+`PAT_TEST_APPROVED=1 npm run review:entry`
+
+`npm run build`, `npm run single`, `npm run dev` and `npm run deploy` are production tools, not tests. `check` and `typecheck` are optional type diagnostics, never gates.
+
+Everything below is history from before 12 December. Its file table and commands describe files that are now archived.
+
+## History before 12 December
+
 Lane merge update, 9 December 2026: **40 retained opt-in Vitest source files**. The merge of
 lanes A and C adds `tests/core-defects-laneA.test.ts`, `tests/save-persistence.test.ts` and
 `tests/save-journey.test.ts`, plus the save audit helpers `tests/save-audit.ts`,

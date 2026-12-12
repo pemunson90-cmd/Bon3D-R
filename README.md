@@ -51,7 +51,7 @@ Use the committed lockfile for dependencies. No dependency version was changed b
 | `npm run single` | Build and pack the named Campaign04 HTML |
 | `npm run typecheck` / `npm run check` | Optional type diagnostics; not an edit or commit gate |
 
-The packer preserves a named candidate: identical bytes may be reproduced, but a different result needs a new build identity, profile and filename. Packaging is separate from testing. **Pat must approve any testing before it begins.** [The delivery inventory](docs/TEST_INVENTORY.md) explains exact opt-in scopes. No default suite, watch loop or automatic test hooks are permitted. Deployment requires its own authorization.
+The packer preserves a named candidate: identical bytes may be reproduced, but a different result needs a new build identity, profile and filename. Packaging is separate from testing. **Pat must approve any testing before it begins.** [The delivery inventory](docs/TEST_INVENTORY.md) names the one kept launch check, `npm run review:entry`; every other test is archived under `Scrap/test-purge-20261212/`. No default suite, watch loop or automatic test hooks are permitted. Deployment requires its own authorization.
 
 ## Source and project records
 
@@ -63,8 +63,7 @@ The packer preserves a named candidate: identical bytes may be reproduced, but a
 | `src/input/` | Keyboard, controller and touch action layer |
 | `src/ui/` | Menus, HUD, settings, journal and graphics recovery |
 | `src/audio/` | Synthesized music, effects and context mixing |
-| `scripts/` | Packaging and explicitly selected review entrypoints |
-| `tests/` | Preserved opt-in checks, not a mandatory production step |
+| `scripts/` | Packaging, the one kept launch check and its approval runner |
 
 Start with [HANDOFF](docs/HANDOFF.md) and the [master board](docs/MASTER_TEAM_BOARD.md). The [PDD](docs/Bon3D-R_PDD_v0.4.md) owns requirements, [design baseline](DESIGN_BASELINE.md) describes assembled behavior, [decisions](DECISIONS.md) records implementation choices, [continuity](docs/CONTINUITY.md) distinguishes authored scenes from accepted canon, and [QA](QA_REPORT.md) separates source inspection, packaging and actual play evidence. [Licenses](LICENSES.md) records dependency and asset provenance.
 
