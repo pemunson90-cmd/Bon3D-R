@@ -1,2 +1,2 @@
 // Local connected candidate, independent of public deployment.
-export const BUILD_ID = 'Connected campaign 46 | 2026-12-12 | graphics and movement';
+export const BUILD_ID = 'Connected campaign 47 | 2026-12-12 | Muscle Memory';

@@ -3,6 +3,7 @@
 import { makeRegionalJourneyScore } from './regional-journey-score';
 import { GainFade } from './mix';
 import { makeRootSeat } from './root-seat';
+import { makeBoneFoley } from './bone-foley';
 
 const NOTE: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 function midi(tok: string): number {
@@ -136,6 +137,7 @@ export class AudioSys {
   private railActive = false; private nextClack: number | null = null;
   private suspended = false; private stopped = false; private suspending = false;
   private effects = new Map<AudioScheduledSourceNode, number>(); private speech = new Map<AudioScheduledSourceNode, number>();
+  private rollBeat: number | null = null;
   private revPhase = 0; private clackPhase = 0;
   private lastSfx: Record<string, number> = {};
   private r = 1;
@@ -225,6 +227,7 @@ export class AudioSys {
     if (this.ctx) this.musicScene.to(this.sceneLevel, this.ctx.currentTime, 0.25);
   }
   private resetMotion(seconds = 0) {
+    this.rollBeat = null;
     this.railActive = false; this.nextClack = null; this.clackPhase = this.revPhase = 0;
     if (!this.ctx) return;
     const t = this.ctx.currentTime;
@@ -368,7 +371,7 @@ export class AudioSys {
 
   // ───────────────────────── sound effects ─────────────────────────
   /** `gain` lets callers attenuate by distance. Rapid repeats of the same id are dropped. */
-  sfx(id: string, gain = 1) {
+  sfx(id: string, gain = 1, bones?: ReadonlySet<string>) {
     const ctx = this.ctx;
     if (!ctx || !this.running || this.vol.sfx === 0 || !Number.isFinite(gain) || gain <= 0.02) return;
     const t = ctx.currentTime + 0.005, b = this.sfxBus;
@@ -378,10 +381,13 @@ export class AudioSys {
     switch (id) {
       case 'foot_l': case 'foot_r': {
         // Short heel click followed by the smaller toe joint. Same bus and mute as landing.
-        const f = id === 'foot_l' ? 454 : 526;
-        this.tone(b, 'triangle', f, t, .023, .088*v, {f2: f*.62, a:.002, d:.018, s:.14, r:.026});
-        this.nz(b, t, .041, .047*v, 'bandpass', 950, .72);
-        this.tone(b, 'sine', f*2.37, t+.019, .012, .034*v, {a:.001,d:.01,s:.1,r:.013});
+        const left = id === 'foot_l';
+        const f = (left ? 454 : 526) * (bones?.has('skull') ? .88 : 1);
+        const delay = bones?.has('arms') ? .014 : .019;
+        this.tone(b, 'triangle', f, t, .023, .088*v,
+          { f2: f*.62, a:.002, d:.018, s:.14, r: bones?.has('kissmark') ? .042 : .026 });
+        this.nz(b, t, .041, .047*v, 'bandpass', bones?.has('wing') ? 1440 : 950, .72);
+        this.tone(b, 'sine', f*2.37, t+delay, .012, .034*v, {a:.001,d:.01,s:.1,r:.013});
         break;
       }
       case 'jump': this.tone(b, 'triangle', 300, t, 0.09, 0.3 * v, { f2: 620, a: 0.004, s: 0.5 }); this.rattle(b, t, 2, 0.14 * v); break;
@@ -422,9 +428,11 @@ export class AudioSys {
       case 'lever': this.tone(b, 'square', 240, t, 0.03, 0.3 * v, { lp: 1200 }); this.tone(b, 'square', 150, t + 0.09, 0.05, 0.3 * v, { lp: 1000 }); break;
       case 'latch': this.tone(b, 'sine', 990, t, 0.04, 0.3 * v, { f2: 1480, s: 0.3, d: 0.1 }); break;
       case 'unlock': this.seq(b, 'mallet', 'E5 G#5 B5 E6 - -', 0.07, 0.4 * v, t); break;
+      case 'fit_spare_rib': case 'fit_lumbar': case 'fit_sword': case 'fit_legs': case 'fit_arms':
+      case 'fit_wing': case 'fit_kissmark': case 'fit_skull':
       case 'root_seat': {
         const source = ctx.createBufferSource();
-        source.buffer = this.rootSeat ??= makeRootSeat(ctx);
+        source.buffer = id === 'root_seat' ? (this.rootSeat ??= makeRootSeat(ctx)) : makeBoneFoley(ctx, id);
         const trim = ctx.createGain(); trim.gain.value = v;
         source.connect(trim); trim.connect(b);
         this.watchTransient(source, b, t + source.buffer.duration);
@@ -481,11 +489,39 @@ export class AudioSys {
     this.tone(this.voiceBus, vdef.type, f, t, vdef.dur, 0.2, { f2: Math.max(40, f + vdef.glide), lp: 2600, a: 0.004, r: 0.02 });
   }
 
+  // Roll phase already includes collision resolution. On a pause, transition
+  // or lost frame, begin from the next point of contact without catching up.
+  private rollSound(t: number, phase: number | undefined, bones?: ReadonlySet<string>) {
+    const last = this.rollBeat;
+    const now = phase === undefined ? null : Math.floor(phase / Math.PI + .5);
+    this.rollBeat = now;
+    if (now === null || last === null || now !== last + 1) return;
+
+    const ribs = now % 2 !== 0;
+    const braced = bones?.has('lumbar');
+    const f = ribs ? (braced ? 589 : 497) : (bones?.has('legs') ? 265 : 364);
+    const release = braced ? .013 : .033;
+    this.tone(this.sfxBus, 'triangle', f, t, .017, ribs ? .055 : .046,
+      { f2: f * .72, a: .002, d: .012, s: .2, r: release });
+    // The loose end of the spine lags behind the ribcage. Once seated it
+    // closes up against the same beat. A bundled leg damps the lower knock.
+    if (!ribs && bones?.has('sword')) {
+      this.tone(this.sfxBus, 'sine', 1194, t + .009, .013, .018,
+        { a: .002, d: .027, s: .08, r: .019 });
+    } else {
+      this.nz(this.sfxBus, t + (braced ? .006 : .024), .035, .056, 'bandpass', f * 3.8, 2);
+    }
+  }
+
   /** Continuous sounds driven by state each frame. */
-  loops(dt: number, s: { charging: boolean; charge: number; gliding: boolean; rail: boolean; railSpeed: number }) {
+  loops(dt: number, s: {
+    charging: boolean; charge: number; gliding: boolean; rail: boolean; railSpeed: number;
+    rolling?: number; bones?: ReadonlySet<string>;
+  }) {
     const ctx = this.ctx; if (!ctx || !this.running) return;
     const t = ctx.currentTime;
     const effectsOn = this.vol.sfx > 0;
+    this.rollSound(t, effectsOn ? s.rolling : undefined, s.bones);
     if (s.charging && effectsOn) { this.revPhase += dt * (9 + 30 * s.charge); if (this.revPhase > 1) { this.revPhase = 0; this.nz(this.sfxBus, t, 0.03, 0.22, 'bandpass', 1500 + 1500 * s.charge, 5); } }
     else this.revPhase = 0;
     const mkLoop = (kind: BiquadFilterType, f: number, bus: AudioNode): GainFade => {

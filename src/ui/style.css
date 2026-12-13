@@ -265,3 +265,71 @@ table.controls-keys th { width: 44%; text-align: left; font-weight: 600; }
 @media (min-aspect-ratio: 6/5) and (min-width: 590px) {
   #menu.title ~ #notice:not(.corner) { left: 28%; max-width: 48vw; text-align: center; }
 }
+
+/* The scorecard and the rehearsal leave the left of the shot to the actor. */
+#menu.rehearsal {
+  justify-content:flex-end; background:linear-gradient(0deg,#100815 10%,transparent 65%);
+  padding-bottom:calc(2.5vh + var(--safe-b));
+}
+#menu.rehearsal .panel, #card {
+  background:linear-gradient(155deg,#4e2437fa,#241926fc 63%);
+  outline:2px solid #f0c880; border:3px solid #130d19;
+  border-radius:19px 6px; box-shadow:0 12px 28px #08041980,inset 0 0 0 1px #aa7744;
+  scrollbar-width:thin; scrollbar-color:#bb8a52 #291c28;
+  touch-action:pan-y; overscroll-behavior:contain;
+}
+#card {
+  width:min(92vw,37em); max-height:46vh; padding:1em 1.15em 0;
+  animation:fit-in .28s ease-out; overflow-wrap:anywhere;
+}
+#card h2 { color:#ffd278; font-size:.88em; }
+#card h1 { line-height:1.07; text-wrap:balance; margin:.2em 0 .35em; }
+.fit-note { color:#fbedd6; line-height:1.34; margin:.3em auto .7em; text-wrap:balance; }
+#card .skill { border-top:1px solid #dea85c70; border-radius:0; background:none; padding:.58em 0 .1em; }
+#card .skill .hist { color:#f2d39f; }
+#card .go {
+  position:sticky; bottom:0; padding:.7em .3em; opacity:1; font-weight:bold;
+  background:#241926; border-top:1px solid #f6c87569; color:#ffe1a3; font-size:1em;
+}
+#menu.rehearsal .panel {
+  width:min(92vw,32em); max-height:48%; padding:.8em;
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:.4em;
+}
+#menu.rehearsal .panel > * { grid-column:1/-1; }
+#menu.rehearsal .item { margin:.16em 0; padding:.32em .55em; font-size:1em; border-radius:8px 3px; }
+#menu.rehearsal .item.btn:nth-last-of-type(3), #menu.rehearsal .item.btn:nth-last-of-type(2) { grid-column:auto; }
+#menu.rehearsal .item.btn.focus::before { margin-right:.05em; }
+#menu.rehearsal .controls-status { color:var(--bone); font-size:.94em; margin:.12em 0 .45em; }
+#menu.rehearsal .panel h1 { margin:0 0 .18em; }
+#menu.rehearsal .item.cycle .val::after { content:' ›'; }
+#touch.backstage .b-pause { display:none; }
+#touch.fitting .b-pause { right:auto; left:calc(10px + var(--safe-l)); top:calc(9px + var(--safe-t)); }
+#menu.rehearsal .menu-help { text-align:center; margin:.42em .2em 0; font-style:italic; color:#ffdaa6; }
+.bill {
+  display:flex; justify-content:center; align-items:center; gap:.8em; flex-wrap:wrap;
+  position:absolute; top:calc(3vh + var(--safe-t)); left:4vw; right:4vw;
+  text-align:center; text-shadow:0 3px 3px #1a0517,0 0 12px #180714;
+}
+.bill b { letter-spacing:.21em; color:#ffcf72; font-size:.77em; }
+.bill .title-font { font-size:clamp(21px,4.6vmin,46px); line-height:1.1; }
+@keyframes fit-in { from { opacity:0; } to { opacity:1; } }
+@media (min-aspect-ratio:6/5) and (min-width:590px) {
+  #menu.rehearsal { background:linear-gradient(90deg,transparent 45%,#140c19ab); align-items:flex-end; padding-right:calc(3.2vw + var(--safe-r)); justify-content:center; }
+  #menu.rehearsal .panel { width:min(39vw,27em); max-height:95%; }
+  #touch.fitting .b-pause { top:auto; bottom:calc(10px + var(--safe-b)); }
+  #card {
+    left:auto; right:calc(3.5vw + var(--safe-r)); top:50%; bottom:auto;
+    transform:translateY(-50%); width:min(39vw,32em);
+    max-height:calc(89vh - var(--safe-t) - var(--safe-b));
+  }
+  .bill { right:44vw; left:1vw; top:calc(3.7vh + var(--safe-t)); }
+}
+@media (max-height:540px) {
+  #menu.rehearsal .panel { font-size:14px; padding:.55em; }
+  #menu.rehearsal .panel h1 { font-size:1.32em; }
+  #menu.rehearsal .controls-status { padding:.19em .5em; margin:.1em 0 .3em; }
+  #menu.rehearsal .item { margin:.1em 0; min-height:44px; }
+  #card h1 { font-size:1.65em; }
+}
+@media (prefers-reduced-motion:reduce) { #card { animation:none; } }
+#ui.hc #menu.rehearsal .panel, #ui.hc #card .go { background:#120d16; }

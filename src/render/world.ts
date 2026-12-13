@@ -1,3 +1,4 @@
+import { carriesBale } from '../sim/dead-end-handbarrow';
 import { Slipstream } from './slipstream';
 import { ReadingSigns } from './props';
 import { arenaSkyline } from './arena-skyline';
@@ -1005,7 +1006,8 @@ export class WorldView {
     this.cartWheels.position.y = looseWheels ? -0.04 + wobble * 0.02 : 0;
     this.cartWheels.scale.x = looseWheels ? 1.16 : 1;
     this.cartActing.update(game, title, alpha);
-    this.player.update(game, dt, alpha, time, speech);
+    this.player.update(game, dt, alpha, time, speech, title || !!game.activity || game.carryingBerthSlats
+      || !!game.activeBoss() || (game.zone === 'town' && carriesBale(game)));
     this.slipstream.update(game, this.player, dt, this.detail && !title);
     this.readingSigns.update(cam.position, this.player.root.position, !title && game.mode==='play', dt, this.far);
     poseNightCanteenSeat(game, this.player);

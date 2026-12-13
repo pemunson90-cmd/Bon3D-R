@@ -20,6 +20,8 @@ import { Boss, BossHost, Francis, Bat, Lilith } from './bosses';
 import { CITY_WALK, SITES, SITE_LABEL, tendSite, tributaryObjective, type Site } from './tributary';
 import { countingRoomStatus, DOCK, DOCKED, tellerLine, TROLLEY } from './counting-room';
 import { AIRFLOW, CLUTCH, ROTOR, FREIGHT, SERVICE, SERVICE_CATCH, SOCKET, PRESS, WINCH, conveyor, industrialObjective } from './industrial';
+import { BITS, isBit } from '../data/funny-bones';
+import { HEART_COOLDOWN } from './anatomy-motion';
 import { GripSystem } from './grip';
 import type { DiveMode } from './dive';
 import { drainCombInteract, syncDrainComb } from './forest-drain-comb';
@@ -104,7 +106,7 @@ import { defaultLegacyJank, LEGACY_JANK, legacyJankEnabled } from '../data/legac
 export type Mode = 'play' | 'dialogue' | 'card' | 'cutscene' | 'rail' | 'choice' | 'complete';
 export interface SimEvent { t: string; id?: string; x?: number; y?: number; z?: number; a?: number; text?: string; who?: string }
 export interface DialogueState { lines: Line[]; i: number; shown: number; onDone?: () => void }
-export interface CardState { title: string; boneName: string; skills: SkillDef[]; t: number; onDone?: () => void }
+export interface CardState { boneId: string; title: string; boneName: string; skills: SkillDef[]; t: number; onDone?: () => void }
 export interface ChoiceState { title: string; options: string[]; i: number; onPick: (i: number) => void; cool: number }
 export interface Pickup { def: CollectibleDef; pos: V3; visible: boolean; pull: boolean; bob: number }
 export interface Drop { pos: V3; life: number; pull: boolean }
@@ -173,7 +175,7 @@ export class Game implements BossHost {
     return col;
   });
   zone = 'arena';
-  prompt: { label: string; kind: string } | null = null;
+  prompt: { label: string; kind: string; readonly focus?: V3 } | null = null;
   deadT = 0;
   textSpeed = 48;
   aimAssist = true;
@@ -359,6 +361,7 @@ export class Game implements BossHost {
   recomputeCaps() {
     const caps = new Set<string>();
     for (const id of this.bones) { const d = BONES[id]; if (d) for (const c of d.grantsCapabilityIds) caps.add(c); }
+    if (this.collected.has('upgrade_rib')) caps.add('spare_rib');
     this.player.caps = caps;
   }
   /** Capabilities actually usable in the current body configuration (ownership persists regardless). */
@@ -495,7 +498,7 @@ export class Game implements BossHost {
     this.save();
     this.sfx('acquire');
     this.emit({ t: 'acquire', id });
-    this.card = { title: 'Muscle Memory restored', boneName: def.displayName, skills: def.restoresSkillIds.map(s => SKILLS[s]), t: 0, onDone };
+    this.card = { boneId: id, title: 'Muscle Memory restored', boneName: def.displayName, skills: def.restoresSkillIds.map(s => SKILLS[s]), t: 0, onDone };
     this.mode = 'card';
     return true;
   }
@@ -1263,7 +1266,8 @@ export class Game implements BossHost {
       case 'funny': {
         this.sfx('funny'); this.emit({ t: 'rumble', a: 0.4 });
         const n = this.count('funny');
-        this.toast(`Funny Bone! (${n}/${this.total('funny')})` + (n === 2 && !this.flags.has('cellar_open') ? ' The Stiff Upper Lip cellar wants exactly that many.' : ''));
+        const bit=isBit(def.id) ? ' At rest: ' + BITS[def.id][0] + '.' : '';
+        this.toast(`Funny Bone! (${n}/${this.total('funny')})` + bit + (n === 2 && !this.flags.has('cellar_open') ? ' The Stiff Upper Lip cellar wants exactly that many.' : ''));
         break;
       }
       case 'memo': {
@@ -1273,8 +1277,10 @@ export class Game implements BossHost {
         return;
       }
       case 'upgrade': {
+        this.recomputeCaps();
         this.player.maxHealth = 5; this.player.health = 5; this.sfx('acquire');
-        this.toast('The Spare Spare Rib! Maximum health is now five ribs.');
+        this.emit({ t:'acquire', id:'spare_rib' });
+        this.toast('The Spare Spare Rib! Five ribs. Brake as a hard roll lands to cut the skid.');
         break;
       }
       case 'bone': if (!this.acquireBone(def.ref!, () => this.afterBone(def.ref!))) this.save(); return;
@@ -1526,10 +1532,11 @@ export class Game implements BossHost {
     const p = this.player;
     this.prompt = null;
     if (this.activeBoss()) return;
+    let focus: V3 | undefined;
     let best = 1e9, act: (() => void) | null = null, label = '', kind = '';
     const consider = (pos: V3, range: number, l: string, k: string, fn: () => void) => {
       const d = Math.hypot(p.pos.x - pos.x, (p.pos.y - pos.y - 0.5) * 0.5, p.pos.z - pos.z);
-      if (d < range && d < best) { best = d; act = fn; label = l; kind = k; }
+      if (d < range && d < best) { best = d; act = fn; label = l; kind = k; focus = pos; }
     };
     if (this.grips.hold) {
       this.prompt={label:'Hauling: move along the runners; release handholds',kind:'release'};
@@ -1706,7 +1713,7 @@ export class Game implements BossHost {
       }
     }
     if (act) {
-      this.prompt = { label, kind };
+      this.prompt = { label, kind, focus };
       if (inp.interact) (act as () => void)();
     }
   }
@@ -1772,7 +1779,7 @@ export class Game implements BossHost {
 
   private doHeart() {
     const p = this.player;
-    p.heartCd = 1.2;
+    p.heartCd = HEART_COOLDOWN;
     this.sfx('heart', p.pos.x, p.pos.y, p.pos.z); this.fx('heartpulse', p.pos.x, p.pos.y + 0.3, p.pos.z);
     this.emit({ t: 'rumble', a: 0.35 });
     if (hnHeart(this)) return;

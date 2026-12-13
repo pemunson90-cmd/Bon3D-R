@@ -1,7 +1,7 @@
 import * as THREE from 'three/webgpu';
 import type { CoastBallastPose } from '../sim/coast-ballast-course';
 import type { DiveState } from '../sim/dive';
-import type { Game } from '../sim/game';
+import type { BonState } from './bon-state';
 import { clamp, lerp, smooth } from '../sim/math';
 import type { Player } from '../sim/player';
 import type { PlayerView } from './characters';
@@ -59,7 +59,7 @@ export class BonBallastActing {
     torso.add(this.harness);
   }
 
-  update(game: Game, view: PlayerView, dt: number, continuous: boolean) {
+  update(game: BonState, view: PlayerView, dt: number, continuous: boolean) {
     const p = game.player, dive = p.diveState;
     const upright = p.form === 'upright';
     const reduced = this.reducedMotion?.matches ?? false;
@@ -201,7 +201,7 @@ export class BonBallastActing {
   }
 
   /** Keep the existing CoastKitchenView consumer and compensate its offsets. */
-  bundlePose(game: Game, view: PlayerView): CoastBallastPose | null {
+  bundlePose(game: BonState, view: PlayerView): CoastBallastPose | null {
     if (!game.player.diveState?.ballastAttached || !this.harness.visible || !view.root.visible
         || game.deadT > 0 || game.player.health <= 0) return null;
     this.worldPosition.copy(this.anchor);

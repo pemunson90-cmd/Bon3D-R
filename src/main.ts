@@ -9,6 +9,7 @@ import { isCombatResult, resetCombatFeedback } from './sim/combat-feedback';
 import { clearThrustPath } from './sim/combat';
 import { KV, MemoryKV, SaveSession, SAVE_SLOTS, SaveSlot, loadSave, prefixedStorage, tributaryStorage } from './sim/save';
 import { createGfx, Gfx } from './render/renderer';
+import { DressRehearsal } from './render/dress-rehearsal';
 import { WorldView } from './render/world';
 import { CameraRig, bossViewTargetId } from './render/camera';
 import { Input } from './input/input';
@@ -157,6 +158,7 @@ async function boot() {
   const cam = new CameraRig();
   const input = new Input(canvas, touchRoot);
   const audio = new AudioSys();
+  let stage: DressRehearsal | undefined;
   let state: 'title' | 'play' = 'title';
   let fps = 60, time = 0, acc = 0, last = performance.now(), skipNext = false, cutFx = 0;
   let freeCam: number[] | null = null;   // debug: fixed camera for screenshots
@@ -292,7 +294,8 @@ async function boot() {
       case 'sfx': {
         let gain = 1;
         if (e.x !== undefined) { const p = game.player.pos; const d = Math.hypot(e.x - p.x, (e.y ?? p.y) - p.y, (e.z ?? p.z) - p.z); gain = Math.max(0, 1 - d / 60) ** 1.4; }
-        audio.sfx(e.id!, gain); world.handleEvent(e); break;
+        if (e.id === 'acquire' && game.card) gain *= .46;
+        audio.sfx(e.id!, gain, game.bones); world.handleEvent(e); break;
       }
       case 'fx': world.handleEvent(e); break;
       case 'toast': ui.toast(e.text!); break;
@@ -302,7 +305,9 @@ async function boot() {
       case 'shake': cam.addShake(e.a ?? 0.4); break;
       case 'combat-result': if (isCombatResult(e.id)) input.combatRumble(e.id, e.a); break;
       case 'rumble': input.rumble(e.a ?? 0.4); break;
-      case 'acquire': ui.flash(); break;
+      case 'acquire':
+        if (e.id) audio.sfx('fit_' + e.id, 1, game.bones);
+        break;
       case 'pokehit': ui.pokeHit(); break;
       case 'complete': ui.showComplete(game); break;
       case 'arrive': if (e.a !== undefined) cam.snapBehind(e.a); break;
@@ -345,8 +350,17 @@ async function boot() {
 
     if (!inGame) {
       ui.handle(u);
-      cam.title(time);
       input.clearPresses();
+      if (ui.rehearsal) {
+        stage ??= new DressRehearsal(audio);
+        stage.update(ui.rehearsal,dt,cam.cam.aspect);
+        ui.update(game,dt,false);
+        ui.setNotice('',unlock,false);
+        gfx.renderer.render(stage.scene,stage.camera);
+        return;
+      }
+      stage?.leave();
+      cam.title(time);
     } else if (ui.menuOpen) {
       ui.handle(u);
       input.clearPresses();
@@ -410,7 +424,9 @@ async function boot() {
       zone: game.zone, boss: game.activeBoss()?.id ?? null, reunited: game.defeated.has('lilith') });
     audio.music(cue.track); audio.setScene(cue.level);
     const p = game.player;
-    audio.loops(dt, { charging: inGame && !ui.menuOpen && p.charging, charge: p.charge, gliding: inGame && !ui.menuOpen && p.gliding, rail: inGame && !ui.menuOpen && game.mode === 'rail', railSpeed: game.cart.speed });
+    const rolling = inGame && !ui.menuOpen && game.mode === 'play' && game.deadT <= 0 && !game.cart.riding
+      && !p.frozen && !p.diveState && !p.charging && p.form === 'torso' && p.grounded && p.speedH() > 1.7;
+    audio.loops(dt, { bones: game.bones, rolling: rolling ? p.rollPhase : undefined, charging: inGame && !ui.menuOpen && p.charging, charge: p.charge, gliding: inGame && !ui.menuOpen && p.gliding, rail: inGame && !ui.menuOpen && game.mode === 'rail', railSpeed: game.cart.speed });
     ui.setNotice(audio.waiting && !document.hidden ? 'Sound is waiting for one tap, click or key press.' : '', unlock, inGame);
 
     gfx.renderer.render(world.scene, cam.cam);

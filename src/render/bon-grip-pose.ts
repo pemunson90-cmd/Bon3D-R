@@ -1,4 +1,4 @@
-import type { Game } from '../sim/game';
+import type { BonState } from './bon-state';
 import type { GripHold, GripTarget } from '../sim/grip';
 import { clamp, smooth, v3 } from '../sim/math';
 import { gripHandSockets } from './bon-grip-sockets';
@@ -32,7 +32,7 @@ export class BonGripActing {
   private lateral = 0;
   private seated = false;
 
-  update(game: Game, dt: number, available: boolean) {
+  update(game: BonState, dt: number, available: boolean) {
     if (!available) {
       this.target = undefined;
       this.hold = null;

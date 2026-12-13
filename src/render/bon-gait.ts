@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import type { Game } from '../sim/game';
+import type { BonState } from './bon-state';
 import { clamp, smooth, lerp } from '../sim/math';
 import { STRIDE_RADIANS } from '../sim/locomotion';
 import { gripJointBend } from './bon-grip-pose';
@@ -22,7 +22,7 @@ export class BonGait {
   private along = 0;
   private headYaw = 0;
 
-  pose(view: PlayerView, g: Game, dt: number, time: number, suspended: boolean, idleHop: number) {
+  pose(view: PlayerView, g: BonState, dt: number, time: number, suspended: boolean, idleHop: number) {
     const p = g.player;
     const reduced = this.reduce?.matches;
     const extra = reduced ? .24 : 1;
@@ -140,7 +140,7 @@ export class BonGait {
     this.headYaw = lerp(this.headYaw, .4 * bank - view.torso.rotation.y * .45, pursuit);
   }
 
-  finish(view: PlayerView, g: Game, time: number) {
+  finish(view: PlayerView, g: BonState, time: number) {
     if (!view.skull.visible || g.mode !== 'play' || g.player.form !== 'upright') return;
     // The claim card, dialogue, and detached poses retain their own acting.
     const subtle = this.reduce?.matches ? .2 : 1;

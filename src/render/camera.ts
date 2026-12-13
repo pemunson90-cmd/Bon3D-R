@@ -76,6 +76,9 @@ export class CameraRig {
   private readonly descent = new FollowAxis();
   private readonly travelPivot = new THREE.Vector3();
   private resetOrbit = true;
+  private cardShiftX = 0;
+  private cardShiftY = 0;
+  private readonly reduced = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
   private cardYaw = 0;   // which side the bone-card shot is taken from
   private dialogueContext: DialogueState | null = null;
   private dialogueShot: { speaker: object | string; position: THREE.Vector3; look: THREE.Vector3; clear: boolean } | null = null;
@@ -99,6 +102,10 @@ export class CameraRig {
   forward(): [number, number] { return [Math.sin(this.yaw), Math.cos(this.yaw)]; }
 
   title(time: number) {
+    if (this.cardShiftX || this.cardShiftY) {
+      this.cam.clearViewOffset();
+      this.cardShiftX = this.cardShiftY = 0;
+    }
     const a = time * 0.07 + 0.6;
     this.cam.position.set(BIG_FINISH.x + Math.sin(a) * 36, 13 + Math.sin(time * 0.11) * 2, BIG_FINISH.z + Math.cos(a) * 36);
     this.cam.lookAt(BIG_FINISH.x - 2, 7, BIG_FINISH.z - 3);
@@ -315,10 +322,12 @@ export class CameraRig {
       this.yaw = Math.PI; this.pitch = 0.36; this.distCur = 5;
       this.target.set(hx, hy + 0.6, hz);
     } else if (mode === 'card') {
-      // the card sits in the lower part of the screen, so frame the body in the upper half
-      const a = this.cardYaw + Math.sin(time * 0.6) * 0.3;
-      wantL.set(hx, hy + (p.form === 'upright' ? 0.2 : -0.5), hz);
-      wantP.set(hx + Math.sin(a) * 3.4, hy + 1.1, hz + Math.cos(a) * 3.4);
+      const a = this.cardYaw + (this.reduced?.matches ? 0 : .23 * Math.sin(g.card!.t * .94));
+      const standing = p.form === 'upright';
+      const wide = cam.aspect >= 1.2 && window.innerWidth >= 590;
+      const radius = wide ? standing || g.bones.has('wing') ? 3.18 : 2.38 : 3.4;
+      wantL.set(hx, hy + (standing ? .7 : .08), hz);
+      wantP.set(hx + Math.sin(a) * radius, hy + (standing ? 1.13 : .62), hz + Math.cos(a) * radius);
       subject.set(hx, hy + (p.form === 'upright' ? 0.5 : -0.1), hz);
     } else if (mode === 'rail') {
       const c = g.cart;
@@ -462,7 +471,7 @@ export class CameraRig {
     }
 
     if (this.blend < 1) {
-      this.blend = Math.min(1, this.blend + dt * 1.8);
+      this.blend = Math.min(1, this.blend + dt * (mode === 'card' ? 5.6 : 1.8));
       const k = smooth(this.blend);
       // A straight blend between two clear dialogue shots may pass through a pillar.
       const blended = new THREE.Vector3().lerpVectors(this.fromP, wantP, k);
@@ -502,6 +511,18 @@ export class CameraRig {
       }
     }
     if (wantP.distanceToSquared(wantL) < 0.0001) wantL.set(wantP.x + Math.sin(this.yaw), wantP.y - 0.13, wantP.z + Math.cos(this.yaw));
+    // Shift the frame instead of moving the lens through the walls of a tight room.
+    const wideCard = cam.aspect >= 1.2 && window.innerWidth >= 590;
+    const weight = mode === 'card' ? smooth(this.blend) : 0;
+    const follow = mode === 'card' ? 1 : response(14,dt);
+    this.cardShiftX += ((wideCard ? .207*weight : 0)-this.cardShiftX)*follow;
+    this.cardShiftY += ((wideCard ? 0 : .258*weight)-this.cardShiftY)*follow;
+    if (this.cardShiftX + this.cardShiftY > .0005) {
+      cam.setViewOffset(cam.aspect,1,cam.aspect*this.cardShiftX,this.cardShiftY,cam.aspect,1);
+    } else if (cam.view?.enabled) {
+      this.cardShiftX = this.cardShiftY = 0;
+      cam.clearViewOffset();
+    }
     cam.position.copy(wantP);
     cam.lookAt(wantL);
   }

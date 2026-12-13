@@ -1,3 +1,5 @@
+import { BITS, ROUTINES, isBit } from '../data/funny-bones';
+import { BODY_NOTES, REHEARSAL, type RehearsalCue } from '../data/body-notes';
 import { publicPassengerGuideHtml } from './public-passenger-guide';
 import { coastHeightsPassengerGuide } from '../sim/coast-heights-passenger-board';
 import { worksPassengerLines } from '../sim/works-passenger-board';
@@ -47,7 +49,7 @@ export interface App {
 interface Item {
   kind: 'btn' | 'slider' | 'toggle' | 'cycle' | 'text' | 'key';
   label: string; html?: string; disabled?: boolean;
-  act?: () => void; get?: () => number | boolean | string; set?: (v: any) => void;
+  act?: (dir?: number) => void; get?: () => number | boolean | string; set?: (v: any) => void;
   min?: number; max?: number; step?: number; fmt?: (v: number) => string; action?: Action;
 }
 interface Menu { title: string; items: Item[]; back?: () => void; cls?: string; wide?: boolean; focus: number; foot?: string; head?: string; status?: string; top?: boolean /* a long page: open at its start */ }
@@ -127,7 +129,10 @@ export class UI {
     this.dlgWho = mk('who', body); this.dlgText = mk('text', body); this.dlgMore = mk('more', this.dlg);
     this.dlg.addEventListener('pointerdown', e => { e.preventDefault(); this.input.press('interact'); });
     this.card = mk('click hide', root); this.card.id = 'card';
-    this.card.addEventListener('pointerdown', e => { e.preventDefault(); this.input.press('jump'); });
+    this.card.setAttribute('role','dialog');
+    this.card.setAttribute('aria-live','polite');
+    // A finger can scroll a long two-skill card without claiming it.
+    this.card.addEventListener('click', e => { e.preventDefault(); this.input.press('jump'); });
     this.menuEl = mk('hide', root); this.menuEl.id = 'menu';
     this.announcement = mk('sr-only', root);
     this.announcement.setAttribute('role', 'status'); this.announcement.setAttribute('aria-live', 'polite'); this.announcement.setAttribute('aria-atomic', 'true');
@@ -230,6 +235,11 @@ export class UI {
   bark(who: string, text: string) { this.toast(`<b>${esc(who)}:</b> ${esc(text)}`, 'bark', 4.2); }
   showZone(name: string) { this.zone.textContent = name; this.zone.classList.add('on'); this.zoneT = 2.6; }
   private fmt(text: string): string { return this.input.tokens(text).replace(/\[([^\]]+)\]/g, '<b>$1</b>'); }
+  private handling(id:string) {
+    const feel=BODY_NOTES[id]?.feel ?? '';
+    if(this.input.device!=='touch') return feel;
+    return feel.replace('{charge}',id==='legs' ? '[BRAKE]' : '[REV] or [BRAKE]');
+  }
   refreshLabels() { for (const h of this.hints) h.el.innerHTML = this.fmt(h.raw); this.promptKey = ''; this.shapeKey = '?'; this.lastCard = null; if (this.menuOpen) this.menuDirty = true; }
 
   update(g: Game, dt: number, inGame: boolean) {
@@ -241,6 +251,7 @@ export class UI {
     const reading = inGame && (g.mode === 'dialogue' || g.mode === 'card' || g.mode === 'cutscene');
     this.rotate.classList.toggle('hide', !(this.input.device === 'touch' && window.innerHeight > window.innerWidth * 1.15 && inGame && !reading));
     this.input.touchRoot.classList.toggle('reading', reading);
+    this.input.touchRoot.classList.toggle('fitting', inGame && g.mode==='card');
     this.zone.classList.toggle('hide', reading);
     this.toasts.classList.toggle('reading', reading);
     if (!inGame) { this.dlg.classList.add('hide'); this.card.classList.add('hide'); this.skip.classList.add('hide'); return; }
@@ -341,7 +352,10 @@ export class UI {
     this.card.classList.toggle('hide', !c);
     if (c && c !== this.lastCard) {
       this.lastCard = c;
+      this.card.scrollTop = 0;
+      const fit = BODY_NOTES[c.boneId];
       this.card.innerHTML = `<h2>${esc(c.title.toUpperCase())}</h2><h1 class="title-font">${esc(c.boneName)}</h1>` +
+        (fit ? `<div class="fit-note">${this.fmt(esc(this.handling(c.boneId)))}</div>` : '') +
         c.skills.map(s => `<div class="skill"><h3 class="title-font">${esc(s.name)}</h3><div class="how">${this.fmt(esc(s.how))}</div><div>${esc(s.tooltip)}</div><div class="hist">${esc(s.history)}</div></div>`).join('') +
         `<div class="go">${this.fmt(this.input.device === 'touch' ? 'Tap to continue' : 'Press {jump} to continue')}</div>`;
     }
@@ -364,6 +378,7 @@ export class UI {
     if (this.input.menuOpen !== !!m) { this.input.releaseAll(); this.input.clearPresses(); this.input.menuOpen = !!m; }
     this.menuEl.classList.toggle('hide', !m);
     this.input.touchRoot.classList.toggle('off-play', !!m);
+    this.input.touchRoot.classList.toggle('backstage', m?.cls==='rehearsal');
     this.toasts.classList.toggle('menu', !!m);   // only system messages show over a menu, not gameplay hints
     if (!m) { this.menuEl.innerHTML = ''; this.rendered = null; return; }
     // redrawing the same menu keeps its scroll position; only focus moved by keys or a pad is scrolled into view
@@ -375,6 +390,9 @@ export class UI {
     const panel = document.createElement('div'); panel.className = 'panel' + (m.wide ? ' wide' : '');
     panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-label', m.title || 'Main menu');
     if (m.title) { const h = document.createElement('h1'); h.className = 'title-font'; h.textContent = m.title; panel.appendChild(h); }
+    if (m.cls==='rehearsal') {
+      m.status=this.cue.action===4 ? BITS[ROUTINES[this.cue.bit]][1] : this.input.tokens(this.handling(REHEARSAL[this.cue.part])).replace(/[\[\]]/g,'');
+    }
     if (m.status) { const status = document.createElement('p'); status.className = 'controls-status'; status.textContent = m.status; panel.appendChild(status); }
     m.items.forEach((it, i) => {
       const el = document.createElement('div');
@@ -383,7 +401,7 @@ export class UI {
       el.tabIndex = !it.disabled && i === m.focus ? 0 : -1;
       el.setAttribute('role', it.kind === 'slider' ? 'slider' : it.kind === 'toggle' ? 'switch' : 'button');
       const accessibleLabel = it.kind === 'key' ? `${it.label}: ${it.get!()}. Select to change key.`
-        : it.kind === 'cycle' ? `${it.label}: ${it.get!()}. Select to change for the next dive.`
+        : it.kind === 'cycle' ? `${it.label}: ${it.get!()}. Select to cycle.`
         : it.label;
       el.setAttribute('aria-label', accessibleLabel);
       if (it.disabled) el.setAttribute('aria-disabled', 'true');
@@ -442,6 +460,7 @@ export class UI {
     hint.textContent = this.input.captureKey ? 'Waiting for a keyboard key. Tap Cancel key change or press controller B to cancel.'
       : this.input.capturePad ? 'Waiting for a controller button. Press View, Esc or tap Cancel to keep the current button.'
       : menuHelp(this.input.device, !!m.top && m.items.filter(it => it.kind !== 'text' && !it.disabled).length === 1);
+    if(m.cls==='rehearsal') hint.textContent=this.cue.action===4 ? 'Try the same joke with fewer bones.' : BODY_NOTES[REHEARSAL[this.cue.part]].business;
     panel.appendChild(hint);
     if (m.foot) { const f = document.createElement('div'); f.className = 'foot'; f.innerHTML = m.foot; panel.appendChild(f); }
     this.menuEl.appendChild(panel);
@@ -457,7 +476,7 @@ export class UI {
     if (it.kind === 'btn') { this.audio.sfx('ui_ok'); it.act?.(); return; }
     if (it.kind === 'toggle') { it.set!(!it.get!()); this.audio.sfx('ui_tick'); }
     else if (it.kind === 'slider') { const v = Math.min(it.max!, Math.max(it.min!, (it.get!() as number) + dir * it.step!)); it.set!(+(Math.round(v / it.step!) * it.step!).toFixed(4)); this.audio.sfx('ui_tick'); }
-    else if (it.kind === 'cycle') { it.act?.(); this.audio.sfx('ui_tick'); }
+    else if (it.kind === 'cycle') { it.act?.(dir); this.audio.sfx('ui_tick'); }
     else if (it.kind === 'key') { it.act?.(); }
     if (this.stack[this.stack.length - 1] === m) this.render();
   }
@@ -485,6 +504,43 @@ export class UI {
     if (u.back || u.pause) { if (m.back) { this.audio.sfx('ui_back'); m.back(); } }
   }
 
+  private cue: RehearsalCue = { part:0,action:0,bit:0,view:0,take:0 };
+  get rehearsal() { return this.stack.at(-1)?.cls==='rehearsal' ? this.cue : null; }
+
+  private showRehearsal() {
+    const q=this.cue;
+    q.part=0; q.action=0; q.bit=0; q.view=0; q.take++;
+    const actions=['On cue','At rest','Run & turn','Jump & brake','Funny Bones'];
+    const angles=['Three-quarter','Profile','Back','Front'];
+    const m:Menu={title:'Dress Rehearsal',cls:'rehearsal',items:[],focus:0,back:()=>this.pop()};
+    const notes=()=>{
+      const id=REHEARSAL[q.part], entry=BODY_NOTES[id];
+      m.head=`<div class="bill"><b>ACT ${q.part+1} / ${REHEARSAL.length}</b><div class="title-font">${esc(entry.name)}</div></div>`;
+      if (q.action===4) {
+        m.head=`<div class="bill"><b>BIT ${q.bit+1} / ${ROUTINES.length}</b><div class="title-font">${esc(BITS[ROUTINES[q.bit]][0])}</div></div>`;
+        m.items[1]={kind:'cycle',label:'Routine',get:()=>BITS[ROUTINES[q.bit]][0],act:(dir=1)=>{
+          q.bit=(q.bit+dir+ROUTINES.length)%ROUTINES.length; q.take++; notes();
+        }};
+      } else m.items[1]=previous;
+      m.foot='Includes later recoveries. Your saves stay put.';
+    };
+    const select=(dir=1)=>{
+      q.part=(q.part+dir+REHEARSAL.length)%REHEARSAL.length;
+      q.take++;
+      notes();
+    };
+    const previous:Item={kind:'btn',label:'Previous body',act:()=>{select(-1);this.render();}};
+    m.items=[
+      {kind:'cycle',label:'Body',get:()=>BODY_NOTES[REHEARSAL[q.part]].name,act:select},
+      previous,
+      {kind:'cycle',label:'Acting',get:()=>actions[q.action],act:(dir=1)=>{ q.action=(q.action+dir+actions.length)%actions.length; q.take++; notes(); }},
+      {kind:'cycle',label:'View',get:()=>angles[q.view],act:(dir=1)=>{ q.view=(q.view+dir+angles.length)%angles.length; }},
+      {kind:'btn',label:'Once more',act:()=>{q.take++;}},
+      {kind:'btn',label:'Back to title',act:()=>this.pop()},
+    ];
+    notes(); this.push(m);
+  }
+
   showTitle() {
     this.stack.length = 0;
     const a = this.app;
@@ -492,6 +548,7 @@ export class UI {
     const items: Item[] = SAVE_SLOTS.map(slot => ({
       kind: 'btn', label: `Slot ${slot} - ${labels[a.slotStatus(slot)]}`, act: () => this.showSlot(slot),
     }));
+    items.push({ kind: 'btn', label: 'Dress Rehearsal', act: () => this.showRehearsal() });
     items.push({ kind: 'btn', label: 'Options', act: () => this.showOptions() });
     items.push({ kind: 'btn', label: 'Controls', act: () => this.showControls() });
     if (a.canFullscreen() && !a.isFullscreen()) items.push({ kind: 'btn', label: 'Fullscreen', act: () => { a.toggleFullscreen(); setTimeout(() => { if (this.menuOpen) this.showTitle(); }, 400); } });
@@ -760,11 +817,15 @@ export class UI {
       .filter(([id]) => !g.bones.has(id)).map(([, name]) => name);
     const attached = (id: string) => (id === 'legs' || id === 'arms' ? g.player.form === 'upright' : true);
     let h = '<div class="log">';
-    h += `<h3>THE BODY SO FAR</h3>` + bones.map(b => `<div class="e"><b>${esc(b.displayName)}</b><span class="tag">${b.core ? 'core bone' : 'attachment'}</span><span class="tag ${attached(b.id) ? '' : 'off'}">${attached(b.id) ? 'attached' : 'set down'}</span></div>`).join('');
+    h += `<h3>THE BODY SO FAR</h3>` + bones.map(b => `<div class="e"><b>${esc(b.displayName)}</b><span class="tag">${b.core ? 'core bone' : 'attachment'}</span><span class="tag ${attached(b.id) ? '' : 'off'}">${attached(b.id) ? 'attached' : 'folded'}</span><br>${this.fmt(esc(this.handling(b.id)))}</div>`).join('');
     h += `<div class="e">${missing.length ? `Still missing: ${esc(missing.join(', '))}.` : 'All original bones recovered.'}</div>`;
+    if (g.player.caps.has('spare_rib')) h += `<div class="e"><b>The Spare Spare Rib</b><br>${this.fmt(esc(this.handling('spare_rib')))}</div>`;
     if (g.flags.has(CLUTCH)) h += `<h3>FITTED EQUIPMENT</h3><div class="e"><b>Magnetic clutch</b><br>Fold and steer against a conveyor to grip its moving steel. No extra button. The clutch stays fitted when you stand.<br>${g.flags.has(FREIGHT) ? 'Yard freight repaired: travel between Francis and the Works.' : 'Fit it to the freight winch on the east side of Francis\'s Yard.'}<br>${g.flags.has(SERVICE) ? 'Maintenance passage open in both directions.' : esc(industrialObjective(g.flags))}</div>`;
     h += `<h3>MUSCLE MEMORY (what the bones remember)</h3>`;
     h += [...g.skills].map(id => SKILLS[id]).filter(Boolean).map(s => `<div class="e"><b>${esc(s.name)}</b><span class="tag ${eff.has(s.id) ? '' : 'off'}">${eff.has(s.id) ? 'usable now' : 'needs the other shape'}</span><br>${this.fmt(esc(s.how))}<small>${esc(s.history)}</small></div>`).join('') || '<div class="e">Nothing yet. The gut is working on it.</div>';
+    const bits=[...g.collected].filter(isBit);
+    if(bits.length) h += `<h3>RUNNING GAGS (${bits.length}/${ROUTINES.length})</h3>` +
+      bits.map(id=>`<div class="e"><b>${esc(BITS[id][0])}</b><br>${esc(BITS[id][1])}</div>`).join('');
     h += `<h3>MEMORABILIA (what the world remembers)</h3>`;
     h += [...g.lore].map(id => LORE[id]).filter(Boolean).map(l => {
       const image = l.id === FOREST_FIELD_LORE.id

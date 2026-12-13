@@ -83,7 +83,7 @@ export class BonShadow {
     const m=this.mesh, prev=m.visible;
     m.visible=enabled && ground!==null && root.visible && height<1.16 && normal.y>.68 && moon.b>.055;
     if (!m.visible || ground===null) return;
-    m.position.set(root.position.x,ground,root.position.z).addScaledVector(normal,.017);
+    root.getWorldPosition(m.position).setY(ground).addScaledVector(normal,.017);
     m.quaternion.setFromUnitVectors(up,normal);
     m.material.opacity=Math.min(.36,moon.b*.56)*Math.max(0,1-Math.max(0,height)/1.16);
     this.elapsed+=dt;

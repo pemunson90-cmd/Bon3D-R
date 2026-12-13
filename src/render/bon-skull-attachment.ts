@@ -1,6 +1,5 @@
 import * as THREE from 'three/webgpu';
-import { BONES } from '../data/defs';
-import type { Game } from '../sim/game';
+import type { BonState } from './bon-state';
 import { GB_CLAIM, GB_RECONCILED, GB_SKULL } from '../sim/great-beyond-finale';
 import { lerp, smooth } from '../sim/math';
 
@@ -17,7 +16,7 @@ const pitch = new THREE.Euler();
 export class BonSkullAttachment {
   private readonly reducedMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
 
-  update(game: Game, torso: THREE.Group, skull: THREE.Group, standing: number, time: number, speaking: boolean) {
+  update(game: BonState, torso: THREE.Group, skull: THREE.Group, standing: number, time: number, speaking: boolean) {
     skull.visible = game.bones.has('skull');
     if (!skull.visible) return;
 
@@ -30,7 +29,7 @@ export class BonSkullAttachment {
 
     const card = game.mode === 'card' ? game.card : null;
     const inClaimRange = Math.hypot(game.player.pos.x - GB_SKULL.x, game.player.pos.z - GB_SKULL.z) < 3.25;
-    if (card?.boneName === BONES.skull.displayName && game.flags.has(GB_CLAIM)
+    if (card?.boneId === 'skull' && game.flags.has(GB_CLAIM)
         && inClaimRange && card.t < SETTLE_END_SECONDS) {
       if (!reduced && card.t < DRAW_IN_SECONDS) {
         const progress = smooth(card.t / DRAW_IN_SECONDS);

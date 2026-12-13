@@ -4,6 +4,9 @@
 import { finalSkull } from './final-skull';
 import { attachSkullHolder } from './skull-holder-acting';
 import { STRIDE_RADIANS } from '../sim/locomotion';
+import { BonPersonality } from './bon-personality';
+import { RecoveryAct, spareRibMesh } from './recovery-act';
+import type { BonState } from './bon-state';
 import { BonGait } from './bon-gait';
 import { BonSkullAttachment } from './bon-skull-attachment';
 import * as THREE from 'three/webgpu';
@@ -135,6 +138,9 @@ export class PlayerView {
   ribs: THREE.Mesh; lumbar: THREE.Mesh; pelvisMesh: THREE.Mesh; sword: THREE.Mesh; kiss: THREE.Mesh; bundle: THREE.Mesh;
   legs: { hip: THREE.Group; knee: THREE.Group; ankle: THREE.Group }[] = [];
   private readonly gait = new BonGait();
+  private readonly personality = new BonPersonality();
+  private readonly recovery = new RecoveryAct();
+  spareRib: THREE.Mesh;
   wings: { root: THREE.Group; fore: THREE.Group; side: number }[] = [];
   arms: ArmRig[] = [];
   skull: THREE.Group;
@@ -167,6 +173,8 @@ export class PlayerView {
     this.fadeMaterials = Object.values(m);
     for (const mat of this.fadeMaterials) mat.alphaHash = true;
     this.ribs = mk(ribcage(), m.vc);
+    this.spareRib = spareRibMesh(m.vc);
+    this.torso.add(this.spareRib);
     this.kiss = mk([at(sph(0.06, 0xf03a58, 0xa01a34, 7, 5), -0.036, 0.1, 0.33, 0, 0, 0.3, 1.3, 0.62, 0.4), at(sph(0.06, 0xf03a58, 0xa01a34, 7, 5), 0.036, 0.1, 0.33, 0, 0, -0.3, 1.3, 0.62, 0.4),
       at(sph(0.05, 0xd02a48, 0x90162c, 7, 5), 0, 0.075, 0.33, 0, 0, 0, 1.5, 0.55, 0.4)], m.glow);
     const femur = () => bone(place(lathe([[0.001, 0], [0.058, 0.01], [0.07, 0.05], [0.045, 0.1], [0.035, 0.34], [0.05, 0.4], [0.066, 0.43], [0.03, 0.46], [0.001, 0.47]], 7), 0, 0, 0, Math.PI));
@@ -226,7 +234,8 @@ export class PlayerView {
     if (opacity === 0) this.root.visible = false;
   }
 
-  update(g: Game, dt: number, alpha: number, time: number, sp0: Speech | null = null) {
+  update(g: BonState, dt: number, alpha: number, time: number, sp0: Speech | null = null, occupied = false) {
+    this.recovery.clear();
     const p = g.player;
     const has = (id: string) => g.bones.has(id);
     const jumpedLocation = this.lastForm !== '' && Math.hypot(
@@ -289,11 +298,12 @@ export class PlayerView {
     const fid = this.idleT > 3 ? Math.min(1, (this.idleT - 3) / 0.6) : 0;
     // when it is his "line", he rattles: the only way he can talk
     const rattle = !has('skull') && sp0 && sp0.who === 'You' && sp0.open ? 1 : 0;
-    const look = fid * Math.sin(this.idleT * 1.7) * 0.55 + rattle * Math.sin(time * 40) * 0.12, hopF = fid * Math.max(0, Math.sin(this.idleT * 2.4 + 1) - 0.86) * 0.9 + rattle * Math.abs(Math.sin(time * 30)) * 0.03;
+    const look = rattle * Math.sin(time * 40) * .12, hopF = rattle * Math.abs(Math.sin(time * 30)) * .03;
 
     this.lumbar.visible = has('lumbar');
     this.sword.visible = has('sword');
     this.kiss.visible = has('kissmark');
+    this.kiss.scale.setScalar(1);
     this.walk = p.motion.stride * STRIDE_RADIANS;
     this.bundle.rotation.z = 0;
     this.bundle.visible = has('legs') && this.bundleK > .01;
@@ -309,7 +319,7 @@ export class PlayerView {
     for (const arm of this.arms) {
       arm.shoulder.visible=has('arms');
       const standing=this.standK;
-      const show=g.mode==='card' && !!g.card && /Original Arms/.test(g.card.boneName);
+      const show=g.mode==='card' && !!g.card && g.card.boneId === 'arms';
       arm.shoulder.position.set(arm.side*lerp(.2,.35,standing),lerp(-.1,.29,standing),lerp(-.34,.01,standing));
       const swing=Math.sin(this.walk+(arm.side>0?Math.PI:0))*.45*clamp(sp/5,0,1);
       arm.shoulder.rotation.set(lerp(-2.7,show?-.8:swing,standing),0,arm.side*lerp(.3,show?.65:.1,standing));
@@ -322,7 +332,7 @@ export class PlayerView {
       && !p.diveState && p.knockT <= 0 && !p.frozen && g.deadT <= 0;
     const flight = this.wingActing.update(p, dt, wingAvailable);
     // The Wing card has a display pose even when gameplay poses are suspended.
-    const wingCard = g.mode === 'card' && !!g.card && /wing/i.test(g.card.boneName);
+    const wingCard = g.mode === 'card' && !!g.card && g.card.boneId === 'wing';
     this.showK = wingCard || wingAvailable ? damp(this.showK, wingCard ? 1 : 0, 6, dt) : 0;
     for (const w of this.wings) {
       const pose = boneWingPose(flight, this.showK, w.side, time);
@@ -477,6 +487,8 @@ export class PlayerView {
     this.ballastActing.update(g, this, dt, !riding && !jumpedLocation);
     this.skullAttachment.update(g, this.torso, this.skull, this.standK, time, sp0?.who === 'You' && sp0.open);
     if (!poseOccupied && this.assembleT <= 0) this.gait.finish(this, g, time);
+    this.personality.update(this, g, dt, time, occupied || poseOccupied || !!grip || this.assembleT > 0);
+    this.recovery.update(this, g, dt);
   }
 }
 

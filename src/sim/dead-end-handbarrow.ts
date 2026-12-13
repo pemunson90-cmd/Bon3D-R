@@ -29,6 +29,10 @@ type Run = {
 
 const layout = new WeakMap<Level, Record<Yard, Course>>();
 const runs = new WeakMap<Game, Record<Yard, Run>>();
+export function carriesBale(game: Game) {
+  const active = runs.get(game);
+  return active?.rail.cargo === 'held' || active?.catch.cargo === 'held';
+}
 
 function measure(points: readonly V3[]) {
   const lengths = [0];

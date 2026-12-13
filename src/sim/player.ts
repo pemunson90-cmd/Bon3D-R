@@ -5,6 +5,7 @@ import { AC_BACKHAND, backhandStrike } from './arms-combat';
 import { boundDiveDepth, DiveMotor, type DiveAdapter, type DiveState } from './dive';
 import { V3, v3, hyp, angleApproach, yawOf, lerp, approach, clamp, smooth } from './math';
 import { carve, Motion } from './locomotion';
+import { braceLanding, cornerForce, reversalBrake, rollDownSlope, wingTrim } from './anatomy-motion';
 import {
   BACKHAND_GESTURE, HEEL_DROP, POKE_CONTACT, heelDropContact, pokeContact, pokeOrigin,
   type PokeAim, type PokeReceiver, type StrikeContact, type StrikeKind, type StrikeSide,
@@ -366,6 +367,10 @@ export class Player {
     const light = smooth(im / .44);
     const steerAmount = water ? 1 : upright ? .55 + .45 * light : this.grounded ? .42 + .58 * light : im;
     const pivot = sp > .01 ? smooth(-forwardSpeed / sp) : 0;
+    // Keep authored movement, water, knockback and committed actions on their
+    // own rules. A queued strike must also sample the original approach.
+    const freeTravel = !water && !this.frozen && this.health > 0 && this.knockT <= 0
+      && !inp.attack && !this.bufferedStrike && this.thrustT <= 0 && this.heelDescentT <= 0 && this.heelImpactT <= 0;
     this.trackBackhandGesture(dirx, dirz, im, dt);
     // The committed arm/sword keeps its bearing while movement can still steer.
     if (this.thrustT > 0) this.yaw = this.strikeYaw;
@@ -415,24 +420,28 @@ export class Player {
         const overspeedDrag = this.boostT > 0 ? 1.5 : upright && !this.carryingRoll ? 14 : 4;
         const excess = Math.max(0, speed - maxSp - overspeedDrag * dt);
         const target = excess > 0 && this.boostT > 0 ? maxSp + excess : maxSp * demand + excess * demand * demand;
-        const steer = upright ? T.uprightSteer : T.torsoSteer;
-        const slow = upright ? lerp(T.uprightDecel, T.uprightPivot, pivot) : lerp(T.torsoDecel, T.torsoPivot, pivot);
+        const side = (v.z * dirx - v.x * dirz) / Math.max(speed, .01);
+        const steer = (upright ? T.uprightSteer : T.torsoSteer)
+          + (freeTravel ? cornerForce(this, speed, side, im) : 0);
+        const slow = (upright ? lerp(T.uprightDecel, T.uprightPivot, pivot) : lerp(T.torsoDecel, T.torsoPivot, pivot))
+          + (freeTravel ? reversalBrake(this, pivot, speed, im) : 0);
         // Legs bite immediately on the first push. The rolling torso builds speed on its old curve.
         const push = upright ? T.uprightAccel * (1 + .35 * (1 - smooth(speed / 3))) : T.torsoAccel;
         carve(v, dirx, dirz, speed, target, push, slow, steer * steerAmount, dt);
       }
       // rolling torsos pick up speed on slopes
       if (!upright && this.gny < 0.999 && !braking) {
-        v.x += T.gravity * this.gny * this.gnx * dt;
-        v.z += T.gravity * this.gny * this.gnz * dt;
+        const balance = freeTravel && this.caps.has('thrust') ? light : 0;
+        rollDownSlope(v, this.gnx, this.gnz, T.gravity * this.gny * dt, dirx, dirz, balance);
       }
     } else if (!this.gliding && moving) {
       // Air steering redirects the launch. Pushing back spends speed, neutral coasts.
       // Standing legs have a little more authority on descent for landing corrections.
       const steer = upright ? T.uprightAirSteer + 3 * smooth(-v.y / 5) : T.torsoAirSteer;
+      const trim = freeTravel ? wingTrim(this, false, im) : 0;
       const authority = upright ? light : im;
       carve(v, dirx, dirz, sp, Math.max(maxSp * demand, sp), T.airAccel * authority,
-        steer * authority, steer * authority, dt);
+        steer * authority, (steer + trim) * authority, dt);
     }
 
     // ── jump / extra jump ──
@@ -497,7 +506,8 @@ export class Player {
       const gx = im > 0.05 ? dirx : Math.sin(this.yaw), gz = im > 0.05 ? dirz : Math.cos(this.yaw);
       // Keep only velocity already travelling down the chosen line; banking or braking sheds it.
       const glideSpeed = this.carryingRoll ? Math.max(T.glideSpeed, forwardSpeed - 4 * dt) : T.glideSpeed;
-      carve(v, gx, gz, hyp(v.x, v.z), glideSpeed, 10, 10, T.glideSteer, dt);
+      const trim = freeTravel ? wingTrim(this, true, im) : 0;
+      carve(v, gx, gz, hyp(v.x, v.z), glideSpeed, 10, 10, T.glideSteer + trim, dt);
       if (this.inUpdraft) v.y = approach(v.y, 6, 30 * dt);
       else v.y = Math.max(v.y - T.gravity * 0.3 * dt, -T.glideFall);
     } else {
@@ -584,6 +594,9 @@ export class Player {
         // the next motor step so the real landing, pads and triggers resolve first.
         if (this.jumpBuf > 0 && dryJump && canJump) this.jumpBuf = Math.max(this.jumpBuf, dt * 2);
         this.landedGliding = this.gliding;
+        if (freeTravel && inp.charge && this.airTime > .15 && this.jumpBuf <= 0) {
+          braceLanding(this, v, fallSpeed, this.gliding);
+        }
         if (!water && fallSpeed > 5 && this.airTime > 0.15) {
           if (this.rollOnLanding && !inp.charge && im >= 0.5) {
             // A moving jump can land in a roll. Use the post-collision direction and cap at normal roll speed.
