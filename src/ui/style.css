@@ -266,6 +266,15 @@ table.controls-keys th { width: 44%; text-align: left; font-weight: 600; }
   #menu.title ~ #notice:not(.corner) { left: 28%; max-width: 48vw; text-align: center; }
 }
 
+/* On a short screen the regular message stack would cross Bon's face.
+   Keep short announcements up between the controls, below the zone name. */
+@media (max-height: 540px) and (min-aspect-ratio: 6/5) {
+  #ui:has(.poke-meter) .toasts:not(.menu):not(.low):not(:has(.toast:nth-child(3))) {
+    top:calc(41px + var(--safe-t)); width:min(46vw,34em);
+  }
+  #ui .toasts:not(.menu):not(.low) .toast { text-wrap:balance; }
+}
+
 /* The scorecard and the rehearsal leave the left of the shot to the actor. */
 #menu.rehearsal {
   justify-content:flex-end; background:linear-gradient(0deg,#100815 10%,transparent 65%);
