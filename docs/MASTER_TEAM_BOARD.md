@@ -1,5 +1,30 @@
 # Bon3D/R shared master team board
 
+## Current checkpoint, 14 December 2026, Eastern time
+
+Updated about 9:20 PM ET by a Claude cloud session at Pat's request (14 December, 9:12 PM ET). Documentation only; no code, build, package, test or play. The [handoff](HANDOFF.md) has the full Campaign 47 picture; this table is the short version.
+
+| Item | State |
+|---|---|
+| Newest pushed work | `codex/bon3d-flight46`, head `f1e3b651969472b6c707330e11b33767ee1fd810`, ASTRA, 12 December 2026, 10:42 PM ET. |
+| Its base | `design/master-layout-20261202` at `20dd1e7`, plus five ASTRA commits (Campaign 46 `f428667`, fix `1c8d90f`, Campaign 47 `1d95b76`, fix `7f1a461`, Big Finish art `f1e3b65`). |
+| Development master | `design/master-layout-20261202` still at `20dd1e7`. Campaign 46 and 47 are not merged into it. Pat decides. |
+| Default branch | `main` still `0dfd8ddd5d950ecb693a34ae32a9ee27dd1eee2e`. `gh-pages` not redeployed. |
+| Visible identity | `Connected campaign 47 \| 2026-12-12 \| Muscle Memory`; package `0.2.0-campaign.47`. |
+| Packaged candidates | `build/Bon3D-R-Connected-Campaign-46-20261212.html` and `build/Bon3D-R-Connected-Campaign-47-20261212.html`. Hashes in the handoff. No receipt records their exact source commit. |
+| Save profile in source | Newest key `connected-campaign-44-20261211.`; three save slots. Not confirmed whether staying on the Campaign 44 key is deliberate. |
+| Missing from GitHub | Campaign 05 to 47 receipts and the Campaign 45 commits `5ee675b` and `57805a5`; they were only on MetaWeave. |
+| Evidence | Source reading only. No test, browser, Fold, controller or audio check of Campaign 46 or 47 is recorded on GitHub. |
+
+**Lane leftovers on `codex/bon3d-flight46` (source only, not checked in play):**
+- Lane A haul text "timber handle" on every target: the shared refusal line in `src/sim/grip.ts` now says "Move closer to the handholds."; the tutorial and graft-bed sign still name the one timber handle there. Looks addressed.
+- Lane B address bar dropping a held stick: `src/input/input.ts` now ignores height-only viewport changes. Looks addressed; not checked on a device.
+- Lane C interrupted ending showing results only in the pause menu: no change found. Still open.
+
+Everything from "Earlier checkpoint" down is the board as it stood before 14 December, unchanged. Its "current" labels mean Campaign 04 and the 9 December lane merge. A copy is also kept at [Scrap/docs-20261214/MASTER_TEAM_BOARD-before-campaign47.md](../Scrap/docs-20261214/MASTER_TEAM_BOARD-before-campaign47.md).
+
+## Earlier checkpoint (history, unchanged)
+
 Current checkpoint: **9 December 2026, Eastern time**. Lanes A, B and C were merged into the
 development master; see "Lane merge, 9 December 2026" below. The 5 December record follows.
 Marlow completed the Campaign04

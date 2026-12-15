@@ -4,6 +4,10 @@ An offline 3D platform adventure about a dismembered skeleton recovering his bon
 
 ## Current connected candidate
 
+Updated 14 December 2026 (ET), documentation only. The newest pushed work is **Campaign 47** on branch `codex/bon3d-flight46` (head `f1e3b65`, pushed by ASTRA on 12 December 2026). Open [Campaign 47](build/Bon3D-R-Connected-Campaign-47-20261212.html) from disk; the title reads **Connected campaign 47 | 2026-12-12 | Muscle Memory**. [Campaign 46](build/Bon3D-R-Connected-Campaign-46-20261212.html) sits beside it. Campaign 47 adds Bon acting out each recovered bone, a fitting sound per bone, 16 Funny Bones with short routines, a Muscle Memory journal page and a Dress Rehearsal stage on the title menu. Campaign 46 rebuilt locomotion, character acting and world lighting, and its commit also brought in the Campaigns 05 to 45 region work. No test, browser or device play of either is recorded here. This branch is not merged into `design/master-layout-20261202` or `main`. See the [handoff](docs/HANDOFF.md) for hashes, known leftovers and what is missing from GitHub.
+
+### Previous candidate, Campaign 04 (5 December 2026)
+
 Open [Connected Campaign04](build/Bon3D-R-Connected-Campaign-04-20261205.html) from disk. The title and Options identify **Connected campaign 04 | 2026-12-05 | integrated prototype**. The [assembly receipt](docs/checkpoints/connected-campaign-04-20261205.md) records its exact source, bytes and evidence.
 
 Campaign04 adds the recovered Scareground attraction and Industrial seat-dispatch floor to the combined campaign. The branching ride, public footpath, baggage run, residents, arms-operated jig, clutch belt and earned Wing return use the existing game systems. The regional journal records their actual outcomes and finite pickups. All earlier opening, city, forest, coast, Heights/De Nile and Great Beyond ending components remain assembled, including the collider repair and access-menu improvements.
@@ -13,6 +17,8 @@ The package was built successfully. Source inspection addressed ride routing, ar
 The authoritative development branch is `design/master-layout-20261202`. The [original consolidation ledger](docs/BRANCH_CONSOLIDATION_20261204.md) accounts for its 49 input branches; the [recovery integration ledger](docs/BRANCH_RECOVERY_INTEGRATION_20261205.md) records the subsequently recovered work. Nine recovered gameplay branches already had their delivered features in the campaign, so their older shared files were not imported again. Separate prototypes and research remain preserved.
 
 ## Play and saves
+
+Campaign 47 has three save slots. Its newest save profile key in `src/main.ts` is `connected-campaign-44-20261211.`, with older profiles listed after it for import. The Campaign 04 paragraph below is earlier history.
 
 The standalone includes its JavaScript and CSS and requires no account or remote asset service. WebGPU is preferred, with WebGL2 fallback. Options shows the actual renderer. Browser storage availability still determines whether progress survives closing the page.
 
@@ -48,7 +54,7 @@ Use the committed lockfile for dependencies. No dependency version was changed b
 | `npm run dev` | Local development server |
 | `npm run build` | Package assets into `dist/` |
 | `npm run preview` | Serve `dist/` locally |
-| `npm run single` | Build and pack the named Campaign04 HTML |
+| `npm run single` | Build and pack the named Campaign 47 HTML (`scripts/pack-campaign05.mjs 47`); refuses to overwrite an existing candidate. Before 14 December this packed Campaign04. |
 | `npm run typecheck` / `npm run check` | Optional type diagnostics; not an edit or commit gate |
 
 The packer preserves a named candidate: identical bytes may be reproduced, but a different result needs a new build identity, profile and filename. Packaging is separate from testing. **Pat must approve any testing before it begins.** [The delivery inventory](docs/TEST_INVENTORY.md) names the one kept launch check, `npm run review:entry`; every other test is archived under `Scrap/test-purge-20261212/`. No default suite, watch loop or automatic test hooks are permitted. Deployment requires its own authorization.
